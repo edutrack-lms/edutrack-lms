@@ -1,0 +1,156 @@
+openapi: 3.1.0
+info:
+  title: EduTrack LMS API
+  version: 1.0.0
+  description: Hệ thống Quản lý Học tập & Phân tích Khóa học Video
+servers:
+  - url: http://localhost:3000/api/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      properties:
+        code: 
+          type: string
+        message: 
+          type: string
+        requestId: 
+          type: string
+    Pagination:
+      type: object
+      properties:
+        page: 
+          type: integer
+        limit: 
+          type: integer
+        total: 
+          type: integer
+    User:
+      type: object
+      properties:
+        id: 
+          type: string
+        name: 
+          type: string
+        role: 
+          type: string
+    Course:
+      type: object
+      properties:
+        id: 
+          type: string
+        title: 
+          type: string
+        status: 
+          type: string
+paths:
+  /auth/login:
+    post:
+      summary: Đăng nhập, trả về access token + refresh token
+      tags: 
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: 
+                - email
+                - password
+              properties:
+                email: 
+                  type: string
+                  format: email
+                password: 
+                  type: string
+                  minLength: 8
+      responses:
+        '200':
+          description: Đăng nhập thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken: 
+                    type: string
+                  refreshToken: 
+                    type: string
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          description: Sai email hoặc mật khẩu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /courses:
+    get:
+      summary: Lấy danh sách khóa học
+      tags: 
+        - Course
+    post:
+      summary: Tạo khóa học mới
+      tags: 
+        - Course
+  /courses/{courseId}:
+    get:
+      summary: Lấy chi tiết khóa học
+      tags: 
+        - Course
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+  /courses/{courseId}/enroll:
+    post:
+      summary: Đăng ký khóa học
+      tags: 
+        - Enrollment
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+  /lessons/{lessonId}/progress:
+    post:
+      summary: Ghi nhận tiến độ xem video
+      tags: 
+        - Progress
+      parameters:
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: string
+  /quizzes/{quizId}/submit:
+    post:
+      summary: Nộp bài quiz và nhận điểm tự động
+      tags: 
+        - Quiz
+      parameters:
+        - name: quizId
+          in: path
+          required: true
+          schema:
+            type: string
+  /courses/{courseId}/analytics:
+    get:
+      summary: Lấy số liệu phân tích khóa học
+      tags: 
+        - Analytics
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
