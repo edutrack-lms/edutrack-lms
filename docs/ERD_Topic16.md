@@ -207,8 +207,12 @@ erDiagram
 ## 4. Checklist Sprint 1 — DB-SETUP-01
 
 - [x] ERD thiết kế đầy đủ 15 entity, chuẩn hóa 3NF
-- [ ] Setup PostgreSQL (local/Docker)
-- [ ] Chọn migration tool (đồng bộ với stack backend của M2)
-- [ ] Viết migration script khởi tạo — chạy được từ DB rỗng
-- [ ] Commit file này + migration vào `/docs` và `/migrations`
-- [ ] Tạo PR "Initial migrations", xin review từ 1 thành viên khác
+- [x] Setup PostgreSQL (Docker, image `postgres:14`)
+- [x] Chọn migration tool: SQL thuần (`.sql` file), version theo số thứ tự `NNN_ten_migration.sql` — đơn giản, không phụ thuộc framework, mọi ORM (Prisma/TypeORM/Sequelize) đều đọc trực tiếp được nếu cần
+- [x] Viết migration script khởi tạo (`001_init_schema.sql`) — 15 bảng, đầy đủ FK, UNIQUE, CHECK constraint
+- [x] Commit file vào `/migrations/001_init_schema.sql` và ERD vào `/docs/ERD_Topic16.md`
+- [ ] Tạo PR "Initial migrations", xin review từ 1 thành viên khác — **đang chờ leader approve PR hiện tại**
+
+**Vị trí file chính thức trong repo:**
+- Migration: `/migrations/001_init_schema.sql`
+- ERD + tài liệu: `/docs/ERD_Topic16.md`
