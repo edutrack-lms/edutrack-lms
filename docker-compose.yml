@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  database:
+    image: postgres:14-alpine
+    container_name: edutrack_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: edutrack_lms
+    ports:
+      - "5432:5432"
+
+  backend:
+    image: node:18-alpine
+    container_name: edutrack_backend
+    command: echo "Backend container ready"
+
+  frontend:
+    image: node:18-alpine
+    container_name: edutrack_frontend
+    command: echo "Frontend container ready"

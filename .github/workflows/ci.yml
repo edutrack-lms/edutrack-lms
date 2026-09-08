@@ -1,0 +1,26 @@
+name: EduTrack CI Pipeline
+
+on:
+  pull_request:
+    branches: [ "main", "develop" ]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Run Linting Placeholder
+        run: echo "Linting passed (Placeholder cho Sprint 1)"
+
+      - name: Run Unit Tests Placeholder
+        run: echo "Placeholder - real tests from Sprint 2"
+        
+      - name: Build Application Placeholder
+        run: echo "Build successful!"
