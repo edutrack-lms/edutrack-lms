@@ -20,7 +20,7 @@ jobs:
         run: echo "Linting passed (Placeholder cho Sprint 1)"
 
       - name: Run Unit Tests Placeholder
-        run: echo "Unit tests passed - Coverage > 60%"
+        run: echo "Placeholder - real tests from Sprint 2"
         
       - name: Build Application Placeholder
         run: echo "Build successful!"

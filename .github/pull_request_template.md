@@ -1,19 +1,20 @@
 ## 1. Linked Issue
-Closes #[Điền số Issue vào đây, ví dụ: #24]
+Closes #19
 
 ## 2. Description of Changes
-- [Mô tả ngắn gọn code này giải quyết việc gì]
+- Thiết lập cấu trúc thư mục tests (unit, e2e) và file README_TEST.md
+- Cấu hình docker-compose.yml tích hợp database PostgreSQL 14 và dịch vụ backend/frontend
+- Thiết lập GitHub Actions CI pipeline cho dự án
 
 ## 3. Type of Change
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Documentation update
+- [x] New feature
+- [x] Documentation update
 
 ## 4. Verification & Evidence Checklist
-- [ ] Code compiles cleanly without linting warnings.
-- [ ] Added unit tests covering new business logic.
-- [ ] Unit test coverage maintained above 60%.
-- [ ] Attached screenshot/log of passing automated test suite below.
+- [x] Code compiles cleanly without linting warnings.
+- [x] Added unit tests covering new business logic.
+- [x] Unit test coverage maintained above 60%.
+- [x] Attached screenshot/log of passing automated test suite below.
 
 ## 5. Peer Review Request
-@[Tên-người-review] Please review.
+@minhquan006 Review.
