@@ -13,11 +13,11 @@
 |:---:|---|:---:|---|
 | **Sprint 1** | Khởi động, SRS, Kiến trúc nền tảng | 5 | Đã hoàn thiện Gherkin AC |
 | **Sprint 2** | Auth / RBAC & Database nền tảng | 5 | Đã hoàn thiện Gherkin AC |
-| **Sprint 3** | Quản lý khóa học & Enrollment | 5 | Tiêu đề + User Story tóm tắt |
-| **Sprint 4** | Video Streaming & Tiến độ học tập | 5 | Tiêu đề + User Story tóm tắt |
+| **Sprint 3** | Quản lý khóa học & Enrollment | 8 | Tiêu đề + User Story tóm tắt |
+| **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | Tiêu đề + User Story tóm tắt |
 | **Sprint 5** | Quiz Engine & Chấm điểm tự động | 5 | Tiêu đề + User Story tóm tắt |
-| **Sprint 6** | Tiến độ tổng quan & Dashboard cơ bản | 5 | Tiêu đề + User Story tóm tắt |
-| **Sprint 7** | Video Analytics nâng cao & At-risk Flag | 5 | Tiêu đề + User Story tóm tắt |
+| **Sprint 6** | Tiến độ tổng quan & Dashboard cơ bản | 6 | Tiêu đề + User Story tóm tắt |
+| **Sprint 7** | Video Analytics nâng cao & At-risk Flag | 8 | Tiêu đề + User Story tóm tắt |
 | **Sprint 8** | Testing, Deployment & Báo cáo bảo vệ | 5 | Tiêu đề + User Story tóm tắt |
 
 ---
@@ -118,7 +118,8 @@ Scenario: Khởi tạo đầy đủ danh sách công việc toàn dự án
 Scenario: Hoàn thiện tiêu chí nghiệm thu Gherkin cho 8 tuần
   Given các công việc cho 8 sprints
   When M5 chi tiết hóa nội dung mô tả cho từng Issue
-  Then 100% các issue có cấu trúc Given-When-Then chuẩn
+  Then 100% các issue của Sprint 1 có cấu trúc Given-When-Then chuẩn
+
   And tệp tài liệu SRS_Topic_16.md được lưu trữ chuẩn mực trong thư mục /docs
 
 ### SPRINT 2: Auth/RBAC & Database nền tảng
@@ -135,7 +136,7 @@ Scenario: Hoàn thiện tiêu chí nghiệm thu Gherkin cho 8 tuần
 
 ### SPRINT 3: Quản lý khóa học & Đăng ký học
 
-#### [FE-COURSE-01] Course Datalog (UI-02)
+#### [FE-COURSE-01] Course Catalog (UI-02)
 
 #### [FE-COURSE-02] Course Detail (UI-03)
 
