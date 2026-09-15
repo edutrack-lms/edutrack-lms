@@ -192,7 +192,7 @@ Scenario: Chặn truy cập trái phép qua RBAC Middleware
   When người dùng cố gắng gửi request tới một endpoint dành riêng cho "admin" hoặc "instructor"
   Then hệ thống từ chối yêu cầu và phản hồi mã lỗi HTTP 403 Forbidden
 
-Scenario: Đăng ký tài khoản mới thành công (chỉ bằng email)
+Scenario: Đăng ký tài khoản mới thành công
   Given email chưa từng tồn tại trong hệ thống
   When client gửi yêu cầu "POST /api/v1/auth/register" với đủ name, email hợp lệ và mật khẩ
   Then hệ thống tạo tài khoản mới với vai trò mặc định là "student"
