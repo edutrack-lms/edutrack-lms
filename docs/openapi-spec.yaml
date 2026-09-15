@@ -59,6 +59,7 @@ components:
       type: object
       required:
         - id
+        - email
         - name
         - role
       properties:
@@ -66,6 +67,11 @@ components:
           type: string
           examples: 
             - usr_001
+        email:
+          type: string
+          format: email
+          examples: 
+            - student@example.com
         name:
           type: string
           examples: 
@@ -74,6 +80,14 @@ components:
           type: string
           examples: 
             - STUDENT
+
+    RegisterResponse:
+      type: object
+      required:
+        - user
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
 
     AuthResponse:
       type: object
@@ -171,7 +185,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AuthResponse'
+                $ref: '#/components/schemas/RegisterResponse'
         '400':
           description: Dữ liệu đăng ký không hợp lệ
           content:
