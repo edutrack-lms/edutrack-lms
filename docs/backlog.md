@@ -163,7 +163,7 @@ Scenario: Đăng nhập thất bại với thông tin sai
   
 Scenario: Đăng ký tài khoản mới trên giao diện
   Given người dùng ở trang đăng ký "/register"
-  When nhập email và mật khẩu hợp lệ rồi bấm "Đăng ký"
+  When nhập đầy đủ tên, email và mật khẩu hợp lệ rồi bấm "Đăng ký"
   Then hiển thị thông báo đăng ký thành công và điều hướng sang trang Đăng nhập
 
 Scenario: Đăng xuất tài khoản phía Client-side
@@ -185,26 +185,26 @@ Là một Lập trình viên Backend, tôi muốn cung cấp API xác thực và
 Scenario: Xác thực thông tin đăng nhập thành công
   Given tài khoản hợp lệ tồn tại trong cơ sở dữ liệu
   When client gửi yêu cầu "POST /api/v1/auth/login" kèm email và mật khẩu đúng
-  Then hệ thống trả về mã HTTP 200 kèm Access Token (hạn <= 15 phút) và Refresh Token (hạn <= 7 ngày)
+  Then hệ thống trả về mã HTTP 200 kèm thông tin người dùng (không kèm token đăng nhập)
 
 Scenario: Chặn truy cập trái phép qua RBAC Middleware
-  Given người dùng đăng nhập với vai trò "Student"
-  When người dùng cố gắng gửi request tới một endpoint dành riêng cho Admin hoặc Instructor
+  Given người dùng đăng nhập với vai trò "student"
+  When người dùng cố gắng gửi request tới một endpoint dành riêng cho "admin" hoặc "instructor"
   Then hệ thống từ chối yêu cầu và phản hồi mã lỗi HTTP 403 Forbidden
 
 Scenario: Đăng ký tài khoản mới thành công (chỉ bằng email)
   Given email chưa từng tồn tại trong hệ thống
-  When client gửi yêu cầu "POST /api/v1/auth/register" với email hợp lệ và mật khẩu
-  Then hệ thống tạo tài khoản mới với vai trò mặc định là "Student"
+  When client gửi yêu cầu "POST /api/v1/auth/register" với đủ name, email hợp lệ và mật khẩ
+  Then hệ thống tạo tài khoản mới với vai trò mặc định là "student"
   And mật khẩu được băm (hash) bằng bcrypt >= cost 10
   And trả về mã HTTP 201 Created
 
-Scenario: Lấy thông tin người dùng hiện tại (GET /auth/me)
+Scenario: Lấy thông tin người dùng hiện tại (GET api/v1/auth/me)
   Given người dùng đã đăng nhập và có Bearer Token hợp lệ
   When client gửi yêu cầu "GET /api/v1/auth/me" kèm header "Authorization: Bearer "
   Then hệ thống trả về mã HTTP 200 kèm thông tin { id, email, role }
 
-Scenario: Gọi /auth/me không có token hoặc token hết hạn
+Scenario: Gọi api/v1/auth/me không có token hoặc token hết hạn
   Given client không gửi header Authorization hoặc token đã quá 15 phút
   When client gửi yêu cầu "GET /api/v1/auth/me"
   Then hệ thống từ chối và trả về mã lỗi HTTP 401 Unauthorized theo chuẩn {code, message, requestId}
@@ -266,6 +266,7 @@ Given tệp "docs/openapi-spec.yaml" của M2 và sơ đồ ERD của M3
 When M5 đối chiếu các trường dữ liệu với các yêu cầu FR-01 đến FR-04 và mục 8.1 SRS
 Then các endpoint bắt buộc cho phân hệ Auth và Quản lý người dùng phải khớp 100%
 And cấu trúc bảng User/Role phải lưu đủ thông tin vai trò theo mô hình RBAC
+And các vai trò trong database và API phải đồng nhất dạng chữ thường: "student", "instructor", "admin"
 
 Scenario: Để lại biên bản đánh giá trên Pull Request
 Given Pull Request khởi tạo Backend skeleton của M2 và Migration của M3
