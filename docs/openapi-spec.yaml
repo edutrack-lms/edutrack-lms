@@ -1,108 +1,279 @@
 openapi: 3.1.0
+
 info:
   title: EduTrack LMS API
   version: 1.0.0
   description: Hệ thống Quản lý Học tập & Phân tích Khóa học Video
+
 servers:
   - url: http://localhost:3000/api/v1
+
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
       bearerFormat: JWT
+
   schemas:
     Error:
       type: object
+      required:
+        - code
+        - message
+        - requestId
       properties:
-        code: 
+        code:
           type: string
-        message: 
+          examples: 
+            - AUTH_INVALID_CREDENTIALS
+        message:
           type: string
-        requestId: 
+          examples: 
+            - Email hoặc mật khẩu không chính xác
+        requestId:
           type: string
+          examples: 
+            - req_123456
+
     Pagination:
       type: object
       properties:
-        page: 
+        page:
           type: integer
-        limit: 
+          minimum: 1
+          examples: 
+            - 1
+        limit:
           type: integer
-        total: 
+          minimum: 1
+          examples: 
+            - 10
+        total:
           type: integer
+          minimum: 0
+          examples: 
+            - 100
+
     User:
       type: object
+      required:
+        - id
+        - email
+        - name
+        - role
       properties:
-        id: 
+        id:
           type: string
-        name: 
+          examples: 
+            - usr_001
+        email:
           type: string
-        role: 
+          format: email
+          examples: 
+            - student@example.com
+        name:
           type: string
+          examples: 
+            - Nguyễn Minh Quân
+        role:
+          type: string
+          examples: 
+            - STUDENT
+
+    RegisterResponse:
+      type: object
+      required:
+        - user
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+
+    AuthResponse:
+      type: object
+      required:
+        - accessToken
+        - refreshToken
+        - user
+      properties:
+        accessToken:
+          type: string
+          description: JWT access token
+          examples: 
+            - eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.access-token
+        refreshToken:
+          type: string
+          description: JWT refresh token
+          examples: 
+            - eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.refresh-token
+        user:
+          $ref: '#/components/schemas/User'
+
+    RegisterRequest:
+      type: object
+      required:
+        - email
+        - password
+        - name
+      properties:
+        email:
+          type: string
+          format: email
+          examples: 
+            - student@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          examples: 
+            - password123
+        name:
+          type: string
+          examples: 
+            - Nguyễn Văn A
+
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          examples: 
+            - student@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          examples: 
+            - password123
+
     Course:
       type: object
       properties:
-        id: 
+        id:
           type: string
-        title: 
+          examples: 
+            - course_001
+        title:
           type: string
-        status: 
+          examples: 
+            - Nhập môn Lập trình
+        status:
           type: string
+          examples: 
+            - PUBLISHED
+
 paths:
-  /auth/login:
+  /auth/register:
     post:
-      summary: Đăng nhập, trả về access token + refresh token
-      tags: 
+      summary: Đăng ký tài khoản bằng email
+      description: Tạo tài khoản người dùng mới bằng email và mật khẩu.
+      tags:
         - Auth
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
-              required: 
-                - email
-                - password
-              properties:
-                email: 
-                  type: string
-                  format: email
-                password: 
-                  type: string
-                  minLength: 8
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Đăng ký tài khoản thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResponse'
+        '400':
+          description: Dữ liệu đăng ký không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Email đã tồn tại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/login:
+    post:
+      summary: Đăng nhập bằng email và mật khẩu
+      description: Trả về access token, refresh token và thông tin người dùng.
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
       responses:
         '200':
           description: Đăng nhập thành công
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  accessToken: 
-                    type: string
-                  refreshToken: 
-                    type: string
-                  user:
-                    $ref: '#/components/schemas/User'
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Dữ liệu đăng nhập không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         '401':
           description: Sai email hoặc mật khẩu
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+
+  /auth/me:
+    get:
+      summary: Lấy thông tin tài khoản hiện tại
+      description: Trả về thông tin người dùng dựa trên JWT access token.
+      tags:
+        - Auth
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lấy thông tin tài khoản thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: Token không hợp lệ hoặc đã hết hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /courses:
     get:
       summary: Lấy danh sách khóa học
-      tags: 
+      tags:
         - Course
+      responses:
+        '200':
+          description: Lấy danh sách khóa học thành công
+
     post:
       summary: Tạo khóa học mới
-      tags: 
+      tags:
         - Course
+      responses:
+        '201':
+          description: Tạo khóa học thành công
+
   /courses/{courseId}:
     get:
       summary: Lấy chi tiết khóa học
-      tags: 
+      tags:
         - Course
       parameters:
         - name: courseId
@@ -110,10 +281,20 @@ paths:
           required: true
           schema:
             type: string
+      responses:
+        '200':
+          description: Lấy chi tiết khóa học thành công
+        '404':
+          description: Không tìm thấy khóa học
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /courses/{courseId}/enroll:
     post:
       summary: Đăng ký khóa học
-      tags: 
+      tags:
         - Enrollment
       parameters:
         - name: courseId
@@ -121,10 +302,20 @@ paths:
           required: true
           schema:
             type: string
+      responses:
+        '201':
+          description: Đăng ký khóa học thành công
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /lessons/{lessonId}/progress:
     post:
       summary: Ghi nhận tiến độ xem video
-      tags: 
+      tags:
         - Progress
       parameters:
         - name: lessonId
@@ -132,10 +323,20 @@ paths:
           required: true
           schema:
             type: string
+      responses:
+        '200':
+          description: Ghi nhận tiến độ thành công
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /quizzes/{quizId}/submit:
     post:
       summary: Nộp bài quiz và nhận điểm tự động
-      tags: 
+      tags:
         - Quiz
       parameters:
         - name: quizId
@@ -143,10 +344,20 @@ paths:
           required: true
           schema:
             type: string
+      responses:
+        '200':
+          description: Nộp bài quiz thành công
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /courses/{courseId}/analytics:
     get:
       summary: Lấy số liệu phân tích khóa học
-      tags: 
+      tags:
         - Analytics
       parameters:
         - name: courseId
@@ -154,3 +365,12 @@ paths:
           required: true
           schema:
             type: string
+      responses:
+        '200':
+          description: Lấy số liệu phân tích thành công
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
