@@ -272,6 +272,7 @@ Scenario: Để lại biên bản đánh giá trên Pull Request
 Given Pull Request khởi tạo Backend skeleton của M2 và Migration của M3
 When M5 hoàn tất quá trình rà soát
 Then M5 để lại các nhận xét chi tiết (PR Review Comments) xác nhận điểm đạt hoặc điểm cần chỉnh sửa
+And M5 không tự ý can thiệp vào mã nguồn hay file kỹ thuật OpenAPI/ERD
 
 ### SPRINT 3: Quản lý khóa học & Đăng ký học
 
