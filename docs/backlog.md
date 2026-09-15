@@ -185,7 +185,7 @@ Là một Lập trình viên Backend, tôi muốn cung cấp API xác thực và
 Scenario: Xác thực thông tin đăng nhập thành công
   Given tài khoản hợp lệ tồn tại trong cơ sở dữ liệu
   When client gửi yêu cầu "POST /api/v1/auth/login" kèm email và mật khẩu đúng
-  Then hệ thống trả về mã HTTP 200 kèm thông tin người dùng (không kèm token đăng nhập)
+  Then hệ thống trả về mã HTTP 200 kèm Access Token (hạn <= 15 phút) và Refresh Token (hạn <= 7 ngày)
 
 Scenario: Chặn truy cập trái phép qua RBAC Middleware
   Given người dùng đăng nhập với vai trò "student"
@@ -194,10 +194,10 @@ Scenario: Chặn truy cập trái phép qua RBAC Middleware
 
 Scenario: Đăng ký tài khoản mới thành công
   Given email chưa từng tồn tại trong hệ thống
-  When client gửi yêu cầu "POST /api/v1/auth/register" với đủ name, email hợp lệ và mật khẩ
+  When client gửi yêu cầu "POST /api/v1/auth/register" với đủ name, email hợp lệ và mật khẩu
   Then hệ thống tạo tài khoản mới với vai trò mặc định là "student"
   And mật khẩu được băm (hash) bằng bcrypt >= cost 10
-  And trả về mã HTTP 201 Created
+  And trả về mã HTTP 201 Created (không kèm token)
 
 Scenario: Lấy thông tin người dùng hiện tại (GET api/v1/auth/me)
   Given người dùng đã đăng nhập và có Bearer Token hợp lệ
