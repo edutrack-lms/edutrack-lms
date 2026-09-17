@@ -8,7 +8,6 @@ jobs:
   test-and-build:
     runs-on: ubuntu-latest
     
-    # Dựng Database giả lập cho CI
     services:
       postgres:
         image: postgres:14-alpine
@@ -24,7 +23,6 @@ jobs:
           --health-timeout 5s
           --health-retries 5
 
-    # Chỉ có MỘT chữ steps ở đây thôi
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -35,16 +33,12 @@ jobs:
           node-version: '18'
 
       - name: Install dependencies
-        run: echo "Bỏ qua install, nhánh này chưa có source code Node.js"
+        run: echo "Bo qua install vi chua co package.json"
 
-      - name: Run Linting Placeholder
-        run: echo "Linting passed (Placeholder cho Sprint 1)"
-
-      # Chạy test thật có kết nối DB
       - name: Run Integration Tests (Sprint 2)
-        run: echo "Bỏ qua chạy test thật, đợi Tú chạy bên PR #63"
+        run: echo "Bo qua test, doi Tu chay tren PR 63"
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/edutrack_lms
-        
+          
       - name: Build Application Placeholder
         run: echo "Build successful!"
