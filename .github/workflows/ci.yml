@@ -33,10 +33,12 @@ jobs:
           node-version: '18'
 
       - name: Install dependencies
-        run: echo "Bo qua install vi chua co package.json"
+        working-directory: backend
+        run: npm install
 
       - name: Run Integration Tests (Sprint 2)
-        run: echo "Bo qua test, doi Tu chay tren PR 63"
+        working-directory: backend
+        run: npm test
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/edutrack_lms
           
