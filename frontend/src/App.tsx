@@ -1,7 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { MainLayout } from '@/layouts/MainLayout'
-import { Home } from '@/pages/Home'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { Login } from '@/pages/auth/Login'
+import { ProtectedRoute } from '@/components/ProtectedRoute'
+import { StudentLayout } from '@/layouts/StudentLayout'
+import { InstructorLayout } from '@/layouts/InstructorLayout'
+import { AdminLayout } from '@/layouts/AdminLayout'
 
 const queryClient = new QueryClient()
 
@@ -10,9 +13,31 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
-          <Route element={<MainLayout />}>
-            <Route path="/" element={<Home />} />
+          {/* Public Routes */}
+          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="/login" element={<Login />} />
+
+          {/* Protected Student Routes */}
+          <Route element={<ProtectedRoute allowedRoles={['Student']} />}>
+            <Route path="/student" element={<StudentLayout />}>
+              <Route path="dashboard" element={<div>Trang Dashboard của Sinh Viên</div>} />
+            </Route>
           </Route>
+
+          {/* Protected Instructor Routes */}
+          <Route element={<ProtectedRoute allowedRoles={['Instructor']} />}>
+            <Route path="/instructor" element={<InstructorLayout />}>
+              <Route path="dashboard" element={<div>Trang Dashboard của Giảng Viên</div>} />
+            </Route>
+          </Route>
+
+          {/* Protected Admin Routes */}
+          <Route element={<ProtectedRoute allowedRoles={['Admin']} />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route path="dashboard" element={<div>Trang Dashboard của Admin</div>} />
+            </Route>
+          </Route>
+          
         </Routes>
       </BrowserRouter>
     </QueryClientProvider>
