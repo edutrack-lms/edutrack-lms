@@ -38,7 +38,7 @@ jobs:
 
       - name: Run Integration Tests (Sprint 2)
         working-directory: backend
-        run: npm test || exit 0
+        run: npm test
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/edutrack_lms
           
