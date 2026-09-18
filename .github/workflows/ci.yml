@@ -41,6 +41,7 @@ jobs:
         run: npm test
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/edutrack_lms
+          PGPASSWORD: postgres
           
       - name: Build Application Placeholder
         run: echo "Build successful!"
