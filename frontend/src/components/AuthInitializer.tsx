@@ -21,10 +21,10 @@ export function AuthInitializer({ children }: { children: React.ReactNode }) {
       if (!user) {
         try {
           const response = await api.get('/auth/me')
-          setUser(response.data.user)
+          setUser(response.data) // Chỉnh sửa theo đúng OpenAPI contract
         } catch (error) {
-          // Token có thể đã hết hạn hoặc không hợp lệ -> Logout luôn
-          console.error('Session expired or invalid token', error)
+          // Bảo mật (SEC-05): Không in chi tiết lỗi ra console
+          console.error('Session expired or invalid token')
           handleLogout()
         }
       }

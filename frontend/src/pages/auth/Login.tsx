@@ -45,6 +45,11 @@ export function Login() {
       const response = await api.post("/auth/login", data)
       const { accessToken, refreshToken, user } = response.data
 
+      // Kiểm tra tính hợp lệ của dữ liệu trước khi lưu theo góp ý của M2
+      if (!accessToken || !refreshToken || !user || !['student', 'instructor', 'admin'].includes(user.role)) {
+        throw new Error("Dữ liệu phản hồi từ server không hợp lệ")
+      }
+
       // 2. Lưu vào Store (sẽ tự động persist vào localStorage theo cấu hình)
       setAuth(user, accessToken, refreshToken)
 
