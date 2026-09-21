@@ -8,13 +8,19 @@ interface ProtectedRouteProps {
 export function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
   const { user, token } = useAuthStore()
 
+  // 1. Không có token hoặc user -> văng ra trang login
   if (!token || !user) {
     return <Navigate to="/login" replace />
   }
 
+  // 2. Không có quyền -> hiển thị màn hình báo lỗi 403
   if (!allowedRoles.includes(user.role)) {
-    // Trả về trang 403 Forbidden hoặc đẩy về dashboard tương ứng
-    return <div className="p-8 text-center text-red-500">403 - Bạn không có quyền truy cập trang này.</div>
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50">
+        <h1 className="text-4xl font-bold text-red-500 mb-4">403</h1>
+        <p className="text-lg text-gray-700">Bạn không có quyền truy cập trang này.</p>
+      </div>
+    )
   }
 
   return <Outlet />

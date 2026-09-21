@@ -1,15 +1,11 @@
-import { Outlet, useNavigate } from "react-router-dom"
+import { Outlet } from "react-router-dom"
 import { useAuthStore } from "@/store/authStore"
+import { useAuthActions } from "@/hooks/useAuthActions"
 import { Button } from "@/components/ui/button"
 
 export function InstructorLayout() {
-  const { user, logout } = useAuthStore()
-  const navigate = useNavigate()
-
-  const handleLogout = () => {
-    logout()
-    navigate("/login")
-  }
+  const { user } = useAuthStore()
+  const { handleLogout } = useAuthActions()
 
   return (
     <div className="flex flex-col min-h-screen">
