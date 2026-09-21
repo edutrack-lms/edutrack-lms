@@ -1,4 +1,4 @@
-const { hashPassword } = require('./password.service');
+const { hashPassword, verifyPassword } = require('./password.service');
 
 function createServiceError(code, message) {
   const error = new Error(message);
@@ -72,4 +72,33 @@ async function createStudent(db, input) {
   }
 }
 
-module.exports = { createStudent };
+async function findUserByEmail(db, email) {
+  const result = await db.query(
+    `SELECT id, name, email, role, status, password_hash
+     FROM users
+     WHERE email = $1`,
+    [email]
+  );
+  return result.rows[0] || null;
+}
+
+async function findUserById(db, id) {
+  const result = await db.query(
+    `SELECT id, name, email, role, status
+     FROM users
+     WHERE id = $1`,
+    [id]
+  );
+  return result.rows[0] || null;
+}
+
+async function verifyUserPassword(user, password) {
+  return verifyPassword(password, user && user.password_hash);
+}
+
+module.exports = {
+  createStudent,
+  findUserByEmail,
+  findUserById,
+  verifyUserPassword
+};

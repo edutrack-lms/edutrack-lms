@@ -6,13 +6,9 @@ const bcrypt = require('bcrypt');
 
 const { createStudent } = require('../services/user.service');
 
-test('Kiểm thử tạo tài khoản trên PostgreSQL', async (t) => {
+test('Kiểm thử tạo tài khoản trên PostgreSQL', { skip: !process.env.DATABASE_URL }, async (t) => {
   const db = new Client({
-    host: '127.0.0.1',
-    port: 5432,
-    user: 'postgres',
-    password: process.env.PGPASSWORD,
-    database: 'edutrack_lms',
+    connectionString: process.env.DATABASE_URL,
     connectionTimeoutMillis: 5000
   });
 
