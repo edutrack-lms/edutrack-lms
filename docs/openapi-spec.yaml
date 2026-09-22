@@ -27,6 +27,8 @@ components:
           type: string
           examples: 
             - AUTH_INVALID_CREDENTIALS
+            - INVALID_JSON
+            - PAYLOAD_TOO_LARGE
         message:
           type: string
           examples: 
@@ -202,6 +204,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '413':
+          description: Payload vượt quá 32 KiB
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
   /auth/login:
     post:
@@ -230,6 +238,18 @@ paths:
                 $ref: '#/components/schemas/Error'
         '401':
           description: Sai email hoặc mật khẩu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Tài khoản bị tạm ngưng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Payload vượt quá 32 KiB
           content:
             application/json:
               schema:

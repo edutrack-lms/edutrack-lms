@@ -15,12 +15,12 @@ const pool = new Pool({
 function createApp({ db = pool, tokenService } = {}) {
   const app = express();
 
-  app.use(express.json({ limit: '32kb' }));
   app.use((req, res, next) => {
     req.requestId = req.get('x-request-id') || `req_${randomUUID()}`;
     res.set('x-request-id', req.requestId);
     next();
   });
+  app.use(express.json({ limit: '32kb' }));
   app.use('/api/v1/auth', createAuthRouter({ db, tokenService }));
 
   app.get('/health', async (req, res) => {
@@ -44,10 +44,19 @@ function createApp({ db = pool, tokenService } = {}) {
   });
 
   app.use((error, req, res, next) => {
+    if (res.headersSent) {
+      return next(error);
+    }
+
+    const isMalformedJson =
+      error instanceof SyntaxError && error.type === 'entity.parse.failed';
+    const isPayloadTooLarge = error.type === 'entity.too.large';
     const status = Number.isInteger(error.status)
       ? error.status
-      : error instanceof SyntaxError && error.status === 400
+      : isMalformedJson
         ? 400
+        : isPayloadTooLarge
+          ? 413
       : error.code === 'EMAIL_ALREADY_EXISTS'
         ? 409
         : error.code === 'FORBIDDEN'
@@ -58,8 +67,22 @@ function createApp({ db = pool, tokenService } = {}) {
               error.code === 'AUTH_ACCOUNT_INACTIVE'
             ? 401
             : 500;
-    const code = error.code || (status === 400 ? 'INVALID_REQUEST' : 'INTERNAL_ERROR');
-    const message = status >= 500 ? 'Đã xảy ra lỗi máy chủ.' : error.message;
+    const code = isMalformedJson
+      ? 'INVALID_JSON'
+      : isPayloadTooLarge
+        ? 'PAYLOAD_TOO_LARGE'
+        : error.code || (status === 400 ? 'INVALID_REQUEST' : 'INTERNAL_ERROR');
+    const message = isMalformedJson
+      ? 'Nội dung JSON không hợp lệ.'
+      : isPayloadTooLarge
+        ? 'Kích thước payload vượt quá giới hạn cho phép.'
+        : error.code === 'TOKEN_EXPIRED'
+          ? 'Token đã hết hạn.'
+          : error.code === 'INVALID_TOKEN'
+            ? 'Token không hợp lệ.'
+        : status >= 500
+          ? 'Đã xảy ra lỗi máy chủ.'
+          : error.message;
     res.status(status).json({ code, message, requestId: req.requestId });
   });
 
