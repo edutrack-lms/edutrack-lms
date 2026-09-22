@@ -6,6 +6,20 @@ function createServiceError(code, message) {
   return error;
 }
 
+// MỚI THÊM — Role/status contract, đúng nguyên văn đã chốt với Quân.
+const VALID_ROLES = ['student', 'instructor', 'admin'];
+const VALID_STATUSES = ['active', 'suspended'];
+
+// MỚI THÊM — chuẩn hóa email: trim + lowercase, đúng contract.
+// Dùng hàm này ở MỌI nơi trước khi validate/so sánh/lưu email, để
+// "A@X.com" và " a@x.com " luôn được coi là cùng một địa chỉ.
+function normalizeEmail(rawEmail) {
+  if (typeof rawEmail !== 'string') {
+    throw createServiceError('INVALID_EMAIL', 'Email không hợp lệ.');
+  }
+  return rawEmail.trim().toLowerCase();
+}
+
 // db là Pool hoặc Client của pg do bên gọi truyền vào.
 async function createStudent(db, input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
@@ -15,7 +29,7 @@ async function createStudent(db, input) {
     );
   }
 
-  const { name, email, password } = input;
+  const { name, password } = input;
 
   if (
     typeof name !== 'string' ||
@@ -28,12 +42,12 @@ async function createStudent(db, input) {
     );
   }
 
+  // SỬA: chuẩn hóa email TRƯỚC khi validate định dạng, để " A@X.com "
+  // không bị coi là hợp lệ theo cách khác với "a@x.com" đã lưu trong DB.
+  const email = normalizeEmail(input.email);
+
   // Kiểm tra định dạng cơ bản; API cần validate theo contract.
-  if (
-    typeof email !== 'string' ||
-    email.length > 255 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-  ) {
+  if (email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw createServiceError(
       'INVALID_EMAIL',
       'Email không hợp lệ.'
@@ -72,4 +86,66 @@ async function createStudent(db, input) {
   }
 }
 
-module.exports = { createStudent };
+// MỚI THÊM — Quân dùng hàm này ở bước login (cần password_hash để so sánh)
+// và ở middleware xác thực (tìm lại user theo id trong token).
+// Trả về null nếu không tìm thấy, KHÔNG ném lỗi cho trường hợp này —
+// "không tìm thấy" là kết quả hợp lệ, không phải lỗi hệ thống.
+async function findUserByEmail(db, rawEmail) {
+  const email = normalizeEmail(rawEmail);
+
+  try {
+    const result = await db.query(
+      `SELECT id, name, email, password_hash, role, status
+       FROM users
+       WHERE email = $1`,
+      [email]
+    );
+
+    return result.rows[0] ?? null;
+  } catch (error) {
+    throw createServiceError(
+      'USER_LOOKUP_FAILED',
+      'Không thể tra cứu tài khoản theo email.'
+    );
+  }
+}
+
+// MỚI THÊM — lookup theo id, dùng trong middleware xác thực JWT
+// (payload.sub -> tìm lại user hiện tại để kiểm tra status còn active không).
+async function findUserById(db, userId) {
+  if (typeof userId !== 'string' || userId.trim().length === 0) {
+    throw createServiceError('INVALID_INPUT', 'userId không hợp lệ.');
+  }
+
+  try {
+    const result = await db.query(
+      `SELECT id, name, email, password_hash, role, status
+       FROM users
+       WHERE id = $1`,
+      [userId]
+    );
+
+    return result.rows[0] ?? null;
+  } catch (error) {
+    throw createServiceError(
+      'USER_LOOKUP_FAILED',
+      'Không thể tra cứu tài khoản theo id.'
+    );
+  }
+}
+
+// MỚI THÊM — Quân gọi hàm này ở bước login và ở middleware xác thực để
+// chặn user 'suspended' đăng nhập hoặc gọi API được bảo vệ.
+function isActiveUser(userRow) {
+  return !!userRow && userRow.status === 'active';
+}
+
+module.exports = {
+  createStudent,
+  findUserByEmail,
+  findUserById,
+  normalizeEmail,
+  isActiveUser,
+  VALID_ROLES,
+  VALID_STATUSES
+};
