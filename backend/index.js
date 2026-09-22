@@ -1,8 +1,10 @@
 const express = require('express');
 const { Pool } = require('pg');
+const { randomUUID } = require('node:crypto');
 require('dotenv').config();
+const { createTokenService } = require('./services/token.service');
+const { createAuthRouter } = require('./routes/auth.routes');
 
-const app = express();
 const port = process.env.PORT || 3000;
 
 // Khởi tạo kết nối database từ biến môi trường
@@ -10,16 +12,92 @@ const pool = new Pool({
   connectionString: process.env.DATABASE_URL
 });
 
-// Endpoint kiểm tra sức khỏe hệ thống và kết nối DB
-app.get('/health', async (req, res) => {
-  try {
-    await pool.query('SELECT 1');
-    res.status(200).json({ status: "OK", message: "Database connected" });
-  } catch (error) {
-    res.status(500).json({ status: "ERROR", error: error.message });
-  }
-});
+function createApp({ db = pool, tokenService } = {}) {
+  const app = express();
 
-app.listen(port, () => {
-  console.log(`Server running on port ${port}`);
-});
+  app.use((req, res, next) => {
+    req.requestId = req.get('x-request-id') || `req_${randomUUID()}`;
+    res.set('x-request-id', req.requestId);
+    next();
+  });
+  app.use(express.json({ limit: '32kb' }));
+  app.use('/api/v1/auth', createAuthRouter({ db, tokenService }));
+
+  app.get('/health', async (req, res) => {
+    try {
+      await db.query('SELECT 1');
+      res.status(200).json({ status: 'OK', message: 'Database connected' });
+    } catch (error) {
+      res.status(500).json({
+        code: 'HEALTHCHECK_FAILED',
+        message: 'Database unavailable.',
+        requestId: req.requestId
+      });
+    }
+  });
+
+  app.use((req, res, next) => {
+    const error = new Error('Không tìm thấy tài nguyên.');
+    error.code = 'NOT_FOUND';
+    error.status = 404;
+    next(error);
+  });
+
+  app.use((error, req, res, next) => {
+    if (res.headersSent) {
+      return next(error);
+    }
+
+    const isMalformedJson =
+      error instanceof SyntaxError && error.type === 'entity.parse.failed';
+    const isPayloadTooLarge = error.type === 'entity.too.large';
+    const status = Number.isInteger(error.status)
+      ? error.status
+      : isMalformedJson
+        ? 400
+        : isPayloadTooLarge
+          ? 413
+      : error.code === 'EMAIL_ALREADY_EXISTS'
+        ? 409
+        : error.code === 'FORBIDDEN'
+          ? 403
+          : error.code === 'AUTH_REQUIRED' ||
+              error.code === 'INVALID_TOKEN' ||
+              error.code === 'TOKEN_EXPIRED' ||
+              error.code === 'AUTH_ACCOUNT_INACTIVE'
+            ? 401
+            : 500;
+    const code = isMalformedJson
+      ? 'INVALID_JSON'
+      : isPayloadTooLarge
+        ? 'PAYLOAD_TOO_LARGE'
+        : error.code || (status === 400 ? 'INVALID_REQUEST' : 'INTERNAL_ERROR');
+    const message = isMalformedJson
+      ? 'Nội dung JSON không hợp lệ.'
+      : isPayloadTooLarge
+        ? 'Kích thước payload vượt quá giới hạn cho phép.'
+        : error.code === 'TOKEN_EXPIRED'
+          ? 'Token đã hết hạn.'
+          : error.code === 'INVALID_TOKEN'
+            ? 'Token không hợp lệ.'
+        : status >= 500
+          ? 'Đã xảy ra lỗi máy chủ.'
+          : error.message;
+    res.status(status).json({ code, message, requestId: req.requestId });
+  });
+
+  return app;
+}
+
+if (require.main === module) {
+  const tokenService = createTokenService({
+    accessSecret: process.env.JWT_ACCESS_SECRET,
+    refreshSecret: process.env.JWT_REFRESH_SECRET
+  });
+  const app = createApp({ tokenService });
+  app.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+  });
+}
+
+module.exports = { createApp, pool };

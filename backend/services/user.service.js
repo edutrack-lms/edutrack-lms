@@ -1,4 +1,4 @@
-const { hashPassword } = require('./password.service');
+const { hashPassword, verifyPassword } = require('./password.service');
 
 function createServiceError(code, message) {
   const error = new Error(message);
@@ -138,14 +138,40 @@ async function findUserById(db, userId) {
 // chặn user 'suspended' đăng nhập hoặc gọi API được bảo vệ.
 function isActiveUser(userRow) {
   return !!userRow && userRow.status === 'active';
+async function findUserByEmail(db, email) {
+  const result = await db.query(
+    `SELECT id, name, email, role, status, password_hash
+     FROM users
+     WHERE email = $1`,
+    [email]
+  );
+  return result.rows[0] || null;
+}
+
+async function findUserById(db, id) {
+  const result = await db.query(
+    `SELECT id, name, email, role, status
+     FROM users
+     WHERE id = $1`,
+    [id]
+  );
+  return result.rows[0] || null;
+}
+
+async function verifyUserPassword(user, password) {
+  return verifyPassword(password, user && user.password_hash);
 }
 
 module.exports = {
   createStudent,
   findUserByEmail,
   findUserById,
+<<<<<<< HEAD
   normalizeEmail,
   isActiveUser,
   VALID_ROLES,
   VALID_STATUSES
+=======
+  verifyUserPassword
+>>>>>>> origin/minhquan006-complete-backend-auth-api
 };
