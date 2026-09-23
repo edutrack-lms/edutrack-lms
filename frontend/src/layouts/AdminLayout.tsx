@@ -1,0 +1,24 @@
+import { Outlet } from "react-router-dom"
+import { useAuthStore } from "@/store/authStore"
+import { useAuthActions } from "@/hooks/useAuthActions"
+import { Button } from "@/components/ui/button"
+
+export function AdminLayout() {
+  const { user } = useAuthStore()
+  const { handleLogout } = useAuthActions()
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      <header className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white shadow-md">
+        <div className="text-xl font-bold">EduTrack (Admin Portal)</div>
+        <div className="flex items-center gap-4">
+          <span>Quản trị viên: {user?.name}</span>
+          <Button variant="secondary" size="sm" onClick={handleLogout}>Đăng xuất</Button>
+        </div>
+      </header>
+      <main className="flex-1 p-6 bg-gray-50">
+        <Outlet />
+      </main>
+    </div>
+  )
+}

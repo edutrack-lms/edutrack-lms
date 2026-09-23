@@ -27,6 +27,8 @@ components:
           type: string
           examples: 
             - AUTH_INVALID_CREDENTIALS
+            - INVALID_JSON
+            - PAYLOAD_TOO_LARGE
         message:
           type: string
           examples: 
@@ -65,21 +67,25 @@ components:
       properties:
         id:
           type: string
-          examples: 
+          examples:
             - usr_001
         email:
           type: string
           format: email
-          examples: 
+          examples:
             - student@example.com
         name:
           type: string
-          examples: 
+          examples:
             - Nguyễn Minh Quân
         role:
           type: string
-          examples: 
-            - STUDENT
+          enum:
+            - student
+            - instructor
+            - admin
+          examples:
+            - student
 
     RegisterResponse:
       type: object
@@ -98,13 +104,13 @@ components:
       properties:
         accessToken:
           type: string
-          description: JWT access token
-          examples: 
+          description: JWT access token, thời hạn tối đa 15 phút.
+          examples:
             - eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.access-token
         refreshToken:
           type: string
-          description: JWT refresh token
-          examples: 
+          description: JWT refresh token, thời hạn tối đa 7 ngày.
+          examples:
             - eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.refresh-token
         user:
           $ref: '#/components/schemas/User'
@@ -198,6 +204,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '413':
+          description: Payload vượt quá 32 KiB
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
   /auth/login:
     post:
@@ -226,6 +238,18 @@ paths:
                 $ref: '#/components/schemas/Error'
         '401':
           description: Sai email hoặc mật khẩu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Tài khoản bị tạm ngưng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Payload vượt quá 32 KiB
           content:
             application/json:
               schema:

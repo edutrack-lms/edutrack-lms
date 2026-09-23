@@ -7,7 +7,7 @@ on:
 jobs:
   test-and-build:
     runs-on: ubuntu-latest
-    
+
     services:
       postgres:
         image: postgres:14-alpine
@@ -36,12 +36,15 @@ jobs:
         working-directory: backend
         run: npm install
 
+      - name: Apply database migrations
+        run: PGPASSWORD=postgres psql -h localhost -p 5432 -U postgres -d edutrack_lms -f migrations/001_init_schema.sql
+
       - name: Run Integration Tests (Sprint 2)
         working-directory: backend
         run: npm test
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/edutrack_lms
           PGPASSWORD: postgres
-          
+
       - name: Build Application Placeholder
         run: echo "Build successful!"
