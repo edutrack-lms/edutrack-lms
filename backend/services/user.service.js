@@ -121,10 +121,12 @@ async function findUserById(db, userId) {
   }
 }
 
+// Giữ hàm của M2 để API đăng nhập kiểm tra mật khẩu.
 async function verifyUserPassword(user, password) {
   return verifyPassword(password, user && user.password_hash);
 }
 
+// Dùng khi đăng nhập và xác thực để kiểm tra trạng thái tài khoản.
 function isActiveUser(userRow) {
   return !!userRow && userRow.status === 'active';
 }
