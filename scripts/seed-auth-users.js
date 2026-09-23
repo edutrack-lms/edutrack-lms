@@ -8,12 +8,13 @@
  * Chạy từ thư mục gốc repo: node scripts/seed-auth-users.js
  */
 require('dotenv').config();
+
 const { pool } = require('../backend/config/db');
 const { hashPassword } = require('../backend/services/password.service');
 const { createStudent } = require('../backend/services/user.service');
 
-// Mật khẩu seed LUÔN ưu tiên lấy từ biến môi trường SEED_TEST_PASSWORD.
-// Nếu không có, dùng giá trị mặc định rõ ràng chỉ-dành-cho-local, kèm cảnh báo.
+// Ưu tiên lấy mật khẩu seed từ biến môi trường.
+// Giá trị mặc định chỉ dành cho local/test, không in mật khẩu ra log.
 const SEED_PASSWORD = process.env.SEED_TEST_PASSWORD || 'LocalTest123!';
 
 if (!process.env.SEED_TEST_PASSWORD) {
@@ -30,6 +31,7 @@ async function seedStudent() {
       email: 'seed.student@edutrack.local',
       password: SEED_PASSWORD
     });
+
     console.log(`[seed] Đã tạo student: ${user.email}`);
   } catch (error) {
     if (error.code === 'EMAIL_ALREADY_EXISTS') {
@@ -40,16 +42,30 @@ async function seedStudent() {
   }
 }
 
-// createStudent() chỉ tạo role='student' — instructor/admin/suspended cần
-// insert trực tiếp (đăng ký công khai không được tạo các role này,
-// chỉ Admin mới cấp được theo FR-03 của SRS).
+// createStudent() chỉ tạo role='student'.
+// Các tài khoản test khác được tạo trực tiếp bằng script này.
 async function seedNonStudentRoles() {
   const passwordHash = await hashPassword(SEED_PASSWORD);
 
   const users = [
-    { name: 'Seed Instructor', email: 'seed.instructor@edutrack.local', role: 'instructor', status: 'active' },
-    { name: 'Seed Admin', email: 'seed.admin@edutrack.local', role: 'admin', status: 'active' },
-    { name: 'Seed Suspended', email: 'seed.suspended@edutrack.local', role: 'student', status: 'suspended' }
+    {
+      name: 'Seed Instructor',
+      email: 'seed.instructor@edutrack.local',
+      role: 'instructor',
+      status: 'active'
+    },
+    {
+      name: 'Seed Admin',
+      email: 'seed.admin@edutrack.local',
+      role: 'admin',
+      status: 'active'
+    },
+    {
+      name: 'Seed Suspended',
+      email: 'seed.suspended@edutrack.local',
+      role: 'student',
+      status: 'suspended'
+    }
   ];
 
   for (const user of users) {
@@ -60,19 +76,31 @@ async function seedNonStudentRoles() {
        RETURNING id`,
       [user.name, user.email, passwordHash, user.role, user.status]
     );
-    const outcome = result.rowCount > 0 ? 'đã tạo mới' : 'đã tồn tại từ trước (bỏ qua)';
-    console.log(`[seed] ${user.email} (${user.role}/${user.status}) — ${outcome}`);
+
+    const outcome = result.rowCount > 0
+      ? 'đã tạo mới'
+      : 'đã tồn tại từ trước (bỏ qua)';
+
+    console.log(
+      `[seed] ${user.email} (${user.role}/${user.status}) — ${outcome}`
+    );
   }
 }
 
 async function seed() {
-  await seedStudent();
-  await seedNonStudentRoles();
-  console.log(`[seed] Xong. Mật khẩu chung cho các tài khoản test: ${SEED_PASSWORD}`);
-  await pool.end();
+  try {
+    await seedStudent();
+    await seedNonStudentRoles();
+
+    console.log('[seed] Đã seed xong các tài khoản test.');
+  } finally {
+    // Đóng kết nối cả khi thành công hoặc xảy ra lỗi.
+    await pool.end();
+  }
 }
 
-seed().catch((err) => {
-  console.error('[seed] Lỗi khi seed dữ liệu test:', err.message);
+seed().catch(() => {
+  // Không ghi chi tiết lỗi có thể chứa dữ liệu nhạy cảm.
+  console.error('[seed] Không thể hoàn tất seed dữ liệu test.');
   process.exitCode = 1;
 });
