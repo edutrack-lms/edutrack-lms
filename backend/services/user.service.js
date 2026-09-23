@@ -6,18 +6,6 @@ function createServiceError(code, message) {
   return error;
 }
 
-const VALID_ROLES = ['student', 'instructor', 'admin'];
-const VALID_STATUSES = ['active', 'suspended'];
-
-// Chuẩn hóa email trước khi validate, so sánh hoặc lưu vào database.
-function normalizeEmail(rawEmail) {
-  if (typeof rawEmail !== 'string') {
-    throw createServiceError('INVALID_EMAIL', 'Email không hợp lệ.');
-  }
-
-  return rawEmail.trim().toLowerCase();
-}
-
 // db là Pool hoặc Client của pg do bên gọi truyền vào.
 async function createStudent(db, input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
@@ -27,7 +15,7 @@ async function createStudent(db, input) {
     );
   }
 
-  const { name, password } = input;
+  const { name, email, password } = input;
 
   if (
     typeof name !== 'string' ||
@@ -40,10 +28,12 @@ async function createStudent(db, input) {
     );
   }
 
-  const email = normalizeEmail(input.email);
-
   // Kiểm tra định dạng cơ bản; API cần validate theo contract.
-  if (email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (
+    typeof email !== 'string' ||
+    email.length > 255 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  ) {
     throw createServiceError(
       'INVALID_EMAIL',
       'Email không hợp lệ.'
@@ -82,65 +72,4 @@ async function createStudent(db, input) {
   }
 }
 
-// Tra cứu theo email để đăng nhập.
-// Cần password_hash để so khớp mật khẩu; không trả trực tiếp ra API.
-// Trả về null nếu không tìm thấy người dùng.
-async function findUserByEmail(db, rawEmail) {
-  const email = normalizeEmail(rawEmail);
-
-  try {
-    const result = await db.query(
-      `SELECT id, name, email, password_hash, role, status
-       FROM users
-       WHERE email = $1`,
-      [email]
-    );
-
-    return result.rows[0] ?? null;
-  } catch (error) {
-    throw createServiceError(
-      'USER_LOOKUP_FAILED',
-      'Không thể tra cứu tài khoản theo email.'
-    );
-  }
-}
-
-// Tra cứu theo id để middleware xác thực kiểm tra người dùng hiện tại.
-// Chỉ lấy thông tin cần thiết, không lấy password_hash.
-// Trả về null nếu không tìm thấy người dùng.
-async function findUserById(db, userId) {
-  if (typeof userId !== 'string' || userId.trim().length === 0) {
-    throw createServiceError('INVALID_INPUT', 'userId không hợp lệ.');
-  }
-
-  try {
-    const result = await db.query(
-      `SELECT id, name, email, role, status
-       FROM users
-       WHERE id = $1`,
-      [userId]
-    );
-
-    return result.rows[0] ?? null;
-  } catch (error) {
-    throw createServiceError(
-      'USER_LOOKUP_FAILED',
-      'Không thể tra cứu tài khoản theo id.'
-    );
-  }
-}
-
-// Dùng khi đăng nhập và xác thực để kiểm tra trạng thái tài khoản.
-function isActiveUser(userRow) {
-  return !!userRow && userRow.status === 'active';
-}
-
-module.exports = {
-  createStudent,
-  findUserByEmail,
-  findUserById,
-  normalizeEmail,
-  isActiveUser,
-  VALID_ROLES,
-  VALID_STATUSES
-};
+module.exports = { createStudent };
