@@ -1,4 +1,4 @@
-const { hashPassword } = require('./password.service');
+const { hashPassword, verifyPassword } = require('./password.service');
 
 function createServiceError(code, message) {
   const error = new Error(message);
@@ -42,12 +42,8 @@ async function createStudent(db, input) {
 
   const email = normalizeEmail(input.email);
 
-  // Kiểm tra định dạng cơ bản; API cần validate theo contract.
   if (email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    throw createServiceError(
-      'INVALID_EMAIL',
-      'Email không hợp lệ.'
-    );
+    throw createServiceError('INVALID_EMAIL', 'Email không hợp lệ.');
   }
 
   const passwordHash = await hashPassword(password);
@@ -74,7 +70,6 @@ async function createStudent(db, input) {
       throw error;
     }
 
-    // Không chuyển tiếp chi tiết lỗi DB có thể chứa dữ liệu nhạy cảm.
     throw createServiceError(
       'USER_CREATE_FAILED',
       'Không thể tạo tài khoản.'
@@ -82,9 +77,7 @@ async function createStudent(db, input) {
   }
 }
 
-// Tra cứu theo email để đăng nhập.
-// Cần password_hash để so khớp mật khẩu; không trả trực tiếp ra API.
-// Trả về null nếu không tìm thấy người dùng.
+// Tra cứu theo email để đăng nhập; password_hash chỉ dùng nội bộ để xác thực.
 async function findUserByEmail(db, rawEmail) {
   const email = normalizeEmail(rawEmail);
 
@@ -106,8 +99,6 @@ async function findUserByEmail(db, rawEmail) {
 }
 
 // Tra cứu theo id để middleware xác thực kiểm tra người dùng hiện tại.
-// Chỉ lấy thông tin cần thiết, không lấy password_hash.
-// Trả về null nếu không tìm thấy người dùng.
 async function findUserById(db, userId) {
   if (typeof userId !== 'string' || userId.trim().length === 0) {
     throw createServiceError('INVALID_INPUT', 'userId không hợp lệ.');
@@ -130,6 +121,11 @@ async function findUserById(db, userId) {
   }
 }
 
+// Giữ hàm của M2 để API đăng nhập kiểm tra mật khẩu.
+async function verifyUserPassword(user, password) {
+  return verifyPassword(password, user && user.password_hash);
+}
+
 // Dùng khi đăng nhập và xác thực để kiểm tra trạng thái tài khoản.
 function isActiveUser(userRow) {
   return !!userRow && userRow.status === 'active';
@@ -139,6 +135,7 @@ module.exports = {
   createStudent,
   findUserByEmail,
   findUserById,
+  verifyUserPassword,
   normalizeEmail,
   isActiveUser,
   VALID_ROLES,
