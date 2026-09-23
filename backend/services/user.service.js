@@ -6,17 +6,15 @@ function createServiceError(code, message) {
   return error;
 }
 
-// MỚI THÊM — Role/status contract, đúng nguyên văn đã chốt với Quân.
 const VALID_ROLES = ['student', 'instructor', 'admin'];
 const VALID_STATUSES = ['active', 'suspended'];
 
-// MỚI THÊM — chuẩn hóa email: trim + lowercase, đúng contract.
-// Dùng hàm này ở MỌI nơi trước khi validate/so sánh/lưu email, để
-// "A@X.com" và " a@x.com " luôn được coi là cùng một địa chỉ.
+// Chuẩn hóa email trước khi validate, so sánh hoặc lưu vào database.
 function normalizeEmail(rawEmail) {
   if (typeof rawEmail !== 'string') {
     throw createServiceError('INVALID_EMAIL', 'Email không hợp lệ.');
   }
+
   return rawEmail.trim().toLowerCase();
 }
 
@@ -42,8 +40,6 @@ async function createStudent(db, input) {
     );
   }
 
-  // SỬA: chuẩn hóa email TRƯỚC khi validate định dạng, để " A@X.com "
-  // không bị coi là hợp lệ theo cách khác với "a@x.com" đã lưu trong DB.
   const email = normalizeEmail(input.email);
 
   // Kiểm tra định dạng cơ bản; API cần validate theo contract.
@@ -86,10 +82,9 @@ async function createStudent(db, input) {
   }
 }
 
-// MỚI THÊM — Quân dùng hàm này ở bước login (cần password_hash để so sánh)
-// và ở middleware xác thực (tìm lại user theo id trong token).
-// Trả về null nếu không tìm thấy, KHÔNG ném lỗi cho trường hợp này —
-// "không tìm thấy" là kết quả hợp lệ, không phải lỗi hệ thống.
+// Tra cứu theo email để đăng nhập.
+// Cần password_hash để so khớp mật khẩu; không trả trực tiếp ra API.
+// Trả về null nếu không tìm thấy người dùng.
 async function findUserByEmail(db, rawEmail) {
   const email = normalizeEmail(rawEmail);
 
@@ -110,8 +105,9 @@ async function findUserByEmail(db, rawEmail) {
   }
 }
 
-// MỚI THÊM — lookup theo id, dùng trong middleware xác thực JWT
-// (payload.sub -> tìm lại user hiện tại để kiểm tra status còn active không).
+// Tra cứu theo id để middleware xác thực kiểm tra người dùng hiện tại.
+// Chỉ lấy thông tin cần thiết, không lấy password_hash.
+// Trả về null nếu không tìm thấy người dùng.
 async function findUserById(db, userId) {
   if (typeof userId !== 'string' || userId.trim().length === 0) {
     throw createServiceError('INVALID_INPUT', 'userId không hợp lệ.');
@@ -119,7 +115,7 @@ async function findUserById(db, userId) {
 
   try {
     const result = await db.query(
-      `SELECT id, name, email, password_hash, role, status
+      `SELECT id, name, email, role, status
        FROM users
        WHERE id = $1`,
       [userId]
@@ -134,8 +130,7 @@ async function findUserById(db, userId) {
   }
 }
 
-// MỚI THÊM — Quân gọi hàm này ở bước login và ở middleware xác thực để
-// chặn user 'suspended' đăng nhập hoặc gọi API được bảo vệ.
+// Dùng khi đăng nhập và xác thực để kiểm tra trạng thái tài khoản.
 function isActiveUser(userRow) {
   return !!userRow && userRow.status === 'active';
 }
