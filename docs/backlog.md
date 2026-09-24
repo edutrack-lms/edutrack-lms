@@ -12,7 +12,7 @@
 | Sprint | Trọng tâm | Số lượng Issue | Trạng thái chi tiết |
 |:---:|---|:---:|---|
 | **Sprint 1** | Khởi động, SRS, Kiến trúc nền tảng | 5 | Đã hoàn thiện Gherkin AC |
-| **Sprint 2** | Auth / RBAC & Database nền tảng | 5 | Đã hoàn thiện Gherkin AC |
+| **Sprint 2** | Auth / RBAC & Database nền tảng | 5 | **Đã hoàn thành** — 23 Auth tests passed (Coverage 86.96%); 4 ownership tests pending ngoài phạm vi Sprint 2 (chờ Course/Submission API). Xem chi tiết tại `docs/sprint2-review.md`. |
 | **Sprint 3** | Quản lý khóa học & Enrollment | 8 | Tiêu đề + User Story tóm tắt |
 | **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | Tiêu đề + User Story tóm tắt |
 | **Sprint 5** | Quiz Engine & Chấm điểm tự động | 5 | Tiêu đề + User Story tóm tắt |
