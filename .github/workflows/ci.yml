@@ -30,21 +30,42 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '22'
 
-      - name: Install dependencies
+      - name: Install backend dependencies
         working-directory: backend
-        run: npm install
+        run: npm ci
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Wait for PostgreSQL
+        run: |
+          for attempt in {1..30}; do
+            pg_isready -h localhost -p 5432 -U postgres && exit 0
+            sleep 1
+          done
+          exit 1
 
       - name: Apply database migrations
-        run: PGPASSWORD=postgres psql -h localhost -p 5432 -U postgres -d edutrack_lms -f migrations/001_init_schema.sql
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -p 5432 -U postgres -d edutrack_lms -v ON_ERROR_STOP=1 -f migrations/001_init_schema.sql
+          psql -h localhost -p 5432 -U postgres -d edutrack_lms -v ON_ERROR_STOP=1 -f migrations/002_auth_hardening.sql
 
-      - name: Run Integration Tests (Sprint 2)
+      - name: Run backend tests and coverage
         working-directory: backend
-        run: npm test
+        run: npm run coverage
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/edutrack_lms
           PGPASSWORD: postgres
 
-      - name: Build Application Placeholder
-        run: echo "Build successful!"
+      - name: Lint frontend
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
