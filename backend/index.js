@@ -1,16 +1,11 @@
 const express = require('express');
-const { Pool } = require('pg');
 const { randomUUID } = require('node:crypto');
 require('dotenv').config();
+const { pool } = require('./config/db');
 const { createTokenService } = require('./services/token.service');
 const { createAuthRouter } = require('./routes/auth.routes');
 
 const port = process.env.PORT || 3000;
-
-// Khởi tạo kết nối database từ biến môi trường
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL
-});
 
 function createApp({ db = pool, tokenService } = {}) {
   const app = express();
