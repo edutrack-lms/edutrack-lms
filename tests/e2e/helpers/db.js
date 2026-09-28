@@ -34,30 +34,33 @@ export async function setUserStatus(client, email, status) {
 }
 
 // ============================================================================
-// BỔ SUNG Sprint 3 (QA-COURSE-01) — DRAFT, CHƯA đối chiếu migration thật.
-// Tên bảng/cột suy ra từ SRS mục 8.1 (Course/Module/Lesson/Enrollment) và
-// migrations/001_init_schema.sql (15 bảng gốc, theo mô tả trong handoff —
-// chưa tự xem file thật). Khi Tú merge DB-COURSE-01, ĐỐI CHIẾU LẠI toàn bộ
-// tên bảng/cột dưới đây trước khi dùng, không tin theo mặc định.
+// BỔ SUNG Sprint 3 (QA-COURSE-01) — CONFIRMED, đã đối chiếu trực tiếp
+// migrations/001_init_schema.sql (dòng 17, 42-143) trên nhánh main thật.
+// courses/modules/lessons/enrollments đã tồn tại từ Sprint 1, KHÔNG cần
+// migration mới cho 4 bảng này. Ngoại lệ đã biết: bảng `courses` hiện
+// KHÔNG có cột ảnh bìa dù FR-05 (SRS) yêu cầu — cần Quân/Linh xác nhận có
+// bổ sung migration cho cột này hay defer sang sprint sau.
 // ============================================================================
 
 export async function resetCourseTables(client) {
-  // ADAPT: thứ tự xoá giả định theo FK: enrollment -> lesson -> module ->
-  // course, để không vi phạm ràng buộc khóa ngoại. Xác nhận lại thứ tự thật
-  // theo migrations/001_init_schema.sql + DB-COURSE-01.
-  await client.query('DELETE FROM enrollments');   // ADAPT: tên bảng nếu khác
-  await client.query('DELETE FROM lessons');        // ADAPT: tên bảng nếu khác
-  await client.query('DELETE FROM modules');        // ADAPT: tên bảng nếu khác
-  await client.query('DELETE FROM courses');        // ADAPT: tên bảng nếu khác
+  // Thứ tự xoá theo FK thật: courses.instructor_id là RESTRICT (không xoá
+  // được course nếu còn ref), nhưng modules/lessons/enrollments đều CASCADE
+  // từ courses — xoá courses cuối cùng vẫn an toàn, giữ thứ tự tường minh
+  // enrollments -> lessons -> modules -> courses cho dễ đọc.
+  await client.query('DELETE FROM enrollments');
+  await client.query('DELETE FROM lessons');
+  await client.query('DELETE FROM modules');
+  await client.query('DELETE FROM courses');
 }
 
 export async function insertCourse(
   client,
-  { instructorId, title, description = '', category = 'general', status = 'DRAFT' }
+  { instructorId, title, description = '', category = 'general', status = 'draft' }
 ) {
-  // ADAPT: tên cột/bảng + tên value enum status ('DRAFT'/'PUBLISHED' theo
-  // SRS mục 8.1 — CHƯA xác nhận migration dùng chữ hoa hay chữ thường,
-  // khác với users.role/status vốn đã xác nhận là chữ thường).
+  // CONFIRMED theo migrations/001_init_schema.sql dòng 17, 42-50:
+  // course_status ENUM('draft', 'published') — chữ THƯỜNG (khác giả định
+  // 'DRAFT'/'PUBLISHED' trước đó, đã sửa). Cột: instructor_id, title,
+  // description, category, status, created_at.
   const { rows } = await client.query(
     `INSERT INTO courses (instructor_id, title, description, category, status)
      VALUES ($1, $2, $3, $4, $5)
@@ -68,7 +71,7 @@ export async function insertCourse(
 }
 
 export async function insertModule(client, { courseId, title, orderIndex = 0 }) {
-  // ADAPT: tên cột/bảng thật
+  // CONFIRMED theo migrations/001_init_schema.sql dòng 59-64.
   const { rows } = await client.query(
     `INSERT INTO modules (course_id, title, order_index)
      VALUES ($1, $2, $3)
@@ -82,7 +85,8 @@ export async function insertLesson(
   client,
   { moduleId, title, type = 'video', orderIndex = 0, required = true }
 ) {
-  // ADAPT: tên cột/bảng thật; type enum ('video'/'quiz' theo SRS mục 8.1)
+  // CONFIRMED theo migrations/001_init_schema.sql dòng 71-78;
+  // lesson_type ENUM('video', 'quiz') — chữ thường, khớp default bên dưới.
   const { rows } = await client.query(
     `INSERT INTO lessons (module_id, title, type, order_index, required)
      VALUES ($1, $2, $3, $4, $5)
@@ -93,8 +97,10 @@ export async function insertLesson(
 }
 
 export async function insertEnrollment(client, { studentId, courseId, status = 'active' }) {
-  // ADAPT: tên cột/bảng thật; UNIQUE(student_id, course_id) nên tồn tại ở DB
-  // theo BR chống duplicate enrollment — nếu có, insert trùng sẽ tự lỗi.
+  // CONFIRMED theo migrations/001_init_schema.sql dòng 132-140.
+  // enrollment_status ENUM('active','completed','dropped'); có sẵn
+  // CONSTRAINT uq_enrollment_student_course UNIQUE(student_id, course_id) —
+  // insert trùng (student_id, course_id) sẽ tự ném lỗi unique violation.
   const { rows } = await client.query(
     `INSERT INTO enrollments (student_id, course_id, status)
      VALUES ($1, $2, $3)

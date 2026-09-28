@@ -47,7 +47,7 @@ test.beforeEach(async () => {
   course = await insertCourse(db, {
     instructorId: instructor.id,
     title: 'Course enroll test',
-    status: 'PUBLISHED',
+    status: 'published',
   });
 });
 
