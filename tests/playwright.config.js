@@ -34,16 +34,18 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${PORT}`,
   },
   webServer: {
-  command: 'node index.js', 
-  cwd: '../backend',
-  port: Number(PORT),
-  reuseExistingServer: !process.env.CI,
-  timeout: 30_000,
-  env: {
+    command: 'node index.js',
+    cwd: '../backend',
+    port: Number(PORT),
+    reuseExistingServer: !process.env.CI,
+    timeout: 30_000,
+    env: {
+      ...process.env,
+      NODE_ENV: process.env.NODE_ENV || 'test',
       PORT: String(PORT),
-      DATABASE_URL: 'postgres://postgres:01256703840aa@127.0.0.1:5432/edutrack_test',
-      JWT_SECRET: 'day_la_khoa_access_token_sieu_bi_mat_dai_hon_32_ky_tu_123',
-      JWT_REFRESH_SECRET: 'con_day_la_khoa_refresh_token_hoan_toan_khac_biet_456',
+      DATABASE_URL: process.env.DATABASE_URL,
+      JWT_SECRET: process.env.JWT_SECRET,
+      JWT_REFRESH_SECRET: process.env.JWT_REFRESH_SECRET,
     },
-},
+  },
 });

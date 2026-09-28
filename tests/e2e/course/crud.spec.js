@@ -46,15 +46,14 @@ test.describe('Course CRUD (Instructor) — FR-05, FR-06', () => {
 
       const res = await request.post(COURSES_API, {
         headers: { Authorization: `Bearer ${token}` },
-        // TODO: tên field JSON thật — SRS mục 4.1.2 chỉ ghi "tên, mô tả, danh
-        // mục, ảnh bìa" bằng tiếng Việt, chưa có tên field trong OpenAPI.
         data: { title: 'Course mới', description: 'Mô tả course', category: 'general' },
       });
 
       expect(res.status()).toBe(201);
       const body = await res.json();
       expect(body).toMatchObject({ title: 'Course mới' });
-      // TODO: xác nhận tên field owner thật (instructorId? ownerId?)
+      // Đã chốt với Quân: field response dùng camelCase (instructorId)
+      expect(body.instructorId).toBeTruthy();
     }
   );
 
@@ -83,11 +82,25 @@ test.describe('Course CRUD (Instructor) — FR-05, FR-06', () => {
       });
       const course = await courseRes.json();
 
-      // TODO: endpoint tạo module/lesson KHÔNG có trong danh sách SRS mục
-      // 12.1 (chỉ liệt kê /courses, /courses/{id}, /courses/{id}/enroll,
-      // /lessons/{id}, ...) — cần Quân xác nhận path thật khi merge
-      // BE-COURSE-01, ví dụ giả định: POST /api/v1/courses/{courseId}/modules
-      void course;
+      // Đã chốt với Quân (contract mục 5):
+      // - Tạo module: POST /api/v1/courses/{courseId}/modules
+      // - Tạo lesson: POST /api/v1/modules/{moduleId}/lessons
+      // Response dùng camelCase: orderIndex
+      const modRes = await request.post(`${COURSES_API}/${course.id}/modules`, {
+        headers: { Authorization: `Bearer ${token}` },
+        data: { title: 'Module 1', orderIndex: 1 },
+      });
+      expect(modRes.status()).toBe(201);
+      const mod = await modRes.json();
+      expect(mod.orderIndex).toBe(1);
+
+      const lessonRes = await request.post(`/api/v1/modules/${mod.id}/lessons`, {
+        headers: { Authorization: `Bearer ${token}` },
+        data: { title: 'Lesson 1', orderIndex: 1, content: 'Nội dung bài học' },
+      });
+      expect(lessonRes.status()).toBe(201);
+      const lesson = await lessonRes.json();
+      expect(lesson.orderIndex).toBe(1);
     }
   );
 
