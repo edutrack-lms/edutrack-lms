@@ -1,0 +1,9 @@
+BEGIN;
+
+ALTER TABLE lessons
+  ADD COLUMN IF NOT EXISTS content_url TEXT;
+
+ALTER TABLE lessons
+  ADD COLUMN IF NOT EXISTS content TEXT;
+
+COMMIT;
