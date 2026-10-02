@@ -215,6 +215,16 @@ components:
         limit: {type: integer, minimum: 1, maximum: 100}
         total: {type: integer, minimum: 0}
 
+    Enrollment:
+      type: object
+      required: [id, studentId, courseId, status, enrolledAt]
+      properties:
+        id: {type: string, format: uuid}
+        studentId: {type: string, format: uuid}
+        courseId: {type: string, format: uuid}
+        status: {type: string, enum: [active, completed, dropped]}
+        enrolledAt: {type: string, format: date-time}
+
 paths:
   /auth/register:
     post:
@@ -488,17 +498,41 @@ paths:
       summary: Đăng ký khóa học
       tags:
         - Enrollment
+      security: [{bearerAuth: []}]
       parameters:
         - name: courseId
           in: path
           required: true
           schema:
             type: string
+            format: uuid
       responses:
         '201':
           description: Đăng ký khóa học thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enrollment'
         '401':
           description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Chỉ student được đăng ký khóa học
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Khóa học không tồn tại hoặc chưa được xuất bản
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Student đã đăng ký khóa học
           content:
             application/json:
               schema:

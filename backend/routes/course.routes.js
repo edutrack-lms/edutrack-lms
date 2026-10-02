@@ -51,6 +51,16 @@ function createCourseRouter({ db, tokenService }) {
     catch (error) { next(error); }
   });
 
+  router.post('/:courseId/enroll', authenticate, async (req, res, next) => {
+    try {
+      if (req.auth.user.role !== 'student') {
+        throw course.serviceError('FORBIDDEN', 'Bạn không có quyền thực hiện thao tác này.', 403);
+      }
+      const enrollment = await course.enrollCourse(db, req.params.courseId, req.auth.user.id);
+      res.status(201).json(enrollment);
+    } catch (error) { next(error); }
+  });
+
   router.patch('/:courseId', authenticate, requireAuthor, async (req, res, next) => {
     try {
       const row = await course.findCourse(db, req.params.courseId);
