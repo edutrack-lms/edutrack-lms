@@ -158,19 +158,62 @@ components:
 
     Course:
       type: object
+      required: [id, instructorId, title, status]
       properties:
         id:
           type: string
-          examples: 
-            - course_001
+          format: uuid
+        instructorId:
+          type: string
+          format: uuid
         title:
           type: string
-          examples: 
-            - Nhập môn Lập trình
+        description:
+          type: [string, 'null']
+        category:
+          type: [string, 'null']
         status:
           type: string
-          examples: 
-            - PUBLISHED
+          enum: [draft, published]
+        modules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Module'
+
+    Module:
+      type: object
+      required: [id, courseId, title, orderIndex]
+      properties:
+        id: {type: string, format: uuid}
+        courseId: {type: string, format: uuid}
+        title: {type: string}
+        orderIndex: {type: integer, minimum: 0}
+        lessons:
+          type: array
+          items:
+            $ref: '#/components/schemas/Lesson'
+
+    Lesson:
+      type: object
+      required: [id, moduleId, title, type, orderIndex, required]
+      properties:
+        id: {type: string, format: uuid}
+        moduleId: {type: string, format: uuid}
+        title: {type: string}
+        type: {type: string, enum: [video, quiz]}
+        orderIndex: {type: integer, minimum: 0}
+        required: {type: boolean}
+        content: {type: [string, 'null'], description: Chỉ trả cho owner/admin}
+        contentUrl: {type: [string, 'null'], format: uri, description: Chỉ trả cho owner/admin}
+
+    CoursePage:
+      type: object
+      required: [items, page, limit, total]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Course'}}
+        page: {type: integer, minimum: 1}
+        limit: {type: integer, minimum: 1, maximum: 100}
+        total: {type: integer, minimum: 0}
 
 paths:
   /auth/register:
@@ -279,26 +322,55 @@ paths:
 
   /courses:
     get:
-      summary: Lấy danh sách khóa học
+      summary: Lấy danh mục khóa học đã xuất bản
       tags:
         - Course
+      parameters:
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 10}}
+        - {name: category, in: query, schema: {type: string}}
       responses:
         '200':
-          description: Lấy danh sách khóa học thành công
+          description: Chỉ status published
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CoursePage'}
+        '400':
+          description: Tham số phân trang không hợp lệ
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
 
     post:
       summary: Tạo khóa học mới
       tags:
         - Course
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title: {type: string, maxLength: 255}
+                description: {type: string}
+                category: {type: string, maxLength: 100}
+                status: {type: string, enum: [draft, published], default: draft}
       responses:
         '201':
           description: Tạo khóa học thành công
+          content: {application/json: {schema: {$ref: '#/components/schemas/Course'}}}
+        '401': {description: Thiếu hoặc sai token, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '403': {description: Không đủ role, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
 
   /courses/{courseId}:
     get:
-      summary: Lấy chi tiết khóa học
+      summary: Lấy metadata khóa học
       tags:
         - Course
+      security:
+        - bearerAuth: []
+        - {}
       parameters:
         - name: courseId
           in: path
@@ -307,13 +379,109 @@ paths:
             type: string
       responses:
         '200':
-          description: Lấy chi tiết khóa học thành công
+          description: Published public; draft chỉ owner/admin; lesson content chỉ owner/admin
         '404':
           description: Không tìm thấy khóa học
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '401': {description: Token sai hoặc hết hạn, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    patch:
+      summary: Cập nhật khóa học
+      tags: [Course]
+      security: [{bearerAuth: []}]
+      parameters: [{name: courseId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: {type: string}
+                description: {type: string}
+                category: {type: string}
+                status: {type: string, enum: [draft, published]}
+      responses:
+        '200': {description: Cập nhật thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Course'}}}}
+        '400': {description: UUID hoặc dữ liệu không hợp lệ, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '401': {description: Chưa xác thực, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '403': {description: Không phải owner/admin, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '404': {description: Không tìm thấy, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    delete:
+      summary: Xóa khóa học
+      tags: [Course]
+      security: [{bearerAuth: []}]
+      parameters: [{name: courseId, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses:
+        '204': {description: Xóa thành công}
+        '401': {description: Chưa xác thực, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '403': {description: Không phải owner/admin, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+
+  /courses/{courseId}/modules:
+    post:
+      summary: Tạo module
+      tags: [Module]
+      security: [{bearerAuth: []}]
+      parameters: [{name: courseId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [title, orderIndex], properties: {title: {type: string}, orderIndex: {type: integer, minimum: 0}}}
+      responses:
+        '201': {description: Tạo thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Module'}}}}
+        '401': {description: Chưa xác thực, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '403': {description: Không phải owner/admin, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+
+  /courses/modules/{moduleId}:
+    patch:
+      summary: Cập nhật module
+      tags: [Module]
+      security: [{bearerAuth: []}]
+      parameters: [{name: moduleId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody: {required: true, content: {application/json: {schema: {type: object, properties: {title: {type: string}, orderIndex: {type: integer, minimum: 0}}}}}}
+      responses:
+        '200': {description: Cập nhật thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Module'}}}}
+    delete:
+      summary: Xóa module
+      tags: [Module]
+      security: [{bearerAuth: []}]
+      parameters: [{name: moduleId, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses:
+        '204': {description: Xóa thành công}
+
+  /courses/modules/{moduleId}/lessons:
+    post:
+      summary: Tạo lesson
+      tags: [Lesson]
+      security: [{bearerAuth: []}]
+      parameters: [{name: moduleId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [title, type, orderIndex], properties: {title: {type: string}, type: {type: string, enum: [video, quiz]}, orderIndex: {type: integer, minimum: 0}, required: {type: boolean}, content: {type: string}, contentUrl: {type: string, format: uri}}}
+      responses:
+        '201': {description: Tạo thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Lesson'}}}}
+
+  /courses/lessons/{lessonId}:
+    patch:
+      summary: Cập nhật lesson
+      tags: [Lesson]
+      security: [{bearerAuth: []}]
+      parameters: [{name: lessonId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody: {required: true, content: {application/json: {schema: {type: object, properties: {title: {type: string}, type: {type: string, enum: [video, quiz]}, orderIndex: {type: integer, minimum: 0}, required: {type: boolean}, content: {type: string}, contentUrl: {type: string, format: uri}}}}}}
+      responses:
+        '200': {description: Cập nhật thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Lesson'}}}}
+    delete:
+      summary: Xóa lesson
+      tags: [Lesson]
+      security: [{bearerAuth: []}]
+      parameters: [{name: lessonId, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses:
+        '204': {description: Xóa thành công}
 
   /courses/{courseId}/enroll:
     post:
