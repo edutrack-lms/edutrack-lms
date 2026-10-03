@@ -36,6 +36,9 @@ function validateCourseInput(body, partial = false) {
     }
     input.status = body.status;
   }
+  if (partial && Object.keys(input).length === 0) {
+    throw serviceError('INVALID_REQUEST', 'Ít nhất một trường cần được cập nhật.');
+  }
   return input;
 }
 

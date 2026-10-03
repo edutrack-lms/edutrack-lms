@@ -17,9 +17,10 @@ function createCourseRouter({ db, tokenService }) {
   };
   const ownerOrAdmin = (row, req, next) => {
     if (req.auth.user.role !== 'admin' && row.instructor_id !== req.auth.user.id) {
-      return next(course.serviceError('FORBIDDEN', 'Bạn không có quyền với tài nguyên này.', 403));
+      next(course.serviceError('FORBIDDEN', 'Bạn không có quyền với tài nguyên này.', 403));
+      return true;
     }
-    return null;
+    return false;
   };
 
   router.get('/', async (req, res, next) => {
@@ -54,8 +55,7 @@ function createCourseRouter({ db, tokenService }) {
     try {
       const row = await course.findCourse(db, req.params.courseId);
       if (!row) throw course.serviceError('NOT_FOUND', 'Không tìm thấy khóa học.', 404);
-      const denied = ownerOrAdmin(row, req, next);
-      if (denied) return denied;
+      if (ownerOrAdmin(row, req, next)) return;
       res.json(await course.updateCourse(db, req.params.courseId, course.validateCourseInput(req.body, true)));
     } catch (error) { next(error); }
   });
@@ -64,8 +64,7 @@ function createCourseRouter({ db, tokenService }) {
     try {
       const row = await course.findCourse(db, req.params.courseId);
       if (!row) throw course.serviceError('NOT_FOUND', 'Không tìm thấy khóa học.', 404);
-      const denied = ownerOrAdmin(row, req, next);
-      if (denied) return denied;
+      if (ownerOrAdmin(row, req, next)) return;
       await db.query('DELETE FROM courses WHERE id = $1', [req.params.courseId]);
       res.status(204).send();
     } catch (error) { next(error); }
@@ -75,7 +74,7 @@ function createCourseRouter({ db, tokenService }) {
     try {
       const row = await course.findCourse(db, req.params.courseId);
       if (!row) throw course.serviceError('NOT_FOUND', 'Không tìm thấy khóa học.', 404);
-      const denied = ownerOrAdmin(row, req, next); if (denied) return denied;
+      if (ownerOrAdmin(row, req, next)) return;
       const input = course.validateContentInput(req.body, false);
       const result = await db.query(
         `INSERT INTO modules (course_id, title, order_index) VALUES ($1, $2, $3) RETURNING id, course_id, title, order_index`,
