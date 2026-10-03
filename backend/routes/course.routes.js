@@ -46,6 +46,15 @@ function createCourseRouter({ db, tokenService }) {
     } catch (error) { next(error); }
   });
 
+  router.post('/:courseId/enroll', authenticate, async (req, res, next) => {
+    try {
+      if (req.auth.user.role !== 'student') {
+        throw course.serviceError('FORBIDDEN', 'Chỉ sinh viên mới được đăng ký khóa học.', 403);
+      }
+      res.status(201).json(await course.enrollCourse(db, req.params.courseId, req.auth.user.id));
+    } catch (error) { next(error); }
+  });
+
   router.post('/', authenticate, requireAuthor, async (req, res, next) => {
     try { res.status(201).json(await course.createCourse(db, req.auth.user.id, course.validateCourseInput(req.body))); }
     catch (error) { next(error); }

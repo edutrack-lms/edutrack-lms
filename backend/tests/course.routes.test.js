@@ -10,12 +10,12 @@ const moduleId = '00000000-0000-4000-8000-000000000004';
 const lessonId = '00000000-0000-4000-8000-000000000005';
 const accessToken = 'instructor-token';
 
-async function request(server, method, path, body) {
+async function request(server, method, path, body, token = accessToken) {
   const address = server.address();
   const response = await fetch(`http://127.0.0.1:${address.port}${path}`, {
     method,
     headers: {
-      authorization: `Bearer ${accessToken}`,
+      authorization: `Bearer ${token}`,
       'content-type': 'application/json'
     },
     body: body === undefined ? undefined : JSON.stringify(body)
@@ -185,4 +185,88 @@ test('course patch with no supported fields returns a request error before updat
   assert.ok(response.body.requestId);
   assert.equal(response.requestId, response.body.requestId);
   assert.deepEqual(setupResult.mutations, []);
+});
+
+test('student can enroll in a published course', async (t) => {
+  const studentId = '00000000-0000-4000-8000-000000000006';
+  const setupResult = {
+    db: {
+      async query(sql) {
+        if (sql.includes('FROM users')) {
+          return { rows: [{ id: studentId, name: 'Student', role: 'student', status: 'active' }] };
+        }
+        if (sql.includes('SELECT id, status FROM courses')) {
+          return { rows: [{ id: courseId, status: 'published' }] };
+        }
+        if (sql.includes('INSERT INTO enrollments')) {
+          return {
+            rows: [{
+              id: '00000000-0000-4000-8000-000000000007',
+              student_id: studentId,
+              course_id: courseId,
+              status: 'active',
+              enrolled_at: '2026-01-01T00:00:00.000Z',
+              completed_at: null
+            }]
+          };
+        }
+        return { rows: [] };
+      }
+    },
+    tokenService: {
+      verifyAccessToken: (token) => {
+        assert.equal(token, 'student-token');
+        return { sub: studentId, role: 'student' };
+      }
+    }
+  };
+  const server = createServer(createApp(setupResult));
+  await new Promise((resolve) => server.listen(0, resolve));
+  t.after(() => server.close());
+
+  const response = await request(server, 'POST', `/api/v1/courses/${courseId}/enroll`, undefined, 'student-token');
+
+  assert.equal(response.status, 201);
+  assert.deepEqual(response.body, {
+    id: '00000000-0000-4000-8000-000000000007',
+    studentId,
+    courseId,
+    status: 'active',
+    enrolledAt: '2026-01-01T00:00:00.000Z',
+    completedAt: null
+  });
+});
+
+test('duplicate enrollment returns a conflict error', async (t) => {
+  const studentId = '00000000-0000-4000-8000-000000000006';
+  const setupResult = {
+    db: {
+      async query(sql) {
+        if (sql.includes('FROM users')) {
+          return { rows: [{ id: studentId, name: 'Student', role: 'student', status: 'active' }] };
+        }
+        if (sql.includes('SELECT id, status FROM courses')) {
+          return { rows: [{ id: courseId, status: 'published' }] };
+        }
+        if (sql.includes('INSERT INTO enrollments')) {
+          const error = new Error('duplicate');
+          error.code = '23505';
+          throw error;
+        }
+        return { rows: [] };
+      }
+    },
+    tokenService: {
+      verifyAccessToken: () => ({ sub: studentId, role: 'student' })
+    }
+  };
+  const server = createServer(createApp(setupResult));
+  await new Promise((resolve) => server.listen(0, resolve));
+  t.after(() => server.close());
+
+  const response = await request(server, 'POST', `/api/v1/courses/${courseId}/enroll`, undefined, 'student-token');
+
+  assert.equal(response.status, 409);
+  assert.equal(response.body.code, 'ALREADY_ENROLLED');
+  assert.ok(response.body.requestId);
 });

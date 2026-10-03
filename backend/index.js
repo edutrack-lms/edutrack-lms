@@ -56,7 +56,9 @@ function createApp({ db = pool, tokenService } = {}) {
           ? 413
       : error.code === 'EMAIL_ALREADY_EXISTS'
         ? 409
-        : error.code === 'FORBIDDEN'
+      : error.code === 'ALREADY_ENROLLED'
+        ? 409
+      : error.code === 'FORBIDDEN'
           ? 403
           : error.code === 'AUTH_REQUIRED' ||
               error.code === 'INVALID_TOKEN' ||
