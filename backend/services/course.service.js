@@ -156,6 +156,42 @@ async function createCourse(db, userId, input) {
   return mapCourse(result.rows[0]);
 }
 
+function mapEnrollment(row) {
+  return {
+    id: row.id,
+    studentId: row.student_id,
+    courseId: row.course_id,
+    status: row.status,
+    enrolledAt: row.enrolled_at
+  };
+}
+
+async function enrollCourse(db, courseId, studentId) {
+  assertUuid(courseId, 'courseId');
+  const courseResult = await db.query(
+    `SELECT id FROM courses WHERE id = $1 AND status = 'published'`,
+    [courseId]
+  );
+  if (!courseResult.rows[0]) {
+    throw serviceError('NOT_FOUND', 'Không tìm thấy khóa học.', 404);
+  }
+
+  try {
+    const result = await db.query(
+      `INSERT INTO enrollments (student_id, course_id, status)
+       VALUES ($1, $2, 'active')
+       RETURNING id, student_id, course_id, status, enrolled_at`,
+      [studentId, courseId]
+    );
+    return mapEnrollment(result.rows[0]);
+  } catch (error) {
+    if (error && error.code === '23505') {
+      throw serviceError('ALREADY_ENROLLED', 'Sinh viên đã đăng ký khóa học này.', 409);
+    }
+    throw error;
+  }
+}
+
 async function updateCourse(db, courseId, input) {
   const fields = Object.keys(input);
   const values = fields.map((field) => input[field]);
@@ -171,5 +207,5 @@ async function updateCourse(db, courseId, input) {
 
 module.exports = {
   assertUuid, validateCourseInput, validateContentInput, findCourse, findCourseWithContent,
-  listPublishedCourses, createCourse, updateCourse, mapModule, mapLesson, serviceError
+  listPublishedCourses, createCourse, enrollCourse, updateCourse, mapModule, mapLesson, serviceError
 };
