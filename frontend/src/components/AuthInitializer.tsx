@@ -22,7 +22,7 @@ export function AuthInitializer({ children }: { children: React.ReactNode }) {
         try {
           const response = await api.get('/auth/me')
           setUser(response.data) // Chỉnh sửa theo đúng OpenAPI contract
-        } catch (error) {
+        } catch {
           // Bảo mật (SEC-05): Không in chi tiết lỗi ra console
           console.error('Session expired or invalid token')
           handleLogout()
