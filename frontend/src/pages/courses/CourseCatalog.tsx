@@ -5,7 +5,9 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Link } from "react-router-dom"
 
-// Mock Data cho Khóa học
+// Ghi chú Mapping API Contract (Sprint 3):
+// - instructor: Tên hiển thị (mock UI). Khi gọi API thật sẽ map theo `instructorId`.
+// - image, rating, reviews: Các presentation fields để giả lập UI, cần thống nhất lại với Backend nếu API chưa hỗ trợ.
 const MOCK_COURSES = [
   { id: "1", title: "React Mastery", instructor: "Quân", category: "Web Dev", rating: 4.8, reviews: 120, image: "https://placehold.co/600x400/e2e8f0/475569?text=React+Mastery" },
   { id: "2", title: "Python for AI", instructor: "Tú", category: "AI", rating: 4.9, reviews: 400, image: "https://placehold.co/600x400/e2e8f0/475569?text=Python+for+AI" },

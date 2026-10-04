@@ -4,24 +4,34 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
-// Kiểu dữ liệu giả lập cho cấu trúc
-type Lesson = { id: string; title: string; type: "video" | "quiz"; videoUrl?: string; description?: string }
-type Module = { id: string; title: string; lessons: Lesson[] }
+// Kiểu dữ liệu giả lập cho cấu trúc (Đã map theo Migration/Contract Sprint 3)
+type Lesson = { 
+  id: string; 
+  title: string; 
+  type: "video" | "quiz"; 
+  contentUrl?: string;  // Map từ videoUrl cũ để khớp API
+  content?: string;     // Map từ description cũ để khớp API
+  orderIndex?: number;  // Ánh xạ xuống DB order_index
+  required?: boolean;
+}
+type Module = { id: string; title: string; orderIndex?: number; lessons: Lesson[] }
 
 const INITIAL_DATA: Module[] = [
   {
     id: "m1",
     title: "Module 1: Intro",
+    orderIndex: 1,
     lessons: [
-      { id: "l1", title: "Lesson 1: Intro", type: "video", description: "", videoUrl: "intro.mp4" },
-      { id: "q1", title: "Quiz 1 (Quiz)", type: "quiz" }
+      { id: "l1", title: "Lesson 1: Intro", type: "video", content: "", contentUrl: "intro.mp4", orderIndex: 1 },
+      { id: "q1", title: "Quiz 1 (Quiz)", type: "quiz", orderIndex: 2 }
     ]
   },
   {
     id: "m2",
     title: "Module 2: Components",
+    orderIndex: 2,
     lessons: [
-      { id: "l2", title: "Lesson 2 (Video)", type: "video" }
+      { id: "l2", title: "Lesson 2 (Video)", type: "video", orderIndex: 1 }
     ]
   }
 ]
@@ -49,6 +59,17 @@ export function CourseEditor() {
     })))
   }
 
+  // TODO: Mock Interaction - Các hàm này sẽ gọi API thật sau này
+  // Frontend không tự quyết định ownership hoặc quyền publish. 
+  // Instructor chỉ được thao tác trên course mình sở hữu; Backend enforce theo BR-07/BR-08.
+  const handleSaveDraft = () => {
+    console.log("Mock: Gọi API PATCH /api/v1/courses/:id")
+  }
+  
+  const handlePublish = () => {
+    console.log("Mock: Gọi API POST /api/v1/courses/:id/publish")
+  }
+
   return (
     <div className="max-w-7xl mx-auto pb-20">
       
@@ -58,10 +79,10 @@ export function CourseEditor() {
           EDIT COURSE: React Mastery
         </h1>
         <div className="flex gap-3">
-          <Button variant="outline" className="font-semibold px-6 h-10 border-slate-300">
+          <Button variant="outline" onClick={handleSaveDraft} className="font-semibold px-6 h-10 border-slate-300">
             Save Draft
           </Button>
-          <Button className="bg-[#1b64f2] hover:bg-blue-700 font-semibold px-6 h-10">
+          <Button onClick={handlePublish} className="bg-[#1b64f2] hover:bg-blue-700 font-semibold px-6 h-10">
             Publish Course
           </Button>
         </div>
@@ -104,18 +125,14 @@ export function CourseEditor() {
                             : "hover:bg-slate-50 border border-transparent"
                         }`}
                       >
-                        {lesson.type === 'video' ? (
-                          <FileText className={`h-5 w-5 ${activeLessonId === lesson.id ? 'text-blue-600' : 'text-slate-500'}`} />
-                        ) : (
-                          <FileText className={`h-5 w-5 ${activeLessonId === lesson.id ? 'text-blue-600' : 'text-slate-500'}`} /> // Wireframe shows same icon or similar for both
-                        )}
+                        <FileText className={`h-5 w-5 ${activeLessonId === lesson.id ? 'text-blue-600' : 'text-slate-500'}`} />
                         <span className={`text-sm ${activeLessonId === lesson.id ? 'font-medium text-blue-900' : 'text-slate-700'}`}>
                           {lesson.title}
                         </span>
                       </div>
                     ))}
                     
-                    {/* Add Lesson Button */}
+                    {/* Add Lesson Button (Mock) */}
                     <button className="flex items-center justify-center gap-2 w-full mt-2 py-2 border border-blue-200 bg-slate-50/50 hover:bg-slate-50 rounded text-sm text-slate-700 font-medium">
                       <Plus className="h-4 w-4 text-blue-600" /> Add Lesson/Quiz
                     </button>
@@ -124,7 +141,7 @@ export function CourseEditor() {
               </div>
             ))}
             
-            {/* Add Module Button */}
+            {/* Add Module Button (Mock) */}
             <div className="pt-2 border-t border-slate-100">
               <button className="flex items-center justify-center gap-2 w-full py-2 border border-blue-200 bg-slate-50/50 hover:bg-slate-50 rounded text-sm text-[#1a2b4b] font-bold">
                 <Plus className="h-4 w-4 text-blue-600" /> Add Module
@@ -182,7 +199,7 @@ export function CourseEditor() {
                   </div>
                 </div>
 
-                {/* Upload Video */}
+                {/* Upload Video (Maps to contentUrl) */}
                 {activeLesson.type === 'video' && (
                   <div className="grid grid-cols-4 items-center gap-4">
                     <Label className="text-right font-bold text-slate-900">Upload Video:</Label>
@@ -191,20 +208,20 @@ export function CourseEditor() {
                         Choose File...
                       </button>
                       <div className="px-3 py-2 text-sm text-slate-600 flex-1 truncate bg-white">
-                        {activeLesson.videoUrl || "No file chosen"}
+                        {activeLesson.contentUrl || "No file chosen"}
                       </div>
                     </div>
                   </div>
                 )}
 
-                {/* Description */}
+                {/* Content (Maps from old Description field) */}
                 <div className="space-y-3">
-                  <Label className="font-bold text-slate-900 block">Description:</Label>
+                  <Label className="font-bold text-slate-900 block">Content (Description):</Label>
                   <textarea 
                     className="w-full h-40 p-3 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-slate-700"
-                    placeholder="Nhập text mô tả..."
-                    value={activeLesson.description || ""}
-                    onChange={(e) => handleLessonUpdate("description", e.target.value)}
+                    placeholder="Nhập text mô tả bài học..."
+                    value={activeLesson.content || ""}
+                    onChange={(e) => handleLessonUpdate("content", e.target.value)}
                   />
                 </div>
 

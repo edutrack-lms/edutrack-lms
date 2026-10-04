@@ -1,9 +1,15 @@
 import { useState } from "react"
+import { useParams, useNavigate } from "react-router-dom"
 import { useAuthStore } from "@/store/authStore"
 import { PlayCircle, HelpCircle, CheckCircle2, ChevronDown, GraduationCap } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-// Mock Data chi tiết cho 1 khóa học
+/**
+ * Ghi chú Mapping API Contract (Sprint 3):
+ * - `instructor`: Tên hiển thị mock UI (Thực tế API trả về `instructorId` hoặc nested object).
+ * - `image`, `rating`, `reviews`: Các trường giao diện (presentation fields), có thể suy ra hoặc thêm sau.
+ * - `isEnrolled`: Trạng thái FE suy ra từ response backend (Không nằm trong schema Course gốc).
+ */
 const MOCK_COURSE_DETAIL = {
   id: "1",
   title: "REACT MASTERY FOR BEGINNERS",
@@ -42,19 +48,28 @@ const MOCK_COURSE_DETAIL = {
 }
 
 export function CourseDetail() {
+  const { id } = useParams()
+  const navigate = useNavigate()
   const { user } = useAuthStore()
   
   const [isEnrolling, setIsEnrolling] = useState(false)
   const [isEnrolled, setIsEnrolled] = useState(MOCK_COURSE_DETAIL.isEnrolled)
 
-  // Hàm xử lý Đăng ký khóa học (Enroll)
+  // Nút ENROLL NOW mô phỏng luồng enrollment bằng Mock Data.
   const handleEnroll = () => {
+    // Chỉ cho phép student đăng ký. Nếu chưa đăng nhập, đá về /login.
+    if (!user) {
+      navigate("/login")
+      return
+    }
+    
     setIsEnrolling(true)
-    // Giả lập API delay 1 giây
     setTimeout(() => {
       setIsEnrolling(false)
       setIsEnrolled(true)
-      // Tương lai: Sẽ gọi API POST /api/v1/enroll ở đây
+      console.log(`Mock: Enrollment successful for course ${id}`)
+      // TODO: Tương lai sẽ gọi API thật: POST /api/v1/courses/${id}/enroll
+      // Backend sẽ kiểm tra role, publish status và trùng lặp enrollment.
     }, 1000)
   }
 

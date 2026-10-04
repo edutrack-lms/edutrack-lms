@@ -28,11 +28,7 @@ function App() {
             <Route element={<PublicLayout />}>
               <Route path="/" element={<Navigate to="/courses" replace />} />
               <Route path="/courses" element={<CourseCatalog />} />
-              
-              {/* Protected Course Detail (Requires Auth, uses Public Header) */}
-              <Route element={<ProtectedRoute allowedRoles={['student', 'instructor', 'admin']} />}>
-                <Route path="/courses/:id" element={<CourseDetail />} />
-              </Route>
+              <Route path="/courses/:id" element={<CourseDetail />} />
             </Route>
 
             {/* Protected Student Routes */}
@@ -46,6 +42,7 @@ function App() {
             <Route element={<ProtectedRoute allowedRoles={['instructor']} />}>
               <Route path="/instructor" element={<InstructorLayout />}>
                 <Route path="dashboard" element={<div>Trang Dashboard của Giảng Viên</div>} />
+                <Route path="courses" element={<div className="p-8 text-center text-gray-500 text-xl font-medium mt-10">Danh sách khóa học (Đang phát triển ở Sprint sau)</div>} />
                 <Route path="courses/:id/edit" element={<CourseEditor />} />
               </Route>
             </Route>
