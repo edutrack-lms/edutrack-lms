@@ -146,6 +146,17 @@ async function findCourseWithContent(db, courseId, includeContent) {
   return { ...mapCourse(course), modules: moduleItems };
 }
 
+async function isCourseEnrolled(db, courseId, studentId) {
+  const result = await db.query(
+    `SELECT 1
+     FROM enrollments
+     WHERE course_id = $1 AND student_id = $2 AND status IN ('active', 'completed')
+     LIMIT 1`,
+    [courseId, studentId]
+  );
+  return Boolean(result.rows[0]);
+}
+
 async function createCourse(db, userId, input) {
   const result = await db.query(
     `INSERT INTO courses (instructor_id, title, description, category, status)
@@ -207,5 +218,6 @@ async function updateCourse(db, courseId, input) {
 
 module.exports = {
   assertUuid, validateCourseInput, validateContentInput, findCourse, findCourseWithContent,
-  listPublishedCourses, createCourse, enrollCourse, updateCourse, mapModule, mapLesson, serviceError
+  isCourseEnrolled, listPublishedCourses, createCourse, enrollCourse, updateCourse,
+  mapModule, mapLesson, serviceError
 };

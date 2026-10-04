@@ -42,7 +42,14 @@ function createCourseRouter({ db, tokenService }) {
       if (row.status !== 'published' && !isPrivileged) {
         throw course.serviceError('NOT_FOUND', 'Không tìm thấy khóa học.', 404);
       }
-      res.json(await course.findCourseWithContent(db, req.params.courseId, Boolean(isPrivileged)));
+      const isEnrolled = req.auth?.user.role === 'student'
+        ? await course.isCourseEnrolled(db, req.params.courseId, req.auth.user.id)
+        : false;
+      res.json(await course.findCourseWithContent(
+        db,
+        req.params.courseId,
+        Boolean(isPrivileged || isEnrolled)
+      ));
     } catch (error) { next(error); }
   });
 
