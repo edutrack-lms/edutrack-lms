@@ -11,6 +11,7 @@ import { assertErrorShape } from '../helpers/assertions.js';
 // - Tạo lesson: POST /api/v1/courses/modules/{moduleId}/lessons
 //   (có tiền tố /courses/modules — KHÔNG phải /modules/...)
 // - Response dùng camelCase: instructorId, orderIndex
+// - Tạo lesson BẮT BUỘC field `type` ('video'|'quiz') — thiếu sẽ bị 400.
 
 const LOGIN_API = '/api/v1/auth/login';
 const COURSES_API = '/api/v1/courses';

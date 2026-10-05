@@ -174,4 +174,4 @@ test.describe('Enrollment (Student) — FR-09, BR-02', () => {
     await assertErrorShape(res, 409);
   });
 
-});
+}); 
