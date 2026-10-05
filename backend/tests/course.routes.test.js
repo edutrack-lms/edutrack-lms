@@ -186,3 +186,128 @@ test('course patch with no supported fields returns a request error before updat
   assert.equal(response.requestId, response.body.requestId);
   assert.deepEqual(setupResult.mutations, []);
 });
+
+function contentAccessSetup({ role, userId, enrolled = false } = {}) {
+  const courseOwnerId = ownerId;
+  const user = {
+    id: userId,
+    name: role === 'admin' ? 'Admin' : 'Student',
+    email: `${role}@example.com`,
+    role,
+    status: 'active'
+  };
+  const db = {
+    async query(sql) {
+      if (sql.includes('FROM users')) return { rows: [user] };
+      if (sql.includes('FROM courses WHERE id')) {
+        return {
+          rows: [{
+            id: courseId,
+            instructor_id: courseOwnerId,
+            title: 'Published course',
+            description: 'Course description',
+            category: 'Backend',
+            status: 'published',
+            created_at: new Date().toISOString()
+          }]
+        };
+      }
+      if (sql.includes('FROM enrollments')) return { rows: enrolled ? [{ '?column?': 1 }] : [] };
+      if (sql.includes('FROM modules WHERE course_id')) {
+        return { rows: [{ id: moduleId, course_id: courseId, title: 'Module 1', order_index: 0 }] };
+      }
+      if (sql.includes('FROM lessons WHERE module_id')) {
+        return {
+          rows: [{
+            id: lessonId,
+            module_id: moduleId,
+            title: 'Lesson 1',
+            type: 'video',
+            order_index: 0,
+            required: true,
+            content: 'private lesson content',
+            content_url: 'https://cdn.example.test/lesson.mp4'
+          }]
+        };
+      }
+      return { rows: [] };
+    }
+  };
+  const tokenService = {
+    verifyAccessToken(token) {
+      assert.equal(token, `${role}-token`);
+      return { sub: userId };
+    }
+  };
+  return { db, tokenService };
+}
+
+async function requestCourseDetail(server, token) {
+  const address = server.address();
+  const headers = token ? { authorization: `Bearer ${token}` } : {};
+  const response = await fetch(`http://127.0.0.1:${address.port}/api/v1/courses/${courseId}`, { headers });
+  return {
+    status: response.status,
+    body: await response.json(),
+    requestId: response.headers.get('x-request-id')
+  };
+}
+
+async function withContentAccessServer(t, options) {
+  const server = createServer(createApp(contentAccessSetup(options)));
+  await new Promise((resolve) => server.listen(0, resolve));
+  t.after(() => server.close());
+  return server;
+}
+
+test('TC-ENROLL-02: unenrolled student receives public outline without lesson content', async (t) => {
+  const server = await withContentAccessServer(t, {
+    role: 'student',
+    userId: instructorId,
+    enrolled: false
+  });
+  const response = await requestCourseDetail(server, 'student-token');
+
+  assert.equal(response.status, 200);
+  assert.equal(response.body.modules[0].lessons[0].content, undefined);
+  assert.equal(response.body.modules[0].lessons[0].contentUrl, undefined);
+  assert.ok(response.body.modules[0].lessons[0].title);
+  assert.ok(response.requestId);
+});
+
+test('published course metadata and outline remain public', async (t) => {
+  const server = await withContentAccessServer(t, {});
+  const response = await requestCourseDetail(server);
+
+  assert.equal(response.status, 200);
+  assert.equal(response.body.status, 'published');
+  assert.equal(response.body.modules[0].title, 'Module 1');
+  assert.equal(response.body.modules[0].lessons[0].content, undefined);
+});
+
+test('TC-ENROLL-03: enrolled student receives lesson content', async (t) => {
+  const server = await withContentAccessServer(t, {
+    role: 'student',
+    userId: instructorId,
+    enrolled: true
+  });
+  const response = await requestCourseDetail(server, 'student-token');
+
+  assert.equal(response.status, 200);
+  assert.equal(response.body.modules[0].lessons[0].content, 'private lesson content');
+  assert.equal(response.body.modules[0].lessons[0].contentUrl, 'https://cdn.example.test/lesson.mp4');
+});
+
+test('admin and course owner receive lesson content without enrollment', async (t) => {
+  for (const role of ['admin', 'instructor']) {
+    const server = await withContentAccessServer(t, {
+      role,
+      userId: role === 'admin' ? instructorId : ownerId,
+      enrolled: false
+    });
+    const response = await requestCourseDetail(server, `${role}-token`);
+
+    assert.equal(response.status, 200, role);
+    assert.equal(response.body.modules[0].lessons[0].content, 'private lesson content', role);
+  }
+});
