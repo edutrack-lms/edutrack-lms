@@ -56,7 +56,7 @@ Sprint 3 bám `docs/backlog.md` (FE-COURSE-01/02/03, BE-COURSE-01/02, DB-COURSE-
 ## 4. Quy tắc chống conflict
 
 - Mỗi file/path có **một owner**; không parallel edit cùng file. Việc review không chuyển ownership.
-- Branch dùng dạng `<member>-s3-<scope>` (ví dụ `quan-s3-course-api`); PR nhỏ, một mục tiêu, không trộn refactor.
+- Branch dùng dạng `feature/<ISSUE-ID>-<mô tả ngắn>` (ví dụ `feature/BE-VIDEO-01-create-video-asset`), áp dụng từ Sprint 4 — thay cho quy tắc `<member>-s<sprint>-<scope>` dùng ở Sprint 3. PR nhỏ, một mục tiêu, không trộn refactor.
 - Trước khi code và trước khi mở PR: cập nhật từ `main`/integration branch, rebase an toàn, xử lý conflict trên branch của owner.
 - Thứ tự dependency bắt buộc: **AC/contract → migration → API → test/CI → frontend → integration/acceptance**.
 - API/schema thay đổi phải mở PR/decision note, nêu field/status/error/compatibility, link các PR phụ thuộc và được Linh review; không đổi âm thầm.
