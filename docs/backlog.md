@@ -13,9 +13,9 @@
 |:---:|---|:---:|---|
 | **Sprint 1** | Khởi động, SRS, Kiến trúc nền tảng | 5 | Đã hoàn thiện Gherkin AC |
 | **Sprint 2** | Auth / RBAC & Database nền tảng | 5 | **Đã hoàn thành** — 23 Auth tests passed (Coverage 86.96%); 4 ownership tests pending ngoài phạm vi Sprint 2 (chờ Course/Submission API). Xem chi tiết tại `docs/sprint2-review.md`. |
-| **Sprint 3** | Quản lý khóa học & Enrollment | 8 | Tiêu đề + User Story tóm tắt |
-| **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | Tiêu đề + User Story tóm tắt |
-| **Sprint 5** | Quiz Engine & Chấm điểm tự động | 5 | Tiêu đề + User Story tóm tắt |
+| **Sprint 3** | Quản lý khóa học & Enrollment | 8 | **Đã hoàn thành** — Hoàn tất luồng API và UI cho Course/Enrollment (PR #78, #79, #80), chốt contract OpenAPI. Chi tiết tại `docs/sprint3-review.md`. |
+| **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | Đã cập nhật Gherkin AC (chốt D1, D2, D3) |
+| **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 5 | Tiêu đề + User Story tóm tắt |
 | **Sprint 6** | Tiến độ tổng quan & Dashboard cơ bản | 6 | Tiêu đề + User Story tóm tắt |
 | **Sprint 7** | Video Analytics nâng cao & At-risk Flag | 8 | Tiêu đề + User Story tóm tắt |
 | **Sprint 8** | Testing, Deployment & Báo cáo bảo vệ | 5 | Tiêu đề + User Story tóm tắt |
@@ -35,6 +35,7 @@
 Là một Lập trình viên Frontend, tôi muốn khởi tạo khung dự án và thiết lập định tuyến cơ bản, để toàn đội có thể phát triển các giao diện người dùng nhất quán.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Khởi chạy dự án Frontend thành công
   Given môi trường máy tính đã cài đặt Node.js phiên bản LTS
@@ -48,6 +49,7 @@ Scenario: Kiểm duyệt thiết kế Wireframe
   Then cả nhóm 5 thành viên xem xét và nhấn approve đồng thuận
   And tệp wireframe/thiết kế được lưu trữ trong thư mục /docs của repository
 ```
+
 #### [BE-SETUP-01] Thiết kế OpenAPI 3.1 spec (Contract-First) đầy đủ & Dựng khung Backend API
 
 - **Assignee:** Nguyễn Minh Quân
@@ -57,6 +59,7 @@ Scenario: Kiểm duyệt thiết kế Wireframe
 Là một Lập trình viên Backend, tôi muốn viết tài liệu OpenAPI 3.1 trước khi lập trình và dựng khung máy chủ, để các thành viên thống nhất chuẩn kết nối API.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Kiểm tra tính hợp lệ của OpenAPI Spec
   Given đặc tả API tại mục 12 trong tài liệu SRS v3.0
@@ -70,6 +73,7 @@ Scenario: Kiểm tra máy chủ Backend hoạt động
   Then máy chủ phản hồi mã trạng thái HTTP 200
   And thân phản hồi trả về trạng thái "OK"
 ```
+
 #### [DB-SETUP-01] Thiết kế ERD 15 Entities (Chuẩn 3NF) & Setup PostgreSQL và Migration tool
 
 - **Assignee:** Phạm Văn Tú
@@ -79,6 +83,7 @@ Scenario: Kiểm tra máy chủ Backend hoạt động
 Là một Kỹ sư Cơ sở dữ liệu, tôi muốn thiết kế sơ đồ ERD chuẩn 3NF và cấu hình công cụ migration, để đảm bảo dữ liệu toàn vẹn và có thể khởi tạo tự động.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Chạy migration trên cơ sở dữ liệu rỗng
   Given một máy chủ PostgreSQL rỗng chưa có bảng nào
@@ -91,6 +96,7 @@ Scenario: Lưu trữ tài liệu thiết kế ERD
   When hoàn thiện file thiết kế sơ đồ dữ liệu
   Then file ERD định dạng PDF hoặc PNG được lưu trữ chính thức vào thư mục /docs
 ```
+
 #### [QA-SETUP-01] Thiết lập GitHub Actions CI Pipeline, PR Template & Khung Docker Compose
 
 - **Assignee:** Nguyễn Hữu Tài
@@ -100,6 +106,7 @@ Scenario: Lưu trữ tài liệu thiết kế ERD
 Là một Kỹ sư QA & DevOps, tôi muốn thiết lập quy trình CI tự động và khung Docker Compose, để đảm bảo mã nguồn luôn được kiểm tra tự động trước khi tích hợp.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Kích hoạt tự động kiểm tra khi có Pull Request
   Given một nhánh tính năng mới vừa tạo Pull Request vào main hoặc develop
@@ -113,6 +120,7 @@ Scenario: Áp dụng mẫu Pull Request chuẩn
   Then nội dung PR Template tự động hiển thị đúng mục 5.1 Course Handbook
   And bao gồm: Linked Issue, Description, Verification Checklist, Review Request
 ```
+
 #### [PM-BACKLOG-01] Khởi tạo Product Backlog trên Github Projects & viết toàn bộ Gherkin AC cho 8 sprints
 
 - **Assignee:** Trần Nguyễn Nhật Linh
@@ -122,6 +130,7 @@ Scenario: Áp dụng mẫu Pull Request chuẩn
 Là một Product Owner / Business Analyst, tôi muốn thiết lập danh mục công việc (Backlog) và tiêu chí nghiệm thu rõ ràng, để toàn đội hiểu đúng phạm vi yêu cầu.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Khởi tạo đầy đủ danh sách công việc toàn dự án
   Given tài liệu phân công nhiệm vụ và SRS v3.0 đã được phê duyệt
@@ -135,6 +144,7 @@ Scenario: Hoàn thiện tiêu chí nghiệm thu Gherkin cho 8 tuần
   Then 100% các issue của Sprint 1 có cấu trúc Given-When-Then chuẩn
   And tệp tài liệu SRS_Topic_16.md được lưu trữ chuẩn mực trong thư mục /docs
 ```
+
 ### SPRINT 2: Auth/RBAC & Database nền tảng
 
 #### [FE-AUTH-01] Xây dựng UI Login/Register, Quản lý JWT, điều hướng theo role, khung layout theo 3 vai trò
@@ -146,6 +156,7 @@ Scenario: Hoàn thiện tiêu chí nghiệm thu Gherkin cho 8 tuần
 Là một Người dùng (Sinh viên/Giảng viên/Admin), tôi muốn có giao diện đăng nhập trực quan và tự động chuyển hướng đúng trang, để bắt đầu phiên làm việc.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Đăng nhập thành công và điều hướng đúng vai trò
   Given người dùng ở trang đăng nhập "/login"
@@ -171,6 +182,7 @@ Scenario: Đăng xuất tài khoản phía Client-side
   Then hệ thống xóa sạch JWT token trong bộ nhớ trình duyệt (LocalStorage/Cookie)
   And tự động chuyển hướng người dùng về trang "/login" mà không cần gọi API Backend
 ```
+
 #### [BE-AUTH-01] Triển khai API đăng nhập, sinh JWT & Middleware RBAC (SEC-01, SEC-02)
 
 - **Assignee:** Nguyễn Minh Quân
@@ -180,6 +192,7 @@ Scenario: Đăng xuất tài khoản phía Client-side
 Là một Lập trình viên Backend, tôi muốn cung cấp API xác thực và middleware kiểm tra quyền, để bảo vệ các tài nguyên hệ thống theo vai trò.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Xác thực thông tin đăng nhập thành công
   Given tài khoản hợp lệ tồn tại trong cơ sở dữ liệu
@@ -208,6 +221,7 @@ Scenario: Gọi api/v1/auth/me không có token hoặc token hết hạn
   When client gửi yêu cầu "GET /api/v1/auth/me"
   Then hệ thống từ chối và trả về mã lỗi HTTP 401 Unauthorized theo chuẩn {code, message, requestId}
 ```
+
 #### [DB-AUTH-01] Xây dựng bảng User, Role, & Cơ chế mã hóa mật khẩu Bcrypt (SEC-05)
 
 - **Assignee:** Phạm Văn Tú
@@ -217,6 +231,7 @@ Scenario: Gọi api/v1/auth/me không có token hoặc token hết hạn
 Là một Kỹ sư Bảo mật & Dữ liệu, tôi muốn bảng tài khoản được thiết kế an toàn và mật khẩu được băm (hash), để đảm bảo an toàn thông tin cá nhân (NFR-10).
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Lưu mật khẩu người dùng đã được băm an toàn
   Given một yêu cầu tạo mới tài khoản người dùng
@@ -229,6 +244,7 @@ Scenario: Ràng buộc tính duy nhất của Email
   When có yêu cầu tạo tài khoản mới với cùng email trên
   Then hệ thống báo lỗi vi phạm ràng buộc duy nhất (Unique Constraint) và từ chối ghi dữ liệu
 ```
+
 #### [QA-AUTH-01] Viết Unit Test & Integration Test cho Phân hệ Auth/RBAC (Coverage >= 60%)
 
 - **Assignee:** Nguyễn Hữu Tài
@@ -238,6 +254,7 @@ Scenario: Ràng buộc tính duy nhất của Email
 Là một Kỹ sư QA, tôi muốn tự động hóa kiểm thử cho luồng xác thực và phân quyền, để đảm bảo tính năng bảo mật không bị phá vỡ khi phát triển tiếp.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Kiểm thử tự động ma trận phân quyền (RBAC Matrix)
   Given bộ kiểm thử tự động cho các vai trò Student, Instructor, Admin
@@ -250,6 +267,7 @@ Scenario: Kiểm tra tỷ lệ bao phủ mã nguồn (Code Coverage)
   When thực thi toàn bộ unit test cho module Auth
   Then tỷ lệ code coverage của module Auth đạt tối thiểu >= 60% theo quy định NFR-08
 ```
+
 #### [PM-REVIEW-01] Đối chiếu, Thẩm định API Contract (M2) & DB Schema (M3) với SRS v3.0
 
 - **Assignee:** Trần Nguyễn Nhật Linh
@@ -259,6 +277,7 @@ Scenario: Kiểm tra tỷ lệ bao phủ mã nguồn (Code Coverage)
 Là một Business Analyst, tôi muốn đối chiếu hợp đồng API và cấu trúc database với tài liệu SRS, để phát hiện sớm các sai lệch nghiệp vụ trước khi code sâu.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Thẩm định sự tương thích của OpenAPI Spec và ERD
   Given tệp "docs/openapi-spec.yaml" của M2 và sơ đồ ERD của M3
@@ -273,6 +292,7 @@ Scenario: Để lại biên bản đánh giá trên Pull Request
   Then M5 để lại các nhận xét chi tiết (PR Review Comments) xác nhận điểm đạt hoặc điểm cần chỉnh sửa
   And M5 không tự ý can thiệp vào mã nguồn hay file kỹ thuật OpenAPI/ERD
 ```
+
 ### SPRINT 3: Quản lý khóa học & Đăng ký học
 
 #### [FE-COURSE-01] Course Catalog (UI-02)
@@ -284,6 +304,7 @@ Scenario: Để lại biên bản đánh giá trên Pull Request
 Là một Sinh viên, tôi muốn duyệt danh mục và tìm kiếm/lọc các khóa học theo danh mục, để dễ dàng tìm được khóa học phù hợp với nhu cầu của mình.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Sinh viên xem danh mục khóa học công khai (BR-01)
   Given sinh viên truy cập vào trang danh mục khóa học "/courses"
@@ -296,6 +317,7 @@ Scenario: Tìm kiếm và lọc khóa học theo danh mục
   When nhập từ khóa vào ô tìm kiếm hoặc chọn một danh mục cụ thể (ví dụ: "Lập trình Web")
   Then danh sách khóa học tự động lọc và chỉ hiển thị các khóa học khớp với điều kiện lọc
 ```
+
 #### [FE-COURSE-02] Course Detail (UI-03)
 
 - **Assignee:** Lê Nguyễn Vạn An
@@ -305,6 +327,7 @@ Scenario: Tìm kiếm và lọc khóa học theo danh mục
 Là một Sinh viên, tôi muốn xem thông tin chi tiết khóa học, đề cương bài giảng và nút đăng ký, để đưa ra quyết định tham gia khóa học hoặc tiếp tục bài học.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Xem thông tin chi tiết khóa học khi chưa đăng ký (BR-02, NFR-12)
   Given sinh viên "std_01" chưa đăng ký khóa học "LMS101"
@@ -319,6 +342,7 @@ Scenario: Chuyển đổi trạng thái giao diện sau khi đã đăng ký thà
   Then nút "Đăng ký học" được thay thế bằng nút "Tiếp tục học" (Continue Learning)
   And danh sách bài học được mở khóa cho phép sinh viên bấm vào để học
 ```
+
 #### [FE-COURSE-03] Instructor Content Editor (UI-07), luồng Enrollment
 
 - **Assignee:** Lê Nguyễn Vạn An
@@ -328,6 +352,7 @@ Scenario: Chuyển đổi trạng thái giao diện sau khi đã đăng ký thà
 Là một Giảng viên, tôi muốn soạn thảo cấu trúc khóa học (tạo module, bài học, tải video) và chuyển trạng thái xuất bản, để cung cấp nội dung học tập hoàn chỉnh cho sinh viên.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Xem thông tin chi tiết khóa học khi chưa đăng ký (BR-02, NFR-12)
   Given sinh viên "std_01" chưa đăng ký khóa học "LMS101"
@@ -342,6 +367,7 @@ Scenario: Chuyển đổi trạng thái giao diện sau khi đã đăng ký thà
   Then nút "Đăng ký học" được thay thế bằng nút "Tiếp tục học" (Continue Learning)
   And danh sách bài học được mở khóa cho phép sinh viên bấm vào để học
 ```
+
 #### [BE-COURSE-01] Xây dựng API CRUD Course/Module/Lesson (FR-05, FR-06)
 
 - **Assignee:** Nguyễn Minh Quân
@@ -351,6 +377,7 @@ Scenario: Chuyển đổi trạng thái giao diện sau khi đã đăng ký thà
 Là một Lập trình viên Backend, tôi muốn xây dựng các API quản lý vòng đời Course, Module, Lesson với cơ chế kiểm tra quyền sở hữu chặt chẽ, để phục vụ giao diện biên tập nội dung và hiển thị danh mục.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Lấy danh sách khóa học công khai (BR-01)
   Given client gửi yêu cầu "GET /api/v1/courses"
@@ -368,6 +395,7 @@ Scenario: Chặn giảng viên sửa khóa học của người khác (SEC-04, B
   When giảng viên A gửi yêu cầu "PUT /api/v1/courses/course_99"
   Then Backend từ chối và phản hồi mã lỗi HTTP 403 Forbidden theo chuẩn {code, message, requestId}
 ```
+
 #### [BE-COURSE-02] Xây dựng API Enroll (FR-09)
 
 - **Assignee:** Nguyễn Minh Quân
@@ -377,6 +405,7 @@ Scenario: Chặn giảng viên sửa khóa học của người khác (SEC-04, B
 Là một Lập trình viên Backend, tôi muốn cung cấp API đăng ký khóa học cho sinh viên và kiểm soát quyền truy cập chi tiết nội dung, để đảm bảo sinh viên chỉ học được khi đã đăng ký hợp lệ.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Sinh viên đăng ký khóa học thành công (FR-09)
   Given sinh viên có token hợp lệ và khóa học "LMS101" đang "PUBLISHED"
@@ -394,6 +423,7 @@ Scenario: Kiểm tra quyền xem nội dung chi tiết bài học (BR-02)
   When sinh viên cố tình gọi "GET /api/v1/lessons/lesson_05"
   Then Backend chặn yêu cầu và trả về mã HTTP 403 Forbidden
 ```
+
 #### [DB-COURSE-01] Xây dựng Schema & Ràng buộc toàn vẹn khóa ngoại Course/Module/Lesson/Enrollment (BR-01, BR-02)
 
 - **Assignee:** Phạm Văn Tú
@@ -403,6 +433,7 @@ Scenario: Kiểm tra quyền xem nội dung chi tiết bài học (BR-02)
 Là một Kỹ sư Cơ sở dữ liệu, tôi muốn thiết lập bảng Course, Module, Lesson, Enrollment với các khóa ngoại, chỉ mục (Index) và ràng buộc toàn vẹn, để đảm bảo dữ liệu không bị mồ côi và tối ưu hóa truy vấn.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Ràng buộc khóa ngoại và tính toàn vẹn tham chiếu
   Given cấu trúc cơ sở dữ liệu phân hệ Course và Enrollment
@@ -420,6 +451,7 @@ Scenario: Thiết lập Index tối ưu hóa truy vấn tìm kiếm (NFR-01)
   When thực thi câu truy vấn tìm kiếm theo trường "status" và "category"
   Then câu truy vấn sử dụng Index và phản hồi dữ liệu trong thời gian < 500ms
 ```
+
 #### [QA-COURSE-01] Viết Unit Test & Test Cases kiểm tra Business Rule BR-01, BR-02 cho Course & Enrollment
 
 - **Assignee:** Nguyễn Hữu Tài
@@ -429,6 +461,7 @@ Scenario: Thiết lập Index tối ưu hóa truy vấn tìm kiếm (NFR-01)
 Là một Kỹ sư QA, tôi muốn xây dựng bộ kiểm thử tự động bao phủ các quy tắc nghiệp vụ BR-01 và BR-02, để ngăn ngừa lỗi lộ nội dung bài học khi chưa đăng ký và duy trì tỷ lệ bao phủ kiểm thử.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Kiểm thử tự động quy tắc BR-01 (Ẩn khóa học DRAFT)
   Given bộ test case kiểm thử endpoint lấy danh sách khóa học
@@ -445,6 +478,7 @@ Scenario: Đo lường tỷ lệ bao phủ mã nguồn (Code Coverage)
   When thực thi kiểm thử tự động trong pipeline CI
   Then tỷ lệ code coverage của phân hệ Course/Enrollment đạt tối thiểu >= 60% (NFR-08)
 ```
+
 #### [PM-AC-01] Viết Acceptance Criteria chi tiết cho luồng Course/Enrollment & Cập nhật Burndown Chart Sprint 3
 
 - **Assignee:** Trần Nguyễn Nhật Linh
@@ -454,6 +488,7 @@ Scenario: Đo lường tỷ lệ bao phủ mã nguồn (Code Coverage)
 Là một Product Owner / Business Analyst, tôi muốn đặc tả chi tiết kịch bản nghiệm thu và theo dõi sát sao biểu đồ Burndown Chart của Sprint 3, để đảm bảo toàn đội phát triển đúng chuẩn nghiệp vụ và kịp tiến độ tuần.
 
 - **Acceptance Criteria**
+
 ```Gherkin
 Scenario: Hoàn thiện tài liệu đặc tả nghiệm thu cho Sprint 3
   Given danh sách các Issue thuộc Sprint 3 trên GitHub Projects
@@ -467,21 +502,135 @@ Scenario: Giám sát tiến độ Sprint 3 qua Burndown Chart
   Then biểu đồ Burndown Chart phản ánh đúng số lượng Story Points đã hoàn thành
   And biên bản Sprint Review ghi nhận rõ kết quả nghiệm thu Checkpoint C3
 ```
+
 ### SPRINT 4: Video Streaming & Tiến độ học tập
+
+> **Lưu ý từ PO (M5):** Các tính năng tính % hoàn thành toàn khóa học (FR-16) và các Dashboard (FR-17, FR-18, UI-08) được chính thức dời sang Sprint 5 (Quyết định D3) để tập trung 100% vào chất lượng video streaming.
 
 #### [FE-VIDEO-01] Video Player (UI-04): thanh tiến độ & Resume đúng đúng vị trí (NFR-02)
 
+- **Assignee:** Lê Nguyễn Vạn An
+
+- **User Story:** Là một Sinh viên, tôi muốn xem video bài giảng trên một trình phát mượt mà và tự động tiếp tục (resume) từ vị trí đã xem lần trước, để trải nghiệm học tập không bị gián đoạn.
+
+- **Acceptance Criteria:**
+
+```Gherkin
+Scenario: Khởi tạo Video Player và Resume đúng vị trí
+  Given sinh viên chọn một bài học video đã từng xem một phần
+  When trình phát video được tải
+  Then video tự động tua (seek) đến vị trí "lastPosition" lấy từ API
+  And thanh tiến độ hiển thị đúng thời lượng đã xem
+```
+
 #### [FE-VIDEO-02] Gọi API gửi tiến độ định kỳ (FR-10)
+
+- **Assignee:** Lê Nguyễn Vạn An
+
+- **User Story:** Là một Sinh viên, tôi muốn tiến trình xem video của mình được hệ thổng ngầm lưu lại tự động định kỳ, để tôi không phải bận tâm về việc mất tiến độ khi đóng trình duyệt.
+
+- **Acceptance Criteria:**
+
+```Gherkin
+Scenario: Gửi tiến độ định kỳ khi đang phát video
+  Given sinh viên đang phát video bài giảng
+  When mỗi 10 giây trôi qua
+  Then Frontend ngầm gọi API PATCH (hoặc PUT) để cập nhật currentPosition
+  And không làm gián đoạn trải nghiệm xem video của người dùng
+
+Scenario: Ghi nhận trạng thái hoàn thành bài học (Sticky Completed)
+  Given sinh viên xem video vượt qua mốc 90% thời lượng
+  When Frontend gửi tiến độ cập nhật lên server
+  Then trạng thái hoàn thành trên UI lập tức chuyển sang xanh (Completed)
+  And khi sinh viên tua lùi (seek back) lại đoạn đầu, bài học vẫn giữ trạng thái Completed (không bị reset)
+
+```
 
 #### [BE-VIDEO-01] Xây dựng API streaming video dạng Chunked/Adaptive (FR-07)
 
+- **Assignee:** Nguyễn Minh Quân
+
+- **User Story:** Là một Lập trình viên Backend, tôi muốn xây dựng API phục vụ việc truyền phát video theo từng phần nhỏ (chunk), để giảm tải băng thông và cải thiện tốc độ tải cho client.
+
+- **Acceptance Criteria:**
+
+```Gherkin
+Scenario: Lấy luồng video từ nguồn video_assets (Quyết định D1)
+  Given client gửi yêu cầu GET tới API phát video với header Range
+  When Backend kiểm tra bản ghi tương ứng trong bảng video_assets
+  Then API phản hồi mã HTTP 206 Partial Content
+  And dữ liệu được trả về theo đúng khoảng byte (chunk) yêu cầu
+```
+
 #### [BE-PROGRESS-01] Xây dựng API ghi nhận tiến độ xem (FR-10, BR-06)
+
+- **Assignee:** Nguyễn Minh Quân
+
+- **User Story:** Là một Lập trình viên Backend, tôi muốn xử lý dữ liệu tiến độ từ client và nhúng dữ liệu này vào API lấy chi tiết khóa học, để FE có thể hiển thị trạng thái hoàn thành dễ dàng.
+
+- **Acceptance Criteria:**
+
+```Gherkin
+Scenario: Nhúng dữ liệu tiến độ (Quyết định D2)
+  Given sinh viên đã enroll khóa học và gọi API "GET /api/v1/courses/{courseId}"
+  When Backend truy vấn chi tiết khóa học
+  Then trong payload trả về của mỗi lesson phải đính kèm object progress: { percent, completed, lastPosition }
+  And không tạo endpoint GET tiến độ riêng lẻ
+
+Scenario: Cập nhật ngưỡng 90% hoàn thành
+  Given payload cập nhật tiến độ từ client gửi lên
+  When percent tính toán đạt >= 90%
+  Then Backend đánh dấu trường "completed = true" trong database
+  And nếu cập nhật sau đó có percent < 90% (do xem lại), trường "completed" vẫn giữ nguyên "true"
+```
 
 #### [DB-PROGRESS-01] Thiết lập bảng LessonProgress, WatchSession & Ràng buộc Unique (Student, Lesson)
 
+- **Assignee:** Phạm Văn Tú
+
+- **User Story:** Là một Kỹ sư Cơ sở dữ liệu, tôi muốn thiết kế bảng lưu tiến độ học tập và phiên xem video, để đảm bảo tính toàn vẹn dữ liệu cho thống kê sau này.
+
+- **Acceptance Criteria:**
+
+```Gherkin
+Scenario: Lưu trữ an toàn dữ liệu tiến độ
+  Given hệ thống nhận được yêu cầu lưu tiến độ bài học
+  When bản ghi được UPSERT (Update/Insert) vào bảng LessonProgress
+  Then bảng đảm bảo ràng buộc UNIQUE (student_id, lesson_id)
+  And bảng watch_sessions được ghi log đầy đủ nhưng chưa ràng buộc tính toán phức tạp (Quyết định D3)
+```
+
 #### [QA-VIDEO-01] Viết Integration Test (Playwright) kiểm tra ngưỡng hoàn thành video 90%
 
+- **Assignee:** Nguyễn Hữu Tài
+
+- **User Story:** Là một Kỹ sư QA, tôi muốn tự động hóa kiểm thử luồng phát video và tiến độ, để đảm bảo rule 90% và sticky completed không bị phá vỡ.
+
+- **Acceptance Criteria:**
+
+```Gherkin
+Scenario: Kiểm thử tự động luồng Sticky Completed
+  Given script Playwright giả lập trình duyệt xem video
+  When tool tự động tua video đến 92%, sau đó tua ngược về 10%
+  Then kết quả xác nhận (assertion) kiểm tra bài học vẫn hiển thị trạng thái Completed
+  And bài test pass trên hệ thống CI
+```
+
 #### [PM-EVENT-01] Thiết kế tài liệu chi tiết Event Tracking Schema (docs/analytics-events.md) cho Video Analytics (mục 14.1)
+
+- **Assignee:** Trần Nguyễn Nhật Linh
+
+- **User Story:** Là một Bussiness Analyst, tôi muốn đặc tả các sự kiện theo dõi video, để thiết lập chuẩn giao tiếp dữ liệu giữa Frontend và Backend cho tính năng Analytics sau này.
+
+- **Acceptance Criteria:**
+
+```Gherkin
+Scenario: Hoàn thành tài liệu đặc tả Event Tracking
+  Given dự án cần định nghĩa chuẩn thu thập dữ liệu Analytics
+  When tài liệu "docs/analytics-events.md" được push lên repository
+  Then tài liệu phải chứa đủ đặc tả 5 sự kiện: started, progress_updated, paused, resumed, completed
+  And mỗi sự kiện có đầy đủ cấu trúc JSON payload chuẩn theo định dạng quy định
+```
 
 ### SPRINT 5: Quiz Engine & Chấm điểm tự động
 
