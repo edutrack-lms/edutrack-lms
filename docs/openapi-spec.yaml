@@ -31,6 +31,7 @@ components:
             - AUTH_INVALID_CREDENTIALS
             - INVALID_JSON
             - PAYLOAD_TOO_LARGE
+            - INVALID_PROGRESS
         message:
           type: string
           examples:
@@ -218,7 +219,10 @@ components:
         required:
           type: boolean
         videoAsset:
-          description: Video của lesson (chỉ có khi type = video). Thay thế lessons.contentUrl.
+          description: |
+            Video của lesson (chỉ có khi type = video). Thay thế lessons.contentUrl.
+            Chỉ trả video metadata khi status=ready.
+            Nếu đang processing, FE hiển thị trạng thái xử lý.
           anyOf:
             - $ref: '#/components/schemas/VideoAsset'
             - type: 'null'
@@ -713,7 +717,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/LessonProgress'
         '400':
-          description: Dữ liệu tiến độ không hợp lệ
+          description: INVALID_PROGRESS - watchedSeconds vượt quá totalSeconds hoặc dữ liệu không hợp lệ
           content:
             application/json:
               schema:
