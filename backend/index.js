@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const { randomUUID } = require('node:crypto');
 require('dotenv').config();
 const { pool } = require('./config/db');
@@ -10,6 +11,11 @@ const port = process.env.PORT || 3000;
 
 function createApp({ db = pool, tokenService } = {}) {
   const app = express();
+
+  app.use(cors({
+    origin: 'http://localhost:5173',
+    credentials: true
+  }));
 
   app.use((req, res, next) => {
     req.requestId = req.get('x-request-id') || `req_${randomUUID()}`;
