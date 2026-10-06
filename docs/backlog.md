@@ -535,7 +535,7 @@ Scenario: Khởi tạo Video Player và Resume đúng vị trí
 Scenario: Gửi tiến độ định kỳ khi đang phát video
   Given sinh viên đang phát video bài giảng
   When mỗi 10 giây trôi qua
-  Then Frontend ngầm gọi API PATCH (hoặc PUT) để cập nhật currentPosition
+  Then Frontend ngầm gọi API "POST /api/v1/lesson/{lessonId}/progress" với payload { watchedSeconds, totalSeconds }
   And không làm gián đoạn trải nghiệm xem video của người dùng
 
 Scenario: Ghi nhận trạng thái hoàn thành bài học (Sticky Completed)
@@ -546,20 +546,25 @@ Scenario: Ghi nhận trạng thái hoàn thành bài học (Sticky Completed)
 
 ```
 
-#### [BE-VIDEO-01] Xây dựng API streaming video dạng Chunked/Adaptive (FR-07)
+#### [BE-VIDEO-01] Xây dựng API Khởi tạo / Cập nhật VideoAsset gắn với Bài học (FR-07)
 
 - **Assignee:** Nguyễn Minh Quân
 
-- **User Story:** Là một Lập trình viên Backend, tôi muốn xây dựng API phục vụ việc truyền phát video theo từng phần nhỏ (chunk), để giảm tải băng thông và cải thiện tốc độ tải cho client.
+- **User Story:** Là một Lập trình viên Backend, tôi muốn tạo và cập nhật bản ghi VideoAsset liên kết với Lesson, để hệ thống lưu trữ thông tin video (storageUrl, duration, status) phục vụ phát video.
 
 - **Acceptance Criteria:**
 
 ```Gherkin
-Scenario: Lấy luồng video từ nguồn video_assets (Quyết định D1)
-  Given client gửi yêu cầu GET tới API phát video với header Range
-  When Backend kiểm tra bản ghi tương ứng trong bảng video_assets
-  Then API phản hồi mã HTTP 206 Partial Content
-  And dữ liệu được trả về theo đúng khoảng byte (chunk) yêu cầu
+Scenario: Upsert VideoAsset khi tạo hoặc sửa bài học video (Quyết định D1)
+  Given Giảng viên sở hữu khóa học gửi yêu cầu tạo/sửa bài học video ("POST /modules/:moduleId/lessons" hoặc "PATCH /lessons/:lessonId")
+  When payload có "type": "video", "storageUrl" và "duration"
+  Then Backend thực hiện upsert vào bảng "video_assets" (sử dụng ON CONFLICT (lesson_id) DO UPDATE)
+  And trường "status" mặc định khởi tạo là "processing" và hỗ trợ chuyển sang "ready"
+
+Scenario: Chặn người dùng không có quyền sở hữu sửa VideoAsset
+  Given người dùng không phải owner của khóa học và không phải admin
+  When cố tình gửi request tạo hoặc sửa VideoAsset của bài học
+  Then Backend từ chối và trả về mã lỗi HTTP 403 Forbidden
 ```
 
 #### [BE-PROGRESS-01] Xây dựng API ghi nhận tiến độ xem (FR-10, BR-06)
@@ -584,27 +589,28 @@ Scenario: Cập nhật ngưỡng 90% hoàn thành
   And nếu cập nhật sau đó có percent < 90% (do xem lại), trường "completed" vẫn giữ nguyên "true"
 ```
 
-#### [DB-PROGRESS-01] Thiết lập bảng LessonProgress, WatchSession & Ràng buộc Unique (Student, Lesson)
+#### [DB-PROGRESS-01] Xác minh Schema & Ràng buộc Toàn vẹn (video_assets, lesson_progress, watch_sessions)
 
 - **Assignee:** Phạm Văn Tú
 
-- **User Story:** Là một Kỹ sư Cơ sở dữ liệu, tôi muốn thiết kế bảng lưu tiến độ học tập và phiên xem video, để đảm bảo tính toàn vẹn dữ liệu cho thống kê sau này.
+- **User Story:** Là một Kỹ sư Cơ sở dữ liệu, tôi muốn đối soát và xác minh cấu trúc các bảng video và tiến độ đã có từ Sprint 1, để đảm bảo không cần tạo migration mới mà vẫn đáp ứng đầy đủ ràng buộc dữ liệu cho Sprint 4.
 
 - **Acceptance Criteria:**
 
 ```Gherkin
-Scenario: Lưu trữ an toàn dữ liệu tiến độ
-  Given hệ thống nhận được yêu cầu lưu tiến độ bài học
-  When bản ghi được UPSERT (Update/Insert) vào bảng LessonProgress
-  Then bảng đảm bảo ràng buộc UNIQUE (student_id, lesson_id)
-  And bảng watch_sessions được ghi log đầy đủ nhưng chưa ràng buộc tính toán phức tạp (Quyết định D3)
+Scenario: Xác minh schema và ràng buộc toàn vẹn dữ liệu tiến độ
+  Given các bảng "video_assets", "lesson_progress" và "watch_sessions" đã khởi tạo từ migration trước
+  When Kỹ sư Database kiểm tra cấu trúc và ràng buộc
+  Then xác nhận bảng "lesson_progress" có ràng buộc UNIQUE (student_id, lesson_id)
+  And không cần tạo thêm migration mới trong Sprint 4
+  And bảng "watch_sessions" sẵn sàng để ghi nhận log sự kiện
 ```
 
-#### [QA-VIDEO-01] Viết Integration Test (Playwright) kiểm tra ngưỡng hoàn thành video 90%
+#### [QA-VIDEO-01] Viết Integration Test (Playwright) kiểm tra ngưỡng hoàn thành video 90% và bảo mật tiến độ
 
 - **Assignee:** Nguyễn Hữu Tài
 
-- **User Story:** Là một Kỹ sư QA, tôi muốn tự động hóa kiểm thử luồng phát video và tiến độ, để đảm bảo rule 90% và sticky completed không bị phá vỡ.
+- **User Story:** Là một Kỹ sư QA, tôi muốn tự động hóa kiểm thử luồng phát video, ngưỡng hoàn thành và kiểm soát quyền truy cập, để đảm bảo tính toàn vẹn của dữ liệu học tập.
 
 - **Acceptance Criteria:**
 
@@ -614,6 +620,11 @@ Scenario: Kiểm thử tự động luồng Sticky Completed
   When tool tự động tua video đến 92%, sau đó tua ngược về 10%
   Then kết quả xác nhận (assertion) kiểm tra bài học vẫn hiển thị trạng thái Completed
   And bài test pass trên hệ thống CI
+
+Scenario: Kiểm thử kiểm soát truy cập đối tượng (SEC-03 / Authorization check)
+  Given tài khoản sinh viên chưa đăng ký (enroll) khóa học
+  When cố tình gửi request "POST /api/v1/lessons/{lessonId}/progress"
+  Then hệ thống từ chối cập nhật và trả về mã lỗi HTTP 403 Forbidden
 ```
 
 #### [PM-EVENT-01] Thiết kế tài liệu chi tiết Event Tracking Schema (docs/analytics-events.md) cho Video Analytics (mục 14.1)
