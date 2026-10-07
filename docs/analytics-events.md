@@ -22,9 +22,11 @@
 
 ---
 
-## 2. CẤU TRÚC GÓI TIN CHUNG (BASE EVENT PAYLOAD)
+## 2. CẤU TRÚC GÓI TIN CHUNG (BASE EVENT PAYLOAD - SPRINT SAU)
 
-Tất cả các sự kiện tương tác video đều phải chứa đầy đủ các trường dữ liệu tiêu chuẩn sau:
+Đây là schema đầy đủ dự kiến cho các sprint sau, khi API tiếp nhận video events được triển khai. Các trường `sessionId`, `sessionWatchSeconds` và `timestamp` thời gian máy khách không thuộc contract của Progress API trong Sprint 4 và không được suy đoán từ request hiện tại.
+
+Trong Sprint 4, Frontend chỉ gửi request Progress với dữ liệu thuộc contract đã thống nhất. Backend ghi log bằng dữ liệu có sẵn sau khi xử lý thành công request, sử dụng timestamp do server tạo; log Sprint 4 không bắt buộc có `sessionId` hoặc timestamp máy khách.
 
 | Trường dữ liệu | Kiểu dữ liệu | Bắt buộc | Mô tả |
 | :--- | :--- | :---: | :--- |
@@ -81,7 +83,7 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
 - Thời điểm kích hoạt: Tự động bắn định kỳ mỗi 10 giây (theo FR-10) khi video đang ở trạng thái phát (playing).
 - Mục đích: Cung cấp chuỗi nhịp tim (heartbeat) để tính toán tổng thời lượng xem thực tế (Watch Time) và vẽ biểu đồ mật độ người xem.
 - Trường mở rộng (Context properties):
-  - sessionWatchSeconds: float (đây là số giây thực tế sinh viên ngồi xem trong phiên, không tính thời gian pause/buffering hay thời gian nhảy khi tua).
+  - sessionWatchSeconds: float (giá trị tích lũy số giây thực tế sinh viên ngồi xem trong phiên tại thời điểm phát event, không tính thời gian pause/buffering hay thời gian nhảy khi tua).
   - positionPercent: float (dùng công thức currentTime / duration * 100, phân biệt với percent cao nhất lưu trong DB).
 
 - Ví dụ Payload JSON:
@@ -213,7 +215,7 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
    - Sinh viên bắt buộc phải có trạng thái enrollment = "active" hoặc "completed" đối với courseId tương ứng (BR-02).
 
 3. Xử lý lỗi kết nối mạng tại Client:
-   - Nếu gặp sự cố mất kết nối mạng khi gửi sự kiện định kỳ (video_progress_updated), trình duyệt lưu tạm giá trị currentTime gần nhất và thử gửi lại khi có mạng, đảm bảo không làm gián đoạn luồng video đang đệm sẵn.
+  - Nếu gặp sự cố mất kết nối mạng khi gửi request Progress trong Sprint 4, trình duyệt lưu tạm dữ liệu Progress gần nhất và thử gửi lại request Progress khi có mạng, đảm bảo không làm gián đoạn luồng video đang đệm sẵn. Event `video_progress_updated` do Backend sinh ra sau khi xử lý request thành công, không phải request được retry riêng từ Client.
 
 ---
 
@@ -221,6 +223,6 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
 
 Tài liệu này là nền tảng để triển khai các công thức tính toán tại Mục 14.2 SRS. `sessionId` là mã định danh duy nhất cho một phiên xem của một sinh viên đối với một video; mọi event phát sinh trong cùng phiên phải mang cùng `sessionId` để liên kết và phân tích. Việc lưu trữ `WatchSession` là phạm vi của Sprint 6/7, không bắt buộc triển khai trong Sprint 4.
 
-- Watch Time = Tổng các giá trị `sessionWatchSeconds` trong cùng `sessionId`; không dùng event `video_completed` làm mốc kết thúc vì sinh viên có thể tiếp tục xem sau khi đạt ngưỡng 90%.
+- Watch Time = Với mỗi `sessionId`, lấy giá trị `sessionWatchSeconds` tích lũy cuối cùng hoặc cao nhất hợp lệ trong phiên, sau đó cộng các giá trị đó giữa các phiên. Không cộng tất cả heartbeat trong cùng phiên (ví dụ 10 -> 20 -> 30 giây được tính là 30 giây). Nếu bị mất event cuối, kết quả có thể thiếu phần thời gian xem cuối phiên; không dùng event `video_completed` làm mốc kết thúc vì sinh viên có thể tiếp tục xem sau khi đạt ngưỡng 90%.
 - Video Completion Rate = (Số lượt xem đạt ngưỡng 90% / Tổng số lượt xem) * 100%, đúng theo định nghĩa tại SRS.
 - Drop-off Point = Phân bố `maxPosition` của `WatchSession` để tìm mốc thời gian có tỷ lệ dừng video cao nhất; không dùng `currentTime` của lần pause cuối vì sinh viên có thể tua ngược trước khi pause.
