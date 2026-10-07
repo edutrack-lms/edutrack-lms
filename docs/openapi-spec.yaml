@@ -283,17 +283,28 @@ components:
     LessonProgress:
       type: object
       description: |
-        completed là trạng thái sticky.
-        Khi percent >= 90, completed=true
-        và không reset khi xem lại.
+        Tiến độ xem video của student hiện tại.
 
-        Percent được tính bằng tỉ lệ thô (raw ratio) trước khi làm tròn.
-        completed=true chỉ khi: watchedSeconds / videoDuration >= 0.9
-        (videoDuration lấy từ video_assets.duration, không nhận từ client).
+        Backend lấy videoDuration từ video_assets.duration.
+        Client chỉ gửi watchedSeconds, là vị trí xem hiện tại tính bằng giây.
 
-        Ví dụ:
-        539/600 = 89.83% => chưa hoàn thành
-        540/600 = 90% => hoàn thành
+        currentPercent = watchedSeconds / videoDuration * 100.
+        percent lưu mức cao nhất giữa percent đã lưu và currentPercent,
+        không giảm khi student tua ngược hoặc xem lại.
+
+        completed là trạng thái sticky:
+        completed đã lưu = true thì tiếp tục giữ true.
+        Nếu chưa completed, chỉ chuyển thành true khi
+        watchedSeconds / videoDuration >= 0.9, trước khi làm tròn.
+
+        lastPosition lưu watchedSeconds của lần cập nhật được xử lý,
+        có thể giảm khi student tua ngược.
+
+        Ví dụ với video dài 600 giây:
+        - 539 giây: chưa hoàn thành.
+        - 540 giây: hoàn thành.
+        - Xem tới 552 giây rồi tua về 60 giây:
+          percent=92, completed=true, lastPosition=60.
       required:
         - percent
         - completed
@@ -611,10 +622,20 @@ paths:
                 required: {type: boolean}
                 videoAsset:
                   type: object
+                  description: |
+                    Chỉ áp dụng cho lesson có type=video.
+                    Khi gửi videoAsset, phải cung cấp đủ storageUrl và duration.
+                    Nếu không gửi videoAsset, chỉ tạo lesson, chưa tạo video asset.
+                    status do backend quản lý; client không được gửi trường này.
+                  additionalProperties: false
+                  required:
+                    - storageUrl
+                    - duration
                   properties:
                     storageUrl:
                       type: string
                       format: uri
+                      maxLength: 500
                     duration:
                       type: integer
                       minimum: 1
@@ -641,10 +662,20 @@ paths:
                 required: {type: boolean}
                 videoAsset:
                   type: object
+                  description: |
+                    Chỉ áp dụng cho lesson có type=video.
+                    Khi gửi videoAsset, phải cung cấp đủ storageUrl và duration.
+                    Nếu không gửi videoAsset, giữ nguyên asset hiện có.
+                    status do backend quản lý; client không được gửi trường này.
+                  additionalProperties: false
+                  required:
+                    - storageUrl
+                    - duration
                   properties:
                     storageUrl:
                       type: string
                       format: uri
+                      maxLength: 500
                     duration:
                       type: integer
                       minimum: 1
@@ -715,6 +746,10 @@ paths:
         Sticky completed: khi watchedSeconds / duration >= 0.9 (tỉ lệ thô, chưa làm tròn)
         thì `completed` được set true và không bao giờ bị reset về false
         khi student tua ngược xem lại.
+
+        percent giữ mức cao nhất đã ghi nhận, không giảm khi xem lại.
+        lastPosition lưu watchedSeconds của lần cập nhật được xử lý.
+        Các quy tắc tính tiến độ tuân theo schema LessonProgress.
       tags:
         - Progress
       security:
@@ -759,7 +794,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '403':
-          description: Student chưa enroll khóa học chứa lesson này
+          description: Người dùng không phải student hoặc student chưa enroll hợp lệ vào khóa học chứa lesson
           content:
             application/json:
               schema:
