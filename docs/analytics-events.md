@@ -4,7 +4,7 @@
 - Tác giả: Trần Nguyễn Nhật Linh (M5 — Video Analytics Lead)
 - Tài liệu tham chiếu: docs/SRS_Topic_16.md (Mục 14.1), docs/sprint3-contract-freeze.md, Sprint4_plan.md
 - Mã nhiệm vụ: PM-EVENT-01
-- Phiên bản: 1.0.0 (Sprint 4 Baseline)
+- Phiên bản: 1.1.0 (Đã cập nhật theo Contract Review Sprint 4)
 
 ---
 
@@ -16,8 +16,9 @@
 
 2. Nguyên tắc triển khai tại Sprint 4:
    - Bất đồng bộ, không gây nghẽn (Non-blocking / Fire-and-forget): Việc gửi tracking không được làm giật, lag trình phát video của sinh viên.
-   - Cơ chế Log-only: Tại Sprint 4, các sự kiện này được ghi nhận dưới dạng nhật ký có cấu trúc (structured log) tại backend để đối soát, chưa bắt buộc lưu đồng thời vào bảng quan hệ phức tạp watch_sessions nhằm giảm tải cho Database.
-   - Tính nhất quán với Progress: Sự kiện video_completed được kích hoạt đồng bộ khi tiến độ bài học đạt ngưỡng hoàn thành >= 90% (theo quy tắc Sticky Completed).
+  - Cơ chế Log-only: Tại Sprint 4, các sự kiện do Backend tự sinh được ghi nhận dưới dạng nhật ký có cấu trúc (structured log) tại backend để đối soát, chưa bắt buộc lưu đồng thời vào bảng quan hệ phức tạp watch_sessions nhằm giảm tải cho Database. Các Frontend events mới chỉ dừng ở mức schema thiết kế, chưa có cơ chế vận chuyển vào Backend trong Sprint 4.
+  - Tính nhất quán với Progress: Sự kiện video_completed chỉ được ghi log sau khi Backend cập nhật thành công trạng thái `completed = true` khi tiến độ bài học đạt ngưỡng hoàn thành >= 90% (theo quy tắc Sticky Completed).
+  - Phân định trách nhiệm (Sprint 4): Frontend chỉ gọi duy nhất API `POST /lessons/{lessonId}/progress`. Phần schema của các Frontend events (`video_started`, `video_paused`, `video_resumed`) chỉ là bản thiết kế cho Sprint sau; API tiếp nhận toàn bộ các event này chưa thuộc phạm vi Sprint 4. Hiện tại, các sự kiện `video_progress_updated` và `video_completed` do Backend tự sinh ra (ghi log) sau khi xử lý thành công API Progress.
 
 ---
 
@@ -29,6 +30,7 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
 | :--- | :--- | :---: | :--- |
 | eventId | string (UUIDv4) | Có | Mã định danh duy nhất của từng lượt bắn sự kiện |
 | eventName | string (enum) | Có | Tên sự kiện: video_started, video_progress_updated, video_paused, video_resumed, video_completed |
+| sessionId | string (UUID) | Có | Mã định danh phiên xem, dùng để liên kết các sự kiện phát sinh trong cùng một phiên |
 | studentId | string | Có | Mã định danh sinh viên lấy từ JWT claims |
 | courseId | string | Có | Mã định danh khóa học |
 | lessonId | string | Có | Mã định danh bài học |
@@ -54,8 +56,9 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
 
 ```JSON
 {
-  "eventId": "evt_a1b2c3d4-e5f6-7890-abcd-111111111111",
+  "eventId": "550e8400-e29b-41d4-a716-446655440000",
   "eventName": "video_started",
+  "sessionId": "7b7e3f2a-6f1b-4b6e-9a1c-2d3e4f5a6b70",
   "studentId": "usr_std_001",
   "courseId": "crs_web_101",
   "lessonId": "lsn_intro_01",
@@ -78,15 +81,16 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
 - Thời điểm kích hoạt: Tự động bắn định kỳ mỗi 10 giây (theo FR-10) khi video đang ở trạng thái phát (playing).
 - Mục đích: Cung cấp chuỗi nhịp tim (heartbeat) để tính toán tổng thời lượng xem thực tế (Watch Time) và vẽ biểu đồ mật độ người xem.
 - Trường mở rộng (Context properties):
-  - watchedSeconds: float (tổng số giây đã tích lũy trong phiên hiện tại).
-  - percent: float (tỷ lệ phần trăm tính theo currentTime / duration * 100).
+  - sessionWatchSeconds: float (đây là số giây thực tế sinh viên ngồi xem trong phiên, không tính thời gian pause/buffering hay thời gian nhảy khi tua).
+  - positionPercent: float (dùng công thức currentTime / duration * 100, phân biệt với percent cao nhất lưu trong DB).
 
 - Ví dụ Payload JSON:
 
 ```JSON
 {
-  "eventId": "evt_a1b2c3d4-e5f6-7890-abcd-222222222222",
+  "eventId": "550e8400-e29b-41d4-a716-446655440001",
   "eventName": "video_progress_updated",
+  "sessionId": "7b7e3f2a-6f1b-4b6e-9a1c-2d3e4f5a6b70",
   "studentId": "usr_std_001",
   "courseId": "crs_web_101",
   "lessonId": "lsn_intro_01",
@@ -96,8 +100,8 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
   "playbackRate": 1.0,
   "timestamp": "2026-10-05T12:00:10.000Z",
   "metadata": {
-    "watchedSeconds": 130.0,
-    "percent": 21.67
+    "sessionWatchSeconds": 10.0,
+    "positionPercent": 21.67
   }
 }
 ```
@@ -106,17 +110,18 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
 
 ### 3.3. Sự kiện `video_paused`
 
-- Thời điểm kích hoạt: Kích hoạt khi sinh viên bấm nút Tạm dừng (Pause), hoặc khi trình phát bị dừng do mất mạng, hoặc sinh viên chuyển tab trình duyệt.
+- Thời điểm kích hoạt: Chỉ kích hoạt khi trình phát thực sự chuyển sang trạng thái dừng (do user bấm hoặc buffer). Nếu user chuyển tab nhưng video vẫn đang chạy ngầm thì không phát sự kiện pause.
 - Mục đích: Xác định điểm rơi hoặc thời điểm học viên ngừng tiếp thu, phân biệt thời gian xem thật với thời gian treo máy.
 - Trường mở rộng (Context properties):
-  - pauseReason: string ("user_action" | "window_blur" | "buffering").
+  - pauseReason: string ("user_action" | "buffering").
 
 - Ví dụ Payload JSON:
 
 ```JSON
 {
-  "eventId": "evt_a1b2c3d4-e5f6-7890-abcd-333333333333",
+  "eventId": "550e8400-e29b-41d4-a716-446655440002",
   "eventName": "video_paused",
+  "sessionId": "7b7e3f2a-6f1b-4b6e-9a1c-2d3e4f5a6b70",
   "studentId": "usr_std_001",
   "courseId": "crs_web_101",
   "lessonId": "lsn_intro_01",
@@ -144,8 +149,9 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
 
 ```JSON
 {
-  "eventId": "evt_a1b2c3d4-e5f6-7890-abcd-444444444444",
+  "eventId": "550e8400-e29b-41d4-a716-446655440003",
   "eventName": "video_resumed",
+  "sessionId": "7b7e3f2a-6f1b-4b6e-9a1c-2d3e4f5a6b70",
   "studentId": "usr_std_001",
   "courseId": "crs_web_101",
   "lessonId": "lsn_intro_01",
@@ -164,9 +170,9 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
 
 ### 3.5. Sự kiện `video_completed`
 
-- Thời điểm kích hoạt: Kích hoạt ngay khi currentTime đạt ngưỡng >= 90% tổng thời lượng video (currentTime >= duration * 0.90, ví dụ 540s / 600s theo đặc tả FR-10).
-- Mục đích: Ghi nhận sinh viên đã học xong nội dung bài học video, kích hoạt cập nhật trạng thái LessonProgress sang completed = true.
-- Quy tắc bất biến (Sticky rule): Sự kiện này chỉ cần kích hoạt 1 lần duy nhất trên mỗi cặp (studentId, lessonId). Sau khi đã completed, các lần xem lại hoặc tua ngược không làm mất trạng thái này.
+- Thời điểm kích hoạt: Backend chỉ sinh ra event này sau khi đã cập nhật thành công trạng thái `completed = true` vào bảng LessonProgress thông qua API Progress, khi dữ liệu đạt ngưỡng >= 90% tổng thời lượng video (currentTime >= duration * 0.90, ví dụ 540s / 600s theo đặc tả FR-10). Nếu API thất bại hoặc bị từ chối thì không ghi nhận hoàn thành thành công.
+- Mục đích: Là log sự kiện phản ánh kết quả nghiệp vụ do Backend tự động sinh ra, không phải là nguyên nhân tự cập nhật LessonProgress.
+- Quy tắc bất biến (Sticky rule): Event chỉ được ghi nhận một lần khi Backend chuyển trạng thái từ `completed = false` sang `completed = true`. Cơ chế này dựa trên state đã lưu ở Backend, không dựa vào biến Frontend, để request lặp lại hoặc reload trang không tạo thêm lần chuyển trạng thái hoàn thành. Sprint 4 không cam kết cơ chế giao event exactly-once; yêu cầu bắt buộc là request lặp lại không tạo thêm lần chuyển trạng thái hoàn thành.
 - Trường mở rộng (Context properties):
   - thresholdRatio: float (ngưỡng quy định, cố định: 0.90).
   - isSticky: boolean (cố định: true).
@@ -175,8 +181,9 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
 
 ```JSON
 {
-  "eventId": "evt_a1b2c3d4-e5f6-7890-abcd-555555555555",
+  "eventId": "550e8400-e29b-41d4-a716-446655440004",
   "eventName": "video_completed",
+  "sessionId": "7b7e3f2a-6f1b-4b6e-9a1c-2d3e4f5a6b70",
   "studentId": "usr_std_001",
   "courseId": "crs_web_101",
   "lessonId": "lsn_intro_01",
@@ -197,12 +204,13 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
 ## 4. QUY TẮC RÀNG BUỘC VÀ TÍNH HỢP LỆ (DATA INTEGRITY & VALIDATION)
 
 1. Ràng buộc thời gian hợp lệ:
-   - 0 <= currentTime <= duration.
+  - 0 <= currentTime <= duration, trong đó `duration` dùng để validation phải là giá trị chuẩn lấy từ `video_assets.duration` trên Database, không phải giá trị client gửi.
    - Nếu client gửi dữ liệu dị thường (currentTime > duration), Backend phải từ chối xử lý, không ghi nhận tiến độ và ghi log cảnh báo (đúng luồng ngoại lệ FR-10).
 
 2. Quan hệ định danh (Ownership & Enrollment):
-   - studentId gửi lên bắt buộc phải khớp với định danh trong JWT Bearer Token.
-   - Sinh viên bắt buộc phải có trạng thái enrollment = "active" đối với courseId tương ứng (BR-02).
+    - Backend phải lấy `studentId` từ JWT Bearer Token đã xác thực; mọi `studentId` do Client gửi lên chỉ mang tính chất tham khảo (observational), không được dùng làm nguồn quyết định. Backend phải đối chiếu quan hệ lesson -> module -> course và bảo đảm `videoAssetId` thuộc lesson tương ứng.
+    - `duration` dùng để kiểm tra và tính tiến độ phải được lấy từ trường `video_assets.duration` trên Database. `courseId`, `lessonId`, `videoAssetId` và `duration` do Client gửi lên chỉ mang tính chất tham khảo (observational), không được dùng làm nguồn quyết định.
+   - Sinh viên bắt buộc phải có trạng thái enrollment = "active" hoặc "completed" đối với courseId tương ứng (BR-02).
 
 3. Xử lý lỗi kết nối mạng tại Client:
    - Nếu gặp sự cố mất kết nối mạng khi gửi sự kiện định kỳ (video_progress_updated), trình duyệt lưu tạm giá trị currentTime gần nhất và thử gửi lại khi có mạng, đảm bảo không làm gián đoạn luồng video đang đệm sẵn.
@@ -211,8 +219,8 @@ Tất cả các sự kiện tương tác video đều phải chứa đầy đủ
 
 ## 5. ÁNH XẠ CHỈ SỐ ANALYTICS CHO SPRINT 6 & 7
 
-Tài liệu này là nền tảng để triển khai các công thức tính toán tại Mục 14.2 SRS:
+Tài liệu này là nền tảng để triển khai các công thức tính toán tại Mục 14.2 SRS. `sessionId` là mã định danh duy nhất cho một phiên xem của một sinh viên đối với một video; mọi event phát sinh trong cùng phiên phải mang cùng `sessionId` để liên kết và phân tích. Việc lưu trữ `WatchSession` là phạm vi của Sprint 6/7, không bắt buộc triển khai trong Sprint 4.
 
-- Watch Time = Tổng thời gian tích lũy giữa video_started/video_resumed và video_paused/video_completed.
-- Video Completion Rate = (Tổng số sinh viên có sự kiện video_completed / Tổng sinh viên enroll) * 100%.
-- Drop-off Point = Tập hợp phân bố các giá trị currentTime tại sự kiện video_paused lần cuối của mỗi phiên học tập để tìm mốc thời gian có tỷ lệ dừng video cao nhất.
+- Watch Time = Tổng các giá trị `sessionWatchSeconds` trong cùng `sessionId`; không dùng event `video_completed` làm mốc kết thúc vì sinh viên có thể tiếp tục xem sau khi đạt ngưỡng 90%.
+- Video Completion Rate = (Số lượt xem đạt ngưỡng 90% / Tổng số lượt xem) * 100%, đúng theo định nghĩa tại SRS.
+- Drop-off Point = Phân bố `maxPosition` của `WatchSession` để tìm mốc thời gian có tỷ lệ dừng video cao nhất; không dùng `currentTime` của lần pause cuối vì sinh viên có thể tua ngược trước khi pause.
