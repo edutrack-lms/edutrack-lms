@@ -3,7 +3,7 @@
 **Trạng thái:** Accepted
 **Ngày:** Sprint 4, sau khi Linh xác nhận D1/D2/D3
 **Người ghi:** Tú (Database/Security)
-**Liên quan:** Sprint4_plan.md mục 0 (D1, D2), PR #83
+**Liên quan:** Sprint4_plan.md mục 0 (D1, D2), PR #83, PR #89, Issue #90
 
 ## 1. Bối cảnh
 
@@ -15,9 +15,15 @@ Tương tự, dữ liệu tiến độ xem (`lesson_progress`) có thể đượ
 
 ## 2. Quyết định
 
-**D1 — Nguồn video:** `video_assets.storage_url` là nguồn dữ liệu chính thức duy nhất cho nội dung video của lesson. `lessons.content_url` **không được dùng** cho `lesson.type = 'video'`.
+**D1 — Nguồn video:** Sử dụng bảng `video_assets` làm nguồn dữ liệu chính thức duy nhất với hai trường chính là `videoAsset.storageUrl` và `duration`. 
+- **Trạng thái Video**: Backend sẽ phân biệt rõ 3 trạng thái khi trả về dữ liệu:
+  - `processing`: Video đang được xử lý.
+  - `failed`: Xử lý video thất bại.
+  - `null` (Chưa có asset): Lesson chưa được upload video.
+- **Lưu ý về Migration 003**: Cột `lessons.content_url` (được sinh ra từ file `migrations/003_course_content_fields.sql`) **không được dùng** cho mục đích phát video để tránh nhầm lẫn.
 
 **D2 — Vị trí trả progress:** Tiến độ xem (`percent`, `completed`, `lastPosition`) của student hiện tại được nhúng trực tiếp vào response của `GET /api/v1/courses/{courseId}` (trong `findCourseWithContent()`). **Không tạo endpoint `GET` riêng** cho progress.
+- **Quy tắc phân quyền (Role-based)**: Việc nhúng dữ liệu progress chỉ áp dụng cho tài khoản Student đã enroll. Nếu người gọi API là Owner hoặc Admin của khóa học, API sẽ trả về `progress: null` (vì Instructor/Admin không có tiến độ học tập).
 
 ## 3. Lý do
 
@@ -38,11 +44,10 @@ Tương tự, dữ liệu tiến độ xem (`lesson_progress`) có thể đượ
 
 - Backend (`findCourseWithContent()`) phải JOIN `video_assets` theo `lesson_id` để lấy `video.url`/`video.duration`, JOIN `lesson_progress` theo `(student_id, lesson_id)` để lấy `progress`.
 - Nếu `video_assets.status != 'ready'`, API trả `video: null, videoStatus: "processing"` — không trả `storage_url` khi chưa sẵn sàng (tránh client phát video chưa xử lý xong).
-- Progress chỉ trả cho student đã enroll — Admin/Instructor không nhận field `progress` (đã ghi trong Sprint4_plan.md mục BE-PROGRESS-02).
 - Logic "percent không giảm, completed sticky" nằm ở **tầng service** (BE-PROGRESS-01), không phải ràng buộc DB — DB chỉ lưu giá trị cuối cùng sau khi service đã tính toán đúng.
 
-## 6. Việc còn lại (Tú, mục 2.1 — chờ OpenAPI)
+## 6. Kết quả đối chiếu Contract & Schema (Đã xác nhận)
 
-Sau khi Quân cập nhật `docs/openapi-spec.yaml`, verify lại:
-- Field name trong response JSON (`video.url`, `video.duration`, `progress.percent`, `progress.completed`, `progress.lastPosition`) có khớp đúng camelCase với tên cột snake_case tương ứng không (ai map, map ở đâu — giống vấn đề naming convention đã thống nhất từ Sprint 1).
-- `videoStatus` field (khi video chưa ready) có được định nghĩa rõ trong OpenAPI schema không, tránh FE (An) không biết xử lý trạng thái này.
+- OpenAPI đã được M2 cập nhật tại PR #89.
+- Cấu trúc Database (bảng `video_assets`, `lesson_progress`) và các file migrations (`001`, `002`, `003`) đã được M3 verify thành công, tương thích hoàn toàn với Contract mới.
+- **Link Evidence Database**: Xem chi tiết bằng chứng schema tại [Issue #90](https://github.com/edutrack-lms/edutrack-lms/issues/90).
