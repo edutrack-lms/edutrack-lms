@@ -3,6 +3,7 @@ const { createAuthMiddleware } = require('../middleware/auth.middleware');
 const { createOptionalAuthMiddleware } = require('../middleware/optional-auth.middleware');
 const { findUserById } = require('../services/user.service');
 const course = require('../services/course.service');
+const lesson = require('../services/lesson.service');
 
 function createCourseRouter({ db, tokenService }) {
   const router = express.Router();
@@ -118,11 +119,7 @@ function moduleMutation(db, id, body, isLesson) {
         const lessonRow = lessonResult.rows[0];
         if (!lessonRow) throw course.serviceError('NOT_FOUND', 'Không tìm thấy lesson.', 404);
         if (req.auth.user.role !== 'admin' && req.auth.user.id !== lessonRow.instructor_id) throw course.serviceError('FORBIDDEN', 'Bạn không có quyền với tài nguyên này.', 403);
-        const input = course.validateContentInput(body(req), true, true);
-        const fieldMap = { orderIndex: 'order_index', contentUrl: 'content_url' };
-        const keys = Object.keys(input); const updates = keys.map(k => fieldMap[k] || k); const values = keys.map(k => input[k]); values.push(id(req));
-        const result2 = await db.query(`UPDATE lessons SET ${updates.map((k,i) => `${k} = $${i+1}`).join(', ')} WHERE id = $${values.length} RETURNING id,module_id,title,type,order_index,required,content,content_url`, values);
-        return res.json(course.mapLesson(result2.rows[0], true));
+        return res.json(await lesson.updateLesson(db, id(req), body(req), req.auth.user));
       }
       const result = await db.query(`SELECT m.id, m.course_id, c.instructor_id FROM modules m JOIN courses c ON c.id = m.course_id WHERE m.id = $1`, [id(req)]);
       const row = result.rows[0]; if (!row) throw course.serviceError('NOT_FOUND', 'Không tìm thấy module.', 404);
@@ -158,9 +155,7 @@ function lessonCreate(db) {
       const result = await db.query(`SELECT m.id, c.instructor_id FROM modules m JOIN courses c ON c.id = m.course_id WHERE m.id = $1`, [req.params.moduleId]);
       const row = result.rows[0]; if (!row) throw course.serviceError('NOT_FOUND', 'Không tìm thấy module.', 404);
       if (req.auth.user.role !== 'admin' && req.auth.user.id !== row.instructor_id) throw course.serviceError('FORBIDDEN', 'Bạn không có quyền với tài nguyên này.', 403);
-      const input = course.validateContentInput(req.body, false, true);
-      const inserted = await db.query(`INSERT INTO lessons (module_id, title, type, order_index, required, content, content_url) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id,module_id,title,type,order_index,required,content,content_url`, [req.params.moduleId,input.title,input.type,input.orderIndex,input.required ?? true,input.content ?? null,input.contentUrl ?? null]);
-      res.status(201).json(course.mapLesson(inserted.rows[0], true));
+      res.status(201).json(await lesson.createLesson(db, req.params.moduleId, req.body, req.auth.user));
     } catch (error) { next(error); }
   };
 }
