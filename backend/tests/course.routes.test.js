@@ -295,7 +295,9 @@ test('TC-ENROLL-03: enrolled student receives lesson content', async (t) => {
 
   assert.equal(response.status, 200);
   assert.equal(response.body.modules[0].lessons[0].content, 'private lesson content');
-  assert.equal(response.body.modules[0].lessons[0].contentUrl, 'https://cdn.example.test/lesson.mp4');
+  // Sprint 4 D1: legacy contentUrl is never a video source, even without an asset.
+  assert.equal(response.body.modules[0].lessons[0].contentUrl, undefined);
+  assert.equal(response.body.modules[0].lessons[0].videoAsset, null);
 });
 
 test('admin and course owner receive lesson content without enrollment', async (t) => {
