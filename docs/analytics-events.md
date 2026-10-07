@@ -32,7 +32,7 @@ Trong Sprint 4, Frontend chỉ gửi request Progress với dữ liệu thuộc 
 | :--- | :--- | :---: | :--- |
 | eventId | string (UUIDv4) | Có | Mã định danh duy nhất của từng lượt bắn sự kiện |
 | eventName | string (enum) | Có | Tên sự kiện: video_started, video_progress_updated, video_paused, video_resumed, video_completed |
-| sessionId | string (UUID) | Có | Mã định danh phiên xem, dùng để liên kết các sự kiện phát sinh trong cùng một phiên |
+| sessionId | string (UUID) | Không | Mã định danh phiên xem, dùng để liên kết các sự kiện phát sinh trong cùng một phiên |
 | studentId | string | Có | Mã định danh sinh viên lấy từ JWT claims |
 | courseId | string | Có | Mã định danh khóa học |
 | lessonId | string | Có | Mã định danh bài học |
@@ -40,7 +40,7 @@ Trong Sprint 4, Frontend chỉ gửi request Progress với dữ liệu thuộc 
 | currentTime | integer / float | Có | Vị trí hiện tại của đầu phát video (tính bằng giây) |
 | duration | integer / float | Có | Tổng thời lượng của video (tính bằng giây) |
 | playbackRate | float | Không | Tốc độ phát video tại thời điểm bắn sự kiện (1.0, 1.25, 1.5, 2.0). Mặc định 1.0 |
-| timestamp | string (ISO 8601) | Có | Thời gian xảy ra sự kiện tại máy khách (UTC format: YYYY-MM-DDTHH:mm:ss.sssZ) |
+| timestamp | string (ISO 8601) | Không | Thời gian xảy ra sự kiện tại máy khách (UTC format: YYYY-MM-DDTHH:mm:ss.sssZ) |
 
 ---
 
