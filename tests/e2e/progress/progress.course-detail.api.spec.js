@@ -1,0 +1,257 @@
+// tests/e2e/progress/progress.course-detail.api.spec.js
+// QA-VIDEO-01 — Resume progress trong Course Detail (BE-PROGRESS-02, issue #93, PR #101)
+// Trạng thái: PASS-LOCAL (nếu có) KHÔNG phải evidence — chỉ PASS-CI + SHA mới tính.
+// Nguồn: backend/COURSE_PROGRESS.md (PR #101). Chưa đối chiếu docs/openapi-spec.yaml.
+//
+// ASSUMPTION cần xác nhận khi chạy lần đầu (xem response thật của GET Course Detail):
+//  A1. Lesson nằm đâu đó trong body (modules[].lessons[]), có field `id` và `progress`.
+//      Helper findById() tìm đệ quy theo id nên không phụ thuộc tên mảng.
+//  A2. GET /api/v1/courses/{courseId} trả 200 cho khách với course published (public outline).
+//
+// TODO: tách ADAPTER dùng chung với progress.api.spec.js sau khi #100 merge (hiện cố ý sao chép
+// để không đụng file đã commit).
+import { test, expect } from '@playwright/test';
+import bcrypt from 'bcryptjs';
+import { getDbClient, insertUser, insertCourse } from '../helpers/db.js';
+
+/* ============================== ADAPTER ============================== */
+
+const PASSWORD = 'password123';
+let passwordHash;
+
+test.beforeAll(async () => {
+  passwordHash = await bcrypt.hash(PASSWORD, 12);
+});
+
+const ROUTES = {
+  login: '/api/v1/auth/login',
+  createModule: (courseId) => `/api/v1/courses/${courseId}/modules`,
+  enroll: (courseId) => `/api/v1/courses/${courseId}/enroll`,
+  progress: (lessonId) => `/api/v1/lessons/${lessonId}/progress`,
+  courseDetail: (courseId) => `/api/v1/courses/${courseId}`,
+};
+
+async function expectOk(res, label) {
+  if (res.status() >= 300) {
+    throw new Error(`${label} thất bại: HTTP ${res.status()} — ${await res.text()}`);
+  }
+}
+
+const uniq = () => `${Date.now()}_${Math.floor(Math.random() * 1e6)}`;
+const auth = (token) => ({ Authorization: `Bearer ${token}` });
+
+async function loginAs(request, role, emailPrefix) {
+  const email = `${emailPrefix}-${uniq()}@example.com`;
+  let user;
+  const db = await getDbClient();
+  try {
+    user = await insertUser(db, { name: `${role} seed`, email, passwordHash, role });
+  } finally {
+    await db.end?.();
+  }
+  const res = await request.post(ROUTES.login, { data: { email, password: PASSWORD } });
+  expect(res.status(), `login phải thành công cho role ${role}`).toBe(200);
+  const { accessToken } = await res.json();
+  return { token: accessToken, user };
+}
+
+async function getProgressRows(studentId, lessonId) {
+  const db = await getDbClient();
+  try {
+    const r = await db.query(
+      'SELECT * FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
+      [studentId, lessonId],
+    );
+    return r.rows;
+  } finally {
+    await db.end?.();
+  }
+}
+
+/** Course published + module + 1 video lesson (ready, duration) + studentA đã enroll. studentB, outsider chưa. */
+async function seedContext(request, { duration = 600 } = {}) {
+  const instructor = await loginAs(request, 'instructor', 'qa_owner');
+  const studentA = await loginAs(request, 'student', 'qa_student_a');
+  const studentB = await loginAs(request, 'student', 'qa_student_b');
+  const outsider = await loginAs(request, 'student', 'qa_outsider');
+  const admin = await loginAs(request, 'admin', 'qa_admin');
+
+  let courseId;
+  let lessonId;
+  const db = await getDbClient();
+  try {
+    const course = await insertCourse(db, {
+      instructorId: instructor.user.id,
+      title: `QA course ${uniq()}`,
+      status: 'published',
+    });
+    courseId = course.id;
+
+    const m = await request.post(ROUTES.createModule(courseId), {
+      headers: auth(instructor.token),
+      data: { title: 'Module 1', orderIndex: 0 },
+    });
+    await expectOk(m, 'tạo module');
+    const moduleId = (await m.json()).id;
+
+    const lessonRes = await db.query(
+      `INSERT INTO lessons (module_id, title, type, order_index)
+       VALUES ($1, 'Video 1', 'video', 0) RETURNING id`,
+      [moduleId],
+    );
+    lessonId = lessonRes.rows[0].id;
+
+    await db.query(
+      `INSERT INTO video_assets (lesson_id, storage_url, duration, status)
+       VALUES ($1, 'https://example.test/qa-video.mp4', $2, 'ready')`,
+      [lessonId, duration],
+    );
+
+    const e = await request.post(ROUTES.enroll(courseId), { headers: auth(studentA.token) });
+    await expectOk(e, 'enroll student A');
+  } finally {
+    await db.end?.();
+  }
+  return { instructor, studentA, studentB, outsider, admin, courseId, lessonId, duration };
+}
+
+const postProgress = (request, ctx, token, watchedSeconds) =>
+  request.post(ROUTES.progress(ctx.lessonId), { headers: auth(token), data: { watchedSeconds } });
+
+const getDetail = (request, ctx, token, query = '') =>
+  request.get(`${ROUTES.courseDetail(ctx.courseId)}${query}`, token ? { headers: auth(token) } : {});
+
+/** Tìm đệ quy object có id === target (ASSUMPTION A1). */
+function findById(node, id) {
+  if (node && typeof node === 'object') {
+    if (node.id === id) return node;
+    for (const v of Object.values(node)) {
+      const hit = findById(v, id);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
+async function lessonProgress(request, ctx, token, query = '') {
+  const res = await getDetail(request, ctx, token, query);
+  expect(res.status(), 'GET Course Detail phải 200').toBe(200);
+  const lesson = findById(await res.json(), ctx.lessonId);
+  expect(lesson, `không tìm thấy lesson ${ctx.lessonId} trong response Course Detail`).not.toBeNull();
+  return lesson.progress;
+}
+
+/* ================================ TESTS ================================ */
+
+test.describe('Course Detail — resume progress của student đã enroll', () => {
+  let ctx;
+  test.beforeEach(async ({ request }) => {
+    ctx = await seedContext(request);
+  });
+
+  test('chưa có progress => progress=null', async ({ request }) => {
+    expect(await lessonProgress(request, ctx, ctx.studentA.token)).toBeNull();
+  });
+
+  // [PG-04 qua GET] 552 rồi tua về 60
+  test('POST 552 rồi 60 => GET trả {percent:92, completed:true, lastPosition:60}', async ({ request }) => {
+    await postProgress(request, ctx, ctx.studentA.token, 552);
+    await postProgress(request, ctx, ctx.studentA.token, 60);
+    const progress = await lessonProgress(request, ctx, ctx.studentA.token);
+    expect(progress).toMatchObject({ percent: 92, completed: true, lastPosition: 60 });
+    expect(typeof progress.percent).toBe('number'); // DECIMAL phải được chuyển thành JSON number
+  });
+
+  // [PG-01..03 qua GET] ngưỡng 90% không bị làm tròn
+  for (const c of [
+    { watched: 539, completed: false },
+    { watched: 540, completed: true },
+  ]) {
+    test(`POST ${c.watched} => GET completed=${c.completed}, lastPosition=${c.watched}`, async ({ request }) => {
+      await postProgress(request, ctx, ctx.studentA.token, c.watched);
+      const progress = await lessonProgress(request, ctx, ctx.studentA.token);
+      expect(progress.completed).toBe(c.completed);
+      expect(progress.lastPosition).toBe(c.watched);
+    });
+  }
+
+  // GET phải read-only: không tạo/sửa row
+  test('GET không ghi DB (rows trước = rows sau)', async ({ request }) => {
+    await postProgress(request, ctx, ctx.studentA.token, 300);
+    const before = await getProgressRows(ctx.studentA.user.id, ctx.lessonId);
+    await getDetail(request, ctx, ctx.studentA.token);
+    await getDetail(request, ctx, ctx.studentA.token);
+    const after = await getProgressRows(ctx.studentA.user.id, ctx.lessonId);
+    expect(after).toEqual(before);
+  });
+
+  test('GET khi chưa có progress không tạo row mới', async ({ request }) => {
+    await getDetail(request, ctx, ctx.studentA.token);
+    expect(await getProgressRows(ctx.studentA.user.id, ctx.lessonId)).toHaveLength(0);
+  });
+});
+
+test.describe('Course Detail — cô lập dữ liệu giữa các student (SEC-03)', () => {
+  let ctx;
+  test.beforeEach(async ({ request }) => {
+    ctx = await seedContext(request);
+    // studentB cũng enroll để so sánh công bằng với studentA
+    const e = await request.post(ROUTES.enroll(ctx.courseId), { headers: auth(ctx.studentB.token) });
+    await expectOk(e, 'enroll student B');
+  });
+
+  // [PG-19]
+  test('student B không thấy progress của student A', async ({ request }) => {
+    await postProgress(request, ctx, ctx.studentA.token, 552);
+    expect(await lessonProgress(request, ctx, ctx.studentB.token)).toBeNull();
+    expect(await lessonProgress(request, ctx, ctx.studentA.token)).toMatchObject({ lastPosition: 552 });
+  });
+
+  test('lịch sử của A và B độc lập', async ({ request }) => {
+    await postProgress(request, ctx, ctx.studentA.token, 552);
+    await postProgress(request, ctx, ctx.studentB.token, 100);
+    expect(await lessonProgress(request, ctx, ctx.studentA.token)).toMatchObject({ lastPosition: 552, completed: true });
+    expect(await lessonProgress(request, ctx, ctx.studentB.token)).toMatchObject({ lastPosition: 100, completed: false });
+  });
+
+  // Identity chỉ lấy từ token, không từ request
+  test('giả mạo studentId qua query string vẫn nhận progress của chính mình', async ({ request }) => {
+    await postProgress(request, ctx, ctx.studentA.token, 552);
+    const spoof = `?studentId=${ctx.studentA.user.id}&userId=${ctx.studentA.user.id}`;
+    expect(await lessonProgress(request, ctx, ctx.studentB.token, spoof)).toBeNull();
+  });
+});
+
+test.describe('Course Detail — người không phải student đã enroll không nhận progress cá nhân', () => {
+  let ctx;
+  test.beforeEach(async ({ request }) => {
+    ctx = await seedContext(request);
+    await postProgress(request, ctx, ctx.studentA.token, 552); // có dữ liệu để chứng minh không bị lộ
+  });
+
+  // COURSE_PROGRESS.md: progress là null. #89 ghi "không có field progress" => chấp nhận cả hai, cái cần chặn là LỘ dữ liệu.
+  // Hỏi Quân: null hay không có field? (lệch giữa #89 và COURSE_PROGRESS.md)
+  test('student chưa enroll => không có progress', async ({ request }) => {
+    expect((await lessonProgress(request, ctx, ctx.outsider.token)) ?? null).toBeNull();
+  });
+
+  test('khách (không token) => không có progress', async ({ request }) => {
+    expect((await lessonProgress(request, ctx, null)) ?? null).toBeNull();
+  });
+
+  test('instructor owner => không có progress', async ({ request }) => {
+    expect((await lessonProgress(request, ctx, ctx.instructor.token)) ?? null).toBeNull();
+  });
+
+  test('admin => không có progress', async ({ request }) => {
+    expect((await lessonProgress(request, ctx, ctx.admin.token)) ?? null).toBeNull();
+  });
+});
+
+test.describe('Course Detail — pending / blocked', () => {
+  test.skip('enrollment dropped => không có progress — TODO seed đổi status enrollment qua DB (cần tên bảng/cột từ Tú)', async () => {});
+  test.skip('token sai/hết hạn trên Course Detail — TODO hỏi Quân: 401 hay coi như khách?', async () => {});
+  test.skip('lesson quiz => progress=null — TODO seed lesson quiz', async () => {});
+  test.skip('video processing/failed vẫn giữ progress đã lưu nhưng ẩn URL — TODO seed asset 3 trạng thái (#99)', async () => {});
+  test.skip('course draft: student không thấy, owner/admin thấy — TODO seed course draft', async () => {});
+});
