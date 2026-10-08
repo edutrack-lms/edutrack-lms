@@ -37,7 +37,7 @@ test('authorized course detail maps ready metadata without legacy URL or raw DB 
   assert.equal(item.videoStatus, 'ready');
   assert.equal(item.content, 'Private text');
   assert.equal(item.contentUrl, undefined);
-  assert.equal(item.progress, null, 'resume is deferred to BE-PROGRESS-02');
+  assert.equal(item.progress, null, 'no enrolled student context was supplied');
   assert.equal(JSON.stringify(result).includes('legacy.test'), false);
   assert.equal(JSON.stringify(result).includes('storage_url'), false);
 });

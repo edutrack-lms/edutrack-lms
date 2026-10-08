@@ -298,7 +298,8 @@ test('Progress API with real PostgreSQL, JWT, concurrency and logs', { skip: !co
       const detail = await fetch(`http://127.0.0.1:${server.address().port}/api/v1/courses/${course.id}`,
         { headers: { authorization: `Bearer ${tokens.student}` } });
       const lesson = (await detail.json()).modules.flatMap((item) => item.lessons).find((item) => item.id === lessonId);
-      assert.equal(lesson.progress, null, '#93 owns progress reads for resume');
+      assert.deepEqual(lesson.progress, { percent: 92, completed: true, lastPosition: 60 },
+        '#93 now returns the state written by #92 through Course Detail');
     });
   } finally {
     for (const server of servers) {

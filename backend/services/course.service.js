@@ -129,7 +129,9 @@ async function findCourse(db, courseId) {
   return result.rows[0] || null;
 }
 
-async function findCourseWithContent(db, courseId, includeContent) {
+// progressStudentId is supplied only by the route after authentication and
+// active/completed enrollment checks, never from query parameters or a body.
+async function findCourseWithContent(db, courseId, includeContent, progressStudentId = null) {
   const course = await findCourse(db, courseId);
   if (!course) return null;
   const modules = await db.query(
@@ -173,6 +175,26 @@ async function findCourseWithContent(db, courseId, includeContent) {
           storageUrl: asset.storage_url,
           duration: asset.duration,
           status: asset.status
+        };
+      }
+    }
+  }
+  if (includeContent && progressStudentId && videoLessons.length) {
+    const progress = await db.query(
+      `SELECT lesson_id, percent, completed, last_position
+       FROM lesson_progress WHERE student_id = $1 AND lesson_id = ANY($2::uuid[])`,
+      [progressStudentId, videoLessons.map((lesson) => lesson.id)]
+    );
+    const byLesson = new Map(progress.rows.map((row) => [row.lesson_id, row]));
+    for (const lesson of videoLessons) {
+      const saved = byLesson.get(lesson.id);
+      if (saved) {
+        // DECIMAL is returned as a string by pg. Do not recompute completion
+        // or derive resume from percent: last_position may decrease on replay.
+        lesson.progress = {
+          percent: Number(saved.percent),
+          completed: saved.completed,
+          lastPosition: saved.last_position
         };
       }
     }
