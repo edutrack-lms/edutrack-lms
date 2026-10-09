@@ -28,6 +28,13 @@ For a 600-second video:
 
 Only `watchedSeconds` is required. Unlike older Sprint 4 planning examples, `totalSeconds` is not required or trusted. Identity comes from the authenticated user, course/asset relationships and duration from DB. Extra client fields (including studentId, totalSeconds, percent, completed, sessionId and timestamp) are ignored and not copied into logs; the frozen request schema does not forbid additional properties.
 
+The 200 response references OpenAPI `LessonProgress`, whose required fields are
+`percent`, `completed`, and `lastPosition`. `lessonId` is a path parameter, not a
+required response field; QA must not require it in the response. Percent is a
+JSON number rounded to two decimal places, not a fixed-width string (`90` is
+valid; it need not be serialized as `90.00`). The OpenAPI description now makes
+this existing implementation behavior explicit; the response shape is unchanged.
+
 - `watchedSeconds` must be a nonnegative integer, at most the current DB duration (and within PostgreSQL INTEGER range).
 - Store percent rounded to two decimals, retaining `max(previousPercent, currentPercent)` atomically.
 - Completion uses the **raw** 90% threshold before rounding; once true, it stays true.

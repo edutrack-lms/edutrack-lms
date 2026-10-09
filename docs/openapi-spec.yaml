@@ -289,6 +289,7 @@ components:
         Client chỉ gửi watchedSeconds, là vị trí xem hiện tại tính bằng giây.
 
         currentPercent = watchedSeconds / videoDuration * 100.
+        currentPercent được làm tròn đến hai chữ số thập phân khi lưu/trả percent.
         percent lưu mức cao nhất giữa percent đã lưu và currentPercent,
         không giảm khi student tua ngược hoặc xem lại.
 
@@ -301,10 +302,14 @@ components:
         có thể giảm khi student tua ngược.
 
         Ví dụ với video dài 600 giây:
-        - 539 giây: chưa hoàn thành.
-        - 540 giây: hoàn thành.
+        - 100 giây: percent=16.67, chưa hoàn thành (khi chưa có tiến độ cao hơn).
+        - 539 giây: percent=89.83, chưa hoàn thành (khi chưa có tiến độ cao hơn).
+        - 540 giây: percent=90, hoàn thành.
         - Xem tới 552 giây rồi tua về 60 giây:
           percent=92, completed=true, lastPosition=60.
+        Với video dài 100000 giây, vị trí 89999 giây có thể trả
+        percent=90 nhưng completed=false nếu chưa từng hoàn thành;
+        client phải đọc completed, không suy ra từ percent đã làm tròn.
       required:
         - percent
         - completed
@@ -314,6 +319,10 @@ components:
           type: number
           minimum: 0
           maximum: 100
+          description: |
+            Tiến độ cao nhất đã lưu, làm tròn đến hai chữ số thập phân.
+            Là JSON number, không phải chuỗi định dạng cố định hai chữ số;
+            ví dụ 90 hoặc 16.67 đều hợp lệ.
         completed:
           type: boolean
         lastPosition:
