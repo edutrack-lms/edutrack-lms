@@ -23,7 +23,12 @@ test('Course Detail resume with PostgreSQL, JWT and Progress API', { skip: !conn
   try {
     await control.query(`CREATE SCHEMA "${schema}"`);
     createdSchema = true;
-    for (const name of ['001_init_schema.sql', '002_auth_hardening.sql', '003_course_content_fields.sql']) {
+    for (const name of [
+      '001_init_schema.sql',
+      '002_auth_hardening.sql',
+      '003_course_content_fields.sql',
+      '004_video_progress_constraints.sql'
+    ]) {
       await db.query(readFileSync(path.join(__dirname, '../../migrations', name), 'utf8'));
     }
     const accessSecret = randomBytes(32).toString('hex');

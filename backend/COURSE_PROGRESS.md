@@ -2,11 +2,11 @@
 
 ## Scope and branch dependency
 
-`feature/BE-PROGRESS-02-resume-progress` starts from #92 commit `a077338`.
-The dependency chain is #98 (#90) → #99 (#91) → #100 (#92) → this change (#93).
-None of those PRs needs to be merged to develop this branch. Review this change
-against `feature/BE-PROGRESS-01-update-progress-api` while dependencies are open.
-After dependencies merge, update the branch and rerun CI before merging #93.
+`feature/BE-PROGRESS-02-resume-progress` has been rebased onto `main`
+after PR #100 merged at `540460c`.
+Dependencies #98 (#90), #99 (#91), and #100 (#92) are now merged.
+Review this PR against `main`; its diff contains the #93 resume changes
+and related tests/documentation.
 
 This implements D2 using the existing `GET /api/v1/courses/{courseId}`. There is
 no separate GET progress endpoint, new migration, course completion percentage,
@@ -70,7 +70,7 @@ New tests are implementation drafts for Tài to review, not Sprint acceptance.
 - Existing #91/#92 tests that intentionally expected null before #93 are updated
   only for authorized students with saved progress; access assertions remain.
 
-Use only a disposable test database with migrations 001 → 002 → 003 applied:
+Use only a disposable test database with migrations 001 → 002 → 003 → 004 applied:
 
 ```sh
 # From backend/. All three variables must point to a disposable test database.
@@ -93,3 +93,15 @@ does not replace CI evidence or an actual browser/player resume demo.
   progress, authentication and enrollment suites also passed.
 - `git diff --check` passed. GitHub CI (Node.js 22 / PostgreSQL 14) and real
   frontend/player resume verification remain pending after push/review.
+
+## Local verification after rebase (2026-10-09)
+
+- Rebased onto main after PR #100 merged at 540460c.
+- Environment: Node.js 26.5.0 / PostgreSQL 14 in a dedicated Docker test database.
+- Public test schema and progress/resume integration schemas use migrations 001–004.
+- SQL constraint verification: 10 PASS; verification fixtures rolled back.
+- Full npm run coverage: 155 passed, 0 failed, 0 skipped.
+- Overall backend line coverage: 89.56%.
+- Resume checks passed: POST → GET, sticky completion after seek-back,
+  student isolation, null versus saved zero, and read-only GET behavior.
+- CI on the updated PR commit and frontend/player verification remain pending.
