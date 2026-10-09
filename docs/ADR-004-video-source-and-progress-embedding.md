@@ -3,7 +3,7 @@
 **Trạng thái:** Accepted
 **Ngày:** Sprint 4, sau khi Linh xác nhận D1/D2/D3
 **Người ghi:** Tú (Database/Security)
-**Liên quan:** Sprint4_plan.md mục 0 (D1, D2), PR #83, PR #89, Issue #90, PR #96, PR #102
+**Liên quan:** Sprint4_plan.md mục 0 (D1, D2), PR #83, PR #89, Issue #90, PR #96, PR #102 (đã merge)
 
 ## 1. Bối cảnh
 
@@ -26,7 +26,7 @@ Tương tự, dữ liệu tiến độ xem (`lesson_progress`) có thể đượ
 ## 3. Lý do
 
 - **D1:** `video_assets` đã được thiết kế từ Sprint 1 đúng cho mục đích này — tách biệt metadata video (storage, duration, status xử lý) khỏi bảng `lessons`, tránh các cột luôn NULL khi `lesson.type != 'video'` (đã giải thích trong ERD Sprint 1, mục chuẩn hóa 3NF). Dùng `lessons.content_url` song song sẽ tạo 2 nguồn sự thật (data duplication), dễ lệch dữ liệu.
-- **D2:** Student luôn cần xem course detail trước khi xem video (qua enroll). Nhúng progress vào cùng 1 response giảm số lượt gọi API, tránh race-condition giữa 2 lần gọi riêng (course detail và progress) cho cùng 1 lần render trang.
+- **D2:** Student luôn cần xem course detail trước khi xem video (qua enroll). Nhúng progress vào cùng 1 response giúp **giảm số lượt gọi API và nhu cầu ghép hai response phía client** (lưu ý: việc nhúng dữ liệu không tự bảo đảm snapshot nhất quán khi có cập nhật đồng thời).
 
 ## 4. Schema hiện có và Constraint bổ sung
 
@@ -39,21 +39,22 @@ Tương tự, dữ liệu tiến độ xem (`lesson_progress`) có thể đượ
 | `watch_sessions` | — | `001_init_schema.sql` | Không dùng ở Sprint 4 (Linh chốt log-only, chưa ghi DB) — bảng vẫn giữ nguyên, không xóa, dự phòng Sprint sau |
 
 - **Schema 001–003 đủ để bắt đầu triển khai chức năng Sprint 4.**
-- **Migration 004** (trong PR [#102](https://github.com/edutrack-lms/edutrack-lms/pull/102) - đang review) là phần hardening bổ sung, không phải điều kiện block để bắt đầu backend.
+- **Migration 004** (trong PR [#102](https://github.com/edutrack-lms/edutrack-lms/pull/102) - đã merge) là phần hardening bổ sung, không phải điều kiện block để bắt đầu backend.
 - Ràng buộc DB `CHECK (NOT completed OR percent >= 90)` chỉ kiểm tra tính hợp lệ của một trạng thái, nó không tự thực thi việc chuyển đổi `completed=true`. Logic đảm bảo `percent` không giảm và `completed` sticky vẫn hoàn toàn do service của Backend xử lý.
 
 ## 5. Hệ quả / Triển khai
 
 - Backend (API) sẽ **truy vấn/liên kết theo `lesson_id` và `student_id`** (có thể dùng JOIN hoặc batch query tùy ý để tối ưu hiệu năng).
 - **Quy tắc trả về Video Metadata & Status:**
-  - **Với user có quyền đọc (Student có enrollment active/completed):**
+  - **Với nhóm có quyền đọc (Owner/Admin và Student có enrollment active/completed):**
+    - Nhóm Owner/Admin sẽ nhận `progress: null` nhưng **vẫn đọc được video metadata**.
     - Asset `ready` ➔ Trả về object metadata (`videoAsset.storageUrl`, `videoAsset.duration`), `videoStatus: "ready"`.
     - Asset `processing` ➔ `videoAsset: null`, `videoStatus: "processing"`.
     - Asset `failed` ➔ `videoAsset: null`, `videoStatus: "failed"`.
     - Không có asset hoặc lesson không phải video ➔ `videoAsset: null`, `videoStatus: null`.
     - *Lưu ý: Tuyệt đối không expose `storageUrl` khi processing/failed và không fallback sang `lessons.content_url`.*
   - **Với khách (Guest) hoặc user không có quyền đọc nội dung (Enrollment dropped / chưa mua):**
-    - Chỉ trả về outline công khai, không expose video metadata hay status riêng tư (`videoAsset: null`, `videoStatus: null`).
+    - Chỉ trả về outline công khai **khi khóa học đã được publish (không áp dụng cho course draft)**. Không expose video metadata hay status riêng tư (`videoAsset: null`, `videoStatus: null`).
 
 ## 6. Kết quả đối chiếu Contract & Schema (Đã xác nhận)
 
