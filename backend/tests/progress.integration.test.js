@@ -21,7 +21,12 @@ test('Progress API with real PostgreSQL, JWT, concurrency and logs', { skip: !co
   try {
     await control.query(`CREATE SCHEMA "${schema}"`);
     createdSchema = true;
-    for (const name of ['001_init_schema.sql', '002_auth_hardening.sql', '003_course_content_fields.sql']) {
+    for (const name of [
+      '001_init_schema.sql',
+      '002_auth_hardening.sql',
+      '003_course_content_fields.sql',
+      '004_video_progress_constraints.sql'
+    ]) {
       await db.query(readFileSync(path.join(__dirname, '../../migrations', name), 'utf8'));
     }
     const tokenService = createTokenService({
@@ -185,13 +190,44 @@ test('Progress API with real PostgreSQL, JWT, concurrency and logs', { skip: !co
       assert.deepEqual(await readProgress(lessonId), before);
       assert.equal(logs.length, 0);
     });
-    await t.test('quiz, absent/non-ready assets and invalid DB duration are rejected', async () => {
-      for (const options of [{ type: 'quiz' }, { withAsset: false }, { status: 'processing' },
-        { status: 'failed' }, { duration: 0 }, { duration: -1 }]) {
+    await t.test('quiz and absent/non-ready assets are rejected by the API', async () => {
+      for (const options of [
+        { type: 'quiz' },
+        { withAsset: false },
+        { status: 'processing' },
+        { status: 'failed' }
+      ]) {
         const id = await seedLesson(options);
         const result = await request('student', id, { watchedSeconds: 0 });
+
         assert.equal(result.status, 400);
         assert.equal(result.body.code, 'INVALID_PROGRESS');
+        assert.equal(await readProgress(id), undefined);
+      }
+    });
+
+    await t.test('database rejects non-positive video duration', async () => {
+      for (const duration of [0, -1]) {
+        const id = await seedLesson({ withAsset: false });
+
+        await assert.rejects(
+          db.query(
+            `INSERT INTO video_assets
+              (lesson_id, storage_url, duration, status)
+            VALUES ($1, $2, $3, 'ready')`,
+            [id, 'https://media.test/invalid-duration.mp4', duration]
+          ),
+          {
+            code: '23514',
+            constraint: 'chk_video_assets_duration_positive'
+          }
+        );
+
+        const assets = await db.query(
+          'SELECT id FROM video_assets WHERE lesson_id = $1',
+          [id]
+        );
+        assert.equal(assets.rows.length, 0);
         assert.equal(await readProgress(id), undefined);
       }
     });
