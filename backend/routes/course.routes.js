@@ -49,7 +49,8 @@ function createCourseRouter({ db, tokenService }) {
       res.json(await course.findCourseWithContent(
         db,
         req.params.courseId,
-        Boolean(isPrivileged || isEnrolled)
+        Boolean(isPrivileged || isEnrolled),
+        isEnrolled && !isPrivileged ? req.auth.user.id : null
       ));
     } catch (error) { next(error); }
   });

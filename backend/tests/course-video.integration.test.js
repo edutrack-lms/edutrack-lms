@@ -70,7 +70,7 @@ test('Course Detail video metadata on PostgreSQL', { skip: !connectionString }, 
       await db.query('INSERT INTO enrollments (student_id,course_id,status) VALUES ($1,$2,$3)',
         [users[key].id, course.id, key === 'suspended' ? 'active' : key]);
     }
-    // Existing progress must not be accidentally included by this metadata task.
+    // #93 now exposes this row only to the enrolled student who owns it.
     await db.query('INSERT INTO lesson_progress (student_id,lesson_id,percent,last_position) VALUES ($1,$2,50,300)',
       [users.active.id, fixtures.ready.lessonId]);
     const foreignCourse = (await db.query(
@@ -144,7 +144,8 @@ test('Course Detail video metadata on PostgreSQL', { skip: !connectionString }, 
           assert.equal(lesson.videoStatus, ['processing', 'failed'].includes(key) ? key : null);
         }
         for (const lesson of lessons.values()) {
-          assert.equal(lesson.progress, null);
+          assert.deepEqual(lesson.progress, role === 'active' && lesson.id === fixtures.ready.lessonId
+            ? { percent: 50, completed: false, lastPosition: 300 } : null);
           if (lesson.type === 'video') assert.equal(lesson.contentUrl, undefined);
         }
         assert.equal(JSON.stringify(result.body).includes('private-other-course.test'), false);
