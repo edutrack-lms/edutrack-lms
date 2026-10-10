@@ -106,7 +106,7 @@ Lưu ý về nhãn: PG-24 là idempotent theo nhãn trong `progress.api.spec.js`
 | CD-04 | Chưa enroll | Chỉ outline; không URL video, không progress | TODO (đối chiếu #91) | — |
 | CD-05 | Student enrolled, POST rồi GET | `progress` khớp `{percent, completed, lastPosition}` | ĐÃ CÓ | PC |
 | CD-06 | Student A / B | Mỗi người chỉ thấy progress của mình; giả mạo `studentId` không có tác dụng | ĐÃ CÓ | PC |
-| CD-07 | Owner / Admin / khách / student chưa enroll | `progress` là null hoặc không có field (chấp nhận cả hai, CHỜ XÁC NHẬN Q-PROG-NULL) | ĐÃ CÓ | PC |
+| CD-07 | Owner / Admin / khách / student chưa enroll | `progress` là null (đã xác nhận với Quân) | ĐÃ CÓ | PC |
 | CD-08 | Enrolled, chưa có record | `progress: null` | ĐÃ CÓ | PC |
 | CD-09 | Enrolled, đã POST 0 | `progress` là object `{0, false, 0}`, khác null | ĐÃ CÓ | PC |
 | CD-10 | GET read-only | Không tạo row, không đổi timestamp | ĐÃ CÓ | PC |
@@ -161,26 +161,25 @@ Seed: qua API thật khi có thể; INSERT SQL cho lesson/asset hiện tại đ�
 
 | # | Câu hỏi | Trạng thái | Ghi chú |
 |---|---|---|---|
-| Q1 | Gửi thừa `totalSeconds` | CHỜ XÁC NHẬN | Code bỏ qua (200). Quân chưa trả lời rõ |
-| Q2 | Video `processing`/`failed` | CHỜ XÁC NHẬN | Code: 400 `INVALID_PROGRESS`. Đã nhờ Quân xác nhận |
+| Q1 | Gửi thừa `totalSeconds` / `studentId` | ĐÃ GIẢI (Quân) | Field thừa bị bỏ qua. Danh tính lấy từ token, duration lấy từ DB |
+| Q2 | Video `processing`/`failed` | ĐÃ GIẢI (Quân) | 400 `INVALID_PROGRESS`, không ghi progress |
 | Q3 | Field video trong Course Detail | CHỜ XÁC NHẬN | Đối chiếu #91 |
-| Q4 | Completed sticky | CHỜ XÁC NHẬN | Linh |
+| Q4 | Completed sticky | ĐÃ GIẢI (Quân, theo Q15) | `completed` không bị hạ về false. Linh chưa xác nhận |
 | Q5 | Mapping issue | ĐÃ GIẢI | #90 = PR #98, #91 = PR #99, #92 = PR #100, #93 = PR #101 |
 | Q6 | Response Progress | ĐÃ GIẢI | Không có `lessonId`. Quân xác nhận theo OpenAPI |
 | Q7 | Làm tròn `percent` | ĐÃ GIẢI | 2 chữ số thập phân. Quân xác nhận, commit `05112b1` |
-| Q8 | Event / `watch_sessions` | CHỜ XÁC NHẬN | Code: log-only. Linh xác nhận |
+| Q8 | Event / `watch_sessions` | ĐÃ GIẢI (Quân) | Sprint 4 chỉ ghi log sự kiện, không ghi `watch_sessions`. Log phát sau commit, best effort; lỗi ghi log không làm API lỗi |
 | Q9 | Client gửi `status` / `processing→ready` | CHỜ XÁC NHẬN | Quân |
 | Q10 | Giới hạn `duration`, validate `storageUrl` | CHỜ XÁC NHẬN | Quân |
 | Q11 | mp4 fixture | CHỜ XÁC NHẬN | Nhóm / An |
-| Q12 | Lesson quiz | CHỜ XÁC NHẬN | Code: 400 `INVALID_PROGRESS` |
-| Q13 | `watchedSeconds=0` và `=duration` | ĐÃ GIẢI (theo code) | Hợp lệ. Quân xác nhận |
+| Q12 | Lesson quiz | ĐÃ GIẢI (Quân) | 400 `INVALID_PROGRESS`, sau khi đã qua kiểm tra quyền và enrollment |
+| Q13 | `watchedSeconds=0` và `=duration` | ĐÃ GIẢI (theo code, Quân xác nhận) | Hợp lệ |
 | Q14 | PATCH đổi duration khi đã có progress | CHỜ XÁC NHẬN | Quân, Linh |
-| Q15 | Request đồng thời | CHỜ XÁC NHẬN | Code: khóa `FOR UPDATE` trên enrollment; percent `GREATEST`; lastPosition là request xử lý sau cùng |
+| Q15 | Request đồng thời | ĐÃ GIẢI (Quân) | Tuần tự hóa bằng khóa enrollment. Một row cho mỗi student–lesson. `percent` lấy giá trị lớn nhất (`GREATEST`). `lastPosition` thuộc request xử lý cuối, không nhất thiết là request gửi cuối |
 | Q16 | Un-enroll / unpublish | CHỜ XÁC NHẬN | Linh |
 | Q17 | D3 / Sprint 5 | CHỜ XÁC NHẬN | Linh |
 | Q18 | Framework test backend | ĐÃ GIẢI | Backend: node:test + c8. E2E/API test: Playwright |
-| Q-PROG-NULL | `progress` null hay không có field cho non-student | CHỜ XÁC NHẬN | #101 ghi null; #89 ghi không có field |
-
+| Q-PROG-NULL | `progress` null hay không có field cho khách, student chưa enroll, owner, admin | ĐÃ GIẢI (Quân) | `progress` là `null`. Không chấp nhận thiếu field |
 ## 10. Kết quả chạy gần nhất (PASS-LOCAL)
 
 - Backend: `b1b69d3` (#101), base `a077338` (#92). Không phải đầu mới nhất của #100 (`d46dcab`).

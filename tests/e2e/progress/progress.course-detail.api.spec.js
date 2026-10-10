@@ -145,11 +145,9 @@ async function expectNoProgress(request, ctx, token) {
   const res = await getDetail(request, ctx, token);
   expect(res.status(), 'GET Course Detail phải 200').toBe(200);
   const lesson = findById(await res.json(), ctx.lessonId);
-  expect(lesson, 'lesson vẫn phải có trong outline').not.toBeNull();
-  // null hoặc không có field đều là "không lộ progress"; KHÔNG được là object (kể cả record 0)
-  expect(lesson.progress === null || lesson.progress === undefined).toBe(true);
+  expect(lesson, 'lesson vẫn phải có trong outline').toBeTruthy();
+  expect(lesson.progress).toBeNull();
 }
-
 /* ================================ TESTS ================================ */
 
 test.describe('Course Detail — resume progress của student đã enroll', () => {

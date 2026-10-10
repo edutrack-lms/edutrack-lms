@@ -91,8 +91,7 @@ jobs:
   # ---------------------------------------------------------------------------
   # QA-VIDEO-01 (Sprint 4): API tests Progress trên DB TEST riêng.
   # Bật bằng repo variable SPRINT4_API_TESTS=true SAU KHI #99, #100, #101 đã merge vào main.
-  # ASSUMPTION (kiểm lại trước khi merge): backend/config/db.js đọc DATABASE_URL;
-  # tests/helpers/db.js đọc TEST_DATABASE_URL và yêu cầu URL chứa "test".
+  # Backend được Playwright webServer tự khởi động (tests/playwright.config.js), cổng 3000.
   # ---------------------------------------------------------------------------
   sprint4-api-tests:
     if: ${{ vars.SPRINT4_API_TESTS == 'true' }}
@@ -173,18 +172,6 @@ jobs:
             psql -h localhost -p 5432 -U postgres -d edutrack_lms_test -v ON_ERROR_STOP=1 -f "$f"
           done
 
-      - name: Start backend and wait for /health
-        working-directory: backend
-        run: |
-          node index.js > ../backend-test.log 2>&1 &
-          for attempt in {1..30}; do
-            if curl -fs http://localhost:3000/health > /dev/null; then
-              echo "Backend sẵn sàng"; exit 0
-            fi
-            sleep 2
-          done
-          echo "Backend không lên sau 60s"; cat ../backend-test.log; exit 1
-
       - name: Run Sprint 4 API tests
         working-directory: tests
         run: npx playwright test e2e/progress/ --reporter=line,html
@@ -200,7 +187,7 @@ jobs:
             echo "- PostgreSQL: postgres:14-alpine, DB edutrack_lms_test"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload Playwright report and backend log
+      - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -208,5 +195,4 @@ jobs:
           path: |
             tests/playwright-report/
             tests/test-results/
-            backend-test.log
           retention-days: 14

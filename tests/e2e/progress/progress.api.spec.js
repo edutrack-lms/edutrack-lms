@@ -287,6 +287,6 @@ test.describe('Progress API — authn/authz', () => {
 
 test.describe('Progress API — TODO (chưa viết fixture, không phải blocked)', () => {
   // Đã chuyển sang progress.edge.api.spec.js: PG-12c, PG-14, PG-15 (Q1 đã trả lời), PG-17, PG-18, PG-25.
-  test.skip('PG-24: enroll khóa A, lesson khóa B => 403 — TODO seed course thứ 2', async () => {});
-  test.skip('PG-20/21: duration 100/1000/7/11/333 — TODO tham số hóa seed (lưu ý check constraint #102)', async () => {});
+  test.skip('PG-23: enroll khóa A, lesson khóa B => 403 — TODO seed course thứ 2', async () => {});
+  test.skip('PG-20: duration 100/1000/7/11/333 — TODO tham số hóa seed (lưu ý check constraint #102)', async () => {});
 });
