@@ -39,6 +39,7 @@ interface Course {
   description: string
   instructorId: string
   image?: string
+  isEnrolled?: boolean // Yêu cầu BE bổ sung field này
   modules: Module[]
 }
 
@@ -51,7 +52,7 @@ export function CourseDetail() {
   const [isLoading, setIsLoading] = useState(true)
   const [isEnrolling, setIsEnrolling] = useState(false)
   
-  // Lưu active lesson id và trạng thái isEnrolled
+  // Lưu active lesson id
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null)
   
   const fetchCourse = async () => {
@@ -69,10 +70,13 @@ export function CourseDetail() {
     fetchCourse()
   }, [id])
 
-  // Xác định quyền xem nội dung dựa trên role và dữ liệu trả về
-  // Student được coi là đã enroll nếu có trường progress (dù là null) trong bất kỳ lesson nào.
-  const hasEnrolled = course?.modules.some(m => m.lessons.some(l => 'progress' in l)) ?? false
-  const canViewContent = user?.role === 'admin' || user?.role === 'instructor' || (user?.role === 'student' && hasEnrolled)
+  // Xác định quyền xem nội dung và theo dõi tiến độ
+  const isOwner = user?.role === 'instructor' && user?.id === course?.instructorId
+  const isAdmin = user?.role === 'admin'
+  const isStudentEnrolled = user?.role === 'student' && course?.isEnrolled === true
+  
+  const canViewContent = isAdmin || isOwner || isStudentEnrolled
+  const canTrackProgress = isStudentEnrolled
 
   // Ổn định callback bằng useCallback để tránh vòng lặp effect ở VideoPlayer
   const handleProgressUpdate = useCallback((lessonId: string, percent: number, completed: boolean, lastPosition: number) => {
@@ -99,7 +103,7 @@ export function CourseDetail() {
     })
   }, [])
 
-  // Khi đổi bài học, activeLessonId thay đổi. Player sẽ tự động rerender vì key của VideoPlayer = activeLessonId.
+  // Khi đổi bài học, activeLessonId thay đổi.
   const activeLesson = course?.modules.flatMap(m => m.lessons).find(l => l.id === activeLessonId) || null
 
   const handleEnroll = async () => {
@@ -111,7 +115,7 @@ export function CourseDetail() {
     setIsEnrolling(true)
     try {
       await api.post(`/courses/${id}/enroll`)
-      await fetchCourse() // Fetch lại khóa học để có progress & videoAsset
+      await fetchCourse() // Fetch lại khóa học
     } catch (error: any) {
       if (error.response?.status === 409) {
         console.warn("Bạn đã enroll khóa học này rồi!")
@@ -124,7 +128,7 @@ export function CourseDetail() {
     }
   }
 
-  // Render khu vực Hero (Banner hoặc Video Player)
+  // Render khu vực Hero
   const renderHeroSection = () => {
     if (!course) return null
 
@@ -162,7 +166,6 @@ export function CourseDetail() {
         }
 
         if (vStatus === 'ready' && asset?.storageUrl) {
-          // Thêm key để reset player hoàn toàn khi chuyển bài
           return (
             <VideoPlayer 
               key={activeLesson.id}
@@ -171,6 +174,7 @@ export function CourseDetail() {
               durationFromDB={asset.duration || 0}
               lastPosition={activeLesson.progress?.lastPosition || 0}
               onProgressUpdate={handleProgressUpdate}
+              canTrackProgress={canTrackProgress}
             />
           )
         }

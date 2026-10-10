@@ -7,16 +7,18 @@ interface VideoPlayerProps {
   url: string
   durationFromDB: number
   lastPosition?: number
+  canTrackProgress?: boolean
   onProgressUpdate?: (lessonId: string, percent: number, completed: boolean, lastPosition: number) => void
 }
 
-export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, onProgressUpdate }: VideoPlayerProps) {
+export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, canTrackProgress = true, onProgressUpdate }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   
   const isSyncingRef = useRef(false)
   const isPlayingRef = useRef(false)
-  const pendingSaveRef = useRef(false)
+  const pendingSnapshotRef = useRef<{ lessonId: string; watchedSeconds: number } | null>(null)
   const retryTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const stopTrackingRef = useRef(!canTrackProgress)
   
   const [syncState, setSyncState] = useState<'idle' | 'syncing' | 'error' | 'retrying'>('idle')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -38,95 +40,137 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, o
     }
   }, [lessonId, lastPosition, url])
 
-  // Hàm gửi tiến độ lên Backend
-  const saveProgress = useCallback(async () => {
-    const video = videoRef.current
-    if (!video) return
-
-    // Nếu đang sync, đánh dấu pending để lưu sau khi xong
-    if (isSyncingRef.current) {
-      pendingSaveRef.current = true
-      return
-    }
-
-    const currentTime = Math.floor(video.currentTime)
-    // Clamp watchedSeconds trong khoảng [0, durationFromDB]
-    const watchedSeconds = Math.min(Math.max(0, currentTime), durationFromDB > 0 ? durationFromDB : Math.floor(video.duration || 0))
+  // Hàm thực thi lưu tiến độ
+  const executeSave = useCallback(async (snapshotLessonId: string, watchedSeconds: number) => {
+    if (stopTrackingRef.current || !canTrackProgress) return
 
     try {
       isSyncingRef.current = true
       setSyncState('syncing')
       
-      const response = await api.post(`/lessons/${lessonId}/progress`, {
+      const response = await api.post(`/lessons/${snapshotLessonId}/progress`, {
         watchedSeconds
-        // Backend sẽ tự dùng videoAsset.duration để tính tổng, không cần gửi totalSeconds.
       })
       
       setSyncState('idle')
       setErrorMessage(null)
       
       if (response.data && onProgressUpdate) {
-        onProgressUpdate(lessonId, response.data.percent, response.data.completed, response.data.lastPosition)
+        onProgressUpdate(snapshotLessonId, response.data.percent, response.data.completed, response.data.lastPosition)
       }
     } catch (error: any) {
       console.error("Lỗi khi lưu tiến độ:", error)
-      if (error.response?.status === 403) {
+      const status = error.response?.status
+      
+      if (status === 403) {
         setSyncState('error')
         setErrorMessage("Bạn không có quyền lưu tiến độ bài học này.")
-        pendingSaveRef.current = false // Lỗi quyền thì không thử lại
-      } else if (!error.response || error.response?.status >= 500) {
-        // Lỗi mạng hoặc server lỗi -> lên lịch thử lại
+        stopTrackingRef.current = true // Từ bỏ phiên theo dõi
+      } else if (status === 400) {
+        setSyncState('error')
+        setErrorMessage("Dữ liệu lưu không hợp lệ (400).")
+        stopTrackingRef.current = true
+      } else if (!error.response || status >= 500) {
+        // Lỗi mạng hoặc server -> Lên lịch thử lại
         setSyncState('retrying')
         setErrorMessage("Mất kết nối mạng. Đang thử lại...")
-        pendingSaveRef.current = true
         
-        if (!retryTimeoutRef.current) {
-          retryTimeoutRef.current = setTimeout(() => {
-            retryTimeoutRef.current = null
-            saveProgress()
-          }, 5000)
+        // Đảm bảo chỉ có 1 timer retry duy nhất
+        if (retryTimeoutRef.current) {
+          clearTimeout(retryTimeoutRef.current)
         }
+        
+        retryTimeoutRef.current = setTimeout(() => {
+          retryTimeoutRef.current = null
+          executeSave(snapshotLessonId, watchedSeconds) // Retry lại chính snapshot này
+        }, 5000)
       }
     } finally {
       isSyncingRef.current = false
-      // Nếu có yêu cầu lưu bị dồn lại trong lúc đang sync (ví dụ: user bấm pause), thực hiện lưu ngay.
-      if (pendingSaveRef.current && syncState !== 'retrying') {
-        pendingSaveRef.current = false
-        saveProgress()
+      
+      // Nếu có pending snapshot mới nhất lúc đang sync/retrying, xử lý tiếp (chỉ khi không đang retrying)
+      // Nếu đang retrying, timer đã bắt đầu, không gọi liền.
+      // Dùng closure an toàn:
+      if (pendingSnapshotRef.current && !retryTimeoutRef.current && !stopTrackingRef.current) {
+        const nextSnapshot = pendingSnapshotRef.current
+        pendingSnapshotRef.current = null
+        executeSave(nextSnapshot.lessonId, nextSnapshot.watchedSeconds)
       }
     }
-  }, [lessonId, durationFromDB, onProgressUpdate, syncState])
+  }, [canTrackProgress, onProgressUpdate])
 
-  // 2. Vòng đời đồng bộ Progress (setInterval & Unmount)
+  // Hàm điều phối request
+  const scheduleSaveProgress = useCallback(() => {
+    if (stopTrackingRef.current || !canTrackProgress) return
+    
+    const video = videoRef.current
+    if (!video) return
+
+    const currentTime = Math.floor(video.currentTime)
+    if (!Number.isFinite(currentTime) || currentTime < 0) return
+
+    const watchedSeconds = Math.min(currentTime, durationFromDB > 0 ? durationFromDB : Math.floor(video.duration || 0))
+    const snapshot = { lessonId, watchedSeconds }
+
+    if (isSyncingRef.current || retryTimeoutRef.current) {
+      // Đang có request xử lý hoặc đang chờ retry, cập nhật pending
+      pendingSnapshotRef.current = snapshot
+      return
+    }
+
+    executeSave(snapshot.lessonId, snapshot.watchedSeconds)
+  }, [lessonId, durationFromDB, executeSave, canTrackProgress])
+
+  // 2. Vòng đời đồng bộ
   useEffect(() => {
     const intervalId = setInterval(() => {
       if (isPlayingRef.current) {
-        saveProgress()
+        scheduleSaveProgress()
       }
     }, 10000)
 
     return () => {
       clearInterval(intervalId)
-      if (retryTimeoutRef.current) clearTimeout(retryTimeoutRef.current)
-      saveProgress()
+      if (retryTimeoutRef.current) {
+        clearTimeout(retryTimeoutRef.current)
+        retryTimeoutRef.current = null
+      }
+      // Khi unmount, lưu snapshot cuối cùng nếu có
+      scheduleSaveProgress()
+      
+      // Xử lý nốt pending request nếu có
+      if (pendingSnapshotRef.current && !isSyncingRef.current) {
+        const finalSnapshot = pendingSnapshotRef.current
+        pendingSnapshotRef.current = null
+        executeSave(finalSnapshot.lessonId, finalSnapshot.watchedSeconds)
+      }
     }
-  }, [saveProgress])
+  }, [scheduleSaveProgress, executeSave])
 
   const handlePlay = () => {
     isPlayingRef.current = true
-    if (syncState === 'retrying') {
-      saveProgress() // Kích hoạt lại ngay nếu đang lỗi mạng
+    // Nếu đang có lỗi mạng trước đó nhưng có mạng lại (đoán vậy do play), thử lại ngay
+    if (retryTimeoutRef.current) {
+      clearTimeout(retryTimeoutRef.current)
+      retryTimeoutRef.current = null
+      if (pendingSnapshotRef.current) {
+        const snap = pendingSnapshotRef.current
+        pendingSnapshotRef.current = null
+        executeSave(snap.lessonId, snap.watchedSeconds)
+      } else {
+        scheduleSaveProgress()
+      }
     }
   }
   
   const handlePause = () => {
     isPlayingRef.current = false
-    saveProgress()
+    scheduleSaveProgress()
   }
   
   const handleEnded = () => {
     isPlayingRef.current = false
-    saveProgress()
+    scheduleSaveProgress()
   }
 
   return (
