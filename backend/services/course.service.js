@@ -129,7 +129,9 @@ async function findCourse(db, courseId) {
   return result.rows[0] || null;
 }
 
-async function findCourseWithContent(db, courseId, includeContent) {
+// progressStudentId is supplied only by the route after authentication and
+// active/completed enrollment checks, never from query parameters or a body.
+async function findCourseWithContent(db, courseId, includeContent, progressStudentId = null) {
   const course = await findCourse(db, courseId);
   if (!course) return null;
   const modules = await db.query(
@@ -141,7 +143,61 @@ async function findCourseWithContent(db, courseId, includeContent) {
       `SELECT id, module_id, title, type, order_index, required, content, content_url
        FROM lessons WHERE module_id = $1 ORDER BY order_index, id`, [moduleRow.id]
     );
-    moduleItems.push({ ...mapModule(moduleRow), lessons: lessons.rows.map((row) => mapLesson(row, includeContent)) });
+    moduleItems.push({
+      ...mapModule(moduleRow),
+      lessons: lessons.rows.map((row) => {
+        const lesson = mapLesson(row, includeContent);
+        // D1: never fall back to the legacy URL, even without a ready asset.
+        if (row.type === 'video') delete lesson.contentUrl;
+        return { ...lesson, videoAsset: null, videoStatus: null, progress: null };
+      })
+    });
+  }
+
+  // Only authorized readers may load video data. Batch across the whole course
+  // rather than adding one metadata query for every lesson.
+  const videoLessons = moduleItems.flatMap((module) => module.lessons)
+    .filter((lesson) => lesson.type === 'video');
+  if (includeContent && videoLessons.length) {
+    const assets = await db.query(
+      `SELECT id, lesson_id, storage_url, duration, status
+       FROM video_assets WHERE lesson_id = ANY($1::uuid[])`,
+      [videoLessons.map((lesson) => lesson.id)]
+    );
+    const byLesson = new Map(assets.rows.map((asset) => [asset.lesson_id, asset]));
+    for (const lesson of videoLessons) {
+      const asset = byLesson.get(lesson.id);
+      lesson.videoStatus = asset?.status ?? null;
+      if (asset?.status === 'ready') {
+        lesson.videoAsset = {
+          id: asset.id,
+          lessonId: asset.lesson_id,
+          storageUrl: asset.storage_url,
+          duration: asset.duration,
+          status: asset.status
+        };
+      }
+    }
+  }
+  if (includeContent && progressStudentId && videoLessons.length) {
+    const progress = await db.query(
+      `SELECT lesson_id, percent, completed, last_position
+       FROM lesson_progress WHERE student_id = $1 AND lesson_id = ANY($2::uuid[])`,
+      [progressStudentId, videoLessons.map((lesson) => lesson.id)]
+    );
+    const byLesson = new Map(progress.rows.map((row) => [row.lesson_id, row]));
+    for (const lesson of videoLessons) {
+      const saved = byLesson.get(lesson.id);
+      if (saved) {
+        // DECIMAL is returned as a string by pg. Do not recompute completion
+        // or derive resume from percent: last_position may decrease on replay.
+        lesson.progress = {
+          percent: Number(saved.percent),
+          completed: saved.completed,
+          lastPosition: saved.last_position
+        };
+      }
+    }
   }
   return { ...mapCourse(course), modules: moduleItems };
 }
