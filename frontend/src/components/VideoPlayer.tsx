@@ -5,26 +5,28 @@ import { AlertCircle } from "lucide-react"
 interface VideoPlayerProps {
   lessonId: string
   url: string
+  durationFromDB: number
   lastPosition?: number
-  onProgressUpdate?: (percent: number, completed: boolean) => void
+  onProgressUpdate?: (lessonId: string, percent: number, completed: boolean, lastPosition: number) => void
 }
 
-export function VideoPlayer({ lessonId, url, lastPosition = 0, onProgressUpdate }: VideoPlayerProps) {
+export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, onProgressUpdate }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   
-  // Ref để tránh closure cũ trong setInterval và chặn request chồng chéo
   const isSyncingRef = useRef(false)
   const isPlayingRef = useRef(false)
+  const pendingSaveRef = useRef(false)
+  const retryTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   
-  const [syncError, setSyncError] = useState<string | null>(null)
+  const [syncState, setSyncState] = useState<'idle' | 'syncing' | 'error' | 'retrying'>('idle')
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
-  // 1. Logic Resume (Xem tiếp theo UI-04/AC-04)
+  // 1. Resume
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
 
     const handleLoadedMetadata = () => {
-      // Chỉ tua nếu lastPosition hợp lệ
       if (lastPosition > 0 && lastPosition < video.duration) {
         video.currentTime = lastPosition
       }
@@ -39,44 +41,61 @@ export function VideoPlayer({ lessonId, url, lastPosition = 0, onProgressUpdate 
   // Hàm gửi tiến độ lên Backend
   const saveProgress = useCallback(async () => {
     const video = videoRef.current
-    if (!video || isSyncingRef.current) return
+    if (!video) return
 
-    // Theo Sprint 4 Contract: watchedSeconds dùng chung cho percent & lastPosition.
-    // Đảm bảo 0 <= watchedSeconds <= totalSeconds (Bảo vệ lỗi 400)
+    // Nếu đang sync, đánh dấu pending để lưu sau khi xong
+    if (isSyncingRef.current) {
+      pendingSaveRef.current = true
+      return
+    }
+
     const currentTime = Math.floor(video.currentTime)
-    const duration = Math.floor(video.duration || 0)
-    
-    if (duration <= 0) return
-    
-    const watchedSeconds = Math.min(Math.max(0, currentTime), duration)
-    const totalSeconds = duration
+    // Clamp watchedSeconds trong khoảng [0, durationFromDB]
+    const watchedSeconds = Math.min(Math.max(0, currentTime), durationFromDB > 0 ? durationFromDB : Math.floor(video.duration || 0))
 
     try {
       isSyncingRef.current = true
+      setSyncState('syncing')
+      
       const response = await api.post(`/lessons/${lessonId}/progress`, {
-        watchedSeconds,
-        totalSeconds
+        watchedSeconds
+        // Backend sẽ tự dùng videoAsset.duration để tính tổng, không cần gửi totalSeconds.
       })
       
-      setSyncError(null) // Xóa lỗi nếu thành công
+      setSyncState('idle')
+      setErrorMessage(null)
       
-      // Cập nhật UI từ response BE (BE đảm bảo percent/completed không bị giảm khi tua ngược)
       if (response.data && onProgressUpdate) {
-        onProgressUpdate(response.data.percent, response.data.completed)
+        onProgressUpdate(lessonId, response.data.percent, response.data.completed, response.data.lastPosition)
       }
     } catch (error: any) {
       console.error("Lỗi khi lưu tiến độ:", error)
-      // Xử lý lỗi (Mất mạng, 403, v.v...)
       if (error.response?.status === 403) {
-        setSyncError("Bạn không có quyền lưu tiến độ bài học này.")
-      } else if (!error.response) {
-        setSyncError("Mất kết nối mạng. Đang thử lại...")
+        setSyncState('error')
+        setErrorMessage("Bạn không có quyền lưu tiến độ bài học này.")
+        pendingSaveRef.current = false // Lỗi quyền thì không thử lại
+      } else if (!error.response || error.response?.status >= 500) {
+        // Lỗi mạng hoặc server lỗi -> lên lịch thử lại
+        setSyncState('retrying')
+        setErrorMessage("Mất kết nối mạng. Đang thử lại...")
+        pendingSaveRef.current = true
+        
+        if (!retryTimeoutRef.current) {
+          retryTimeoutRef.current = setTimeout(() => {
+            retryTimeoutRef.current = null
+            saveProgress()
+          }, 5000)
+        }
       }
-      // 401 sẽ do Axios Interceptor xử lý tự động.
     } finally {
       isSyncingRef.current = false
+      // Nếu có yêu cầu lưu bị dồn lại trong lúc đang sync (ví dụ: user bấm pause), thực hiện lưu ngay.
+      if (pendingSaveRef.current && syncState !== 'retrying') {
+        pendingSaveRef.current = false
+        saveProgress()
+      }
     }
-  }, [lessonId, onProgressUpdate])
+  }, [lessonId, durationFromDB, onProgressUpdate, syncState])
 
   // 2. Vòng đời đồng bộ Progress (setInterval & Unmount)
   useEffect(() => {
@@ -84,35 +103,44 @@ export function VideoPlayer({ lessonId, url, lastPosition = 0, onProgressUpdate 
       if (isPlayingRef.current) {
         saveProgress()
       }
-    }, 10000) // 10 giây lưu 1 lần
+    }, 10000)
 
-    // Dọn dẹp và gửi tiến độ lần cuối khi rời trang (Unmount)
     return () => {
       clearInterval(intervalId)
+      if (retryTimeoutRef.current) clearTimeout(retryTimeoutRef.current)
       saveProgress()
     }
   }, [saveProgress])
 
   const handlePlay = () => {
     isPlayingRef.current = true
+    if (syncState === 'retrying') {
+      saveProgress() // Kích hoạt lại ngay nếu đang lỗi mạng
+    }
   }
   
   const handlePause = () => {
     isPlayingRef.current = false
-    saveProgress() // Lưu ngay khi user bấm Pause
+    saveProgress()
   }
   
   const handleEnded = () => {
     isPlayingRef.current = false
-    saveProgress() // Lưu ngay khi kết thúc
+    saveProgress()
   }
 
   return (
     <div className="w-full bg-black aspect-video relative flex items-center justify-center">
-      {syncError && (
+      {syncState === 'error' && (
         <div className="absolute top-2 right-2 bg-red-500/90 text-white text-xs px-3 py-1.5 rounded-md flex items-center gap-2 z-10">
           <AlertCircle className="w-4 h-4" />
-          {syncError}
+          {errorMessage}
+        </div>
+      )}
+      {syncState === 'retrying' && (
+        <div className="absolute top-2 right-2 bg-orange-500/90 text-white text-xs px-3 py-1.5 rounded-md flex items-center gap-2 z-10">
+          <AlertCircle className="w-4 h-4" />
+          {errorMessage}
         </div>
       )}
       <video
@@ -129,4 +157,3 @@ export function VideoPlayer({ lessonId, url, lastPosition = 0, onProgressUpdate 
     </div>
   )
 }
-

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { useAuthStore } from "@/store/authStore"
 import { api } from "@/lib/api"
@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button"
 import { VideoPlayer } from "@/components/VideoPlayer"
 
 interface VideoAsset {
-  status: 'processing' | 'ready' | 'failed'
   storageUrl?: string
   duration?: number
 }
@@ -23,6 +22,7 @@ interface Lesson {
   title: string
   type: string
   duration?: string
+  videoStatus?: 'processing' | 'ready' | 'failed' | 'none'
   videoAsset?: VideoAsset | null
   progress?: Progress | null
 }
@@ -39,7 +39,6 @@ interface Course {
   description: string
   instructorId: string
   image?: string
-  isEnrolled: boolean
   modules: Module[]
 }
 
@@ -51,8 +50,10 @@ export function CourseDetail() {
   const [course, setCourse] = useState<Course | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [isEnrolling, setIsEnrolling] = useState(false)
+  
+  // Lưu active lesson id và trạng thái isEnrolled
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null)
-
+  
   const fetchCourse = async () => {
     try {
       const res = await api.get(`/courses/${id}`)
@@ -68,16 +69,38 @@ export function CourseDetail() {
     fetchCourse()
   }, [id])
 
-  // Tìm bài học đang được chọn
-  const getActiveLesson = () => {
-    if (!course) return null
-    for (const m of course.modules) {
-      const found = m.lessons.find(item => item.id === activeLessonId)
-      if (found) return found
-    }
-    return null
-  }
-  const activeLesson = getActiveLesson()
+  // Xác định quyền xem nội dung dựa trên role và dữ liệu trả về
+  // Student được coi là đã enroll nếu có trường progress (dù là null) trong bất kỳ lesson nào.
+  const hasEnrolled = course?.modules.some(m => m.lessons.some(l => 'progress' in l)) ?? false
+  const canViewContent = user?.role === 'admin' || user?.role === 'instructor' || (user?.role === 'student' && hasEnrolled)
+
+  // Ổn định callback bằng useCallback để tránh vòng lặp effect ở VideoPlayer
+  const handleProgressUpdate = useCallback((lessonId: string, percent: number, completed: boolean, lastPosition: number) => {
+    setCourse(prev => {
+      if (!prev) return prev
+      const updatedModules = prev.modules.map(mod => ({
+        ...mod,
+        lessons: mod.lessons.map(lesson => {
+          if (lesson.id === lessonId) {
+            return {
+              ...lesson,
+              progress: {
+                ...lesson.progress,
+                percent,
+                completed,
+                lastPosition
+              }
+            }
+          }
+          return lesson
+        })
+      }))
+      return { ...prev, modules: updatedModules }
+    })
+  }, [])
+
+  // Khi đổi bài học, activeLessonId thay đổi. Player sẽ tự động rerender vì key của VideoPlayer = activeLessonId.
+  const activeLesson = course?.modules.flatMap(m => m.lessons).find(l => l.id === activeLessonId) || null
 
   const handleEnroll = async () => {
     if (!user) {
@@ -106,7 +129,7 @@ export function CourseDetail() {
     if (!course) return null
 
     if (activeLesson) {
-      if (!course.isEnrolled) {
+      if (!canViewContent) {
         return (
           <div className="w-full bg-slate-900 aspect-video flex flex-col items-center justify-center text-white p-6 text-center">
             <Lock className="h-16 w-16 text-slate-400 mb-4" />
@@ -117,18 +140,10 @@ export function CourseDetail() {
       }
       
       if (activeLesson.type === 'video') {
+        const vStatus = activeLesson.videoStatus
         const asset = activeLesson.videoAsset
-        
-        if (!asset) {
-          return (
-            <div className="w-full bg-slate-900 aspect-video flex flex-col items-center justify-center text-white text-center p-6">
-              <AlertCircle className="h-12 w-12 text-slate-400 mb-4" />
-              <p>Chưa có video cho bài học này.</p>
-            </div>
-          )
-        }
 
-        if (asset.status === 'processing') {
+        if (vStatus === 'processing') {
           return (
             <div className="w-full bg-slate-900 aspect-video flex flex-col items-center justify-center text-white text-center p-6">
               <Loader2 className="h-12 w-12 animate-spin text-blue-500 mb-4" />
@@ -137,7 +152,7 @@ export function CourseDetail() {
           )
         }
 
-        if (asset.status === 'failed') {
+        if (vStatus === 'failed') {
           return (
             <div className="w-full bg-slate-900 aspect-video flex flex-col items-center justify-center text-white text-center p-6">
               <AlertCircle className="h-12 w-12 text-red-500 mb-4" />
@@ -146,39 +161,27 @@ export function CourseDetail() {
           )
         }
 
-        if (asset.status === 'ready' && asset.storageUrl) {
+        if (vStatus === 'ready' && asset?.storageUrl) {
+          // Thêm key để reset player hoàn toàn khi chuyển bài
           return (
             <VideoPlayer 
+              key={activeLesson.id}
               lessonId={activeLesson.id} 
-              url={asset.storageUrl} 
+              url={asset.storageUrl}
+              durationFromDB={asset.duration || 0}
               lastPosition={activeLesson.progress?.lastPosition || 0}
-              onProgressUpdate={(newPercent, isCompleted) => {
-                // Cập nhật progress hiển thị cục bộ từ response POST
-                setCourse(prev => {
-                  if (!prev) return prev
-                  const updatedModules = prev.modules.map(mod => ({
-                    ...mod,
-                    lessons: mod.lessons.map(lesson => {
-                      if (lesson.id === activeLesson.id) {
-                        return {
-                          ...lesson,
-                          progress: {
-                            ...lesson.progress,
-                            percent: newPercent,
-                            completed: isCompleted,
-                            lastPosition: lesson.progress?.lastPosition || 0
-                          }
-                        }
-                      }
-                      return lesson
-                    })
-                  }))
-                  return { ...prev, modules: updatedModules }
-                })
-              }}
+              onProgressUpdate={handleProgressUpdate}
             />
           )
         }
+
+        // Trường hợp không có videoAsset và videoStatus !== processing/failed
+        return (
+          <div className="w-full bg-slate-900 aspect-video flex flex-col items-center justify-center text-white text-center p-6">
+            <AlertCircle className="h-12 w-12 text-slate-400 mb-4" />
+            <p>Chưa có video cho bài học này.</p>
+          </div>
+        )
       }
 
       return (
@@ -226,7 +229,7 @@ export function CourseDetail() {
             </div>
           )}
           
-          {user?.role === 'student' && !course.isEnrolled && (
+          {user?.role === 'student' && !canViewContent && (
             <Button 
               onClick={handleEnroll} 
               disabled={isEnrolling}
@@ -235,7 +238,7 @@ export function CourseDetail() {
               {isEnrolling ? "ĐANG XỬ LÝ..." : "ENROLL NOW"}
             </Button>
           )}
-          {user?.role === 'student' && course.isEnrolled && !activeLesson && (
+          {user?.role === 'student' && canViewContent && !activeLesson && (
             <Button disabled className="bg-green-600 hover:bg-green-600 opacity-100 h-12 px-8 text-lg font-bold mt-4">
               <CheckCircle2 className="mr-2 h-5 w-5" />
               ĐÃ ĐĂNG KÝ
@@ -288,19 +291,19 @@ export function CourseDetail() {
                         <HelpCircle className="h-6 w-6 text-orange-500 flex-shrink-0" />
                       )}
                       
-                      <div className="flex flex-col">
+                      <div className="flex flex-col w-full">
                         <span className={`font-medium ${activeLessonId === item.id ? 'text-blue-800' : 'text-gray-700'}`}>
                           {item.title} {item.duration && <span className="text-gray-500 font-normal">({item.duration})</span>}
                         </span>
-                        {course.isEnrolled && item.progress && (
-                          <span className="text-xs text-slate-500 mt-1">Đã xem: {item.progress.percent}%</span>
+                        {canViewContent && item.progress && (
+                          <div className="flex justify-between items-center mt-1 w-full">
+                            <span className="text-xs text-slate-500">Đã xem: {item.progress.percent}%</span>
+                            {item.progress.completed && (
+                              <CheckCircle2 className="h-5 w-5 text-green-500" />
+                            )}
+                          </div>
                         )}
                       </div>
-
-                      {/* Display Progress if completed */}
-                      {course.isEnrolled && item.progress?.completed && (
-                        <CheckCircle2 className="h-5 w-5 text-green-500 ml-auto" />
-                      )}
                     </li>
                   ))}
                   {(!module.lessons || module.lessons.length === 0) && (
