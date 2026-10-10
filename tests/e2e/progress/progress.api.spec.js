@@ -128,19 +128,17 @@ test.describe('Progress API — completed threshold (duration=600)', () => {
 
   // [PG-01..03, PG-16] 539 KHÔNG được làm tròn thành completed
   const boundary = [
-    { watched: 538, completed: false },
-    { watched: 539, completed: false },
-    { watched: 540, completed: true },
-    { watched: 541, completed: true },
-    { watched: 600, completed: true },
+    { watched: 538, percent: 89.67, completed: false },
+    { watched: 539, percent: 89.83, completed: false },
+    { watched: 540, percent: 90, completed: true },
+    { watched: 541, percent: 90.17, completed: true },
+    { watched: 600, percent: 100, completed: true },
   ];
   for (const c of boundary) {
-    test(`watched=${c.watched} => completed=${c.completed}`, async ({ request }) => {
+    test(`watched=${c.watched} => percent=${c.percent}, completed=${c.completed}`, async ({ request }) => {
       const res = await post(request, ctx, ctx.student.token, { watchedSeconds: c.watched });
-      expect(res.status()).toBe(200);
-      const body = await res.json();
-      expect(body.completed).toBe(c.completed);
-      expect(body.lastPosition).toBe(c.watched);
+      expect(res.status(), 'POST phải 200').toBe(200);
+      expect(await res.json()).toEqual({ percent: c.percent, completed: c.completed, lastPosition: c.watched });
     });
   }
 
@@ -152,16 +150,12 @@ test.describe('Progress API — completed threshold (duration=600)', () => {
     expect(typeof body.percent).toBe('number');
     expect(typeof body.completed).toBe('boolean');
     expect(Number.isInteger(body.lastPosition)).toBe(true);
+    // lessonId là path parameter, không nằm trong response (OpenAPI #89): kiểm ghi đúng lesson qua DB
+    const rows = await getProgressRows(ctx.student.user.id, ctx.lessonId);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].last_position).toBe(100);
   });
 
-  // CẦN ĐỐI CHIẾU docs/openapi-spec.yaml: backend hiện KHÔNG trả lessonId
-  // ({percent, completed, lastPosition}). Nếu OpenAPI #89 có lessonId => giữ test, comment lên PR #100.
-  // Nếu OpenAPI không có => xóa test này.
-  test.fixme('response có lessonId (contract #89 — cần đối chiếu OpenAPI)', async ({ request }) => {
-    const res = await post(request, ctx, ctx.student.token, { watchedSeconds: 100 });
-    expect(res.status()).toBe(200);
-    expect(await res.json()).toHaveProperty('lessonId', ctx.lessonId);
-  });
 
   // [PG-04]
   test('552 rồi 60 => percent=92, completed=true, lastPosition=60', async ({ request }) => {
@@ -173,17 +167,26 @@ test.describe('Progress API — completed threshold (duration=600)', () => {
 
   // [PG-06]
   test('percent không giảm khi tua ngược (300 -> 100)', async ({ request }) => {
-    const first = await (await post(request, ctx, ctx.student.token, { watchedSeconds: 300 })).json();
-    const second = await (await post(request, ctx, ctx.student.token, { watchedSeconds: 100 })).json();
-    expect(second.percent).toBeGreaterThanOrEqual(first.percent);
-    expect(second.lastPosition).toBe(100);
+    const r1 = await post(request, ctx, ctx.student.token, { watchedSeconds: 300 });
+    expect(r1.status(), 'POST 300 phải 200').toBe(200);
+    expect(await r1.json()).toEqual({ percent: 50, completed: false, lastPosition: 300 });
+    const r2 = await post(request, ctx, ctx.student.token, { watchedSeconds: 100 });
+    expect(r2.status(), 'POST 100 phải 200').toBe(200);
+    // percent giữ 50 (không giảm, không tăng sai); lastPosition = 100 (tua ngược được phép)
+    expect(await r2.json()).toEqual({ percent: 50, completed: false, lastPosition: 100 });
   });
 
   // [PG-23]
   test('gửi cùng giá trị 2 lần => 1 row, kết quả giống nhau', async ({ request }) => {
-    const a = await (await post(request, ctx, ctx.student.token, { watchedSeconds: 200 })).json();
-    const b = await (await post(request, ctx, ctx.student.token, { watchedSeconds: 200 })).json();
-    expect(b).toEqual(a);
+    const ra = await post(request, ctx, ctx.student.token, { watchedSeconds: 200 });
+    const rb = await post(request, ctx, ctx.student.token, { watchedSeconds: 200 });
+    expect(ra.status(), 'POST lần 1 phải 200').toBe(200);
+    expect(rb.status(), 'POST lần 2 phải 200').toBe(200);
+    const bodyA = await ra.json();
+    const bodyB = await rb.json();
+    expect(bodyB).toEqual(bodyA);
+    expect({ percent: bodyA.percent, completed: bodyA.completed, lastPosition: bodyA.lastPosition })
+      .toEqual({ percent: 33.33, completed: false, lastPosition: 200 });
     expect(await getProgressRows(ctx.student.user.id, ctx.lessonId)).toHaveLength(1);
   });
 });
@@ -282,14 +285,9 @@ test.describe('Progress API — authn/authz', () => {
   });
 });
 
-test.describe('Progress API — pending / blocked', () => {
-  test.fixme('PG-15: gửi thừa totalSeconds — BLOCKED-BY-DECISION Q1', async () => {});
-  test.fixme('PG-17: video processing/failed — BLOCKED-BY-DECISION Q2', async () => {});
-  test.fixme('PG-18: lesson type quiz — BLOCKED-BY-DECISION Q12', async () => {});
-  test.fixme('PG-12c: watchedSeconds=0 — BLOCKED-BY-DECISION Q13', async () => {});
-  test.fixme('PG-14: request đồng thời, đúng 1 row — BLOCKED-BY-DECISION Q15', async () => {});
-  test.fixme('PG-25: percent làm tròn thế nào (539 => 89.83?) — BLOCKED-BY-DECISION Q7', async () => {});
-  test.skip('PG-19: SEC-03 student A/B — PENDING #93 (Course Detail progress)', async () => {});
+test.describe('Progress API — TODO (chưa viết fixture, không phải blocked)', () => {
+  // Đã chuyển sang progress.edge.api.spec.js: PG-12c, PG-14, PG-15 (Q1 đã trả lời), PG-17, PG-18, PG-25.
+  test.skip('PG-19: SEC-03 student A/B — đã có ở progress.course-detail.api.spec.js, xóa case này khi merge', async () => {});
   test.skip('PG-24: enroll khóa A, lesson khóa B => 403 — TODO seed course thứ 2', async () => {});
-  test.skip('PG-20/21: duration 100/1000/7/11/333 — TODO tham số hóa seed', async () => {});
+  test.skip('PG-20/21: duration 100/1000/7/11/333 — TODO tham số hóa seed (lưu ý check constraint #102)', async () => {});
 });

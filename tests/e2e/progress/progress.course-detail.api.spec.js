@@ -141,6 +141,15 @@ async function lessonProgress(request, ctx, token, query = '') {
   return lesson.progress;
 }
 
+async function expectNoProgress(request, ctx, token) {
+  const res = await getDetail(request, ctx, token);
+  expect(res.status(), 'GET Course Detail phải 200').toBe(200);
+  const lesson = findById(await res.json(), ctx.lessonId);
+  expect(lesson, 'lesson vẫn phải có trong outline').not.toBeNull();
+  // null hoặc không có field đều là "không lộ progress"; KHÔNG được là object (kể cả record 0)
+  expect(lesson.progress === null || lesson.progress === undefined).toBe(true);
+}
+
 /* ================================ TESTS ================================ */
 
 test.describe('Course Detail — resume progress của student đã enroll', () => {
@@ -177,17 +186,30 @@ test.describe('Course Detail — resume progress của student đã enroll', () 
 
   // GET phải read-only: không tạo/sửa row
   test('GET không ghi DB (rows trước = rows sau)', async ({ request }) => {
-    await postProgress(request, ctx, ctx.studentA.token, 300);
+    const setup = await postProgress(request, ctx, ctx.studentA.token, 300);
+    expect(setup.status(), 'POST setup phải 200').toBe(200);
     const before = await getProgressRows(ctx.studentA.user.id, ctx.lessonId);
-    await getDetail(request, ctx, ctx.studentA.token);
-    await getDetail(request, ctx, ctx.studentA.token);
+    expect(before, 'phải có đúng 1 row trước GET').toHaveLength(1);
+    const r1 = await getDetail(request, ctx, ctx.studentA.token);
+    expect(r1.status(), 'GET lần 1 phải 200').toBe(200);
+    const r2 = await getDetail(request, ctx, ctx.studentA.token);
+    expect(r2.status(), 'GET lần 2 phải 200').toBe(200);
+    expect(await lessonProgress(request, ctx, ctx.studentA.token)).toEqual({ percent: 50, completed: false, lastPosition: 300 });
     const after = await getProgressRows(ctx.studentA.user.id, ctx.lessonId);
     expect(after).toEqual(before);
   });
 
   test('GET khi chưa có progress không tạo row mới', async ({ request }) => {
-    await getDetail(request, ctx, ctx.studentA.token);
+    const r = await getDetail(request, ctx, ctx.studentA.token);
+    expect(r.status(), 'GET phải 200').toBe(200);
     expect(await getProgressRows(ctx.studentA.user.id, ctx.lessonId)).toHaveLength(0);
+  });
+
+  // Phân biệt null với record 0: đã POST 0 thì progress là object, không phải null
+  test('đã POST 0 => progress là record 0, khác null', async ({ request }) => {
+    const r = await postProgress(request, ctx, ctx.studentA.token, 0);
+    expect(r.status(), 'POST 0 phải 200').toBe(200);
+    expect(await lessonProgress(request, ctx, ctx.studentA.token)).toEqual({ percent: 0, completed: false, lastPosition: 0 });
   });
 });
 
@@ -202,21 +224,25 @@ test.describe('Course Detail — cô lập dữ liệu giữa các student (SEC-
 
   // [PG-19]
   test('student B không thấy progress của student A', async ({ request }) => {
-    await postProgress(request, ctx, ctx.studentA.token, 552);
+    const setup = await postProgress(request, ctx, ctx.studentA.token, 552);
+    expect(setup.status(), 'setup POST của A phải 200').toBe(200);
     expect(await lessonProgress(request, ctx, ctx.studentB.token)).toBeNull();
     expect(await lessonProgress(request, ctx, ctx.studentA.token)).toMatchObject({ lastPosition: 552 });
   });
 
   test('lịch sử của A và B độc lập', async ({ request }) => {
-    await postProgress(request, ctx, ctx.studentA.token, 552);
-    await postProgress(request, ctx, ctx.studentB.token, 100);
+    const a = await postProgress(request, ctx, ctx.studentA.token, 552);
+    const b = await postProgress(request, ctx, ctx.studentB.token, 100);
+    expect(a.status(), 'POST của A phải 200').toBe(200);
+    expect(b.status(), 'POST của B phải 200').toBe(200);
     expect(await lessonProgress(request, ctx, ctx.studentA.token)).toMatchObject({ lastPosition: 552, completed: true });
     expect(await lessonProgress(request, ctx, ctx.studentB.token)).toMatchObject({ lastPosition: 100, completed: false });
   });
 
   // Identity chỉ lấy từ token, không từ request
   test('giả mạo studentId qua query string vẫn nhận progress của chính mình', async ({ request }) => {
-    await postProgress(request, ctx, ctx.studentA.token, 552);
+    const setup = await postProgress(request, ctx, ctx.studentA.token, 552);
+    expect(setup.status(), 'setup POST của A phải 200').toBe(200);
     const spoof = `?studentId=${ctx.studentA.user.id}&userId=${ctx.studentA.user.id}`;
     expect(await lessonProgress(request, ctx, ctx.studentB.token, spoof)).toBeNull();
   });
@@ -226,25 +252,27 @@ test.describe('Course Detail — người không phải student đã enroll khô
   let ctx;
   test.beforeEach(async ({ request }) => {
     ctx = await seedContext(request);
-    await postProgress(request, ctx, ctx.studentA.token, 552); // có dữ liệu để chứng minh không bị lộ
+    const setup = await postProgress(request, ctx, ctx.studentA.token, 552);
+    expect(setup.status(), 'setup POST của student A phải 200').toBe(200);
+    expect(await getProgressRows(ctx.studentA.user.id, ctx.lessonId), 'student A phải có 1 row').toHaveLength(1);
   });
 
   // COURSE_PROGRESS.md: progress là null. #89 ghi "không có field progress" => chấp nhận cả hai, cái cần chặn là LỘ dữ liệu.
   // Hỏi Quân: null hay không có field? (lệch giữa #89 và COURSE_PROGRESS.md)
   test('student chưa enroll => không có progress', async ({ request }) => {
-    expect((await lessonProgress(request, ctx, ctx.outsider.token)) ?? null).toBeNull();
+    await expectNoProgress(request, ctx, ctx.outsider.token);
   });
 
   test('khách (không token) => không có progress', async ({ request }) => {
-    expect((await lessonProgress(request, ctx, null)) ?? null).toBeNull();
+    await expectNoProgress(request, ctx, null);
   });
 
   test('instructor owner => không có progress', async ({ request }) => {
-    expect((await lessonProgress(request, ctx, ctx.instructor.token)) ?? null).toBeNull();
+    await expectNoProgress(request, ctx, ctx.instructor.token);
   });
 
   test('admin => không có progress', async ({ request }) => {
-    expect((await lessonProgress(request, ctx, ctx.admin.token)) ?? null).toBeNull();
+    await expectNoProgress(request, ctx, ctx.admin.token);
   });
 });
 
