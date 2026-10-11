@@ -206,20 +206,20 @@ test.describe('Progress API — validation', () => {
     expect(await getProgressRows(ctx.student.user.id, ctx.lessonId)).toHaveLength(0);
   });
 
-  // [PG-11a..e]
+  // [PG-11a..f] mọi payload lỗi phải trả 400 INVALID_PROGRESS, không ghi DB
   const invalid = [
     ['số âm', { watchedSeconds: -1 }],
     ['thập phân', { watchedSeconds: 10.5 }],
     ['chữ', { watchedSeconds: 'abc' }],
     ['thiếu field', {}],
     ['null', { watchedSeconds: null }],
-    // chuỗi số "100": chờ Quân xác nhận có coerce không rồi mới thêm
+    ['chuỗi "100"', { watchedSeconds: '100' }],
   ];
   for (const [name, payload] of invalid) {
-    test(`payload ${name} => 400, không ghi DB`, async ({ request }) => {
+    test(`payload ${name} => 400 INVALID_PROGRESS, không ghi DB`, async ({ request }) => {
       const res = await post(request, ctx, ctx.student.token, payload);
-      expect(res.status()).toBe(400);
-      await assertErrorShape(res, 400);
+      const body = await assertErrorShape(res, 400);
+      expect(body.code).toBe('INVALID_PROGRESS');
       expect(await getProgressRows(ctx.student.user.id, ctx.lessonId)).toHaveLength(0);
     });
   }

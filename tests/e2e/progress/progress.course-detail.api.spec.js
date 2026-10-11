@@ -146,6 +146,7 @@ async function expectNoProgress(request, ctx, token) {
   expect(res.status(), 'GET Course Detail phải 200').toBe(200);
   const lesson = findById(await res.json(), ctx.lessonId);
   expect(lesson, 'lesson vẫn phải có trong outline').toBeTruthy();
+  // Đã xác nhận với Quân: progress phải là null, không chấp nhận thiếu field, không chấp nhận object
   expect(lesson.progress).toBeNull();
 }
 /* ================================ TESTS ================================ */
@@ -255,28 +256,39 @@ test.describe('Course Detail — người không phải student đã enroll khô
     expect(await getProgressRows(ctx.studentA.user.id, ctx.lessonId), 'student A phải có 1 row').toHaveLength(1);
   });
 
-  // COURSE_PROGRESS.md: progress là null. #89 ghi "không có field progress" => chấp nhận cả hai, cái cần chặn là LỘ dữ liệu.
-  // Hỏi Quân: null hay không có field? (lệch giữa #89 và COURSE_PROGRESS.md)
-  test('student chưa enroll => không có progress', async ({ request }) => {
+  // Đã xác nhận với Quân: progress là null (không chấp nhận thiếu field hay object)
+  test('student chưa enroll => progress null', async ({ request }) => {
     await expectNoProgress(request, ctx, ctx.outsider.token);
   });
 
-  test('khách (không token) => không có progress', async ({ request }) => {
+  test('khách (không token) => progress null', async ({ request }) => {
     await expectNoProgress(request, ctx, null);
   });
 
-  test('instructor owner => không có progress', async ({ request }) => {
+  test('instructor owner => progress null', async ({ request }) => {
     await expectNoProgress(request, ctx, ctx.instructor.token);
   });
 
-  test('admin => không có progress', async ({ request }) => {
+  test('admin => progress null', async ({ request }) => {
     await expectNoProgress(request, ctx, ctx.admin.token);
+  });
+});
+
+test.describe('Course Detail — token không hợp lệ', () => {
+  let ctx;
+  test.beforeEach(async ({ request }) => {
+    ctx = await seedContext(request);
+  });
+
+  // Đã xác nhận với Quân: token sai/hết hạn => 401 (không coi như khách)
+  test('token sai trên Course Detail => 401', async ({ request }) => {
+    const res = await getDetail(request, ctx, 'invalid.token.value');
+    expect(res.status()).toBe(401);
   });
 });
 
 test.describe('Course Detail — pending / blocked', () => {
   test.skip('enrollment dropped => không có progress — TODO seed đổi status enrollment qua DB (cần tên bảng/cột từ Tú)', async () => {});
-  test.skip('token sai/hết hạn trên Course Detail — TODO hỏi Quân: 401 hay coi như khách?', async () => {});
   test.skip('lesson quiz => progress=null — TODO seed lesson quiz', async () => {});
   test.skip('video processing/failed vẫn giữ progress đã lưu nhưng ẩn URL — TODO seed asset 3 trạng thái (#99)', async () => {});
   test.skip('course draft: student không thấy, owner/admin thấy — TODO seed course draft', async () => {});

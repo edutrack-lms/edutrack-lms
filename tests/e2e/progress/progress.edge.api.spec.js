@@ -153,15 +153,15 @@ test.describe('Progress API — percent & giá trị biên (duration=600)', () =
     expect(await getProgressRows(ctx.student.user.id, ctx.lessonId)).toHaveLength(1);
   });
 
-  // Payload không hợp lệ bổ sung (theo validateProgressInput)
+  // Payload không hợp lệ bổ sung (theo validateProgressInput) — phải trả 400 INVALID_PROGRESS
   for (const [name, payload] of [
     ['body là mảng', [100]],
     ['số nguyên vượt giới hạn INTEGER (2147483648)', { watchedSeconds: 2147483648 }],
   ]) {
-    test(`payload ${name} => 400, không ghi DB`, async ({ request }) => {
+    test(`payload ${name} => 400 INVALID_PROGRESS, không ghi DB`, async ({ request }) => {
       const res = await post(request, ctx, ctx.student.token, payload);
-      expect(res.status()).toBe(400);
-      await assertErrorShape(res, 400);
+      const body = await assertErrorShape(res, 400);
+      expect(body.code).toBe('INVALID_PROGRESS');
       expect(await getProgressRows(ctx.student.user.id, ctx.lessonId)).toHaveLength(0);
     });
   }
@@ -177,6 +177,31 @@ test.describe('Progress API — percent & giá trị biên (duration=600)', () =
     expect(rows[0].completed).toBe(true);
     // lastPosition = request xử lý sau cùng => chỉ khẳng định nó là một trong các giá trị đã gửi
     expect(sent).toContain(rows[0].last_position);
+  });
+});
+
+test.describe('Progress API — duration lớn (PG-21, duration=100000)', () => {
+  let ctx;
+  test.beforeEach(async ({ request }) => {
+    ctx = await seedContext(request, { duration: 100000 });
+  });
+
+  // [PG-21] 89999/100000 => percent làm tròn 90 nhưng chưa completed (89999*10 < 100000*9)
+  test('watched 89999 => percent 90, completed false', async ({ request }) => {
+    const res = await post(request, ctx, ctx.student.token, { watchedSeconds: 89999 });
+    expect(res.status()).toBe(200);
+    const body = await res.json();
+    expect(body.percent).toBe(90);
+    expect(body.completed).toBe(false);
+  });
+
+  // [PG-21] 90000/100000 => completed true
+  test('watched 90000 => percent 90, completed true', async ({ request }) => {
+    const res = await post(request, ctx, ctx.student.token, { watchedSeconds: 90000 });
+    expect(res.status()).toBe(200);
+    const body = await res.json();
+    expect(body.percent).toBe(90);
+    expect(body.completed).toBe(true);
   });
 });
 
