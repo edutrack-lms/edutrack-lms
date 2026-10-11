@@ -114,8 +114,7 @@ Lưu ý về nhãn: PG-24 là idempotent theo nhãn trong `progress.api.spec.js`
 | CD-12 | Lesson quiz | Không có field video; progress null | TODO | — |
 | CD-13 | Nhiều lesson, trạng thái hỗn hợp | Mỗi lesson đúng trạng thái | TODO | — |
 | CD-14 | Course lớn | Không N+1; P95 < 500ms (NFR-01) | Có thể để Sprint 8 | — |
-| CD-15 | Token sai / hết hạn trên Course Detail | 401 (đã xác nhận với Quân, không coi như khách) | ĐÃ CÓ | PC |
-
+| CD-15 | Token sai trên Course Detail | 401 (đã xác nhận với Quân). Token hết hạn: chưa test | ĐÃ CÓ (token sai); TODO (token hết hạn) | PC |
 Lưu ý khi review #101: `COURSE_PROGRESS.md` ghi `progress: null` cho owner/admin, còn #89 ghi "không có field progress". Test đã chốt theo xác nhận của Quân: `progress` là `null`, không chấp nhận thiếu field.
 
 ## 6. E2E Playwright (ngoài phạm vi PR này)
@@ -189,7 +188,7 @@ Seed: qua API thật khi có thể; INSERT SQL cho lesson/asset hiện tại đ�
 - Base: `905364d` (origin/main)
 - Merge do CI test (`github.sha`): `e71b28b06ce26a78e3a126938156a5d08ff416eb`
 - Run: https://github.com/edutrack-lms/edutrack-lms/actions/runs/38115286912
-- Artifact: https://github.com/edutrack-lms/edutrack-lms/actions/runs/38115286912/artifacts/11692704000 (`sprint4-api-tests-e71b28b06ce26a78e3a126938156a5d08ff416eb`, 240 KB, digest `sha256:sha256:1368601a89872dfc2d35aea58d136a94802569a1c8a5320253f6fc36d58eb923`)
+- Artifact: https://github.com/edutrack-lms/edutrack-lms/actions/runs/38115286912/artifacts/11673108113 (sprint4-api-tests-e71b28b06ce26a78e3a126938156a5d08ff416eb, digest sha256:d8e608600cf2897fd42d6176f8e17074316fecdf7d4619f7fa44ef5bf1e58e3b)
 - Job: `test-and-build` ✓ (56s), `sprint4-api-tests` ✓ (1m36s)
 - Playwright `e2e/progress/`: **54 passed, 6 skipped, 0 failed** (60 test, 50.2s)
 - Ca skipped: PG-20, PG-23, và 4 ca Course Detail pending (enrollment dropped, lesson quiz, video processing/failed, course draft)
