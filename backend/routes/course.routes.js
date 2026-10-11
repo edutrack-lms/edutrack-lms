@@ -46,12 +46,13 @@ function createCourseRouter({ db, tokenService }) {
       const isEnrolled = req.auth?.user.role === 'student'
         ? await course.isCourseEnrolled(db, req.params.courseId, req.auth.user.id)
         : false;
-      res.json(await course.findCourseWithContent(
+      const detail = await course.findCourseWithContent(
         db,
         req.params.courseId,
         Boolean(isPrivileged || isEnrolled),
         isEnrolled && !isPrivileged ? req.auth.user.id : null
-      ));
+      );
+      res.json({ ...detail, isEnrolled });
     } catch (error) { next(error); }
   });
 

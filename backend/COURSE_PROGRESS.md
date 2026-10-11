@@ -105,3 +105,17 @@ does not replace CI evidence or an actual browser/player resume demo.
 - Resume checks passed: POST → GET, sticky completion after seek-back,
   student isolation, null versus saved zero, and read-only GET behavior.
 - CI on the updated PR commit and frontend/player verification remain pending.
+
+## Course enrollment flag
+
+Successful GET /api/v1/courses/{courseId} responses always include
+`isEnrolled` at the course level.
+
+- `true`: the authenticated caller is a student with an active or completed
+  enrollment in this course.
+- `false`: guest, unenrolled/dropped student, instructor or admin.
+- The flag is independent of saved progress: an enrolled student with no
+  progress records still receives `isEnrolled: true`.
+- Owner/admin content access is determined separately; `isEnrolled: false`
+  does not remove their existing viewing permissions.
+- Enrollment in another course does not grant enrollment in this course.
