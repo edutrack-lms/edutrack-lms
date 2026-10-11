@@ -1,6 +1,6 @@
 # Sprint 4 — Test Matrix (QA-VIDEO-01)
 
-> Owner: Nguyễn Hữu Tài (M4) · Branch: `feature/QA-VIDEO-01-video-progress-tests` · Cập nhật theo review PR #103.
+> Owner: Nguyễn Hữu Tài (M4) · Branch: `feature/QA-VIDEO-01-video-progress-tests` · Cập nhật sau review PR #103 (head `e1d32cf`).
 > Nguồn: contract #89 (`docs/openapi-spec.yaml`) + hành vi đã xác nhận trong code/comment PR #100 (`progress.service.js`, `progress.routes.js`, commit `05112b1` làm rõ tài liệu percent).
 > Chỉ `PASS-CI` kèm commit SHA mới là evidence nghiệm thu.
 
@@ -23,7 +23,7 @@ Files: `progress.api.spec.js` (PA), `progress.edge.api.spec.js` (PE), `progress.
 - `percent` = làm tròn 2 chữ số thập phân, JSON number (100/600 → 16.67; 539/600 → 89.83). Đã xác nhận với Quân.
 - `completed` = `watchedSeconds * 100 >= duration * 90` (so sánh nguyên, trên tỷ lệ thô). **Không suy completed từ percent đã làm tròn.** Ví dụ: 89999/100000 → percent 90, completed false.
 - `percent` không giảm · `completed` sticky · `lastPosition` = lần xử lý gần nhất (có thể giảm).
-- Lỗi: 401 token · 403 sai role / chưa enroll hợp lệ · 400 payload sai · 400 `INVALID_PROGRESS` (vượt duration; video chưa `ready`; lesson không phải `video`) · 404 lesson không tồn tại hoặc course chưa `published`. Chuẩn lỗi `{ code, message, requestId }`.
+- Lỗi: 401 token · 403 sai role / chưa enroll hợp lệ · 400 payload sai · 400 `INVALID_PROGRESS` (payload sai kiểu/giá trị; vượt duration; video chưa `ready`; lesson không phải `video`) · 404 lesson không tồn tại hoặc course chưa `published`. Chuẩn lỗi `{ code, message, requestId }`.
 - Course Detail: student `active`/`completed` nhận `progress: { percent, completed, lastPosition }`. Chưa có record → `progress: null`. Record 0 là object `{ percent: 0, completed: false, lastPosition: 0 }`, **khác null**.
 
 Bảng chuẩn video 600s (đã có trong PA/PE):
@@ -66,28 +66,28 @@ Bảng chuẩn video 600s (đã có trong PA/PE):
 | PG-02 | 552 rồi 60 | `{92, true, 60}` | ĐÃ CÓ | PA |
 | PG-03 | 300 → 100 | `{50, false, 300}` rồi `{50, false, 100}` (percent giữ đúng 50) | ĐÃ CÓ | PA |
 | PG-04 | Gửi 200 hai lần: giống nhau (đã có record) | Cùng body; xem PG-24 | ĐÃ CÓ | PA |
-| PG-05 | Shape response đúng kiểu; 1 row đúng `last_position` | ĐÃ CÓ | PA |
+| PG-05 | Shape response đúng kiểu; 1 row đúng `last_position` | Đúng kiểu | ĐÃ CÓ | PA |
 | PG-06 | Sticky: đã completed, gửi 100 | completed true, percent không giảm | TODO | — |
 | PG-07 | Student chưa enroll | 403; không ghi row | ĐÃ CÓ | PA |
 | PG-08 | Instructor owner | 403 | ĐÃ CÓ | PA |
 | PG-09 | Admin | 403 | ĐÃ CÓ | PA |
 | PG-10 | Không token / token sai | 401 | ĐÃ CÓ | PA |
-| PG-11a–d | Âm / thập phân / chữ / thiếu / null | 400; không ghi row | ĐÃ CÓ | PA |
-| PG-11e | Body là mảng; số > 2147483647 | 400 | ĐÃ CÓ | PE |
-| PG-11f | Chuỗi số `"100"` | Theo code: 400 | CHỜ XÁC NHẬN | — |
+| PG-11a–e | Số âm / thập phân / chữ / thiếu field / null | 400 `INVALID_PROGRESS`; không ghi row | ĐÃ CÓ | PA |
+| PG-11f | Chuỗi số `"100"` | 400 `INVALID_PROGRESS`; không ghi row (theo yêu cầu Quân) | ĐÃ CÓ | PA |
+| PG-11g | Body là mảng; số > 2147483647 | 400 `INVALID_PROGRESS`; không ghi row | ĐÃ CÓ | PE |
 | PG-12 | 601 | 400 `INVALID_PROGRESS`; không ghi row | ĐÃ CÓ | PA |
 | PG-12b | 0 | 200 `{0, false, 0}` | ĐÃ CÓ | PE |
-| PG-12c | Gửi thừa `totalSeconds` / `studentId` | Bị bỏ qua, 200 | CHỜ XÁC NHẬN (Q1) | PE |
+| PG-12c | Gửi thừa `totalSeconds` / `studentId` | Bị bỏ qua, 200 | ĐÃ GIẢI (Quân, Q1) | PE |
 | PG-13 | lessonId không tồn tại (UUID hợp lệ) | 404 | ĐÃ CÓ | PA |
 | PG-13b | lessonId sai định dạng | 400 | ĐÃ CÓ | PA |
-| PG-14 | 5 request đồng thời cùng student–lesson | 200 hết; 1 row; percent = max (92); completed true | ĐÃ CÓ (theo code, CHỜ XÁC NHẬN Q15) | PE |
-| PG-15 | Video `processing` / `failed` | 400 `INVALID_PROGRESS` (theo code) | CHỜ XÁC NHẬN (Q2) | PE |
-| PG-16 | Lesson type `quiz` | 400 `INVALID_PROGRESS` (theo code) | CHỜ XÁC NHẬN (Q12) | PE |
+| PG-14 | 5 request đồng thời cùng student–lesson | 200 hết; 1 row; percent = max (92); completed true | ĐÃ CÓ (theo code, Q15 đã giải) | PE |
+| PG-15 | Video `processing` / `failed` | 400 `INVALID_PROGRESS`; không ghi row | ĐÃ CÓ (Q2 đã giải) | PE |
+| PG-16 | Lesson type `quiz` | 400 `INVALID_PROGRESS` | ĐÃ CÓ (Q12 đã giải) | PE |
 | PG-17 | Enrollment `dropped` | 403; không ghi row | ĐÃ CÓ | PE |
 | PG-18 | Course `draft` | 404; không ghi row | ĐÃ CÓ | PE |
-| PG-19 | SEC-03: A và B độc lập (xem PC) | Xem PC-08 | ĐÃ CÓ | PC |
+| PG-19 | SEC-03: A và B độc lập (xem PC) | Xem CD-06 | ĐÃ CÓ | PC |
 | PG-20 | Duration 100 / 1000 / 7 / 11 / 333 | Boundary đúng theo `watched*100 >= duration*90` | TODO (tham số hóa seed; lưu ý check constraint #102) | — |
-| PG-21 | Duration 100000: 89999 / 90000 | percent 90; completed false / true | ĐÃ CÓ | PE |
+| PG-21 | Duration 100000: 89999 / 90000 | percent 90; completed false / true | ĐÃ CÓ (PE), PASS-CI run `38115286912` | PE |
 | PG-22 | Rollback giữa chừng khi upsert | Không có row nửa vời | TODO | — |
 | PG-23 | Student enroll khóa A, lesson thuộc khóa B | 403 | TODO (seed course thứ 2) | — |
 | PG-24 | Idempotent: 200 gửi 2 lần (đổi nhãn: xem lưu ý) | Cùng body, 1 row | ĐÃ CÓ | PA |
@@ -114,8 +114,9 @@ Lưu ý về nhãn: PG-24 là idempotent theo nhãn trong `progress.api.spec.js`
 | CD-12 | Lesson quiz | Không có field video; progress null | TODO | — |
 | CD-13 | Nhiều lesson, trạng thái hỗn hợp | Mỗi lesson đúng trạng thái | TODO | — |
 | CD-14 | Course lớn | Không N+1; P95 < 500ms (NFR-01) | Có thể để Sprint 8 | — |
+| CD-15 | Token sai / hết hạn trên Course Detail | 401 (đã xác nhận với Quân, không coi như khách) | ĐÃ CÓ | PC |
 
-Lưu ý khi review #101: `COURSE_PROGRESS.md` ghi `progress: null` cho owner/admin, còn #89 ghi "không có field progress". Test hiện chấp nhận cả hai, cần Quân chốt.
+Lưu ý khi review #101: `COURSE_PROGRESS.md` ghi `progress: null` cho owner/admin, còn #89 ghi "không có field progress". Test đã chốt theo xác nhận của Quân: `progress` là `null`, không chấp nhận thiếu field.
 
 ## 6. E2E Playwright (ngoài phạm vi PR này)
 
@@ -138,7 +139,7 @@ Lưu ý khi review #101: `COURSE_PROGRESS.md` ghi `progress: null` cho owner/adm
 
 - Regression: Auth, Course, Enrollment; BR-01 (draft ẩn), BR-02 (gating), BR-07/SEC-04 (ownership).
 - SEC-01/02: thiếu / sai token → 401; sai role → 403.
-- SEC-03: Student A không đọc/ghi progress của B (PC-06, PA).
+- SEC-03: Student A không đọc/ghi progress của B (CD-06, PG-19).
 - SEC-06: SQL injection trong `lessonId`, `storageUrl`: TODO.
 - Lỗi không lộ stack trace; theo `{code, message, requestId}`.
 
@@ -150,9 +151,10 @@ Lưu ý khi review #101: `COURSE_PROGRESS.md` ghi `progress: null` cho owner/adm
 | `studentB` | Đã enroll course A, dùng cho SEC-03 | ĐÃ CÓ |
 | `instructorB` + course 2 (`published`) | Cho PG-23 | TODO |
 | Course `draft` | Cho CD-11, PG-18 | ĐÃ CÓ (PG-18); CD-11 TODO |
-| Lesson quiz | Cho CD-12, PG-16 | TODO (PG-16 đã có theo code) |
-| Video `processing` / `failed` | Cho PG-15, CD-02 | TODO |
+| Lesson quiz | Cho CD-12, PG-16 | ĐÃ CÓ (PG-16 theo code) ; CD-12 TODO |
+| Video `processing` / `failed` | Cho PG-15, CD-02 | ĐÃ CÓ (PG-15); CD-02 TODO |
 | Duration 100 / 7 / 11 / 333 | Cho PG-20 | TODO |
+| Duration 100000 | Cho PG-21 | ĐÃ CÓ |
 | mp4 thật cho Playwright | E2E | TODO (Q11, hỏi An) |
 
 Seed: qua API thật khi có thể; INSERT SQL cho lesson/asset hiện tại để không phụ thuộc #98. Mỗi test dữ liệu độc lập.
@@ -180,9 +182,18 @@ Seed: qua API thật khi có thể; INSERT SQL cho lesson/asset hiện tại đ�
 | Q17 | D3 / Sprint 5 | CHỜ XÁC NHẬN | Linh |
 | Q18 | Framework test backend | ĐÃ GIẢI | Backend: node:test + c8. E2E/API test: Playwright |
 | Q-PROG-NULL | `progress` null hay không có field cho khách, student chưa enroll, owner, admin | ĐÃ GIẢI (Quân) | `progress` là `null`. Không chấp nhận thiếu field |
-## 10. Kết quả chạy gần nhất (PASS-LOCAL)
 
-- Backend: `b1b69d3` (#101), base `a077338` (#92). Không phải đầu mới nhất của #100 (`d46dcab`).
-- Test: commit `ae6d293` trên branch QA.
-- Kết quả: 50 pass, 8 skip, 0 fail (PA 22/3 skip; PC + PE 28/5 skip, gộp).
-- Chưa có PASS-CI. Job `sprint4-api-tests` bị gate bằng `SPRINT4_API_TESTS`.
+## 10. Kết quả CI — PASS-CI (PR #103)
+
+- Commit head: `e1d32cf` (nhánh `feature/QA-VIDEO-01-video-progress-tests`)
+- Base: `905364d` (origin/main)
+- Merge do CI test (`github.sha`): `e71b28b06ce26a78e3a126938156a5d08ff416eb`
+- Run: https://github.com/edutrack-lms/edutrack-lms/actions/runs/38115286912
+- Artifact: https://github.com/edutrack-lms/edutrack-lms/actions/runs/38115286912/artifacts/11692704000 (`sprint4-api-tests-e71b28b06ce26a78e3a126938156a5d08ff416eb`, 240 KB, digest `sha256:sha256:1368601a89872dfc2d35aea58d136a94802569a1c8a5320253f6fc36d58eb923`)
+- Job: `test-and-build` ✓ (56s), `sprint4-api-tests` ✓ (1m36s)
+- Playwright `e2e/progress/`: **54 passed, 6 skipped, 0 failed** (60 test, 50.2s)
+- Ca skipped: PG-20, PG-23, và 4 ca Course Detail pending (enrollment dropped, lesson quiz, video processing/failed, course draft)
+
+Lịch sử PASS-LOCAL (không phải evidence): cùng số liệu 54 passed / 6 skipped trên máy cá nhân trước khi push `e1d32cf`.
+
+Trạng thái: chờ Quân xác nhận trước khi chuyển PR #103 sang Ready for review.
