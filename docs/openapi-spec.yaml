@@ -3,7 +3,9 @@ openapi: 3.1.0
 info:
   title: EduTrack LMS API
   version: 1.0.0
-  description: Hệ thống Quản lý Học tập & Phân tích Khóa học Video
+  description: |
+    Hệ thống Quản lý Học tập & Phân tích Khóa học Video.
+    Sprint 4 (D1): video source chính thức là video_assets, không dùng lessons.content_url.
 
 servers:
   - url: http://localhost:3000/api/v1
@@ -25,17 +27,18 @@ components:
       properties:
         code:
           type: string
-          examples: 
+          examples:
             - AUTH_INVALID_CREDENTIALS
             - INVALID_JSON
             - PAYLOAD_TOO_LARGE
+            - INVALID_PROGRESS
         message:
           type: string
-          examples: 
+          examples:
             - Email hoặc mật khẩu không chính xác
         requestId:
           type: string
-          examples: 
+          examples:
             - req_123456
 
     Pagination:
@@ -44,17 +47,17 @@ components:
         page:
           type: integer
           minimum: 1
-          examples: 
+          examples:
             - 1
         limit:
           type: integer
           minimum: 1
-          examples: 
+          examples:
             - 10
         total:
           type: integer
           minimum: 0
-          examples: 
+          examples:
             - 100
 
     User:
@@ -125,17 +128,17 @@ components:
         email:
           type: string
           format: email
-          examples: 
+          examples:
             - student@example.com
         password:
           type: string
           format: password
           minLength: 8
-          examples: 
+          examples:
             - password123
         name:
           type: string
-          examples: 
+          examples:
             - Nguyễn Văn A
 
     LoginRequest:
@@ -147,13 +150,13 @@ components:
         email:
           type: string
           format: email
-          examples: 
+          examples:
             - student@example.com
         password:
           type: string
           format: password
           minLength: 8
-          examples: 
+          examples:
             - password123
 
     Course:
@@ -197,14 +200,135 @@ components:
       type: object
       required: [id, moduleId, title, type, orderIndex, required]
       properties:
-        id: {type: string, format: uuid}
-        moduleId: {type: string, format: uuid}
-        title: {type: string}
-        type: {type: string, enum: [video, quiz]}
-        orderIndex: {type: integer, minimum: 0}
-        required: {type: boolean}
-        content: {type: [string, 'null'], description: Chỉ trả cho owner/admin}
-        contentUrl: {type: [string, 'null'], format: uri, description: Chỉ trả cho owner/admin}
+        id:
+          type: string
+          format: uuid
+        moduleId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        type:
+          type: string
+          enum:
+            - video
+            - quiz
+        orderIndex:
+          type: integer
+          minimum: 0
+        required:
+          type: boolean
+        videoAsset:
+          description: |
+            Video của lesson (chỉ có khi type = video). Thay thế lessons.contentUrl.
+            Chỉ trả video metadata khi status=ready.
+            Nếu chưa ready (processing/failed) thì videoAsset=null
+            và FE dựa vào videoStatus để hiển thị trạng thái xử lý.
+          anyOf:
+            - $ref: '#/components/schemas/VideoAsset'
+            - type: 'null'
+        videoStatus:
+          description: |
+            Trạng thái video của lesson. null nếu lesson không phải video
+            hoặc chưa có video asset.
+            Ready: videoAsset có dữ liệu, videoStatus="ready".
+            Processing: videoAsset=null, videoStatus="processing".
+          type: [string, 'null']
+          enum:
+            - processing
+            - ready
+            - failed
+            - null
+        progress:
+          description: Chỉ trả cho student đã enroll. Dùng cho resume và sticky completed.
+          anyOf:
+            - $ref: '#/components/schemas/LessonProgress'
+            - type: 'null'
+
+    VideoAsset:
+      type: object
+      required:
+        - id
+        - lessonId
+        - storageUrl
+        - duration
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        lessonId:
+          type: string
+          format: uuid
+        storageUrl:
+          type: string
+          format: uri
+        duration:
+          type: integer
+          minimum: 1
+          description: Thời lượng video tính bằng giây. Là nguồn duy nhất để tính percent tiến độ.
+        status:
+          type: string
+          enum:
+            - processing
+            - ready
+            - failed
+          default: processing
+          description: |
+            Backend managed field.
+            Client không được cập nhật status trực tiếp.
+            Backend tạo với status=processing, sau khi validate/storage sẵn sàng
+            thì chuyển sang ready (hoặc failed nếu xử lý lỗi).
+
+    LessonProgress:
+      type: object
+      description: |
+        Tiến độ xem video của student hiện tại.
+
+        Backend lấy videoDuration từ video_assets.duration.
+        Client chỉ gửi watchedSeconds, là vị trí xem hiện tại tính bằng giây.
+
+        currentPercent = watchedSeconds / videoDuration * 100.
+        currentPercent được làm tròn đến hai chữ số thập phân khi lưu/trả percent.
+        percent lưu mức cao nhất giữa percent đã lưu và currentPercent,
+        không giảm khi student tua ngược hoặc xem lại.
+
+        completed là trạng thái sticky:
+        completed đã lưu = true thì tiếp tục giữ true.
+        Nếu chưa completed, chỉ chuyển thành true khi
+        watchedSeconds / videoDuration >= 0.9, trước khi làm tròn.
+
+        lastPosition lưu watchedSeconds của lần cập nhật được xử lý,
+        có thể giảm khi student tua ngược.
+
+        Ví dụ với video dài 600 giây:
+        - 100 giây: percent=16.67, chưa hoàn thành (khi chưa có tiến độ cao hơn).
+        - 539 giây: percent=89.83, chưa hoàn thành (khi chưa có tiến độ cao hơn).
+        - 540 giây: percent=90, hoàn thành.
+        - Xem tới 552 giây rồi tua về 60 giây:
+          percent=92, completed=true, lastPosition=60.
+        Với video dài 100000 giây, vị trí 89999 giây có thể trả
+        percent=90 nhưng completed=false nếu chưa từng hoàn thành;
+        client phải đọc completed, không suy ra từ percent đã làm tròn.
+      required:
+        - percent
+        - completed
+        - lastPosition
+      properties:
+        percent:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: |
+            Tiến độ cao nhất đã lưu, làm tròn đến hai chữ số thập phân.
+            Là JSON number, không phải chuỗi định dạng cố định hai chữ số;
+            ví dụ 90 hoặc 16.67 đều hợp lệ.
+        completed:
+          type: boolean
+        lastPosition:
+          type: integer
+          minimum: 0
+          description: Vị trí xem gần nhất tính theo giây.
 
     CoursePage:
       type: object
@@ -375,7 +499,33 @@ paths:
 
   /courses/{courseId}:
     get:
-      summary: Lấy metadata khóa học
+      summary: Lấy chi tiết khóa học
+      description: |
+        - Khách / chưa enroll: chỉ khóa học published, metadata công khai.
+        - Student đã enroll: trả modules, lessons kèm `videoAsset` và `progress`
+          (`percent`, `completed`, `lastPosition`) để resume và hiển thị sticky completed.
+        - Owner/Admin: xem đầy đủ khóa học (kể cả draft) và `videoAsset` của mọi lesson;
+          `progress` là null.
+
+        - Response luôn có `isEnrolled` ở cấp khóa học: true khi người gọi là
+          student có enrollment active/completed của khóa; false cho khách,
+          student chưa enroll/dropped, instructor và admin.
+        - `isEnrolled` không đại diện cho toàn bộ quyền xem nội dung:
+          owner/admin vẫn được xem theo quyền riêng.
+
+        Ví dụ lesson trả cho student đã enroll:
+        ```json
+        {
+          "id": "...",
+          "title": "Bài 1",
+          "type": "video",
+          "videoAsset": {
+            "id": "...", "lessonId": "...",
+            "storageUrl": "https://...", "duration": 600, "status": "ready"
+          },
+          "progress": {"percent": 90, "completed": true, "lastPosition": 540}
+        }
+        ```
       tags:
         - Course
       security:
@@ -389,14 +539,30 @@ paths:
             type: string
       responses:
         '200':
-          description: Published public; draft chỉ owner/admin; lesson content chỉ owner/admin
+          description: Lấy khóa học thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Course'
+                  - type: object
+                    required:
+                      - isEnrolled
+                    properties:
+                      isEnrolled:
+                        type: boolean
+                        description: >
+                          True only for the authenticated student with an
+                          active or completed enrollment in this course.
+                          False for all other callers.
+                        example: true
+        '401': {description: Token sai hoặc hết hạn, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
         '404':
           description: Không tìm thấy khóa học
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-        '401': {description: Token sai hoặc hết hạn, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
     patch:
       summary: Cập nhật khóa học
       tags: [Course]
@@ -465,6 +631,7 @@ paths:
   /courses/modules/{moduleId}/lessons:
     post:
       summary: Tạo lesson
+      description: Nếu type = video, có thể gửi `videoAsset` để tạo VideoAsset cho lesson (BE-VIDEO-01).
       tags: [Lesson]
       security: [{bearerAuth: []}]
       parameters: [{name: moduleId, in: path, required: true, schema: {type: string, format: uuid}}]
@@ -472,17 +639,73 @@ paths:
         required: true
         content:
           application/json:
-            schema: {type: object, required: [title, type, orderIndex], properties: {title: {type: string}, type: {type: string, enum: [video, quiz]}, orderIndex: {type: integer, minimum: 0}, required: {type: boolean}, content: {type: string}, contentUrl: {type: string, format: uri}}}
+            schema:
+              type: object
+              required: [title, type, orderIndex]
+              properties:
+                title: {type: string}
+                type: {type: string, enum: [video, quiz]}
+                orderIndex: {type: integer, minimum: 0}
+                required: {type: boolean}
+                videoAsset:
+                  type: object
+                  description: |
+                    Chỉ áp dụng cho lesson có type=video.
+                    Khi gửi videoAsset, phải cung cấp đủ storageUrl và duration.
+                    Nếu không gửi videoAsset, chỉ tạo lesson, chưa tạo video asset.
+                    status do backend quản lý; client không được gửi trường này.
+                  additionalProperties: false
+                  required:
+                    - storageUrl
+                    - duration
+                  properties:
+                    storageUrl:
+                      type: string
+                      format: uri
+                      maxLength: 500
+                    duration:
+                      type: integer
+                      minimum: 1
       responses:
         '201': {description: Tạo thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Lesson'}}}}
 
   /courses/lessons/{lessonId}:
     patch:
       summary: Cập nhật lesson
+      description: Nếu gửi `videoAsset`, hệ thống tạo mới hoặc cập nhật VideoAsset của lesson (BE-VIDEO-01).
       tags: [Lesson]
       security: [{bearerAuth: []}]
       parameters: [{name: lessonId, in: path, required: true, schema: {type: string, format: uuid}}]
-      requestBody: {required: true, content: {application/json: {schema: {type: object, properties: {title: {type: string}, type: {type: string, enum: [video, quiz]}, orderIndex: {type: integer, minimum: 0}, required: {type: boolean}, content: {type: string}, contentUrl: {type: string, format: uri}}}}}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: {type: string}
+                type: {type: string, enum: [video, quiz]}
+                orderIndex: {type: integer, minimum: 0}
+                required: {type: boolean}
+                videoAsset:
+                  type: object
+                  description: |
+                    Chỉ áp dụng cho lesson có type=video.
+                    Khi gửi videoAsset, phải cung cấp đủ storageUrl và duration.
+                    Nếu không gửi videoAsset, giữ nguyên asset hiện có.
+                    status do backend quản lý; client không được gửi trường này.
+                  additionalProperties: false
+                  required:
+                    - storageUrl
+                    - duration
+                  properties:
+                    storageUrl:
+                      type: string
+                      format: uri
+                      maxLength: 500
+                    duration:
+                      type: integer
+                      minimum: 1
       responses:
         '200': {description: Cập nhật thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Lesson'}}}}
     delete:
@@ -540,20 +763,71 @@ paths:
 
   /lessons/{lessonId}/progress:
     post:
-      summary: Ghi nhận tiến độ xem video
+      summary: Cập nhật tiến độ xem video
+      description: |
+        Student gửi tiến độ xem định kỳ (mỗi 10 giây).
+
+        Client chỉ gửi `watchedSeconds`. Backend tự lấy duration từ
+        lesson → video_assets.duration để tính percent (không tin dữ liệu từ client).
+
+        Sticky completed: khi watchedSeconds / duration >= 0.9 (tỉ lệ thô, chưa làm tròn)
+        thì `completed` được set true và không bao giờ bị reset về false
+        khi student tua ngược xem lại.
+
+        percent giữ mức cao nhất đã ghi nhận, không giảm khi xem lại.
+        lastPosition lưu watchedSeconds của lần cập nhật được xử lý.
+        Các quy tắc tính tiến độ tuân theo schema LessonProgress.
       tags:
         - Progress
+      security:
+        - bearerAuth: []
       parameters:
         - name: lessonId
           in: path
           required: true
           schema:
             type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - watchedSeconds
+              properties:
+                watchedSeconds:
+                  type: integer
+                  minimum: 0
+                  description: Số giây đã xem (vị trí xem hiện tại). Không được vượt quá duration của video.
       responses:
         '200':
-          description: Ghi nhận tiến độ thành công
+          description: Cập nhật tiến độ thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonProgress'
+        '400':
+          description: INVALID_PROGRESS - watchedSeconds vượt quá duration của video hoặc dữ liệu không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         '401':
           description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Người dùng không phải student hoặc student chưa enroll hợp lệ vào khóa học chứa lesson
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Không tìm thấy lesson
           content:
             application/json:
               schema:

@@ -1,15 +1,22 @@
 const express = require('express');
+const cors = require('cors');
 const { randomUUID } = require('node:crypto');
 require('dotenv').config();
 const { pool } = require('./config/db');
 const { createTokenService } = require('./services/token.service');
 const { createAuthRouter } = require('./routes/auth.routes');
 const { createCourseRouter } = require('./routes/course.routes');
+const { createProgressRouter } = require('./routes/progress.routes');
 
 const port = process.env.PORT || 3000;
 
-function createApp({ db = pool, tokenService } = {}) {
+function createApp({ db = pool, tokenService, progressLogger } = {}) {
   const app = express();
+
+  app.use(cors({
+    origin: 'http://localhost:5173',
+    credentials: true
+  }));
 
   app.use((req, res, next) => {
     req.requestId = req.get('x-request-id') || `req_${randomUUID()}`;
@@ -19,6 +26,7 @@ function createApp({ db = pool, tokenService } = {}) {
   app.use(express.json({ limit: '32kb' }));
   app.use('/api/v1/auth', createAuthRouter({ db, tokenService }));
   app.use('/api/v1/courses', createCourseRouter({ db, tokenService }));
+  app.use('/api/v1/lessons', createProgressRouter({ db, tokenService, logger: progressLogger }));
 
   app.get('/health', async (req, res) => {
     try {

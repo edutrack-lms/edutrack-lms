@@ -66,6 +66,13 @@ jobs:
             psql -h localhost -p 5432 -U postgres -d edutrack_lms -v ON_ERROR_STOP=1 -f "$f"
           done
 
+      - name: Verify Database Constraints
+        env:
+          PGPASSWORD: postgres
+        run: |
+          echo "==> Running verify-video-progress-constraints.sql"
+          psql -h localhost -p 5432 -U postgres -d edutrack_lms -v ON_ERROR_STOP=1 -f scripts/verify-video-progress-constraints.sql
+
       - name: Run backend tests and coverage
         working-directory: backend
         run: npm run coverage
