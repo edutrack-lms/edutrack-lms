@@ -10,6 +10,8 @@
 //  A4. Response lesson: body.lesson ?? body.  Nếu khác, sửa lessonOf().
 //  A5. Module tạo qua API: POST /api/v1/courses/:courseId/modules {title, orderIndex} (giống progress spec).
 //  A6. Mã lỗi: 401 anonymous, 403 sai role/không phải owner, 400 validation, 404 không tìm thấy.
+//  A7. CLI backend/scripts/review-video-asset.js (đã đối chiếu): đọc trạng thái in JSON có review_version
+//      (= xmin::text); token cũ bị từ chối -> exit 1, stderr "Asset đã thay đổi...". Lỗi khác -> "Không hoàn tất kiểm tra".
 //
 // Test DB guard: getDbClient() yêu cầu URL chứa "test". KHÔNG bỏ guard. KHÔNG chạy trên production.
 
@@ -100,6 +102,15 @@ async function lessonCount(moduleId) {
   return rows[0].n;
 }
 
+// Đếm asset của mọi lesson trong module: dùng để chứng minh request lỗi không tạo asset mồ côi.
+async function moduleAssetCount(moduleId) {
+  const { rows } = await db.query(
+    'SELECT count(*)::int AS n FROM video_assets va JOIN lessons l ON l.id = va.lesson_id WHERE l.module_id = $1',
+    [moduleId]
+  );
+  return rows[0].n;
+}
+
 async function setAssetStatus(lessonId, status) {
   await db.query('UPDATE video_assets SET status = $2 WHERE lesson_id = $1', [lessonId, status]);
 }
@@ -171,18 +182,28 @@ test('VA-04 PATCH chỉ có videoAsset (không có type/title) giữ nguyên typ
   expect(await assetRows(lessonId)).toEqual([expect.objectContaining({ duration: 300 })]);
 });
 
-test('VA-05 videoAsset không hợp lệ với quiz: POST và PATCH đều 400, không ghi row', async ({ request }) => {
+test('VA-05 videoAsset không hợp lệ với quiz: POST và PATCH đều 400, DB không đổi', async ({ request }) => {
   const s = await seed(request);
-  const token = await login(request, s.emails.owner);
+  const { token, lessonId } = await ownerLesson(request, s);
   const asset = { storageUrl: VALID_URL, duration: 60 };
 
+  // Snapshot trước request lỗi
+  const lessonsBefore = await lessonCount(s.moduleId);
+  const assetsBefore = await moduleAssetCount(s.moduleId);
+  const lessonBefore = await lessonRow(lessonId);
+  const assetBefore = await assetRows(lessonId);
+
+  // POST quiz kèm videoAsset: 400, không tạo lesson lẻ, không tạo asset mồ côi
   const created = await createLesson(request, token, s.moduleId, { title: 'Q', type: 'quiz', videoAsset: asset });
   expect(created.status()).toBe(400);
+  expect(await lessonCount(s.moduleId)).toBe(lessonsBefore);
+  expect(await moduleAssetCount(s.moduleId)).toBe(assetsBefore);
 
-  const { lessonId } = await ownerLesson(request, s);
+  // PATCH sang quiz kèm videoAsset: 400, lesson và asset giữ nguyên từng cột
   const quizPatch = await patchLesson(request, token, lessonId, { type: 'quiz', videoAsset: asset });
   expect(quizPatch.status()).toBe(400);
-  expect(await lessonRow(lessonId)).toMatchObject({ type: 'video' });
+  expect(await lessonRow(lessonId)).toEqual(lessonBefore);
+  expect(await assetRows(lessonId)).toEqual(assetBefore);
 });
 
 test('VA-06 videoAsset rỗng, thiếu field hoặc thừa field: 400', async ({ request }) => {
@@ -239,18 +260,21 @@ test('VA-08 duration: số nguyên dương, tối đa PostgreSQL INTEGER', async
   }
 });
 
-test('VA-09 chống status injection: client gửi status=ready bị từ chối, DB vẫn processing', async ({ request }) => {
+test('VA-09 client gửi status=ready bị từ chối: 400, không tạo lesson, asset đối chứng vẫn processing', async ({ request }) => {
   const s = await seed(request);
   const token = await login(request, s.emails.owner);
   const before = await lessonCount(s.moduleId);
   const control = await createLesson(request, token, s.moduleId, { title: 'OK', type: 'video', videoAsset: { storageUrl: VALID_URL, duration: 60 } });
   expect(control.status(), 'đối chứng: request hợp lệ phải 201').toBe(201);
+  const controlId = lessonOf(await control.json()).id;
 
   const res = await createLesson(request, token, s.moduleId, {
     title: 'I', type: 'video', videoAsset: { storageUrl: VALID_URL, duration: 60, status: 'ready' },
   });
   expect(res.status()).toBe(400);
   expect(await lessonCount(s.moduleId)).toBe(before + 1); // request bị từ chối, không tạo thêm lesson
+  // Asset của lesson đối chứng (cùng cách tạo, không có status) vẫn processing
+  expect(await assetRows(controlId)).toEqual([expect.objectContaining({ status: 'processing' })]);
 });
 
 test('VA-10 một asset duy nhất cho mỗi lesson: PATCH upsert giữ nguyên asset id', async ({ request }) => {
@@ -320,39 +344,65 @@ test('VA-14 chuyển sang quiz: response ẩn asset, row vẫn còn; legacy cont
   expect(legacy.status()).toBe(400);
 });
 
-test('VA-15 lỗi giữa chừng: PATCH có title hợp lệ + videoAsset sai thì không đổi gì (atomic)', async ({ request }) => {
+test('VA-15 PATCH có title hợp lệ + videoAsset sai: validation thất bại, lesson và asset không thay đổi', async ({ request }) => {
   const s = await seed(request);
   const { token, lessonId } = await ownerLesson(request, s);
-  const [before] = await assetRows(lessonId);
+  const lessonBefore = await lessonRow(lessonId);
+  const assetBefore = await assetRows(lessonId);
 
   const res = await patchLesson(request, token, lessonId, {
     title: 'Sẽ không được lưu', videoAsset: { storageUrl: 'ftp://bad.example.test/a.mp4', duration: 10 },
   });
   expect(res.status()).toBe(400);
-  expect(await lessonRow(lessonId)).toMatchObject({ title: 'L1' });
-  expect((await assetRows(lessonId))[0]).toEqual(before);
+  expect(await lessonRow(lessonId)).toEqual(lessonBefore);
+  expect(await assetRows(lessonId)).toEqual(assetBefore);
 });
 
-// Bổ sung từ QA handoff (ngoài 15 case): stale review token bị từ chối.
+// VA-16: token review cũ bị CLI từ chối đúng lý do conflict (không phải lỗi DB hay lỗi tham số),
+// asset vẫn processing; token mới review thành công và asset chuyển ready.
 // Chạy CLI operator trên DB test (DATABASE_URL phải là DB test, có "test" trong URL).
-test('VA-16 review operator: token cũ (xmin đã đổi) bị từ chối, asset vẫn processing', async ({ request }) => {
+test('VA-16 review operator: token cũ bị từ chối (conflict), asset vẫn processing; token mới → ready', async ({ request }) => {
   const s = await seed(request);
   const { lessonId } = await ownerLesson(request, s);
   const backend = path.resolve(__dirname, '../../../backend');
-  const env = { ...process.env };
-
-  const out = execFileSync(process.execPath, ['scripts/review-video-asset.js', lessonId], { cwd: backend, env, encoding: 'utf8' });
-  const m = /review_version\D+([A-Za-z0-9_-]+)/.exec(out); // ASSUMPTION: định dạng output CLI
-  expect(m, 'không đọc được review_version từ output CLI').not.toBeNull();
-  const token = m[1];
-
-  // Đổi xmin của row bằng một UPDATE không đổi giá trị
-  await db.query('UPDATE video_assets SET duration = duration WHERE lesson_id = $1', [lessonId]);
-
-  expect(() => execFileSync(
+  const env = { ...process.env, DOTENV_CONFIG_QUIET: 'true' }; // tắt log "injected env" của dotenv trên stdout
+  // stdout có thể có dòng log trước JSON (dotenv): chỉ parse từ dấu '{' đầu tiên
+  const parseCli = (out) => JSON.parse(out.slice(out.indexOf('{')));
+  const run = (args) => execFileSync(
     process.execPath,
-    ['scripts/review-video-asset.js', lessonId, token, 'ready', '--confirm-media-reviewed'],
-    { cwd: backend, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
-  )).toThrow();
+    ['scripts/review-video-asset.js', ...args],
+    { cwd: backend, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+  );
+
+  // 1. Đọc review_version ban đầu (CLI xuất JSON, A7)
+  const first = parseCli(run([lessonId]));
+  expect(first.review_version, 'output CLI phải có review_version dạng chuỗi').toMatch(/^[A-Za-z0-9_-]+$/);
+  const staleToken = first.review_version;
+
+  // 2. UPDATE asset làm thay đổi phiên bản (xmin). Giá trị không đổi nên metadata giữ nguyên.
+  await db.query('UPDATE video_assets SET duration = duration WHERE lesson_id = $1', [lessonId]);
+  const beforeAttempt = await assetRows(lessonId);
+
+  // 3. Gọi CLI bằng token cũ: phải thất bại, exit khác 0, stderr báo conflict
+  let failure = null;
+  try {
+    run([lessonId, staleToken, 'ready', '--confirm-media-reviewed']);
+  } catch (err) {
+    failure = err;
+  }
+  expect(failure, 'token cũ phải bị CLI từ chối').not.toBeNull();
+  expect(failure.status, 'exit code phải khác 0').not.toBe(0);
+  // CLI in đúng thông báo conflict (VIDEO_REVIEW_CONFLICT), không phải thông báo lỗi chung
+  expect(String(failure.stderr), 'stderr phải là thông báo conflict').toContain('Asset đã thay đổi');
+  expect(String(failure.stderr), 'không được rơi vào lỗi chung').not.toContain('Không hoàn tất kiểm tra');
+
+  // 4. Asset vẫn processing, metadata không đổi so với trước lần gọi lỗi
+  expect(await assetRows(lessonId)).toEqual(beforeAttempt);
   expect((await assetRows(lessonId))[0].status).toBe('processing');
+
+  // 5. Đối chứng: lấy token mới rồi review thành công. execFileSync ném lỗi nếu exit khác 0.
+  const fresh = parseCli(run([lessonId]));
+  expect(fresh.review_version).toMatch(/^[A-Za-z0-9_-]+$/);
+  run([lessonId, fresh.review_version, 'ready', '--confirm-media-reviewed']);
+  expect((await assetRows(lessonId))[0].status).toBe('ready');
 });
