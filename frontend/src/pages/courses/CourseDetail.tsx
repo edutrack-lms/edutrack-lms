@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { useAuthStore } from "@/store/authStore"
 import { api } from "@/lib/api"
+import axios from "axios"
 import { PlayCircle, HelpCircle, CheckCircle2, ChevronDown, GraduationCap, Lock, Loader2, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { VideoPlayer } from "@/components/VideoPlayer"
@@ -55,27 +56,42 @@ export function CourseDetail() {
   
   // Lưu active lesson id
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null)
-  
-  const fetchCourse = async () => {
-    try {
-      setIsLoading(true)
-      setErrorMessage(null)
-      const res = await api.get(`/courses/${id}`)
-      setCourse(res.data)
-    } catch (error) {
-      console.error("Lỗi lấy thông tin khóa học:", error)
-      setCourse(null)
-      setErrorMessage("Không thể tải thông tin khóa học. Vui lòng thử lại sau.")
-    } finally {
-      setIsLoading(false)
-    }
-  }
 
   useEffect(() => {
+    let isCurrent = true
+    const controller = new AbortController()
+
     setCourse(null)
     setActiveLessonId(null)
     setErrorMessage(null)
-    fetchCourse()
+    setIsLoading(true)
+
+    api.get(`/courses/${id}`, { signal: controller.signal })
+      .then(res => {
+        if (isCurrent) {
+          setCourse(res.data)
+        }
+      })
+      .catch((error: any) => {
+        if (axios.isCancel(error) || error.name === 'CanceledError') {
+          return // Bỏ qua nếu request bị hủy do đổi khóa học
+        }
+        if (isCurrent) {
+          console.error("Lỗi lấy thông tin khóa học:", error)
+          setCourse(null)
+          setErrorMessage("Không thể tải thông tin khóa học. Vui lòng thử lại sau.")
+        }
+      })
+      .finally(() => {
+        if (isCurrent) {
+          setIsLoading(false)
+        }
+      })
+
+    return () => {
+      isCurrent = false
+      controller.abort()
+    }
   }, [id])
 
   // Xác định quyền xem nội dung và theo dõi tiến độ
@@ -123,11 +139,13 @@ export function CourseDetail() {
     setIsEnrolling(true)
     try {
       await api.post(`/courses/${id}/enroll`)
-      await fetchCourse() // Fetch lại khóa học
+      const res = await api.get(`/courses/${id}`)
+      setCourse(res.data)
     } catch (error: any) {
       if (error.response?.status === 409) {
         console.warn("Bạn đã enroll khóa học này rồi!")
-        await fetchCourse()
+        const res = await api.get(`/courses/${id}`)
+        setCourse(res.data)
       } else {
         console.error("Lỗi enroll:", error)
       }

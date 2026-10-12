@@ -18,6 +18,9 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
   const isSyncingRef = useRef(false)
   const isPlayingRef = useRef(false)
   
+  // Lưu vị trí thời gian mới nhất kể cả khi ref video bị unmount/tháo rời
+  const lastKnownTimeRef = useRef(0)
+  
   // Cờ theo dõi tương tác thực tế từ học viên (tránh ghi đè về 0 khi mới mở/unmount trong StrictMode)
   const hasInteractedRef = useRef(false)
   const isSeekingForResumeRef = useRef(false)
@@ -39,7 +42,6 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
         clearTimeout(retryTimeoutRef.current)
         retryTimeoutRef.current = null
       }
-      pendingSnapshotRef.current = null
     }
   }, [])
 
@@ -63,6 +65,7 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
       if (lastPosition > 0 && lastPosition < video.duration) {
         isSeekingForResumeRef.current = true
         video.currentTime = lastPosition
+        lastKnownTimeRef.current = Math.floor(lastPosition)
       }
     }
 
@@ -102,16 +105,19 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
           setErrorMessage("Bạn không có quyền lưu tiến độ bài học này.")
         }
         stopTrackingRef.current = true // Từ bỏ phiên theo dõi
+        pendingSnapshotRef.current = null
       } else if (status === 400) {
         if (isMountedRef.current) {
           setSyncState('error')
           setErrorMessage("Dữ liệu lưu không hợp lệ (400).")
         }
         stopTrackingRef.current = true
+        pendingSnapshotRef.current = null
       } else if (!error.response || status >= 500) {
-        // Lỗi mạng hoặc server -> Lên lịch thử lại CHỈ KHI component còn mount
+        // Lỗi mạng hoặc server -> Lên lịch thử lại CHỈ KHI component CÒN MOUNT
         if (!isMountedRef.current) {
-          return // Rời player: Dừng retry, không gửi tiếp request cũ
+          // Rời player: Dập tắt hoàn toàn retry, không bao giờ gửi tiếp request cũ
+          return
         }
 
         setSyncState('retrying')
@@ -135,15 +141,18 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
     } finally {
       isSyncingRef.current = false
       
-      // Nếu component còn mount thì mới tiếp tục trigger pending request
-      if (isMountedRef.current) {
-        if (pendingSnapshotRef.current && !retryTimeoutRef.current && !stopTrackingRef.current) {
-          const nextSnapshot = pendingSnapshotRef.current
-          pendingSnapshotRef.current = null
+      // Nếu có pending snapshot, bảo toàn và gửi nốt snapshot cuối cùng này đúng 1 lần duy nhất!
+      // (Kể cả khi component đã unmount, vị trí cuối cùng vẫn được gửi thành công)
+      if (pendingSnapshotRef.current && !stopTrackingRef.current) {
+        const nextSnapshot = pendingSnapshotRef.current
+        pendingSnapshotRef.current = null // Tiêu thụ ngay lập tức để không gửi lặp lại
+        
+        // Nếu component còn mount VÀ đang trong lịch hẹn retry (lỗi mạng), để retry lo
+        if (isMountedRef.current && retryTimeoutRef.current) {
+          // Giữ nguyên chờ timer retry
+        } else {
           executeSaveRef.current?.(nextSnapshot.lessonId, nextSnapshot.watchedSeconds)
         }
-      } else {
-        pendingSnapshotRef.current = null
       }
     }
   }, [canTrackProgress, onProgressUpdate])
@@ -157,12 +166,11 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
     if (stopTrackingRef.current || !canTrackProgress || !hasInteractedRef.current) return
     
     const video = videoRef.current
-    if (!video) return
+    const rawTime = video ? Math.floor(video.currentTime) : lastKnownTimeRef.current
+    if (!Number.isFinite(rawTime) || rawTime < 0) return
 
-    const currentTime = Math.floor(video.currentTime)
-    if (!Number.isFinite(currentTime) || currentTime < 0) return
-
-    const watchedSeconds = Math.min(currentTime, durationFromDB > 0 ? durationFromDB : Math.floor(video.duration || 0))
+    const duration = durationFromDB > 0 ? durationFromDB : (video ? Math.floor(video.duration || 0) : 0)
+    const watchedSeconds = Math.min(rawTime, duration > 0 ? duration : rawTime)
     const snapshot = { lessonId, watchedSeconds }
 
     if (isSyncingRef.current || retryTimeoutRef.current) {
@@ -176,6 +184,8 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
 
   // 2. Vòng đời đồng bộ
   useEffect(() => {
+    const currentVideo = videoRef.current
+
     const intervalId = setInterval(() => {
       if (isPlayingRef.current) {
         scheduleSaveProgress()
@@ -189,25 +199,40 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
         retryTimeoutRef.current = null
       }
       
-      // Khi unmount, CHỈ lưu snapshot cuối cùng nếu học viên đã thực sự play/seek
-      if (hasInteractedRef.current) {
-        scheduleSaveProgress()
-      }
-      
-      // Xử lý nốt pending request nếu có
-      if (pendingSnapshotRef.current && !isSyncingRef.current && hasInteractedRef.current) {
-        const finalSnapshot = pendingSnapshotRef.current
-        pendingSnapshotRef.current = null
-        executeSaveRef.current?.(finalSnapshot.lessonId, finalSnapshot.watchedSeconds)
-      } else {
-        pendingSnapshotRef.current = null
+      // Khi unmount, lưu snapshot cuối cùng nếu đã từng có tương tác Play/Seek
+      if (hasInteractedRef.current && !stopTrackingRef.current && canTrackProgress) {
+        const rawTime = currentVideo ? Math.floor(currentVideo.currentTime) : lastKnownTimeRef.current
+        if (Number.isFinite(rawTime) && rawTime >= 0) {
+          const duration = durationFromDB > 0 ? durationFromDB : (currentVideo ? Math.floor(currentVideo.duration || 0) : 0)
+          const watchedSeconds = Math.min(rawTime, duration > 0 ? duration : rawTime)
+          const finalSnapshot = { lessonId, watchedSeconds }
+
+          if (isSyncingRef.current) {
+            // CÓ request đang in-flight: LƯU VÀO pendingSnapshotRef và GIỮ NGUYÊN!
+            // KHÔNG ĐƯỢC XÓA! finally của request in-flight sẽ gửi nốt snapshot này đúng 1 lần duy nhất!
+            pendingSnapshotRef.current = finalSnapshot
+          } else {
+            // KHÔNG CÓ request nào in-flight: Gửi ngay snapshot cuối cùng này
+            pendingSnapshotRef.current = null
+            executeSaveRef.current?.(finalSnapshot.lessonId, finalSnapshot.watchedSeconds)
+          }
+        }
       }
     }
-  }, [scheduleSaveProgress, executeSave])
+  }, [lessonId, durationFromDB, canTrackProgress, scheduleSaveProgress, executeSave])
+
+  const handleTimeUpdate = () => {
+    if (videoRef.current) {
+      lastKnownTimeRef.current = Math.floor(videoRef.current.currentTime)
+    }
+  }
 
   const handlePlay = () => {
     hasInteractedRef.current = true
     isPlayingRef.current = true
+    if (videoRef.current) {
+      lastKnownTimeRef.current = Math.floor(videoRef.current.currentTime)
+    }
     // Nếu đang có lỗi mạng trước đó nhưng có mạng lại (đoán vậy do play), thử lại ngay
     if (retryTimeoutRef.current) {
       clearTimeout(retryTimeoutRef.current)
@@ -224,6 +249,9 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
   
   const handlePause = () => {
     isPlayingRef.current = false
+    if (videoRef.current) {
+      lastKnownTimeRef.current = Math.floor(videoRef.current.currentTime)
+    }
     scheduleSaveProgress()
   }
   
@@ -234,11 +262,17 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
       return
     }
     hasInteractedRef.current = true
+    if (videoRef.current) {
+      lastKnownTimeRef.current = Math.floor(videoRef.current.currentTime)
+    }
     scheduleSaveProgress()
   }
   
   const handleEnded = () => {
     isPlayingRef.current = false
+    if (videoRef.current) {
+      lastKnownTimeRef.current = Math.floor(videoRef.current.currentTime)
+    }
     scheduleSaveProgress()
   }
 
@@ -261,6 +295,7 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
         src={url}
         controls
         className="w-full h-full object-contain"
+        onTimeUpdate={handleTimeUpdate}
         onPlay={handlePlay}
         onPause={handlePause}
         onSeeked={handleSeeked}
