@@ -50,6 +50,7 @@ export function CourseDetail() {
   
   const [course, setCourse] = useState<Course | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isEnrolling, setIsEnrolling] = useState(false)
   
   // Lưu active lesson id
@@ -57,16 +58,23 @@ export function CourseDetail() {
   
   const fetchCourse = async () => {
     try {
+      setIsLoading(true)
+      setErrorMessage(null)
       const res = await api.get(`/courses/${id}`)
       setCourse(res.data)
     } catch (error) {
       console.error("Lỗi lấy thông tin khóa học:", error)
+      setCourse(null)
+      setErrorMessage("Không thể tải thông tin khóa học. Vui lòng thử lại sau.")
     } finally {
       setIsLoading(false)
     }
   }
 
   useEffect(() => {
+    setCourse(null)
+    setActiveLessonId(null)
+    setErrorMessage(null)
     fetchCourse()
   }, [id])
 
@@ -212,8 +220,13 @@ export function CourseDetail() {
     return <div className="p-20 text-center"><Loader2 className="h-10 w-10 animate-spin text-blue-600 mx-auto" /></div>
   }
 
-  if (!course) {
-    return <div className="p-20 text-center text-xl text-red-500">Không tìm thấy khóa học!</div>
+  if (errorMessage || !course) {
+    return (
+      <div className="p-20 text-center">
+        <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
+        <div className="text-xl text-red-600 font-semibold">{errorMessage || "Không tìm thấy khóa học!"}</div>
+      </div>
+    )
   }
 
   return (
