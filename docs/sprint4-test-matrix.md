@@ -182,17 +182,11 @@ Seed: qua API thật khi có thể; INSERT SQL cho lesson/asset hiện tại đ�
 | Q18 | Framework test backend | ĐÃ GIẢI | Backend: node:test + c8. E2E/API test: Playwright |
 | Q-PROG-NULL | `progress` null hay không có field cho khách, student chưa enroll, owner, admin | ĐÃ GIẢI (Quân) | `progress` là `null`. Không chấp nhận thiếu field |
 
-## 10. Kết quả CI — PASS-CI (PR #103)
+## 10. Kết quả CI
 
-- Commit head: `e1d32cf` (nhánh `feature/QA-VIDEO-01-video-progress-tests`)
+- Commit mã test được ghi trong report: `e1d32cf` (run `38115286912`, 54 passed / 0 failed / 6 skipped). Các commit sau đó chỉ sửa tài liệu.
+- Head PR hiện tại: `609d84e`
+- CI cho head `609d84e`: run `38137482976`, job `sprint4-api-tests` ✓, 54 passed / 0 failed / 6 skipped (57.6s)
+- Artifact: https://github.com/edutrack-lms/edutrack-lms/actions/runs/38137482976/artifacts/11701881516 (digest `sha256:9992504e283e0739dae0613ca5a4cd32778982c3457e7483f6a77e54618e232c`)
 - Base: `905364d` (origin/main)
-- Merge do CI test (`github.sha`): `e71b28b06ce26a78e3a126938156a5d08ff416eb`
-- Run: https://github.com/edutrack-lms/edutrack-lms/actions/runs/38115286912
-- Artifact: https://github.com/edutrack-lms/edutrack-lms/actions/runs/38115286912/artifacts/11673108113 (sprint4-api-tests-e71b28b06ce26a78e3a126938156a5d08ff416eb, digest sha256:d8e608600cf2897fd42d6176f8e17074316fecdf7d4619f7fa44ef5bf1e58e3b)
-- Job: `test-and-build` ✓ (56s), `sprint4-api-tests` ✓ (1m36s)
-- Playwright `e2e/progress/`: **54 passed, 6 skipped, 0 failed** (60 test, 50.2s)
-- Ca skipped: PG-20, PG-23, và 4 ca Course Detail pending (enrollment dropped, lesson quiz, video processing/failed, course draft)
-
-Lịch sử PASS-LOCAL (không phải evidence): cùng số liệu 54 passed / 6 skipped trên máy cá nhân trước khi push `e1d32cf`.
-
-Trạng thái: chờ Quân xác nhận trước khi chuyển PR #103 sang Ready for review.
+- Trạng thái: PASS-CI trên `609d84e`. 6 ca skip là TODO, không chặn phạm vi PR này.
