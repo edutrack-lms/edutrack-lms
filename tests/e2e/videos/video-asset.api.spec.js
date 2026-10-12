@@ -69,7 +69,7 @@ async function login(request, email) {
   return (await res.json()).accessToken;
 }
 
-const auth = (token) => ({ Authorization: `Bearer ${token}` });
+const auth = (token) => (token ? { Authorization: `Bearer ${token}` } : {});
 const lessonOf = (body) => body.lesson ?? body; // A4
 
 let lessonSeq = 0;
