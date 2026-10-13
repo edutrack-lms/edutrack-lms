@@ -158,19 +158,24 @@ test('VA-03 student, instructor không sở hữu và anonymous không ghi đư�
   const s = await seed(request);
   const { lessonId } = await ownerLesson(request, s);
   const before = await lessonCount(s.moduleId);
+  const lessonBefore = await lessonRow(lessonId);
+  const assetBefore = await assetRows(lessonId);
   const studentToken = await login(request, s.emails.student);
   const otherToken = await login(request, s.emails.other);
 
   const body = { title: 'X', type: 'video', videoAsset: { storageUrl: VALID_URL, duration: 10 } };
+  const patchBody = { videoAsset: { storageUrl: VALID_URL, duration: 10 } };
   expect((await createLesson(request, studentToken, s.moduleId, body)).status()).toBe(403);
   expect((await createLesson(request, otherToken, s.moduleId, body)).status()).toBe(403);
   expect((await createLesson(request, null, s.moduleId, body)).status()).toBe(401);
 
-  expect((await patchLesson(request, studentToken, lessonId, { videoAsset: { storageUrl: VALID_URL, duration: 10 } })).status()).toBe(403);
-  expect((await patchLesson(request, otherToken, lessonId, { videoAsset: { storageUrl: VALID_URL, duration: 10 } })).status()).toBe(403);
+  expect((await patchLesson(request, studentToken, lessonId, patchBody)).status()).toBe(403);
+  expect((await patchLesson(request, otherToken, lessonId, patchBody)).status()).toBe(403);
+  expect((await patchLesson(request, null, lessonId, patchBody)).status()).toBe(401);
 
   expect(await lessonCount(s.moduleId)).toBe(before);
-  expect(await assetRows(lessonId)).toEqual([expect.objectContaining({ duration: 120 })]);
+  expect(await lessonRow(lessonId)).toEqual(lessonBefore);
+  expect(await assetRows(lessonId)).toEqual(assetBefore);
 });
 
 test('VA-04 PATCH chỉ có videoAsset (không có type/title) giữ nguyên type và title', async ({ request }) => {
