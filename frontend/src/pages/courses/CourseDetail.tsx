@@ -66,6 +66,7 @@ export function CourseDetail() {
     const controller = new AbortController()
 
     setCourse(null)
+    setIsEnrolling(false)
     setActiveLessonId(null)
     setErrorMessage(null)
     setIsLoading(true)
