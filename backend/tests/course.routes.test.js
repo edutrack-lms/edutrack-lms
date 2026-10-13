@@ -269,6 +269,7 @@ test('TC-ENROLL-02: unenrolled student receives public outline without lesson co
   const response = await requestCourseDetail(server, 'student-token');
 
   assert.equal(response.status, 200);
+  assert.equal(response.body.isEnrolled, false);
   assert.equal(response.body.modules[0].lessons[0].content, undefined);
   assert.equal(response.body.modules[0].lessons[0].contentUrl, undefined);
   assert.ok(response.body.modules[0].lessons[0].title);
@@ -280,6 +281,7 @@ test('published course metadata and outline remain public', async (t) => {
   const response = await requestCourseDetail(server);
 
   assert.equal(response.status, 200);
+  assert.equal(response.body.isEnrolled, false);
   assert.equal(response.body.status, 'published');
   assert.equal(response.body.modules[0].title, 'Module 1');
   assert.equal(response.body.modules[0].lessons[0].content, undefined);
@@ -294,6 +296,7 @@ test('TC-ENROLL-03: enrolled student receives lesson content', async (t) => {
   const response = await requestCourseDetail(server, 'student-token');
 
   assert.equal(response.status, 200);
+  assert.equal(response.body.isEnrolled, true);
   assert.equal(response.body.modules[0].lessons[0].content, 'private lesson content');
   // Sprint 4 D1: legacy contentUrl is never a video source, even without an asset.
   assert.equal(response.body.modules[0].lessons[0].contentUrl, undefined);
@@ -310,6 +313,7 @@ test('admin and course owner receive lesson content without enrollment', async (
     const response = await requestCourseDetail(server, `${role}-token`);
 
     assert.equal(response.status, 200, role);
+    assert.equal(response.body.isEnrolled, false, role);
     assert.equal(response.body.modules[0].lessons[0].content, 'private lesson content', role);
   }
 });

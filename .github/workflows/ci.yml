@@ -89,7 +89,7 @@ jobs:
         run: npm run build
 
   # ---------------------------------------------------------------------------
-  # QA-VIDEO-02 (Sprint 4): API tests VideoAsset trên DB TEST riêng.
+  # QA-VIDEO-01 (Sprint 4): API tests Progress trên DB TEST riêng.
   # Bật bằng repo variable SPRINT4_API_TESTS=true SAU KHI #99, #100, #101 đã merge vào main.
   # Backend được Playwright webServer tự khởi động (tests/playwright.config.js), cổng 3000.
   # ---------------------------------------------------------------------------
@@ -174,7 +174,7 @@ jobs:
 
       - name: Run Sprint 4 API tests
         working-directory: tests
-        run: npx playwright test e2e/videos/ --reporter=line,html
+        run: npx playwright test e2e/progress/ e2e/videos/ --reporter=line,html
 
       - name: Record commit under test
         if: always()
@@ -191,7 +191,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: video-asset-api-tests-${{ github.sha }}
+          name: sprint4-api-tests-${{ github.sha }}
           path: |
             tests/playwright-report/
             tests/test-results/

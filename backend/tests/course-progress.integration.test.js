@@ -130,6 +130,7 @@ test('Course Detail resume with PostgreSQL, JWT and Progress API', { skip: !conn
       for (const role of ['active', 'second', 'completed']) {
         const result = await request(role);
         assert.equal(result.status, 200);
+        assert.equal(result.body.isEnrolled, true, role);
         assert.deepEqual(item(result).progress, { percent: 92, completed: true, lastPosition: role === 'active' ? 60 : 30 });
         assert.equal(item(result, 'fresh').progress, null);
         assert.equal(item(result, 'quiz').progress, null);
@@ -155,6 +156,7 @@ test('Course Detail resume with PostgreSQL, JWT and Progress API', { skip: !conn
       for (const role of [null, 'unenrolled', 'dropped', 'other', 'owner', 'admin']) {
         const result = await request(role);
         assert.equal(result.status, 200);
+        assert.equal(result.body.isEnrolled, false, String(role));
         assert.ok(items(result).every((l) => l.progress === null));
         assert.equal(reads(result).length, 0);
       }
@@ -196,6 +198,7 @@ test('Course Detail resume with PostgreSQL, JWT and Progress API', { skip: !conn
       await db.query("UPDATE enrollments SET status='dropped' WHERE student_id=$1 AND course_id=$2", [users.second.id, course.id]);
       const result = await request('second');
       assert.equal(result.status, 200);
+      assert.equal(result.body.isEnrolled, false);
       assert.ok(items(result).every((l) => l.progress === null));
       assert.equal(reads(result).length, 0);
     });
@@ -223,6 +226,7 @@ test('Course Detail resume with PostgreSQL, JWT and Progress API', { skip: !conn
         for (const role of ['owner', 'admin']) {
           const result = await request(role);
           assert.equal(result.status, 200);
+          assert.equal(result.body.isEnrolled, false, role);
           assert.ok(items(result).every((l) => l.progress === null));
           assert.equal(reads(result).length, 0);
         }

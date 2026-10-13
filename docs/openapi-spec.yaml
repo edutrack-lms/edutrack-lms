@@ -507,6 +507,12 @@ paths:
         - Owner/Admin: xem đầy đủ khóa học (kể cả draft) và `videoAsset` của mọi lesson;
           `progress` là null.
 
+        - Response luôn có `isEnrolled` ở cấp khóa học: true khi người gọi là
+          student có enrollment active/completed của khóa; false cho khách,
+          student chưa enroll/dropped, instructor và admin.
+        - `isEnrolled` không đại diện cho toàn bộ quyền xem nội dung:
+          owner/admin vẫn được xem theo quyền riêng.
+
         Ví dụ lesson trả cho student đã enroll:
         ```json
         {
@@ -537,7 +543,19 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Course'
+                allOf:
+                  - $ref: '#/components/schemas/Course'
+                  - type: object
+                    required:
+                      - isEnrolled
+                    properties:
+                      isEnrolled:
+                        type: boolean
+                        description: >
+                          True only for the authenticated student with an
+                          active or completed enrollment in this course.
+                          False for all other callers.
+                        example: true
         '401': {description: Token sai hoặc hết hạn, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
         '404':
           description: Không tìm thấy khóa học
