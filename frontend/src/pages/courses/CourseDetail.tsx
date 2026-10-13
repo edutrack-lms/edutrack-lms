@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { useAuthStore } from "@/store/authStore"
 import { api } from "@/lib/api"
@@ -56,8 +56,12 @@ export function CourseDetail() {
   
   // Lưu active lesson id
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null)
+  
+  // Ref lưu id khóa học hiện tại để tránh race condition khi chuyển trang
+  const currentCourseIdRef = useRef(id)
 
   useEffect(() => {
+    currentCourseIdRef.current = id
     let isCurrent = true
     const controller = new AbortController()
 
@@ -136,21 +140,32 @@ export function CourseDetail() {
       return
     }
     
+    const targetCourseId = id
     setIsEnrolling(true)
     try {
-      await api.post(`/courses/${id}/enroll`)
-      const res = await api.get(`/courses/${id}`)
-      setCourse(res.data)
+      await api.post(`/courses/${targetCourseId}/enroll`)
+      const res = await api.get(`/courses/${targetCourseId}`)
+      if (currentCourseIdRef.current === targetCourseId) {
+        setCourse(res.data)
+      }
     } catch (error: any) {
       if (error.response?.status === 409) {
         console.warn("Bạn đã enroll khóa học này rồi!")
-        const res = await api.get(`/courses/${id}`)
-        setCourse(res.data)
+        try {
+          const res = await api.get(`/courses/${targetCourseId}`)
+          if (currentCourseIdRef.current === targetCourseId) {
+            setCourse(res.data)
+          }
+        } catch {
+          // Bỏ qua lỗi fetch lại nếu có
+        }
       } else {
         console.error("Lỗi enroll:", error)
       }
     } finally {
-      setIsEnrolling(false)
+      if (currentCourseIdRef.current === targetCourseId) {
+        setIsEnrolling(false)
+      }
     }
   }
 

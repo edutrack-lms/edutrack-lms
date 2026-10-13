@@ -141,18 +141,14 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
     } finally {
       isSyncingRef.current = false
       
-      // Nếu có pending snapshot, bảo toàn và gửi nốt snapshot cuối cùng này đúng 1 lần duy nhất!
-      // (Kể cả khi component đã unmount, vị trí cuối cùng vẫn được gửi thành công)
-      if (pendingSnapshotRef.current && !stopTrackingRef.current) {
+      // Nếu đang trong lịch hẹn retry (lỗi mạng), TUYỆT ĐỐI GIỮ NGUYÊN pendingSnapshotRef để timer retry đọc!
+      // Chỉ khi không có retry timer thì mới lấy snapshot ra gửi tiếp
+      if (retryTimeoutRef.current) {
+        // Đang chờ retry: không động vào pendingSnapshotRef.current, timer retry sẽ đọc vị trí mới nhất
+      } else if (pendingSnapshotRef.current && !stopTrackingRef.current) {
         const nextSnapshot = pendingSnapshotRef.current
-        pendingSnapshotRef.current = null // Tiêu thụ ngay lập tức để không gửi lặp lại
-        
-        // Nếu component còn mount VÀ đang trong lịch hẹn retry (lỗi mạng), để retry lo
-        if (isMountedRef.current && retryTimeoutRef.current) {
-          // Giữ nguyên chờ timer retry
-        } else {
-          executeSaveRef.current?.(nextSnapshot.lessonId, nextSnapshot.watchedSeconds)
-        }
+        pendingSnapshotRef.current = null // Chỉ xóa khi thực sự lấy ra gửi
+        executeSaveRef.current?.(nextSnapshot.lessonId, nextSnapshot.watchedSeconds)
       }
     }
   }, [canTrackProgress, onProgressUpdate])
