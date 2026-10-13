@@ -87,3 +87,112 @@ jobs:
       - name: Build frontend
         working-directory: frontend
         run: npm run build
+
+  # ---------------------------------------------------------------------------
+  # QA-VIDEO-01 (Sprint 4): API tests Progress trên DB TEST riêng.
+  # Bật bằng repo variable SPRINT4_API_TESTS=true SAU KHI #99, #100, #101 đã merge vào main.
+  # Backend được Playwright webServer tự khởi động (tests/playwright.config.js), cổng 3000.
+  # ---------------------------------------------------------------------------
+  sprint4-api-tests:
+    if: ${{ vars.SPRINT4_API_TESTS == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:14-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: edutrack_lms_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      PORT: 3000
+      NODE_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/edutrack_lms_test
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/edutrack_lms_test
+      API_BASE_URL: http://localhost:3000
+      JWT_ACCESS_SECRET: ci-access-secret-0123456789abcdefghij
+      JWT_REFRESH_SECRET: ci-refresh-secret-0123456789abcdefghij
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            tests/package-lock.json
+
+      - name: Ghi nhận commit đang test
+        run: |
+          echo "TEST_SHA=$GITHUB_SHA" >> "$GITHUB_ENV"
+          echo "BACKEND_SHA=$GITHUB_SHA" >> "$GITHUB_ENV"
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Install test dependencies
+        working-directory: tests
+        run: npm ci
+
+      - name: Wait for PostgreSQL
+        run: |
+          for attempt in {1..30}; do
+            pg_isready -h localhost -p 5432 -U postgres && exit 0
+            sleep 1
+          done
+          exit 1
+
+      - name: Apply migrations to test database
+        env:
+          PGPASSWORD: postgres
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(migrations/*.sql)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "Không tìm thấy migration trong migrations/" >&2
+            exit 1
+          fi
+          for f in "${files[@]}"; do
+            echo "==> Applying $f"
+            psql -h localhost -p 5432 -U postgres -d edutrack_lms_test -v ON_ERROR_STOP=1 -f "$f"
+          done
+
+      - name: Run Sprint 4 API tests
+        working-directory: tests
+        run: npx playwright test e2e/progress/ e2e/videos/ --reporter=line,html
+
+      - name: Record commit under test
+        if: always()
+        run: |
+          {
+            echo "### Sprint 4 API tests"
+            echo "- TEST_SHA (github.sha): ${{ github.sha }}"
+            echo "- BACKEND_SHA: ${{ github.sha }}"
+            echo "- Node: $(node -v)"
+            echo "- PostgreSQL: postgres:14-alpine, DB edutrack_lms_test"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint4-api-tests-${{ github.sha }}
+          path: |
+            tests/playwright-report/
+            tests/test-results/
+          retention-days: 14
