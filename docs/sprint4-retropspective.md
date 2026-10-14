@@ -17,7 +17,7 @@
 
 ## 2. PROBLEMS & BOTTLENECKS (VẤN ĐỀ TỒN TẠI)
 - **Phát sinh Migration ngoài kế hoạch ban đầu:** Kế hoạch đầu Sprint 4 dự kiến không tạo migration mới (chỉ dùng schema Sprint 1). Tuy nhiên, việc phát sinh Migration 004 để bổ sung CHECK constraint diễn ra giữa sprint mà chưa được cập nhật kịp thời vào tài liệu kế hoạch chung, suýt gây hiểu lầm về scope.
-- **Độ trễ đồng bộ môi trường kiểm thử Database:** Migration 004 mới chỉ được verify độc lập trên môi trường DB test riêng của Tú và môi trường của Quân; môi trường CI/DB test của Tài và DB dùng chung vẫn chưa được đồng bộ xác nhận đồng thời.
+- **Xác nhận môi trường Database:** CI hiện tại đã được cấu hình chạy thành công chuỗi migration `001 → 004`. Tuy nhiên, kết quả này mới đảm bảo trên môi trường CI runner và DB test độc lập; môi trường Database staging/dùng chung vẫn cần có quy trình chạy xác nhận riêng biệt trước khi deploy chính thức.
 - **Áp lực dồn tải sang Sprint 5:** Do quyết định D3 dời tính năng % hoàn thành khóa học (FR-16) và các màn hình Dashboard (FR-17, FR-18, UI-08) sang Sprint 5, khối lượng công việc của Sprint 5 sẽ tăng lên đáng kể (vừa làm Quiz Engine, vừa làm báo cáo tiến độ).
 
 ---
@@ -26,4 +26,6 @@
 1. **Lập Contract Freeze sớm cho phân hệ Quiz & Progress tổng hợp:** Vì Sprint 5 tiếp nhận các hạng mục dời từ Sprint 4 kết hợp với bài thi trắc nghiệm (Quiz), Linh (M5) và Quân (M2) cần chốt sớm API contract cho cả Quiz nộp bài tự động (< 1s) lẫn công thức tính % hoàn thành theo BR-05 ngay ngày đầu Sprint 5.
 2. **Đồng bộ hóa môi trường Database toàn diện:** Bắt buộc chuỗi migration `001 → 004` phải được áp dụng và verify đồng nhất trên 100% môi trường (Local của cả 5 bạn, GitHub Actions CI runner của Tài và DB Staging).
 3. **Thực thi Transaction ACID chặt chẽ khi nộp bài:** Chuẩn bị sẵn giải pháp giao dịch cơ sở dữ liệu (Database Transaction) theo đúng yêu cầu BR-10 cho thao tác nộp Quiz: lưu bài làm, chấm điểm và cập nhật tiến độ phải thành công cùng lúc hoặc rollback toàn bộ nếu có lỗi.
-4. **Tiếp tục duy trì kỷ luật PR:** Giữ vững quy ước đặt tên nhánh `feature/<ISSUE-ID>-...` và bắt buộc chèn từ khóa `Closes #ID` trong mọi PR để tự động hóa hoàn toàn luồng Kanban.
+4. **Chuẩn hóa kỷ luật liên kết Issue và PR:**
+   - Tiếp tục duy trì quy ước đặt tên nhánh `feature/<ISSUE-ID>-<mô-tả-ngắn>`.
+   - **Quy tắc đóng Issue:** **Chỉ được dùng từ khóa `Closes #ID` khi Pull Request đó hoàn tất trọn vẹn 100% các tiêu chí của Issue**. Nếu PR chỉ giải quyết một phần công việc (sub-task), bắt buộc dùng cú pháp `Relates to #ID` để tránh việc Issue bị đóng tự động khi việc chưa hoàn thành.
