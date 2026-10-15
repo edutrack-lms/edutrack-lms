@@ -17,7 +17,7 @@ Sinh viên (`student`) sau khi enroll hợp lệ có thể xem video bài giản
 
 ### 2.1 Backend (Quân — M2)
 - **Tính năng hoàn thành:**
-  - Khởi tạo / Cập nhật VideoAsset gắn với Bài học (`BE-VIDEO-01`): Mở rộng tạo/sửa lesson để nhận `storageUrl` và `duration` (`duration` không do client gửi mà được Backend tự động truy vấn từ Database), thực hiện upsert vào bảng `video_assets` (hỗ trợ chuyển trạng thái `processing` $\rightarrow$ `ready`).
+  - Khởi tạo / Cập nhật VideoAsset gắn với Bài họClient gửi payload chứa `videoAsset: { storageUrl, duration }` khi tạo hoặc cập nhật lesson; Backend thực hiện upsert vào bảng `video_assets` (hỗ trợ chuyển trạng thái `processing` → `ready`).ghtarrow$ `ready`).
   - Nhúng Video metadata vào Course Detail (`BE-VIDEO-02`): Lấy nguồn video từ `video_assets` (thay thế hoàn toàn `lessons.content_url` cũ theo Quyết định D1).
   - API Cập nhật tiến độ (`BE-PROGRESS-01`): Triển khai `POST /api/v1/lessons/{lessonId}/progress` nhận `{ watchedSeconds }`, hệ thống tự động đối chiếu với `duration` lấy từ database (`video_assets.duration`). Bắt lỗi `400 INVALID_PROGRESS` khi watchedSeconds > duration, chặn `403 Forbidden` đối với student chưa enroll (SEC-03).
   - Thực thi quy tắc Sticky Completed: Đánh dấu `completed = true` khi đạt mốc $\ge 90\%$, tua ngược không bị reset.
@@ -48,8 +48,8 @@ Sinh viên (`student`) sau khi enroll hợp lệ có thể xem video bài giản
   - Evidence kiểm thử độc lập của Tú (Issue #97): Chạy tuần tự chuỗi migration `001 → 004` trên môi trường DB test riêng, 9/9 test case kiểm tra CHECK constraint pass và rollback an toàn; chạy lại migration 004 thành công.
   - Xác nhận chéo từ Backend (Quân): Chạy thành công chuỗi migration `001 → 004` trên môi trường test của Quân (script constraint đạt 10/10 PASS và rollback); tích hợp migration 004 vào integration test resume tại PR #101 (CI commit `7dc97ef` pass).
 - **Ranh giới & Lưu ý môi trường (Boundaries):**
-  - Kết quả trên xác nhận migration 004 đã pass trên môi trường test của Tú và môi trường test của Quân.
-  - Nhóm ghi nhận minh bạch: Môi trường DB test của Tài (QA) và DB dùng chung vẫn cần chạy xác nhận riêng, chưa tự động coi là đã pass trên hai môi trường đó.
+  - Xác nhận chuỗi migration `001 → 004` đã được áp dụng và verify thành công trên môi trường DB test của Tú, môi trường test của Quân và **trên DB test của GitHub Actions CI QA** trước khi chạy Playwright.
+  - Nhóm ghi nhận minh bạch: Môi trường **DB local riêng của máy Tài** và môi trường **DB dùng chung / staging** vẫn cần chạy kiểm tra xác nhận riêng, chưa tự động coi là đã pass trên hai môi trường đó.
 
 ### 2.4 QA & Testing (Tài — M4)
 - **Tính năng hoàn thành & Phạm vi kiểm thử:**
@@ -58,8 +58,10 @@ Sinh viên (`student`) sau khi enroll hợp lệ có thể xem video bài giản
   - Kiểm thử bảo mật đối tượng SEC-03: Sinh viên chưa enroll gọi API Progress bị chặn với mã `403 Forbidden`.
 - **Bằng chứng & Hiện trạng CI (Commit `5595841`):**
   - PR [#103](https://github.com/edutrack-lms/edutrack-lms/pull/103), [#105](https://github.com/edutrack-lms/edutrack-lms/pull/105): Bộ test suite cho Video và Progress API.
-  - **Phạm vi CI hiện tại:** Pipeline GitHub Actions tại commit `5595841` đã pass 100% các bài test ở mức Backend/API Service.
-  - **Giới hạn ghi nhận:** Ma trận kiểm thử tích hợp giao diện người dùng thực tế (Player UI E2E Test Matrix trên trình duyệt) hiện vẫn đang ở trạng thái **TODO**, chưa đưa vào làm bằng chứng đã hoàn thành.
+  - **Kết quả CI Workflow Run (Head commit `d5fa43d`):**
+    - Kiểm thử Backend API: Toàn bộ các ca test API Progress, VideoAsset và RBAC đều **PASSED** (0 failed).
+    - Kiểm thử tích hợp UI (Player E2E): Đang ở trạng thái **SKIPPED / TODO** (nhóm ghi nhận rõ: các ca test skipped/TODO này **tuyệt đối không tính là đã nghiệm thu** trong Sprint 4).
+    - CI Run Link: `https://github.com/edutrack-lms/edutrack-lms/actions` (Artifacts: `test-results`, `playwright-report`).
 
 ---
 
