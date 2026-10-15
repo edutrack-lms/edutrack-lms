@@ -14,9 +14,9 @@
 | **Sprint 1** | Khởi động, SRS, Kiến trúc nền tảng | 5 | Đã hoàn thiện Gherkin AC |
 | **Sprint 2** | Auth / RBAC & Database nền tảng | 5 | **Đã hoàn thành** — 23 Auth tests passed (Coverage 86.96%); 4 ownership tests pending ngoài phạm vi Sprint 2 (chờ Course/Submission API). Xem chi tiết tại `docs/sprint2-review.md`. |
 | **Sprint 3** | Quản lý khóa học & Enrollment | 8 | **Đã hoàn thành** — Hoàn tất luồng API và UI cho Course/Enrollment (PR #78, #79, #80), chốt contract OpenAPI. Chi tiết tại `docs/sprint3-review.md`. |
-| **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | **Đã hoàn thành** - Nghiệm thu End-to-End luồng Video & Progress; hoàn tất Migration 004 (CHECK constraints). Chi tiết tại `docs/sprint4-review.md |
-| **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 8 | Đã hoàn thiện User Story & Gherkin AC |
-| **Sprint 6** | Tiến độ tổng quan & Dashboard cơ bản | 6 | Tiêu đề + User Story tóm tắt |
+| **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | **Đã kết thúc sprint, còn phần nghiệm thu chuyển tiếp** (Chờ bằng chứng Player E2E trên trình duyệt thực tế). Xem chi tiết tại `docs/sprint4-review.md`. |
+| **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 8 | **Đã hoàn thiện Gherkin AC** (Gồm 5 issue Quiz/AI + các issue Tiến độ/Dashboard cơ bản chuyển từ Sprint 6 theo D3). |
+| **Sprint 6** | Tiến độ tổng quan & Dashboard cơ bản | 3 | Tiêu đề + User Story tóm tắt (Phần cơ bản đã chuyển sang Sprint 5; Sprint 6 giữ lại: Watch time, Drop-off point, Event aggregation, Audit log) |
 | **Sprint 7** | Video Analytics nâng cao & At-risk Flag | 8 | Tiêu đề + User Story tóm tắt |
 | **Sprint 8** | Testing, Deployment & Báo cáo bảo vệ | 5 | Tiêu đề + User Story tóm tắt |
 
@@ -767,11 +767,11 @@ Scenario: Đặc tả quy tắc At-risk ngắn gọn và giải thích được
   And thiết kế API "GET /api/v1/courses/{id}/risk-students" sẵn sàng mà không gây ảnh hưởng luồng lõi
 ```
 
-#### [BE-PROGRESS-02] Xây dựng API tính % tiến độ tổng thể khóa học (FR-16, BR-05)
+#### [BE-PROGRESS-02] Xây dựng API tính % tiến độ tổng thể khóa học & Dữ liệu Dashboard cơ bản (FR-16, BR-05)
 
 - **Assignee:** Nguyễn Minh Quân
 
-- **User Story:** Là một Lập trình viên Backend, tôi muốn cung cấp API tính toán % tiến độ khóa học dựa trên các bài học bắt buộc và trả dữ liệu thống kê lớp học, để phục vụ việc hiển thị Dashboard.
+- **User Story:** Là một Lập trình viên Backend, tôi muốn cung cấp dữ liệu tính toán % tiến độ hoàn thành và dữ liệu thống kê lớp cơ bản, để phục vụ việc hiển thị trên Dashboard sinh viên và giảng viên.
 
 - **Acceptance Criteria:**
 
@@ -782,10 +782,11 @@ Scenario: Tính % tiến độ khóa học chỉ trên lesson bắt buộc (BR-0
   Then tuyệt đối không tính trung bình cộng phần trăm video và không tính bài tùy chọn vào mẫu số
   And kết quả trả về trong "GET /api/v1/courses/{courseId}/progress" khớp chính xác
 
-Scenario: API thống kê lớp học cho Giảng viên
-  Given giảng viên sở hữu khóa học gọi API lấy dữ liệu dashboard lớp
-  When Backend truy vấn và tổng hợp dữ liệu
-  Then trả về danh sách học viên kèm % tiến độ tương ứng và thống kê điểm quiz cơ bản (điểm trung bình, tỷ lệ đạt >= 60)
+Scenario: Tích hợp dữ liệu tiến độ và thống kê theo chuẩn OpenAPI
+  Given client gọi lấy chi tiết khóa học hoặc dữ liệu thống kê lớp học
+  When Backend xử lý yêu cầu
+  Then tiến độ tổng hợp được nhúng trong Course Detail / My Courses, thống kê lớp trả qua Analytics API
+  And cấu trúc DTO và endpoint cụ thể tuân thủ duy nhất theo bản cập nhật OpenAPI do Backend công bố
 ```
 
 #### [FE-PROGRESS-01] Xây dựng Student Dashboard & Khung Instructor Analytics Dashboard (UI-01, UI-08, FR-17, FR-18)
@@ -797,12 +798,17 @@ Scenario: API thống kê lớp học cho Giảng viên
 - **Acceptance Criteria:**
 
 ```gherkin
-Scenario: Hiển thị Dashboard bằng Bảng và CSS Progress Bar (Không dùng thư viện Chart)
-  Given người dùng truy cập trang Student Dashboard (UI-01) hoặc Instructor Dashboard (UI-08)
-  When giao diện kết xuất dữ liệu tiến độ và thống kê
-  Then toàn bộ thanh tiến độ (progress bar) và biểu đồ phân bổ được dựng bằng CSS thuần (Flex/Grid)
-  And tuyệt đối không cài đặt hoặc sử dụng thêm bất kỳ thư viện chart bên ngoài nào (Chart.js / Recharts)
-  And hiển thị chính xác % hoàn thành và điểm quiz gần nhất của học viên
+Scenario: Hiển thị Student Dashboard cơ bản (UI-01, FR-17)
+  Given sinh viên truy cập Dashboard cá nhân
+  When trang web kết xuất danh sách "My Courses"
+  Then hiển thị thanh % tiến độ trực quan và điểm quiz gần nhất của từng khóa học đã đăng ký
+  And giao diện được dựng bằng Bảng và thanh tiến độ CSS thuần (không cài thêm thư viện chart)
+
+Scenario: Hiển thị Instructor Dashboard cơ bản (UI-08, FR-18)
+  Given giảng viên truy cập trang quản trị lớp học
+  When xem báo cáo khóa học do mình sở hữu
+  Then hiển thị danh sách học viên đã enroll kèm % tiến độ tương ứng và thống kê điểm cơ bản (điểm trung bình, tỷ lệ đạt >= 60)
+  And các chỉ số phân tích chuyên sâu (Watch time, Drop-off point) được để lại cho sprint sau
 ```
 
 #### [QA-PROGRESS-01] Kiểm thử tự động công thức tính % tiến độ và Dashboard (BR-05)
@@ -815,7 +821,7 @@ Scenario: Hiển thị Dashboard bằng Bảng và CSS Progress Bar (Không dùn
 
 ```gherkin
 Scenario: Kiểm thử các mốc phân bổ tiến độ chuẩn xác
-  Given bộ dữ liệu kiểm thử giả lập tiến độ sinh viên
+  Given bộ dữ liệu kiểm thử giả lập tiến độ sinh viên qua các bài video và bài quiz bắt buộc
   When chạy test script tự động đối chiếu công thức tính toán
   Then xác nhận chính xác các mốc tiến độ chuẩn: 0%, 25%, 50%, 75%, 100%
   And không có hiện tượng sai số làm tròn gây vượt quá 100%
@@ -823,15 +829,9 @@ Scenario: Kiểm thử các mốc phân bổ tiến độ chuẩn xác
 
 ### SPRINT 6 Tiến độ tổng quan & Dashboard cơ bản
 
-#### [FE-PROGRESS-01] Xây dựng Student Dashboard (UI-01)
-
 #### [FE-ANALYTICS-01] Dựng khung Instructor Analytics Dashboard bằng chart.js/recharts (UI-08)
 
-#### [BE-PROGRESS-02] Xây dựng API tính % tiến độ hoàn thành khóa học (BR-05) & API Dashboard sinh viên (FR-17)
-
 #### [DB-AUDIT-01] Thiết lập Bảng AnalyticsSnapshot & Hệ thống ghi Audit Log cho hành động nhạy cảm (SEC-08, FR-04)
-
-#### [QA-PROGRESS-01] Kiểm thử độ chính xác của công thức tính % tiến độ (0%, 25%, 50%, 75%, 100%) theo BR-05
 
 #### [PM-METRIC-01] Xây dựng logic tổng hợp số liệu (Metrics) cùng M2 & Đối chiếu tay trên 3 bộ dữ liệu khóa học mẫu
 
