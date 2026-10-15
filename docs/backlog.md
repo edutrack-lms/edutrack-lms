@@ -705,7 +705,8 @@ Scenario: Chặn rò rỉ đáp án và xử lý nộp trùng lặp (Idempotent 
   Given sinh viên nộp bài nhưng chưa đạt (< 60) và vẫn còn lượt làm bài
   When API trả về kết quả bài nộp
   Then response tuyệt đối không chứa trường đáp án đúng (isCorrect / answerKey)
-  And nếu client gửi lại request submit cho cùng 1 attempt đã nộp, hệ thống trả về kết quả cũ mà không tạo thêm lượt mới
+  And nếu client gửi lại request submit cho cùng attempt và cùng đáp án thì hệ thống trả về kết quả đã lưu mà không tạo lượt mới
+  And nếu client gửi đáp án khác cho attempt đã ở trạng thái SUBMITTED thì hệ thống từ chối và trả về mã lỗi HTTP 409 SUBMISSION_LOCKED
 ```
 
 #### [DB-QUIZ-01] Thiết lập Bảng Quiz/Question/Option/Submission & Đảm bảo Transaction ACID khi submit quiz (BR-10)
@@ -776,11 +777,13 @@ Scenario: Đặc tả quy tắc At-risk ngắn gọn và giải thích được
 - **Acceptance Criteria:**
 
 ```gherkin
-Scenario: Tính % tiến độ khóa học chỉ trên lesson bắt buộc (BR-05)
-  Given khóa học có cả bài học bắt buộc và bài học tùy chọn (required = false)
-  When tính toán % hoàn thành qua công thức: (Số bài bắt buộc đã hoàn thành / Tổng số bài bắt buộc) * 100
-  Then tuyệt đối không tính trung bình cộng phần trăm video và không tính bài tùy chọn vào mẫu số
-  And kết quả trả về trong "GET /api/v1/courses/{courseId}/progress" khớp chính xác
+Scenario: Tính % tiến độ khóa học dựa trên bài học bắt buộc (BR-05)
+  Given khóa học có cả bài học video bắt buộc, bài quiz bắt buộc và các bài tùy chọn (required = false)
+  When Backend tính toán % hoàn thành khóa học
+  Then công thức bắt buộc là: (Số bài video và quiz bắt buộc đã hoàn thành / Tổng số bài bắt buộc) * 100
+  And bài học Quiz được tính là hoàn thành khi sinh viên TỪNG ĐẠT (điểm >= 60) ít nhất một lần
+  And tuyệt đối không lấy trung bình cộng phần trăm video và không tính bài tùy chọn vào mẫu số
+  And kết quả tiến độ trong Course Detail/My Courses khớp công thức, DTO theo OpenAPI do Backend công bố
 
 Scenario: Tích hợp dữ liệu tiến độ và thống kê theo chuẩn OpenAPI
   Given client gọi lấy chi tiết khóa học hoặc dữ liệu thống kê lớp học
