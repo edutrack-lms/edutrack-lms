@@ -14,8 +14,8 @@
 | **Sprint 1** | Khởi động, SRS, Kiến trúc nền tảng | 5 | Đã hoàn thiện Gherkin AC |
 | **Sprint 2** | Auth / RBAC & Database nền tảng | 5 | **Đã hoàn thành** — 23 Auth tests passed (Coverage 86.96%); 4 ownership tests pending ngoài phạm vi Sprint 2 (chờ Course/Submission API). Xem chi tiết tại `docs/sprint2-review.md`. |
 | **Sprint 3** | Quản lý khóa học & Enrollment | 8 | **Đã hoàn thành** — Hoàn tất luồng API và UI cho Course/Enrollment (PR #78, #79, #80), chốt contract OpenAPI. Chi tiết tại `docs/sprint3-review.md`. |
-| **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | Đã cập nhật Gherkin AC (chốt D1, D2, D3) |
-| **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 5 | Tiêu đề + User Story tóm tắt |
+| **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | **Đã hoàn thành** - Nghiệm thu End-to-End luồng Video & Progress; hoàn tất Migration 004 (CHECK constraints). Chi tiết tại `docs/sprint4-review.md |
+| **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 8 | Đã hoàn thiện User Story & Gherkin AC |
 | **Sprint 6** | Tiến độ tổng quan & Dashboard cơ bản | 6 | Tiêu đề + User Story tóm tắt |
 | **Sprint 7** | Video Analytics nâng cao & At-risk Flag | 8 | Tiêu đề + User Story tóm tắt |
 | **Sprint 8** | Testing, Deployment & Báo cáo bảo vệ | 5 | Tiêu đề + User Story tóm tắt |
@@ -645,15 +645,181 @@ Scenario: Hoàn thành tài liệu đặc tả Event Tracking
 
 ### SPRINT 5: Quiz Engine & Chấm điểm tự động
 
+> **Ghi chú chuyển tiếp (Scope Transfer - Quyết định D3):** Tiếp nhận tính năng % hoàn thành khóa học (FR-16), Dashboard cá nhân (FR-17) và Dashboard giảng viên (FR-18, UI-08) từ Sprint 4 nhằm hoàn htiện phần tiến độ học tập song song với bài kiểm tra trắc nghiệm.
+
 #### [FE-QUIZ-01] Giao diện Quiz & Quiz Result (UI-05, UI-06)
+
+- **Assignee:** Lê Nguyễn Vạn An
+
+- **User Story:** Là một Sinh viên và Giảng viên, tôi muốn có giao diện trực quan để làm bài thi trắc nghiệm (hỗ trợ chọn một và nhiều đáp án, không áp lực thời gian) hoặc biên tập câu hỏi bài thi, để phục vụ việc kiểm tra và đánh giá kết quả học tập.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Giảng viên tạo và xuất bản bài kiểm tra (UI-07, FR-11)
+  Given giảng viên đang ở màn hình Content Editor của khóa học
+  When tạo một bài học dạng Quiz, thêm câu hỏi Single choice (Radio) và Multiple choice (Checkbox) kèm cấu hình maxAttempts
+  And nhấn nút "Xuất bản" (Publish)
+  Then bài quiz chuyển sang trạng thái sẵn sàng để sinh viên làm bài
+
+Scenario: Sinh viên làm bài kiểm tra không áp lực thời gian (Không timer/deadline)
+  Given sinh viên mở bài quiz hợp lệ và còn lượt làm bài
+  When giao diện hiển thị danh sách câu hỏi trắc nghiệm
+  Then không hiển thị đồng hồ đếm ngược (timer) hay giới hạn thời gian nộp bài
+  And cho phép sinh viên tích chọn radio cho câu 1 đáp án và checkbox cho câu nhiều đáp án
+
+Scenario: Hiển thị kết quả và chính sách công khai đáp án đúng
+  Given sinh viên nhấn nộp bài kiểm tra
+  When hệ thống trả về kết quả điểm số
+  Then giao diện hiển thị điểm tức thì (< 1s) kèm trạng thái Đạt (>= 60) hoặc Chưa đạt (< 60)
+  And chỉ hiển thị chi tiết đáp án đúng/sai khi sinh viên ĐÃ ĐẠT (>= 60) hoặc ĐÃ HẾT LƯỢT làm bài (không còn lượt in-progress)
+
+Scenario: Khóa giao diện bài nộp (BR-03)
+  Given bài nộp của sinh viên đã chuyển sang trạng thái SUBMITTED
+  When sinh viên xem lại trang làm bài
+  Then toàn bộ các ô lựa chọn bị khóa (disabled), không cho phép chỉnh sửa đáp án đã nộp
+```
 
 #### [BE-QUIZ-01] Xây dựng Quiz Engine: Chấm điểm tự động (<1s), Giới hạn số lần nộp & Khóa bài nộp (FR-11, FR-12, FR-13)
 
+- **Assignee:** Nguyễn Minh Quân
+
+- **User Story:** Là một Lập trình viên Backend, tôi muốn xây dựng Quiz Engine xử lý vòng đời bài thi, chấm điểm tự động cho cả câu hỏi đơn và nhiều lựa chọn, để trả kết quả tức thì và ngăn ngừa gian lận hoặc nộp trùng lặp.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Chấm điểm câu hỏi Multiple Choice theo quy tắc All-or-nothing
+  Given sinh viên nộp bài cho câu hỏi trắc nghiệm có nhiều đáp án đúng
+  When Quiz Engine chấm điểm câu hỏi này
+  Then chỉ tính điểm câu hỏi khi sinh viên chọn ĐÚNG TOÀN BỘ tập đáp án chuẩn xác
+  And không chấm điểm từng phần nếu chọn thiếu hoặc chọn dư đáp án sai
+
+Scenario: Quy đổi điểm số và quy tắc Sticky Completed cho Quiz Lesson
+  Given điểm số bài quiz được tính theo trọng số và quy về thang điểm 100
+  When sinh viên đạt điểm số >= 60
+  Then bài học Quiz được đánh dấu hoàn thành (completed = true) trong lesson_progress
+  And nếu sinh viên làm lại ở lượt sau bị dưới 60 điểm, trạng thái hoàn thành cũ vẫn được bảo toàn (không bị xóa)
+
+Scenario: Chặn rò rỉ đáp án và xử lý nộp trùng lặp (Idempotent submission)
+  Given sinh viên nộp bài nhưng chưa đạt (< 60) và vẫn còn lượt làm bài
+  When API trả về kết quả bài nộp
+  Then response tuyệt đối không chứa trường đáp án đúng (isCorrect / answerKey)
+  And nếu client gửi lại request submit cho cùng 1 attempt đã nộp, hệ thống trả về kết quả cũ mà không tạo thêm lượt mới
+```
+
 #### [DB-QUIZ-01] Thiết lập Bảng Quiz/Question/Option/Submission & Đảm bảo Transaction ACID khi submit quiz (BR-10)
+
+- **Assignee:** Phạm Văn Tú
+
+- **User Story:** Là một Kỹ sư Cơ sở dữ liệu, tôi muốn nâng cấp cấu trúc Database qua Migration 005 với bảng liên kết answer_options và cơ chế Transaction ACID, để hỗ trợ lưu trữ nhiều đáp án lựa chọn và bảo toàn dữ liệu điểm số.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Thực thi Migration 005 bảo toàn dữ liệu cũ
+  Given hệ thống đã có sẵn các bảng Quiz từ Sprint 1
+  When thực thi migration 004 -> 005 (bổ sung bảng answer_options liên kết nhiều option cho mỗi answer)
+  Then migration chạy thành công mà không làm mất dữ liệu lịch sử bài làm cũ
+  And bảng questions và submissions có đủ ràng buộc check điểm số hợp lệ
+
+Scenario: Đảm bảo tính nhất quán Transaction ACID khi submit bài thi (BR-10)
+  Given sinh viên nộp bài kiểm tra trắc nghiệm
+  When hệ thống thực hiện đồng thời: lưu danh sách answer_options, cập nhật điểm submission và cập nhật lesson_progress
+  Then toàn bộ các thao tác trên phải nằm trong một Database Transaction duy nhất
+  And nếu xảy ra bất kỳ lỗi runtime nào, toàn bộ giao dịch phải Rollback sạch sẽ, không lưu điểm nửa vời
+```
 
 #### [QA-QUIZ-01] Viết Test Suite tự động cho Quiz: nộp rỗng, nộp trùng, nộp quá hạn, sửa bài đã submit (TC-QUIZ-01 -> 07)
 
+- **Assignee:** Nguyễn Hữu Tài
+
+- **User Story:** Là một Kỹ sư QA, tôi muốn tự động hóa kiểm thử luồng Quiz (concurrency, quota, chống rò đáp án) và nghiệm thu dứt điểm luồng Video Player E2E trên trình duyệt thực tế, để bảo đảm chất lượng toàn diện trước khi chốt release.
+
+- **Acceptance Criteria:** 
+
+```gherkin
+Scenario: Nghiệm thu dứt điểm tồn đọng Sprint 4 (Browser E2E Video Player)
+  Given kịch bản kiểm thử E2E Playwright trên trình duyệt thực tế
+  When chạy kiểm thử luồng phát video bài giảng và tự động Resume đúng lastPosition
+  Then video phát mượt mà, resume chuẩn xác và ghi nhận hoàn thành ở mốc >= 90%
+  And hoàn tất 100% bằng chứng kiểm thử để đóng Checkpoint C4 chuyển tiếp
+
+Scenario: Kiểm thử tự động tính bảo mật và bất thường của Quiz
+  Given bộ test suite tự động cho phân hệ Quiz
+  When chạy các ca kiểm thử: nộp rỗng, nộp quá maxAttempts (403), nộp đồng thời (concurrent submit), cố tình sửa bài đã nộp (BR-09)
+  Then toàn bộ các ca vi phạm đều bị chặn chính xác và CI pass 100%
+```
+
 #### [PM-AI-01] Đặc tả quy tắc phát hiện sinh viên nguy cơ (At-risk rule spec) & Thiết kế API /courses/{id}/risk-students
+
+- **Assignee:** Trần Nguyễn Nhật Linh
+
+- **User Story:** Là một Product Owner / Business Analyst, tôi muốn đặc tả thuật toán luật (Rule-based) ngắn gọn để phát hiện sinh viên có nguy cơ bỏ cuộc, tạo điểm nhấn nghiệp vụ cho hệ thống theo SRS mục 7.2.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Đặc tả quy tắc At-risk ngắn gọn và giải thích được
+  Given tài liệu đặc tả "docs/at-risk-rules.md" được hoàn thiện
+  When sinh viên thỏa mãn đồng thời: "Không xem video > 7 ngày" VÀ "Điểm Quiz trung bình < 50%"
+  Then hệ thống phân loại sinh viên vào danh sách cảnh báo HIGH_RISK
+  And thiết kế API "GET /api/v1/courses/{id}/risk-students" sẵn sàng mà không gây ảnh hưởng luồng lõi
+```
+
+#### [BE-PROGRESS-02] Xây dựng API tính % tiến độ tổng thể khóa học (FR-16, BR-05)
+
+- **Assignee:** Nguyễn Minh Quân
+
+- **User Story:** Là một Lập trình viên Backend, tôi muốn cung cấp API tính toán % tiến độ khóa học dựa trên các bài học bắt buộc và trả dữ liệu thống kê lớp học, để phục vụ việc hiển thị Dashboard.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Tính % tiến độ khóa học chỉ trên lesson bắt buộc (BR-05)
+  Given khóa học có cả bài học bắt buộc và bài học tùy chọn (required = false)
+  When tính toán % hoàn thành qua công thức: (Số bài bắt buộc đã hoàn thành / Tổng số bài bắt buộc) * 100
+  Then tuyệt đối không tính trung bình cộng phần trăm video và không tính bài tùy chọn vào mẫu số
+  And kết quả trả về trong "GET /api/v1/courses/{courseId}/progress" khớp chính xác
+
+Scenario: API thống kê lớp học cho Giảng viên
+  Given giảng viên sở hữu khóa học gọi API lấy dữ liệu dashboard lớp
+  When Backend truy vấn và tổng hợp dữ liệu
+  Then trả về danh sách học viên kèm % tiến độ tương ứng và thống kê điểm quiz cơ bản (điểm trung bình, tỷ lệ đạt >= 60)
+```
+
+#### [FE-PROGRESS-01] Xây dựng Student Dashboard & Khung Instructor Analytics Dashboard (UI-01, UI-08, FR-17, FR-18)
+
+- **Assignee:** Lê Nguyễn Vạn An
+
+- **User Story:** Là một Sinh viên và Giảng viên, tôi muốn theo dõi tổng quan tiến độ học tập và kết quả lớp học trên màn hình Dashboard hiển thị gọn gàng, trực quan mà không làm nặng tải trang.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Hiển thị Dashboard bằng Bảng và CSS Progress Bar (Không dùng thư viện Chart)
+  Given người dùng truy cập trang Student Dashboard (UI-01) hoặc Instructor Dashboard (UI-08)
+  When giao diện kết xuất dữ liệu tiến độ và thống kê
+  Then toàn bộ thanh tiến độ (progress bar) và biểu đồ phân bổ được dựng bằng CSS thuần (Flex/Grid)
+  And tuyệt đối không cài đặt hoặc sử dụng thêm bất kỳ thư viện chart bên ngoài nào (Chart.js / Recharts)
+  And hiển thị chính xác % hoàn thành và điểm quiz gần nhất của học viên
+```
+
+#### [QA-PROGRESS-01] Kiểm thử tự động công thức tính % tiến độ và Dashboard (BR-05)
+
+- **Assignee:** Nguyễn Hữu Tài
+
+- **User Story:** Là một Kỹ sư QA, tôi muốn kiểm chứng công thức tính % tiến độ trên dữ liệu mẫu, để bảo đảm các chỉ số hiển thị trên Dashboard chính xác tuyệt đối.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Kiểm thử các mốc phân bổ tiến độ chuẩn xác
+  Given bộ dữ liệu kiểm thử giả lập tiến độ sinh viên
+  When chạy test script tự động đối chiếu công thức tính toán
+  Then xác nhận chính xác các mốc tiến độ chuẩn: 0%, 25%, 50%, 75%, 100%
+  And không có hiện tượng sai số làm tròn gây vượt quá 100%
+```
 
 ### SPRINT 6 Tiến độ tổng quan & Dashboard cơ bản
 
