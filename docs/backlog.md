@@ -767,7 +767,7 @@ Scenario: Đặc tả quy tắc At-risk ngắn gọn và giải thích được
   And thiết kế API "GET /api/v1/courses/{id}/risk-students" sẵn sàng mà không gây ảnh hưởng luồng lõi
 ```
 
-#### [BE-PROGRESS-02] Xây dựng API tính % tiến độ tổng thể khóa học & Dữ liệu Dashboard cơ bản (FR-16, BR-05)
+#### [BE-COURSE-PROGRESS] Xây dựng API tính % tiến độ tổng thể khóa học & Dữ liệu Dashboard cơ bản (FR-16, BR-05)
 
 - **Assignee:** Nguyễn Minh Quân
 
