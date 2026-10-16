@@ -1,4 +1,5 @@
 const { assertUuid, serviceError } = require('./course.service');
+const { submissionPassedSql } = require('./quiz-grading.service');
 async function summary(db, courseId, studentId) {
     const row = (await db.query(`SELECT count(*)::int AS total,
     count(*) FILTER (WHERE p.completed)::int AS done
@@ -48,14 +49,15 @@ async function analytics(db, courseId, user, page, limit) {
     const total = (await db.query(`SELECT count(*)::int AS total FROM enrollments WHERE course_id=$1 AND status IN ('active','completed')`, [courseId])).rows[0].total;
     const students = (await db.query(`SELECT u.id,u.name FROM enrollments e JOIN users u ON u.id=e.student_id
     WHERE e.course_id=$1 AND e.status IN ('active','completed') ORDER BY u.name,u.id LIMIT $2 OFFSET $3`, [courseId, limit, (page - 1) * limit])).rows;
-    const best = (await db.query(`SELECT s.student_id,s.quiz_id,max(s.score)::float AS score
+    const best = (await db.query(`SELECT s.student_id,s.quiz_id,max(s.score)::float AS score,
+    bool_or(${submissionPassedSql}) AS passed
     FROM submissions s JOIN quizzes q ON q.id=s.quiz_id JOIN lessons l ON l.id=q.lesson_id
     JOIN modules m ON m.id=l.module_id JOIN enrollments e ON e.student_id=s.student_id AND e.course_id=m.course_id
     WHERE m.course_id=$1 AND s.status='submitted' AND e.status IN ('active','completed')
     GROUP BY s.student_id,s.quiz_id`, [courseId])).rows;
     const metrics = (rows) => ({ submittedStudentQuizPairs: rows.length,
         averageScore: rows.length ? Math.round(rows.reduce((n, r) => n + r.score, 0) / rows.length * 100) / 100 : null,
-        passRate: rows.length ? Math.round(rows.filter(r => r.score >= 60).length / rows.length * 10000) / 100 : null });
+        passRate: rows.length ? Math.round(rows.filter(r => r.passed).length / rows.length * 10000) / 100 : null });
     const items = [];
     for (const s of students)
         items.push({ studentId: s.id, name: s.name, courseProgress: await summary(db, courseId, s.id), ...metrics(best.filter(r => r.student_id === s.id)) });

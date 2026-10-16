@@ -48,7 +48,7 @@ Use returned question/option IDs, never array positions, in submit:
 ## Frozen behavior
 
 - One active attempt per student/quiz. Start retries return that attempt; maxAttempts includes first attempt. Exhaustion => 403 ATTEMPTS_EXHAUSTED. No timer/deadline.
-- Multiple choice is exact-set all-or-nothing. Weighted score rounded to two decimals on a 0–100 scale; >=60 passes.
+- Multiple choice is exact-set all-or-nothing. The displayed/stored score is rounded to two decimals on a 0–100 scale, but passing compares the unrounded weighted ratio: earnedPoints * 100 >= totalPoints * 60. For example, 11999/20000 displays score 60 but passed=false; 12000/20000 displays score 60 and passed=true. Clients must use passed, not infer it from the rounded score.
 - Same attempt + same normalized selections (including reordered arrays) returns saved score/time. Different selections => 409 SUBMISSION_LOCKED. Missing and explicitly empty answers are equivalent.
 - Answer keys/per-question awardedPoints are withheld until the student has passed, or all attempts are used with none active. Author/admin may review their course's submissions. A student cannot inspect/submit another student's attempt.
 - Definition, configuration and quiz lesson edits are locked after first attempt. Course/module/lesson/quiz deletes that would remove attempt history return 409 QUIZ_LOCKED.
@@ -57,6 +57,7 @@ Use returned question/option IDs, never array positions, in submit:
 - Course progress counts completed required video/quiz lessons / all required lessons. Optional lessons never enter either count. No required lessons => 0%, completed=false.
 - Completing all required lessons through a video/quiz write sets enrollment completed and preserves its first completedAt. Aggregate reads do not mutate data. Completion timestamp is historical; aggregate reflects current required content if instructors later add lessons.
 - Analytics uses best submitted score per enrolled student/quiz pair. Mean and pass rate use submitted pairs only; no submissions => null metrics. My Courses uses the most recently submitted result, even if it is lower than a prior pass.
+- Pass-rate membership and solution disclosure use the same unrounded rule as submit/completion. Result reads and retries derive it from immutable answers.awarded_points and locked question weights, without rewriting stored scores or submittedAt and without a new migration. Best-score averages remain based on rounded stored scores; two students can both display 60 while only one passes.
 
 ## Migration 005 — Tú review
 
@@ -77,6 +78,8 @@ QUIZ_TEST_DATABASE_URL=<test-db-url> npm run coverage
 ```
 
 New tests cover fresh/upgrade migrations, preserved legacy answers, rerun, authoring, enrollment/ownership, one active attempt under concurrency, simultaneous submit, conflicting submit, rollback via injected DB trigger failure, empty answers, exact-set grading, 60-point boundary, sticky completion, disclosure timing, parent history protection, history/latest/best-score distinctions and 0/25/50/75/100 required-only progress. Existing Sprint 4 tests retain access/resume assertions while updating obsolete video-only/no-course-completion expectations.
+
+`tests/quiz-threshold.integration.test.js` additionally exercises real HTTP/JWT/PostgreSQL at 59.995% versus exactly 60%: submit, GET/retry timestamps, prior-result classification, answer disclosure during another active attempt and after exhaustion, sticky lesson/enrollment completion, and class/per-student pass rates with equal displayed scores. These cases must run with QUIZ_TEST_DATABASE_URL (or CI=true and DATABASE_URL).
 
 Local full-suite result and CI link are recorded in the PR. Local timings are diagnostic, not production/load-test claims. An/Tài still own browser Quiz/Player E2E and final shared-SHA acceptance; skipped or unrun browser checks are not represented as passed.
 

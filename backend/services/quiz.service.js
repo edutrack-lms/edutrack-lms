@@ -1,6 +1,7 @@
 const { assertUuid, serviceError } = require('./course.service');
 const { transaction } = require('./transaction');
 const { syncEnrollment } = require('./course-summary.service');
+const { hasPassed, submissionPassedSql } = require('./quiz-grading.service');
 const fail = (message, code = 'INVALID_QUIZ', status = 400) => { throw serviceError(code, message, status); };
 const object = v => v && typeof v === 'object' && !Array.isArray(v);
 function text(value, max = 255) {
@@ -177,12 +178,13 @@ async function result(c, s, row, user) {
         fail('Không có quyền xem bài nộp.', 'FORBIDDEN', 403);
     if (!privileged)
         await learner(c, row, user);
-    const all = (await c.query('SELECT status,score FROM submissions WHERE quiz_id=$1 AND student_id=$2', [row.id, s.student_id])).rows;
-    const reveal = privileged || all.some(a => a.status === 'submitted' && Number(a.score) >= 60) ||
+    const all = (await c.query(`SELECT s.id,s.status,${submissionPassedSql} AS passed
+        FROM submissions s WHERE s.quiz_id=$1 AND s.student_id=$2`, [row.id, s.student_id])).rows;
+    const reveal = privileged || all.some(a => a.passed) ||
         (all.length >= row.max_attempts && !all.some(a => a.status === 'in_progress'));
     const qs = await questions(c, row.id);
     const answers = await savedAnswers(c, s.id);
-    return { ...attemptDto(s), passed: s.status === 'submitted' ? Number(s.score) >= 60 : null,
+    return { ...attemptDto(s), passed: s.status === 'submitted' ? all.find(a => a.id === s.id).passed : null,
         answersRevealed: reveal, questions: sanitizeQuestions(qs, reveal),
         answers: answers.map(a => ({ questionId: a.question_id, selectedOptionIds: a.ids, ...(reveal ? { awardedPoints: Number(a.awarded_points) } : {}) })) };
 }
@@ -219,11 +221,12 @@ async function submit(db, id, body, user) {
         if (!total)
             fail('Đề không có câu hỏi hợp lệ.');
         const score = Math.round(earned * 10000 / total) / 100;
+        const passed = hasPassed(earned, total);
         const saved = (await c.query("UPDATE submissions SET status='submitted',score=$2,submitted_at=clock_timestamp() WHERE id=$1 RETURNING *", [id, score])).rows[0];
         await c.query(`INSERT INTO lesson_progress(student_id,lesson_id,percent,completed,last_position,updated_at)
       VALUES($1,$2,$3,$4,0,clock_timestamp()) ON CONFLICT(student_id,lesson_id) DO UPDATE
       SET percent=GREATEST(lesson_progress.percent,EXCLUDED.percent),completed=lesson_progress.completed OR EXCLUDED.completed,
-      updated_at=clock_timestamp()`, [user.id, row.lesson_id, score >= 60 ? 100 : 0, score >= 60]);
+      updated_at=clock_timestamp()`, [user.id, row.lesson_id, passed ? 100 : 0, passed]);
         await syncEnrollment(c, row.course_id, user.id);
         return result(c, saved, row, user);
     });

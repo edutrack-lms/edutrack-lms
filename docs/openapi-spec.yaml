@@ -540,6 +540,8 @@ components:
           - 'null'
           minimum: 0
           maximum: 100
+          description: Rounded display score. Do not infer passing from this value;
+            a raw 59.995 percent displays 60 but is not a pass. Read QuizResult.passed.
         submittedAt:
           type:
           - string
@@ -668,6 +670,9 @@ components:
             type:
             - boolean
             - 'null'
+            description: For submitted attempts, earnedPoints * 100 >= totalPoints * 60
+              before score rounding; null while in progress. Derived from immutable
+              awarded points and locked question weights, including for retries.
           answersRevealed:
             type: boolean
           questions:
@@ -760,8 +765,10 @@ components:
         total:
           type: integer
       description: Best submitted score per enrolled student/quiz pair; average and passRate
-        use those pairs, exclude unsubmitted pairs. No submitted pairs => null. Metrics
-        span all pages; items are paginated.
+        use those pairs, exclude unsubmitted pairs. A pair passes only if a submitted
+        attempt meets the unrounded 60 percent threshold; a rounded score of 60 alone
+        does not establish a pass. Averages use rounded stored best scores. No submitted
+        pairs => null. Metrics span all pages; items are paginated.
 
 paths:
   /auth/register:
@@ -1687,7 +1694,9 @@ paths:
       summary: Submit answers atomically
       description: Owner student only. Empty/omitted questions score zero; foreign/duplicate
         IDs and multiple selections on single choice => 400. Multiple choice is exact-set
-        all-or-nothing. Weighted score rounded to two decimals; >=60 passes. Retry same
+        all-or-nothing. Weighted score rounded to two decimals for display; passing
+        compares earnedPoints * 100 >= totalPoints * 60 before rounding. A raw 59.995
+        percent displays 60 but passed=false and does not complete the lesson. Retry same
         normalized selections returns saved score; different valid selections after
         submission =>409 SUBMISSION_LOCKED. Writes answers, result, sticky completion
         and course completion in one transaction.
