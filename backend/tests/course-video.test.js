@@ -21,6 +21,7 @@ function fixture({ courseRow = course, modules = [moduleRow], lessons = [lesson]
     if (sql.includes('FROM courses WHERE')) return { rows: courseRow ? [courseRow] : [] };
     if (sql.includes('FROM modules WHERE')) return { rows: modules };
     if (sql.includes('FROM lessons WHERE')) return { rows: lessons.filter((row) => row.module_id === values[0]) };
+    if (sql.includes('FROM quizzes')) return { rows: [] };
     if (sql.includes('FROM video_assets WHERE')) return { rows: assets };
     assert.fail(`Unexpected query: ${sql}`);
   } };
@@ -118,6 +119,7 @@ test('metadata query failure propagates instead of silently returning a public f
   const query = db.query;
   const failure = new Error('test database failure');
   db.query = (sql, values) => {
+    if (sql.includes('FROM quizzes')) return { rows: [] };
     if (sql.includes('FROM video_assets')) throw failure;
     return query(sql, values);
   };

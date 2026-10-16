@@ -178,6 +178,10 @@ components:
         status:
           type: string
           enum: [draft, published]
+        courseProgress:
+          anyOf:
+            - {$ref: '#/components/schemas/CourseProgressSummary'}
+            - {type: 'null'}
         modules:
           type: array
           items:
@@ -218,6 +222,8 @@ components:
           minimum: 0
         required:
           type: boolean
+        quizId: {type: [string, 'null'], format: uuid}
+        quizStatus: {type: [string, 'null'], enum: [draft, published, null]}
         videoAsset:
           description: |
             Video của lesson (chỉ có khi type = video). Thay thế lessons.contentUrl.
@@ -348,6 +354,414 @@ components:
         courseId: {type: string, format: uuid}
         status: {type: string, enum: [active, completed, dropped]}
         enrolledAt: {type: string, format: date-time}
+
+    QuizOptionInput:
+      type: object
+      required:
+      - text
+      - isCorrect
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 500
+        isCorrect:
+          type: boolean
+    QuizQuestionInput:
+      type: object
+      required:
+      - text
+      - type
+      - points
+      - options
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        type:
+          type: string
+          enum:
+          - single
+          - multiple
+        points:
+          type: integer
+          minimum: 1
+          maximum: 999
+        options:
+          type: array
+          minItems: 2
+          maxItems: 20
+          items:
+            "$ref": "#/components/schemas/QuizOptionInput"
+    QuizDefinitionInput:
+      type: object
+      required:
+      - title
+      - maxAttempts
+      - questions
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 255
+        maxAttempts:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        questions:
+          type: array
+          maxItems: 100
+          items:
+            "$ref": "#/components/schemas/QuizQuestionInput"
+    QuizOption:
+      type: object
+      required:
+      - id
+      - text
+      properties:
+        id:
+          type: string
+          format: uuid
+        text:
+          type: string
+        isCorrect:
+          type: boolean
+    QuizQuestion:
+      type: object
+      required:
+      - id
+      - text
+      - type
+      - points
+      - orderIndex
+      - options
+      properties:
+        id:
+          type: string
+          format: uuid
+        text:
+          type: string
+        type:
+          type: string
+          enum:
+          - single
+          - multiple
+        points:
+          type: integer
+        orderIndex:
+          type: integer
+        options:
+          type: array
+          items:
+            "$ref": "#/components/schemas/QuizOption"
+    QuizDefinition:
+      type: object
+      required:
+      - id
+      - lessonId
+      - title
+      - maxAttempts
+      - status
+      - questions
+      properties:
+        id:
+          type: string
+          format: uuid
+        lessonId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        maxAttempts:
+          type: integer
+        status:
+          type: string
+          enum:
+          - draft
+          - published
+        questions:
+          type: array
+          items:
+            "$ref": "#/components/schemas/QuizQuestion"
+      description: Student responses never contain isCorrect; author/admin responses do.
+        Replacement PUT resets draft and regenerates question/option IDs. Content is locked
+        after first attempt.
+    QuizAnswerInput:
+      type: object
+      required:
+      - questionId
+      - selectedOptionIds
+      properties:
+        questionId:
+          type: string
+          format: uuid
+        selectedOptionIds:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+    QuizSubmitInput:
+      type: object
+      required:
+      - answers
+      properties:
+        answers:
+          type: array
+          items:
+            "$ref": "#/components/schemas/QuizAnswerInput"
+    QuizAttempt:
+      type: object
+      required:
+      - id
+      - quizId
+      - attemptNo
+      - status
+      - score
+      - submittedAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        quizId:
+          type: string
+          format: uuid
+        attemptNo:
+          type: integer
+        status:
+          type: string
+          enum:
+          - in_progress
+          - submitted
+        score:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        submittedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+    QuizAnswerResult:
+      type: object
+      required:
+      - questionId
+      - selectedOptionIds
+      properties:
+        questionId:
+          type: string
+          format: uuid
+        selectedOptionIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        awardedPoints:
+          type: number
+    CourseProgressSummary:
+      type: object
+      required:
+      - requiredLessons
+      - completedLessons
+      - percent
+      - completed
+      properties:
+        requiredLessons:
+          type: integer
+        completedLessons:
+          type: integer
+        percent:
+          type: number
+          minimum: 0
+          maximum: 100
+        completed:
+          type: boolean
+    LatestQuizResult:
+      type: object
+      required:
+      - submissionId
+      - quizId
+      - score
+      - submittedAt
+      properties:
+        submissionId:
+          type: string
+          format: uuid
+        quizId:
+          type: string
+          format: uuid
+        score:
+          type: number
+        submittedAt:
+          type: string
+          format: date-time
+    MyCourse:
+      type: object
+      required:
+      - id
+      - title
+      - enrollmentStatus
+      - courseProgress
+      - latestQuizResult
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        enrollmentStatus:
+          type: string
+          enum:
+          - active
+          - completed
+        courseProgress:
+          "$ref": "#/components/schemas/CourseProgressSummary"
+        latestQuizResult:
+          anyOf:
+          - "$ref": "#/components/schemas/LatestQuizResult"
+          - type: 'null'
+    StudentAnalytics:
+      type: object
+      required:
+      - studentId
+      - name
+      - courseProgress
+      - submittedStudentQuizPairs
+      - averageScore
+      - passRate
+      properties:
+        studentId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        courseProgress:
+          "$ref": "#/components/schemas/CourseProgressSummary"
+        submittedStudentQuizPairs:
+          type: integer
+        averageScore:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        passRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+    QuizResult:
+      allOf:
+      - "$ref": "#/components/schemas/QuizAttempt"
+      - type: object
+        required:
+        - passed
+        - answersRevealed
+        - questions
+        - answers
+        properties:
+          passed:
+            type:
+            - boolean
+            - 'null'
+          answersRevealed:
+            type: boolean
+          questions:
+            type: array
+            items:
+              "$ref": "#/components/schemas/QuizQuestion"
+          answers:
+            type: array
+            items:
+              "$ref": "#/components/schemas/QuizAnswerResult"
+      description: Correct answers and awardedPoints are only exposed to authorized instructor/admin,
+        or the owner after any pass, or exhaustion with no active attempt. Failed students
+        with remaining attempts receive only total score and their selections.
+    QuizAttemptPage:
+      type: object
+      required:
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        items:
+          type: array
+          items:
+            "$ref": "#/components/schemas/QuizAttempt"
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+    MyCoursePage:
+      type: object
+      required:
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        items:
+          type: array
+          items:
+            "$ref": "#/components/schemas/MyCourse"
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+    CourseAnalytics:
+      type: object
+      required:
+      - courseId
+      - totalStudents
+      - submittedStudentQuizPairs
+      - averageScore
+      - passRate
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        courseId:
+          type: string
+          format: uuid
+        totalStudents:
+          type: integer
+        submittedStudentQuizPairs:
+          type: integer
+        averageScore:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        passRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        items:
+          type: array
+          items:
+            "$ref": "#/components/schemas/StudentAnalytics"
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+      description: Best submitted score per enrolled student/quiz pair; average and passRate
+        use those pairs, exclude unsubmitted pairs. No submitted pairs => null. Metrics
+        span all pages; items are paginated.
 
 paths:
   /auth/register:
@@ -833,44 +1247,702 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
-  /quizzes/{quizId}/submit:
+  "/lessons/{lessonId}/quiz":
     post:
-      summary: Nộp bài quiz và nhận điểm tự động
+      summary: Create draft quiz for owned quiz lesson
+      description: ''
       tags:
-        - Quiz
+      - Sprint 5
+      security:
+      - bearerAuth: []
       parameters:
-        - name: quizId
-          in: path
-          required: true
-          schema:
-            type: string
+      - name: lessonId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
       responses:
-        '200':
-          description: Nộp bài quiz thành công
-        '401':
-          description: Chưa xác thực
+        '201':
+          description: Success
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
-
-  /courses/{courseId}/analytics:
+                "$ref": "#/components/schemas/QuizDefinition"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/QuizDefinitionInput"
+  "/quizzes/{quizId}":
     get:
-      summary: Lấy số liệu phân tích khóa học
+      summary: Read quiz definition
+      description: Owner instructor/admin may read drafts and answer keys. Students
+        must be enrolled in published course and quiz; no answer keys.
       tags:
-        - Analytics
+      - Sprint 5
+      security:
+      - bearerAuth: []
       parameters:
-        - name: courseId
-          in: path
-          required: true
-          schema:
-            type: string
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
       responses:
         '200':
-          description: Lấy số liệu phân tích thành công
-        '401':
-          description: Chưa xác thực
+          description: Success
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                "$ref": "#/components/schemas/QuizDefinition"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+    put:
+      summary: Replace quiz definition before first attempt
+      description: Author/admin only. Replaces questions/options, resets status to draft.
+        Any attempt locks changes (409 QUIZ_LOCKED).
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizDefinition"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/QuizDefinitionInput"
+    delete:
+      summary: Delete quiz before first attempt
+      description: Author/admin only; attempted quizzes and parent deletion are protected
+        (409 QUIZ_LOCKED).
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '204':
+          description: Success
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+  "/quizzes/{quizId}/publish":
+    post:
+      summary: Publish valid nonempty quiz
+      description: Author/admin only; every question must have correct options, single
+        requires exactly one.
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizDefinition"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+  "/quizzes/{quizId}/attempts":
+    post:
+      summary: Start or resume one active attempt
+      description: Student only. Serializes quota checks. Existing active attempt returns
+        200 with same ID; quota exhausted => 403 ATTEMPTS_EXHAUSTED. No timer.
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizAttempt"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '200':
+          description: Existing active attempt
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizAttempt"
+    get:
+      summary: Own attempt history, newest attempt first
+      description: ''
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 20
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizAttemptPage"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+  "/submissions/{submissionId}/submit":
+    post:
+      summary: Submit answers atomically
+      description: Owner student only. Empty/omitted questions score zero; foreign/duplicate
+        IDs and multiple selections on single choice => 400. Multiple choice is exact-set
+        all-or-nothing. Weighted score rounded to two decimals; >=60 passes. Retry same
+        normalized selections returns saved score; different valid selections after
+        submission =>409 SUBMISSION_LOCKED. Writes answers, result, sticky completion
+        and course completion in one transaction.
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: submissionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizResult"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/QuizSubmitInput"
+  "/submissions/{submissionId}":
+    get:
+      summary: Read own result or authorized instructor/admin result
+      description: ''
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: submissionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizResult"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+  "/me/courses":
+    get:
+      summary: Student My Courses with progress and latest submitted quiz result
+      description: Only published courses with active/completed enrollment. Latest result
+        by submittedAt, independent of best score used by analytics.
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 20
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/MyCoursePage"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+  "/courses/{courseId}/analytics":
+    get:
+      summary: Basic class dashboard for owner instructor/admin
+      description: ''
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 20
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/CourseAnalytics"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"

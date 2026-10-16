@@ -66,6 +66,7 @@ async function createLesson(db, moduleId, body, user) {
   course.assertUuid(moduleId, 'moduleId');
   const { input, asset } = validateLessonInput(body, false);
   return inTransaction(db, async (client) => {
+    await client.query('SELECT c.id FROM courses c JOIN modules m ON m.course_id=c.id WHERE m.id=$1 FOR UPDATE OF c', [moduleId]);
     const owner = await client.query(
       `SELECT m.id, c.instructor_id FROM modules m JOIN courses c ON c.id = m.course_id
        WHERE m.id = $1 FOR UPDATE OF c, m`, [moduleId]
@@ -86,12 +87,15 @@ async function createLesson(db, moduleId, body, user) {
 async function updateLesson(db, lessonId, body, user) {
   course.assertUuid(lessonId, 'lessonId');
   return inTransaction(db, async (client) => {
+    await client.query('SELECT c.id FROM courses c JOIN modules m ON m.course_id=c.id JOIN lessons l ON l.module_id=m.id WHERE l.id=$1 FOR UPDATE OF c', [lessonId]);
     const existing = await client.query(
       `SELECT l.*, c.instructor_id FROM lessons l JOIN modules m ON m.id = l.module_id
        JOIN courses c ON c.id = m.course_id WHERE l.id = $1 FOR UPDATE OF c, l`, [lessonId]
     );
     const row = existing.rows[0];
     assertOwner(row, user, 'lesson');
+    const attempted = await client.query('SELECT 1 FROM submissions s JOIN quizzes q ON q.id=s.quiz_id WHERE q.lesson_id=$1 LIMIT 1', [lessonId]);
+    if (attempted.rows.length) throw course.serviceError('QUIZ_LOCKED', 'Lesson đã có bài làm, không được thay đổi.', 409);
     const { input, asset } = validateLessonInput(body, true, row.type);
     const effectiveType = input.type ?? row.type;
     // Locking the lesson serializes mutations; retain assets on quiz switches so
