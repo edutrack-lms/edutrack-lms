@@ -645,6 +645,9 @@ Scenario: Hoàn thành tài liệu đặc tả Event Tracking
 
 ### SPRINT 5: Quiz Engine & Chấm điểm tự động
 
+> **Liên kết kỹ thuật & Scope:**
+> - Triển khai Backend tại PR [#109](https://github.com/edutrack-lms/edutrack-lms/pull/109) giải quyết Issue #35 và #39.
+> - Nguồn contract chuẩn: `docs/openapi-spec.yaml` và tài liệu bàn giao `backend/SPRINT5_HANDOFF.md` (nhánh `codex/sprint5-backend`).
 > **Ghi chú chuyển tiếp (Scope Transfer - Quyết định D3):** Tiếp nhận tính năng % hoàn thành khóa học (FR-16), Dashboard cá nhân (FR-17) và Dashboard giảng viên (FR-18, UI-08) từ Sprint 4 nhằm hoàn htiện phần tiến độ học tập song song với bài kiểm tra trắc nghiệm.
 
 #### [FE-QUIZ-01] Giao diện Quiz & Quiz Result (UI-05, UI-06)
@@ -671,8 +674,9 @@ Scenario: Sinh viên làm bài kiểm tra không áp lực thời gian (Không t
 Scenario: Hiển thị kết quả và chính sách công khai đáp án đúng
   Given sinh viên nhấn nộp bài kiểm tra
   When hệ thống trả về kết quả điểm số
-  Then giao diện hiển thị điểm tức thì (< 1s) kèm trạng thái Đạt (>= 60) hoặc Chưa đạt (< 60)
-  And chỉ hiển thị chi tiết đáp án đúng/sai khi sinh viên ĐÃ ĐẠT (>= 60) hoặc ĐÃ HẾT LƯỢT làm bài (không còn lượt in-progress)
+  Then giao diện hiển thị điểm số và bắt buộc đọc trường "passed" (true/false) từ API để xác định Đạt/Chưa đạt
+  And không tự suy luận trạng thái Đạt từ điểm số hiển thị (ví dụ 59.995 điểm hiển thị làm tròn 60 nhưng passed = false)
+  And chỉ hiển thị chi tiết đáp án đúng/sai khi trường "answersRevealed = true" (sinh viên đã từng đạt hoặc đã hết lượt làm bài)
 
 Scenario: Khóa giao diện bài nộp (BR-03)
   Given bài nộp của sinh viên đã chuyển sang trạng thái SUBMITTED
@@ -689,27 +693,36 @@ Scenario: Khóa giao diện bài nộp (BR-03)
 - **Acceptance Criteria:**
 
 ```gherkin
-Scenario: Chấm điểm câu hỏi Multiple Choice theo quy tắc All-or-nothing
-  Given sinh viên nộp bài cho câu hỏi trắc nghiệm có nhiều đáp án đúng
-  When Quiz Engine chấm điểm câu hỏi này
-  Then chỉ tính điểm câu hỏi khi sinh viên chọn ĐÚNG TOÀN BỘ tập đáp án chuẩn xác
-  And không chấm điểm từng phần nếu chọn thiếu hoặc chọn dư đáp án sai
+Scenario: Chấm điểm câu hỏi Multiple Choice và xử lý nộp rỗng
+  Given sinh viên gửi bài nộp tới "POST /api/v1/submissions/{submissionId}/submit"
+  When Quiz Engine tiếp nhận và chấm điểm
+  Then các câu hỏi bỏ trống hoặc mảng answers rỗng tính 0 điểm (hợp lệ)
+  And câu hỏi Multiple choice chỉ có điểm khi chọn ĐÚNG TOÀN BỘ tập đáp án (all-or-nothing, không chấm từng phần)
+  And nếu chọn nhiều đáp án cho câu Single choice hoặc gửi sai ID câu hỏi/lựa chọn thì trả về mã lỗi HTTP 400
 
-Scenario: Quy đổi điểm số và quy tắc Sticky Completed cho Quiz Lesson
-  Given điểm số bài quiz được tính theo trọng số và quy về thang điểm 100
-  When sinh viên đạt điểm số >= 60
-  Then bài học Quiz được đánh dấu hoàn thành (completed = true) trong lesson_progress
-  And nếu sinh viên làm lại ở lượt sau bị dưới 60 điểm, trạng thái hoàn thành cũ vẫn được bảo toàn (không bị xóa)
+Scenario: Quy đổi điểm số thực và quy tắc Sticky Completed cho Quiz Lesson
+  Given điểm số bài quiz tính theo trọng số nguyên (1–999) quy về thang điểm 100
+  When xét điều kiện đạt: earnedPoints * 100 >= totalPoints * 60 (tính trên điểm thực trước khi làm tròn)
+  Then bài học Quiz đạt trạng thái hoàn thành (lesson_progress.completed = true, percent = 100%)
+  And quiz chưa từng đạt có percent = 0%; khi đã từng đạt thì giữ 100% vĩnh viễn (sticky), lần sau làm lại bị trượt không bị mất hoàn thành
+  And điểm số các lần thi được lưu trữ độc lập trong bảng submissions
 
-Scenario: Chặn rò rỉ đáp án và xử lý nộp trùng lặp (Idempotent submission)
-  Given sinh viên nộp bài nhưng chưa đạt (< 60) và vẫn còn lượt làm bài
-  When API trả về kết quả bài nộp
-  Then response tuyệt đối không chứa trường đáp án đúng (isCorrect / answerKey)
-  And nếu client gửi lại request submit cho cùng attempt và cùng đáp án thì hệ thống trả về kết quả đã lưu mà không tạo lượt mới
-  And nếu client gửi đáp án khác cho attempt đã ở trạng thái SUBMITTED thì hệ thống từ chối và trả về mã lỗi HTTP 409 SUBMISSION_LOCKED
+Scenario: Kiểm soát Quota, Chống nộp trùng và Khóa bài nộp
+  Given sinh viên thao tác với lượt làm bài (attempt)
+  When sinh viên đã sử dụng hết số lần làm bài (maxAttempt bao gồm cả lượt đầu)
+  Then hệ thống từ chối bắt đầu lượt mới và trả về mã lỗi HTTP 403 ATTEMPTS_EXHAUSTED
+  And nếu gửi lại request submit cho cùng attempt và cùng tập đáp án thì hệ thống trả về kết quả đã lưu mà không tạo lượt mới
+  And nếu gửi tập đáp án khác cho attempt đã ở trạng thái SUBMITTED thì hệ thống từ chối và trả về mã lỗi HTTP 409 SUBMISSION_LOCKED
+
+Scenario: Chính sách bảo mật đáp án đúng và Khóa đề thi (BR-03, 409 QUIZ_LOCKED)
+  Given sinh viên xem kết quả bài làm QuizResult
+  When hệ thống trả về thông tin bài thi
+  Then chỉ mở chi tiết đáp án đúng (answersRevealed = true) khi sinh viên ĐÃ TỪNG ĐẠT hoặc ĐÃ HẾT LƯỢT và không còn attempt nào đang làm dở dang
+  And nếu sinh viên chưa đạt và vẫn còn lượt làm bài thì tuyệt đối giấu đáp án đúng
+  And sau khi có attempt đầu tiên, nội dung đề thi bị khóa; mọi thao tác sửa đề hoặc xóa nội dung cha làm mất lịch sử thi đều trả về mã lỗi HTTP 409 QUIZ_LOCKED
 ```
 
-#### [DB-QUIZ-01] Thiết lập Bảng Quiz/Question/Option/Submission & Đảm bảo Transaction ACID khi submit quiz (BR-10)
+#### [DB-QUIZ-01] Migration 005: Bổ sung bảng answer_options, Partial Index & Constraints (BR-09, BR-10)
 
 - **Assignee:** Phạm Văn Tú
 
@@ -719,16 +732,17 @@ Scenario: Chặn rò rỉ đáp án và xử lý nộp trùng lặp (Idempotent 
 
 ```gherkin
 Scenario: Thực thi Migration 005 bảo toàn dữ liệu cũ
-  Given hệ thống đã có sẵn các bảng Quiz từ Sprint 1
-  When thực thi migration 004 -> 005 (bổ sung bảng answer_options liên kết nhiều option cho mỗi answer)
-  Then migration chạy thành công mà không làm mất dữ liệu lịch sử bài làm cũ
-  And bảng questions và submissions có đủ ràng buộc check điểm số hợp lệ
+  Given hệ thống đã chạy migrations từ 001 đến 004
+  When thực thi migration 005_quiz_engine.sql
+  Then bổ sung bảng liên kết "answer_options", cột "questions.type" và backfill dữ liệu cũ từ "selected_option_id" mà không làm mất lịch sử
+  And thiết lập partial unique index đảm bảo mỗi sinh viên chỉ có tối đa 1 attempt ở trạng thái "in_progress" trên mỗi quiz
+  And bổ sung check constraints điểm số (0–100), maxAttempts >= 1 và points >= 1
 
 Scenario: Đảm bảo tính nhất quán Transaction ACID khi submit bài thi (BR-10)
-  Given sinh viên nộp bài kiểm tra trắc nghiệm
-  When hệ thống thực hiện đồng thời: lưu danh sách answer_options, cập nhật điểm submission và cập nhật lesson_progress
-  Then toàn bộ các thao tác trên phải nằm trong một Database Transaction duy nhất
-  And nếu xảy ra bất kỳ lỗi runtime nào, toàn bộ giao dịch phải Rollback sạch sẽ, không lưu điểm nửa vời
+  Given sinh viên nộp bài kiểm tra
+  When Backend xử lý submit trong một Database Transaction duy nhất
+  Then lưu đồng thời: câu trả lời (answer_options), điểm số submission, lesson_progress và cập nhật hoàn thành enrollment (nếu hoàn thành bài cuối)
+  And rollback toàn bộ nếu có bất kỳ lỗi nào xảy ra, không lưu dữ liệu nửa vời
 ```
 
 #### [QA-QUIZ-01] Viết Test Suite tự động cho Quiz: nộp rỗng, nộp trùng, nộp quá hạn, sửa bài đã submit (TC-QUIZ-01 -> 07)
@@ -746,10 +760,15 @@ Scenario: Nghiệm thu dứt điểm tồn đọng Sprint 4 (Browser E2E Video P
   Then video phát mượt mà, resume chuẩn xác và ghi nhận hoàn thành ở mốc >= 90%
   And hoàn tất 100% bằng chứng kiểm thử để đóng Checkpoint C4 chuyển tiếp
 
-Scenario: Kiểm thử tự động tính bảo mật và bất thường của Quiz
+Scenario: Kiểm thử tự động tính bảo mật, Quota và Idempotency của Quiz
   Given bộ test suite tự động cho phân hệ Quiz
-  When chạy các ca kiểm thử: nộp rỗng, nộp quá maxAttempts (403), nộp đồng thời (concurrent submit), cố tình sửa bài đã nộp (BR-09)
-  Then toàn bộ các ca vi phạm đều bị chặn chính xác và CI pass 100%
+  When chạy các ca kiểm thử:
+    - Quota: hết lượt làm bài trả về 403 ATTEMPTS_EXHAUSTED
+    - Idempotency: nộp lại cùng attempt + cùng đáp án trả kết quả cũ; nộp đáp án khác trả 409 SUBMISSION_LOCKED
+    - Concurrency: nộp đồng thời (concurrent submit) và bắt đầu lượt làm bài đồng thời
+    - Bảo mật: không rò rỉ đáp án khi chưa đạt/còn lượt; sinh viên không truy cập được bài nộp của người khác
+    - Khóa đề thi: sửa/xóa đề khi đã có attempt trả về 409 QUIZ_LOCKED
+  Then toàn bộ các ca kiểm thử đều pass trong quy trình GitHub Actions CI
 ```
 
 #### [PM-AI-01] Đặc tả quy tắc phát hiện sinh viên nguy cơ (At-risk rule spec) & Thiết kế API /courses/{id}/risk-students
@@ -777,19 +796,17 @@ Scenario: Đặc tả quy tắc At-risk ngắn gọn và giải thích được
 - **Acceptance Criteria:**
 
 ```gherkin
-Scenario: Tính % tiến độ khóa học dựa trên bài học bắt buộc (BR-05)
-  Given khóa học có cả bài học video bắt buộc, bài quiz bắt buộc và các bài tùy chọn (required = false)
-  When Backend tính toán % hoàn thành khóa học
-  Then công thức bắt buộc là: (Số bài video và quiz bắt buộc đã hoàn thành / Tổng số bài bắt buộc) * 100
-  And bài học Quiz được tính là hoàn thành khi sinh viên TỪNG ĐẠT (điểm >= 60) ít nhất một lần
-  And tuyệt đối không lấy trung bình cộng phần trăm video và không tính bài tùy chọn vào mẫu số
-  And kết quả tiến độ trong Course Detail/My Courses khớp công thức, DTO theo OpenAPI do Backend công bố
+Scenario: Tính % tiến độ khóa học và hoàn thành Enrollment
+  Given khóa học có danh sách các bài học bắt buộc (required = true)
+  When Backend tính toán tiến độ: (Số bài video + quiz bắt buộc đã hoàn thành / Tổng bài bắt buộc) * 100
+  Then nếu khóa học không có bài bắt buộc nào thì trả về percent = 0% và completed = false
+  And khi sinh viên hoàn thành 100% bài bắt buộc, hệ thống tự động cập nhật enrollment.status = "completed" và lưu timestamp completedAt lịch sử
 
-Scenario: Tích hợp dữ liệu tiến độ và thống kê theo chuẩn OpenAPI
-  Given client gọi lấy chi tiết khóa học hoặc dữ liệu thống kê lớp học
-  When Backend xử lý yêu cầu
-  Then tiến độ tổng hợp được nhúng trong Course Detail / My Courses, thống kê lớp trả qua Analytics API
-  And cấu trúc DTO và endpoint cụ thể tuân thủ duy nhất theo bản cập nhật OpenAPI do Backend công bố
+Scenario: Cung cấp API Dashboard và My Courses theo DTO OpenAPI PR #109
+  Given client gọi các endpoint tích hợp
+  When gọi "GET /api/v1/me/courses": trả về danh sách khóa học kèm progress và kết quả quiz nộp gần nhất (LatestQuizResult)
+  And khi giảng viên gọi "GET /api/v1/courses/{courseId}/analytics": trả về danh sách học viên kèm tiến độ và các chỉ số tổng hợp lớp học gồm "averageScore", "passRate", "submittedStudentQuizPairs"
+  And các chỉ số averageScore và passRate được Backend tính toán nội bộ dựa trên điểm cao nhất (best score) của từng cặp sinh viên/quiz đã nộp bài (không trả danh sách best score riêng lẻ trong response)
 ```
 
 #### [FE-PROGRESS-01] Xây dựng Student Dashboard & Khung Instructor Analytics Dashboard (UI-01, UI-08, FR-17, FR-18)
@@ -801,17 +818,15 @@ Scenario: Tích hợp dữ liệu tiến độ và thống kê theo chuẩn Open
 - **Acceptance Criteria:**
 
 ```gherkin
-Scenario: Hiển thị Student Dashboard cơ bản (UI-01, FR-17)
+Scenario: Tích hợp API thật cho Student Dashboard (UI-01, FR-17)
   Given sinh viên truy cập Dashboard cá nhân
-  When trang web kết xuất danh sách "My Courses"
-  Then hiển thị thanh % tiến độ trực quan và điểm quiz gần nhất của từng khóa học đã đăng ký
-  And giao diện được dựng bằng Bảng và thanh tiến độ CSS thuần (không cài thêm thư viện chart)
-
-Scenario: Hiển thị Instructor Dashboard cơ bản (UI-08, FR-18)
-  Given giảng viên truy cập trang quản trị lớp học
-  When xem báo cáo khóa học do mình sở hữu
-  Then hiển thị danh sách học viên đã enroll kèm % tiến độ tương ứng và thống kê điểm cơ bản (điểm trung bình, tỷ lệ đạt >= 60)
-  And các chỉ số phân tích chuyên sâu (Watch time, Drop-off point) được để lại cho sprint sau
+  When Frontend gọi API "GET /api/v1/me/courses"
+  Then kết xuất danh sách khóa học kèm thanh tiến độ CSS và điểm quiz nộp gần nhất
+  
+Scenario: Tích hợp API thật cho Instructor Dashboard (UI-08, FR-18)
+  Given giảng viên truy cập Dashboard lớp học
+  When Frontend gọi API "GET /api/v1/courses/{courseId}/analytics"
+  Then kết xuất bảng danh sách học viên, tiến độ và các chỉ số (Average Score, Pass Rate) hoàn toàn bằng HTML Table và CSS thuần
 ```
 
 #### [QA-PROGRESS-01] Kiểm thử tự động công thức tính % tiến độ và Dashboard (BR-05)
