@@ -3,9 +3,20 @@ import { useParams, useNavigate } from "react-router-dom"
 import { useAuthStore } from "@/store/authStore"
 import { api } from "@/lib/api"
 import axios from "axios"
-import { PlayCircle, HelpCircle, CheckCircle2, ChevronDown, GraduationCap, Lock, Loader2, AlertCircle } from "lucide-react"
+import { 
+  PlayCircle, 
+  HelpCircle, 
+  CheckCircle2, 
+  ChevronDown, 
+  GraduationCap, 
+  Lock, 
+  Loader2, 
+  AlertCircle 
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { VideoPlayer } from "@/components/VideoPlayer"
+import { QuizPlayer } from "@/components/quiz/QuizPlayer"
+import type { CourseProgressSummary } from "@/types/quiz"
 
 interface VideoAsset {
   storageUrl?: string
@@ -23,6 +34,9 @@ interface Lesson {
   title: string
   type: string
   duration?: string
+  required?: boolean
+  quizId?: string | null
+  quizStatus?: 'draft' | 'published' | null
   videoStatus?: 'processing' | 'ready' | 'failed' | 'none'
   videoAsset?: VideoAsset | null
   progress?: Progress | null
@@ -40,7 +54,8 @@ interface Course {
   description: string
   instructorId: string
   image?: string
-  isEnrolled?: boolean // Yêu cầu BE bổ sung field này
+  isEnrolled?: boolean
+  courseProgress?: CourseProgressSummary | null
   modules: Module[]
 }
 
@@ -60,23 +75,27 @@ export function CourseDetail() {
   // Ref lưu id khóa học hiện tại để tránh race condition khi chuyển trang
   const currentCourseIdRef = useRef(id)
 
+  const fetchCourseData = useCallback((courseId: string, signal?: AbortSignal) => {
+    return api.get(`/courses/${courseId}`, { signal })
+      .then(res => {
+        if (currentCourseIdRef.current === courseId) {
+          setCourse(res.data)
+        }
+      })
+  }, [])
+
   useEffect(() => {
     currentCourseIdRef.current = id
     let isCurrent = true
     const controller = new AbortController()
 
     setCourse(null)
-    setIsEnrolling(false)
     setActiveLessonId(null)
     setErrorMessage(null)
     setIsLoading(true)
+    setIsEnrolling(false) // Reset trạng thái Enroll khi đổi course để tránh nút B bị disabled do response cũ của A
 
-    api.get(`/courses/${id}`, { signal: controller.signal })
-      .then(res => {
-        if (isCurrent) {
-          setCourse(res.data)
-        }
-      })
+    fetchCourseData(id || '', controller.signal)
       .catch((error: any) => {
         if (axios.isCancel(error) || error.name === 'CanceledError') {
           return // Bỏ qua nếu request bị hủy do đổi khóa học
@@ -97,7 +116,7 @@ export function CourseDetail() {
       isCurrent = false
       controller.abort()
     }
-  }, [id])
+  }, [id, fetchCourseData])
 
   // Xác định quyền xem nội dung và theo dõi tiến độ
   const isOwner = user?.role === 'instructor' && user?.id === course?.instructorId
@@ -131,6 +150,13 @@ export function CourseDetail() {
       return { ...prev, modules: updatedModules }
     })
   }, [])
+
+  // Callback khi Quiz được nộp/hoàn thành -> refresh lại Course Data để lấy courseProgress mới nhất
+  const handleQuizCompleted = useCallback(() => {
+    if (id) {
+      fetchCourseData(id).catch(console.error)
+    }
+  }, [id, fetchCourseData])
 
   // Khi đổi bài học, activeLessonId thay đổi.
   const activeLesson = course?.modules.flatMap(m => m.lessons).find(l => l.id === activeLessonId) || null
@@ -170,7 +196,7 @@ export function CourseDetail() {
     }
   }
 
-  // Render khu vực Hero
+  // Render khu vực Hero / Player
   const renderHeroSection = () => {
     if (!course) return null
 
@@ -180,11 +206,12 @@ export function CourseDetail() {
           <div className="w-full bg-slate-900 aspect-video flex flex-col items-center justify-center text-white p-6 text-center">
             <Lock className="h-16 w-16 text-slate-400 mb-4" />
             <h2 className="text-2xl font-bold mb-2">Cần Enroll để xem nội dung</h2>
-            <p className="text-slate-400 mb-6">Bạn phải đăng ký khóa học này để có thể xem bài giảng "{activeLesson.title}".</p>
+            <p className="text-slate-400 mb-6">Bạn phải đăng ký khóa học này để có thể xem bài học "{activeLesson.title}".</p>
           </div>
         )
       }
       
+      // 1. Trường hợp bài học là VIDEO
       if (activeLesson.type === 'video') {
         const vStatus = activeLesson.videoStatus
         const asset = activeLesson.videoAsset
@@ -221,7 +248,6 @@ export function CourseDetail() {
           )
         }
 
-        // Trường hợp không có videoAsset và videoStatus !== processing/failed
         return (
           <div className="w-full bg-slate-900 aspect-video flex flex-col items-center justify-center text-white text-center p-6">
             <AlertCircle className="h-12 w-12 text-slate-400 mb-4" />
@@ -230,10 +256,36 @@ export function CourseDetail() {
         )
       }
 
+      // 2. Trường hợp bài học là QUIZ
+      if (activeLesson.type === 'quiz') {
+        if (!activeLesson.quizId) {
+          return (
+            <div className="w-full bg-slate-900 aspect-video flex flex-col items-center justify-center text-white text-center p-6">
+              <HelpCircle className="h-12 w-12 text-blue-400 mb-4" />
+              <p className="text-lg font-semibold mb-2">{activeLesson.title}</p>
+              <p className="text-slate-400">Bài kiểm tra này chưa được khởi tạo đề thi.</p>
+            </div>
+          )
+        }
+
+        return (
+          <div className="w-full bg-slate-50 p-4 sm:p-6">
+            <QuizPlayer 
+              key={activeLesson.id}
+              quizId={activeLesson.quizId}
+              lessonTitle={activeLesson.title}
+              canTrackProgress={canTrackProgress}
+              onQuizCompleted={handleQuizCompleted}
+            />
+          </div>
+        )
+      }
+
+      // 3. Loại bài học khác
       return (
         <div className="w-full bg-slate-900 aspect-video flex flex-col items-center justify-center text-white p-6 text-center">
           <HelpCircle className="h-12 w-12 text-orange-500 mb-4" />
-          <p>Nội dung Quiz hoặc tài liệu hiện chưa được hỗ trợ trong phiên bản này.</p>
+          <p>Tài liệu hoặc định dạng bài học hiện chưa được hỗ trợ.</p>
         </div>
       )
     }
@@ -265,6 +317,35 @@ export function CourseDetail() {
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-5xl">
+      
+      {/* TIẾN ĐỘ TOÀN KHÓA HỌC (FR-16, D3) */}
+      {course.courseProgress && canViewContent && (
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 mb-8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+            <div className="flex items-center gap-3">
+              <span className="font-extrabold text-gray-900 text-base">Tiến độ khóa học:</span>
+              <span className="text-base font-bold text-blue-600">{course.courseProgress.percent}%</span>
+              {course.courseProgress.completed && (
+                <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800">
+                  <CheckCircle2 className="w-4 h-4 mr-1 text-green-600" /> ĐÃ HOÀN THÀNH
+                </span>
+              )}
+            </div>
+            <div className="text-xs text-gray-500 font-medium">
+              Đã hoàn thành {course.courseProgress.completedLessons} / {course.courseProgress.requiredLessons} bài học bắt buộc
+            </div>
+          </div>
+
+          {/* Thanh progress bar thuần CSS */}
+          <div className="w-full bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-200">
+            <div 
+              className={`h-full transition-all duration-500 ${course.courseProgress.completed ? 'bg-green-500' : 'bg-blue-600'}`}
+              style={{ width: `${Math.min(100, Math.max(0, course.courseProgress.percent))}%` }}
+            />
+          </div>
+        </div>
+      )}
+
       {/* 1. HERO SECTION / PLAYER */}
       <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 mb-8">
         {renderHeroSection()}
@@ -339,16 +420,26 @@ export function CourseDetail() {
                       {item.type === 'video' ? (
                         <PlayCircle className={`h-6 w-6 flex-shrink-0 ${activeLessonId === item.id ? 'text-blue-600' : 'text-blue-500'}`} />
                       ) : (
-                        <HelpCircle className="h-6 w-6 text-orange-500 flex-shrink-0" />
+                        <HelpCircle className={`h-6 w-6 flex-shrink-0 ${activeLessonId === item.id ? 'text-purple-600' : 'text-purple-500'}`} />
                       )}
                       
                       <div className="flex flex-col w-full">
-                        <span className={`font-medium ${activeLessonId === item.id ? 'text-blue-800' : 'text-gray-700'}`}>
-                          {item.title} {item.duration && <span className="text-gray-500 font-normal">({item.duration})</span>}
-                        </span>
+                        <div className="flex items-center justify-between">
+                          <span className={`font-medium ${activeLessonId === item.id ? 'text-blue-800' : 'text-gray-700'}`}>
+                            {item.title} {item.duration && <span className="text-gray-500 font-normal">({item.duration})</span>}
+                          </span>
+                          {item.type === 'quiz' && item.quizStatus === 'draft' && (
+                            <span className="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-medium">
+                              Bản nháp
+                            </span>
+                          )}
+                        </div>
+
                         {canViewContent && item.progress && (
                           <div className="flex justify-between items-center mt-1 w-full">
-                            <span className="text-xs text-slate-500">Đã xem: {item.progress.percent}%</span>
+                            <span className="text-xs text-slate-500">
+                              {item.type === 'video' ? `Đã xem: ${item.progress.percent}%` : `Tiến độ: ${item.progress.percent}%`}
+                            </span>
                             {item.progress.completed && (
                               <CheckCircle2 className="h-5 w-5 text-green-500" />
                             )}

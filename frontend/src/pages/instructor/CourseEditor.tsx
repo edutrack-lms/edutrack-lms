@@ -1,19 +1,22 @@
 import { useState } from "react"
-import { ChevronDown, ChevronRight, FileText, Plus } from "lucide-react"
+import { ChevronDown, ChevronRight, FileText, Plus, HelpCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { QuizEditor } from "@/components/quiz/QuizEditor"
+import type { QuizDefinition } from "@/types/quiz"
 
-// Kiểu dữ liệu giả lập cho cấu trúc (Đã map theo Migration/Contract Sprint 3)
 type Lesson = { 
-  id: string; 
-  title: string; 
-  type: "video" | "quiz"; 
-  contentUrl?: string;  // Map từ videoUrl cũ để khớp API
-  content?: string;     // Map từ description cũ để khớp API
-  orderIndex?: number;  // Ánh xạ xuống DB order_index
-  required?: boolean;
+  id: string
+  title: string
+  type: "video" | "quiz"
+  quizId?: string | null
+  contentUrl?: string
+  content?: string
+  orderIndex?: number
+  required?: boolean
 }
+
 type Module = { id: string; title: string; orderIndex?: number; lessons: Lesson[] }
 
 const INITIAL_DATA: Module[] = [
@@ -23,7 +26,7 @@ const INITIAL_DATA: Module[] = [
     orderIndex: 1,
     lessons: [
       { id: "l1", title: "Lesson 1: Intro", type: "video", content: "", contentUrl: "intro.mp4", orderIndex: 1 },
-      { id: "q1", title: "Quiz 1 (Quiz)", type: "quiz", orderIndex: 2 }
+      { id: "q1", title: "Quiz 1: Kiến thức nền tảng", type: "quiz", orderIndex: 2 }
     ]
   },
   {
@@ -52,16 +55,21 @@ export function CourseEditor() {
   const activeLesson = getActiveLesson()
 
   // Xử lý thay đổi dữ liệu trong form
-  const handleLessonUpdate = (field: keyof Lesson, value: string) => {
+  const handleLessonUpdate = (field: keyof Lesson, value: any) => {
     setModules(prev => prev.map(m => ({
       ...m,
       lessons: m.lessons.map(l => l.id === activeLessonId ? { ...l, [field]: value } : l)
     })))
   }
 
-  // TODO: Mock Interaction - Các hàm này sẽ gọi API thật sau này
-  // Frontend không tự quyết định ownership hoặc quyền publish. 
-  // Instructor chỉ được thao tác trên course mình sở hữu; Backend enforce theo BR-07/BR-08.
+  // Khi Quiz được tạo hoặc cập nhật từ QuizEditor
+  const handleQuizUpdated = (quiz: QuizDefinition) => {
+    setModules(prev => prev.map(m => ({
+      ...m,
+      lessons: m.lessons.map(l => l.id === activeLessonId ? { ...l, quizId: quiz.id } : l)
+    })))
+  }
+
   const handleSaveDraft = () => {
     console.log("Mock: Gọi API PATCH /api/v1/courses/:id")
   }
@@ -90,7 +98,7 @@ export function CourseEditor() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
-        {/* L CỘT TRÁI: COURSE STRUCTURE */}
+        {/* CỘT TRÁI: COURSE STRUCTURE */}
         <div className="lg:col-span-5 bg-white border border-slate-200 rounded-md shadow-sm h-fit">
           <div className="p-4 border-b border-slate-200 bg-slate-50 rounded-t-md">
             <h2 className="text-lg font-bold text-[#1a2b4b]">COURSE STRUCTURE</h2>
@@ -125,14 +133,18 @@ export function CourseEditor() {
                             : "hover:bg-slate-50 border border-transparent"
                         }`}
                       >
-                        <FileText className={`h-5 w-5 ${activeLessonId === lesson.id ? 'text-blue-600' : 'text-slate-500'}`} />
+                        {lesson.type === 'video' ? (
+                          <FileText className={`h-5 w-5 ${activeLessonId === lesson.id ? 'text-blue-600' : 'text-slate-500'}`} />
+                        ) : (
+                          <HelpCircle className={`h-5 w-5 ${activeLessonId === lesson.id ? 'text-purple-600' : 'text-purple-500'}`} />
+                        )}
                         <span className={`text-sm ${activeLessonId === lesson.id ? 'font-medium text-blue-900' : 'text-slate-700'}`}>
-                          {lesson.title}
+                          {lesson.title} {lesson.type === 'quiz' && "(Quiz)"}
                         </span>
                       </div>
                     ))}
                     
-                    {/* Add Lesson Button (Mock) */}
+                    {/* Add Lesson Button */}
                     <button className="flex items-center justify-center gap-2 w-full mt-2 py-2 border border-blue-200 bg-slate-50/50 hover:bg-slate-50 rounded text-sm text-slate-700 font-medium">
                       <Plus className="h-4 w-4 text-blue-600" /> Add Lesson/Quiz
                     </button>
@@ -141,7 +153,7 @@ export function CourseEditor() {
               </div>
             ))}
             
-            {/* Add Module Button (Mock) */}
+            {/* Add Module Button */}
             <div className="pt-2 border-t border-slate-100">
               <button className="flex items-center justify-center gap-2 w-full py-2 border border-blue-200 bg-slate-50/50 hover:bg-slate-50 rounded text-sm text-[#1a2b4b] font-bold">
                 <Plus className="h-4 w-4 text-blue-600" /> Add Module
@@ -150,7 +162,7 @@ export function CourseEditor() {
           </div>
         </div>
 
-        {/* 3. CỘT PHẢI: CONTENT EDITOR */}
+        {/* CỘT PHẢI: CONTENT EDITOR */}
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-md shadow-sm h-fit">
           <div className="p-4 border-b border-slate-200 bg-slate-50 rounded-t-md">
             <h2 className="text-lg font-bold text-[#1a2b4b]">CONTENT EDITOR</h2>
@@ -199,31 +211,44 @@ export function CourseEditor() {
                   </div>
                 </div>
 
-                {/* Upload Video (Maps to contentUrl) */}
+                {/* Phần dành cho VIDEO */}
                 {activeLesson.type === 'video' && (
-                  <div className="grid grid-cols-4 items-center gap-4">
-                    <Label className="text-right font-bold text-slate-900">Upload Video:</Label>
-                    <div className="col-span-3 flex items-center gap-0 border border-slate-300 rounded-md overflow-hidden">
-                      <button className="bg-slate-100 hover:bg-slate-200 border-r border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 whitespace-nowrap">
-                        Choose File...
-                      </button>
-                      <div className="px-3 py-2 text-sm text-slate-600 flex-1 truncate bg-white">
-                        {activeLesson.contentUrl || "No file chosen"}
+                  <>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label className="text-right font-bold text-slate-900">Upload Video:</Label>
+                      <div className="col-span-3 flex items-center gap-0 border border-slate-300 rounded-md overflow-hidden">
+                        <button className="bg-slate-100 hover:bg-slate-200 border-r border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 whitespace-nowrap">
+                          Choose File...
+                        </button>
+                        <div className="px-3 py-2 text-sm text-slate-600 flex-1 truncate bg-white">
+                          {activeLesson.contentUrl || "No file chosen"}
+                        </div>
                       </div>
                     </div>
-                  </div>
+
+                    <div className="space-y-3">
+                      <Label className="font-bold text-slate-900 block">Content (Description):</Label>
+                      <textarea 
+                        className="w-full h-40 p-3 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-slate-700"
+                        placeholder="Nhập text mô tả bài học..."
+                        value={activeLesson.content || ""}
+                        onChange={(e) => handleLessonUpdate("content", e.target.value)}
+                      />
+                    </div>
+                  </>
                 )}
 
-                {/* Content (Maps from old Description field) */}
-                <div className="space-y-3">
-                  <Label className="font-bold text-slate-900 block">Content (Description):</Label>
-                  <textarea 
-                    className="w-full h-40 p-3 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-slate-700"
-                    placeholder="Nhập text mô tả bài học..."
-                    value={activeLesson.content || ""}
-                    onChange={(e) => handleLessonUpdate("content", e.target.value)}
-                  />
-                </div>
+                {/* Phần dành cho QUIZ: Render QuizEditor component */}
+                {activeLesson.type === 'quiz' && (
+                  <div className="pt-4 border-t border-slate-200">
+                    <QuizEditor 
+                      key={activeLesson.id}
+                      lessonId={activeLesson.id}
+                      existingQuizId={activeLesson.quizId}
+                      onQuizUpdated={handleQuizUpdated}
+                    />
+                  </div>
+                )}
 
               </div>
             ) : (

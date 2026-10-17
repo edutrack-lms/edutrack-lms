@@ -11,6 +11,8 @@ import { AuthInitializer } from '@/components/AuthInitializer'
 import { CourseCatalog } from '@/pages/courses/CourseCatalog'
 import { CourseDetail } from '@/pages/courses/CourseDetail'
 import { CourseEditor } from '@/pages/instructor/CourseEditor'
+import { StudentDashboard } from '@/pages/student/StudentDashboard'
+import { InstructorDashboard } from '@/pages/instructor/InstructorDashboard'
 
 const queryClient = new QueryClient()
 
@@ -34,14 +36,14 @@ function App() {
             {/* Protected Student Routes */}
             <Route element={<ProtectedRoute allowedRoles={['student']} />}>
               <Route path="/student" element={<StudentLayout />}>
-                <Route path="dashboard" element={<div>Trang Dashboard của Sinh Viên</div>} />
+                <Route path="dashboard" element={<StudentDashboard />} />
               </Route>
             </Route>
 
             {/* Protected Instructor Routes */}
             <Route element={<ProtectedRoute allowedRoles={['instructor']} />}>
               <Route path="/instructor" element={<InstructorLayout />}>
-                <Route path="dashboard" element={<div>Trang Dashboard của Giảng Viên</div>} />
+                <Route path="dashboard" element={<InstructorDashboard />} />
                 <Route path="courses" element={<div className="p-8 text-center text-gray-500 text-xl font-medium mt-10">Danh sách khóa học (Đang phát triển ở Sprint sau)</div>} />
                 <Route path="courses/:id/edit" element={<CourseEditor />} />
               </Route>
@@ -50,7 +52,7 @@ function App() {
             {/* Protected Admin Routes */}
             <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
               <Route path="/admin" element={<AdminLayout />}>
-                <Route path="dashboard" element={<div>Trang Dashboard của Admin</div>} />
+                <Route path="dashboard" element={<InstructorDashboard />} />
               </Route>
             </Route>
             
