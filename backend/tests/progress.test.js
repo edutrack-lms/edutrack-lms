@@ -43,6 +43,7 @@ function fixture(options = {}) {
     calls.push({ sql, values });
     if (options.failAt && sql.includes(options.failAt)) throw failure;
     if (sql === 'ROLLBACK' && options.rollbackFails) throw new Error('rollback failed');
+    if (sql.includes('SELECT count(*)::int AS total')) return { rows: [{total:1,done:0}] };
     if (sql.includes('FROM lessons l')) return { rows: options.missingLesson ? [] :
       [{ type: options.type || 'video', course_id: courseId, course_status: options.courseStatus || 'published' }] };
     if (sql.includes('FROM enrollments')) return { rows: options.noEnrollment ? [] : [{ status: options.enrollment || 'active' }] };

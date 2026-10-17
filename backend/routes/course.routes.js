@@ -4,6 +4,7 @@ const { createOptionalAuthMiddleware } = require('../middleware/optional-auth.mi
 const { findUserById } = require('../services/user.service');
 const course = require('../services/course.service');
 const lesson = require('../services/lesson.service');
+const { deleteContent } = require('../services/content-history.service');
 
 function createCourseRouter({ db, tokenService }) {
   const router = express.Router();
@@ -85,7 +86,7 @@ function createCourseRouter({ db, tokenService }) {
       const row = await course.findCourse(db, req.params.courseId);
       if (!row) throw course.serviceError('NOT_FOUND', 'Không tìm thấy khóa học.', 404);
       if (ownerOrAdmin(row, req, next)) return;
-      await db.query('DELETE FROM courses WHERE id = $1', [req.params.courseId]);
+      await deleteContent(db, 'course', req.params.courseId, req.auth.user);
       res.status(204).send();
     } catch (error) { next(error); }
   });
@@ -145,7 +146,7 @@ function moduleDelete(db) {
       const result = await db.query(`SELECT m.id, c.instructor_id FROM modules m JOIN courses c ON c.id = m.course_id WHERE m.id = $1`, [req.params.moduleId]);
       const row = result.rows[0]; if (!row) throw course.serviceError('NOT_FOUND', 'Không tìm thấy module.', 404);
       if (req.auth.user.role !== 'admin' && req.auth.user.id !== row.instructor_id) throw course.serviceError('FORBIDDEN', 'Bạn không có quyền với tài nguyên này.', 403);
-      await db.query('DELETE FROM modules WHERE id = $1', [req.params.moduleId]); res.status(204).send();
+      await deleteContent(db, 'module', req.params.moduleId, req.auth.user); res.status(204).send();
     } catch (error) { next(error); }
   };
 }
@@ -172,7 +173,7 @@ function lessonDelete(db) {
       const result = await db.query(`SELECT l.id, c.instructor_id FROM lessons l JOIN modules m ON m.id = l.module_id JOIN courses c ON c.id = m.course_id WHERE l.id = $1`, [req.params.lessonId]);
       const row = result.rows[0]; if (!row) throw course.serviceError('NOT_FOUND', 'Không tìm thấy lesson.', 404);
       if (req.auth.user.role !== 'admin' && req.auth.user.id !== row.instructor_id) throw course.serviceError('FORBIDDEN', 'Bạn không có quyền với tài nguyên này.', 403);
-      await db.query('DELETE FROM lessons WHERE id = $1', [req.params.lessonId]); res.status(204).send();
+      await deleteContent(db, 'lesson', req.params.lessonId, req.auth.user); res.status(204).send();
     } catch (error) { next(error); }
   };
 }

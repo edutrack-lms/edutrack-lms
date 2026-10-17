@@ -179,14 +179,15 @@ async function findCourseWithContent(db, courseId, includeContent, progressStude
       }
     }
   }
-  if (includeContent && progressStudentId && videoLessons.length) {
+  const allLessons = moduleItems.flatMap(module => module.lessons);
+  if (includeContent && progressStudentId && allLessons.length) {
     const progress = await db.query(
       `SELECT lesson_id, percent, completed, last_position
        FROM lesson_progress WHERE student_id = $1 AND lesson_id = ANY($2::uuid[])`,
-      [progressStudentId, videoLessons.map((lesson) => lesson.id)]
+      [progressStudentId, allLessons.map((lesson) => lesson.id)]
     );
     const byLesson = new Map(progress.rows.map((row) => [row.lesson_id, row]));
-    for (const lesson of videoLessons) {
+    for (const lesson of allLessons) {
       const saved = byLesson.get(lesson.id);
       if (saved) {
         // DECIMAL is returned as a string by pg. Do not recompute completion
@@ -199,7 +200,13 @@ async function findCourseWithContent(db, courseId, includeContent, progressStude
       }
     }
   }
-  return { ...mapCourse(course), modules: moduleItems };
+  const courseProgress = includeContent && progressStudentId ? await require('./course-summary.service').summary(db, courseId, progressStudentId) : null;
+  const quizLessons = allLessons.filter(l => l.type === 'quiz');
+  if (includeContent && quizLessons.length) {
+    const quizzes = (await db.query('SELECT id,lesson_id,status FROM quizzes WHERE lesson_id=ANY($1::uuid[])', [quizLessons.map(l=>l.id)])).rows;
+    for (const l of quizLessons) { const q=quizzes.find(q=>q.lesson_id===l.id); l.quizId=q?.id??null; l.quizStatus=q?.status??null; }
+  }
+  return { ...mapCourse(course), modules: moduleItems, courseProgress };
 }
 
 async function isCourseEnrolled(db, courseId, studentId) {

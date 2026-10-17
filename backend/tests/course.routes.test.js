@@ -198,6 +198,7 @@ function contentAccessSetup({ role, userId, enrolled = false } = {}) {
   };
   const db = {
     async query(sql) {
+      if (sql.includes('SELECT count(*)::int AS total')) return { rows: [{total:1,done:0}] };
       if (sql.includes('FROM users')) return { rows: [user] };
       if (sql.includes('FROM courses WHERE id')) {
         return {

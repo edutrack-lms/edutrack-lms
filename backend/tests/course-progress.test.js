@@ -19,6 +19,8 @@ function fixture({ rows = [saved], items = lessons, moduleRows = modules, missin
     if (sql.includes('FROM courses WHERE')) return { rows: missing ? [] : [{ id: courseId, status: 'published' }] };
     if (sql.includes('FROM modules WHERE')) return { rows: moduleRows };
     if (sql.includes('FROM lessons WHERE')) return { rows: items.filter((row) => row.module_id === values[0]) };
+    if (sql.includes('SELECT count(*)::int AS total')) return { rows: [{total:items.length,done:0}] };
+    if (sql.includes('FROM quizzes')) return { rows: [] };
     if (sql.includes('FROM video_assets')) return { rows: [] };
     if (sql.includes('FROM lesson_progress')) {
       if (failure) throw failure;
@@ -46,13 +48,13 @@ test('rounded 90 percent with completed=false is returned without recalculation'
   assert.deepEqual(result.modules[0].lessons[0].progress, { percent: 90, completed: false, lastPosition: 89999 });
 });
 
-test('one batch query binds authenticated student and only current-course video lesson IDs', async () => {
+test('one batch query binds authenticated student and only current-course lesson IDs (video and quiz)', async () => {
   const { db, progressCalls } = fixture({ rows: [saved, {
     lesson_id: lessons[2].id, percent: '12.50', completed: false, last_position: 75
   }] });
   const result = await findCourseWithContent(db, courseId, true, studentId);
   assert.equal(progressCalls().length, 1);
-  assert.deepEqual(progressCalls()[0].values, [studentId, [lessons[0].id, lessons[2].id]]);
+  assert.deepEqual(progressCalls()[0].values, [studentId, lessons.map(l=>l.id)]);
   assert.match(progressCalls()[0].sql, /student_id = \$1 AND lesson_id = ANY\(\$2::uuid\[\]\)/);
   assert.deepEqual(result.modules.map((m) => m.id), modules.map((m) => m.id));
   assert.deepEqual(result.modules[0].lessons.map((l) => l.id), [lessons[0].id, lessons[1].id]);
@@ -77,8 +79,8 @@ test('missing history stays null while an explicitly saved zero stays an object'
   }
 });
 
-test('missing course, empty modules/lessons and quiz-only course need no progress query', async () => {
-  for (const options of [{ missing: true }, { moduleRows: [] }, { items: [] }, { items: [lessons[1]] }]) {
+test('missing course and empty modules/lessons need no lesson progress query', async () => {
+  for (const options of [{ missing: true }, { moduleRows: [] }, { items: [] }]) {
     const { db, progressCalls } = fixture(options);
     const result = await findCourseWithContent(db, courseId, true, studentId);
     if (options.missing) assert.equal(result, null);

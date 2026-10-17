@@ -133,14 +133,14 @@ test('Course Detail resume with PostgreSQL, JWT and Progress API', { skip: !conn
         assert.equal(result.body.isEnrolled, true, role);
         assert.deepEqual(item(result).progress, { percent: 92, completed: true, lastPosition: role === 'active' ? 60 : 30 });
         assert.equal(item(result, 'fresh').progress, null);
-        assert.equal(item(result, 'quiz').progress, null);
+        assert.deepEqual(item(result, 'quiz').progress, role === 'active' ? {percent:50,completed:false,lastPosition:300} : null);
         assert.equal(reads(result).length, 1);
         assert.deepEqual(reads(result)[0].values, [users[role].id,
-          Object.entries(lessons).filter(([key]) => key !== 'quiz').map(([, id]) => id)]);
+          Object.values(lessons)]);
         assert.equal(JSON.stringify(result.body).includes(foreignLesson.id), false);
         assert.deepEqual(result.body.modules.map((m) => m.id), modules.map((m) => m.id));
         assert.deepEqual(result.body.modules[2].lessons, []);
-        assert.equal(result.body.progress, undefined, 'no course percent/dashboard scope');
+        assert.ok(result.body.courseProgress, 'Sprint 5 includes required lesson summary');
       }
     });
     await t.test('progress history remains readable without exposing unready/missing video URLs', async () => {

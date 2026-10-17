@@ -288,10 +288,10 @@ test('Progress API with real PostgreSQL, JWT, concurrency and logs', { skip: !co
       assert.equal((await readProgress(otherId)).completed, true);
       assert.equal((await request('student', otherId, { watchedSeconds: 601 }, failingServer)).status, 400);
     });
-    await t.test('no watch_sessions/course completion or GET-progress endpoint is added', async () => {
+    await t.test('course completion is updated while watch_sessions and GET-progress remain absent', async () => {
       assert.equal((await db.query('SELECT COUNT(*)::int AS n FROM watch_sessions')).rows[0].n, 0);
       assert.equal((await db.query('SELECT status FROM enrollments WHERE student_id=$1 AND course_id=$2',
-        [users.student.id, course.id])).rows[0].status, 'active');
+        [users.student.id, course.id])).rows[0].status, 'completed');
       const response = await fetch(`http://127.0.0.1:${server.address().port}/api/v1/lessons/${lessonId}/progress`,
         { headers: { authorization: `Bearer ${tokens.student}` } });
       assert.equal(response.status, 404);

@@ -8,6 +8,8 @@ const { createAuthRouter } = require('./routes/auth.routes');
 const { createCourseRouter } = require('./routes/course.routes');
 const { createProgressRouter } = require('./routes/progress.routes');
 
+const { createQuizRouter } = require('./routes/quiz.routes');
+
 const port = process.env.PORT || 3000;
 
 function createApp({ db = pool, tokenService, progressLogger } = {}) {
@@ -27,6 +29,8 @@ function createApp({ db = pool, tokenService, progressLogger } = {}) {
   app.use('/api/v1/auth', createAuthRouter({ db, tokenService }));
   app.use('/api/v1/courses', createCourseRouter({ db, tokenService }));
   app.use('/api/v1/lessons', createProgressRouter({ db, tokenService, logger: progressLogger }));
+
+  app.use('/api/v1', createQuizRouter({ db, tokenService }));
 
   app.get('/health', async (req, res) => {
     try {
