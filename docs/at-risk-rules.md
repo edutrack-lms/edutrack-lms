@@ -33,23 +33,34 @@ Hệ thống đánh giá hành vi sinh viên trên từng khóa học cụ thể
 
 ### 2.1 Tiêu chí 1: Mức độ tương tác Video (Video Inactivity Indicator)
 - **Định nghĩa:** Khoảng thời gian từ lần tương tác học tập gần nhất đến thời điểm hiện tại.
-- **Nguồn dữ liệu:** Trường `updated_at` mới nhất trong bảng `lesson_progress` (hoặc `started_at` trong `watch_sessions`) của cặp `(student_id, course_id)`.
+- **Nguồn dữ liệu:** Trường `updated_at` mới nhất trong bảng `lesson_progress` (hoặc `enrolled_at` nếu chưa từng học bài nào).
 - **Điều kiện vi phạm ($C_1$):**
-  $$\Delta t = \text{CURRENT\_TIMESTAMP} - \text{last\_activity\_at} > 7 \text{ ngày}$$
-  *(Sinh viên không mở bất kỳ video bài học nào trong hơn 7 ngày liên tục).*
+  $$\text{last\_activity\_at} < (\text{CURRENT\_TIMESTAMP} - \text{INTERVAL '7 days'})$$
+  *(Sinh viên không có hoạt động học tập nào trong hơn 7 ngày thực tế).*
+- **Ví dụ kiểm chứng biên thời gian:**
+  - $\Delta t = 7 \text{ ngày } 0 \text{ giờ } 0 \text{ giây} \implies$ Không vi phạm $C_1$.
+  - $\Delta t = 7 \text{ ngày } 0 \text{ giờ } 1 \text{ giây} \implies$ **Vi phạm $C_1$** (so sánh trực tiếp timestamp, không làm tròn xuống ngày).
 
 ### 2.2 Tiêu chí 2: Năng lực tiếp thu kiến thức (Quiz Performance Indicator)
-- **Định nghĩa:** Điểm số trung bình cộng của tất cả các bài Quiz sinh viên đã nộp trong khóa học đó (chỉ tính các lượt nộp hợp lệ trạng thái `SUBMITTED`).
-- **Nguồn dữ liệu:** Bảng `submissions` liên kết với các `quizzes` thuộc khóa học.
+- **Định nghĩa:** Điểm số trung bình cộng dựa trên **Điểm số cao nhất (Best Score)** của từng bài Quiz mà sinh viên đã nộp trong khóa học (đồng bộ với quy tắc tính toán Analytics PR #109).
+- **Nguồn dữ liệu:** Bảng `submissions` trạng thái `submitted`, lấy `MAX(score)` theo từng `(student_id, quiz_id)`.
 - **Công thức:**
-  $$\overline{Score} = \frac{\sum \text{score các bài nộp}}{\text{Tổng số bài đã nộp}} \quad (\text{Quy đổi thang 100})$$
+  $$\overline{Score}_{raw} = \frac{\sum \text{best\_score các bài quiz đã nộp}}{\text{Tổng số bài quiz đã nộp}}$$
 - **Điều kiện vi phạm ($C_2$):**
-  $$\overline{Score} < 50.0 \text{ điểm}$$
-  *(Điểm kiểm tra trung bình dưới mức trung bình chuẩn).*
+  $$\overline{Score}_{raw} < 50.0 \text{ điểm}$$
+  *(Xét trên giá trị thực tế trước khi làm tròn, chỉ làm tròn 2 chữ số thập phân khi hiển thị).*
+- **Ví dụ kiểm chứng biên điểm số:**
+  - Sinh viên làm Quiz 1 được 0đ, làm lại lần 2 được 80đ $\implies$ Điểm tính toán là $80.0 \ge 50.0 \implies$ Không vi phạm $C_2$.
+  - Điểm trung bình thực tế $\overline{Score}_{raw} = 49.995$ (hiển thị làm tròn là $50.00$) nhưng $49.995 < 50.0 \implies$ **Vi phạm $C_2$**.
+  - Điểm trung bình thực tế $\overline{Score}_{raw} = 50.000 \implies$ Không vi phạm $C_2$.
 
 ---
 
 ## 3. MA TRẬN PHÂN LOẠI NGUY CƠ (RISK CLASSIFICATION MATRIX)
+
+> **Ghi chú về phạm vi & Đề xuất nghiệp vụ (PO/BA Proposal):**
+> - **Quy tắc cốt lõi (Core AC #38):** Phân loại `HIGH_RISK` khi đồng thời thỏa mãn không học > 7 ngày và điểm quiz < 50%.
+> - **Đề xuất mở rộng (Business Proposal - M5):** Bổ sung phân tầng `MODERATE_RISK`, `ON_TRACK` và cơ chế ân hạn 7 ngày đầu cho học viên mới nhằm tăng độ mịn cho dữ liệu phân tích và tránh báo động giả (False Positive). Đề xuất này làm tài liệu tham khảo cho Sprint 6/7.
 
 | Mức độ cảnh báo (`riskLevel`) | Điều kiện kích hoạt | Mã nhãn UI | Ý nghĩa nghiệp vụ |
 |:---|:---|:---:|:---|
@@ -64,7 +75,8 @@ Hệ thống đánh giá hành vi sinh viên trên từng khóa học cụ thể
 Để tránh gắn nhãn sai (False Positive) làm phiền giảng viên, hệ thống áp dụng các luật loại trừ:
 
 1. **Học viên mới đăng ký (Fresh Enrollment):**
-   - Nếu `enrolled_at` chưa quá 7 ngày $\rightarrow$ Mặc định gán nhãn `ON_TRACK` (chưa đủ thời gian 7 ngày để đánh giá bỏ học).
+   - Sinh viên có `enrolled_at > (CURRENT_TIMESTAMP - INTERVAL '7 days')` được hưởng thời gian ân hạn làm quen khóa học (Grace Period).
+   - **Xử lý trong API:** Vẫn được trả về trong danh sách kết quả nhưng **mặc định xếp loại `ON_TRACK`** (không đánh giá vi phạm $C_1$), kèm lý do trong mảng reasons: `NEW_ENROLLMENT_GRACE_PERIOD`.
 2. **Khóa học chưa có Quiz hoặc Học viên chưa làm bài Quiz nào:**
    - Nếu học viên chưa có bản ghi `submission` nào $\rightarrow$ Không đánh giá tiêu chí $C_2$ là 0 điểm; chỉ theo dõi tiêu chí thời gian $C_1$ (tối đa xếp loại `MODERATE_RISK`, không bao giờ gán `HIGH_RISK` nếu chưa có bài kiểm tra).
 3. **Sinh viên đã hoàn thành khóa học (`status = completed`):**
@@ -92,7 +104,10 @@ Hệ thống đánh giá hành vi sinh viên trên từng khóa học cụ thể
 - **Query Parameters (Hỗ trợ phân trang & lọc):**
   - `page` (integer, optional, default: `1`, min: `1`): Trang hiện tại.
   - `limit` (integer, optional, default: `20`, min: `1`, max: `100`): Số lượng sinh viên trên mỗi trang (đồng bộ chuẩn `openapi-spec.yaml`).
-  - `riskLevel` (string, optional, enum: `[HIGH_RISK, MODERATE_RISK, ALL]`, default: `ALL`): Bộ lọc theo mức độ cảnh báo.
+  - `riskLevel` (string, optional, enum: `[HIGH_RISK, MODERATE_RISK, ALL]`, default: `ALL`):
+    - `HIGH_RISK`: Chỉ lọc sinh viên có nguy cơ cao.
+    - `MODERATE_RISK`: Chỉ lọc sinh viên có nguy cơ trung bình.
+    - `ALL`: Trả về toàn bộ danh sách học viên active (gồm cả `ON_TRACK`), sắp xếp ưu tiên nguy cơ từ cao xuống thấp.
 
 ---
 
@@ -160,13 +175,16 @@ Dữ liệu phản hồi kế thừa cấu trúc phân trang chuẩn của hệ 
 
 ### 6.2 Mô tả chi tiết các trường trong DTO
 1. `riskLevel`: Giá trị phân loại (`HIGH_RISK`, `MODERATE_RISK`, `ON_TRACK`).
-2. `reasons`: Mảng chứa các mã nguyên nhân vi phạm cụ thể:
-   - `NO_VIDEO_ACTIVITY_OVER_7_DAYS`: Quá 7 ngày không xem video bài học nào.
-   - `AVERAGE_QUIZ_SCORE_BELOW_50`: Điểm trung bình các bài kiểm tra < 50.
+2. `reasons`: Mảng chứa mã nguyên nhân vi phạm:
+   - `NO_VIDEO_ACTIVITY_OVER_7_DAYS`: Không có hoạt động học tập quá 7 ngày.
+   - `AVERAGE_QUIZ_SCORE_BELOW_50`: Điểm trung bình (best score) các bài kiểm tra < 50.0.
+   - `NEW_ENROLLMENT_GRACE_PERIOD`: Đang trong thời gian ân hạn 7 ngày đầu kể từ lúc đăng ký.
 3. `metrics`: Các chỉ số chi tiết minh chứng:
-   - `daysInactive`: Số ngày không tương tác tính từ lần xem video gần nhất đến thời điểm gọi API.
-   - `lastActivityAt`: Mốc thời gian tương tác video gần nhất (hoặc `enrolledAt` nếu chưa từng học bài nào).
-   - `averageQuizScore`: Điểm trung bình cộng (thang 100) của các bài thi đã nộp (lấy theo điểm cao nhất của từng cặp quiz để đồng bộ với Analytics PR #109; trả về `null` nếu chưa làm bài nào).
+   - `daysInactive`: Số ngày không học (dạng số nguyên/thập phân để tham khảo hiển thị).
+   - `lastActivityAt`: Mốc thời gian tương tác gần nhất (hoặc `enrolledAt` nếu chưa từng học).
+   - `averageQuizScore`: Điểm trung bình tốt nhất (best score) các quiz đã nộp (làm tròn 2 chữ số thập phân khi hiển thị; trả về `null` nếu chưa nộp quiz nào).
+   - `completedQuizCount`: **Số lượng bài Quiz sinh viên đã ĐẠT** (từng đạt điểm thực $\ge 60\%$, tức bài học quiz có `completed = true`).
+   - `totalQuizCount`: **Tổng số bài Quiz BẮT BUỘC** (`required = true`) hiện có trong khóa học.
    - `courseProgress`: Object tiến độ tổng thể kế thừa từ DTO `CourseProgressSummary` của Sprint 5.
 
 ### 6.3 Phản hồi lỗi chuẩn hóa (Error Responses)
@@ -186,51 +204,69 @@ Tuân thủ 100% quy chuẩn `{ code, message, requestId }`:
 ```sql
 -- Tham số đầu vào: :courseId, :now = CURRENT_TIMESTAMP
 WITH active_learners AS (
-    -- 1. Lọc các sinh viên đang học (loại trừ đã hoàn thành hoặc đã drop)
-    -- Và loại trừ sinh viên mới đăng ký dưới 7 ngày
+    -- 1. Lấy toàn bộ sinh viên đang học (active), không loại trừ người dưới 7 ngày
     SELECT 
         e.student_id,
         u.name AS student_name,
         u.email AS student_email,
-        e.enrolled_at
+        e.enrolled_at,
+        -- Kiểm tra xem có đang trong thời gian ân hạn 7 ngày đầu không
+        (e.enrolled_at > (:now - INTERVAL '7 days')) AS is_fresh_enrollment
     FROM enrollments e
     JOIN users u ON e.student_id = u.id
     WHERE e.course_id = :courseId
       AND e.status = 'active'
-      AND e.enrolled_at <= (:now - INTERVAL '7 days')
 ),
 video_inactivity AS (
-    -- 2. Tính thời điểm hoạt động video gần nhất và số ngày không học
+    -- 2. Tính thời điểm học gần nhất và so sánh chính xác theo interval
     SELECT 
         al.student_id,
         COALESCE(MAX(lp.updated_at), al.enrolled_at) AS last_activity_at,
-        EXTRACT(DAY FROM (:now - COALESCE(MAX(lp.updated_at), al.enrolled_at))) AS days_inactive
+        -- So sánh chính xác theo interval (không dùng EXTRACT(DAY) để tránh làm tròn xuống)
+        (COALESCE(MAX(lp.updated_at), al.enrolled_at) < (:now - INTERVAL '7 days')) AS is_inactive_over_7_days,
+        ROUND(EXTRACT(EPOCH FROM (:now - COALESCE(MAX(lp.updated_at), al.enrolled_at))) / 86400.0, 1) AS days_inactive
     FROM active_learners al
     LEFT JOIN lessons l ON l.module_id IN (SELECT id FROM modules WHERE course_id = :courseId) AND l.type = 'video'
     LEFT JOIN lesson_progress lp ON lp.lesson_id = l.id AND lp.student_id = al.student_id
     GROUP BY al.student_id, al.enrolled_at
 ),
 quiz_performance AS (
-    -- 3. Tính điểm trung bình tốt nhất (best score) của các bài Quiz thuộc khóa học
+    -- 3. Tính điểm trung bình tốt nhất (Best Score) theo từng quiz đã nộp
     SELECT 
         al.student_id,
-        COUNT(DISTINCT q.id) AS total_quizzes_taken,
-        ROUND(AVG(sub.best_score), 2) AS avg_quiz_score
+        COUNT(sub.quiz_id) AS submitted_quiz_count,
+        -- Điểm trung bình thô (chưa làm tròn) dùng để so ngưỡng < 50.0
+        AVG(sub.best_score) AS avg_quiz_score_raw,
+        -- Điểm hiển thị làm tròn 2 chữ số thập phân
+        ROUND(AVG(sub.best_score), 2) AS avg_quiz_score_display
     FROM active_learners al
-    JOIN (
-        -- Lấy điểm cao nhất của từng sinh viên trên từng bài quiz
-        SELECT s.student_id, s.quiz_id, MAX(s.score) AS best_score
+    LEFT JOIN (
+        -- Lấy best score của từng sinh viên trên mỗi quiz thuộc khóa học
+        SELECT s.student_id, qz.id AS quiz_id, MAX(s.score) AS best_score
         FROM submissions s
         JOIN quizzes qz ON s.quiz_id = qz.id
         JOIN lessons ls ON qz.lesson_id = ls.id
         JOIN modules md ON ls.module_id = md.id
         WHERE md.course_id = :courseId AND s.status = 'submitted'
-        GROUP BY s.student_id, s.quiz_id
+        GROUP BY s.student_id, qz.id
     ) sub ON al.student_id = sub.student_id
-    JOIN quizzes q ON sub.quiz_id = q.id
+    GROUP BY al.student_id
+),
+quiz_progress_summary AS (
+    -- 4. Đếm số quiz bắt buộc đã hoàn thành (từng đạt >= 60%)
+    SELECT 
+        al.student_id,
+        COUNT(lp.lesson_id) FILTER (WHERE lp.completed = true) AS completed_quiz_count,
+        (SELECT COUNT(ls.id) 
+         FROM lessons ls 
+         JOIN modules md ON ls.module_id = md.id 
+         WHERE md.course_id = :courseId AND ls.type = 'quiz' AND ls.required = true) AS total_required_quizzes
+    FROM active_learners al
+    LEFT JOIN lessons l ON l.module_id IN (SELECT id FROM modules WHERE course_id = :courseId) AND l.type = 'quiz' AND l.required = true
+    LEFT JOIN lesson_progress lp ON lp.lesson_id = l.id AND lp.student_id = al.student_id
     GROUP BY al.student_id
 )
--- 4. Phân loại mức độ nguy cơ theo Rule-based Heuristics
+-- 5. Đánh giá phân loại nguy cơ và sắp xếp
 SELECT 
     al.student_id,
     al.student_name,
@@ -238,23 +274,27 @@ SELECT
     al.enrolled_at,
     vi.last_activity_at,
     vi.days_inactive,
-    qp.avg_quiz_score,
-    qp.total_quizzes_taken,
+    qp.avg_quiz_score_display AS average_quiz_score,
+    qps.completed_quiz_count,
+    qps.total_required_quizzes,
     CASE 
-        -- HIGH_RISK: Đồng thời không học > 7 ngày VÀ điểm TB < 50 (hoặc có điểm < 50)
-        WHEN vi.days_inactive > 7 AND qp.avg_quiz_score IS NOT NULL AND qp.avg_quiz_score < 50.0 THEN 'HIGH_RISK'
+        -- Học viên mới đăng ký <= 7 ngày: Mặc định ON_TRACK (Ân hạn)
+        WHEN al.is_fresh_enrollment THEN 'ON_TRACK'
+        -- HIGH_RISK: Đồng thời không học > 7 ngày VÀ điểm TB thực < 50.0
+        WHEN vi.is_inactive_over_7_days AND qp.avg_quiz_score_raw IS NOT NULL AND qp.avg_quiz_score_raw < 50.0 THEN 'HIGH_RISK'
         -- MODERATE_RISK: Vi phạm một trong hai điều kiện
-        WHEN vi.days_inactive > 7 OR (qp.avg_quiz_score IS NOT NULL AND qp.avg_quiz_score < 50.0) THEN 'MODERATE_RISK'
+        WHEN vi.is_inactive_over_7_days OR (qp.avg_quiz_score_raw IS NOT NULL AND qp.avg_quiz_score_raw < 50.0) THEN 'MODERATE_RISK'
         -- ON_TRACK: Không vi phạm
         ELSE 'ON_TRACK'
     END AS risk_level
 FROM active_learners al
 JOIN video_inactivity vi ON al.student_id = vi.student_id
 LEFT JOIN quiz_performance qp ON al.student_id = qp.student_id
+LEFT JOIN quiz_progress_summary qps ON al.student_id = qps.student_id
 ORDER BY 
     CASE 
-        WHEN vi.days_inactive > 7 AND qp.avg_quiz_score < 50.0 THEN 1
-        WHEN vi.days_inactive > 7 OR qp.avg_quiz_score < 50.0 THEN 2
+        WHEN vi.is_inactive_over_7_days AND qp.avg_quiz_score_raw < 50.0 AND NOT al.is_fresh_enrollment THEN 1
+        WHEN (vi.is_inactive_over_7_days OR qp.avg_quiz_score_raw < 50.0) AND NOT al.is_fresh_enrollment THEN 2
         ELSE 3
     END ASC,
     vi.days_inactive DESC;
