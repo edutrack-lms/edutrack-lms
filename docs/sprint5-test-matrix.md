@@ -1,0 +1,113 @@
+# Ma trận kiểm thử Quiz Sprint 5 (D1)
+
+- Người phụ trách: Nguyễn Hữu Tài (M4 QA/DevOps)
+- Mốc code: `main` @ `64dbdac` (gồm #109 backend quiz, #110 backlog)
+- Phạm vi: Quiz engine backend (FR-11, FR-12, FR-13, BR-03, BR-05), migration 005, và tiến độ khóa học liên quan.
+- Ngoài phạm vi D1: Browser E2E quiz (D3–D4, chờ selector từ An và PR #114 merge).
+
+## Quy ước
+
+- **Loại test:** API = gọi HTTP; DB = kiểm tra trực tiếp PostgreSQL; E2E = trình duyệt.
+- **Trạng thái:**
+  - `Đã có` = đã có test tự động trong repo.
+  - `Cần viết` = chưa có test, sẽ viết ở D2.
+  - `Chờ xác nhận` = yêu cầu hoặc hành vi chưa chốt, cần hỏi Quân hoặc Linh trước khi viết test.
+- Mọi test phải chạy lại được (không tạo trùng dữ liệu) và có dọn dữ liệu sau khi chạy.
+- Ngưỡng đạt: điểm thô tính theo tổng điểm câu hỏi, đạt khi `điểm thô >= 60`. Ví dụ tổng 20000, 13 câu đúng nhận 11999 (59,995%) thì **không đạt**.
+
+## A. Tạo và xuất bản quiz (Authoring)
+
+| ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| QZ-AUTH-01 | `maxAttempts` phải >= 1 | Giảng viên đăng nhập | Tạo quiz với `maxAttempts: 0` | HTTP 400, không tạo quiz | API | `sprint5.integration.test.js` (dòng ~48) | Đã có |
+| QZ-AUTH-02 | Câu multiple choice có nhiều đáp án đúng, lưu đúng vào `answer_options` | Quiz có câu multiple choice | Tạo và đọc lại quiz | Đáp án đúng được lưu đầy đủ, không mất | API, DB | `quiz-migration.integration.test.js` | Đã có (kiểm tra thêm ở D2) |
+| QZ-AUTH-03 | Sửa quiz khi đã có bài nộp phải bị khóa | Quiz đã có ít nhất 1 submission | Sửa nội dung quiz | HTTP 409, mã lỗi `QUIZ_LOCKED` | API | Có một phần trong `sprint5.integration.test.js` | Cần viết (kiểm tra đủ các trường hợp) |
+| QZ-AUTH-04 | Đổi loại câu hỏi sau khi có bài nộp phải bị chặn | Quiz đã có submission | Đổi single ↔ multiple | HTTP 409 | API | Có một phần | Cần viết |
+
+## B. Làm bài và giới hạn lượt (FR-12, FR-13)
+
+| ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| QZ-ATT-01 | Hết lượt phải bị từ chối | `maxAttempts = 3`, student đã nộp 3 lần | Bắt đầu lần thứ 4 | HTTP 403, tổng lượt = 3 | API | `sprint5.integration.test.js` ("empty submission scores zero, sticky completion and quota") | Đã có |
+| QZ-ATT-02 | `maxAttempts` tính cả lượt đầu | `maxAttempts = 1` | Nộp 1 lần, thử lần 2 | Lần 2 bị từ chối | API | Cần kiểm tra | Cần viết |
+| QZ-ATT-03 | Chỉ có một lượt đang làm cho mỗi student–quiz | Student đang có lượt chưa nộp | Bắt đầu lượt mới | Không tạo lượt thứ hai | API, DB | Cần kiểm tra | Cần viết |
+| QZ-ATT-04 | Bắt đầu đồng thời nhiều lượt không vượt quota | `maxAttempts` gần đầy | Gửi nhiều start cùng lúc | Tổng lượt không vượt `maxAttempts` | API, DB | Cần kiểm tra | Cần viết |
+| QZ-ATT-05 | Xóa quiz cha khi đang start không làm mất lượt đã được chấp nhận | Đang gửi start đồng thời với xóa quiz | Chạy race nhiều vòng | Mỗi vòng chỉ cho (201 + 409) hoặc (404 + 204); không mất lượt đã chấp nhận | API, DB | `sprint5.integration.test.js` ("start racing parent deletion ...") | Đã có |
+
+## C. Chấm điểm (FR-11)
+
+| ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| QZ-SC-01 | Nộp rỗng được 0 điểm | Quiz có câu hỏi | Nộp không chọn gì | Điểm 0, không đạt | API | `sprint5.integration.test.js` | Đã có |
+| QZ-SC-02 | Một đáp án đúng đủ 60 điểm thì đạt | Quiz tổng 100 điểm, 1 đáp án đúng đủ 60 | Nộp đúng câu 1 | `score = 60`, `passed = true`, `percent = 100` (điểm quy về 100 theo tổng câu) | API | `sprint5.integration.test.js` ("60 points passes with percent 100") | Đã có |
+| QZ-SC-03 | Multiple choice chỉ đúng khi chọn đúng toàn bộ tập đáp án | Câu có 2 đáp án đúng | Chọn 1 trong 2 đáp án đúng | Câu đó 0 điểm | API | Cần kiểm tra | Cần viết |
+| QZ-SC-04 | Làm tròn không được làm đạt sai | Tổng 20000, 13 câu đúng cho 11999 | Nộp | `passed = false`, hiển thị 59,995% | API | `quiz-threshold.integration.test.js` | Đã có |
+| QZ-SC-05 | Đúng 60% thì đạt | Tổng 20000, đáp án cho đúng 12000 điểm | Nộp | `passed = true` | API | Cần kiểm tra | Cần viết |
+
+## D. Nộp bài và tính bất biến (FR-12)
+
+| ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| QZ-SUB-01 | Hai bài nộp khác nhau đồng thời, chỉ một được ghi | Cùng một lượt đang làm | Gửi đồng thời đáp án đúng hoàn toàn và đáp án rỗng | Một request 200, một request 409; điểm lưu khớp với request 200 | API, DB | `sprint5.integration.test.js` ("competing different submissions ...") | Đã có |
+| QZ-SUB-02 | Nộp lại đáp án khác sau khi đã nộp phải bị khóa | Lượt đã nộp | Nộp lại đáp án khác | HTTP 409 `SUBMISSION_LOCKED`; `submittedAt`, answers, options, progress, số lượt không đổi | API, DB | `sprint5.integration.test.js` ("sequential changed-answer resubmission ...") | Đã có |
+| QZ-SUB-03 | Lỗi khi ghi progress phải rollback toàn bộ | Có trigger giả lỗi trên `lesson_progress` | Nộp bài | HTTP 500; không lưu answers, score | API, DB | `sprint5.integration.test.js` (trigger trong try/finally) | Đã có |
+| QZ-SUB-04 | Completion đã đạt thì không bị hạ lại | Đã đạt bài trước đó | Nộp lượt sau với điểm thấp hơn | Completion vẫn giữ nguyên | API, DB | `sprint5.integration.test.js` ("... sticky completion ...") | Đã có |
+| QZ-SUB-05 | Migration bị lỗi giữa chừng không để dữ liệu nửa vời | Dữ liệu cũ đã có | Chạy migration lỗi | Rollback, schema và dữ liệu không đổi | DB | `quiz-migration.integration.test.js` | Đã có (kiểm tra thêm ở D2) |
+
+## E. Công khai đáp án (BR-03)
+
+| ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| QZ-REV-01 | Chưa đạt và còn lượt thì không lộ đáp án | Lượt chưa đạt, còn quota | Xem kết quả | `answersRevealed = false`, không có đáp án đúng | API | `sprint5.integration.test.js` | Đã có |
+| QZ-REV-02 | Đạt thì lộ đáp án | Lượt đã đạt | Xem kết quả | `answersRevealed = true` | API | `sprint5.integration.test.js` | Đã có |
+| QZ-REV-03 | Hết lượt mà chưa đạt thì lộ đáp án | Đã dùng hết `maxAttempts`, không đạt | Xem kết quả | `answersRevealed = true` | API | Cần kiểm tra | Cần viết |
+| QZ-REV-04 | FE dùng `passed` từ backend, không tự suy từ điểm | Điểm 60 nhưng `passed` từ backend | Đối chiếu response | Field `passed` là nguồn duy nhất | API (contract) | Cần kiểm tra | Cần viết |
+
+## F. Quyền truy cập và bảo mật (BR-07, SEC-04)
+
+| ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| QZ-SEC-01 | Student A không đọc được lượt của student B | Hai student cùng quiz | A đọc lượt của B | Bị từ chối, không lộ dữ liệu | API | Có một phần (quyền cross-student) | Cần viết đủ các endpoint |
+| QZ-SEC-02 | Student không xem đáp án của quiz chưa đạt | Lượt chưa đạt | Gọi endpoint đáp án trực tiếp | Không trả đáp án | API | Cần kiểm tra | Cần viết |
+| QZ-SEC-03 | HTTP code khi student khác đọc submission | — | — | — | — | — | **Chờ xác nhận** với Quân (401, 403 hay 404?) |
+
+## G. Migration 005 (multiple choice, backfill)
+
+| ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| QZ-MIG-01 | Cài mới (fresh) áp dụng đủ 001→005 | DB trống | Chạy migrations | Thành công, schema đúng | DB | `quiz-migration.integration.test.js` | Đã có |
+| QZ-MIG-02 | Đáp án cũ được backfill sang `answer_options` | DB có dữ liệu cũ (`selected_option_id`) | Chạy 005 | Mapping đúng, đáp án cũ giữ nguyên | DB | `quiz-migration.integration.test.js` | Đã có |
+| QZ-MIG-03 | Chạy lại migration không tạo trùng | Đã chạy 005 | Chạy lại | Không lỗi, dữ liệu không đổi | DB | `quiz-migration.integration.test.js` | Đã có |
+| QZ-MIG-04 | Thiếu một trong năm CHECK phải được khôi phục | Schema partial | Chạy 005 | Mỗi CHECK được kiểm tra độc lập theo tên và bảng | DB | `quiz-migration.integration.test.js` | Đã có |
+| QZ-MIG-05 | Chỉ phân loại multiple choice cho lịch sử đã chọn | Dữ liệu cũ có đáp án chưa chọn | Chạy 005 | Không backfill đáp án chưa chọn | DB | `quiz-migration.integration.test.js` | Đã có |
+
+## H. Tiến độ khóa học (BR-05, FR-10)
+
+| ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| QZ-PRG-01 | Đạt quiz bắt buộc thì bài học hoàn thành | Bài học là quiz, bắt buộc | Nộp đạt | Lesson completed, percent = 100 | API, DB | `sprint5.integration.test.js` | Đã có |
+| QZ-PRG-02 | Tiến độ khóa học theo 0/25/50/75/100% | Khóa có 4 bài bắt buộc | Hoàn thành dần | Phần trăm đúng ở từng mốc | API | `course-progress.test.js` (có một phần) | Cần kiểm tra thêm |
+
+## I. Dashboard (FR-17)
+
+| ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| QZ-DASH-01 | Dashboard học viên trả tiến độ khóa đúng | Có dữ liệu tiến độ | Gọi API dashboard | Số liệu khớp DB | API | Cần kiểm tra | Cần viết |
+| QZ-DASH-02 | Thống kê giảng viên đúng | Có bài nộp | Gọi API analytics | Đúng số liệu | API | Cần kiểm tra | Cần viết |
+
+## J. Browser E2E (D3–D4, không thuộc D1)
+
+| ID | Luồng | Trạng thái |
+|---|---|---|
+| QZ-E2E-01 | Student làm bài và nộp | Chờ selector từ An và merge #114 |
+| QZ-E2E-02 | Student xem kết quả Đạt / Chưa đạt | Chờ |
+| QZ-E2E-03 | Student làm lại đến hết lượt | Chờ |
+| QZ-E2E-04 | Giảng viên tạo, sửa, xuất bản quiz (Editor) | Chờ |
+| QZ-E2E-05 | Dashboard học viên và giảng viên | Chờ |
+
+## K. Câu hỏi còn mở (cần chốt trước D2)
+
+1. Mapping với `TC-QUIZ-01..07` trong PDF Phân công Topic 16: cần đối chiếu tên và nội dung từng TC với bảng trên.
+2. HTTP code khi student khác đọc submission (QZ-SEC-03).
+3. Route nào trả 409 khi xóa quiz đang có bài nộp (chưa xác nhận trong assertion).
+4. Chưa xác nhận đầy đủ các test rollback và quyền truy cập ở các endpoint phụ.
