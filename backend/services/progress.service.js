@@ -37,6 +37,7 @@ async function updateLessonProgress(db, lessonId, body, user) {
   try {
     await client.query('BEGIN');
     began = true;
+    await client.query('SELECT c.id FROM courses c JOIN modules m ON m.course_id=c.id JOIN lessons l ON l.module_id=m.id WHERE l.id=$1 FOR SHARE OF c', [lessonId]);
     const lesson = (await client.query(
       `SELECT l.type, c.id AS course_id, c.status AS course_status
        FROM lessons l JOIN modules m ON m.id = l.module_id JOIN courses c ON c.id = m.course_id
@@ -74,6 +75,7 @@ async function updateLessonProgress(db, lessonId, body, user) {
        RETURNING percent, completed, last_position`,
       [user.id, lessonId, current.percent, current.completed, current.lastPosition]
     )).rows[0];
+    await require('./course-summary.service').syncEnrollment(client, lesson.course_id, user.id);
     await client.query('COMMIT');
     return {
       progress: { percent: Number(saved.percent), completed: saved.completed, lastPosition: saved.last_position },
