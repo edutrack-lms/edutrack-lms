@@ -84,7 +84,23 @@ test('Sprint 5 real DB/API: upgrade, quiz, security, concurrency, rollback, dash
             assert.ok(!JSON.stringify(r.body).includes('isCorrect'));
             assert.ok(!JSON.stringify(r.body).includes('awardedPoints'));
             assert.equal((await req('POST', `/submissions/${attempt}/submit`, body)).body.score, 25);
-            assert.equal((await req('POST', `/submissions/${attempt}/submit`, answers)).body.code, 'SUBMISSION_LOCKED');
+        });
+        await t.test('sequential changed-answer resubmission returns 409 and preserves stored state', async () => {
+            const snapshot = async () => ({
+                submission: (await db.query('SELECT * FROM submissions WHERE id=$1', [attempt])).rows,
+                answers: (await db.query('SELECT * FROM answers WHERE submission_id=$1 ORDER BY id', [attempt])).rows,
+                options: (await db.query(`SELECT ao.* FROM answer_options ao JOIN answers a ON a.id=ao.answer_id
+                    WHERE a.submission_id=$1 ORDER BY ao.answer_id,ao.option_id`, [attempt])).rows,
+                progress: (await db.query('SELECT * FROM lesson_progress WHERE student_id=$1 AND lesson_id=$2', [users.student.id, lessonId])).rows,
+                attempts: (await db.query('SELECT count(*)::int AS total FROM submissions WHERE quiz_id=$1 AND student_id=$2', [q.id, users.student.id])).rows[0].total
+            });
+            const before = await snapshot();
+            assert.equal(before.submission[0].status, 'submitted');
+            assert.equal(Number(before.submission[0].score), 25);
+            const changed = await req('POST', `/submissions/${attempt}/submit`, answers);
+            assert.equal(changed.status, 409);
+            assert.equal(changed.body.code, 'SUBMISSION_LOCKED');
+            assert.deepEqual(await snapshot(), before, 'rejected changes must preserve score, timestamp, answers, completion and attempt count');
         });
         await t.test('concurrent submit yields one result; completion=100 not score; reordered retry', async () => {
             attempt = (await req('POST', `/quizzes/${q.id}/attempts`, {})).body.id;
@@ -113,12 +129,19 @@ test('Sprint 5 real DB/API: upgrade, quiz, security, concurrency, rollback, dash
         });
         await t.test('transaction rollback if progress write fails; retry succeeds', async () => {
             const id = (await req('POST', `/quizzes/${q.id}/attempts`, {}, 'second')).body.id;
-            await db.query(`CREATE FUNCTION reject_progress() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'injected failure'; END $$`);
-            await db.query('CREATE TRIGGER reject_progress BEFORE INSERT ON lesson_progress FOR EACH ROW EXECUTE FUNCTION reject_progress()');
-            assert.equal((await req('POST', `/submissions/${id}/submit`, answers, 'second')).status, 500);
-            assert.equal((await db.query('SELECT count(*)::int AS n FROM answers WHERE submission_id=$1', [id])).rows[0].n, 0);
-            assert.equal((await db.query('SELECT status FROM submissions WHERE id=$1', [id])).rows[0].status, 'in_progress');
-            await db.query('DROP TRIGGER reject_progress ON lesson_progress');
+            try {
+                await db.query(`CREATE FUNCTION reject_progress() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'injected failure'; END $$`);
+                await db.query('CREATE TRIGGER reject_progress BEFORE INSERT ON lesson_progress FOR EACH ROW EXECUTE FUNCTION reject_progress()');
+                assert.equal((await req('POST', `/submissions/${id}/submit`, answers, 'second')).status, 500);
+                assert.equal((await db.query('SELECT count(*)::int AS n FROM answers WHERE submission_id=$1', [id])).rows[0].n, 0);
+                assert.equal((await db.query('SELECT status FROM submissions WHERE id=$1', [id])).rows[0].status, 'in_progress');
+            } finally {
+                try {
+                    await db.query('DROP TRIGGER IF EXISTS reject_progress ON lesson_progress');
+                } finally {
+                    await db.query('DROP FUNCTION IF EXISTS reject_progress()');
+                }
+            }
             assert.equal((await req('POST', `/submissions/${id}/submit`, answers, 'second')).status, 200);
         });
         await t.test('course detail includes quiz completion; dashboards use best score, latest result', async () => {
@@ -175,7 +198,8 @@ test('Sprint 5 real DB/API: upgrade, quiz, security, concurrency, rollback, dash
             const full = { answers: d.questions.map(q => ({ questionId: q.id, selectedOptionIds: q.options.filter(o => o.isCorrect).map(o => o.id) })) };
             const rs = await Promise.all([req('POST', `/submissions/${id}/submit`, full), req('POST', `/submissions/${id}/submit`, { answers: [] })]);
             assert.deepEqual(rs.map(r => r.status).sort(), [200, 409]);
-            assert.equal((await db.query('SELECT score FROM submissions WHERE id=$1', [id])).rows[0].score, String(rs.find(r => r.status === 200).body.score) + '.00');
+            const savedScore = (await db.query('SELECT score FROM submissions WHERE id=$1', [id])).rows[0].score;
+            assert.equal(Number(savedScore), rs.find(r => r.status === 200).body.score);
         });
         await t.test('start racing parent deletion never loses an accepted attempt', async () => {
             for (let i = 0; i < 5; i++) {
