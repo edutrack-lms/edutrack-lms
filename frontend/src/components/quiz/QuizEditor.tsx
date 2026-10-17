@@ -356,6 +356,7 @@ export function QuizEditor({ lessonId, existingQuizId, onQuizUpdated }: QuizEdit
 
         <div className="flex items-center gap-2">
           <Button 
+            data-testid="save-draft-quiz-btn"
             variant="outline" 
             onClick={handleSaveDraft}
             disabled={isSaving || isPublishing || isLocked}
@@ -365,6 +366,7 @@ export function QuizEditor({ lessonId, existingQuizId, onQuizUpdated }: QuizEdit
             Lưu bản nháp
           </Button>
           <Button 
+            data-testid="publish-quiz-btn"
             onClick={handlePublish}
             disabled={isSaving || isPublishing || isLocked}
             className="bg-blue-600 hover:bg-blue-700 font-bold"

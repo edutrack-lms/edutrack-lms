@@ -142,7 +142,7 @@ export function StudentDashboard() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table data-testid="my-courses-table" className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b bg-slate-100/70 text-xs text-gray-600 uppercase font-semibold">
                   <th className="py-3.5 px-6">Tên khóa học</th>

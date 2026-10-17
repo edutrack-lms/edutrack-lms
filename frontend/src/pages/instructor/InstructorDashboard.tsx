@@ -162,7 +162,7 @@ export function InstructorDashboard() {
       ) : analytics ? (
         <>
           {/* 2. Headline Metrics (Chỉ số tổng hợp) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div data-testid="instructor-analytics-metrics" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs text-gray-500 uppercase font-semibold">Tổng học viên</span>

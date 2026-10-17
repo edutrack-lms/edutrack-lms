@@ -62,14 +62,19 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
     if (!video) return
 
     const handleLoadedMetadata = () => {
-      if (lastPosition > 0 && lastPosition < video.duration) {
+      if (lastPosition > 0 && (!video.duration || isNaN(video.duration) || lastPosition < video.duration)) {
         isSeekingForResumeRef.current = true
         video.currentTime = lastPosition
         lastKnownTimeRef.current = Math.floor(lastPosition)
       }
     }
 
-    video.addEventListener("loadedmetadata", handleLoadedMetadata)
+    if (video.readyState >= 1) {
+      handleLoadedMetadata()
+    } else {
+      video.addEventListener("loadedmetadata", handleLoadedMetadata)
+    }
+
     return () => {
       video.removeEventListener("loadedmetadata", handleLoadedMetadata)
     }

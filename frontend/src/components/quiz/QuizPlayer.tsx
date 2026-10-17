@@ -247,6 +247,7 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
         <div className="flex flex-wrap gap-4 items-center">
           {canAttemptMore ? (
             <Button 
+              data-testid="start-quiz-btn"
               onClick={handleStartAttempt}
               disabled={isSubmitting || !canTrackProgress}
               className="bg-blue-600 hover:bg-blue-700 font-bold px-8 h-12 text-base shadow-sm"
@@ -372,7 +373,7 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
     const displayQuestions = quizResult.questions || definition.questions
 
     return (
-      <div className="w-full bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div data-testid="quiz-result-container" className="w-full bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm">
         {/* Header Kết quả */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b mb-6 gap-4">
           <div>
@@ -382,11 +383,11 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
             <h2 className="text-2xl font-bold text-gray-900">{definition.title}</h2>
           </div>
           <div className="flex items-center gap-3">
-            <Button variant="outline" onClick={() => setMode('history')}>
+            <Button data-testid="quiz-history-btn" variant="outline" onClick={() => setMode('history')}>
               <History className="h-4 w-4 mr-2" /> Xem các lượt khác
             </Button>
             {canAttemptMore && (
-              <Button onClick={handleStartAttempt} className="bg-blue-600 hover:bg-blue-700 font-bold">
+              <Button data-testid="retry-quiz-btn" onClick={handleStartAttempt} className="bg-blue-600 hover:bg-blue-700 font-bold">
                 <RotateCcw className="h-4 w-4 mr-2" /> Làm lại bài thi
               </Button>
             )}
@@ -405,7 +406,7 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
             )}
             <div>
               <div className="flex items-center gap-3 mb-1">
-                <span className={`px-3 py-1 rounded-full text-sm font-extrabold uppercase ${
+                <span data-testid="quiz-result-status" className={`px-3 py-1 rounded-full text-sm font-extrabold uppercase ${
                   isPassed ? 'bg-green-600 text-white' : 'bg-red-600 text-white'
                 }`}>
                   {isPassed ? "ĐẠT (PASSED)" : "CHƯA ĐẠT (FAILED)"}
@@ -424,7 +425,7 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
 
           <div className="text-center sm:text-right flex-shrink-0 bg-white/80 px-6 py-4 rounded-xl border border-slate-200">
             <span className="text-xs text-gray-500 uppercase font-semibold block">Điểm số</span>
-            <span className={`text-4xl font-extrabold ${isPassed ? 'text-green-700' : 'text-red-600'}`}>
+            <span data-testid="quiz-result-score" className={`text-4xl font-extrabold ${isPassed ? 'text-green-700' : 'text-red-600'}`}>
               {quizResult.score !== null ? quizResult.score : 0}
             </span>
             <span className="text-gray-400 font-bold text-lg"> / 100</span>
@@ -627,6 +628,7 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
         </Button>
 
         <Button 
+          data-testid="submit-quiz-btn"
           onClick={handleSubmit}
           disabled={isSubmitting}
           className="bg-blue-600 hover:bg-blue-700 font-bold px-10 h-12 text-base shadow-md hover:shadow-lg"
