@@ -707,19 +707,11 @@ Scenario: Quy đổi điểm số thực và quy tắc Sticky Completed cho Quiz
   And quiz chưa từng đạt có percent = 0%; khi đã từng đạt thì giữ 100% vĩnh viễn (sticky), lần sau làm lại bị trượt không bị mất hoàn thành
   And điểm số các lần thi được lưu trữ độc lập trong bảng submissions
 
-Scenario: Kiểm soát Quota, Chống nộp trùng và Khóa bài nộp
-  Given sinh viên thao tác với lượt làm bài (attempt)
-  When sinh viên đã sử dụng hết số lần làm bài (maxAttempt bao gồm cả lượt đầu)
-  Then hệ thống từ chối bắt đầu lượt mới và trả về mã lỗi HTTP 403 ATTEMPTS_EXHAUSTED
-  And nếu gửi lại request submit cho cùng attempt và cùng tập đáp án thì hệ thống trả về kết quả đã lưu mà không tạo lượt mới
-  And nếu gửi tập đáp án khác cho attempt đã ở trạng thái SUBMITTED thì hệ thống từ chối và trả về mã lỗi HTTP 409 SUBMISSION_LOCKED
-
-Scenario: Chính sách bảo mật đáp án đúng và Khóa đề thi (BR-03, 409 QUIZ_LOCKED)
-  Given sinh viên xem kết quả bài làm QuizResult
-  When hệ thống trả về thông tin bài thi
-  Then chỉ mở chi tiết đáp án đúng (answersRevealed = true) khi sinh viên ĐÃ TỪNG ĐẠT hoặc ĐÃ HẾT LƯỢT và không còn attempt nào đang làm dở dang
-  And nếu sinh viên chưa đạt và vẫn còn lượt làm bài thì tuyệt đối giấu đáp án đúng
-  And sau khi có attempt đầu tiên, nội dung đề thi bị khóa; mọi thao tác sửa đề hoặc xóa nội dung cha làm mất lịch sử thi đều trả về mã lỗi HTTP 409 QUIZ_LOCKED
+Scenario: Khóa nội dung đề thi và bảo vệ lịch sử (BR-03, 409 QUIZ_LOCKED)
+  Given bài quiz đã có ít nhất một lượt làm bài (attempt) từ sinh viên
+  When giảng viên cố gắng chỉnh sửa nội dung đề (PUT) hoặc xóa Course/Module/Lesson/Quiz
+  Then hệ thống từ chối và trả về mã lỗi HTTP 409 QUIZ_LOCKED để bảo toàn lịch sử thi
+  And nếu sinh viên gọi Start Attempt khi đang có lượt thi dở dang, hệ thống trả về mã 200 kèm đúng attempt đang mở (tối đa 1 attempt active/quiz)
 ```
 
 #### [DB-QUIZ-01] Migration 005: Bổ sung bảng answer_options, Partial Index & Constraints (BR-09, BR-10)
@@ -733,7 +725,7 @@ Scenario: Chính sách bảo mật đáp án đúng và Khóa đề thi (BR-03, 
 ```gherkin
 Scenario: Thực thi Migration 005 bảo toàn dữ liệu cũ
   Given hệ thống đã chạy migrations từ 001 đến 004
-  When thực thi migration 005_quiz_engine.sql
+  When thực thi migration 005_quiz_multiple_choice.sql
   Then bổ sung bảng liên kết "answer_options", cột "questions.type" và backfill dữ liệu cũ từ "selected_option_id" mà không làm mất lịch sử
   And thiết lập partial unique index đảm bảo mỗi sinh viên chỉ có tối đa 1 attempt ở trạng thái "in_progress" trên mỗi quiz
   And bổ sung check constraints điểm số (0–100), maxAttempts >= 1 và points >= 1
@@ -760,15 +752,13 @@ Scenario: Nghiệm thu dứt điểm tồn đọng Sprint 4 (Browser E2E Video P
   Then video phát mượt mà, resume chuẩn xác và ghi nhận hoàn thành ở mốc >= 90%
   And hoàn tất 100% bằng chứng kiểm thử để đóng Checkpoint C4 chuyển tiếp
 
-Scenario: Kiểm thử tự động tính bảo mật, Quota và Idempotency của Quiz
-  Given bộ test suite tự động cho phân hệ Quiz
-  When chạy các ca kiểm thử:
-    - Quota: hết lượt làm bài trả về 403 ATTEMPTS_EXHAUSTED
-    - Idempotency: nộp lại cùng attempt + cùng đáp án trả kết quả cũ; nộp đáp án khác trả 409 SUBMISSION_LOCKED
-    - Concurrency: nộp đồng thời (concurrent submit) và bắt đầu lượt làm bài đồng thời
-    - Bảo mật: không rò rỉ đáp án khi chưa đạt/còn lượt; sinh viên không truy cập được bài nộp của người khác
-    - Khóa đề thi: sửa/xóa đề khi đã có attempt trả về 409 QUIZ_LOCKED
-  Then toàn bộ các ca kiểm thử đều pass trong quy trình GitHub Actions CI
+Scenario: Kiểm thử tự động ngưỡng điểm thực và tính tương tranh (Concurrency)
+  Given bộ test suite tự động của phân hệ Quiz (PR #109)
+  When chạy kiểm thử tích hợp:
+    - Ca điểm biên 59.995% (hiển thị 60 nhưng passed = false) so với 60.000% (passed = true)
+    - Ca nộp đồng thời (concurrent submit) và chạy đua Start attempt với xóa bài học
+    - Ca sinh viên A cố tình truy cập hoặc nộp bài attempt của sinh viên B (bị chặn)
+  Then toàn bộ các ca kiểm thử đạt kết quả mong đợi và CI pass sạch sẽ
 ```
 
 #### [PM-AI-01] Đặc tả quy tắc phát hiện sinh viên nguy cơ (At-risk rule spec) & Thiết kế API /courses/{id}/risk-students
@@ -802,11 +792,11 @@ Scenario: Tính % tiến độ khóa học và hoàn thành Enrollment
   Then nếu khóa học không có bài bắt buộc nào thì trả về percent = 0% và completed = false
   And khi sinh viên hoàn thành 100% bài bắt buộc, hệ thống tự động cập nhật enrollment.status = "completed" và lưu timestamp completedAt lịch sử
 
-Scenario: Cung cấp API Dashboard và My Courses theo DTO OpenAPI PR #109
+Scenario: Cung cấp API Dashboard và My Courses theo OpenAPI PR #109
   Given client gọi các endpoint tích hợp
-  When gọi "GET /api/v1/me/courses": trả về danh sách khóa học kèm progress và kết quả quiz nộp gần nhất (LatestQuizResult)
-  And khi giảng viên gọi "GET /api/v1/courses/{courseId}/analytics": trả về danh sách học viên kèm tiến độ và các chỉ số tổng hợp lớp học gồm "averageScore", "passRate", "submittedStudentQuizPairs"
-  And các chỉ số averageScore và passRate được Backend tính toán nội bộ dựa trên điểm cao nhất (best score) của từng cặp sinh viên/quiz đã nộp bài (không trả danh sách best score riêng lẻ trong response)
+  When gọi "GET /api/v1/me/courses": trả về danh sách khóa học, progress và kết quả quiz nộp gần nhất (LatestQuizResult)
+  And khi giảng viên gọi "GET /api/v1/courses/{courseId}/analytics": trả về danh sách học viên kèm tiến độ và điểm số cao nhất (best score) của từng học viên trên mỗi quiz
+  And tỷ lệ đạt (passRate) trên Dashboard tính trên các cặp đã nộp bài đạt ngưỡng thực >= 60%
 ```
 
 #### [FE-PROGRESS-01] Xây dựng Student Dashboard & Khung Instructor Analytics Dashboard (UI-01, UI-08, FR-17, FR-18)
