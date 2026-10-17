@@ -89,14 +89,14 @@ jobs:
         run: npm run build
 
   # ---------------------------------------------------------------------------
-  # QA-VIDEO-01 (Sprint 4): API tests Progress trên DB TEST riêng.
+  # QA-VIDEO-01 (Sprint 4 + E2E player): API tests Progress và E2E player trên DB TEST riêng.
   # Bật bằng repo variable SPRINT4_API_TESTS=true SAU KHI #99, #100, #101 đã merge vào main.
-  # Backend được Playwright webServer tự khởi động (tests/playwright.config.js), cổng 3000.
+  # Backend và frontend được Playwright webServer tự khởi động (tests/playwright.config.js).
   # ---------------------------------------------------------------------------
   sprint4-api-tests:
     if: ${{ vars.SPRINT4_API_TESTS == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     services:
       postgres:
@@ -133,6 +133,7 @@ jobs:
           cache: npm
           cache-dependency-path: |
             backend/package-lock.json
+            frontend/package-lock.json
             tests/package-lock.json
 
       - name: Ghi nhận commit đang test
@@ -144,9 +145,17 @@ jobs:
         working-directory: backend
         run: npm ci
 
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
       - name: Install test dependencies
         working-directory: tests
         run: npm ci
+
+      - name: Install Playwright Chromium
+        working-directory: tests
+        run: npx playwright install --with-deps chromium
 
       - name: Wait for PostgreSQL
         run: |
@@ -172,15 +181,17 @@ jobs:
             psql -h localhost -p 5432 -U postgres -d edutrack_lms_test -v ON_ERROR_STOP=1 -f "$f"
           done
 
-      - name: Run Sprint 4 API tests
+      - name: Run Sprint 4 and player E2E tests
         working-directory: tests
-        run: npx playwright test e2e/progress/ e2e/videos/ --reporter=line,html
+        env:
+          VIDEO_FIXTURE_PATH: ${{ github.workspace }}/tests/fixtures/lesson-120s.mp4
+        run: npx playwright test e2e/progress/ e2e/videos/ e2e/player/ --reporter=line,html
 
       - name: Record commit under test
         if: always()
         run: |
           {
-            echo "### Sprint 4 API tests"
+            echo "### Sprint 4 and player E2E tests"
             echo "- TEST_SHA (github.sha): ${{ github.sha }}"
             echo "- BACKEND_SHA: ${{ github.sha }}"
             echo "- Node: $(node -v)"
