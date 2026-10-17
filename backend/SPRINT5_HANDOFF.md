@@ -65,6 +65,8 @@ Run after 001–004 before starting new backend. Adds questions.type, answer_opt
 
 Legacy duplicate active attempts or invalid points/quota/scores cause migration failure and transaction rollback; review/fix the data with the owner rather than silently discard history. Do not roll back by dropping answer_options once new multiple-choice attempts exist. No production database was migrated by this task.
 
+Each CHECK is detected independently by constraint name and target table, so rerunning 005 restores missing checks in a partially upgraded schema. Tests cover every possible single retained CHECK and same-name constraints on unrelated tables. Legacy multiple-choice classification preserves the historical selection and score; it never invents additional selections from the answer key. Migration failure tests use one connection, explicitly roll back the failed script, verify legacy rows and schema are unchanged, then retry after repairing only the test fixture. These are separate from API transaction rollback tests.
+
 ## Verification — Tài handoff
 
 Disposable PostgreSQL 18 on port 55495 was used locally; existing CI targets PostgreSQL 14 / Node 22. CI already applies all migrations and runs `npm run coverage`; new integration suites use QUIZ_TEST_DATABASE_URL locally or DATABASE_URL when CI=true. No workflow edits required.
