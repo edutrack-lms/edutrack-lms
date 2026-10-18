@@ -75,8 +75,9 @@ Hệ thống đánh giá hành vi sinh viên trên từng khóa học cụ thể
 Để tránh gắn nhãn sai (False Positive) làm phiền giảng viên, hệ thống áp dụng các luật loại trừ:
 
 1. **Học viên mới đăng ký (Fresh Enrollment):**
-   - Sinh viên có `enrolled_at > (CURRENT_TIMESTAMP - INTERVAL '7 days')` được hưởng thời gian ân hạn làm quen khóa học (Grace Period).
+   - Sinh viên có `enrolled_at >= (CURRENT_TIMESTAMP - INTERVAL '7 days')` được hưởng thời gian ân hạn làm quen khóa học (Grace Period).
    - **Xử lý trong API:** Vẫn được trả về trong danh sách kết quả nhưng **mặc định xếp loại `ON_TRACK`** (không đánh giá vi phạm $C_1$), kèm lý do trong mảng reasons: `NEW_ENROLLMENT_GRACE_PERIOD`.
+   - - **Ví dụ kiểm chứng biên ân hạn:** Sinh viên đăng ký đúng 7 ngày trước (`enrolled_at = CURRENT_TIMESTAMP - INTERVAL '7 days'`), dù chưa xem video và điểm Quiz trung bình chỉ đạt 40.0% ($< 50\%$) $\implies$ **Vẫn được xếp loại `ON_TRACK`** do thỏa điều kiện ân hạn $\le 7$ ngày, kèm lý do `NEW_ENROLLMENT_GRACE_PERIOD`.
 2. **Khóa học chưa có Quiz hoặc Học viên chưa làm bài Quiz nào:**
    - Nếu học viên chưa có bản ghi `submission` nào $\rightarrow$ Không đánh giá tiêu chí $C_2$ là 0 điểm; chỉ theo dõi tiêu chí thời gian $C_1$ (tối đa xếp loại `MODERATE_RISK`, không bao giờ gán `HIGH_RISK` nếu chưa có bài kiểm tra).
 3. **Sinh viên đã hoàn thành khóa học (`status = completed`):**
@@ -183,7 +184,7 @@ Dữ liệu phản hồi kế thừa cấu trúc phân trang chuẩn của hệ 
    - `daysInactive`: Số ngày không học (dạng số nguyên/thập phân để tham khảo hiển thị).
    - `lastActivityAt`: Mốc thời gian tương tác gần nhất (hoặc `enrolledAt` nếu chưa từng học).
    - `averageQuizScore`: Điểm trung bình tốt nhất (best score) các quiz đã nộp (làm tròn 2 chữ số thập phân khi hiển thị; trả về `null` nếu chưa nộp quiz nào).
-   - `completedQuizCount`: **Số lượng bài Quiz sinh viên đã ĐẠT** (từng đạt điểm thực $\ge 60\%$, tức bài học quiz có `completed = true`).
+   - `completedQuizCount`: **Số lượng bài Quiz bắt buộc sinh viên đã ĐẠT** (từng đạt điểm thực $\ge 60\%$, tức bài học quiz bắt buộc có `completed = true`).
    - `totalQuizCount`: **Tổng số bài Quiz BẮT BUỘC** (`required = true`) hiện có trong khóa học.
    - `courseProgress`: Object tiến độ tổng thể kế thừa từ DTO `CourseProgressSummary` của Sprint 5.
 
@@ -211,7 +212,7 @@ WITH active_learners AS (
         u.email AS student_email,
         e.enrolled_at,
         -- Kiểm tra xem có đang trong thời gian ân hạn 7 ngày đầu không
-        (e.enrolled_at > (:now - INTERVAL '7 days')) AS is_fresh_enrollment
+        (e.enrolled_at >= (:now - INTERVAL '7 days')) AS is_fresh_enrollment
     FROM enrollments e
     JOIN users u ON e.student_id = u.id
     WHERE e.course_id = :courseId
