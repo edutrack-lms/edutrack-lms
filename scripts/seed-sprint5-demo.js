@@ -93,7 +93,7 @@ async function seedDemo(db, config, { verifyOnly = false } = {}) {
     await c.query('COMMIT'); began = false;
     return { action: verifyOnly ? 'verified' : created ? 'created' : 'already-present-preserved',
       database: config.expectedDatabase, courseId: fixture.courseId, quizId: fixture.quizId,
-      videoLessonId: fixture.videoLessonId, baselineRows: fixture.rows.length,
+      videoLessonId: fixture.videoLessonId, editor: fixture.editor, baselineRows: fixture.rows.length,
       accounts: fixture.accounts.map(({ key, email, role }) => ({ scenario: key, email, role })),
       note: created ? 'Initial expectations: docs/SPRINT5_DEMO_SEED.md' : 'Existing activity and passwords preserved; initial metrics may have changed.' };
   } catch (e) {

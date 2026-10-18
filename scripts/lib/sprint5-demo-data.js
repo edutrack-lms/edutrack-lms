@@ -58,6 +58,23 @@ function buildFixture(videoUrl, duration) {
   submission('passed', 1, 100);
   submission('sticky', 1, 100);
   submission('sticky', 2, 0);
-  return { rows, courseId: course, quizId: quiz, videoLessonId: id('lesson/video'), accounts: accounts.map(([key, role]) => ({ key, id: id(`user/${key}`), email: email(key), role })) };
+  // Separate authoring playground; mutable editor fields survive reruns.
+  const editorCourse = add('courses', 'editor/course', {
+    instructor_id: id('user/instructor'), title: '[S5 DEMO v1] Quiz Editor playground',
+    description: 'Create/edit/publish playground without seeded attempts.', category: 'demo', status: 'draft'
+  }, ['instructor_id']);
+  const editorModule = add('modules', 'editor/module', {
+    course_id: editorCourse, title: 'Quiz Editor', order_index: 0
+  }, ['course_id']);
+  for (const [key, order] of [['empty', 0], ['draft', 1]])
+    add('lessons', `editor/lesson/${key}`, { module_id: editorModule,
+      title: `Quiz Editor ${key}`, type: 'quiz', required: false, order_index: order
+    }, ['module_id', 'type']);
+  const editorQuiz = add('quizzes', 'editor/quiz', {
+    lesson_id: id('editor/lesson/draft'), title: 'Edit me before publishing', max_attempts: 3, status: 'draft'
+  }, ['lesson_id']);
+  const editor = { courseId: editorCourse, moduleId: editorModule,
+    emptyLessonId: id('editor/lesson/empty'), draftLessonId: id('editor/lesson/draft'), draftQuizId: editorQuiz };
+  return { editor, rows, courseId: course, quizId: quiz, videoLessonId: id('lesson/video'), accounts: accounts.map(([key, role]) => ({ key, id: id(`user/${key}`), email: email(key), role })) };
 }
 module.exports = { id, email, accounts, buildFixture };
