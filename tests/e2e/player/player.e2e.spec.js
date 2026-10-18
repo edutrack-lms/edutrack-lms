@@ -160,7 +160,7 @@ test('đang phát: gửi progress với payload chỉ có watchedSeconds (số n
   expect(Number.isInteger(payload.watchedSeconds)).toBe(true);
 });
 
-test('PLAYER-PROG-02: lưu tiến độ thành công (200) và DB có bản ghi', async ({ page }) => {
+test('PLAYER-PROG-02: lưu tiến độ thành công (200), DB và response khớp nhau', async ({ page }) => {
   const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
   await serveVideo(page);
   await loginUI(page, email);
@@ -177,11 +177,14 @@ test('PLAYER-PROG-02: lưu tiến độ thành công (200) và DB có bản ghi'
   const res = await saveRes;
   expect(res.status()).toBe(200);
 
+  const sent = res.request().postDataJSON();
   const { rows } = await db.query(
-    'SELECT percent, last_position FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
+    'SELECT percent, completed, last_position FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
     [student.id, lesson.id]
   );
   expect(rows.length).toBe(1);
+  expect(Number(rows[0].last_position)).toBe(sent.watchedSeconds);
+  expect(rows[0].completed).toBe(false);
 });
 
 // TODO: E2E-09 (không gửi khi pause) và E2E-08 chi tiết hơn sau khi các test trên pass.
