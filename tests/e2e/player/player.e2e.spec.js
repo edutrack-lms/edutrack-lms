@@ -1,5 +1,6 @@
 // tests/e2e/player/player.e2e.spec.js
 // QA-VIDEO-01 / issue #33: E2E player. Dữ liệu tạo qua DB helper, UI kiểm tra qua Playwright.
+import fs from 'fs';
 import { test, expect } from '@playwright/test';
 import bcrypt from 'bcryptjs';
 import { getDbClient, insertUser, insertCourse, insertModule, insertLesson, insertEnrollment } from '../helpers/db.js';
@@ -46,13 +47,57 @@ async function loginUI(page, email) {
   await expect(page).not.toHaveURL(/\/login/);
 }
 
-// Trả file mp4 thật thay cho storageUrl giả. Lưu ý: không hỗ trợ Range, nên tua có thể không ổn định.
+// Trả file mp4 thật thay cho storageUrl giả, có hỗ trợ HTTP Range (206) để tua được.
 async function serveVideo(page) {
-  await page.route(VIDEO_URL, (route) => route.fulfill({ path: VIDEO_FILE, contentType: 'video/mp4' }));
+  const body = fs.readFileSync(VIDEO_FILE);
+  const size = body.length;
+
+  await page.route(VIDEO_URL, (route) => {
+    const range = route.request().headers()['range'];
+
+    if (!range) {
+      return route.fulfill({
+        status: 200,
+        headers: {
+          'Accept-Ranges': 'bytes',
+          'Content-Type': 'video/mp4',
+          'Content-Length': String(size),
+        },
+        body,
+      });
+    }
+
+    const m = /bytes=(\d*)-(\d*)/.exec(range);
+    let start;
+    let end;
+    if (m && m[1] === '' && m[2] !== '') {
+      // Dạng "bytes=-N": N byte cuối
+      start = Math.max(size - parseInt(m[2], 10), 0);
+      end = size - 1;
+    } else {
+      start = m && m[1] !== '' ? parseInt(m[1], 10) : 0;
+      end = m && m[2] !== '' ? parseInt(m[2], 10) : size - 1;
+    }
+    end = Math.min(end, size - 1);
+
+    if (start >= size || start > end) {
+      return route.fulfill({ status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+    }
+
+    return route.fulfill({
+      status: 206,
+      headers: {
+        'Accept-Ranges': 'bytes',
+        'Content-Type': 'video/mp4',
+        'Content-Range': `bytes ${start}-${end}/${size}`,
+        'Content-Length': String(end - start + 1),
+      },
+      body: body.subarray(start, end + 1),
+    });
+  });
 }
 
 test('resume: mở lại đúng vị trí đã lưu', async ({ page }) => {
-  test.fail(true, 'BUG: frontend không tua tới last_position khi mở lại — xem issue #112');
   const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
   await db.query(
     'INSERT INTO lesson_progress (student_id, lesson_id, percent, completed, last_position) VALUES ($1, $2, $3, $4, $5)',
@@ -113,6 +158,30 @@ test('đang phát: gửi progress với payload chỉ có watchedSeconds (số n
   const payload = (await reqPromise).postDataJSON();
   expect(Object.keys(payload)).toEqual(['watchedSeconds']);
   expect(Number.isInteger(payload.watchedSeconds)).toBe(true);
+});
+
+test('PLAYER-PROG-02: lưu tiến độ thành công (200) và DB có bản ghi', async ({ page }) => {
+  const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
+  await serveVideo(page);
+  await loginUI(page, email);
+  await page.goto(`${FE}/courses/${course.id}`);
+  await page.getByText('L1', { exact: true }).click();
+  const video = page.locator('video');
+  await expect(video).toBeVisible();
+
+  const saveRes = page.waitForResponse(
+    (r) => r.url().includes('/progress') && r.request().method() === 'POST',
+    { timeout: 25_000 }
+  );
+  await video.evaluate((v) => v.play().catch(() => {}));
+  const res = await saveRes;
+  expect(res.status()).toBe(200);
+
+  const { rows } = await db.query(
+    'SELECT percent, last_position FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
+    [student.id, lesson.id]
+  );
+  expect(rows.length).toBe(1);
 });
 
 // TODO: E2E-09 (không gửi khi pause) và E2E-08 chi tiết hơn sau khi các test trên pass.
