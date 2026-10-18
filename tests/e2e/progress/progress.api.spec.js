@@ -287,6 +287,64 @@ test.describe('Progress API — authn/authz', () => {
 
 test.describe('Progress API — TODO (chưa viết fixture, không phải blocked)', () => {
   // Đã chuyển sang progress.edge.api.spec.js: PG-12c, PG-14, PG-15 (Q1 đã trả lời), PG-17, PG-18, PG-25.
-  test.skip('PG-23: enroll khóa A, lesson khóa B => 403 — TODO seed course thứ 2', async () => {});
   test.skip('PG-20: duration 100/1000/7/11/333 — TODO tham số hóa seed (lưu ý check constraint #102)', async () => {});
+});
+
+/* ============ Lesson thuộc khóa chưa enroll (thay ca skip cũ) ============ */
+
+// Seed một lesson video thuộc khóa học B (student chưa enroll khóa B).
+async function seedVideoLessonInOtherCourse(request, ctx) {
+  const db = await getDbClient();
+  let courseId;
+  let lessonId;
+  try {
+    const course = await insertCourse(db, {
+      instructorId: ctx.instructor.user.id,
+      title: `QA other course ${uniq()}`,
+      status: 'published',
+    });
+    courseId = course.id;
+
+    const m = await request.post(ROUTES.createModule(courseId), {
+      headers: auth(ctx.instructor.token),
+      data: { title: 'Module B', orderIndex: 0 },
+    });
+    await expectOk(m, 'tạo module khóa B');
+    const moduleId = (await m.json()).id;
+
+    const l = await db.query(
+      `INSERT INTO lessons (module_id, title, type, order_index)
+       VALUES ($1, 'Video B', 'video', 0) RETURNING id`,
+      [moduleId],
+    );
+    lessonId = l.rows[0].id;
+
+    await db.query(
+      `INSERT INTO video_assets (lesson_id, storage_url, duration, status)
+       VALUES ($1, 'https://example.test/qa-video-b.mp4', 600, 'ready')`,
+      [lessonId],
+    );
+  } finally {
+    await db.end?.();
+  }
+  return { courseId, lessonId };
+}
+
+test.describe('Progress API — lesson thuộc khóa chưa enroll', () => {
+  let ctx;
+  let other;
+  test.beforeEach(async ({ request }) => {
+    ctx = await seedProgressContext(request); // student đã enroll khóa A
+    other = await seedVideoLessonInOtherCourse(request, ctx); // khóa B, student chưa enroll
+  });
+
+  test('enroll khóa A, gửi progress cho lesson khóa B => 403, không ghi DB', async ({ request }) => {
+    const res = await request.post(ROUTES.progress(other.lessonId), {
+      headers: auth(ctx.student.token),
+      data: { watchedSeconds: 10 },
+    });
+    expect(res.status()).toBe(403);
+    await assertErrorShape(res, 403);
+    expect(await getProgressRows(ctx.student.user.id, other.lessonId)).toHaveLength(0);
+  });
 });
