@@ -174,7 +174,7 @@ jobs:
 
       - name: Run Sprint 4 API tests
         working-directory: tests
-        run: npx playwright test e2e/progress/ e2e/videos/ --reporter=line,html
+        run: npx playwright test e2e/progress/ e2e/videos/ e2e/quiz/ --reporter=line,html
 
       - name: Record commit under test
         if: always()
