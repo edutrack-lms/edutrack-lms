@@ -24,6 +24,7 @@ export function CourseCatalog() {
   const [selectedCategory, setSelectedCategory] = useState("All")
   const [page, setPage] = useState(1)
   const [total, setTotal] = useState(0)
+  const [retryTrigger, setRetryTrigger] = useState(0)
   const limit = 9
 
   useEffect(() => {
@@ -59,7 +60,7 @@ export function CourseCatalog() {
     return () => {
       isCurrent = false
     }
-  }, [page, selectedCategory])
+  }, [page, selectedCategory, retryTrigger])
 
   // Lọc tìm kiếm theo title
   const filteredCourses = courses.filter((course) => {
@@ -123,7 +124,7 @@ export function CourseCatalog() {
           <Button 
             variant="outline" 
             className="mt-4 border-red-300 text-red-700 hover:bg-red-100"
-            onClick={() => setPage(p => p)}
+            onClick={() => setRetryTrigger(prev => prev + 1)}
           >
             Thử lại
           </Button>

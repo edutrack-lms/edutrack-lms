@@ -25,6 +25,32 @@ export function StudentDashboard() {
   const [total, setTotal] = useState(0)
   const limit = 10
 
+  const [stats, setStats] = useState<{ total: number; completed: number; inProgress: number }>({
+    total: 0,
+    completed: 0,
+    inProgress: 0,
+  })
+
+  // 1. Tải số liệu thống kê tổng thể toàn bộ khóa học đã ghi danh (Điểm 10)
+  useEffect(() => {
+    api.get('/me/courses', { params: { page: 1, limit: 100 } })
+      .then((res) => {
+        const allItems: MyCourse[] = res.data?.items || []
+        const totalCount = res.data?.total || allItems.length
+        const completedCount = allItems.filter(c => c.courseProgress?.completed).length
+        const inProgressCount = Math.max(0, totalCount - completedCount)
+        setStats({
+          total: totalCount,
+          completed: completedCount,
+          inProgress: inProgressCount,
+        })
+      })
+      .catch((err) => {
+        console.error("Lỗi tải thống kê tổng quan My Courses:", err)
+      })
+  }, [])
+
+  // 2. Tải danh sách phân trang hiển thị ở bảng
   useEffect(() => {
     let isCurrent = true
     setIsLoading(true)
@@ -53,10 +79,6 @@ export function StudentDashboard() {
 
   const totalPages = Math.max(1, Math.ceil(total / limit))
 
-  // Đếm thống kê nhanh
-  const completedCoursesCount = courses.filter(c => c.courseProgress?.completed).length
-  const inProgressCoursesCount = courses.length - completedCoursesCount
-
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
       
@@ -78,7 +100,7 @@ export function StudentDashboard() {
           </div>
           <div>
             <span className="text-xs text-gray-500 uppercase font-semibold block">Đã đăng ký</span>
-            <span className="text-2xl font-extrabold text-gray-900">{total} khóa</span>
+            <span className="text-2xl font-extrabold text-gray-900">{stats.total || total} khóa</span>
           </div>
         </div>
 
@@ -88,7 +110,7 @@ export function StudentDashboard() {
           </div>
           <div>
             <span className="text-xs text-gray-500 uppercase font-semibold block">Đang học</span>
-            <span className="text-2xl font-extrabold text-gray-900">{inProgressCoursesCount} khóa</span>
+            <span className="text-2xl font-extrabold text-gray-900">{stats.inProgress} khóa</span>
           </div>
         </div>
 
@@ -98,7 +120,7 @@ export function StudentDashboard() {
           </div>
           <div>
             <span className="text-xs text-gray-500 uppercase font-semibold block">Đã hoàn thành</span>
-            <span className="text-2xl font-extrabold text-green-700">{completedCoursesCount} khóa</span>
+            <span className="text-2xl font-extrabold text-green-700">{stats.completed} khóa</span>
           </div>
         </div>
       </div>

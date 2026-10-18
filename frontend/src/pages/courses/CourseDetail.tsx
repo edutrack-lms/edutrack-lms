@@ -149,7 +149,12 @@ export function CourseDetail() {
       }))
       return { ...prev, modules: updatedModules }
     })
-  }, [])
+
+    // Đồng bộ lại tổng tiến độ khóa học khi bài học hoàn thành (Điểm 8)
+    if (completed && id) {
+      fetchCourseData(id).catch(console.error)
+    }
+  }, [id, fetchCourseData])
 
   // Callback khi Quiz được nộp/hoàn thành -> refresh lại Course Data để lấy courseProgress mới nhất
   const handleQuizCompleted = useCallback(() => {

@@ -15,7 +15,9 @@ import {
   ArrowLeft, 
   Award, 
   Loader2, 
-  Lock
+  Lock,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -31,6 +33,7 @@ type ViewMode = 'intro' | 'taking' | 'result' | 'history'
 export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizCompleted }: QuizPlayerProps) {
   const [definition, setDefinition] = useState<QuizDefinition | null>(null)
   const [attempts, setAttempts] = useState<QuizAttempt[]>([])
+  const [totalAttempts, setTotalAttempts] = useState<number>(0)
   const [currentAttempt, setCurrentAttempt] = useState<QuizAttempt | null>(null)
   const [quizResult, setQuizResult] = useState<QuizResult | null>(null)
   
@@ -40,39 +43,57 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
-  // 1. Tải thông tin đề Quiz và lịch sử làm bài
+  // Phân trang lịch sử thi
+  const [historyPage, setHistoryPage] = useState(1)
+  const historyLimit = 20
+
+  // 1. Tải thông tin đề Quiz và lịch sử làm bài (Tách biệt preview và history để tránh 403 cho author/admin - Điểm 7)
   const fetchQuizData = useCallback(async () => {
     setIsLoading(true)
     setErrorMessage(null)
-    try {
-      const [defRes, attemptsRes] = await Promise.all([
-        api.get(`/quizzes/${quizId}`),
-        api.get(`/quizzes/${quizId}/attempts`)
-      ])
-      setDefinition(defRes.data)
-      const attemptItems: QuizAttempt[] = attemptsRes.data?.items || []
-      setAttempts(attemptItems)
 
-      // Kiểm tra xem có attempt nào đang in_progress không
-      const inProgress = attemptItems.find(a => a.status === 'in_progress')
-      if (inProgress) {
-        setCurrentAttempt(inProgress)
-      } else {
-        setCurrentAttempt(null)
-      }
+    // Tải đề thi
+    try {
+      const defRes = await api.get(`/quizzes/${quizId}`)
+      setDefinition(defRes.data)
     } catch (err: any) {
       console.error("Lỗi tải thông tin Quiz:", err)
       setErrorMessage(err.response?.data?.message || "Không thể tải bài kiểm tra. Vui lòng thử lại sau.")
-    } finally {
       setIsLoading(false)
+      return
     }
-  }, [quizId])
+
+    // Chỉ tải lịch sử attempts nếu người dùng là học viên có quyền theo dõi tiến độ
+    if (canTrackProgress) {
+      try {
+        const attemptsRes = await api.get(`/quizzes/${quizId}/attempts`, {
+          params: { page: historyPage, limit: historyLimit }
+        })
+        const attemptItems: QuizAttempt[] = attemptsRes.data?.items || []
+        setAttempts(attemptItems)
+        setTotalAttempts(attemptsRes.data?.total ?? attemptItems.length)
+
+        // Kiểm tra xem có attempt nào đang in_progress không
+        const inProgress = attemptItems.find(a => a.status === 'in_progress')
+        if (inProgress) {
+          setCurrentAttempt(inProgress)
+        } else {
+          setCurrentAttempt(null)
+        }
+      } catch (histErr: any) {
+        // Bỏ qua lỗi history (ví dụ khi preview) mà không làm hỏng màn hình Quiz
+        console.warn("Không thể tải lịch sử làm bài:", histErr)
+      }
+    }
+
+    setIsLoading(false)
+  }, [quizId, canTrackProgress, historyPage])
 
   useEffect(() => {
     fetchQuizData()
   }, [fetchQuizData])
 
-  // 2. Bắt đầu làm bài / Tiếp tục attempt đang dang dở
+  // 2. Bắt đầu làm bài / Tiếp tục attempt đang dang dở (Điểm 3: không xóa lựa chọn nếu là cùng attempt cũ)
   const handleStartAttempt = async () => {
     if (!canTrackProgress) {
       alert("Bạn cần đăng ký khóa học này để làm bài kiểm tra.")
@@ -84,8 +105,14 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
     try {
       const res = await api.post(`/quizzes/${quizId}/attempts`)
       const attempt: QuizAttempt = res.data
+      
+      // Chỉ reset lựa chọn khi tạo attempt MỚI (status 201 hoặc ID khác attempt hiện tại)
+      const isNewAttempt = res.status === 201 || (currentAttempt && attempt.id !== currentAttempt.id)
+      if (isNewAttempt) {
+        setSelectedAnswers({})
+      }
+
       setCurrentAttempt(attempt)
-      setSelectedAnswers({}) // Reset đáp án của lượt mới
       setQuizResult(null)
       setMode('taking')
     } catch (err: any) {
@@ -101,9 +128,9 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
     }
   }
 
-  // 3. Xử lý tích chọn đáp án
+  // 3. Xử lý tích chọn đáp án (Điểm 2: xử lý 1 lần qua onChange; Điểm 4: khóa khi isSubmitting)
   const handleSelectOption = (questionId: string, optionId: string, type: 'single' | 'multiple') => {
-    if (mode !== 'taking') return // Khóa lựa chọn nếu đã nộp
+    if (mode !== 'taking' || isSubmitting) return
 
     setSelectedAnswers(prev => {
       const currentSelections = prev[questionId] || []
@@ -126,15 +153,14 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
     })
   }
 
-  // 4. Nộp bài
+  // 4. Nộp bài (Điểm 4: khóa tương tác; Điểm 5: xử lý kết quả submit thành công độc lập với history)
   const handleSubmit = async () => {
-    if (!currentAttempt) return
+    if (!currentAttempt || isSubmitting) return
 
     setIsSubmitting(true)
     setErrorMessage(null)
 
-    // Chuẩn bị payload đúng chuẩn DTO theo SPRINT5_HANDOFF
-    // Format: {"answers":[{"questionId":"<uuid>","selectedOptionIds":["<uuid>"]}]}
+    // Đóng băng snapshot bài đang nộp
     const answersPayload: QuizAnswerInput[] = Object.entries(selectedAnswers).map(([questionId, selectedOptionIds]) => ({
       questionId,
       selectedOptionIds
@@ -145,16 +171,26 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
         answers: answersPayload
       })
       const result: QuizResult = res.data
+      
+      // Cập nhật kết quả và chuyển sang view kết quả ngay lập tức
       setQuizResult(result)
       setMode('result')
-      
-      // Cập nhật lại lịch sử attempts
-      const attemptsRes = await api.get(`/quizzes/${quizId}/attempts`)
-      setAttempts(attemptsRes.data?.items || [])
       setCurrentAttempt(null)
 
       if (onQuizCompleted && typeof result.passed === 'boolean') {
         onQuizCompleted(result.passed)
+      }
+
+      // Cập nhật lại lịch sử attempts trong try/catch riêng, không làm đứt đoạn luồng nộp bài (Điểm 5)
+      try {
+        const attemptsRes = await api.get(`/quizzes/${quizId}/attempts`, {
+          params: { page: 1, limit: historyLimit }
+        })
+        const items = attemptsRes.data?.items || []
+        setAttempts(items)
+        setTotalAttempts(attemptsRes.data?.total ?? items.length)
+      } catch (histErr) {
+        console.warn("Không thể cập nhật lại danh sách lượt nộp bài sau khi submit:", histErr)
       }
     } catch (err: any) {
       console.error("Lỗi nộp bài thi:", err)
@@ -206,9 +242,10 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
 
   if (!definition) return null
 
-  // Đếm số lượt đã nộp bài
-  const submittedCount = attempts.filter(a => a.status === 'submitted').length
-  const canAttemptMore = submittedCount < definition.maxAttempts || !!currentAttempt
+  // Đếm quota dựa trên totalAttempts từ API (Điểm 12: chính xác kể cả khi vượt quá 20 attempt)
+  const submittedCount = currentAttempt ? Math.max(0, totalAttempts - 1) : totalAttempts
+  const canAttemptMore = totalAttempts < definition.maxAttempts || !!currentAttempt
+  const historyTotalPages = Math.max(1, Math.ceil(totalAttempts / historyLimit))
 
   // ================= VIEW: INTRO (Màn hình giới thiệu Quiz) =================
   if (mode === 'intro') {
@@ -245,38 +282,44 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
         )}
 
         <div className="flex flex-wrap gap-4 items-center">
-          {canAttemptMore ? (
-            <Button 
-              data-testid="start-quiz-btn"
-              onClick={handleStartAttempt}
-              disabled={isSubmitting || !canTrackProgress}
-              className="bg-blue-600 hover:bg-blue-700 font-bold px-8 h-12 text-base shadow-sm"
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Đang chuẩn bị...
-                </>
-              ) : currentAttempt ? (
-                "Tiếp tục làm bài thi"
-              ) : (
-                "Bắt đầu làm bài"
-              )}
-            </Button>
+          {canTrackProgress ? (
+            canAttemptMore ? (
+              <Button 
+                data-testid="start-quiz-btn"
+                onClick={handleStartAttempt}
+                disabled={isSubmitting}
+                className="bg-blue-600 hover:bg-blue-700 font-bold px-8 h-12 text-base shadow-sm"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Đang chuẩn bị...
+                  </>
+                ) : currentAttempt ? (
+                  "Tiếp tục làm bài thi"
+                ) : (
+                  "Bắt đầu làm bài"
+                )}
+              </Button>
+            ) : (
+              <div className="flex items-center gap-2 text-amber-700 bg-amber-50 px-4 py-2.5 rounded-lg border border-amber-200 font-medium">
+                <Lock className="h-5 w-5" />
+                Bạn đã sử dụng hết {definition.maxAttempts} lượt làm bài cho phép.
+              </div>
+            )
           ) : (
-            <div className="flex items-center gap-2 text-amber-700 bg-amber-50 px-4 py-2.5 rounded-lg border border-amber-200 font-medium">
-              <Lock className="h-5 w-5" />
-              Bạn đã sử dụng hết {definition.maxAttempts} lượt làm bài cho phép.
+            <div className="p-3 bg-blue-50 border border-blue-200 rounded-md text-blue-800 text-sm font-medium">
+              Chế độ xem trước đề thi dành cho Giảng viên / Quản trị viên.
             </div>
           )}
 
-          {attempts.length > 0 && (
+          {canTrackProgress && attempts.length > 0 && (
             <Button 
               variant="outline"
               onClick={() => setMode('history')}
               className="flex items-center gap-2 h-12 px-6 font-semibold"
             >
               <History className="h-5 w-5 text-gray-600" />
-              Lịch sử làm bài ({attempts.length})
+              Lịch sử làm bài ({totalAttempts})
             </Button>
           )}
         </div>
@@ -348,7 +391,7 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
                           size="sm"
                           onClick={() => {
                             setCurrentAttempt(attempt)
-                            setMode('taking')
+                            setMode('taking') // Giữ nguyên selectedAnswers của attempt hiện tại (Điểm 3)
                           }}
                           className="bg-blue-600 hover:bg-blue-700 font-medium"
                         >
@@ -360,6 +403,35 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
                 ))}
               </tbody>
             </table>
+
+            {/* Phân trang lịch sử khi vượt quá 20 attempt (Điểm 12) */}
+            {historyTotalPages > 1 && (
+              <div className="flex items-center justify-between pt-4 border-t mt-4">
+                <span className="text-xs text-gray-500 font-medium">
+                  Trang {historyPage} / {historyTotalPages} (Tổng {totalAttempts} lượt)
+                </span>
+                <div className="flex items-center gap-2">
+                  <Button 
+                    variant="outline" 
+                    size="icon" 
+                    className="h-8 w-8"
+                    disabled={historyPage <= 1}
+                    onClick={() => setHistoryPage(p => Math.max(1, p - 1))}
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="icon" 
+                    className="h-8 w-8"
+                    disabled={historyPage >= historyTotalPages}
+                    onClick={() => setHistoryPage(p => Math.min(historyTotalPages, p + 1))}
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -368,7 +440,6 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
 
   // ================= VIEW: RESULT (Kết quả bài nộp) =================
   if (mode === 'result' && quizResult) {
-    // QUY TẮC CỐT LÕI: FE dùng trường `passed` từ Backend, KHÔNG tự suy từ score >= 60
     const isPassed = quizResult.passed === true
     const displayQuestions = quizResult.questions || definition.questions
 
@@ -446,7 +517,6 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
         <div className="space-y-6">
           <h3 className="text-lg font-bold text-gray-900 uppercase">Chi tiết bài thi đã nộp:</h3>
           {displayQuestions?.map((q, idx) => {
-            // Tìm kết quả trả lời của câu hỏi này
             const answerRes = quizResult.answers?.find(a => a.questionId === q.id)
             const userSelectedIds = answerRes?.selectedOptionIds || selectedAnswers[q.id] || []
 
@@ -476,7 +546,6 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
                     const isSelected = userSelectedIds.includes(opt.id)
                     const isCorrect = opt.isCorrect === true
 
-                    // Xác định màu sắc hiển thị
                     let containerStyle = "border-slate-200 bg-white"
                     if (quizResult.answersRevealed) {
                       if (isCorrect) {
@@ -498,7 +567,7 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
                             type={q.type === 'single' ? 'radio' : 'checkbox'}
                             name={`result-q-${q.id}`}
                             checked={isSelected}
-                            disabled // KHÓA GIAO DIỆN BÀI NỘP
+                            disabled
                             readOnly
                             className="w-4 h-4 text-blue-600 cursor-not-allowed"
                           />
@@ -580,6 +649,7 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
                 </span>
               </div>
 
+              {/* Danh sách options (Điểm 2: Xử lý qua input onChange, bỏ onClick trên label; Điểm 4: disable khi isSubmitting) */}
               <div className="space-y-2.5 mt-4">
                 {q.options?.map((opt) => {
                   const isChecked = selected.includes(opt.id)
@@ -587,8 +657,9 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
                   return (
                     <label 
                       key={opt.id}
-                      onClick={() => handleSelectOption(q.id, opt.id, q.type)}
                       className={`flex items-center gap-3 p-3.5 rounded-lg border text-sm cursor-pointer transition-all ${
+                        isSubmitting ? 'opacity-60 cursor-not-allowed' : ''
+                      } ${
                         isChecked 
                           ? 'border-blue-600 bg-blue-50/70 shadow-xs' 
                           : 'border-slate-200 hover:bg-slate-50'
@@ -598,7 +669,8 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
                         type={q.type === 'single' ? 'radio' : 'checkbox'}
                         name={`question-${q.id}`}
                         checked={isChecked}
-                        onChange={() => {}} // Đã xử lý ở onClick của thẻ label
+                        disabled={isSubmitting}
+                        onChange={() => handleSelectOption(q.id, opt.id, q.type)}
                         className="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500"
                       />
                       <span className={`font-medium ${isChecked ? 'text-blue-900' : 'text-gray-800'}`}>
@@ -619,7 +691,7 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
           variant="outline"
           onClick={() => {
             if (confirm("Bạn có chắc chắn muốn tạm dừng? Lượt làm bài này sẽ được lưu để bạn tiếp tục sau.")) {
-              setMode('intro')
+              setMode('intro') // Tạm dừng không xóa selectedAnswers (Điểm 3)
             }
           }}
           disabled={isSubmitting}

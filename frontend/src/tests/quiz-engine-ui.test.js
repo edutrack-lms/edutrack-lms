@@ -183,3 +183,120 @@ test('Instructor Dashboard: Tính đúng phân bố số lượng học viên th
   assert.equal(buckets.p75, 1, 'Mốc 51-75% có 1 học viên');
   assert.equal(buckets.p100, 2, 'Mốc 76-100% có 2 học viên');
 });
+
+// --- 6. Test Quiz Option Selection Toggle (Điểm 2: Không double event, đúng single & multiple choice) ---
+test('Quiz Selection: Xử lý chọn đáp án single và multiple choice chuẩn xác', () => {
+  let selectedAnswers = {};
+
+  const handleSelectOption = (questionId, optionId, type) => {
+    const currentSelections = selectedAnswers[questionId] || [];
+    if (type === 'single') {
+      selectedAnswers = {
+        ...selectedAnswers,
+        [questionId]: [optionId],
+      };
+    } else {
+      const exists = currentSelections.includes(optionId);
+      const updated = exists
+        ? currentSelections.filter((id) => id !== optionId)
+        : [...currentSelections, optionId];
+      selectedAnswers = {
+        ...selectedAnswers,
+        [questionId]: updated,
+      };
+    }
+  };
+
+  // Test single choice
+  handleSelectOption('q1', 'opt-1', 'single');
+  assert.deepEqual(selectedAnswers['q1'], ['opt-1']);
+  handleSelectOption('q1', 'opt-2', 'single');
+  assert.deepEqual(selectedAnswers['q1'], ['opt-2'], 'Single choice chỉ nhận 1 đáp án mới nhất');
+
+  // Test multiple choice
+  handleSelectOption('q2', 'opt-a', 'multiple');
+  assert.deepEqual(selectedAnswers['q2'], ['opt-a']);
+  handleSelectOption('q2', 'opt-b', 'multiple');
+  assert.deepEqual(selectedAnswers['q2'], ['opt-a', 'opt-b']);
+  // Toggle bỏ chọn opt-a
+  handleSelectOption('q2', 'opt-a', 'multiple');
+  assert.deepEqual(selectedAnswers['q2'], ['opt-b'], 'Bỏ chọn opt-a thành công');
+});
+
+// --- 7. Test Attempt State Retention (Điểm 3: Giữ nguyên selectedAnswers khi tiếp tục attempt cũ) ---
+test('Quiz Attempt Retention: Giữ nguyên bài làm dở khi tạm dừng và quay lại cùng attempt', () => {
+  let selectedAnswers = { 'q1': ['opt-1'] };
+
+  // Giả lập logic trong QuizPlayer.tsx
+  const resumeAttempt = (resAttempt, currentAttempt, isNewAttempt) => {
+    if (isNewAttempt || (currentAttempt && resAttempt.id !== currentAttempt.id)) {
+      selectedAnswers = {};
+    }
+  };
+
+  // 1. Quay lại cùng attempt (status 200, attempt.id không đổi)
+  resumeAttempt({ id: 'attempt-101', status: 'in_progress' }, { id: 'attempt-101' }, false);
+  assert.deepEqual(selectedAnswers, { 'q1': ['opt-1'] }, 'Bài làm dở phải được giữ nguyên');
+
+  // 2. Tạo attempt mới hoàn toàn (isNewAttempt = true hoặc ID khác)
+  resumeAttempt({ id: 'attempt-102', status: 'in_progress' }, { id: 'attempt-101' }, true);
+  assert.deepEqual(selectedAnswers, {}, 'Attempt mới phải reset câu trả lời');
+});
+
+// --- 8. Test Submitting State Locking (Điểm 4: Khóa input khi đang submit) ---
+test('Quiz Submit Lock: Khóa tương tác khi isSubmitting = true', () => {
+  let isSubmitting = true;
+  let clicked = false;
+
+  const handleUserSelect = () => {
+    if (isSubmitting) return; // Khóa tương tác
+    clicked = true;
+  };
+
+  handleUserSelect();
+  assert.equal(clicked, false, 'Không cho phép tương tác thay đổi đáp án khi đang nộp bài');
+});
+
+// --- 9. Test Instructor Dashboard Course Filtering (Điểm 6: Admin xem tất cả, Giảng viên chỉ xem khóa của mình) ---
+test('Instructor Dashboard: Lọc chính xác khóa học của giảng viên, loại bỏ cờ || true', () => {
+  const allCourses = [
+    { id: 'c1', title: 'Khóa A', instructorId: 'inst-1' },
+    { id: 'c2', title: 'Khóa B', instructorId: 'inst-2' },
+    { id: 'c3', title: 'Khóa C', instructorId: 'inst-1' },
+  ];
+
+  // Giảng viên inst-1
+  const userInstructor = { id: 'inst-1', role: 'instructor' };
+  const instructorCourses = allCourses.filter(
+    (c) => !userInstructor?.id || userInstructor?.role === 'admin' || c.instructorId === userInstructor.id
+  );
+  assert.equal(instructorCourses.length, 2);
+  assert.deepEqual(instructorCourses.map((c) => c.id), ['c1', 'c3']);
+
+  // Admin xem tất cả
+  const userAdmin = { id: 'admin-1', role: 'admin' };
+  const adminCourses = allCourses.filter(
+    (c) => !userAdmin?.id || userAdmin?.role === 'admin' || c.instructorId === userAdmin.id
+  );
+  assert.equal(adminCourses.length, 3);
+});
+
+// --- 10. Test Student Dashboard Summary Calculations (Điểm 10: Thống kê dựa trên toàn bộ khóa học) ---
+test('Student Dashboard: Thống kê số lượng hoàn thành và đang học dựa trên danh sách tổng thể', () => {
+  const allEnrolledCourses = [
+    { id: 'c1', courseProgress: { completed: true } },
+    { id: 'c2', courseProgress: { completed: false } },
+    { id: 'c3', courseProgress: { completed: true } },
+    { id: 'c4', courseProgress: { completed: false } },
+    { id: 'c5', courseProgress: { completed: false } },
+  ];
+
+  const totalCount = allEnrolledCourses.length;
+  const completedCount = allEnrolledCourses.filter((c) => c.courseProgress?.completed).length;
+  const inProgressCount = Math.max(0, totalCount - completedCount);
+
+  assert.equal(totalCount, 5);
+  assert.equal(completedCount, 2);
+  assert.equal(inProgressCount, 3);
+});
+

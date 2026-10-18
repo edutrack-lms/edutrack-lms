@@ -38,11 +38,13 @@ export function InstructorDashboard() {
 
   // 1. Lấy danh sách khóa học để Giảng viên chọn xem
   useEffect(() => {
-    api.get('/courses')
+    api.get('/courses', { params: { limit: 100 } })
       .then((res) => {
         const items = res.data?.items || res.data || []
-        // Lọc khóa học của giảng viên nếu có thông tin instructorId
-        const myCourses = items.filter((c: any) => !user?.id || c.instructorId === user.id || true)
+        // Lọc khóa học của giảng viên (nếu là admin thì xem được tất cả)
+        const myCourses = items.filter((c: any) => 
+          !user?.id || user?.role === 'admin' || c.instructorId === user.id
+        )
         setCourses(myCourses)
         if (myCourses.length > 0) {
           setSelectedCourseId(myCourses[0].id)
@@ -54,7 +56,7 @@ export function InstructorDashboard() {
       .finally(() => {
         setIsLoadingCourses(false)
       })
-  }, [user?.id])
+  }, [user?.id, user?.role])
 
   // 2. Lấy dữ liệu Analytics của khóa học được chọn
   useEffect(() => {
@@ -209,7 +211,7 @@ export function InstructorDashboard() {
             <div className="flex items-center gap-2 mb-6">
               <BarChart2 className="h-5 w-5 text-blue-600" />
               <h2 className="text-base font-bold text-gray-900 uppercase tracking-tight">
-                Phân bố mức độ hoàn thành bài học (CSS thuần)
+                Phân bố mức độ hoàn thành bài học (Trang hiện tại: {analytics?.items?.length || 0} / {analytics?.total || 0} học viên)
               </h2>
             </div>
 
