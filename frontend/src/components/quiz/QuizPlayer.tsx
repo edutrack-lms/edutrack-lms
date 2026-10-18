@@ -73,12 +73,11 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
         setAttempts(attemptItems)
         setTotalAttempts(attemptsRes.data?.total ?? attemptItems.length)
 
-        // Kiểm tra xem có attempt nào đang in_progress không
-        const inProgress = attemptItems.find(a => a.status === 'in_progress')
-        if (inProgress) {
-          setCurrentAttempt(inProgress)
-        } else {
-          setCurrentAttempt(null)
+        // Chỉ xác định active attempt từ trang 1 (nơi chứa attempt mới nhất)
+        // Tuyệt đối không đặt currentAttempt = null khi chuyển sang trang lịch sử cũ (> 1)
+        if (historyPage === 1) {
+          const inProgress = attemptItems.find(a => a.status === 'in_progress')
+          setCurrentAttempt(inProgress || null)
         }
       } catch (histErr: any) {
         // Bỏ qua lỗi history (ví dụ khi preview) mà không làm hỏng màn hình Quiz

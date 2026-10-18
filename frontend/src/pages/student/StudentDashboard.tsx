@@ -31,12 +31,31 @@ export function StudentDashboard() {
     inProgress: 0,
   })
 
-  // 1. Tải số liệu thống kê tổng thể toàn bộ khóa học đã ghi danh (Điểm 10)
+  // 1. Tải số liệu thống kê tổng thể toàn bộ khóa học đã ghi danh (xử lý toàn bộ các trang nếu > 100)
   useEffect(() => {
-    api.get('/me/courses', { params: { page: 1, limit: 100 } })
-      .then((res) => {
-        const allItems: MyCourse[] = res.data?.items || []
-        const totalCount = res.data?.total || allItems.length
+    let isCurrent = true
+
+    const fetchAllCoursesForStats = async () => {
+      try {
+        const firstRes = await api.get('/me/courses', { params: { page: 1, limit: 100 } })
+        if (!isCurrent) return
+        let allItems: MyCourse[] = firstRes.data?.items || []
+        const totalCount = firstRes.data?.total ?? allItems.length
+        const totalPages = Math.ceil(totalCount / 100)
+
+        if (totalPages > 1) {
+          const promises = []
+          for (let p = 2; p <= totalPages; p++) {
+            promises.push(api.get('/me/courses', { params: { page: p, limit: 100 } }))
+          }
+          const results = await Promise.all(promises)
+          if (!isCurrent) return
+          for (const r of results) {
+            const pageItems: MyCourse[] = r.data?.items || []
+            allItems = allItems.concat(pageItems)
+          }
+        }
+
         const completedCount = allItems.filter(c => c.courseProgress?.completed).length
         const inProgressCount = Math.max(0, totalCount - completedCount)
         setStats({
@@ -44,10 +63,16 @@ export function StudentDashboard() {
           completed: completedCount,
           inProgress: inProgressCount,
         })
-      })
-      .catch((err) => {
+      } catch (err) {
         console.error("Lỗi tải thống kê tổng quan My Courses:", err)
-      })
+      }
+    }
+
+    fetchAllCoursesForStats()
+
+    return () => {
+      isCurrent = false
+    }
   }, [])
 
   // 2. Tải danh sách phân trang hiển thị ở bảng

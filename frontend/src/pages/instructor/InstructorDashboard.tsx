@@ -36,26 +36,52 @@ export function InstructorDashboard() {
   const [page, setPage] = useState(1)
   const limit = 20
 
-  // 1. Lấy danh sách khóa học để Giảng viên chọn xem
+  // 1. Lấy danh sách khóa học để Giảng viên chọn xem (xử lý toàn bộ các trang nếu > 100)
   useEffect(() => {
-    api.get('/courses', { params: { limit: 100 } })
-      .then((res) => {
-        const items = res.data?.items || res.data || []
+    let isCurrent = true
+    setIsLoadingCourses(true)
+
+    const fetchAllCourses = async () => {
+      try {
+        const firstRes = await api.get('/courses', { params: { page: 1, limit: 100 } })
+        if (!isCurrent) return
+        let allItems: any[] = firstRes.data?.items || (Array.isArray(firstRes.data) ? firstRes.data : [])
+        const totalCount = firstRes.data?.total ?? allItems.length
+        const totalPages = Math.ceil(totalCount / 100)
+
+        if (totalPages > 1) {
+          const promises = []
+          for (let p = 2; p <= totalPages; p++) {
+            promises.push(api.get('/courses', { params: { page: p, limit: 100 } }))
+          }
+          const results = await Promise.all(promises)
+          if (!isCurrent) return
+          for (const r of results) {
+            const pageItems = r.data?.items || (Array.isArray(r.data) ? r.data : [])
+            allItems = allItems.concat(pageItems)
+          }
+        }
+
         // Lọc khóa học của giảng viên (nếu là admin thì xem được tất cả)
-        const myCourses = items.filter((c: any) => 
+        const myCourses = allItems.filter((c: any) => 
           !user?.id || user?.role === 'admin' || c.instructorId === user.id
         )
         setCourses(myCourses)
         if (myCourses.length > 0) {
           setSelectedCourseId(myCourses[0].id)
         }
-      })
-      .catch((err) => {
+      } catch (err) {
         console.error("Lỗi lấy danh sách khóa học:", err)
-      })
-      .finally(() => {
-        setIsLoadingCourses(false)
-      })
+      } finally {
+        if (isCurrent) setIsLoadingCourses(false)
+      }
+    }
+
+    fetchAllCourses()
+
+    return () => {
+      isCurrent = false
+    }
   }, [user?.id, user?.role])
 
   // 2. Lấy dữ liệu Analytics của khóa học được chọn
