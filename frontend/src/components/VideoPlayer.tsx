@@ -61,52 +61,17 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
     const video = videoRef.current
     if (!video) return
 
-    const targetTime = Number(lastPosition) || 0
-    if (targetTime <= 0) return
-
-    let isResumed = false
-    let retryTimer1: ReturnType<typeof setTimeout> | null = null
-    let retryTimer2: ReturnType<typeof setTimeout> | null = null
-
-    const applyResume = () => {
-      if (isResumed && Math.abs(video.currentTime - targetTime) <= 1) return
-      if (video.readyState >= 1) { // HAVE_METADATA
-        try {
-          isSeekingForResumeRef.current = true
-          video.currentTime = targetTime
-          lastKnownTimeRef.current = Math.floor(targetTime)
-          isResumed = true
-        } catch (e) {
-          console.warn("Không thể tua video:", e)
-        }
+    const handleLoadedMetadata = () => {
+      if (lastPosition > 0 && lastPosition < video.duration) {
+        isSeekingForResumeRef.current = true
+        video.currentTime = lastPosition
+        lastKnownTimeRef.current = Math.floor(lastPosition)
       }
     }
 
-    applyResume()
-
-    video.addEventListener("loadedmetadata", applyResume)
-    video.addEventListener("loadeddata", applyResume)
-    video.addEventListener("canplay", applyResume)
-
-    // Đảm bảo tua đúng vị trí kể cả khi Chromium khởi tạo pipeline trễ hoặc không có Range
-    retryTimer1 = setTimeout(() => {
-      if (!hasInteractedRef.current && Math.abs(video.currentTime - targetTime) > 1) {
-        applyResume()
-      }
-    }, 100)
-
-    retryTimer2 = setTimeout(() => {
-      if (!hasInteractedRef.current && Math.abs(video.currentTime - targetTime) > 1) {
-        applyResume()
-      }
-    }, 300)
-
+    video.addEventListener("loadedmetadata", handleLoadedMetadata)
     return () => {
-      if (retryTimer1) clearTimeout(retryTimer1)
-      if (retryTimer2) clearTimeout(retryTimer2)
-      video.removeEventListener("loadedmetadata", applyResume)
-      video.removeEventListener("loadeddata", applyResume)
-      video.removeEventListener("canplay", applyResume)
+      video.removeEventListener("loadedmetadata", handleLoadedMetadata)
     }
   }, [lessonId, lastPosition, url])
 
@@ -324,7 +289,6 @@ export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, c
       <video
         ref={videoRef}
         src={url}
-        preload="auto"
         controls
         className="w-full h-full object-contain"
         onTimeUpdate={handleTimeUpdate}

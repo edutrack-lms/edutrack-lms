@@ -690,7 +690,10 @@ export function QuizPlayer({ quizId, lessonTitle, canTrackProgress, onQuizComple
         <Button 
           variant="outline"
           onClick={() => {
-            if (confirm("Bạn có chắc chắn muốn tạm dừng? Lượt làm bài này sẽ được lưu để bạn tiếp tục sau.")) {
+            const shouldPause = typeof window !== 'undefined' && typeof window.confirm === 'function'
+              ? window.confirm("Bạn có chắc chắn muốn tạm dừng? Lượt làm bài này sẽ được lưu để bạn tiếp tục sau.")
+              : true
+            if (shouldPause) {
               setMode('intro') // Tạm dừng không xóa selectedAnswers (Điểm 3)
             }
           }}

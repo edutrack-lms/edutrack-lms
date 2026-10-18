@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { act, loadSource, render, React } from './helpers/render.js';
 
 /**
  * Unit Test Suite: Frontend Sprint 5 - Quiz Engine & Dashboards
@@ -299,4 +300,322 @@ test('Student Dashboard: Thống kê số lượng hoàn thành và đang học 
   assert.equal(completedCount, 2);
   assert.equal(inProgressCount, 3);
 });
+
+// =========================================================================
+// PHẦN II: KIỂM THỬ HỒI QUY VỚI COMPONENT THẬT (MOUNT BẰNG REACT / JSDOM)
+// =========================================================================
+
+// --- 11. Component Test: CourseEditor tải đúng UUID thật và truyền cho QuizEditor (Điểm 1) ---
+test('Component Test (CourseEditor): Tải UUID thật và gọi POST /lessons/:id/quiz với lessonId thật thay vì q1', async (t) => {
+  const posts = [];
+  const courseData = {
+    id: 'course-uuid-999',
+    title: 'Testing Course',
+    instructorId: 'inst-1',
+    modules: [
+      {
+        id: 'mod-uuid-1',
+        title: 'Module 1',
+        lessons: [
+          {
+            id: 'lesson-uuid-777',
+            title: 'Quiz Lesson 1',
+            type: 'quiz',
+            quizId: null,
+          },
+        ],
+      },
+    ],
+  };
+
+  const { CourseEditor } = loadSource('pages/instructor/CourseEditor.tsx', {
+    '@/lib/api': {
+      api: {
+        get: async (url) => {
+          if (url === '/courses/course-uuid-999') return { data: courseData };
+          if (url.startsWith('/quizzes/')) return { data: { id: 'quiz-uuid-123', title: 'Testing', maxAttempts: 3, questions: [] } };
+          throw new Error('Unexpected GET ' + url);
+        },
+        post: async (url, data) => {
+          posts.push({ url, data });
+          return { data: { id: 'quiz-uuid-123', status: 'published', title: data?.title || 'Testing', maxAttempts: 3, questions: [] } };
+        },
+        put: async () => ({ data: {} }),
+        patch: async () => ({ data: {} }),
+      },
+    },
+    'react-router-dom': {
+      useParams: () => ({ id: 'course-uuid-999' }),
+    },
+  });
+
+  const view = await render(CourseEditor);
+  t.after(() => view.unmount());
+
+  const publishBtn = view.container.querySelector('[data-testid="publish-quiz-btn"]');
+  assert.ok(publishBtn, 'Nút Xuất bản Quiz phải tồn tại');
+  await act(async () => { publishBtn.click(); });
+
+  assert.equal(posts.length > 0, true, 'Phải có API POST tạo quiz');
+  assert.equal(posts[0].url, '/lessons/lesson-uuid-777/quiz', 'Endpoint POST phải dùng lessonId thật lesson-uuid-777, KHÔNG dùng q1');
+});
+
+// --- 12. Component Test: QuizPlayer Multiple Choice tương tác một lần qua onChange (Điểm 2) ---
+test('Component Test (QuizPlayer): Click chọn đáp án multiple choice toggle chính xác một lần, không double click', async (t) => {
+  const definition = {
+    id: 'quiz-multi',
+    title: 'Multiple Choice Quiz',
+    status: 'published',
+    maxAttempts: 3,
+    questions: [
+      {
+        id: 'q-multi',
+        text: 'Chọn các đáp án đúng',
+        type: 'multiple',
+        points: 10,
+        options: [
+          { id: 'opt-a', text: 'Đáp án A' },
+          { id: 'opt-b', text: 'Đáp án B' },
+        ],
+      },
+    ],
+  };
+
+  const { QuizPlayer } = loadSource('components/quiz/QuizPlayer.tsx', {
+    '@/lib/api': {
+      api: {
+        get: async (url) => {
+          if (url.includes('/attempts')) return { data: { items: [], total: 0 } };
+          return { data: definition };
+        },
+        post: async () => ({
+          data: { id: 'attempt-1', quizId: 'quiz-multi', attemptNo: 1, status: 'in_progress' },
+        }),
+      },
+    },
+  });
+
+  const view = await render(QuizPlayer, { quizId: 'quiz-multi', canTrackProgress: true });
+  t.after(() => view.unmount());
+
+  const startBtn = view.container.querySelector('[data-testid="start-quiz-btn"]');
+  assert.ok(startBtn);
+  await act(async () => { startBtn.click(); });
+
+  const label = view.container.querySelector('label');
+  const checkbox = view.container.querySelector('input[type="checkbox"]');
+  assert.ok(label && checkbox);
+  assert.equal(checkbox.checked, false, 'Ban đầu chưa chọn');
+
+  // Click label lần 1 -> checked: true
+  await act(async () => { label.click(); });
+  assert.equal(checkbox.checked, true, 'Click label lần 1 phải bật checked = true');
+
+  // Click label lần 2 -> checked: false
+  await act(async () => { label.click(); });
+  assert.equal(checkbox.checked, false, 'Click label lần 2 phải tắt checked = false (không bị double click revert)');
+});
+
+// --- 13. Component Test: QuizPlayer bảo toàn câu trả lời khi tạm dừng & tiếp tục (Điểm 3) ---
+test('Component Test (QuizPlayer): Tạm dừng và tiếp tục cùng attempt không làm mất đáp án đã chọn', async (t) => {
+  const definition = {
+    id: 'quiz-resume',
+    title: 'Resume Quiz',
+    status: 'published',
+    maxAttempts: 3,
+    questions: [
+      {
+        id: 'q1',
+        text: 'Câu hỏi 1',
+        type: 'single',
+        points: 10,
+        options: [{ id: 'opt-1', text: 'Opt 1' }],
+      },
+    ],
+  };
+
+  let attemptsData = [];
+  const { QuizPlayer } = loadSource('components/quiz/QuizPlayer.tsx', {
+    '@/lib/api': {
+      api: {
+        get: async (url) => {
+          if (url.includes('/attempts')) return { data: { items: attemptsData, total: attemptsData.length } };
+          return { data: definition };
+        },
+        post: async () => {
+          const attempt = { id: 'att-100', quizId: 'quiz-resume', attemptNo: 1, status: 'in_progress' };
+          attemptsData = [attempt];
+          return { status: 200, data: attempt };
+        },
+      },
+    },
+  });
+
+  const view = await render(QuizPlayer, { quizId: 'quiz-resume', canTrackProgress: true });
+  t.after(() => view.unmount());
+
+  // Bắt đầu làm bài
+  const startBtn = view.container.querySelector('[data-testid="start-quiz-btn"]');
+  await act(async () => { startBtn.click(); });
+
+  // Chọn đáp án
+  const radio = view.container.querySelector('input[type="radio"]');
+  await act(async () => { radio.click(); });
+  assert.equal(radio.checked, true);
+
+  // Tạm dừng (giả lập confirm true)
+  const originalConfirm = globalThis.window.confirm;
+  globalThis.window.confirm = () => true;
+  globalThis.confirm = () => true;
+  const pauseBtn = Array.from(view.container.querySelectorAll('button')).find((b) => b.textContent.includes('Tạm dừng'));
+  assert.ok(pauseBtn);
+  await act(async () => { pauseBtn.click(); });
+  globalThis.window.confirm = originalConfirm;
+  delete globalThis.confirm;
+
+  // Trở lại màn hình intro: Bấm tiếp tục làm bài thi
+  const resumeBtn = view.container.querySelector('[data-testid="start-quiz-btn"]');
+  assert.match(resumeBtn.textContent, /Tiếp tục/);
+  await act(async () => { resumeBtn.click(); });
+
+  // Kiểm tra đáp án đã chọn trước đó vẫn được giữ nguyên
+  const resumedRadio = view.container.querySelector('input[type="radio"]');
+  assert.equal(resumedRadio.checked, true, 'Đáp án đã chọn phải được giữ nguyên khi tiếp tục attempt');
+});
+
+// --- 14. Component Test: QuizPlayer xử lý Submit thành công độc lập với lỗi fetch history (Điểm 5) ---
+test('Component Test (QuizPlayer): Submit thành công hiển thị màn hình kết quả ngay cả khi fetch history lỗi', async (t) => {
+  const definition = {
+    id: 'quiz-sub',
+    title: 'Submit Quiz',
+    status: 'published',
+    maxAttempts: 3,
+    questions: [
+      {
+        id: 'q1',
+        text: 'Câu 1',
+        type: 'single',
+        points: 10,
+        options: [{ id: 'opt-1', text: 'Opt 1' }],
+      },
+    ],
+  };
+
+  let submitCalled = false;
+  let historyFailsAfterSubmit = false;
+
+  const { QuizPlayer } = loadSource('components/quiz/QuizPlayer.tsx', {
+    '@/lib/api': {
+      api: {
+        get: async (url) => {
+          if (url.includes('/attempts')) {
+            if (historyFailsAfterSubmit) throw new Error('Network error on history fetch');
+            return { data: { items: [], total: 0 } };
+          }
+          return { data: definition };
+        },
+        post: async (url) => {
+          if (url.includes('/submit')) {
+            submitCalled = true;
+            historyFailsAfterSubmit = true; // Giả lập lỗi khi gọi GET /attempts tiếp theo
+            return {
+              data: {
+                id: 'sub-result-1',
+                attemptNo: 1,
+                status: 'submitted',
+                score: 100,
+                passed: true,
+                answersRevealed: true,
+                questions: definition.questions,
+                answers: [{ questionId: 'q1', selectedOptionIds: ['opt-1'], awardedPoints: 10 }],
+              },
+            };
+          }
+          return { data: { id: 'att-submit', quizId: 'quiz-sub', attemptNo: 1, status: 'in_progress' } };
+        },
+      },
+    },
+  });
+
+  const view = await render(QuizPlayer, { quizId: 'quiz-sub', canTrackProgress: true });
+  t.after(() => view.unmount());
+
+  // Bắt đầu và nộp bài
+  const startBtn = view.container.querySelector('[data-testid="start-quiz-btn"]');
+  await act(async () => { startBtn.click(); });
+
+  const submitBtn = view.container.querySelector('[data-testid="submit-quiz-btn"]');
+  assert.ok(submitBtn);
+  await act(async () => { submitBtn.click(); });
+
+  assert.equal(submitCalled, true);
+  // Kết quả thi phải hiển thị thành công, không bị lỗi nghẽn bởi GET history
+  const resultContainer = view.container.querySelector('[data-testid="quiz-result-container"]');
+  assert.ok(resultContainer, 'Màn hình kết quả phải hiển thị');
+  const statusBadge = view.container.querySelector('[data-testid="quiz-result-status"]');
+  assert.match(statusBadge.textContent, /ĐẠT/);
+});
+
+// --- 15. Component Test: QuizPlayer chế độ xem trước Giảng viên / Quản trị viên (Điểm 7) ---
+test('Component Test (QuizPlayer): Giảng viên xem trước đề thi không bị sập trang khi /attempts trả 403', async (t) => {
+  const definition = {
+    id: 'quiz-preview',
+    title: 'Preview Quiz',
+    status: 'draft',
+    maxAttempts: 3,
+    questions: [],
+  };
+
+  const { QuizPlayer } = loadSource('components/quiz/QuizPlayer.tsx', {
+    '@/lib/api': {
+      api: {
+        get: async (url) => {
+          if (url.includes('/attempts')) {
+            const err = new Error('Forbidden');
+            err.response = { status: 403 };
+            throw err;
+          }
+          return { data: definition };
+        },
+      },
+    },
+  });
+
+  // canTrackProgress = false đại diện cho Giảng viên / Admin chưa enroll
+  const view = await render(QuizPlayer, { quizId: 'quiz-preview', canTrackProgress: false });
+  t.after(() => view.unmount());
+
+  assert.match(view.container.textContent, /Chế độ xem trước đề thi dành cho Giảng viên/);
+});
+
+// --- 16. Component Test: CourseCatalog Nút Thử lại khi gặp lỗi (Điểm 11) ---
+test('Component Test (CourseCatalog): Bấm nút "Thử lại" kích hoạt gọi lại API fetch courses', async (t) => {
+  let fetchCount = 0;
+  const { CourseCatalog } = loadSource('pages/courses/CourseCatalog.tsx', {
+    '@/lib/api': {
+      api: {
+        get: async () => {
+          fetchCount++;
+          if (fetchCount === 1) throw new Error('API down');
+          return { data: { items: [{ id: 'c1', title: 'React 101' }], total: 1 } };
+        },
+      },
+    },
+    'react-router-dom': {
+      Link: ({ children, ...props }) => React.createElement('a', props, children),
+    },
+  });
+
+  const view = await render(CourseCatalog);
+  t.after(() => view.unmount());
+
+  assert.equal(fetchCount, 1);
+  const retryBtn = Array.from(view.container.querySelectorAll('button')).find((b) => b.textContent.includes('Thử lại'));
+  assert.ok(retryBtn, 'Nút Thử lại phải xuất hiện khi fetch lỗi');
+
+  await act(async () => { retryBtn.click(); });
+  assert.equal(fetchCount, 2, 'Click Thử lại phải kích hoạt fetch API lần 2');
+  assert.match(view.container.textContent, /React 101/);
+});
+
 
