@@ -1,6 +1,5 @@
 // tests/e2e/quiz/quiz.api.spec.js
 // QA-QUIZ-01 / Sprint 5 (D2): API test quiz trên DB test. Mỗi test tự seed dữ liệu riêng.
-// Đã đối chiếu với backend/routes/quiz.routes.js, backend/services/quiz.service.js.
 import { test, expect } from '@playwright/test';
 import bcrypt from 'bcryptjs';
 import { getDbClient, insertUser, insertCourse, insertModule, insertLesson, insertEnrollment } from '../helpers/db.js';
@@ -53,6 +52,24 @@ function quizInput({ maxAttempts = 3 } = {}) {
   };
 }
 
+// Một câu nhiều đáp án (2 đáp án đúng a, b; 1 sai c), 2 điểm.
+function multiQuizInput() {
+  return {
+    title: 'Quiz multi',
+    maxAttempts: 2,
+    questions: [
+      {
+        text: 'multi', type: 'multiple', points: 2,
+        options: [
+          { text: 'a', isCorrect: true },
+          { text: 'b', isCorrect: true },
+          { text: 'c', isCorrect: false },
+        ],
+      },
+    ],
+  };
+}
+
 // Tạo quiz rồi publish (student không làm được bài khi quiz còn là draft).
 async function createAndPublishQuiz(request, token, lessonId, input) {
   const created = await request.post(`${API}/lessons/${lessonId}/quiz`, { headers: auth(token), data: input });
@@ -82,6 +99,9 @@ const firstQuestionCorrect = (quiz) => {
   const q = quiz.questions[0];
   return [{ questionId: q.id, selectedOptionIds: q.options.filter((o) => o.isCorrect).map((o) => o.id) }];
 };
+
+// Chọn đáp án theo text (dùng cho câu nhiều đáp án).
+const pickByText = (q, texts) => q.options.filter((o) => texts.includes(o.text)).map((o) => o.id);
 
 test('QZ-AUTH-01: maxAttempts = 0 bị từ chối (400)', async ({ request }) => {
   const s = await seedQuizLesson();
@@ -131,6 +151,26 @@ test('QZ-SC-02: đúng câu 3 điểm trên tổng 5 điểm → score 60, đạ
   expect(body.passed).toBe(true);
 });
 
+test('QZ-SC-03: câu nhiều đáp án chấm trọn câu, chọn thiếu hoặc sai đều 0 điểm', async ({ request }) => {
+  const s = await seedQuizLesson();
+  const instructor = await login(request, s.instructorEmail);
+  const student = await login(request, s.studentEmail);
+  const quiz = await createAndPublishQuiz(request, instructor, s.lessonId, multiQuizInput());
+  const q = quiz.questions[0];
+
+  // Lượt 1: chỉ chọn a (thiếu b) → 0 điểm
+  const id1 = await startAndGetId(request, student, quiz.id);
+  const first = await (await submit(request, student, id1, [{ questionId: q.id, selectedOptionIds: pickByText(q, ['a']) }])).json();
+  expect(first.score).toBe(0);
+  expect(first.passed).toBe(false);
+
+  // Lượt 2: chọn đúng a và b → 100 điểm
+  const id2 = await startAndGetId(request, student, quiz.id);
+  const second = await (await submit(request, student, id2, [{ questionId: q.id, selectedOptionIds: pickByText(q, ['a', 'b']) }])).json();
+  expect(second.score).toBe(100);
+  expect(second.passed).toBe(true);
+});
+
 test('QZ-REV-01: chưa đạt và còn lượt thì không lộ đáp án', async ({ request }) => {
   const s = await seedQuizLesson();
   const instructor = await login(request, s.instructorEmail);
@@ -153,6 +193,36 @@ test('QZ-REV-02: đạt thì lộ đáp án', async ({ request }) => {
   expect(body.answersRevealed).toBe(true);
 });
 
+test('QZ-REV-03: hết lượt mà không đạt thì lộ đáp án ở lượt cuối', async ({ request }) => {
+  const s = await seedQuizLesson();
+  const instructor = await login(request, s.instructorEmail);
+  const student = await login(request, s.studentEmail);
+  const quiz = await createAndPublishQuiz(request, instructor, s.lessonId, quizInput({ maxAttempts: 2 }));
+
+  const id1 = await startAndGetId(request, student, quiz.id);
+  const firstBody = await (await submit(request, student, id1, [])).json();
+  expect(firstBody.answersRevealed).toBe(false);
+
+  const id2 = await startAndGetId(request, student, quiz.id);
+  const lastBody = await (await submit(request, student, id2, [])).json();
+  expect(lastBody.passed).toBe(false);
+  expect(lastBody.answersRevealed).toBe(true);
+});
+
+test('QZ-SUB-01: nộp lại cùng đáp án vẫn 200 và điểm không đổi', async ({ request }) => {
+  const s = await seedQuizLesson();
+  const instructor = await login(request, s.instructorEmail);
+  const student = await login(request, s.studentEmail);
+  const quiz = await createAndPublishQuiz(request, instructor, s.lessonId, quizInput({ maxAttempts: 2 }));
+  const id = await startAndGetId(request, student, quiz.id);
+  const answers = firstQuestionCorrect(quiz);
+  const first = await submit(request, student, id, answers);
+  const again = await submit(request, student, id, answers);
+  expect(first.status()).toBe(200);
+  expect(again.status()).toBe(200);
+  expect((await again.json()).score).toBe((await first.json()).score);
+});
+
 test('QZ-SUB-02: nộp lại đáp án khác bị 409 và dữ liệu đã lưu không đổi', async ({ request }) => {
   const s = await seedQuizLesson();
   const instructor = await login(request, s.instructorEmail);
@@ -164,6 +234,19 @@ test('QZ-SUB-02: nộp lại đáp án khác bị 409 và dữ liệu đã lưu 
   const saved = await (await request.get(`${API}/submissions/${id}`, { headers: auth(student) })).json();
   expect(saved.score).toBe(first.score);
   expect(saved.submittedAt).toBe(first.submittedAt);
+});
+
+test('QZ-SUB-03: nộp đồng thời hai request cùng đáp án đều 200, điểm khớp nhau', async ({ request }) => {
+  const s = await seedQuizLesson();
+  const instructor = await login(request, s.instructorEmail);
+  const student = await login(request, s.studentEmail);
+  const quiz = await createAndPublishQuiz(request, instructor, s.lessonId, quizInput({ maxAttempts: 2 }));
+  const id = await startAndGetId(request, student, quiz.id);
+  const answers = firstQuestionCorrect(quiz);
+  const [r1, r2] = await Promise.all([submit(request, student, id, answers), submit(request, student, id, answers)]);
+  expect(r1.status()).toBe(200);
+  expect(r2.status()).toBe(200);
+  expect((await r1.json()).score).toBe((await r2.json()).score);
 });
 
 test('QZ-AUTH-03: sửa quiz khi đã có bài nộp bị 409', async ({ request }) => {
