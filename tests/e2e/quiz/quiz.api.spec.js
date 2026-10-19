@@ -262,3 +262,15 @@ test('QZ-AUTH-03: sửa quiz khi đã có bài nộp bị 409', async ({ request
   });
   expect(res.status()).toBe(409);
 });
+test('QZ-SC-04: chọn thêm đáp án sai trong câu nhiều đáp án → 0 điểm', async ({ request }) => {
+  const s = await seedQuizLesson();
+  const instructor = await login(request, s.instructorEmail);
+  const student = await login(request, s.studentEmail);
+  const quiz = await createAndPublishQuiz(request, instructor, s.lessonId, { ...multiQuizInput(), maxAttempts: 1 });
+  const q = quiz.questions[0];
+
+  const id = await startAndGetId(request, student, quiz.id);
+  const body = await (await submit(request, student, id, [{ questionId: q.id, selectedOptionIds: pickByText(q, ['a', 'b', 'c']) }])).json();
+  expect(body.score).toBe(0);
+  expect(body.passed).toBe(false);
+});
