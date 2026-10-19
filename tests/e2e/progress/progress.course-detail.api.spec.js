@@ -287,9 +287,34 @@ test.describe('Course Detail — token không hợp lệ', () => {
   });
 });
 
-test.describe('Course Detail — pending / blocked', () => {
+test.describe('Course Detail — lesson quiz và pending', () => {
+  let ctx;
+  let quizLessonId;
+  test.beforeEach(async ({ request }) => {
+    ctx = await seedContext(request);
+    const db = await getDbClient();
+    try {
+      const mod = await db.query('SELECT id FROM modules WHERE course_id = $1 LIMIT 1', [ctx.courseId]);
+      const q = await db.query(
+        `INSERT INTO lessons (module_id, title, type, order_index)
+         VALUES ($1, 'Quiz 1', 'quiz', 1) RETURNING id`,
+        [mod.rows[0].id],
+      );
+      quizLessonId = q.rows[0].id;
+    } finally {
+      await db.end?.();
+    }
+  });
+
+  test('lesson quiz => progress=null', async ({ request }) => {
+    const res = await getDetail(request, ctx, ctx.studentA.token);
+    expect(res.status()).toBe(200);
+    const lesson = findById(await res.json(), quizLessonId);
+    expect(lesson, 'lesson quiz phải có trong outline').toBeTruthy();
+    expect(lesson.progress).toBeNull();
+  });
+
   test.skip('enrollment dropped => không có progress — TODO seed đổi status enrollment qua DB (cần tên bảng/cột từ Tú)', async () => {});
-  test.skip('lesson quiz => progress=null — TODO seed lesson quiz', async () => {});
   test.skip('video processing/failed vẫn giữ progress đã lưu nhưng ẩn URL — TODO seed asset 3 trạng thái (#99)', async () => {});
   test.skip('course draft: student không thấy, owner/admin thấy — TODO seed course draft', async () => {});
 });
