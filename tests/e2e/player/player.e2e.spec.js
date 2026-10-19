@@ -186,6 +186,53 @@
     expect(Number(rows[0].last_position)).toBe(sent.watchedSeconds);
     expect(rows[0].completed).toBe(false);
   });
+    test('PLAYER-RETRY-01: lỗi mạng khi lưu progress → tự gửi lại sau khoảng 5 giây', async ({ page }) => {
+    const { course, email } = await seedPlayable({ status: 'ready' });
+    await serveVideo(page);
+    await loginUI(page, email);
+    await page.goto(`${FE}/courses/${course.id}`);
+    await page.getByText('L1', { exact: true }).click();
+    const video = page.locator('video');
+    await expect(video).toBeVisible();
+
+    let attempts = 0;
+    const times = [];
+    await page.route(/\/progress$/, async (route) => {
+      if (route.request().method() !== 'POST') return route.continue();
+      attempts += 1;
+      times.push(Date.now());
+      if (attempts === 1) return route.abort('failed');
+      return route.continue();
+    });
+
+    await video.evaluate((v) => v.play().catch(() => {}));
+    await expect.poll(() => attempts, { timeout: 25_000 }).toBeGreaterThanOrEqual(2);
+    expect(times[1] - times[0]).toBeGreaterThanOrEqual(4500);
+  });
+    test('PLAYER-PAUSE-01: bấm tạm dừng → gửi progress đúng vị trí lúc dừng', async ({ page }) => {
+    const { course, email } = await seedPlayable({ status: 'ready' });
+    await serveVideo(page);
+    await loginUI(page, email);
+    await page.goto(`${FE}/courses/${course.id}`);
+    await page.getByText('L1', { exact: true }).click();
+    const video = page.locator('video');
+    await expect(video).toBeVisible();
+
+    await video.evaluate((v) => v.play().catch(() => {}));
+    await page.waitForTimeout(3000);
+    const pausedAt = await video.evaluate((v) => {
+      v.pause();
+      return v.currentTime;
+    });
+
+    const req = await page.waitForRequest(
+      (r) => r.url().includes('/progress') && r.method() === 'POST',
+      { timeout: 25_000 }
+    );
+    const { watchedSeconds } = req.postDataJSON();
+    expect(watchedSeconds).toBeGreaterThanOrEqual(Math.floor(pausedAt) - 1);
+    expect(watchedSeconds).toBeLessThanOrEqual(Math.ceil(pausedAt) + 1);
+  });
   test('PLAYER-RESUME-02: sau khi người dùng tua tay, canplay không kéo video về lastPosition', async ({ page }) => {
     const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
     await db.query(
