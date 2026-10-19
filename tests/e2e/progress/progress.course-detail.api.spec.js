@@ -306,7 +306,7 @@ test.describe('Course Detail — lesson quiz và pending', () => {
     }
   });
 
-  test('lesson quiz => progress=null', async ({ request }) => {
+  test('lesson quiz chưa có tiến độ → progress=null', async ({ request }) => {
     const res = await getDetail(request, ctx, ctx.studentA.token);
     expect(res.status()).toBe(200);
     const lesson = findById(await res.json(), quizLessonId);
