@@ -185,8 +185,7 @@ jobs:
         working-directory: tests
         env:
           VIDEO_FIXTURE_PATH: ${{ github.workspace }}/tests/fixtures/lesson-120s.mp4
-        run: npx playwright test e2e/progress/ e2e/videos/ e2e/player/ --reporter=line,html
-
+        run: npx playwright test e2e/progress/ e2e/videos/ e2e/player/ e2e/quiz/ --reporter=line,html
       - name: Record commit under test
         if: always()
         run: |
