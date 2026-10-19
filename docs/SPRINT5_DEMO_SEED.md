@@ -43,7 +43,7 @@ Preflight kiểm tra các cột cần dùng, CHECK đã validate của 004/005 v
 | s5.demo.sticky@example.test | Student đã xem hết video, quiz lần 1 đạt 100, lần 2 đạt 0 |
 | s5.demo.outsider@example.test | Student chưa enroll, dùng kiểm tra bị chặn khi Start |
 
-Một course published `[S5 DEMO v1] Quiz, progress & dashboard`, một module:
+Course tham chiếu published `[S5 DEMO v1] Quiz, progress & dashboard`, một module:
 - Video bắt buộc, asset ready: URL/thời lượng từ cấu hình.
 - Quiz bắt buộc, published, maxAttempts=3.
 - Video optional, cùng URL/thời lượng, không tham gia mẫu số tiến độ.
@@ -105,6 +105,8 @@ try {
   $env:SEED_DEMO_VIDEO_DURATION = $demoVideoDuration
   node scripts/seed-sprint5-demo.js
   if ($LASTEXITCODE -ne 0) { throw 'Seed failed; xem ma loi, khong tu xoa/reset du lieu.' }
+  node scripts/seed-sprint5-demo.js
+  if ($LASTEXITCODE -ne 0) { throw 'Seed rerun failed.' }
   node scripts/seed-sprint5-demo.js --verify
   if ($LASTEXITCODE -ne 0) { throw 'Verify failed.' }
 }
@@ -158,9 +160,65 @@ finally {
 }
 ```
 
-Kỳ vọng nếu DB sẵn sàng: 10 tests pass, 0 fail, 0 skip (3 test độc lập + 1 parent tích hợp + 6 subtests).
+Kỳ vọng nếu DB sẵn sàng: 12 tests pass, 0 fail, 0 skip (4 test độc lập + 1 parent tích hợp + 7 subtests).
 Nếu thiếu URL, test tích hợp SKIP; không tính là pass.
 Coverage: seed hai lần/đồng thời, không đổi dữ liệu ngoài demo, rollback khi lỗi giữa chừng, đăng nhập bằng hash qua password service, số liệu analytics/progress qua service thật, quyền outsider, giữ nguyên hoạt động Submit sau rerun và phát hiện fixture bị thay đổi/thiếu.
 
 Trước bàn giao An/Tài: chạy seed thật với video thực, ghi SHA của PR seed, DB/phiên bản PG, log tạo/rerun/verify, IDs và ảnh API/dashboard. Giữ mật khẩu ngoài evidence.
 CI và Browser E2E cần xác nhận riêng; test service không thay thế E2E hoặc kiểm chứng video phát được.
+
+## Bổ sung Quiz Editor sau PR #117
+
+Bản bổ sung dựa trên main `8ddda41`, trước lần seed Neon đầu tiên.
+CLI xuất thêm object `editor` với courseId, moduleId, emptyLessonId,
+draftLessonId và draftQuizId. Tám tài khoản cũ giữ nguyên.
+
+Course riêng `[S5 DEMO v1] Quiz Editor playground` thuộc instructor demo,
+status draft, không có enrollment hoặc attempt ban đầu. Hai lesson quiz optional:
+
+- `editor.emptyLessonId`: chưa có quiz, dùng tạo quiz qua API.
+- `editor.draftLessonId`: có `editor.draftQuizId`, status draft, chưa có câu hỏi
+  hoặc attempt. Publish ngay phải báo `400 INVALID_QUIZ`; thêm câu hỏi hợp lệ rồi publish.
+
+Đăng nhập instructor demo hoặc admin; các route sau có prefix `/api/v1`:
+
+1. `POST /lessons/{editor.emptyLessonId}/quiz`: tạo draft, nhận 201, lưu ID trả về.
+2. `GET /quizzes/{editor.draftQuizId}`: đọc draft rỗng, nhận 200.
+3. `PUT /quizzes/{quizId}`: sửa đề, nhận 200, trạng thái draft.
+4. `POST /quizzes/{quizId}/publish`: nhận 200, trạng thái published sau khi có câu hỏi hợp lệ.
+
+Body mẫu cho POST/PUT:
+
+```json
+{
+  "title": "Quiz Editor demo",
+  "maxAttempts": 3,
+  "questions": [{
+    "text": "1 + 1 = ?",
+    "type": "single",
+    "points": 1,
+    "options": [
+      {"text": "2", "isCorrect": true},
+      {"text": "3", "isCorrect": false}
+    ]
+  }]
+}
+```
+
+Course vẫn draft sau khi publish quiz; đây là fixture authoring, không phải luồng
+student làm bài. Course tham chiếu cũ vẫn có 5 students, averageScore 83.33,
+passRate 66.67 và tiến độ 0/0/50/100/100. Danh sách course của instructor có thêm
+course playground; không dùng tổng số course toàn instructor làm chỉ số bất biến.
+
+Chạy lại/--verify giữ nguyên tên, status, maxAttempts, questions/options do editor
+thay đổi, cũng như quiz mới tạo trên emptyLessonId. Chỉ kiểm tra ID và liên kết
+cha/owner/type cố định cho các dòng playground. Không seed câu hỏi/option cố định
+cho draft vì service update thay toàn bộ câu hỏi. Xóa một dòng nền vẫn báo thiếu,
+không tự phục hồi; chuyển lesson type/parent hoặc owner vẫn báo conflict.
+
+Nếu DB đã seed bản cũ `94ba6b1`, bản bổ sung sẽ báo SEED_PARTIAL_DATA thay vì tự
+nâng cấp một phần. Không xóa/reset DB chung để khắc phục. Phối hợp chủ DB lập
+phương án bổ sung riêng. Neon hiện chưa seed nên dùng bản mới cho lần đầu.
+
+Bàn giao: seed -> seed lần hai -> --verify, lưu ba kết quả và SHA thực tế.
+Chạy test tự động chỉ trên DB riêng, không trên Neon tích hợp.

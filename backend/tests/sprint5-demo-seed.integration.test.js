@@ -77,7 +77,33 @@ test('demo seed is atomic, idempotent and compatible with quiz/progress services
       assert.equal(old.passed,false); assert.equal(old.answersRevealed,true);
       await assert.rejects(quiz.start(db,id('quiz'),{id:id('user/outsider'),role:'student'}), {code:'FORBIDDEN'});
     });
-    await t.test('real demo activity survives a seed rerun', async () => {
+    await t.test('editor create/update/publish survive rerun and preserve reference analytics', async () => {
+      const quiz = require('../services/quiz.service');
+      const { analytics } = require('../services/course-summary.service');
+      const actor = { id: id('user/instructor'), role: 'instructor' };
+      const editor = buildFixture(config.videoUrl, config.duration).editor;
+      const stats = await analytics(db, id('course'), actor, 1, 20);
+      const input = { title: 'Edited through service', maxAttempts: 2, questions: [{
+        text: '1 + 1?', type: 'single', points: 1,
+        options: [{ text: '2', isCorrect: true }, { text: '3', isCorrect: false }]
+      }] };
+      const draft = await quiz.read(db, editor.draftQuizId, actor);
+      assert.equal(draft.status, 'draft');
+      assert.equal(draft.questions.length, 0);
+      await assert.rejects(quiz.mutate(db, draft.id, null, actor, 'publish'), { code: 'INVALID_QUIZ' });
+      const created = await quiz.create(db, editor.emptyLessonId, input, actor);
+      assert.equal(created.status, 'draft');
+      await quiz.mutate(db, draft.id, input, actor, 'update');
+      for (const quizId of [created.id, draft.id])
+        assert.equal((await quiz.mutate(db, quizId, null, actor, 'publish')).status, 'published');
+      const before = await snapshot(db);
+      assert.equal((await seedDemo(db, config)).action, 'already-present-preserved');
+      assert.equal((await seedDemo(db, config, { verifyOnly: true })).action, 'verified');
+      assert.deepEqual(await snapshot(db), before);
+      assert.deepEqual(await analytics(db, id('course'), actor, 1, 20), stats);
+      assert.equal((await db.query('SELECT count(*)::int AS n FROM submissions WHERE quiz_id=ANY($1::uuid[])', [[created.id, draft.id]])).rows[0].n, 0);
+    });
+    await t.test('real demo activity survives a seed rerun' , async () => {
       const quiz = require('../services/quiz.service');
       const actor = {id:id('user/active'),role:'student'};
       const started = await quiz.start(db,id('quiz'),actor);

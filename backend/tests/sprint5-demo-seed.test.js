@@ -45,3 +45,16 @@ test('runner requires explicit database, demo confirmation, real URL and duratio
   for (const change of [{ NODE_ENV: 'production' }, { SEED_EXPECTED_DATABASE: '' }, { SEED_DEMO_CONFIRM: '' }, { SEED_DEMO_VIDEO_URL: 'file:///tmp/a.mp4' }, { SEED_DEMO_VIDEO_DURATION: '0' }, { SEED_DEMO_VIDEO_DURATION: '1.5' }])
     assert.throws(() => configFromEnv({ ...env, ...change }), e => e.code.startsWith('SEED_'));
 });
+
+test('editor playground starts editable and isolated from reference metrics', () => {
+  const rows = table => f.rows.filter(x => x.table === table).map(x => x.row);
+  assert.equal(rows('courses').find(r => r.id === f.editor.courseId).status, 'draft');
+  assert.equal(rows('quizzes').some(q => q.lesson_id === f.editor.emptyLessonId), false);
+  assert.equal(rows('quizzes').find(q => q.id === f.editor.draftQuizId).status, 'draft');
+  assert.equal(rows('questions').some(q => q.quiz_id === f.editor.draftQuizId), false);
+  assert.equal(rows('submissions').some(s => s.quiz_id === f.editor.draftQuizId), false);
+  assert.equal(rows('enrollments').some(e => e.course_id === f.editor.courseId), false);
+  const lessons = rows('lessons').filter(l => l.module_id === f.editor.moduleId);
+  assert.equal(lessons.length, 2);
+  assert.ok(lessons.every(l => !l.required && l.type === 'quiz'));
+});
