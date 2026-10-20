@@ -1,9 +1,9 @@
 # Ma trận kiểm thử Quiz Sprint 5 (D1)
 
 - Người phụ trách: Nguyễn Hữu Tài (M4 QA/DevOps)
-- Mốc code: `main` @ `64dbdac` (gồm #109 backend quiz, #110 backlog)
+- Mốc code: `main` @ `81ea926` (gồm #109 backend quiz, #110 backlog, #114 frontend quiz)
 - Phạm vi: Quiz engine backend (FR-11, FR-12, FR-13, BR-03, BR-05), migration 005, và tiến độ khóa học liên quan.
-- Ngoài phạm vi D1: Browser E2E quiz (D3–D4, chờ selector từ An và PR #114 merge).
+- Ngoài phạm vi D1: Browser E2E quiz (D3–D4).
 
 ## Quy ước
 
@@ -20,9 +20,10 @@
 | ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
 |---|---|---|---|---|---|---|---|
 | QZ-AUTH-01 | `maxAttempts` phải >= 1 | Giảng viên đăng nhập | Tạo quiz với `maxAttempts: 0` | HTTP 400, không tạo quiz | API | `sprint5.integration.test.js` (dòng ~48) | Đã có |
-| QZ-AUTH-02 | Câu multiple choice có nhiều đáp án đúng, lưu đúng vào `answer_options` | Quiz có câu multiple choice | Tạo và đọc lại quiz | Đáp án đúng được lưu đầy đủ, không mất | API, DB | `quiz-migration.integration.test.js` | Đã có (kiểm tra thêm ở D2) |
+| QZ-AUTH-02 | Đáp án đúng được lưu đầy đủ trong `options.is_correct`; `answer_options` chỉ lưu lựa chọn của bài nộp | Quiz có câu multiple choice | Tạo và đọc lại quiz definition | Đáp án đúng còn nguyên trong `options.is_correct`; không tạo dữ liệu `answer_options` khi tạo quiz | API, DB | `quiz-migration.integration.test.js` | Đã có (kiểm tra thêm ở D2) |
 | QZ-AUTH-03 | Sửa quiz khi đã có bài nộp phải bị khóa | Quiz đã có ít nhất 1 submission | Sửa nội dung quiz | HTTP 409, mã lỗi `QUIZ_LOCKED` | API | Có một phần trong `sprint5.integration.test.js` | Cần viết (kiểm tra đủ các trường hợp) |
 | QZ-AUTH-04 | Đổi loại câu hỏi sau khi có bài nộp phải bị chặn | Quiz đã có submission | Đổi single ↔ multiple | HTTP 409 | API | Có một phần | Cần viết |
+| QZ-AUTH-05 | Xóa quiz đã có lượt làm bị khóa | Quiz đã có attempt | `DELETE /api/v1/quizzes/{quizId}` | HTTP 409 `QUIZ_LOCKED` | API | Cần kiểm tra | Cần viết |
 
 ## B. Làm bài và giới hạn lượt (FR-12, FR-13)
 
@@ -40,9 +41,9 @@
 |---|---|---|---|---|---|---|---|
 | QZ-SC-01 | Nộp rỗng được 0 điểm | Quiz có câu hỏi | Nộp không chọn gì | Điểm 0, không đạt | API | `sprint5.integration.test.js` | Đã có |
 | QZ-SC-02 | Một đáp án đúng đủ 60 điểm thì đạt | Quiz tổng 100 điểm, 1 đáp án đúng đủ 60 | Nộp đúng câu 1 | `score = 60`, `passed = true`, `percent = 100` (điểm quy về 100 theo tổng câu) | API | `sprint5.integration.test.js` ("60 points passes with percent 100") | Đã có |
-| QZ-SC-03 | Multiple choice chỉ đúng khi chọn đúng toàn bộ tập đáp án | Câu có 2 đáp án đúng | Chọn 1 trong 2 đáp án đúng | Câu đó 0 điểm | API | Cần kiểm tra | Cần viết |
-| QZ-SC-04 | Làm tròn không được làm đạt sai | Tổng 20000, 13 câu đúng cho 11999 | Nộp | `passed = false`, hiển thị 59,995% | API | `quiz-threshold.integration.test.js` | Đã có |
-| QZ-SC-05 | Đúng 60% thì đạt | Tổng 20000, đáp án cho đúng 12000 điểm | Nộp | `passed = true` | API | Cần kiểm tra | Cần viết |
+| QZ-SC-03 | Multiple choice chỉ đúng khi chọn đúng toàn bộ tập đáp án | Câu có 2 đáp án đúng | Chọn 1 trong 2 đáp án đúng | Câu đó 0 điểm | API | `quiz.api.spec.js` (QZ-SC-03, đã merge #118) | Đã có |
+| QZ-SC-04 | Chọn thêm đáp án sai trong câu multiple choice → 0 điểm | Câu có 2 đáp án đúng (a, b) và 1 sai (c) | Chọn a, b, c | Câu đó 0 điểm, không đạt | API | `quiz.api.spec.js` (QZ-SC-04, PR #121, chưa merge) | Đã có (chờ merge #121) |
+| QZ-SC-05 | Làm tròn không được làm đạt sai | Tổng 20000, 13 câu đúng cho 11999 | Nộp | Hiển thị score 60 nhưng `passed = false` (không ghi expected là 59,995%) | API | `quiz-threshold.integration.test.js` | Đã có |
 
 ## D. Nộp bài và tính bất biến (FR-12)
 
@@ -60,16 +61,16 @@
 |---|---|---|---|---|---|---|---|
 | QZ-REV-01 | Chưa đạt và còn lượt thì không lộ đáp án | Lượt chưa đạt, còn quota | Xem kết quả | `answersRevealed = false`, không có đáp án đúng | API | `sprint5.integration.test.js` | Đã có |
 | QZ-REV-02 | Đạt thì lộ đáp án | Lượt đã đạt | Xem kết quả | `answersRevealed = true` | API | `sprint5.integration.test.js` | Đã có |
-| QZ-REV-03 | Hết lượt mà chưa đạt thì lộ đáp án | Đã dùng hết `maxAttempts`, không đạt | Xem kết quả | `answersRevealed = true` | API | Cần kiểm tra | Cần viết |
+| QZ-REV-03 | Hết lượt, không còn lượt đang làm thì được mở đáp án dù chưa đạt | Đã dùng hết `maxAttempts`, không đạt, không có active attempt | Xem kết quả (`GET /submissions/:id`) | `answersRevealed = true` | API | Cần kiểm tra | Cần viết |
 | QZ-REV-04 | FE dùng `passed` từ backend, không tự suy từ điểm | Điểm 60 nhưng `passed` từ backend | Đối chiếu response | Field `passed` là nguồn duy nhất | API (contract) | Cần kiểm tra | Cần viết |
 
 ## F. Quyền truy cập và bảo mật (BR-07, SEC-04)
 
 | ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| QZ-SEC-01 | Student A không đọc được lượt của student B | Hai student cùng quiz | A đọc lượt của B | Bị từ chối, không lộ dữ liệu | API | Có một phần (quyền cross-student) | Cần viết đủ các endpoint |
+| QZ-SEC-01 | Student A đọc bài nộp của student B bị từ chối | Hai student cùng quiz | A gọi `GET /submissions/:id` của B | HTTP 403 `FORBIDDEN`, không lộ dữ liệu | API | Có một phần (quyền cross-student) | Cần viết đủ endpoint |
 | QZ-SEC-02 | Student không xem đáp án của quiz chưa đạt | Lượt chưa đạt | Gọi endpoint đáp án trực tiếp | Không trả đáp án | API | Cần kiểm tra | Cần viết |
-| QZ-SEC-03 | HTTP code khi student khác đọc submission | — | — | — | — | — | **Chờ xác nhận** với Quân (401, 403 hay 404?) |
+| QZ-SEC-03 | Không có token khi đọc bài nộp | — | Gọi `GET /submissions/:id` không token | HTTP 401 | API | Cần kiểm tra | Cần viết |
 
 ## G. Migration 005 (multiple choice, backfill)
 
@@ -79,7 +80,7 @@
 | QZ-MIG-02 | Đáp án cũ được backfill sang `answer_options` | DB có dữ liệu cũ (`selected_option_id`) | Chạy 005 | Mapping đúng, đáp án cũ giữ nguyên | DB | `quiz-migration.integration.test.js` | Đã có |
 | QZ-MIG-03 | Chạy lại migration không tạo trùng | Đã chạy 005 | Chạy lại | Không lỗi, dữ liệu không đổi | DB | `quiz-migration.integration.test.js` | Đã có |
 | QZ-MIG-04 | Thiếu một trong năm CHECK phải được khôi phục | Schema partial | Chạy 005 | Mỗi CHECK được kiểm tra độc lập theo tên và bảng | DB | `quiz-migration.integration.test.js` | Đã có |
-| QZ-MIG-05 | Chỉ phân loại multiple choice cho lịch sử đã chọn | Dữ liệu cũ có đáp án chưa chọn | Chạy 005 | Không backfill đáp án chưa chọn | DB | `quiz-migration.integration.test.js` | Đã có |
+| QZ-MIG-05 | Phân loại multiple theo số đáp án đúng; backfill `answer_options` chỉ từ `selected_option_id` | Dữ liệu cũ có câu multiple với đáp án đúng chưa được chọn | Chạy 005 | Không thêm đáp án chưa chọn vào `answer_options`; loại câu đúng theo số đáp án đúng | DB | `quiz-migration.integration.test.js` | Đã có |
 
 ## H. Tiến độ khóa học (BR-05, FR-10)
 
@@ -99,15 +100,15 @@
 
 | ID | Luồng | Trạng thái |
 |---|---|---|
-| QZ-E2E-01 | Student làm bài và nộp | Chờ selector từ An và merge #114 |
-| QZ-E2E-02 | Student xem kết quả Đạt / Chưa đạt | Chờ |
-| QZ-E2E-03 | Student làm lại đến hết lượt | Chờ |
-| QZ-E2E-04 | Giảng viên tạo, sửa, xuất bản quiz (Editor) | Chờ |
-| QZ-E2E-05 | Dashboard học viên và giảng viên | Chờ |
+| QZ-E2E-01 | Student làm bài và nộp | Đã có: `quiz.browser.spec.js` (QZ-UI-01/02, PR Browser E2E) |
+| QZ-E2E-02 | Student xem kết quả Đạt / Chưa đạt | Đã có: QZ-UI-01/02 |
+| QZ-E2E-03 | Student làm lại đến hết lượt | Chưa viết |
+| QZ-E2E-04 | Giảng viên tạo, sửa, xuất bản quiz (Editor) | Đã có: `editor.browser.spec.js` (EDITOR-UI-01), chưa có ca sửa |
+| QZ-E2E-05 | Dashboard học viên và giảng viên | Đã có: `dashboard.browser.spec.js` (DASH-UI-01/02) |
 
 ## K. Câu hỏi còn mở (cần chốt trước D2)
 
-1. Mapping với `TC-QUIZ-01..07` trong PDF Phân công Topic 16: cần đối chiếu tên và nội dung từng TC với bảng trên.
-2. HTTP code khi student khác đọc submission (QZ-SEC-03).
-3. Route nào trả 409 khi xóa quiz đang có bài nộp (chưa xác nhận trong assertion).
+1. Mapping với `TC-QUIZ-01..07` trong PDF Phân công Topic 16: cần đối chiếu tên và nội dung từng TC với bảng trên, Linh xác nhận.
+2. Đã chốt theo góp ý của Quân (#115): student khác đọc submission trả 403 `FORBIDDEN`; không có token trả 401.
+3. Đã chốt theo góp ý của Quân (#115): xóa quiz đã có bài nộp trả 409 `QUIZ_LOCKED`.
 4. Chưa xác nhận đầy đủ các test rollback và quyền truy cập ở các endpoint phụ.
