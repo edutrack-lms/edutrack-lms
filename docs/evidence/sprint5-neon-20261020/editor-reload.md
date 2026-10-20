@@ -1,0 +1,84 @@
+- banner:
+  - link "EduTrack":
+    - /url: /
+    - generic: EduTrack
+  - button "Log Out":
+    - text: Log Out
+- main:
+  - 'heading "EDIT COURSE: [S5 DEMO v1] Quiz Editor playground" [level=1]'
+  - button "Save Draft"
+  - button "Publish Course"
+  - heading "COURSE STRUCTURE" [level=2]
+  - generic: Quiz Editor
+  - generic: Quiz Editor empty (Quiz)
+  - generic: Quiz Editor draft (Quiz)
+  - button "Add Lesson/Quiz":
+    - text: Add Lesson/Quiz
+  - button "Add Module":
+    - text: Add Module
+  - heading "CONTENT EDITOR" [level=2]
+  - generic: "Title:"
+  - textbox: Quiz Editor empty
+  - generic: "Type:"
+  - radio "Video"
+  - generic: Video
+  - radio "Quiz" [checked]
+  - generic: Quiz
+  - heading "BIÊN TẬP ĐỀ THI QUIZ" [level=3]
+  - text: "Trạng thái:"
+  - strong: Đã xuất bản (Published)
+  - button "Lưu bản nháp":
+    - text: Lưu bản nháp
+  - button "Xuất bản Quiz":
+    - text: Xuất bản Quiz
+  - heading "Cấu hình chung" [level=4]
+  - text: "Tiêu đề Quiz:"
+  - textbox "Nhập tên bài kiểm tra...": "[S5 VERIFY 2026-10-20] Quiz Editor"
+  - text: "Số lượt làm bài tối đa:"
+  - spinbutton: "3"
+  - heading "Danh sách câu hỏi (2)" [level=4]
+  - button "Thêm câu hỏi":
+    - text: Thêm câu hỏi
+  - generic: Câu hỏi 1
+  - generic: "Điểm:"
+  - spinbutton: "1"
+  - button:
+  - text: "Nội dung câu hỏi:"
+  - textbox "Nhập câu hỏi tại đây...": 2 + 2 = ?
+  - generic: "Loại trắc nghiệm:"
+  - radio "Một đáp án đúng (Single Choice)" [checked]
+  - text: Một đáp án đúng (Single Choice)
+  - radio "Nhiều đáp án đúng (Multiple Choice)"
+  - text: Nhiều đáp án đúng (Multiple Choice)
+  - text: "Các phương án lựa chọn (Tích chọn để đánh dấu đáp án đúng):"
+  - radio
+  - textbox "Đáp án A...": "5"
+  - radio [checked]
+  - textbox "Đáp án B...": "4"
+  - button "Thêm đáp án lựa chọn":
+    - text: Thêm đáp án lựa chọn
+  - generic: Câu hỏi 2
+  - generic: "Điểm:"
+  - spinbutton: "1"
+  - button:
+  - text: "Nội dung câu hỏi:"
+  - textbox "Nhập câu hỏi tại đây...": Chọn tất cả số chẵn
+  - generic: "Loại trắc nghiệm:"
+  - radio "Một đáp án đúng (Single Choice)"
+  - text: Một đáp án đúng (Single Choice)
+  - radio "Nhiều đáp án đúng (Multiple Choice)" [checked]
+  - text: Nhiều đáp án đúng (Multiple Choice)
+  - text: "Các phương án lựa chọn (Tích chọn để đánh dấu đáp án đúng):"
+  - checkbox [checked]
+  - textbox "Đáp án A...": "2"
+  - button:
+  - checkbox
+  - textbox "Đáp án B...": "3"
+  - button:
+  - checkbox [checked]
+  - textbox "Đáp án C...": "4"
+  - button:
+  - button "Thêm đáp án lựa chọn":
+    - text: Thêm đáp án lựa chọn
+  - button "Thêm câu hỏi trắc nghiệm":
+    - text: Thêm câu hỏi trắc nghiệm

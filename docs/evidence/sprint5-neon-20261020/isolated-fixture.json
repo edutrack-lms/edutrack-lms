@@ -1,0 +1,12 @@
+{
+  "purpose": "Isolated submit acceptance; original demo enrollments/submissions/progress remain unchanged.",
+  "email": "s5.verify.20261020@example.test",
+  "courseId": "578a4af8-42f5-4ffb-93f1-2d6c13fe88ec",
+  "moduleId": "22355851-b683-4dbb-a45f-8abb64529f35",
+  "lessonId": "b7b684ac-218c-4794-8bf9-a94b1a25f46c",
+  "quizId": "669c3db6-956c-4f59-9595-0f2f99b5ff51",
+  "published": true,
+  "studentId": "bf83eb5a-bc69-46a1-a5e8-0e7a7fa83c83",
+  "courseUrl": "http://localhost:5173/courses/578a4af8-42f5-4ffb-93f1-2d6c13fe88ec",
+  "readyAt": "2026-10-20T07:35:05.897Z"
+}

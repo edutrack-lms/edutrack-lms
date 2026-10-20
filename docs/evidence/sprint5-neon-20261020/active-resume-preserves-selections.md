@@ -1,0 +1,44 @@
+- banner:
+  - link "EduTrack":
+    - /url: /
+    - generic: EduTrack
+  - button "Đăng xuất":
+    - text: Đăng xuất
+- main:
+  - generic: "Tiến độ khóa học:"
+  - generic: 0%
+  - generic: Đã hoàn thành 0 / 2 bài học bắt buộc
+  - generic: ĐANG LÀM BÀI THI (LƯỢT 1 / 3)
+  - 'heading "S5 demo: single + multiple" [level=2]'
+  - generic: Không giới hạn thời gian làm bài
+  - generic: "Câu 1:"
+  - text: 2 + 2 = ?
+  - generic: (Chọn 1 đáp án)
+  - generic: 1 điểm
+  - radio "5"
+  - generic: "5"
+  - radio "4" [checked]
+  - generic: "4"
+  - generic: "Câu 2:"
+  - text: Chon tat ca so chan / Select all even numbers.
+  - generic: (Chọn tất cả các đáp án đúng)
+  - generic: 1 điểm
+  - checkbox "4" [checked]
+  - generic: "4"
+  - checkbox "2" [checked]
+  - generic: "2"
+  - checkbox "3"
+  - generic: "3"
+  - button "Tạm dừng & Quay lại"
+  - button "Nộp bài kiểm tra"
+  - heading "S5 demo quiz" [level=1]
+  - heading "Course Content (Modules & Lessons)" [level=2]
+  - generic "Sprint 5 demo":
+    - text: Sprint 5 demo
+  - list:
+    - generic: S5 demo video
+    - generic: S5 demo quiz
+    - generic: S5 demo optional
+    - generic: "Đã xem: 100%"
+- contentinfo:
+  - generic: © 2026 EduTrack LMS. Đồ án nhóm M1 - M5.

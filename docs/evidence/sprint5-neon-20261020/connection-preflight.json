@@ -1,0 +1,50 @@
+{
+  "recordedAt": "2026-10-19T19:07:46.838Z",
+  "applicationSha": "81ea926ae84fdf2a06b1d6c74901c84cc5b81415",
+  "seedSha": "f8f4b24683ca4dd489871bb94fc1e1bddd4007e9",
+  "apiBaseUrl": "http://localhost:3000/api/v1",
+  "healthUrl": "http://localhost:3000/health",
+  "metadata": {
+    "database": "edutrack_integration",
+    "role": "edutrack_integration_owner",
+    "postgres_version": "17.11 (59c914d)"
+  },
+  "tls": {
+    "encrypted": true,
+    "authorized": true,
+    "protocol": "TLSv1.3",
+    "postgresBackend": {
+      "ssl": false,
+      "version": null,
+      "cipher": null
+    }
+  },
+  "schema": {
+    "answer_options": true,
+    "question_type": true
+  },
+  "demoAccountCount": 8,
+  "analytics": {
+    "totalStudents": 5,
+    "submittedStudentQuizPairs": 3,
+    "averageScore": 83.33,
+    "passRate": 66.67
+  },
+  "progress": {
+    "new": 0,
+    "active": 0,
+    "failed": 50,
+    "passed": 100,
+    "sticky": 100
+  },
+  "sticky": {
+    "latestQuizScore": 0,
+    "completed": true
+  },
+  "editor": {
+    "course_status": "draft",
+    "quiz_status": "draft",
+    "question_count": 0
+  },
+  "verification": "Read-only PostgreSQL transaction and existing services; no sign-in or learning writes performed."
+}

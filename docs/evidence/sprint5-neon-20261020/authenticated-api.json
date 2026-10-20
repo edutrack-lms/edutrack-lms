@@ -1,0 +1,336 @@
+{
+  "recordedAt": "2026-10-20T04:55:53.331Z",
+  "applicationSha": "81ea926ae84fdf2a06b1d6c74901c84cc5b81415",
+  "transport": "verified-wss",
+  "checks": [
+    {
+      "name": "login-instructor",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "instructor"
+      }
+    },
+    {
+      "name": "session-instructor",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "instructor"
+      }
+    },
+    {
+      "name": "login-admin",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "admin"
+      }
+    },
+    {
+      "name": "session-admin",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "admin"
+      }
+    },
+    {
+      "name": "login-new",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "session-new",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "login-active",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "session-active",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "login-failed",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "session-failed",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "login-passed",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "session-passed",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "login-sticky",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "session-sticky",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "login-outsider",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "session-outsider",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "role": "student"
+      }
+    },
+    {
+      "name": "analytics-instructor",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "totalStudents": 5,
+        "submittedStudentQuizPairs": 3,
+        "averageScore": 83.33,
+        "passRate": 66.67
+      }
+    },
+    {
+      "name": "analytics-admin",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "totalStudents": 5,
+        "submittedStudentQuizPairs": 3,
+        "averageScore": 83.33,
+        "passRate": 66.67
+      }
+    },
+    {
+      "name": "my-courses-new",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "progress": 0,
+        "completed": false,
+        "latestQuizScore": null
+      }
+    },
+    {
+      "name": "history-new",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "total": 0,
+        "statuses": []
+      }
+    },
+    {
+      "name": "my-courses-active",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "progress": 0,
+        "completed": false,
+        "latestQuizScore": null
+      }
+    },
+    {
+      "name": "history-active",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "total": 1,
+        "statuses": [
+          "in_progress"
+        ]
+      }
+    },
+    {
+      "name": "active-start-reuses-attempt",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "attemptId": "8d913cac-d6b8-525e-a12f-9931821c85b1",
+        "totalBefore": 1,
+        "totalAfter": 1
+      }
+    },
+    {
+      "name": "my-courses-failed",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "progress": 50,
+        "completed": false,
+        "latestQuizScore": 50
+      }
+    },
+    {
+      "name": "history-failed",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "total": 1,
+        "statuses": [
+          "submitted"
+        ]
+      }
+    },
+    {
+      "name": "result-failed",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "score": 50,
+        "passed": false,
+        "answersRevealed": false
+      }
+    },
+    {
+      "name": "my-courses-passed",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "progress": 100,
+        "completed": true,
+        "latestQuizScore": 100
+      }
+    },
+    {
+      "name": "history-passed",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "total": 1,
+        "statuses": [
+          "submitted"
+        ]
+      }
+    },
+    {
+      "name": "result-passed",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "score": 100,
+        "passed": true,
+        "answersRevealed": true
+      }
+    },
+    {
+      "name": "my-courses-sticky",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "progress": 100,
+        "completed": true,
+        "latestQuizScore": 0
+      }
+    },
+    {
+      "name": "history-sticky",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "total": 2,
+        "statuses": [
+          "submitted",
+          "submitted"
+        ]
+      }
+    },
+    {
+      "name": "result-sticky",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "score": 0,
+        "passed": false,
+        "answersRevealed": true
+      }
+    },
+    {
+      "name": "outsider-start-forbidden",
+      "passed": true,
+      "observed": {
+        "status": 403,
+        "code": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "student-analytics-forbidden",
+      "passed": true,
+      "observed": {
+        "status": 403,
+        "code": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "editor-published-persisted",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "courseStatus": "draft",
+        "quizId": "a385ae6a-38d3-487f-8fb6-eccafa2eb51b",
+        "quizStatus": "published",
+        "questionTypes": [
+          "single",
+          "multiple"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "passed": 35,
+    "failed": 0
+  },
+  "scope": "Authenticated HTTP checks against shared Neon through local API. No quiz submission, progress write or enrollment write. Active Start reuses seeded attempt; outsider Start is denied. Editor writes were performed separately through UI in the draft playground."
+}

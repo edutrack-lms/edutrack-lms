@@ -1,0 +1,56 @@
+- banner:
+  - link "EduTrack":
+    - /url: /
+    - generic: EduTrack
+  - button "Đăng xuất":
+    - text: Đăng xuất
+- main:
+  - generic: "Tiến độ khóa học:"
+  - generic: 100%
+  - text: ĐÃ HOÀN THÀNH
+  - generic: Đã hoàn thành 1 / 1 bài học bắt buộc
+  - button:
+  - 'heading "Lịch sử làm bài: [S5 VERIFY] Single + Multiple" [level=2]'
+  - button "Quay lại"
+  - table:
+    - rowgroup:
+      - 'row "Lượt # Thời gian nộp Trạng thái Điểm số Thao tác"':
+        - 'columnheader "Lượt #"'
+        - columnheader "Thời gian nộp"
+        - columnheader "Trạng thái"
+        - columnheader "Điểm số"
+        - columnheader "Thao tác"
+    - rowgroup:
+      - row "Lần 3 07:38:31 20/10/2026 Đã nộp bài 0 / 100 Xem chi tiết":
+        - cell "Lần 3"
+        - cell "07:38:31 20/10/2026"
+        - cell "Đã nộp bài":
+          - generic: Đã nộp bài
+        - cell "0 / 100"
+        - cell "Xem chi tiết":
+          - button "Xem chi tiết"
+      - row "Lần 2 07:37:33 20/10/2026 Đã nộp bài 100 / 100 Xem chi tiết":
+        - cell "Lần 2"
+        - cell "07:37:33 20/10/2026"
+        - cell "Đã nộp bài":
+          - generic: Đã nộp bài
+        - cell "100 / 100"
+        - cell "Xem chi tiết":
+          - button "Xem chi tiết"
+      - row "Lần 1 07:37:11 20/10/2026 Đã nộp bài 50 / 100 Xem chi tiết":
+        - cell "Lần 1"
+        - cell "07:37:11 20/10/2026"
+        - cell "Đã nộp bài":
+          - generic: Đã nộp bài
+        - cell "50 / 100"
+        - cell "Xem chi tiết":
+          - button "Xem chi tiết"
+  - heading "S5 verification quiz" [level=1]
+  - heading "Course Content (Modules & Lessons)" [level=2]
+  - generic "Verification":
+    - text: Verification
+  - list:
+    - generic: S5 verification quiz
+    - generic: "Tiến độ: 100%"
+- contentinfo:
+  - generic: © 2026 EduTrack LMS. Đồ án nhóm M1 - M5.

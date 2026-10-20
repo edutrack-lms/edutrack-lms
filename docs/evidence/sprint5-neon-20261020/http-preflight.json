@@ -1,0 +1,28 @@
+[
+  {
+    "path": "/health",
+    "status": 200,
+    "body": {
+      "status": "OK",
+      "message": "Database connected"
+    }
+  },
+  {
+    "path": "/api/v1/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177",
+    "status": 200,
+    "courseId": "1ad2af83-de44-5cd8-a5f0-63ec34066177",
+    "title": "[S5 DEMO v1] Quiz, progress & dashboard",
+    "modules": 1,
+    "publicCourseProgress": null
+  },
+  {
+    "path": "/api/v1/me/courses",
+    "status": 401,
+    "code": "AUTH_REQUIRED"
+  },
+  {
+    "path": "CORS preflight",
+    "status": 204,
+    "allowedOrigin": "http://localhost:5173"
+  }
+]
