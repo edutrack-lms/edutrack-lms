@@ -1,0 +1,139 @@
+{
+  "recordedAt": "2026-10-20T19:14:30.334295+00:00",
+  "scope": "Offline evidence integrity, fixture identity and documentation reconciliation by Tu; no live Neon SQL/HTTP, seed or migration executed.",
+  "applicationSha": "81ea926ae84fdf2a06b1d6c74901c84cc5b81415",
+  "seedSha": "f8f4b24683ca4dd489871bb94fc1e1bddd4007e9",
+  "evidenceSha": "b4c0369e31b3fee2847b2cee5815b0c4d3e655f1",
+  "evidenceUrl": "https://github.com/edutrack-lms/edutrack-lms/pull/124",
+  "manifest": {
+    "path": "docs/evidence/sprint5-neon-20261020/manifest.json",
+    "sha256": "79f0841288b44db6a9b36e71919811f01115faf43ac4c2f8537b77510958ed0f",
+    "filesChecked": 38,
+    "sizeMismatches": 0,
+    "sha256Mismatches": 0,
+    "checkedFiles": [
+      "README.md",
+      "active-resume-preserves-selections.md",
+      "active-resume.jpg",
+      "authenticated-api.json",
+      "connection-preflight.json",
+      "connection-wss.json",
+      "editor-published.jpg",
+      "editor-reload.md",
+      "failed-dashboard.md",
+      "failed-result.jpg",
+      "failed-result.md",
+      "http-preflight.json",
+      "instructor-dashboard-final.md",
+      "instructor-dashboard.jpg",
+      "instructor-summary.jpg",
+      "isolated-empty-sticky-completion.md",
+      "isolated-empty-sticky.jpg",
+      "isolated-fail.jpg",
+      "isolated-fixture.json",
+      "isolated-history-three-attempts.md",
+      "isolated-history.jpg",
+      "isolated-instructor-analytics.jpg",
+      "isolated-instructor-analytics.md",
+      "isolated-pass.jpg",
+      "isolated-postchecks.json",
+      "isolated-student-dashboard.jpg",
+      "isolated-student-dashboard.md",
+      "isolated-submit-partial-fail.md",
+      "isolated-submit-pass.md",
+      "outsider-dashboard.md",
+      "quiz-history-locked.jpg",
+      "quiz-history-locked.md",
+      "sticky-dashboard.jpg",
+      "sticky-dashboard.md",
+      "sticky-history.md",
+      "sticky-result.jpg",
+      "sticky-result.md",
+      "ui-index.json"
+    ]
+  },
+  "sourceHttpResults": {
+    "runs": [
+      {
+        "file": "docs/evidence/sprint5-neon-20261020/authenticated-api.json",
+        "reportedPassed": 35,
+        "reportedFailed": 0
+      },
+      {
+        "file": "docs/evidence/sprint5-neon-20261020/isolated-postchecks.json",
+        "reportedPassed": 8,
+        "reportedFailed": 0
+      }
+    ],
+    "reportedPassed": 43,
+    "reportedFailed": 0,
+    "httpRequestsReexecuted": 0,
+    "ciTestsRunByThisCheck": 0
+  },
+  "consistencyChecks": {
+    "isolatedFixtureEqualsPostchecks": true,
+    "isolatedScoresNewestFirst": [
+      0,
+      100,
+      50
+    ],
+    "isolatedCompletion": {
+      "progress": 100,
+      "completed": true,
+      "enrollmentStatus": "completed",
+      "latestScore": 0
+    },
+    "originalDemoBaseline": {
+      "totalStudents": 5,
+      "submittedStudentQuizPairs": 3,
+      "averageScore": 83.33,
+      "passRate": 66.67,
+      "progress": [
+        0,
+        0,
+        50,
+        100,
+        100
+      ]
+    },
+    "seedCourseAndEditorIdsMatchUiRoutes": true,
+    "seedEmptyLessonMatchesIntegrationReport": true,
+    "seedActiveAttemptMatchesAuthenticatedApiEvidence": true,
+    "newEditorQuizDiffersFromSeedDraftQuiz": true
+  },
+  "attachedSources": [
+    {
+      "name": "neon-config-verification-20261020.md",
+      "bytes": 4475,
+      "sha256": "debb16f75f2ca7cbd68af59272d7aff3e5365b857e0816d28aeec464e702538c",
+      "source": "user attachment; supporting context, not a repository merge or live result"
+    },
+    {
+      "name": "neon-local-setup.md",
+      "bytes": 7724,
+      "sha256": "92c8de1b839d476e62ca6fc4ff493cd9e34ba845a2b87354786a44de673bc189",
+      "source": "user attachment; supporting context, not a repository merge or live result"
+    }
+  ],
+  "accessLimits": {
+    "githubApi": "Forbidden; PR head fetched through existing HTTPS Git proxy",
+    "issue116CommentsRead": false,
+    "issue116Updated": false,
+    "liveNeonVerified": false
+  },
+  "acceptance": "Data handoff recorded; independent UI/Player verification remains with An/Tai; issue #116 remains open.",
+  "localSeedTests": {
+    "command": "QUIZ_TEST_DATABASE_URL=<local-test-db> node --test backend/tests/sprint5-demo-seed.test.js backend/tests/sprint5-demo-seed.integration.test.js",
+    "workingDirectory": "repository root",
+    "applicationSha": "81ea926ae84fdf2a06b1d6c74901c84cc5b81415",
+    "node": "v24.19.0",
+    "postgresql": "14.24",
+    "database": "edutrack_lms_test",
+    "isolation": "existing tests create and drop a random schema; no shared Neon connection",
+    "tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0
+  }
+}

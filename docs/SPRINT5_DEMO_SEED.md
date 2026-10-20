@@ -4,6 +4,17 @@ Baseline: `64dbdac36b1dd5131469ccc747f87c58000b4349` (backend #109 + backlog #11
 Owner: Tú; dữ liệu dùng chung cho An/Tài sau khi nhóm xác nhận DB và SHA.
 Đây là seed local/test, không phải migration; không tự chạy trong deploy hoặc CI.
 
+## Neon dùng chung — cập nhật tiếp nhận ngày 21/10/2026
+
+Evidence PR #124 tại application SHA `81ea926` đã ghi nhận seed trên Neon,
+course kiểm tra Isolated submit và quiz mới trong playground Editor.
+Tú tiếp nhận IDs/trạng thái trong [bản bàn giao dữ liệu Neon](SPRINT5_NEON_DATA_HANDOFF.md).
+Giữ nguyên các fixture để nhóm đối chiếu; không chạy lại các lệnh seed bên dưới
+trên DB chung như một bước setup. Các hướng dẫn tạo dữ liệu ở đây dành cho
+DB local/test mới đã được xác nhận, không phải thao tác reset dữ liệu tích hợp.
+`emptyLessonId` của playground đã có quiz do UI tạo; tên trường seed không mô
+tả trạng thái trống hiện tại trên Neon. #116 vẫn chờ xác minh UI/Player độc lập.
+
 ## File và phạm vi
 
 - `scripts/seed-sprint5-demo.js`: CLI, guard môi trường, preflight schema, transaction và kiểm tra chạy lại.
@@ -218,7 +229,8 @@ không tự phục hồi; chuyển lesson type/parent hoặc owner vẫn báo co
 
 Nếu DB đã seed bản cũ `94ba6b1`, bản bổ sung sẽ báo SEED_PARTIAL_DATA thay vì tự
 nâng cấp một phần. Không xóa/reset DB chung để khắc phục. Phối hợp chủ DB lập
-phương án bổ sung riêng. Neon hiện chưa seed nên dùng bản mới cho lần đầu.
+phương án bổ sung riêng. Ở thời điểm viết bản bổ sung trước PR #120, Neon chưa
+seed nên dùng bản mới cho lần đầu. Trạng thái hiện tại xem bản bàn giao ở đầu tài liệu.
 
 Bàn giao: seed -> seed lần hai -> --verify, lưu ba kết quả và SHA thực tế.
 Chạy test tự động chỉ trên DB riêng, không trên Neon tích hợp.
