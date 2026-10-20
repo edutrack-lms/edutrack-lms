@@ -2,6 +2,23 @@
 
 Issue: #116.
 
+## Cập nhật tiếp nhận dữ liệu — 21/10/2026
+
+PR #120 đã merge tại `f8f4b24683ca4dd489871bb94fc1e1bddd4007e9`.
+Evidence của Quân trên [PR #124](https://github.com/edutrack-lms/edutrack-lms/pull/124)
+ghi nhận Neon đã có seed, khóa demo chính giữ số liệu ban đầu, đồng thời có
+course Isolated submit và quiz mới tạo qua Editor.
+
+Tú đã [ghi nhận IDs, trạng thái cần giữ và nguồn evidence](SPRINT5_NEON_DATA_HANDOFF.md).
+Đã kiểm tra 38/38 file trong manifest của PR #124 và summary 35+8 HTTP checks;
+chưa chạy lại HTTP hoặc truy vấn Neon trong lượt tiếp nhận này. Không seed lại,
+reset hay thay đổi dữ liệu dùng chung. Hai tài liệu cấu hình đính kèm được
+ghi nhận riêng vì mô tả nhánh cấu hình chưa có trên main `81ea926`.
+
+Các mục dưới đây là lịch sử ngày 18–19/10, gồm các việc lúc đó còn chờ.
+Đối với trạng thái hiện tại, dùng bản bàn giao trên; #116 tiếp tục mở để
+An/Tài bổ sung xác minh UI/Player và Linh đối chiếu nghiệm thu.
+
 - PR seed gốc: #117; head `94ba6b1`, merge vào main `8ddda41`.
 - PR bổ sung Quiz Editor: #120; head được review `6d09bfe`.
 - Backend baseline: `64dbdac36b1dd5131469ccc747f87c58000b4349`.
@@ -37,7 +54,7 @@ Theo review của Quân trên PR #117 tại head `94ba6b1`:
 
 Các số trên thuộc bản gốc, không phải kết quả CI của bản bổ sung.
 
-## Neon — trạng thái trước seed
+## Neon — trạng thái trước seed (lịch sử ngày 18/10/2026)
 
 Ngày 18/10/2026, Tú đã chạy migrations 001–005 trên Neon PostgreSQL 17,
 DB `edutrack_integration`, branch `production` dùng cho tích hợp/demo.
@@ -52,7 +69,8 @@ DB `edutrack_integration`, branch `production` dùng cho tích hợp/demo.
 Đây là evidence chạy migrations trên DB mới, không thay thế kiểm thử
 nâng cấp dữ liệu legacy hoặc nghiệm thu Browser E2E.
 
-Chưa chạy seed trên Neon.
+Ở thời điểm bản ghi ngày 18/10, chưa chạy seed trên Neon. Trạng thái này đã được
+thay thế bởi evidence và bản tiếp nhận ngày 21/10 ở đầu tài liệu.
 
 An đã cung cấp video mẫu:
 
@@ -99,10 +117,10 @@ tại head `6d09bfe` đã pass:
 Các ca skip chưa tính nghiệm thu.
 
 Evidence trên thuộc commit `6d09bfe`; commit cập nhật tài liệu sẽ được
-kiểm tra bằng lượt CI tiếp theo. PR #120 đang chờ hoàn tất cập nhật
-evidence và merge.
+kiểm tra bằng lượt CI tiếp theo. Ở thời điểm bản ghi ngày 19/10, PR #120 đang
+chờ hoàn tất cập nhật evidence và merge; sau đó đã merge tại `f8f4b24`.
 
-## Việc còn lại ở #116
+## Việc còn lại ở #116 tại thời điểm 19/10/2026 (lịch sử)
 
 - Xác nhận CI của commit cập nhật tài liệu và merge PR #120.
 - Kiểm tra video mẫu phát/tua được và xác nhận thời lượng chính xác.
