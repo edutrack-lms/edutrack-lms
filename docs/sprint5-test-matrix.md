@@ -3,13 +3,13 @@
 - Người phụ trách: Nguyễn Hữu Tài (M4 QA/DevOps)
 - Mốc code: `main` @ `81ea926` (gồm #109 backend quiz, #110 backlog, #114 frontend quiz)
 - Phạm vi: Quiz engine backend (FR-11, FR-12, FR-13, BR-03, BR-05), migration 005, và tiến độ khóa học liên quan.
-- Ngoài phạm vi D1: Browser E2E quiz (D3–D4).
+- Ngoài phạm vi D1: Browser E2E quiz (D3–D4), xem mục J.
 
 ## Quy ước
 
 - **Loại test:** API = gọi HTTP; DB = kiểm tra trực tiếp PostgreSQL; E2E = trình duyệt.
 - **Trạng thái:**
-  - `Đã có` = đã có test tự động trong repo.
+  - `Đã có` = đã có test tự động trong repo (đã merge vào main hoặc đã nêu rõ PR).
   - `Cần viết` = chưa có test, sẽ viết ở D2.
   - `Chờ xác nhận` = yêu cầu hoặc hành vi chưa chốt, cần hỏi Quân hoặc Linh trước khi viết test.
 - Mọi test phải chạy lại được (không tạo trùng dữ liệu) và có dọn dữ liệu sau khi chạy.
@@ -31,8 +31,8 @@
 |---|---|---|---|---|---|---|---|
 | QZ-ATT-01 | Hết lượt phải bị từ chối | `maxAttempts = 3`, student đã nộp 3 lần | Bắt đầu lần thứ 4 | HTTP 403, tổng lượt = 3 | API | `sprint5.integration.test.js` ("empty submission scores zero, sticky completion and quota") | Đã có |
 | QZ-ATT-02 | `maxAttempts` tính cả lượt đầu | `maxAttempts = 1` | Nộp 1 lần, thử lần 2 | Lần 2 bị từ chối | API | Cần kiểm tra | Cần viết |
-| QZ-ATT-03 | Chỉ có một lượt đang làm cho mỗi student–quiz | Student đang có lượt chưa nộp | Bắt đầu lượt mới | Không tạo lượt thứ hai | API, DB | Cần kiểm tra | Cần viết |
-| QZ-ATT-04 | Bắt đầu đồng thời nhiều lượt không vượt quota | `maxAttempts` gần đầy | Gửi nhiều start cùng lúc | Tổng lượt không vượt `maxAttempts` | API, DB | Cần kiểm tra | Cần viết |
+| QZ-ATT-03 | Chỉ có một lượt đang làm cho mỗi student–quiz | Student đang có lượt chưa nộp | Bắt đầu lượt mới | Không tạo lượt thứ hai | API, DB | `quiz.security-dashboard.api.spec.js` (ATT-03: resume in_progress → 200 cùng id) | Đã có |
+| QZ-ATT-04 | Bắt đầu đồng thời nhiều lượt không vượt quota | `maxAttempts` gần đầy | Gửi nhiều start cùng lúc | Tổng lượt không vượt `maxAttempts` | API, DB | `quiz.security-dashboard.api.spec.js` (ATT-02: start đồng thời cùng id) | Đã có một phần: cần thêm ca vượt quota, xem mục K |
 | QZ-ATT-05 | Xóa quiz cha khi đang start không làm mất lượt đã được chấp nhận | Đang gửi start đồng thời với xóa quiz | Chạy race nhiều vòng | Mỗi vòng chỉ cho (201 + 409) hoặc (404 + 204); không mất lượt đã chấp nhận | API, DB | `sprint5.integration.test.js` ("start racing parent deletion ...") | Đã có |
 
 ## C. Chấm điểm (FR-11)
@@ -40,7 +40,7 @@
 | ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
 |---|---|---|---|---|---|---|---|
 | QZ-SC-01 | Nộp rỗng được 0 điểm | Quiz có câu hỏi | Nộp không chọn gì | Điểm 0, không đạt | API | `sprint5.integration.test.js` | Đã có |
-| QZ-SC-02 | Một đáp án đúng đủ 60 điểm thì đạt | Quiz tổng 100 điểm, 1 đáp án đúng đủ 60 | Nộp đúng câu 1 | `score = 60`, `passed = true`, `percent = 100` (điểm quy về 100 theo tổng câu) | API | `sprint5.integration.test.js` ("60 points passes with percent 100") | Đã có |
+| QZ-SC-02 | Một đáp án đúng đủ 60 điểm thì đạt | Quiz tổng 100 điểm, 1 đáp án đúng đủ 60 | Nộp đúng câu 1 | Bài nộp: `score = 60`, `passed = true`. `percent = 100` là `lesson_progress.percent` sau khi đạt, không phải điểm quiz | API, DB | `sprint5.integration.test.js` ("60 points passes with percent 100") | Đã có |
 | QZ-SC-03 | Multiple choice chỉ đúng khi chọn đúng toàn bộ tập đáp án | Câu có 2 đáp án đúng | Chọn 1 trong 2 đáp án đúng | Câu đó 0 điểm | API | `quiz.api.spec.js` (QZ-SC-03, đã merge #118) | Đã có |
 | QZ-SC-04 | Chọn thêm đáp án sai trong câu multiple choice → 0 điểm | Câu có 2 đáp án đúng (a, b) và 1 sai (c) | Chọn a, b, c | Câu đó 0 điểm, không đạt | API | `quiz.api.spec.js` (QZ-SC-04, PR #121, chưa merge) | Đã có (chờ merge #121) |
 | QZ-SC-05 | Làm tròn không được làm đạt sai | Tổng 20000, 13 câu đúng cho 11999 | Nộp | Hiển thị score 60 nhưng `passed = false` (không ghi expected là 59,995%) | API | `quiz-threshold.integration.test.js` | Đã có |
@@ -61,7 +61,7 @@
 |---|---|---|---|---|---|---|---|
 | QZ-REV-01 | Chưa đạt và còn lượt thì không lộ đáp án | Lượt chưa đạt, còn quota | Xem kết quả | `answersRevealed = false`, không có đáp án đúng | API | `sprint5.integration.test.js` | Đã có |
 | QZ-REV-02 | Đạt thì lộ đáp án | Lượt đã đạt | Xem kết quả | `answersRevealed = true` | API | `sprint5.integration.test.js` | Đã có |
-| QZ-REV-03 | Hết lượt, không còn lượt đang làm thì được mở đáp án dù chưa đạt | Đã dùng hết `maxAttempts`, không đạt, không có active attempt | Xem kết quả (`GET /submissions/:id`) | `answersRevealed = true` | API | Cần kiểm tra | Cần viết |
+| QZ-REV-03 | Hết lượt, không còn lượt đang làm thì được mở đáp án dù chưa đạt | Đã dùng hết `maxAttempts`, không đạt, không có active attempt | Xem kết quả (`GET /submissions/:id`) | `answersRevealed = true` | API | `quiz.api.spec.js` (QZ-REV-03) | Đã có |
 | QZ-REV-04 | FE dùng `passed` từ backend, không tự suy từ điểm | Điểm 60 nhưng `passed` từ backend | Đối chiếu response | Field `passed` là nguồn duy nhất | API (contract) | Cần kiểm tra | Cần viết |
 
 ## F. Quyền truy cập và bảo mật (BR-07, SEC-04)
@@ -69,7 +69,7 @@
 | ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
 |---|---|---|---|---|---|---|---|
 | QZ-SEC-01 | Student A đọc bài nộp của student B bị từ chối | Hai student cùng quiz | A gọi `GET /submissions/:id` của B | HTTP 403 `FORBIDDEN`, không lộ dữ liệu | API | Có một phần (quyền cross-student) | Cần viết đủ endpoint |
-| QZ-SEC-02 | Student không xem đáp án của quiz chưa đạt | Lượt chưa đạt | Gọi endpoint đáp án trực tiếp | Không trả đáp án | API | Cần kiểm tra | Cần viết |
+| QZ-SEC-02 | Chưa đạt và còn lượt thì không mở đáp án đúng qua endpoint đọc bài nộp | Lượt chưa đạt, còn quota, không hết lượt | Student gọi `GET /submissions/:id` của chính mình | Không có đáp án đúng trong response (`answersRevealed = false`). Trường hợp hết lượt, không còn active attempt thì được mở, xem QZ-REV-03 | API | Cần kiểm tra | Cần viết |
 | QZ-SEC-03 | Không có token khi đọc bài nộp | — | Gọi `GET /submissions/:id` không token | HTTP 401 | API | Cần kiểm tra | Cần viết |
 
 ## G. Migration 005 (multiple choice, backfill)
@@ -87,7 +87,7 @@
 | ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
 |---|---|---|---|---|---|---|---|
 | QZ-PRG-01 | Đạt quiz bắt buộc thì bài học hoàn thành | Bài học là quiz, bắt buộc | Nộp đạt | Lesson completed, percent = 100 | API, DB | `sprint5.integration.test.js` | Đã có |
-| QZ-PRG-02 | Tiến độ khóa học theo 0/25/50/75/100% | Khóa có 4 bài bắt buộc | Hoàn thành dần | Phần trăm đúng ở từng mốc | API | `course-progress.test.js` (có một phần) | Cần kiểm tra thêm |
+| QZ-PRG-02 | Tiến độ khóa học theo 0/25/50/75/100%; optional không tính; mẫu số 0 | Khóa có các bài bắt buộc và bài tùy chọn | Hoàn thành dần | Phần trăm đúng ở từng mốc; bài tùy chọn không tính; mẫu số 0 không lỗi | API, DB | `sprint5.integration.test.js` ("required-only progress 0/25/50/75/100, optional ignored, zero denominator") | Đã có |
 
 ## I. Dashboard (FR-17)
 
@@ -98,13 +98,15 @@
 
 ## J. Browser E2E (D3–D4, không thuộc D1)
 
+Các ca này nằm trong PR [#123](https://github.com/edutrack-lms/edutrack-lms/pull/123), chưa merge; chưa có trong `main` 81ea926.
+
 | ID | Luồng | Trạng thái |
 |---|---|---|
-| QZ-E2E-01 | Student làm bài và nộp | Đã có: `quiz.browser.spec.js` (QZ-UI-01/02, PR Browser E2E) |
-| QZ-E2E-02 | Student xem kết quả Đạt / Chưa đạt | Đã có: QZ-UI-01/02 |
+| QZ-E2E-01 | Student làm bài và nộp | Đã có trên #123: QZ-UI-01/02 (`quiz.browser.spec.js`) |
+| QZ-E2E-02 | Student xem kết quả Đạt / Chưa đạt | Đã có trên #123: QZ-UI-01/02 |
 | QZ-E2E-03 | Student làm lại đến hết lượt | Chưa viết |
-| QZ-E2E-04 | Giảng viên tạo, sửa, xuất bản quiz (Editor) | Đã có: `editor.browser.spec.js` (EDITOR-UI-01), chưa có ca sửa |
-| QZ-E2E-05 | Dashboard học viên và giảng viên | Đã có: `dashboard.browser.spec.js` (DASH-UI-01/02) |
+| QZ-E2E-04 | Giảng viên tạo, sửa, xuất bản quiz (Editor) | Đã có trên #123: EDITOR-UI-01 (chỉ tạo và xuất bản, chưa có ca sửa) |
+| QZ-E2E-05 | Dashboard học viên và giảng viên | Đã có trên #123: DASH-UI-01/02 (chỉ kiểm tra hiển thị cơ bản, chưa kiểm tra số liệu) |
 
 ## K. Câu hỏi còn mở (cần chốt trước D2)
 
@@ -112,3 +114,4 @@
 2. Đã chốt theo góp ý của Quân (#115): student khác đọc submission trả 403 `FORBIDDEN`; không có token trả 401.
 3. Đã chốt theo góp ý của Quân (#115): xóa quiz đã có bài nộp trả 409 `QUIZ_LOCKED`.
 4. Chưa xác nhận đầy đủ các test rollback và quyền truy cập ở các endpoint phụ.
+5. Ca vượt quota khi bắt đầu đồng thời (QZ-ATT-04): cần viết thêm để xác nhận tổng lượt không vượt `maxAttempts`.
