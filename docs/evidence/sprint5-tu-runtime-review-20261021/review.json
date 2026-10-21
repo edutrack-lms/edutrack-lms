@@ -1,0 +1,70 @@
+{
+  "recordedAt": "2026-10-20T20:45:34.745985+00:00",
+  "scope": "Offline source/evidence review and local checks, not live Neon verification or a posted GitHub review.",
+  "review124": {
+    "head": "b4c0369e31b3fee2847b2cee5815b0c4d3e655f1",
+    "manifestFilesMatched": 38,
+    "imagesOpenedAndReviewed": [
+      "active-resume.jpg",
+      "editor-published.jpg",
+      "failed-result.jpg",
+      "instructor-dashboard.jpg",
+      "instructor-summary.jpg",
+      "isolated-empty-sticky.jpg",
+      "isolated-fail.jpg",
+      "isolated-history.jpg",
+      "isolated-instructor-analytics.jpg",
+      "isolated-pass.jpg",
+      "isolated-student-dashboard.jpg",
+      "quiz-history-locked.jpg",
+      "sticky-dashboard.jpg",
+      "sticky-result.jpg"
+    ],
+    "jsonFilesRead": 7,
+    "markdownAndDomFilesRead": 17,
+    "reportedHistoricalHttpChecks": 43,
+    "requestsReexecuted": 0,
+    "blockingFindings": []
+  },
+  "review125": {
+    "head": "bae1560667f6001d898e219c8d8ebfd56fccdce4",
+    "localNode": "24.19.0",
+    "existingConfigAndPoolTests": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "environmentLoadingChecks": {
+      "scenarios": 4,
+      "passed": 4,
+      "secretValuesUsed": false,
+      "cases": [
+        "backend/.env from root cwd",
+        "backend/.env from backend cwd",
+        "shell overrides from root cwd",
+        "shell overrides from backend cwd"
+      ],
+      "rootEnvAndBackendEnvLocalIgnored": true
+    },
+    "migrationsUseUuidWithoutSequences": true,
+    "blockingFindings": []
+  },
+  "neonRuntimeRole": {
+    "role": "edutrack_backend_an",
+    "creationStatus": "Reported created and committed by Tu through a user-provided Neon SQL Editor result screenshot",
+    "credentialsDeliveryStatus": "Tu reports the corrected URL and demo accounts were sent privately to An/Tai",
+    "recipientReceiptConfirmed": false,
+    "liveConnectionTestedByThisAgent": false,
+    "applicationBehaviorWithRoleOnNeonVerified": false,
+    "secretsInArtifact": false
+  },
+  "githubPublication": {
+    "reviewsPosted": false,
+    "issue116Updated": false,
+    "pullRequestsMerged": false,
+    "apiBlocker": "Environment proxy rejects CONNECT api.github.com with HTTP 403",
+    "networkDraftSavedWithApiDomain": true,
+    "runtimeNetworkUpdateVerified": false
+  },
+  "issue116": "remains open; independent UI/Player and runtime-role verification pending"
+}

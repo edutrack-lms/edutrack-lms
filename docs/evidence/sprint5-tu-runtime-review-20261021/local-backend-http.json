@@ -1,0 +1,19 @@
+{
+  "status": "OK",
+  "scope": "LOCAL ONLY; no Neon connection",
+  "applicationSha": "bae1560667f6001d898e219c8d8ebfd56fccdce4",
+  "role": "edutrack_backend_probe_20261021",
+  "httpChecksPassed": 9,
+  "flows": [
+    "health",
+    "register student",
+    "login student",
+    "auth/me",
+    "login instructor",
+    "create draft course",
+    "create module",
+    "create quiz lesson",
+    "create draft quiz"
+  ],
+  "sharedNeonDataChanged": false
+}

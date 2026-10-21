@@ -1,0 +1,20 @@
+{
+  "status": "OK",
+  "role": "edutrack_backend_probe_20261021",
+  "database": "edutrack_handoff_check",
+  "version": "14.24",
+  "applicationSha": "bae1560667f6001d898e219c8d8ebfd56fccdce4",
+  "transport": "local-pg-tcp",
+  "roleCreated": true,
+  "existingPasswordRotated": false,
+  "tablePermissionsChecked": 13,
+  "ddlAllowed": false,
+  "ownerRoleReused": false,
+  "permissionProbe": "INSERT/UPDATE/DELETE succeeded in a rolled-back transaction",
+  "baselineSeedOrMigrationExecuted": false,
+  "recordedAt": "2026-10-20T19:48:12.275Z",
+  "scope": "LOCAL TEST ONLY; not a Neon result",
+  "idempotentRerun": "passed; password and connection file preserved",
+  "existingRoleWithoutCredential": "blocked without rotation",
+  "privateFileMode": "0600"
+}
