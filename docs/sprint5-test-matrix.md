@@ -42,7 +42,7 @@
 | QZ-SC-01 | Nộp rỗng được 0 điểm | Quiz có câu hỏi | Nộp không chọn gì | Điểm 0, không đạt | API | `sprint5.integration.test.js` | Đã có |
 | QZ-SC-02 | Một đáp án đúng đủ 60 điểm thì đạt | Quiz tổng 100 điểm, 1 đáp án đúng đủ 60 | Nộp đúng câu 1 | Bài nộp: `score = 60`, `passed = true`. `percent = 100` là `lesson_progress.percent` sau khi đạt, không phải điểm quiz | API, DB | `sprint5.integration.test.js` ("60 points passes with percent 100") | Đã có |
 | QZ-SC-03 | Multiple choice chỉ đúng khi chọn đúng toàn bộ tập đáp án | Câu có 2 đáp án đúng | Chọn 1 trong 2 đáp án đúng | Câu đó 0 điểm | API | `quiz.api.spec.js` (QZ-SC-03, đã merge #118) | Đã có |
-| QZ-SC-04 | Chọn thêm đáp án sai trong câu multiple choice → 0 điểm | Câu có 2 đáp án đúng (a, b) và 1 sai (c) | Chọn a, b, c | Câu đó 0 điểm, không đạt | API | `quiz.api.spec.js` (QZ-SC-04, PR #121, chưa merge) | Đã có (chờ merge #121) |
+| QZ-SC-04 | Chọn thêm đáp án sai trong câu multiple choice → 0 điểm | Câu có 2 đáp án đúng (a, b) và 1 sai (c) | Chọn a, b, c | Câu đó 0 điểm, không đạt | API | `quiz.api.spec.js` (QZ-SC-04, đã merge #121) | Đã có |
 | QZ-SC-05 | Làm tròn không được làm đạt sai | Tổng 20000, 13 câu đúng cho 11999 | Nộp | Hiển thị score 60 nhưng `passed = false` (không ghi expected là 59,995%) | API | `quiz-threshold.integration.test.js` | Đã có |
 
 ## D. Nộp bài và tính bất biến (FR-12)
@@ -59,17 +59,18 @@
 
 | ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| QZ-REV-01 | Chưa đạt và còn lượt thì không lộ đáp án | Lượt chưa đạt, còn quota | Xem kết quả | `answersRevealed = false`, không có đáp án đúng | API | `sprint5.integration.test.js` | Đã có |
-| QZ-REV-02 | Đạt thì lộ đáp án | Lượt đã đạt | Xem kết quả | `answersRevealed = true` | API | `sprint5.integration.test.js` | Đã có |
+| QZ-REV-01 | Chưa từng đạt và còn lượt thì không lộ đáp án | Sinh viên chưa từng đạt quiz ở lượt nào, lượt hiện tại chưa đạt, còn quota | Xem kết quả | `answersRevealed = false`, không có đáp án đúng | API | `backend/tests/quiz-threshold.integration.test.js` (dòng 61, 79); `backend/tests/sprint5.integration.test.js` (dòng 83) | Đã có |
+| QZ-REV-02 | Đạt thì lộ đáp án | Lượt đã đạt | Xem kết quả | `answersRevealed = true`. Kể cả khi lượt sau trượt (ví dụ maxAttempts=3: lượt 1 đạt 100, lượt 2 trượt 0, vẫn còn lượt 3 thì answersRevealed = true) | API | `backend/tests/quiz-threshold.integration.test.js` (dòng 85, 88); `backend/tests/sprint5.integration.test.js` (dòng 112) | Đã có |
 | QZ-REV-03 | Hết lượt, không còn lượt đang làm thì được mở đáp án dù chưa đạt | Đã dùng hết `maxAttempts`, không đạt, không có active attempt | Xem kết quả (`GET /submissions/:id`) | `answersRevealed = true` | API | `quiz.api.spec.js` (QZ-REV-03) | Đã có |
 | QZ-REV-04 | FE dùng `passed` từ backend, không tự suy từ điểm | Điểm 60 nhưng `passed` từ backend | Đối chiếu response | Field `passed` là nguồn duy nhất | API (contract) | Cần kiểm tra | Cần viết |
+| QZ-REV-05 | Đã từng đạt rồi trượt ở lượt sau vẫn được mở đáp án | maxAttempts=3, lượt 1 đạt 100, lượt 2 trượt 0, còn lượt 3 | Xem kết quả lượt 2 | `answersRevealed = true` | API | Chưa có | Cần viết |
 
 ## F. Quyền truy cập và bảo mật (BR-07, SEC-04)
 
 | ID | Yêu cầu / rủi ro | Điều kiện đầu | Các bước | Kết quả mong đợi | Loại | Test hiện có | Trạng thái |
 |---|---|---|---|---|---|---|---|
 | QZ-SEC-01 | Student A đọc bài nộp của student B bị từ chối | Hai student cùng quiz | A gọi `GET /submissions/:id` của B | HTTP 403 `FORBIDDEN`, không lộ dữ liệu | API | Có một phần (quyền cross-student) | Cần viết đủ endpoint |
-| QZ-SEC-02 | Chưa đạt và còn lượt thì không mở đáp án đúng qua endpoint đọc bài nộp | Lượt chưa đạt, còn quota, không hết lượt | Student gọi `GET /submissions/:id` của chính mình | Không có đáp án đúng trong response (`answersRevealed = false`). Trường hợp hết lượt, không còn active attempt thì được mở, xem QZ-REV-03 | API | Cần kiểm tra | Cần viết |
+| QZ-SEC-02 | Chưa từng đạt và còn lượt thì không mở đáp án đúng qua endpoint đọc bài nộp | Sinh viên chưa từng đạt quiz ở lượt nào, còn quota, không hết lượt | Student gọi `GET /submissions/:id` của chính mình | Không có đáp án đúng trong response (`answersRevealed = false`). Trường hợp đã từng đạt hoặc hết lượt không còn active attempt thì được mở, xem QZ-REV-02 và QZ-REV-03 | API | Chưa có | Cần viết |
 | QZ-SEC-03 | Không có token khi đọc bài nộp | — | Gọi `GET /submissions/:id` không token | HTTP 401 | API | Cần kiểm tra | Cần viết |
 
 ## G. Migration 005 (multiple choice, backfill)
