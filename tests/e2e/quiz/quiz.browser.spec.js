@@ -88,7 +88,7 @@ test('QZ-UI-01: đúng câu 1, sai câu 2 → 60 điểm và ĐẠT', async ({ p
   await page.getByTestId('submit-quiz-btn').click();
 
   await expect(page.getByTestId('quiz-result-container')).toBeVisible();
-  await expect(page.getByTestId('quiz-result-score')).toContainText('60');
+  await expect(page.getByTestId('quiz-result-score')).toHaveText('60');
   await expect(page.getByTestId('quiz-result-status')).toHaveText(/^ĐẠT \(PASSED\)$/);
 });
 
@@ -104,6 +104,6 @@ test('QZ-UI-02: sai cả hai câu → 0 điểm và CHƯA ĐẠT', async ({ page
   await page.getByTestId('submit-quiz-btn').click();
 
   await expect(page.getByTestId('quiz-result-container')).toBeVisible();
-  await expect(page.getByTestId('quiz-result-score')).toContainText('0');
+  await expect(page.getByTestId('quiz-result-score')).toHaveText('0');
   await expect(page.getByTestId('quiz-result-status')).toHaveText(/^CHƯA ĐẠT \(FAILED\)$/);
 });
