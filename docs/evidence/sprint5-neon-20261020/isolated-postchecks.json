@@ -1,0 +1,109 @@
+{
+  "recordedAt": "2026-10-20T07:49:06.663Z",
+  "applicationSha": "81ea926ae84fdf2a06b1d6c74901c84cc5b81415",
+  "fixture": {
+    "purpose": "Isolated submit acceptance; original demo enrollments/submissions/progress remain unchanged.",
+    "email": "s5.verify.20261020@example.test",
+    "courseId": "578a4af8-42f5-4ffb-93f1-2d6c13fe88ec",
+    "moduleId": "22355851-b683-4dbb-a45f-8abb64529f35",
+    "lessonId": "b7b684ac-218c-4794-8bf9-a94b1a25f46c",
+    "quizId": "669c3db6-956c-4f59-9595-0f2f99b5ff51",
+    "published": true,
+    "studentId": "bf83eb5a-bc69-46a1-a5e8-0e7a7fa83c83",
+    "courseUrl": "http://localhost:5173/courses/578a4af8-42f5-4ffb-93f1-2d6c13fe88ec",
+    "readyAt": "2026-10-20T07:35:05.897Z"
+  },
+  "checks": [
+    {
+      "name": "three-ui-submissions",
+      "passed": true,
+      "observed": {
+        "total": 3,
+        "scoresNewestFirst": [
+          0,
+          100,
+          50
+        ],
+        "passedNewestFirst": [
+          false,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "name": "sticky-completion-and-enrollment",
+      "passed": true,
+      "observed": {
+        "progress": 100,
+        "completed": true,
+        "enrollmentStatus": "completed",
+        "latestScore": 0
+      }
+    },
+    {
+      "name": "same-empty-answer-retry",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "score": 0,
+        "id": "55ec0ff2-92dc-495b-b2a3-99c5c8192faf",
+        "submittedAt": "2026-10-20T00:38:31.204Z"
+      }
+    },
+    {
+      "name": "changed-answer-retry-locked",
+      "passed": true,
+      "observed": {
+        "status": 409,
+        "code": "SUBMISSION_LOCKED"
+      }
+    },
+    {
+      "name": "fourth-attempt-rejected",
+      "passed": true,
+      "observed": {
+        "status": 403,
+        "code": "ATTEMPTS_EXHAUSTED"
+      }
+    },
+    {
+      "name": "analytics-best-versus-latest",
+      "passed": true,
+      "observed": {
+        "totalStudents": 1,
+        "submittedStudentQuizPairs": 1,
+        "averageScore": 100,
+        "passRate": 100
+      }
+    },
+    {
+      "name": "original-demo-baseline-preserved",
+      "passed": true,
+      "observed": {
+        "totalStudents": 5,
+        "submittedStudentQuizPairs": 3,
+        "averageScore": 83.33,
+        "passRate": 66.67,
+        "progress": [
+          0,
+          0,
+          50,
+          100,
+          100
+        ]
+      }
+    },
+    {
+      "name": "health-final",
+      "passed": true,
+      "observed": {
+        "status": 200
+      }
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0
+  }
+}

@@ -1,0 +1,46 @@
+- banner:
+  - generic: EduTrack (Student)
+  - generic: Xin chào, S5 Demo failed
+  - button "Đăng xuất"
+- main:
+  - heading "BẢNG ĐIỀU KHIỂN HỌC TẬP" [level=1]
+  - paragraph:
+    - text: Xin chào
+    - strong: S5 Demo failed
+    - text: ", theo dõi tiến độ học tập và điểm số các bài kiểm tra của bạn."
+  - generic: Đã đăng ký
+  - generic: 1 khóa
+  - generic: Đang học
+  - generic: 1 khóa
+  - generic: Đã hoàn thành
+  - generic: 0 khóa
+  - heading "Khóa học của tôi (My Courses)" [level=2]
+  - link "Khám phá thêm khóa học":
+    - /url: /courses
+    - button "Khám phá thêm khóa học":
+      - text: Khám phá thêm khóa học
+  - table:
+    - rowgroup:
+      - row "Tên khóa học Tiến độ hoàn thành Điểm Quiz gần nhất Trạng thái Thao tác":
+        - columnheader "Tên khóa học"
+        - columnheader "Tiến độ hoàn thành"
+        - columnheader "Điểm Quiz gần nhất"
+        - columnheader "Trạng thái"
+        - columnheader "Thao tác"
+    - rowgroup:
+      - row "[S5 DEMO v1] Quiz, progress & dashboard 50% 1 / 2 bài bắt buộc 50 / 100 17/10/2026 Đang học Tiếp tục học":
+        - cell "[S5 DEMO v1] Quiz, progress & dashboard":
+          - link "[S5 DEMO v1] Quiz, progress & dashboard":
+            - /url: /courses/1ad2af83-de44-5cd8-a5f0-63ec34066177
+        - cell "50% 1 / 2 bài bắt buộc":
+          - generic: 50%
+          - generic: 1 / 2 bài bắt buộc
+        - cell "50 / 100 17/10/2026":
+          - generic: 50 / 100
+          - generic: 17/10/2026
+        - cell "Đang học":
+          - generic: Đang học
+        - cell "Tiếp tục học":
+          - link "Tiếp tục học":
+            - /url: /courses/1ad2af83-de44-5cd8-a5f0-63ec34066177
+            - button "Tiếp tục học"

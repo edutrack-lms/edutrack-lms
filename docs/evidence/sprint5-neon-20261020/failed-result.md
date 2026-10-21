@@ -1,0 +1,55 @@
+- banner:
+  - link "EduTrack":
+    - /url: /
+    - generic: EduTrack
+  - button "Đăng xuất":
+    - text: Đăng xuất
+- main:
+  - generic: "Tiến độ khóa học:"
+  - generic: 50%
+  - generic: Đã hoàn thành 1 / 2 bài học bắt buộc
+  - generic: KẾT QUẢ BÀI KIỂM TRA (LƯỢT 1)
+  - 'heading "S5 demo: single + multiple" [level=2]'
+  - button "Xem các lượt khác":
+    - text: Xem các lượt khác
+  - button "Làm lại bài thi":
+    - text: Làm lại bài thi
+  - generic: CHƯA ĐẠT (FAILED)
+  - generic: 09:10:00 17/10/2026
+  - paragraph: Rất tiếc, bạn chưa đạt mức yêu cầu (tối thiểu 60%). Bạn có thể xem lại bài học và làm lại nếu còn lượt.
+  - generic: Điểm số
+  - text: 50 / 100
+  - text: Đáp án chi tiết sẽ được mở khi bạn
+  - strong: ĐẠT
+  - text: bài thi này, hoặc khi bạn đã sử dụng
+  - strong: HẾT SỐ LƯỢT
+  - text: cho phép.
+  - heading "Chi tiết bài thi đã nộp:" [level=3]
+  - generic: "Câu 1:"
+  - generic: 2 + 2 = ?
+  - generic: Một đáp án
+  - radio [disabled]
+  - generic: "5"
+  - radio [checked] [disabled]
+  - generic: "4"
+  - generic: "Câu 2:"
+  - generic: Chon tat ca so chan / Select all even numbers.
+  - generic: Nhiều đáp án
+  - checkbox [disabled]
+  - generic: "4"
+  - checkbox [disabled]
+  - generic: "2"
+  - checkbox [disabled]
+  - generic: "3"
+  - heading "S5 demo quiz" [level=1]
+  - heading "Course Content (Modules & Lessons)" [level=2]
+  - generic "Sprint 5 demo":
+    - text: Sprint 5 demo
+  - list:
+    - generic: S5 demo video
+    - generic: "Đã xem: 100%"
+    - generic: S5 demo quiz
+    - generic: "Tiến độ: 0%"
+    - generic: S5 demo optional
+- contentinfo:
+  - generic: © 2026 EduTrack LMS. Đồ án nhóm M1 - M5.

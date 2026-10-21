@@ -1,0 +1,26 @@
+- banner:
+  - generic: EduTrack (Student)
+  - generic: Xin chào, S5 Demo outsider
+  - button "Đăng xuất"
+- main:
+  - heading "BẢNG ĐIỀU KHIỂN HỌC TẬP" [level=1]
+  - paragraph:
+    - text: Xin chào
+    - strong: S5 Demo outsider
+    - text: ", theo dõi tiến độ học tập và điểm số các bài kiểm tra của bạn."
+  - generic: Đã đăng ký
+  - generic: 0 khóa
+  - generic: Đang học
+  - generic: 0 khóa
+  - generic: Đã hoàn thành
+  - generic: 0 khóa
+  - heading "Khóa học của tôi (My Courses)" [level=2]
+  - link "Khám phá thêm khóa học":
+    - /url: /courses
+    - button "Khám phá thêm khóa học":
+      - text: Khám phá thêm khóa học
+  - heading "Bạn chưa đăng ký khóa học nào" [level=3]
+  - paragraph: Hãy tham khảo danh mục khóa học để bắt đầu học tập ngay hôm nay.
+  - link "Khám phá khóa học":
+    - /url: /courses
+    - button "Khám phá khóa học"

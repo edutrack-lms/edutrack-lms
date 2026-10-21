@@ -1,0 +1,57 @@
+- banner:
+  - link "EduTrack":
+    - /url: /
+    - generic: EduTrack
+  - button "Log Out":
+    - text: Log Out
+- main:
+  - heading "THỐNG KÊ TIẾN ĐỘ & KẾT QUẢ KHÓA HỌC" [level=1]
+  - paragraph: Theo dõi tiến trình học viên, tỷ lệ đạt bài kiểm tra và điểm số trung bình (FR-18, UI-08).
+  - generic: "Chọn khóa học:"
+  - combobox:
+    - option "[S5 VERIFY 2026-10-20] Isolated submit" [selected]
+    - option "[S5 DEMO v1] Quiz, progress & dashboard"
+  - generic: Tổng học viên
+  - generic: "1"
+  - generic: Đã ghi danh khóa học
+  - generic: Lượt nộp Quiz
+  - generic: "1"
+  - generic: Cặp học viên/quiz đã nộp
+  - generic: Điểm trung bình
+  - generic: 100 / 100
+  - generic: Điểm cao nhất mỗi học viên
+  - generic: Tỷ lệ đạt bài thi
+  - generic: 100%
+  - generic: Ngưỡng thực tế ≥ 60 điểm
+  - 'heading "Phân bố mức độ hoàn thành bài học (Trang hiện tại: 1 / 1 học viên)" [level=2]'
+  - generic: 0% (Chưa học)
+  - generic: (0 học viên)
+  - generic: 1% - 25%
+  - generic: (0 học viên)
+  - generic: 26% - 50%
+  - generic: (0 học viên)
+  - generic: 51% - 75%
+  - generic: (0 học viên)
+  - generic: "1"
+  - generic: 76% - 100%
+  - generic: (1 học viên)
+  - heading "Danh sách học viên (1)" [level=2]
+  - textbox "Tìm theo tên học viên..."
+  - table:
+    - rowgroup:
+      - row "Tên học viên Tiến độ khóa học Quiz đã nộp Điểm trung bình Tỷ lệ đạt":
+        - columnheader "Tên học viên"
+        - columnheader "Tiến độ khóa học"
+        - columnheader "Quiz đã nộp"
+        - columnheader "Điểm trung bình"
+        - columnheader "Tỷ lệ đạt"
+    - rowgroup:
+      - row "S5 isolated verification 100% 1 / 1 bài 1 bài 100 / 100 100%":
+        - cell "S5 isolated verification"
+        - cell "100% 1 / 1 bài":
+          - generic: 100%
+          - generic: 1 / 1 bài
+        - cell "1 bài"
+        - cell "100 / 100"
+        - cell "100%":
+          - generic: 100%

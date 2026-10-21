@@ -1,0 +1,88 @@
+- banner:
+  - link "EduTrack":
+    - /url: /
+    - generic: EduTrack
+  - button "Log Out":
+    - text: Log Out
+- main:
+  - 'heading "EDIT COURSE: [S5 DEMO v1] Quiz, progress & dashboard" [level=1]'
+  - button "Save Draft"
+  - button "Publish Course"
+  - heading "COURSE STRUCTURE" [level=2]
+  - generic: Sprint 5 demo
+  - generic: S5 demo video
+  - generic: S5 demo quiz (Quiz)
+  - generic: S5 demo optional
+  - button "Add Lesson/Quiz":
+    - text: Add Lesson/Quiz
+  - button "Add Module":
+    - text: Add Module
+  - heading "CONTENT EDITOR" [level=2]
+  - generic: "Title:"
+  - textbox: S5 demo quiz
+  - generic: "Type:"
+  - radio "Video"
+  - generic: Video
+  - radio "Quiz" [checked]
+  - generic: Quiz
+  - heading "BIÊN TẬP ĐỀ THI QUIZ" [level=3]
+  - text: "Trạng thái:"
+  - strong: Đã xuất bản (Published)
+  - button "Lưu bản nháp" [disabled]:
+    - text: Lưu bản nháp
+  - button "Xuất bản Quiz" [disabled]:
+    - text: Xuất bản Quiz
+  - strong: "Đề thi đã bị khóa:"
+  - text: Bài kiểm tra này đã có học viên làm bài. Theo quy định bảo toàn lịch sử chấm điểm, bạn không thể chỉnh sửa câu hỏi hay số lượt làm bài.
+  - generic: Bài kiểm tra đã có học viên làm bài, nội dung đề đã bị khóa vĩnh viễn để bảo toàn lịch sử.
+  - heading "Cấu hình chung" [level=4]
+  - text: "Tiêu đề Quiz:"
+  - textbox "Nhập tên bài kiểm tra..." [disabled]: "S5 demo: single + multiple"
+  - text: "Số lượt làm bài tối đa:"
+  - spinbutton [disabled]: "3"
+  - heading "Danh sách câu hỏi (2)" [level=4]
+  - button "Thêm câu hỏi" [disabled]:
+    - text: Thêm câu hỏi
+  - generic: Câu hỏi 1
+  - generic: "Điểm:"
+  - spinbutton [disabled]: "1"
+  - button [disabled]:
+  - text: "Nội dung câu hỏi:"
+  - textbox "Nhập câu hỏi tại đây..." [disabled]: 2 + 2 = ?
+  - generic: "Loại trắc nghiệm:"
+  - radio "Một đáp án đúng (Single Choice)" [checked] [disabled]
+  - text: Một đáp án đúng (Single Choice)
+  - radio "Nhiều đáp án đúng (Multiple Choice)" [disabled]
+  - text: Nhiều đáp án đúng (Multiple Choice)
+  - text: "Các phương án lựa chọn (Tích chọn để đánh dấu đáp án đúng):"
+  - radio [disabled]
+  - textbox "Đáp án A..." [disabled]: "5"
+  - radio [checked] [disabled]
+  - textbox "Đáp án B..." [disabled]: "4"
+  - button "Thêm đáp án lựa chọn" [disabled]:
+    - text: Thêm đáp án lựa chọn
+  - generic: Câu hỏi 2
+  - generic: "Điểm:"
+  - spinbutton [disabled]: "1"
+  - button [disabled]:
+  - text: "Nội dung câu hỏi:"
+  - textbox "Nhập câu hỏi tại đây..." [disabled]: Chon tat ca so chan / Select all even numbers.
+  - generic: "Loại trắc nghiệm:"
+  - radio "Một đáp án đúng (Single Choice)" [disabled]
+  - text: Một đáp án đúng (Single Choice)
+  - radio "Nhiều đáp án đúng (Multiple Choice)" [checked] [disabled]
+  - text: Nhiều đáp án đúng (Multiple Choice)
+  - text: "Các phương án lựa chọn (Tích chọn để đánh dấu đáp án đúng):"
+  - checkbox [checked] [disabled]
+  - textbox "Đáp án A..." [disabled]: "4"
+  - button [disabled]:
+  - checkbox [checked] [disabled]
+  - textbox "Đáp án B..." [disabled]: "2"
+  - button [disabled]:
+  - checkbox [disabled]
+  - textbox "Đáp án C..." [disabled]: "3"
+  - button [disabled]:
+  - button "Thêm đáp án lựa chọn" [disabled]:
+    - text: Thêm đáp án lựa chọn
+  - button "Thêm câu hỏi trắc nghiệm" [disabled]:
+    - text: Thêm câu hỏi trắc nghiệm

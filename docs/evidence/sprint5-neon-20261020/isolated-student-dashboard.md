@@ -1,0 +1,46 @@
+- banner:
+  - generic: EduTrack (Student)
+  - generic: Xin chào, S5 isolated verification
+  - button "Đăng xuất"
+- main:
+  - heading "BẢNG ĐIỀU KHIỂN HỌC TẬP" [level=1]
+  - paragraph:
+    - text: Xin chào
+    - strong: S5 isolated verification
+    - text: ", theo dõi tiến độ học tập và điểm số các bài kiểm tra của bạn."
+  - generic: Đã đăng ký
+  - generic: 1 khóa
+  - generic: Đang học
+  - generic: 0 khóa
+  - generic: Đã hoàn thành
+  - generic: 1 khóa
+  - heading "Khóa học của tôi (My Courses)" [level=2]
+  - link "Khám phá thêm khóa học":
+    - /url: /courses
+    - button "Khám phá thêm khóa học":
+      - text: Khám phá thêm khóa học
+  - table:
+    - rowgroup:
+      - row "Tên khóa học Tiến độ hoàn thành Điểm Quiz gần nhất Trạng thái Thao tác":
+        - columnheader "Tên khóa học"
+        - columnheader "Tiến độ hoàn thành"
+        - columnheader "Điểm Quiz gần nhất"
+        - columnheader "Trạng thái"
+        - columnheader "Thao tác"
+    - rowgroup:
+      - row "[S5 VERIFY 2026-10-20] Isolated submit 100% 1 / 1 bài bắt buộc 0 / 100 20/10/2026 Hoàn thành Tiếp tục học":
+        - cell "[S5 VERIFY 2026-10-20] Isolated submit":
+          - link "[S5 VERIFY 2026-10-20] Isolated submit":
+            - /url: /courses/578a4af8-42f5-4ffb-93f1-2d6c13fe88ec
+        - cell "100% 1 / 1 bài bắt buộc":
+          - generic: 100%
+          - generic: 1 / 1 bài bắt buộc
+        - cell "0 / 100 20/10/2026":
+          - generic: 0 / 100
+          - generic: 20/10/2026
+        - cell "Hoàn thành":
+          - text: Hoàn thành
+        - cell "Tiếp tục học":
+          - link "Tiếp tục học":
+            - /url: /courses/578a4af8-42f5-4ffb-93f1-2d6c13fe88ec
+            - button "Tiếp tục học"

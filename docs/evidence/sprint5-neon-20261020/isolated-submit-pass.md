@@ -1,0 +1,53 @@
+- banner:
+  - link "EduTrack":
+    - /url: /
+    - generic: EduTrack
+  - button "Đăng xuất":
+    - text: Đăng xuất
+- main:
+  - generic: "Tiến độ khóa học:"
+  - generic: 100%
+  - text: ĐÃ HOÀN THÀNH
+  - generic: Đã hoàn thành 1 / 1 bài học bắt buộc
+  - generic: KẾT QUẢ BÀI KIỂM TRA (LƯỢT 2)
+  - heading "[S5 VERIFY] Single + Multiple" [level=2]
+  - button "Xem các lượt khác":
+    - text: Xem các lượt khác
+  - button "Làm lại bài thi":
+    - text: Làm lại bài thi
+  - generic: ĐẠT (PASSED)
+  - generic: 07:37:33 20/10/2026
+  - paragraph: Chúc mừng! Bạn đã hoàn thành xuất sắc bài kiểm tra và vượt qua ngưỡng yêu cầu.
+  - generic: Điểm số
+  - text: 100 / 100
+  - heading "Chi tiết bài thi đã nộp:" [level=3]
+  - generic: "Câu 1:"
+  - generic: 2 + 2 = ?
+  - generic: Một đáp án
+  - generic: +1 / 1 điểm
+  - radio [checked] [disabled]
+  - generic: "4"
+  - text: Đáp án đúng
+  - radio [disabled]
+  - generic: "5"
+  - generic: "Câu 2:"
+  - generic: Chọn tất cả số chẵn
+  - generic: Nhiều đáp án
+  - generic: +1 / 1 điểm
+  - checkbox [disabled]
+  - generic: "3"
+  - checkbox [checked] [disabled]
+  - generic: "2"
+  - text: Đáp án đúng
+  - checkbox [checked] [disabled]
+  - generic: "4"
+  - text: Đáp án đúng
+  - heading "S5 verification quiz" [level=1]
+  - heading "Course Content (Modules & Lessons)" [level=2]
+  - generic "Verification":
+    - text: Verification
+  - list:
+    - generic: S5 verification quiz
+    - generic: "Tiến độ: 100%"
+- contentinfo:
+  - generic: © 2026 EduTrack LMS. Đồ án nhóm M1 - M5.

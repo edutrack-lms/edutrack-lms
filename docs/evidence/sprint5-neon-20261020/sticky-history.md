@@ -1,0 +1,51 @@
+- banner:
+  - link "EduTrack":
+    - /url: /
+    - generic: EduTrack
+  - button "Đăng xuất":
+    - text: Đăng xuất
+- main:
+  - generic: "Tiến độ khóa học:"
+  - generic: 100%
+  - text: ĐÃ HOÀN THÀNH
+  - generic: Đã hoàn thành 2 / 2 bài học bắt buộc
+  - button:
+  - 'heading "Lịch sử làm bài: S5 demo: single + multiple" [level=2]'
+  - button "Quay lại"
+  - table:
+    - rowgroup:
+      - 'row "Lượt # Thời gian nộp Trạng thái Điểm số Thao tác"':
+        - 'columnheader "Lượt #"'
+        - columnheader "Thời gian nộp"
+        - columnheader "Trạng thái"
+        - columnheader "Điểm số"
+        - columnheader "Thao tác"
+    - rowgroup:
+      - row "Lần 2 09:20:00 17/10/2026 Đã nộp bài 0 / 100 Xem chi tiết":
+        - cell "Lần 2"
+        - cell "09:20:00 17/10/2026"
+        - cell "Đã nộp bài":
+          - generic: Đã nộp bài
+        - cell "0 / 100"
+        - cell "Xem chi tiết":
+          - button "Xem chi tiết"
+      - row "Lần 1 09:10:00 17/10/2026 Đã nộp bài 100 / 100 Xem chi tiết":
+        - cell "Lần 1"
+        - cell "09:10:00 17/10/2026"
+        - cell "Đã nộp bài":
+          - generic: Đã nộp bài
+        - cell "100 / 100"
+        - cell "Xem chi tiết":
+          - button "Xem chi tiết"
+  - heading "S5 demo quiz" [level=1]
+  - heading "Course Content (Modules & Lessons)" [level=2]
+  - generic "Sprint 5 demo":
+    - text: Sprint 5 demo
+  - list:
+    - generic: S5 demo video
+    - generic: "Đã xem: 100%"
+    - generic: S5 demo quiz
+    - generic: "Tiến độ: 100%"
+    - generic: S5 demo optional
+- contentinfo:
+  - generic: © 2026 EduTrack LMS. Đồ án nhóm M1 - M5.

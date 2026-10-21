@@ -1,0 +1,93 @@
+- banner:
+  - link "EduTrack":
+    - /url: /
+    - generic: EduTrack
+  - button "Log Out":
+    - text: Log Out
+- main:
+  - heading "THỐNG KÊ TIẾN ĐỘ & KẾT QUẢ KHÓA HỌC" [level=1]
+  - paragraph: Theo dõi tiến trình học viên, tỷ lệ đạt bài kiểm tra và điểm số trung bình (FR-18, UI-08).
+  - generic: "Chọn khóa học:"
+  - combobox:
+    - option "[S5 VERIFY 2026-10-20] Isolated submit"
+    - option "[S5 DEMO v1] Quiz, progress & dashboard" [selected]
+  - generic: Tổng học viên
+  - generic: "5"
+  - generic: Đã ghi danh khóa học
+  - generic: Lượt nộp Quiz
+  - generic: "3"
+  - generic: Cặp học viên/quiz đã nộp
+  - generic: Điểm trung bình
+  - generic: 83.33 / 100
+  - generic: Điểm cao nhất mỗi học viên
+  - generic: Tỷ lệ đạt bài thi
+  - generic: 66.67%
+  - generic: Ngưỡng thực tế ≥ 60 điểm
+  - 'heading "Phân bố mức độ hoàn thành bài học (Trang hiện tại: 5 / 5 học viên)" [level=2]'
+  - generic: "2"
+  - generic: 0% (Chưa học)
+  - generic: (2 học viên)
+  - generic: 1% - 25%
+  - generic: (0 học viên)
+  - generic: "1"
+  - generic: 26% - 50%
+  - generic: (1 học viên)
+  - generic: 51% - 75%
+  - generic: (0 học viên)
+  - generic: "2"
+  - generic: 76% - 100%
+  - generic: (2 học viên)
+  - heading "Danh sách học viên (5)" [level=2]
+  - textbox "Tìm theo tên học viên..."
+  - table:
+    - rowgroup:
+      - row "Tên học viên Tiến độ khóa học Quiz đã nộp Điểm trung bình Tỷ lệ đạt":
+        - columnheader "Tên học viên"
+        - columnheader "Tiến độ khóa học"
+        - columnheader "Quiz đã nộp"
+        - columnheader "Điểm trung bình"
+        - columnheader "Tỷ lệ đạt"
+    - rowgroup:
+      - row "S5 Demo active 0% 0 / 2 bài 0 bài - Chưa có bài thi":
+        - cell "S5 Demo active"
+        - cell "0% 0 / 2 bài":
+          - generic: 0%
+          - generic: 0 / 2 bài
+        - cell "0 bài"
+        - cell "-"
+        - cell "Chưa có bài thi"
+      - row "S5 Demo failed 50% 1 / 2 bài 1 bài 50 / 100 0%":
+        - cell "S5 Demo failed"
+        - cell "50% 1 / 2 bài":
+          - generic: 50%
+          - generic: 1 / 2 bài
+        - cell "1 bài"
+        - cell "50 / 100"
+        - cell "0%":
+          - generic: 0%
+      - row "S5 Demo new 0% 0 / 2 bài 0 bài - Chưa có bài thi":
+        - cell "S5 Demo new"
+        - cell "0% 0 / 2 bài":
+          - generic: 0%
+          - generic: 0 / 2 bài
+        - cell "0 bài"
+        - cell "-"
+        - cell "Chưa có bài thi"
+      - row "S5 Demo passed 100% 2 / 2 bài 1 bài 100 / 100 100%":
+        - cell "S5 Demo passed"
+        - cell "100% 2 / 2 bài":
+          - generic: 100%
+          - generic: 2 / 2 bài
+        - cell "1 bài"
+        - cell "100 / 100"
+        - cell "100%":
+          - generic: 100%
+      - row "S5 Demo sticky 100% 2 / 2 bài 1 bài 100 / 100 100%":
+        - cell "S5 Demo sticky"
+        - cell "100% 2 / 2 bài":
+          - generic: 100%
+          - generic: 2 / 2 bài
+        - cell "1 bài"
+        - cell "100 / 100"
+        - cell "100%":
+          - generic: 100%
