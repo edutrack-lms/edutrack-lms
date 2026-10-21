@@ -4,6 +4,11 @@ Ngày ghi nhận: **21/10/2026 (giờ Việt Nam)**. Owner dữ liệu: **Phạm
 Liên quan [#116](https://github.com/edutrack-lms/edutrack-lms/issues/116) và
 [PR #124](https://github.com/edutrack-lms/edutrack-lms/pull/124).
 
+**Bổ sung 22/10/2026:** đã tiếp nhận ảnh báo cáo nghiệm thu của An, gồm baseline
+trước/sau và fixture riêng `[AN-NEON-20261022]`. IDs/trạng thái mới được ghi ở
+[bản tiếp nhận An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md); chưa có gói JSON/PNG
+gốc để review. Các mục dưới giữ nguyên bằng chứng lịch sử #124/#125.
+
 Phần việc lần này là tiếp nhận danh sách dữ liệu đã thay đổi để nhóm tiếp tục
 đối chiếu. **Không thực hiện ghi dữ liệu, seed, migration hoặc reset trên Neon.**
 Trạng thái dưới đây được ghi nhận từ evidence của Quân, chưa phải lượt xác minh

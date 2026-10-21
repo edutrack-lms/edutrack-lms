@@ -1,0 +1,136 @@
+# Tú — Tiếp nhận báo cáo nghiệm thu Neon của An, 22/10/2026
+
+Nguồn: ba ảnh email GitHub do Tú cung cấp, hiển thị comment của `Vanan1507`
+trên [#116](https://github.com/edutrack-lms/edutrack-lms/issues/116), tiêu đề
+“An — nghiệm thu UI độc lập trên Neon, 22/10/2026 (Asia/Ho_Chi_Minh)”.
+Đây là bản tiếp nhận báo cáo của An, không phải lượt chạy live của Tú/Codex.
+
+## 1. Kết nối và mốc code được báo cáo
+
+| Mục | Theo báo cáo của An |
+| --- | --- |
+| Backend/frontend SHA | `bae1560667f6001d898e219c8d8ebfd56fccdce4` — head PR #125 |
+| Database / PostgreSQL | `edutrack_integration` / Neon PostgreSQL 17.11 |
+| Role backend | `edutrack_backend_an` |
+| Kết nối | WSS/TLS qua HTTPS proxy của cloud environment |
+| Smoke | `db:check`, `/health`, đăng nhập và các API cần dùng thành công |
+| Phạm vi | Browser và API local kết nối Neon; không phải số liệu CI |
+| Source trong lượt chạy | An ghi repo không thay đổi source |
+
+Đã kiểm tra độc lập qua Git: SHA An báo là ancestor của main chung
+`1c2e0463696925bdf0f5b254ed81725f5cea5eb6`. Các cây `backend`, `frontend`,
+`migrations`, `scripts`, `.github` tại hai SHA **giống nhau**:
+
+| Cây | Git tree ID chung |
+| --- | --- |
+| backend | `bccaccb220aa5f06d1d65bb710b6ba5599f1a3c9` |
+| frontend | `66d95e30e919474bc0bc6370b8753ff438f73a7b` |
+| migrations | `91efb09f0c35397fb07aa8fd48eb6396c7d9609f` |
+| scripts | `ca7232c8b9a47af2d0538153bbeeef308d64c057` |
+| .github | `d447c12b3b053cbb84fc35b61a8aa93362b6f42e` |
+
+Lệnh đối chiếu đã chạy, không có diff ở các đường dẫn này:
+
+```sh
+git diff --name-status bae1560667f6001d898e219c8d8ebfd56fccdce4 1c2e0463696925bdf0f5b254ed81725f5cea5eb6 -- backend frontend migrations scripts .github
+```
+
+Ngoài các đường dẫn đó, tài liệu/evidence, `.gitignore` và một số test E2E có
+thay đổi. Vì vậy ghi đúng SHA An đã chạy; không đổi nhãn thành chạy main/CI.
+Không có căn cứ yêu cầu chạy lại toàn bộ ứng dụng chỉ vì hai SHA khác nhau;
+nếu mốc chung được cập nhật tiếp, đối chiếu diff và chạy lại các ca bị ảnh hưởng.
+
+## 2. Baseline trước/sau được An báo cáo
+
+- Course baseline: `1ad2af83-de44-5cd8-a5f0-63ec34066177`.
+- Trước khi ghi: 5 học viên, 3 cặp student/quiz đã nộp, averageScore=83.33,
+  passRate=66.67%; progress new/active/failed/passed/sticky=0/0/50/100/100%.
+- Sau các thao tác: An báo baseline khớp nguyên vẹn với trước khi ghi; không
+  nộp bài hoặc thay đổi progress của tám tài khoản demo gốc.
+
+Các số được báo cáo khớp mốc tham chiếu #124 đã bàn giao. Chưa nhận các JSON
+before/after hoặc fingerprint để review độc lập; không gọi đây là xác minh
+toàn bộ database không đổi.
+
+## 3. Fixture riêng mới — ghi nhận IDs, giữ nguyên để review
+
+Nhãn: `[AN-NEON-20261022]`. Thời gian chạy cụ thể của từng thao tác chờ file
+evidence; ngày báo cáo là 22/10/2026, UTC+07:00.
+
+| Đối tượng | ID/giá trị theo ảnh báo cáo |
+| --- | --- |
+| course | `dbabcfa8-6bc8-4586-9231-b37800b31e75` |
+| student | `cc1f72ef-7be4-47d2-ac49-6e2a3927c666` |
+| student email | `s5.an.verify.20261022.001@example.test` |
+| lesson video 120 giây | `f47a81b8-e0cc-4bbb-b6fc-c4278a63729d` |
+| quiz | `d6643743-cc1c-4fad-865f-12b31bcbad48` |
+| video CDN tùy chọn — ID theo báo cáo | `48b9beab-5aba-4d2e-a76e-b78c308ad67b` |
+
+Báo cáo chưa chỉ rõ ID video CDN là lesson ID hay video_asset ID; giữ nguyên
+nhãn trên cho đến khi đọc JSON. Chưa có module/attempt IDs, không tự tạo hoặc
+suy ra. Các IDs được chép từ ảnh; cần đối chiếu lại với JSON gốc khi nhận.
+
+Trạng thái course riêng An báo sau kiểm tra: 1 học viên, 1 cặp đã nộp,
+averageScore=100, passRate=100%, course progress=100%; lịch sử 3 lần nộp,
+latest quiz score=0. Không reset/xóa fixture để tái chạy; lượt thử khác dùng
+fixture mới có nhãn người chạy.
+
+## 4. Kết quả theo luồng — nguồn là báo cáo của An
+
+| Luồng | Kết quả đã được báo cáo | Giới hạn/chờ review |
+| --- | --- | --- |
+| Editor | Tạo UI, lưu draft, reload, sửa, lưu, publish giữ dữ liệu; sau có bài nộp thì sửa bị khóa HTTP 409 | Chờ JSON/ảnh gốc và requestId để đối chiếu |
+| Quiz/Result/History | Tiếp tục cùng attempt giữ đáp án; ba lượt 50 → 100 → 0, History đủ ba lượt; trạng thái hoàn thành đã đạt vẫn giữ | Chưa suy thành đủ toàn bộ quota/review cases của Tài |
+| Player MP4 120 giây | Pause/lưu 2 giây; pause >10 giây không POST thêm; reload khôi phục; một request progress ở giây 30 bị chặn, UI retry và lần sau lưu vị trí 60 giây | Lỗi mạng mô phỏng bằng chặn một request, không phải toàn bộ tình huống mất mạng |
+| Ngưỡng/sticky | 107/120=89.17% chưa hoàn thành; 108/120=90% hoàn thành; tua về 20 giây rồi reload vẫn completed, vị trí 20 giây | Video thật được phục vụ ở localhost:4174 của máy thử |
+| MP4 CDN | `https://vjs.zencdn.net/v/oceans.mp4` phát/tua được trong Chromium; thời lượng An báo 46.61 giây; Player lưu 25 giây/54.35%, reload khôi phục 25 giây và giữ khung hình | Chưa chạy riêng ngưỡng 90%/mất mạng với CDN; cần đọc JSON để đối chiếu số đo |
+| Dashboard | Student 50% khi chỉ quiz hoàn thành, 100% khi video bắt buộc đạt ngưỡng; latest score=0 dù từng đạt 100. Instructor: 1 học viên, 1 cặp nộp, average/pass=100% | Không gộp các số này với baseline demo hoặc course #124 |
+
+Đây là các ca An đã báo cáo đạt, không phải tuyên bố tất cả Sprint 5/QA/CI đạt.
+
+## 5. Evidence chưa có trong môi trường này
+
+An nêu thư mục `/workspace/an-acceptance/neon-evidence-20261022/`, gồm:
+
+- JSON: `connection-check.json`, `baseline-api.json`, `post-cdn-api.json`,
+  `student-browser.json`, `player-browser-partial.json`, `player-threshold.json`,
+  `cdn-direct-review.json`, `cdn-player.json`, `dashboard-lock.json`,
+  `editor-browser-api.json`.
+- Ảnh: `editor-draft.png`, `editor-published.png`, `quiz-result-50.png`,
+  `quiz-result-100.png`, `quiz-result-0-sticky.png`, `quiz-history-3.png`,
+  `player-pause-resume.png`, `player-retry-visible.png`,
+  `player-retry-recovered.png`, `player-107-below.png`,
+  `player-threshold-sticky.png`, `cdn-player-progress.png`,
+  `cdn-player-resume.png`, `student-dashboard-final.png`,
+  `instructor-dashboard-final.png`.
+- `manifest.sha256` chứa checksum JSON/PNG; An báo đã rà soát không có password
+  hoặc URL DB trong evidence.
+
+Đường dẫn trên thuộc workspace của An; kiểm tra tại môi trường này không có
+thư mục/file tương ứng. Chưa đọc nội dung JSON/PNG, chưa tính lại checksum hoặc
+độc lập xác nhận loại secrets. Cần An đính kèm ZIP đã rà secrets vào #116 hoặc
+bàn giao file/link tải mà reviewer truy cập được, kèm manifest. Không thay
+đường dẫn workspace thành một link GitHub giả hoặc ghi đã review toàn bộ gói.
+
+## 6. Phần còn cần chốt
+
+1. An đính kèm gói evidence; Tú/Tài/Quân đối chiếu checksum, fixture IDs,
+   baseline trước/sau và evidence #124. Danh tính DB/role được báo cáo; ma trận
+   grants/ownership/admin flags chi tiết chưa có trong ảnh để review độc lập.
+2. Nhóm xác nhận URL video dùng chung. `localhost:4174` chỉ dùng trên máy phục
+   vụ fixture; kết quả đó không làm URL localhost thành URL media dùng chung.
+   CDN đã có smoke phát/tua/lưu/khôi phục; phạm vi CDN 90%/retry còn chưa chạy.
+3. An/Tài/Quân kiểm tra cấp `DATABASE_URL` trong **cloud runtime mới**. An báo
+   biến chưa tự xuất hiện trong shell sau publish environment; lượt chạy dùng
+   URI từ tệp riêng. Smoke thủ công đạt chưa chứng minh khởi động tự động đạt.
+   Chỉ kiểm tra biến có tồn tại, không in giá trị; sau cấp cấu hình riêng thì
+   kiểm tra DB/role/health/login lại trong runtime mới.
+4. Tài tiếp tục các ca QA thiếu theo phân công; không lấy báo cáo của An thay
+   cho lượt chạy độc lập hoặc toàn bộ ca skip của Tài. Ngày seed gốc vẫn chưa
+   có log xác minh.
+5. Kết nối runtime thành công không tự chứng minh password cũ đã bị thu hồi
+   hoặc các phiên cũ đã đóng. Ghi trạng thái rotation theo thao tác/log riêng
+   của Tú; không yêu cầu đổi lại password chỉ để tạo evidence.
+
+Giữ #116 mở theo đề nghị của An. Quân chốt nghiệm thu khi evidence đủ; report
+này không thay đổi schema, quyền hoặc dữ liệu Neon.

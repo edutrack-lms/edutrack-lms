@@ -4,6 +4,13 @@ Trạng thái cập nhật **22/10/2026, giờ Việt Nam**, theo Git remote và
 Tú đã cung cấp. Nội dung sao chép để gửi nằm ở
 [mẫu tin nhắn/comment](SPRINT5_TU_MESSAGES_20261022.md).
 
+**Cập nhật sau báo cáo của An:** đã tiếp nhận kết quả kết nối/UI trên Neon,
+baseline trước/sau và IDs fixture mới. Xem
+[bản tiếp nhận An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Gói JSON/PNG và
+manifest chưa được bàn giao vào môi trường này để review; còn xác nhận video
+dùng chung, cấp biến trong runtime mới và phần QA của Tài. Không lặp lại các
+bước đã thành công chỉ vì tài liệu có hướng dẫn từ đầu.
+
 ## Việc Tú đã làm, không cần làm lại
 
 - Tú xác nhận đã **approve PR #128**.
@@ -11,8 +18,11 @@ Tú đã cung cấp. Nội dung sao chép để gửi nằm ở
   từ `chore/s5-tu-runtime-followup-20261021`; đây là PR, không phải issue mới.
 - Ảnh PowerShell xác nhận helper đã tạo bộ tệp private trên Windows. Không cần
   tải/chạy helper lần nữa nếu vẫn đang dùng bộ tệp đó.
-- Chưa nhận kết quả chạy SQL đổi password/kết thúc session trên Neon hoặc kết
-  quả kết nối của An/Tài. Không suy từ bước tạo tệp thành đã đổi password.
+- Tú xác nhận đã thực hiện các bước cập nhật GitHub (#36, #116, nhờ review
+  #129); chưa kiểm tra các comment/reviewer qua API từ cloud.
+- An đã báo kết nối đúng DB/role và nghiệm thu UI trên Neon. Tài chưa có báo
+  cáo trong thông tin được cung cấp; SQL rotation/session cleanup theo log
+  riêng của Tú, không suy từ kết nối của An thành đã thu hồi password cũ.
 
 ## Trạng thái đã kiểm tra
 
@@ -241,6 +251,9 @@ gốc; ghi **ngày seed thực tế chưa xác nhận**, không lấy ngày fixt
 ngày test/merge thay thế. Nếu còn log, bổ sung ngày/giờ/múi giờ và nguồn đã che
 credentials; không chạy seed mới để tạo lại bằng chứng lịch sử.
 
-Kết nối và Player trên máy An/Tài cần hai người thực sự chạy. Thu riêng kết quả
-của từng máy, IDs fixture mới và baseline trước/sau; không gọi kết quả local của
-Codex hay CI là kết quả hai máy đó. Đây là phần còn chờ để hoàn tất #116/Sprint 5.
+An đã báo cáo chạy UI/Player/Quiz/Dashboard trên Neon bằng role runtime và
+baseline khớp trước/sau. Các IDs mới được tiếp nhận trong
+[bản ghi An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Còn thu gói evidence để
+review, xác nhận video dùng chung, cấp biến trong runtime mới và báo cáo/QA
+của Tài. Thu riêng kết quả từng người; không coi local/CI của Codex là kết quả
+của hai máy. Giữ #116 mở cho các phần còn thiếu.

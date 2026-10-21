@@ -4,8 +4,10 @@
 [các bước hoàn tất](SPRINT5_TU_FINISH_STEPS.md) và
 [đối chiếu AC #36](SPRINT5_ISSUE36_AC_REVIEW.md). Người dùng đã cung cấp hai AC;
 AC đã được đối chiếu ở mục 5. Cập nhật 22/10/2026 giờ Việt Nam: Tú xác nhận đã
-approve #128, mở #129 và tạo được bộ tệp private trên Windows. Chưa nhận kết quả
-đổi password trên Neon hoặc kết nối runtime/baseline từ máy An/Tài.
+approve #128, mở #129 và tạo được bộ tệp private trên Windows. Đã nhận ảnh báo
+cáo kết nối/runtime/UI và baseline từ An; xem
+[bản tiếp nhận 22/10](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Chưa nhận gói
+evidence gốc để review hoặc báo cáo của Tài. Rotation theo log riêng của Tú.
 
 Ngày ghi nhận: 21/10/2026. Phạm vi: review code, kiểm thử local riêng và chuẩn bị
 bằng chứng DB; không thay thế kết quả Neon trên máy An/Tài.
@@ -22,7 +24,7 @@ bằng chứng DB; không thay thế kết quả Neon trên máy An/Tài.
 | Probe CLI | Root/backend cwd trả đúng role LOGIN không có cờ quản trị; shell ưu tiên hơn backend/.env; role test có default read-only; login không tồn tại trả exit 1, không in credentials |
 | Digest evidence Quân | SHA-256 `check-db.js` khớp trường `checkDbSha256` trong JSON của #128; không suy từ digest thành xác nhận toàn bộ CI |
 | Công cụ runtime | [verify-sprint5-runtime.cjs](../scripts/verify-sprint5-runtime.cjs): SELECT qua cấu hình backend trong transaction REPEATABLE READ READ ONLY, kiểm tra role/quyền/ownership/baseline và tạo fingerprint |
-| Fixture | Đã đối chiếu IDs của baseline, #124 và #125 với bản bàn giao; chưa nhận IDs mới từ An/Tài trong yêu cầu này |
+| Fixture | Đã đối chiếu IDs baseline/#124/#125; nhận thêm IDs của An từ ảnh báo cáo 22/10, chờ đối chiếu JSON gốc; Tài chưa có báo cáo |
 
 Bằng chứng của lượt kiểm tra này:
 [verification.json](evidence/sprint5-tu-followup-20261021/verification.json),
@@ -96,12 +98,15 @@ không phải phép đo live mới của Tú.
 | #125 Config smoke | `795e5d8c-02de-47cd-b6d5-8276a000c93f` | `da65ce70-707a-4bf5-8231-93455c458d8c` | Giữ riêng theo biên bản cấu hình #125 |
 
 Danh sách IDs chi tiết có tại [bàn giao dữ liệu](SPRINT5_NEON_DATA_HANDOFF.md).
-Chưa có IDs mới trong yêu cầu này; không tự tạo hoặc gán IDs cho An/Tài.
-Khi hai người bàn giao, ghi mỗi fixture theo mẫu:
+IDs mới của An đã được chép từ ảnh trong
+[bản tiếp nhận](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md#3-fixture-riêng-mới--ghi-nhận-ids-giữ-nguyên-để-review),
+chờ đối chiếu JSON gốc. Không tự tạo IDs module/attempt còn thiếu.
+Khi nhận tiếp evidence, ghi mỗi fixture theo mẫu:
 
 | Người tạo | Thời gian + múi giờ | SHA thực tế | DB | Course/student/module/lesson/quiz/attempt IDs | Mục đích | Link evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| Chờ An/Tài cung cấp | Chờ | Chờ | edutrack_integration | Chờ IDs thực tế | UI/Player/Quiz riêng | Chờ |
+| An | Ngày báo cáo 22/10/2026 UTC+07; giờ chạy chờ JSON | bae1560667f6001d898e219c8d8ebfd56fccdce4 | edutrack_integration | Xem bản tiếp nhận An | UI/Player/Quiz riêng | Ảnh comment #116; gói JSON/PNG chờ đính kèm |
+| Tài | Chờ | Chờ | edutrack_integration | Chờ IDs thực tế | UI/Player/Quiz/QA riêng | Chờ |
 
 ## 4. Nguồn seed và ngày chạy
 
@@ -130,10 +135,11 @@ thảo luận mới/trạng thái đóng issue; không ghi là issue đã đư�
 
 Các trạng thái còn chờ:
 
-- An và Tài xác nhận nhận đủ thông tin và chạy đúng runtime role trên máy mình.
-- Snapshot baseline live trước/sau; IDs và evidence fixture mới.
+- An đã báo đúng runtime role và baseline trước/sau; chờ gói evidence để review,
+  ma trận quyền chi tiết, video dùng chung và thử cấp biến trong runtime mới.
+- Tài cung cấp kết quả độc lập, fixture IDs và QA còn thiếu.
 - Log/ngày thực thi seed Neon chính xác, nếu còn lưu.
-- Đăng mapping/evidence #36 và cập nhật trạng thái theo quy trình nhóm.
+- Tú xác nhận đã cập nhật #36/#116; chờ chốt trạng thái theo quy trình nhóm.
 - UI/Player độc lập và QA còn thiếu theo phân công của Quân/Tài.
 - Tú đã approve #128 và mở #129 theo thông tin cung cấp; còn review/CI/merge và
   mốc code chung do Quân chốt. Chưa đăng comment/đóng issue từ cloud.

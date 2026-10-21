@@ -4,6 +4,10 @@ Cập nhật 22/10/2026, giờ Việt Nam. Các đoạn dưới ghi theo kết q
 khẳng định SQL Neon, gửi URL mới hoặc nghiệm thu live đã hoàn tất. Hướng dẫn
 thao tác từng bước ở [bản hoàn tất](SPRINT5_TU_FINISH_STEPS.md).
 
+**Đã nhận thêm báo cáo của An và Tú xác nhận cập nhật GitHub xong.** Không đăng
+lại các comment cũ ở mục 1–2. Dùng **mục 7–8** để phản hồi báo cáo mới; nguồn và
+giới hạn ở [bản tiếp nhận An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md).
+
 ## 1. Comment cho issue #36
 
 Mở https://github.com/edutrack-lms/edutrack-lms/issues/36, dán đoạn sau vào ô
@@ -25,11 +29,11 @@ PR bổ sung: https://github.com/edutrack-lms/edutrack-lms/pull/129
 Hai AC đã có implementation và bằng chứng tương ứng để hoàn tất phạm vi DB/transaction của #36. Giữ #116 mở cho runtime Neon, baseline và nghiệm thu UI/Player độc lập.
 ```
 
-## 2. Comment cho issue #116 — có thể đăng theo thông tin hiện tại
+## 2. Comment cho issue #116 trước báo cáo An — giữ làm tham chiếu
 
 Mở https://github.com/edutrack-lms/edutrack-lms/issues/116 → ô comment → dán →
-Comment. Đừng chọn Close issue. Nếu đã hoàn thành thêm bước live, bổ sung đúng
-kết quả trước khi gửi; không giữ trạng thái "chưa xác nhận" cho việc đã xác nhận.
+Comment. Tú đã xác nhận hoàn thành bước này; không đăng lại nội dung cũ sau
+khi nhận báo cáo An. Phần cập nhật mới nằm ở mục 7; giữ #116 mở.
 
 ```text
 Cập nhật phần DB/bàn giao của Tú:
@@ -82,7 +86,7 @@ FROM pg_stat_activity
 WHERE usename = 'edutrack_backend_an' AND pid <> pg_backend_pid();
 ```
 
-## 5. Cập nhật trên nhóm, tag Quân
+## 5. Cập nhật trên nhóm trước báo cáo An — giữ làm tham chiếu
 
 Nội dung hiện tại (nếu đã gửi thông tin này thì chỉ gửi phần cập nhật mới):
 
@@ -133,3 +137,35 @@ Nếu lỗi API: HTTP status / requestId / bước tái hiện (đã che secrets
 Mẫu này là hồ sơ còn cần thu, không phải evidence đã có. Tú lưu IDs mới và đối
 chiếu baseline; An/Tài thực hiện nghiệm thu UI/Player theo phân công. Tài còn
 chịu trách nhiệm các ca QA thiếu; Quân quyết định nghiệm thu tổng thể.
+
+## 7. Comment cập nhật #116 sau báo cáo của An
+
+Đăng một comment mới để ghi nhận tiến triển, không cần sửa/xóa các comment
+lịch sử. Nội dung này phân biệt báo cáo đã nhận với gói evidence chưa review.
+
+```text
+Tú đã tiếp nhận báo cáo nghiệm thu độc lập của An ngày 22/10/2026:
+
+- An báo backend/frontend tại bae1560667f6001d898e219c8d8ebfd56fccdce4 kết nối Neon edutrack_integration bằng edutrack_backend_an; db:check, health, login và các API cần dùng thành công. Đối chiếu Git cho thấy backend/frontend/migrations/scripts ở SHA này giống main 1c2e0463696925bdf0f5b254ed81725f5cea5eb6; vẫn ghi đúng SHA An đã chạy. Các test E2E ngoài những đường dẫn đó có thay đổi, không coi đây là một run CI/main mới.
+- Đã ghi nhận fixture riêng [AN-NEON-20261022]: course dbabcfa8-6bc8-4586-9231-b37800b31e75, student cc1f72ef-7be4-47d2-ac49-6e2a3927c666, quiz d6643743-cc1c-4fad-865f-12b31bcbad48. IDs chép từ ảnh, chờ đối chiếu JSON gốc.
+- An báo baseline demo trước/sau giữ nguyên: 5 học viên, 3 cặp đã nộp, averageScore 83.33, passRate 66.67%, progress 0/0/50/100/100. Các ca Editor/Quiz/History/Dashboard và Player được ghi nhận theo đúng giới hạn trong báo cáo của An.
+- Chờ An đính kèm ZIP JSON/PNG đã rà secrets và manifest.sha256 để reviewer truy cập, kiểm checksum và đối chiếu #124. Đường dẫn workspace trong comment chưa phải gói bằng chứng nhóm tải được.
+- Còn xác nhận URL video dùng chung; ca 90%/retry hiện chạy với MP4 localhost, CDN mới có smoke phát/tua/lưu/khôi phục. Cần thử cấp DATABASE_URL trong cloud runtime mới; lượt chạy dùng URI từ file riêng chưa chứng minh khởi động tự động.
+
+Bản ghi IDs/phạm vi/phần còn thiếu:
+https://github.com/edutrack-lms/edutrack-lms/blob/chore/s5-tu-runtime-followup-20261021/docs/SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md
+
+Giữ #116 mở, chờ review evidence và phần QA/xác nhận của Tài/Quân. Không suy báo cáo này thành toàn bộ Sprint 5/CI đạt.
+```
+
+## 8. Phản hồi An và nhóm sau báo cáo mới
+
+```text
+@An Mình đã nhận báo cáo và ghi lại IDs fixture cùng kết quả baseline trước/sau. Bạn đính kèm giúp ZIP thư mục evidence gồm JSON/ảnh và manifest.sha256 đã rà secrets vào #116 để mình/Tài/Quân tải về đối chiếu nhé; đường dẫn workspace hiện nhóm chưa tải được.
+
+@Tài @Quân Nhờ đối chiếu gói evidence với #124, xác nhận URL video dùng chung và thử cấp DATABASE_URL trong cloud runtime mới. Các ca 90%/retry hiện được An kiểm tra bằng MP4 localhost; CDN đã smoke phát/tua/lưu/khôi phục, chưa chạy riêng 90%/mất mạng. Giữ #116 mở cho các phần còn thiếu.
+```
+
+Đoạn trên là nội dung để Tú sao chép; không có tin nhắn/comment nào được gửi
+từ cloud trong lượt tiếp nhận này. Không yêu cầu An chạy lại toàn bộ chỉ vì
+khác SHA: đã kiểm tra các cây source ứng dụng giống main tại mốc ghi nhận.
