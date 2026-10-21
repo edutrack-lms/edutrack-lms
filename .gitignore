@@ -21,3 +21,6 @@ test-results/
 playwright-report/
 tests/test-results/
 tests/playwright-report/
+backend/coverage/
+player-run.txt
+review-s5-*.txt

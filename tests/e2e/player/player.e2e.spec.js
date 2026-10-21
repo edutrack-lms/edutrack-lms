@@ -186,6 +186,75 @@
     expect(Number(rows[0].last_position)).toBe(sent.watchedSeconds);
     expect(rows[0].completed).toBe(false);
   });
+      test('PLAYER-RETRY-01: lỗi mạng khi lưu progress → gửi lại sau khoảng 5 giây và lưu vào DB', async ({ page }) => {
+    const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
+    await serveVideo(page);
+    await loginUI(page, email);
+    await page.goto(`${FE}/courses/${course.id}`);
+    await page.getByText('L1', { exact: true }).click();
+    const video = page.locator('video');
+    await expect(video).toBeVisible();
+
+    const posts = [];
+    await page.route(/\/progress$/, async (route) => {
+      if (route.request().method() !== 'POST') return route.continue();
+      posts.push({ t: Date.now(), body: route.request().postDataJSON() });
+      if (posts.length === 1) return route.abort('failed');
+      return route.continue();
+    });
+
+    await video.evaluate((v) => v.play().catch(() => {}));
+    await expect.poll(() => posts.length, { timeout: 25_000 }).toBeGreaterThanOrEqual(2);
+    const gap = posts[1].t - posts[0].t;
+    expect(gap).toBeGreaterThanOrEqual(4500);
+    expect(gap).toBeLessThanOrEqual(6000);
+
+    await expect.poll(async () => {
+      const { rows } = await db.query(
+        'SELECT last_position FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
+        [student.id, lesson.id]
+      );
+      return rows.length ? Number(rows[0].last_position) : null;
+    }, { timeout: 15_000 }).toBe(posts[1].body.watchedSeconds);
+  });
+
+  test('PLAYER-PAUSE-01: bấm tạm dừng → lưu ngay đúng vị trí lúc dừng và ghi vào DB', async ({ page }) => {
+    const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
+    await serveVideo(page);
+    await loginUI(page, email);
+    await page.goto(`${FE}/courses/${course.id}`);
+    await page.getByText('L1', { exact: true }).click();
+    const video = page.locator('video');
+    await expect(video).toBeVisible();
+
+    await video.evaluate((v) => v.play().catch(() => {}));
+    await page.waitForTimeout(3000);
+
+    const posts = [];
+    page.on('request', (r) => {
+      if (r.url().includes('/progress') && r.method() === 'POST') {
+        posts.push({ t: Date.now(), body: r.postDataJSON() });
+      }
+    });
+    const pausedAt = await video.evaluate((v) => {
+      v.pause();
+      return v.currentTime;
+    });
+    const pauseT = Date.now();
+
+    await expect.poll(() => posts.length, { timeout: 2000 }).toBeGreaterThanOrEqual(1);
+    expect(posts[0].t - pauseT).toBeLessThan(2000);
+    expect(posts[0].body.watchedSeconds).toBe(Math.floor(pausedAt));
+
+    await expect.poll(async () => {
+      const { rows } = await db.query(
+        'SELECT last_position FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
+        [student.id, lesson.id]
+      );
+      return rows.length ? Number(rows[0].last_position) : null;
+    }, { timeout: 15_000 }).toBe(posts[0].body.watchedSeconds);
+  });
+  
   test('PLAYER-RESUME-02: sau khi người dùng tua tay, canplay không kéo video về lastPosition', async ({ page }) => {
     const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
     await db.query(
