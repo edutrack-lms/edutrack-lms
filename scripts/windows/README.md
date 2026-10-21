@@ -1,5 +1,50 @@
 # Chuyển EduTrack từ ổ C sang ổ D
 
+## Máy có nhiều Git worktree — dùng script mới
+
+Kết quả người dùng cung cấp có ba worktree:
+
+| Nguồn | Đích |
+| --- | --- |
+| `C:\Users\ADMIN\edutrack-sprint2` | `D:\Projects\edutrack-lms` |
+| `C:\Users\ADMIN\edutrack-s5-demo-seed` | `D:\Projects\edutrack-s5-demo-seed` |
+| `C:\Users\ADMIN\edutrack-s5-review-7daddb0` | `D:\Projects\edutrack-s5-review-7daddb0` |
+
+Dùng **`Move-EduTrackWorktreesToD.ps1`**, không dùng script một thư mục bên dưới.
+Script tự đọc danh sách Git worktree hiện tại, giữ nguyên branch/detached HEAD,
+commit local, thay đổi chưa commit, file untracked và ignored như `.env` và
+`node_modules`. Sao chép cả Git metadata chung trong dự án chính.
+
+Trước khi xóa bất kỳ nguồn nào ở C, script kiểm tra SHA-256 toàn bộ file,
+chỉ sửa các con trỏ Git ở bản D, chạy `git worktree repair`, kiểm tra lại
+HEAD/branch/status và bảo đảm tất cả worktree trỏ về Git metadata mới ở D.
+Sau sửa liên kết, mọi nội dung khác phải khớp bản gốc; nguồn C phải chưa đổi.
+Không checkout/reset/prune/remove worktree bằng Git, không bỏ file chưa commit.
+
+Đóng VS Code, Git GUI và dừng backend/frontend của cả ba thư mục. Tải script
+mới về Downloads, rồi chạy trong PowerShell:
+
+```powershell
+Unblock-File "$env:USERPROFILE\Downloads\Move-EduTrackWorktreesToD.ps1"
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "$env:USERPROFILE\Downloads\Move-EduTrackWorktreesToD.ps1" -Source "C:\Users\ADMIN\edutrack-sprint2" -Destination "D:\Projects\edutrack-lms"
+```
+
+Cần đủ dung lượng D cho cả ba thư mục, các đích chưa tồn tại, và Git >= 2.30.
+Nếu gặp liên kết ngoài, object alternates hoặc cấu hình core.worktree tùy biến,
+script dừng trước khi xóa nguồn để có thể bảo toàn dependency đúng cách.
+Nếu dừng ở bước sao chép/kiểm tra, giữ nguyên cả nguồn lẫn bản sao để chẩn đoán;
+không tự xóa thư mục đích hoặc metadata Git.
+
+Quy trình liên kết Git đã được mô phỏng thành công trên Linux với ba worktree,
+file sửa chưa commit, untracked và ignored: bản nguồn không bị sửa khi repair
+bản sao; tất cả worktree dùng được sau khi xóa nguồn mô phỏng. Đây không phải
+kiểm thử robocopy hoặc thực thi trên Windows của người dùng.
+Đã kiểm tra cú pháp bằng PowerShell 7.4 và chạy các kiểm tra hàm trên Linux:
+quote đối số, file ẩn, phát hiện đổi/mất/thêm file, từ chối symlink và gọi Git
+với đường dẫn có dấu/khoảng trắng. Vẫn cần chạy thực tế trên Windows.
+
+## Máy chỉ có một thư mục Git — script ban đầu
+
 Script phải chạy trên máy Windows đang chứa dự án. Codex cloud không truy cập
 được các ổ C/D của máy người dùng và chưa chạy/kiểm chứng script trên Windows.
 
