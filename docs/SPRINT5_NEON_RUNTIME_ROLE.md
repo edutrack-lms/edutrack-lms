@@ -53,7 +53,9 @@ quyền trên mọi bảng/sequence tương lai.
 
 ## 3. Kiểm tra thực sự chạy bằng role runtime
 
-An/Tài dùng [hướng dẫn tại đúng head #125](https://github.com/edutrack-lms/edutrack-lms/blob/bae1560667f6001d898e219c8d8ebfd56fccdce4/docs/neon-local-setup.md).
+An/Tài dùng [hướng dẫn backend/frontend hiện tại](neon-local-setup.md).
+Nguồn cấu hình ban đầu là PR #125 tại `bae1560`; các bổ sung sau merge phải ghi
+theo SHA backend/frontend thực tế trong evidence.
 Mỗi người chạy backend/frontend trên máy mình. `backend/.env` chứa URL runtime
 đầy đủ giữ tham số TLS; `DATABASE_TRANSPORT=auto`. Mật khẩu DB, mật khẩu demo
 và JWT signing secrets được quản lý riêng, không đưa vào evidence công khai.
@@ -82,8 +84,9 @@ FROM (VALUES ('users'), ('courses'), ('modules'), ('lessons'), ('video_assets'),
 
 Mong đợi: database=`edutrack_integration`, role=`edutrack_backend_an`, login và
 schema_usage=true, các cờ quản trị và schema_create=false, đủ bốn quyền trên
-13 bảng. `npm run db:check` hiện chỉ in database/version, không in current_user;
-không dùng riêng kết quả đó để khẳng định danh tính role.
+13 bảng. `npm run db:check` in database/role/version từ cùng pool backend,
+trong đó `role` lấy từ `current_user`. Đây là bước xác nhận danh tính kết nối;
+các truy vấn quyền phía trên và smoke API vẫn cần thực hiện riêng.
 
 ## 4. Checklist xác minh ứng dụng và baseline
 
