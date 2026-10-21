@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const { randomUUID } = require('node:crypto');
-require('dotenv').config();
+require('./config/load-env');
 const { pool } = require('./config/db');
 const { createTokenService } = require('./services/token.service');
 const { createAuthRouter } = require('./routes/auth.routes');
@@ -104,9 +104,17 @@ if (require.main === module) {
     refreshSecret: process.env.JWT_REFRESH_SECRET
   });
   const app = createApp({ tokenService });
-  app.listen(port, () => {
+  const server = app.listen(port, () => {
     console.log(`Server running on port ${port}`);
   });
+
+  const stop = () => {
+    server.close(async () => {
+      await pool.end();
+    });
+  };
+  process.once('SIGINT', stop);
+  process.once('SIGTERM', stop);
 }
 
 module.exports = { createApp, pool };
