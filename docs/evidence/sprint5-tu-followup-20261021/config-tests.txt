@@ -1,0 +1,14 @@
+✔ auto transport keeps local/CI on pg and supports PG* defaults (10.604944ms)
+✔ Neon auto transport uses session-capable secure WebSockets (97.37584ms)
+✔ explicit TCP override supports Neon without changing local behavior (0.693538ms)
+✔ invalid config is rejected without echoing credentials (1.022881ms)
+✔ idle connection errors are handled without logging the URL or query (1.439643ms)
+✔ app uses the shared database pool from config/db (3.181318ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 691.749975

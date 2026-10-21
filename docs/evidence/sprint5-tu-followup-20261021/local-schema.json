@@ -1,0 +1,24 @@
+{
+  "scope": "local PostgreSQL 14.24; migrations 001-005; not a read of issue 36 AC",
+  "watchSessionsPresent": true,
+  "constraints": [
+    {
+      "table_name": "lesson_progress",
+      "conname": "chk_lesson_progress_completed_requires_90",
+      "convalidated": true,
+      "definition": "CHECK (((NOT completed) OR (percent >= (90)::numeric)))"
+    },
+    {
+      "table_name": "video_assets",
+      "conname": "chk_video_assets_duration_positive",
+      "convalidated": true,
+      "definition": "CHECK ((duration > 0))"
+    },
+    {
+      "table_name": "lesson_progress",
+      "conname": "uq_progress_student_lesson",
+      "convalidated": true,
+      "definition": "UNIQUE (student_id, lesson_id)"
+    }
+  ]
+}

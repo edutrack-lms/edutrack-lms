@@ -1,0 +1,80 @@
+{
+  "recordedAt": "2026-10-21T16:01:49.205401+00:00",
+  "commonMainSha": "1c2e0463696925bdf0f5b254ed81725f5cea5eb6",
+  "reviewedPr": 128,
+  "reviewedHeadSha": "49af414fdf61751eca3bdf609e0468bb39d6ed76",
+  "environment": {
+    "node": "v24.19.0",
+    "postgresql": "14.24",
+    "transport": "pg/TCP",
+    "scope": "new disposable local database only"
+  },
+  "backend": {
+    "command": "npm test",
+    "passed": 202,
+    "failed": 0,
+    "skipped": 0
+  },
+  "configurationPoolTests": {
+    "command": "node --test tests/database-config.test.js tests/db.pool.test.js",
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "includedInBackendTotal": true
+  },
+  "cliProbeChecks": {
+    "passed": 4,
+    "failed": 0,
+    "checkDbSha256": "e01401428619d9a4759c3cba3a2f44d539bf14f63862f781babf230e4375f1bc"
+  },
+  "runtimeChecker": {
+    "path": "scripts/verify-sprint5-runtime.cjs",
+    "sha256": "7734f917eb326fdb1508279b942f4b301630d53cee27b4df355cc693a76e57ae",
+    "validation": "passed; see runtime-helper-validation.json",
+    "readOnly": true
+  },
+  "seed": {
+    "sourceSha": "f8f4b24683ca4dd489871bb94fc1e1bddd4007e9",
+    "neonExecutionTime": null,
+    "neonExecutionTimeStatus": "not established by provided source logs; fixture timestamps are synthetic"
+  },
+  "baselineReference": {
+    "source": "PR #124 at b4c0369, application 81ea926; historical",
+    "totalStudents": 5,
+    "submittedStudentQuizPairs": 3,
+    "averageScore": 83.33,
+    "passRate": 66.67,
+    "progress": [
+      0,
+      0,
+      50,
+      100,
+      100
+    ],
+    "liveRechecked": false
+  },
+  "newAnTaiFixtureIds": [],
+  "issue36": {
+    "acRead": false,
+    "stateChanged": false,
+    "blocker": "GitHub GraphQL and REST API both return Forbidden from this cloud environment"
+  },
+  "scope": {
+    "liveNeonConnection": false,
+    "sharedNeonDataChanged": false,
+    "independentAnTaiAcceptance": false,
+    "sprint5Accepted": false,
+    "githubReviewSubmitted": false,
+    "ciReverified": false,
+    "issue116": "remains open"
+  },
+  "evidenceSha256": {
+    "local-schema.json": "3bb8d85da0db745aa8e01c6f49ca414afd7ad7940765171c3398b2fa666c312f",
+    "db-check-probes.json": "8cdcc46f68f2bf1c46ae1c5b98ba7f5e7e77d0e0abdf45222a2fb9bb2f0353a0",
+    "runtime-snapshot-local.json": "0e2232b306928dd63f35e6b6623bb57e224fd6e76ab249f4455b5e3cd90a7fb1",
+    "backend-tests.txt": "3fcc317a61e2d3c97f60b88aac4fe7146492bab268bcf56e5dab531da1e7d916",
+    "runtime-helper-validation.json": "4e01e773d1680d8bb572dab8dbf9d5b85a1d9b8e87943f7a1ce3caa7d4df6a5c",
+    "config-tests.txt": "32a7274871d16882b393d0dca47beb65e972e6ac0c122b68873ad0b1bd586cf6"
+  },
+  "conclusion": "No blocking finding in reviewed PR #128 code/docs scope. Local pass does not attest live Neon role/UI/Player."
+}

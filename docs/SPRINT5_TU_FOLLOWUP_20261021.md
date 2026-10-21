@@ -1,0 +1,136 @@
+# Tú — Review #128 và bàn giao xác minh runtime Sprint 5
+
+Ngày ghi nhận: 21/10/2026. Phạm vi: review code, kiểm thử local riêng và chuẩn bị
+bằng chứng DB; không thay thế kết quả Neon trên máy An/Tài.
+
+## 1. Kết quả đã hoàn thành
+
+| Phần việc | Kết quả và nguồn |
+| --- | --- |
+| Mốc chung | Git remote `main` tại `1c2e0463696925bdf0f5b254ed81725f5cea5eb6` khi kiểm tra |
+| Review #128 | Head `49af414fdf61751eca3bdf609e0468bb39d6ed76`, 5 file thay đổi; không phát hiện điểm chặn trong phạm vi code/docs đã đọc |
+| `db:check` | Thêm `current_user AS role` vào SELECT; giữ status/database/version; dùng pool từ `backend/config/db`; không seed/migrate/ghi dữ liệu |
+| Backend tests | Tự chạy tại head #128: **202 pass, 0 fail, 0 skip**, Node 24.19.0/PostgreSQL 14.24 local; không phải CI hay Neon |
+| Test cấu hình/pool | Chạy riêng 6/6 test hiện có đạt; 6 test này cũng nằm trong bộ 202, không cộng thành 208 |
+| Probe CLI | Root/backend cwd trả đúng role LOGIN không có cờ quản trị; shell ưu tiên hơn backend/.env; role test có default read-only; login không tồn tại trả exit 1, không in credentials |
+| Digest evidence Quân | SHA-256 `check-db.js` khớp trường `checkDbSha256` trong JSON của #128; không suy từ digest thành xác nhận toàn bộ CI |
+| Công cụ runtime | [verify-sprint5-runtime.cjs](../scripts/verify-sprint5-runtime.cjs): SELECT qua cấu hình backend trong transaction REPEATABLE READ READ ONLY, kiểm tra role/quyền/ownership/baseline và tạo fingerprint |
+| Fixture | Đã đối chiếu IDs của baseline, #124 và #125 với bản bàn giao; chưa nhận IDs mới từ An/Tài trong yêu cầu này |
+
+Bằng chứng của lượt kiểm tra này:
+[verification.json](evidence/sprint5-tu-followup-20261021/verification.json),
+[backend tests](evidence/sprint5-tu-followup-20261021/backend-tests.txt),
+[6 config/pool tests](evidence/sprint5-tu-followup-20261021/config-tests.txt),
+[CLI probes](evidence/sprint5-tu-followup-20261021/db-check-probes.json),
+[helper validation](evidence/sprint5-tu-followup-20261021/runtime-helper-validation.json),
+[local baseline](evidence/sprint5-tu-followup-20261021/runtime-snapshot-local.json),
+[local schema](evidence/sprint5-tu-followup-20261021/local-schema.json).
+
+Kết quả kiểm tra helper gồm: before/after không đổi fingerprint; phát hiện dữ liệu
+baseline đổi; dừng nếu nhầm role; phát hiện ownership; không in URL khi cấu hình
+sai. Mọi seed, grant và thay đổi dùng để đối chứng chỉ nằm trong DB local mới tạo
+riêng cho lượt review. Không dùng Neon chung.
+
+## 2. Cách An/Tài cung cấp kết quả qua cấu hình backend
+
+Điều kiện: dùng code có cấu hình đã merge vào mốc chung nêu trên; đã `npm ci`
+trong backend; private `backend/.env` chứa URL runtime/TLS đã bàn giao.
+Lưu script vào `scripts/verify-sprint5-runtime.cjs` trong đúng repository đang chạy.
+Chạy từ terminal có cùng môi trường với backend; shell DATABASE_URL được ưu tiên
+hơn `.env`. Sau thay đổi cấu hình, khởi động lại backend và ghi SHA thực tế.
+
+Script dùng cùng module pool/config với backend trong **tiến trình CLI riêng**;
+không tự chứng minh một backend đã khởi động ở terminal khác đang dùng cùng URL.
+Cần đối chiếu môi trường khởi động backend và smoke `/health`/login riêng.
+
+PowerShell, ví dụ An (Tài thay tên người chạy):
+
+```powershell
+Set-Location 'D:\Projects\edutrack-lms'
+git rev-parse HEAD
+node scripts/verify-sprint5-runtime.cjs --operator An --phase before
+```
+
+Nếu kết quả PASS, lưu JSON làm evidence. Nếu muốn lưu trực tiếp thành file:
+
+```powershell
+node scripts/verify-sprint5-runtime.cjs --operator An --phase before | Out-File -Encoding utf8 "$env:TEMP\s5-An-before.json"
+if ($LASTEXITCODE -ne 0) { throw 'Runtime verification failed; inspect the JSON report.' }
+```
+
+Sau khi kiểm thử bằng fixture riêng, chạy lại với `--phase after`, lưu sang file
+khác. So sánh `baseline.fingerprintSha256` và số liệu trước/sau trên cùng DB,
+mốc code và phiên bản checker. Fingerprint không chứa thời điểm chạy; phạm vi là
+các hàng thuộc baseline trên 13 bảng, với users chỉ id/email/role/status và
+video_assets chỉ id/lesson_id/duration/status. Không bao gồm mật khẩu, token,
+URL kết nối, URL video, dữ liệu ngoài baseline hoặc mọi trạng thái tài khoản.
+Không gọi fingerprint này là chứng minh toàn bộ database không thay đổi.
+
+PASS của script xác nhận danh tính/quyền khai báo và baseline tại thời điểm đọc;
+chưa chứng minh DML qua API, transaction ghi, HTTP, đăng nhập hoặc Player đạt.
+An/Tài bổ sung `/health`, login student/instructor và thao tác ghi trên fixture
+riêng. Main tại `1c2e046` chưa in role trong `db:check`; phần đó nằm trong #128.
+
+## 3. Baseline và fixture cần giữ
+
+Baseline course: `1ad2af83-de44-5cd8-a5f0-63ec34066177`.
+Nguồn tham chiếu: evidence #124 tại `b4c0369`, application `81ea926`;
+không phải phép đo live mới của Tú.
+
+- 5 học viên; 3 cặp student/quiz submitted, khác với tổng 4 submission đã nộp.
+- averageScore 83,33; passRate 66,67%.
+- Progress new/active/failed/passed/sticky: 0/0/50/100/100%.
+- Sticky latest score 0, vẫn completed; giữ attempt active và outsider chưa enroll.
+
+| Fixture lịch sử | Course ID | Quiz ID | Trạng thái nguồn |
+| --- | --- | --- | --- |
+| #124 Isolated submit | `578a4af8-42f5-4ffb-93f1-2d6c13fe88ec` | `669c3db6-956c-4f59-9595-0f2f99b5ff51` | 50 → 100 → 0; hết ba lượt; completed |
+| #124 Editor playground | `1669375b-583c-5433-a434-a4e0dbb41845` | `a385ae6a-38d3-487f-8fb6-eccafa2eb51b` | Course draft, quiz mới published; emptyLessonId hiện đã có quiz |
+| #125 Config smoke | `795e5d8c-02de-47cd-b6d5-8276a000c93f` | `da65ce70-707a-4bf5-8231-93455c458d8c` | Giữ riêng theo biên bản cấu hình #125 |
+
+Danh sách IDs chi tiết có tại [bàn giao dữ liệu](SPRINT5_NEON_DATA_HANDOFF.md).
+Chưa có IDs mới trong yêu cầu này; không tự tạo hoặc gán IDs cho An/Tài.
+Khi hai người bàn giao, ghi mỗi fixture theo mẫu:
+
+| Người tạo | Thời gian + múi giờ | SHA thực tế | DB | Course/student/module/lesson/quiz/attempt IDs | Mục đích | Link evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| Chờ An/Tài cung cấp | Chờ | Chờ | edutrack_integration | Chờ IDs thực tế | UI/Player/Quiz riêng | Chờ |
+
+## 4. Nguồn seed và ngày chạy
+
+- Nguồn seed đã bàn giao: `f8f4b24683ca4dd489871bb94fc1e1bddd4007e9` (#120).
+- Evidence #124 ghi nhận dữ liệu đã tồn tại trên Neon trong lượt 20/10/2026.
+- Chưa có log gốc xác minh ngày/giờ thực thi seed Neon chính xác trong dữ liệu
+  được cung cấp. Trạng thái ngày chạy: **chưa xác nhận**.
+- Ngày 18–19/10 của các test local, ngày merge, ngày evidence và ngày ghi nhận
+  tài liệu không được thay cho ngày seed Neon.
+- Các timestamp `2026-10-17` trong fixture là dữ liệu mẫu được hardcode ở
+  `scripts/lib/sprint5-demo-data.js`, không phải dấu thời gian thực thi seed.
+- Không chạy lại seed/verify/migration chỉ để tìm ngày hoặc tái tạo log.
+
+## 5. Issue #36 và việc còn chờ
+
+GitHub GraphQL và REST GET từ môi trường này đều bị proxy trả Forbidden.
+Vì vậy chưa đọc được AC gốc và thảo luận mới của #36; chưa có căn cứ đóng issue.
+Không tự ánh xạ #36 sang một mục backlog chỉ dựa vào số issue hoặc branch cũ.
+
+Đã chuẩn bị nguồn đối chiếu: `docs/backlog.md`, migrations 001–005,
+`docs/ADR-004-video-source-and-progress-embedding.md`, tests progress/migration.
+Local schema xác nhận UNIQUE(student_id,lesson_id), hai CHECK của 004 đã validated,
+và watch_sessions tồn tại. ADR ghi Sprint 4 log-only, không ghi watch_sessions.
+Những kết quả này chỉ là nguồn DB sẵn có, không tuyên bố đã khớp toàn bộ AC #36.
+Cần nội dung AC gốc để kết luận từng dòng và đề xuất cập nhật trạng thái.
+
+Các trạng thái còn chờ:
+
+- An và Tài xác nhận nhận đủ thông tin và chạy đúng runtime role trên máy mình.
+- Snapshot baseline live trước/sau; IDs và evidence fixture mới.
+- Log/ngày thực thi seed Neon chính xác, nếu còn lưu.
+- Nội dung AC #36 để đối chiếu và quyết định trạng thái.
+- UI/Player độc lập và QA còn thiếu theo phân công của Quân/Tài.
+- GitHub review/comment chưa được đăng từ cloud do API bị chặn; không merge PR
+  hoặc đóng issue trong lượt này. Nội dung review sẵn tại
+  [comment #128](SPRINT5_TU_PR128_REVIEW_COMMENT.md).
+
+Giữ #116 mở. Các kết quả local và CI được báo từ nguồn khác không thay cho
+xác minh Neon/An/Tài và không kết luận toàn bộ Sprint 5 đạt.

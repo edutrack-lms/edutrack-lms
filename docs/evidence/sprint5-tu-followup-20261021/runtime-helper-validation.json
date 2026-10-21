@@ -1,0 +1,25 @@
+{
+  "scope": "disposable local DB only; helper read-only; deliberate mutations limited to local test fixture",
+  "checks": [
+    {
+      "name": "before/after read-only snapshots preserve baseline fingerprint; expected metrics and 13 DML grants pass",
+      "status": "passed"
+    },
+    {
+      "name": "wrong role fails before baseline queries",
+      "status": "passed"
+    },
+    {
+      "name": "database/table owner rejected even when role name expectation is changed",
+      "status": "passed"
+    },
+    {
+      "name": "changed fixture detected by expected metrics and fingerprint",
+      "status": "passed"
+    },
+    {
+      "name": "invalid private config returns sanitized FAIL with no credential canary",
+      "status": "passed"
+    }
+  ]
+}
