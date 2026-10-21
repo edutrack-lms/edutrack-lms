@@ -845,6 +845,27 @@ Scenario: Kiểm thử các mốc phân bổ tiến độ chuẩn xác
   And không có hiện tượng sai số làm tròn gây vượt quá 100%
 ```
 
+#### [BE-DASH-01] Kiểm thử đối chứng best/latest và mẫu số tỷ lệ đạt cho dashboard
+
+- **Assignee:** Nguyễn Hữu Tài
+- **User Story:** Là một Kỹ sư QA, tôi muốn kiểm thử riêng việc dashboard dùng điểm latest cho học viên, điểm best cho phân tích giảng viên, và mẫu số tỷ lệ đạt, để số liệu không bị hiểu nhầm. Quy tắc đã chốt và triển khai trong #109, mục này chỉ bổ sung kiểm thử.
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Học viên thấy điểm lượt gần nhất, giảng viên thấy điểm cao nhất
+  Given học viên đã nộp 3 lượt quiz với điểm 40, 80 và 60 theo thứ tự thời gian
+  When xem My Courses và Instructor Analytics
+  Then My Courses hiển thị latestQuizResult.score là 60
+  And Instructor Analytics dùng best score 80 làm đầu vào tính metrics
+
+Scenario: Tỷ lệ đạt tính trên các cặp sinh viên/quiz đã nộp
+  Given khóa có 2 quiz và 10 học viên ghi danh
+  And 3 học viên đã nộp quiz A (2 người đạt) và 1 học viên đã nộp quiz B (1 người đạt)
+  When tính tỷ lệ đạt tổng hợp
+  Then mẫu số là 4 cặp đã nộp, không tính 16 cặp chưa nộp
+  And tỷ lệ đạt là 75% (3/4)
+```
+
 ### SPRINT 6 Tiến độ tổng quan & Dashboard cơ bản
 
 #### [FE-ANALYTICS-01] Dựng khung Instructor Analytics Dashboard bằng chart.js/recharts (UI-08)
