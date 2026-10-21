@@ -35,6 +35,29 @@ script dừng trước khi xóa nguồn để có thể bảo toàn dependency �
 Nếu dừng ở bước sao chép/kiểm tra, giữ nguyên cả nguồn lẫn bản sao để chẩn đoán;
 không tự xóa thư mục đích hoặc metadata Git.
 
+### Tiếp tục sau lỗi ghi file `.git` bị ẩn hoặc read-only
+
+Nếu lần chạy trước đã kiểm tra cả ba bản sao rồi dừng tại `WriteAllText`
+với `Access to the path ...\.git is denied`, nguồn C vẫn chưa bị xóa.
+Bản sửa dùng `FileMode.Open` để ghi file liên kết đã tồn tại: không tạo đè
+file ẩn, tạm bỏ read-only nếu có và phục hồi thuộc tính sau khi ghi. Không
+thay ACL hay yêu cầu chạy Administrator. Nếu quyền ACL vẫn chặn thì dừng.
+
+Tải bản script mới, lưu vào Downloads với tên
+`Move-EduTrackWorktreesToD-v2.ps1` để phân biệt bản cũ, rồi chạy:
+
+```powershell
+Unblock-File "$env:USERPROFILE\Downloads\Move-EduTrackWorktreesToD-v2.ps1"
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "$env:USERPROFILE\Downloads\Move-EduTrackWorktreesToD-v2.ps1" -Source "C:\Users\ADMIN\edutrack-sprint2" -Destination "D:\Projects\edutrack-lms" -Resume
+```
+
+`-Resume` yêu cầu mọi nguồn C và đích D vẫn tồn tại; kiểm tra lại SHA-256
+và danh sách file của từng cặp trước khi ghi. Chỉ các file liên kết Git
+đã xác định mới được phép khác; file ứng dụng, `.env`, object/index Git,
+file ignored/untracked đều phải khớp. Không sao chép đè dữ liệu để tiếp tục.
+Sau đó sửa liên kết, xác minh HEAD/branch/status và kiểm tra trước khi dọn C
+như lần chạy thường. Nếu lỗi, giữ nguyên các bản còn lại ở cả C và D.
+
 Quy trình liên kết Git đã được mô phỏng thành công trên Linux với ba worktree,
 file sửa chưa commit, untracked và ignored: bản nguồn không bị sửa khi repair
 bản sao; tất cả worktree dùng được sau khi xóa nguồn mô phỏng. Đây không phải
@@ -42,6 +65,11 @@ kiểm thử robocopy hoặc thực thi trên Windows của người dùng.
 Đã kiểm tra cú pháp bằng PowerShell 7.4 và chạy các kiểm tra hàm trên Linux:
 quote đối số, file ẩn, phát hiện đổi/mất/thêm file, từ chối symlink và gọi Git
 với đường dẫn có dấu/khoảng trắng. Vẫn cần chạy thực tế trên Windows.
+Chế độ tiếp tục đã được mô phỏng với con trỏ Git mới sửa một phần và file
+chỉ đọc: giữ nguyên staged/unstaged/untracked/ignored, dừng nếu `.env` ở D
+đã đổi độc lập, nguồn không bị sửa, Git vẫn dùng được sau dọn nguồn mô phỏng.
+Hàm ghi file đã kiểm tra việc cắt đúng độ dài, UTF-8 không BOM và phục hồi
+thuộc tính read-only trên Linux; thuộc tính hidden Windows chưa được chạy thử.
 
 ## Máy chỉ có một thư mục Git — script ban đầu
 

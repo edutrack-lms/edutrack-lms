@@ -4,7 +4,8 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$Source,
-    [string]$Destination = 'D:\Projects\edutrack-lms'
+    [string]$Destination = 'D:\Projects\edutrack-lms',
+    [switch]$Resume
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -104,7 +105,10 @@ function Assert-PlainDirectory {
 function Assert-NewDestination {
     param([string]$Root)
     if ([IO.Path]::GetPathRoot($Root) -ine 'D:\') { throw 'All destinations must be on D:.' }
-    if (Test-Path -LiteralPath $Root) { throw "Destination already exists; nothing will be overwritten: $Root" }
+    if (Test-Path -LiteralPath $Root) {
+        if (-not $Resume) { throw "Destination already exists; use -Resume to verify an interrupted copy: $Root" }
+        Assert-PlainDirectory -Root $Root
+    } elseif ($Resume) { throw "A resume destination is missing: $Root. Preserve all existing copies." }
     $ancestor = Split-Path -Path $Root -Parent
     while (-not [string]::IsNullOrEmpty($ancestor)) {
         if (Test-Path -LiteralPath $ancestor) { Assert-PlainDirectory -Root $ancestor }
@@ -112,6 +116,30 @@ function Assert-NewDestination {
         if ($next -eq $ancestor) { break }
         $ancestor = $next
     }
+}
+function Write-ExistingGitLink {
+    param([string]$Path, [string]$Text)
+    $item = Get-Item -LiteralPath $Path -Force
+    if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+        throw "Expected an existing ordinary Git link file: $Path"
+    }
+    $attributes = $item.Attributes
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $bytes = $utf8.GetBytes($Text)
+    try {
+        if (($attributes -band [IO.FileAttributes]::ReadOnly) -ne 0) {
+            $writable = [IO.FileAttributes]([int]$attributes -band (-bnot [int][IO.FileAttributes]::ReadOnly))
+            [IO.File]::SetAttributes($Path, $writable)
+        }
+        # FileMode.Create (used by WriteAllText) fails on existing hidden files
+        # on Windows. Open the existing file without replacing it or its ACL.
+        $stream = [IO.File]::Open($Path, [IO.FileMode]::Open, [IO.FileAccess]::Write, [IO.FileShare]::None)
+        try {
+            $stream.Write($bytes, 0, $bytes.Length)
+            $stream.SetLength($bytes.Length)
+            $stream.Flush()
+        } finally { $stream.Dispose() }
+    } finally { [IO.File]::SetAttributes($Path, $attributes) }
 }
 
 foreach ($variable in @('GIT_DIR', 'GIT_COMMON_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE',
@@ -199,27 +227,32 @@ foreach ($entry in $records) {
     if ($entry.Inventory.Count -eq 0) { throw 'A source directory is empty.' }
     $totalBytes += [int64](($entry.Inventory | Measure-Object -Property Length -Sum).Sum)
 }
-if ([double](Get-PSDrive -Name D).Free -lt ([double]$totalBytes + 100MB)) { throw 'Not enough free space on D: for all worktrees.' }
-$copyLog = Join-Path ([IO.Path]::GetTempPath()) ('edutrack-worktrees-' + [guid]::NewGuid().ToString('N') + '.log')
+$copyLog = $null
+if (-not $Resume) {
+    if ([double](Get-PSDrive -Name D).Free -lt ([double]$totalBytes + 100MB)) { throw 'Not enough free space on D: for all worktrees.' }
+    $copyLog = Join-Path ([IO.Path]::GetTempPath()) ('edutrack-worktrees-' + [guid]::NewGuid().ToString('N') + '.log')
+} else { Write-Host 'Resuming: verifying existing D: copies before repairing Git links.' }
 foreach ($entry in $records) {
-    New-Item -ItemType Directory -Path $entry.Destination -Force | Out-Null
-    & robocopy.exe $entry.Source $entry.Destination /E /COPY:DAT /DCOPY:DAT /R:1 /W:1 /NP /NFL /NDL "/LOG+:$copyLog"
-    if ($LASTEXITCODE -ge 8) { throw "Copy failed. ALL originals are still on C:. Log: $copyLog" }
+    if (-not $Resume) {
+        New-Item -ItemType Directory -Path $entry.Destination -Force | Out-Null
+        & robocopy.exe $entry.Source $entry.Destination /E /COPY:DAT /DCOPY:DAT /R:1 /W:1 /NP /NFL /NDL "/LOG+:$copyLog"
+        if ($LASTEXITCODE -ge 8) { throw "Copy failed. ALL originals are still on C:. Log: $copyLog" }
+    }
     Write-Host "Verifying copied files: $($entry.Destination)"
     Assert-Inventory -Expected $entry.Inventory -Root $entry.Source -CheckTime
-    Assert-Inventory -Expected $entry.Inventory -Root $entry.Destination
+    if ($Resume) { Assert-Inventory -Expected $entry.Inventory -Root $entry.Destination -AllowedChanges $entry.AllowedChanges }
+    else { Assert-Inventory -Expected $entry.Inventory -Root $entry.Destination }
 }
 
 # Both ends of every Git connection are rewritten ONLY inside the verified D: copies.
 # This prevents Git repair from following a copied pointer back into the C: originals.
-$utf8 = New-Object System.Text.UTF8Encoding($false)
 foreach ($entry in $records) {
     if ($entry.Source -ieq $sourceRoot) { continue }
     $newAdmin = Join-Path $destinationRoot $entry.AdminRelative
     $linkedGitFile = Join-Path $entry.Destination '.git'
-    [IO.File]::WriteAllText($linkedGitFile, ('gitdir: ' + $newAdmin.Replace('\', '/') + "`n"), $utf8)
-    [IO.File]::WriteAllText((Join-Path $newAdmin 'gitdir'), ($linkedGitFile.Replace('\', '/') + "`n"), $utf8)
-    [IO.File]::WriteAllText((Join-Path $newAdmin 'commondir'), "../..`n", $utf8)
+    Write-ExistingGitLink -Path $linkedGitFile -Text ('gitdir: ' + $newAdmin.Replace('\', '/') + "`n")
+    Write-ExistingGitLink -Path (Join-Path $newAdmin 'gitdir') -Text ($linkedGitFile.Replace('\', '/') + "`n")
+    Write-ExistingGitLink -Path (Join-Path $newAdmin 'commondir') -Text "../..`n"
 }
 $repairArguments = @('worktree', 'repair') + @($records | Where-Object { $_.Source -ine $sourceRoot } | ForEach-Object { $_.Destination })
 $null = Invoke-ProjectGit -Root $destinationRoot -GitArguments $repairArguments
@@ -259,4 +292,4 @@ Write-Host 'Move complete. All registered worktrees are now on D:.'
 Write-Host $newListing
 Write-Host ("Approximately {0:N2} GB of file contents moved off C:." -f ($totalBytes / 1GB))
 Write-Host "Open the main project: $destinationRoot"
-Write-Host "Copy log: $copyLog"
+if ($null -ne $copyLog) { Write-Host "Copy log: $copyLog" }
