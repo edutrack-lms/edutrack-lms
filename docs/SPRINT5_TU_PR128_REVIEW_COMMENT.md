@@ -15,6 +15,12 @@ Không phát hiện điểm chặn trong phạm vi code/docs đã kiểm tra:
 Môi trường lượt kiểm tra độc lập này: Node 24.19.0, PostgreSQL 14.24/TCP,
 database local riêng. Không thay đổi Neon hoặc baseline chung.
 
+Theo email Quân đã cung cấp, CI run 39624406941 success trên merge-test SHA
+`383962108be70a3bf0c0a3086e10e9c072bbc45b` (head 49af414 vào main 1c2e046):
+backend 202 pass, frontend 30 pass/build, API/Browser/Player 111 passed/4 skipped.
+Đã đối chiếu SHA merge-test qua Git; trạng thái run lấy từ email, chưa đọc lại
+CI API trong cloud. Bốn skip không tính nghiệm thu.
+
 Mình đồng ý thay đổi trong phạm vi PR này. Việc xác nhận role/quyền qua cấu hình
 backend trên máy An/Tài, DML API và nghiệm thu UI/Player trên Neon vẫn theo dõi
 tại #116. Giữ owner cho quản trị/migration và #116 tiếp tục mở.

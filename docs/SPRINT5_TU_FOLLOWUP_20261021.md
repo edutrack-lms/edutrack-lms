@@ -1,5 +1,11 @@
 # Tú — Review #128 và bàn giao xác minh runtime Sprint 5
 
+**Cập nhật sau khi nhận thêm chat/mail và AC #36:** xem
+[các bước hoàn tất](SPRINT5_TU_FINISH_STEPS.md) và
+[đối chiếu AC #36](SPRINT5_ISSUE36_AC_REVIEW.md). Người dùng đã cung cấp hai AC;
+mục 5 bên dưới là trạng thái trước khi nhận AC. Password runtime được báo đã
+lộ trong chat, đang chờ người dùng thực hiện đổi trên Neon bằng file private.
+
 Ngày ghi nhận: 21/10/2026. Phạm vi: review code, kiểm thử local riêng và chuẩn bị
 bằng chứng DB; không thay thế kết quả Neon trên máy An/Tài.
 
