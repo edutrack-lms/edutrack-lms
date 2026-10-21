@@ -1,5 +1,19 @@
 # Tú — Các bước hoàn tất sau cập nhật chat/mail
 
+Trạng thái cập nhật **22/10/2026, giờ Việt Nam**, theo Git remote và thông tin
+Tú đã cung cấp. Nội dung sao chép để gửi nằm ở
+[mẫu tin nhắn/comment](SPRINT5_TU_MESSAGES_20261022.md).
+
+## Việc Tú đã làm, không cần làm lại
+
+- Tú xác nhận đã **approve PR #128**.
+- Tú đã mở **[PR #129](https://github.com/edutrack-lms/edutrack-lms/pull/129)**
+  từ `chore/s5-tu-runtime-followup-20261021`; đây là PR, không phải issue mới.
+- Ảnh PowerShell xác nhận helper đã tạo bộ tệp private trên Windows. Không cần
+  tải/chạy helper lần nữa nếu vẫn đang dùng bộ tệp đó.
+- Chưa nhận kết quả chạy SQL đổi password/kết thúc session trên Neon hoặc kết
+  quả kết nối của An/Tài. Không suy từ bước tạo tệp thành đã đổi password.
+
 ## Trạng thái đã kiểm tra
 
 - Main remote: `1c2e0463696925bdf0f5b254ed81725f5cea5eb6`.
@@ -14,18 +28,29 @@
 - An báo password runtime xuất hiện trong chat. Password thật trên Neon **chưa
   được thay đổi bởi Codex**; đây là việc cần làm trước khi tiếp tục nghiệm thu.
 
-## 1. Tạm dừng backend và chuẩn bị password/URL mới trên máy Tú
+## 1. Dùng bộ tệp private đã tạo trên máy Tú
 
 Nhắn An/Tài dừng backend trong lúc đổi password và đóng session cũ. Chỉ đổi
 password role `edutrack_backend_an`, giữ owner cho quản trị/migration.
 
+**Nếu đã tạo bộ tệp thành công như ảnh PowerShell, bỏ qua phần tải/chạy helper
+bên dưới và chuyển sang mục 2.** Không tạo nhiều bộ password/URL rồi trộn các
+tệp từ những thư mục khác nhau.
+
+Chỉ khi chưa có bộ tệp hợp lệ:
+
 Tải [Prepare-NeonPasswordReset.ps1](../scripts/windows/Prepare-NeonPasswordReset.ps1)
-qua GitHub, lưu Downloads. Nếu trình duyệt hiện code, Ctrl+S, chọn All files,
-giữ đúng đuôi .ps1. Chạy PowerShell:
+qua GitHub. Nếu trình duyệt hiện code, Ctrl+S, chọn All files, giữ đúng đuôi
+.ps1 và lưu ở `D:\Projects\tools` (Downloads trước đó không lưu được). Chạy:
 
 ```powershell
-Unblock-File "$env:USERPROFILE\Downloads\Prepare-NeonPasswordReset.ps1"
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "$env:USERPROFILE\Downloads\Prepare-NeonPasswordReset.ps1"
+New-Item -ItemType Directory -Path 'D:\Projects\tools' -Force | Out-Null
+$scriptPath = 'D:\Projects\tools\Prepare-NeonPasswordReset.ps1'
+if (!(Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
+    throw 'Luu file Prepare-NeonPasswordReset.ps1 vao D:\Projects\tools truoc.'
+}
+Unblock-File -LiteralPath $scriptPath
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $scriptPath
 ```
 
 Trên Neon mở đúng project `edutrack-lms-integration`, branch `production`, DB
@@ -52,28 +77,64 @@ Windows dành cho user đang chạy và SYSTEM, nằm ngoài repository:
 file PRIVATE lên nhóm, Git, issue hoặc screenshot. Nếu ACL không thiết lập được,
 helper dừng trước khi ghi credentials; phần Windows ACL chưa được chạy thử từ cloud.
 
-## 2. Thực hiện trên Neon
+## 2. Thực hiện trên Neon — phần cần Tú thao tác
 
-1. SQL Editor: xác nhận đúng project, production, edutrack_integration và role owner.
-2. Mở file 01 bằng Notepad, copy nội dung vào SQL Editor và Run. SQL chỉ đổi
-   password runtime, có guard DB/role; không đổi ownership/quyền/tài khoản demo.
-3. Sau khi 01 thành công, chạy nội dung 02 **riêng một lần**. Đổi password không
-   tự kết thúc kết nối đã mở; 02 chỉ chọn `usename='edutrack_backend_an'`, giữ
-   các session owner/role khác. Backend cần dừng trước để tránh ngắt giao dịch.
-4. Nếu 02 thiếu quyền, password ở bước 01 đã đổi: nhờ Quân/project admin kết
-   thúc session runtime đó, không chạy lại file 01 cũ để "khôi phục".
-5. Lưu xác nhận thành công có che password/SQL chứa password. Không gửi ảnh
-   SQL Editor có câu ALTER ROLE chứa password mới.
+Nếu đã chạy thành công phần nào, tiếp tục từ phần còn thiếu; không chạy lại một
+bộ SQL cũ sau khi đã đổi sang password mới hơn.
+
+1. Mở [project/branch chung](https://console.neon.tech/app/projects/floral-sea-81928463/branches/br-withered-rice-az3fw1vc).
+   Nếu tài khoản đang hiện tổ chức cá nhân không có project, chuyển sang tổ chức
+   EduTrack LMS hoặc dùng đường dẫn trên; không tạo project thay thế.
+2. SQL Editor: xác nhận project `edutrack-lms-integration`, branch `production`,
+   database `edutrack_integration`, role `edutrack_integration_owner`.
+3. Trong PowerShell, dán đường dẫn **Private folder** đã được helper in ra. Đây
+   là đường dẫn thư mục, không phải URL database:
+
+   ```powershell
+   $rotationFolder = Read-Host 'Dan duong dan Private folder da tao'
+   if (!(Test-Path -LiteralPath (Join-Path $rotationFolder '01-reset-password-PRIVATE.sql') -PathType Leaf)) {
+       throw 'Khong tim thay bo tep private. Kiem tra lai duong dan.'
+   }
+   notepad.exe (Join-Path $rotationFolder '01-reset-password-PRIVATE.sql')
+   ```
+
+4. Trong Notepad: Ctrl+A, Ctrl+C. Dán vào một truy vấn trống trong SQL Editor,
+   bấm Run. Chờ `DO`/thông báo statement thành công; gặp lỗi thì dừng ở bước đó.
+   SQL chỉ đổi password runtime, có guard DB/role.
+5. Chỉ sau khi file 01 thành công, mở file 02 rồi copy/chạy **riêng** trong
+   SQL Editor. Các backend của An/Tài cần đang dừng:
+
+   ```powershell
+   notepad.exe (Join-Path $rotationFolder '02-end-old-runtime-sessions.sql')
+   ```
+
+   Có hàng `terminated=true` là phiên đó đã bị kết thúc; không có hàng nào là
+   không tìm thấy phiên runtime cần ngắt. Nếu có `false`, kiểm tra lại các phiên.
+   Nếu thiếu quyền, password ở bước 4 đã đổi: nhờ Quân/project admin kết thúc
+   session runtime, không đổi ngược về password cũ. Đổi password không tự kết
+   thúc kết nối đã mở.
+6. Lưu kết quả đã che phần SQL/password. Không gửi ảnh SQL Editor có câu ALTER
+   ROLE chứa password mới. Khi cần báo lỗi, chỉ gửi thông báo lỗi đã che secrets.
 
 Các câu SQL này đã kiểm tra bằng PostgreSQL 14.24 local/SCRAM riêng: password
 cũ bị từ chối, password mới đăng nhập được, quyền/owner/dữ liệu giữ nguyên;
 session cleanup chỉ kết thúc runtime. Đây chưa phải thực thi trên Neon PG17.
 
-## 3. Gửi lại riêng cho cả An và Tài
+## 3. Gửi lại riêng và lấy xác nhận từ cả An và Tài
 
 Chỉ sau bước 2 thành công, gửi **nội dung file 03** riêng từng người. Tài đang
 tìm URL, nên gửi lại trực tiếp ở tin nhắn riêng, không chỉ trỏ về tin nhắn cũ.
 URL đã có host thật và password mới; không thêm [] hay <> bao quanh.
+
+Mở file bằng PowerShell đang dùng ở mục 2:
+
+```powershell
+notepad.exe (Join-Path $rotationFolder '03-DATABASE_URL-PRIVATE.txt')
+```
+
+Copy nội dung riêng cho từng người, không gửi file hoặc URL lên nhóm/GitHub.
+Hai người dùng mật khẩu demo đã bàn giao riêng; không dùng password DB làm
+password đăng nhập student/instructor.
 
 Gửi cùng hướng dẫn:
 
@@ -93,26 +154,84 @@ main chưa in role trong db:check; dùng [checker read-only](../scripts/verify-s
 theo [hướng dẫn runtime](SPRINT5_TU_FOLLOWUP_20261021.md#2-cách-antài-cung-cấp-kết-quả-qua-cấu-hình-backend).
 An/Tài ghi SHA thực tế, DB/role/quyền, /health, login, fixture IDs và before/after.
 
+Các bước lấy evidence trên mỗi máy (An/Tài thực hiện, không phải SQL Editor owner):
+
+1. Dùng mốc code chung Quân đã chốt; ghi SHA thực tế của backend và frontend.
+   Không reset hoặc chuyển nhánh nếu còn thay đổi chưa lưu.
+2. Cập nhật private `backend/.env`; `DATABASE_TRANSPORT=auto`. Trong terminal
+   chuẩn bị khởi động backend, bỏ shell override cũ bằng lệnh ở trên.
+3. Nếu đã có checker từ PR #129, chạy theo mục 2 của
+   [hướng dẫn runtime](SPRINT5_TU_FOLLOWUP_20261021.md#2-cách-antài-cung-cấp-kết-quả-qua-cấu-hình-backend).
+   Nếu chưa merge, tải [đúng bản checker đã kiểm tra](https://github.com/edutrack-lms/edutrack-lms/raw/12b1569e35ae953b7f9800cc9f10b4d070bedea4/scripts/verify-sprint5-runtime.cjs)
+   vào `scripts/verify-sprint5-runtime.cjs` của chính repository đang chạy. Nếu
+   file đã tồn tại ở bản khác, đối chiếu với Quân trước khi thay thế.
+4. Lưu báo cáo `before`, rồi khởi động backend với cùng môi trường (`npm start`
+   trong `backend`), mở `/health` và đăng nhập bằng giao diện local. `/health`
+   thành công chưa chứng minh login, quyền ghi hoặc Player đã đạt.
+5. Thử ghi trên course/student riêng có nhãn người chạy; ghi đầy đủ IDs và
+   expected/actual. Giữ nguyên 8 tài khoản demo và fixture evidence gốc.
+6. Lưu báo cáo `after`, đối chiếu fingerprint và số liệu baseline trước/sau.
+   Trả kết quả theo [mẫu](SPRINT5_TU_MESSAGES_20261022.md#6-mẫu-báo-cáo-antài-gửi-lại).
+
+Trong PowerShell, khi đang ở thư mục repository, ví dụ cho An (Tài thay tên):
+
+```powershell
+$operatorName = 'An'
+$reportFolder = Join-Path $env:TEMP ('EduTrack-S5-' + $operatorName + '-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+New-Item -ItemType Directory -Path $reportFolder -ErrorAction Stop | Out-Null
+git rev-parse HEAD
+Get-FileHash -Algorithm SHA256 '.\scripts\verify-sprint5-runtime.cjs'
+node scripts/verify-sprint5-runtime.cjs --operator $operatorName --phase before |
+    Out-File -Encoding utf8 (Join-Path $reportFolder 'before.json')
+if ($LASTEXITCODE -ne 0) { throw 'Before verification failed; dung va kiem tra bao cao.' }
+Write-Host "Report folder: $reportFolder"
+```
+
+Sau khi thử trên fixture riêng, trở lại **terminal đó**, dừng backend bằng Ctrl+C
+nếu chạy tại đó, giữ nguyên cấu hình và chạy:
+
+```powershell
+node scripts/verify-sprint5-runtime.cjs --operator $operatorName --phase after |
+    Out-File -Encoding utf8 (Join-Path $reportFolder 'after.json')
+if ($LASTEXITCODE -ne 0) { throw 'After verification failed; dung va kiem tra bao cao.' }
+$beforeReport = Get-Content -Raw (Join-Path $reportFolder 'before.json') | ConvertFrom-Json
+$afterReport = Get-Content -Raw (Join-Path $reportFolder 'after.json') | ConvertFrom-Json
+if ($beforeReport.status -ne 'PASS' -or $afterReport.status -ne 'PASS' -or
+    $beforeReport.sourceSha -ne $afterReport.sourceSha -or
+    $beforeReport.baseline.fingerprintSha256 -ne $afterReport.baseline.fingerprintSha256) {
+    throw 'Role/baseline/code chua khop; gui bao cao da che secrets, khong reset DB.'
+}
+Write-Host 'PASS: hai bao cao dat, cung SHA va fingerprint baseline khong doi.'
+```
+
+Giữ nguyên phiên bản checker/config/DB giữa hai lần chạy. Fingerprint chỉ bao
+phủ baseline mô tả trong hướng dẫn, không chứng minh toàn bộ database không đổi.
+Nếu quên lấy `before` trước lúc thử, ghi rõ thiếu bằng chứng trước thử; không
+đổi tên một báo cáo sau thử thành `before`. Không chạy suite/migration/seed/reset
+vào Neon chung.
+
 ## 4. GitHub review, bàn giao và trạng thái issue
 
-Cloud bị proxy từ chối GitHub API, nên chưa đăng review/comment, tạo PR hay đóng
-issue từ đây. Các thao tác dưới đây cần người dùng thực hiện trong trình duyệt.
+Cloud chưa truy cập được GitHub API để đăng comment hoặc kiểm tra CI/merge state.
+Git fetch/push vẫn dùng được. PR #129 đã do Tú tạo và approve #128 đã do Tú xác
+nhận; không gọi hai việc đó là thao tác được thực hiện từ cloud.
 
-1. Mở [PR #128](https://github.com/edutrack-lms/edutrack-lms/pull/128) → Files changed
-   → Review changes → dán [nội dung review](SPRINT5_TU_PR128_REVIEW_COMMENT.md)
-   → Approve → Submit review. Review này chỉ áp dụng head 49af414 đã kiểm tra;
-   nếu head đổi, đối chiếu diff mới trước khi approve. Quân chốt merge/SHA chung.
-2. Tạo PR cho nhánh `chore/s5-tu-runtime-followup-20261021` vào main để Quân/Tài
-   review checker, helper chuẩn bị password, regression và evidence. Nội dung
-   sẵn tại [mẫu PR](SPRINT5_TU_COMPLETION_PR.md). Nhánh đã push; chưa coi là merge.
-3. Mở [#36](https://github.com/edutrack-lms/edutrack-lms/issues/36), dán comment
-   trong bản đối chiếu AC. Với đúng hai AC người dùng cung cấp, có thể dùng
-   **Close with comment** để ghi hoàn tất phạm vi DB/transaction. Các regression
-   bổ sung trong PR followup vẫn được review/CI riêng.
-4. Cập nhật [#116](https://github.com/edutrack-lms/edutrack-lms/issues/116) bằng
-   kết quả thật. Trước khi đổi password thành công chỉ ghi "chuẩn bị/đang xử lý";
-   chỉ ghi đã đổi/gửi lại khi người dùng đã thực hiện. Giữ issue mở cho role live,
-   baseline và UI/Player/QA còn thiếu.
+1. [PR #128](https://github.com/edutrack-lms/edutrack-lms/pull/128): đã approve,
+   không cần gửi lại review trừ khi head thay đổi. Quân chốt merge/SHA chung.
+2. [PR #129](https://github.com/edutrack-lms/edutrack-lms/pull/129): mở sẵn;
+   chọn Reviewers → `minhquan006`/`tai194206` nếu chưa yêu cầu review. Xem Checks:
+   0 check/đang chạy không phải CI đạt. Nhờ Quân xử lý CI/review rồi chốt merge;
+   không mở PR trùng hoặc tự approve PR của mình.
+3. [#36](https://github.com/edutrack-lms/edutrack-lms/issues/36): mở ô comment,
+   dán mục 1 trong [bản nội dung sẵn](SPRINT5_TU_MESSAGES_20261022.md). Với đúng
+   hai AC đã cung cấp, bằng chứng cho implementation hiện có đủ căn cứ hoàn tất
+   phạm vi DB/transaction; có thể chọn **Close with comment** nếu có quyền và
+   quy trình nhóm cho phép. Nếu nhóm chờ Quân chốt, chọn Comment trước. Không
+   mô tả các regression mới của #129 là đã merge/CI đạt.
+4. [#116](https://github.com/edutrack-lms/edutrack-lms/issues/116): dán mục 2 của
+   bản nội dung sẵn vào ô comment → Comment. Nội dung hiện tại ghi rõ chưa xác
+   nhận đổi password/kết nối live; chỉ cập nhật thành đã xong khi thực hiện thật.
+   Giữ issue mở cho runtime/baseline/UI/Player/QA còn thiếu.
 
 ## 5. Ngày seed và các kết quả chưa thể xác nhận thay An/Tài
 

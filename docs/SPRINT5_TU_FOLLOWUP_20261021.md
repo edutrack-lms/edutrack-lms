@@ -3,8 +3,9 @@
 **Cập nhật sau khi nhận thêm chat/mail và AC #36:** xem
 [các bước hoàn tất](SPRINT5_TU_FINISH_STEPS.md) và
 [đối chiếu AC #36](SPRINT5_ISSUE36_AC_REVIEW.md). Người dùng đã cung cấp hai AC;
-mục 5 bên dưới là trạng thái trước khi nhận AC. Password runtime được báo đã
-lộ trong chat, đang chờ người dùng thực hiện đổi trên Neon bằng file private.
+AC đã được đối chiếu ở mục 5. Cập nhật 22/10/2026 giờ Việt Nam: Tú xác nhận đã
+approve #128, mở #129 và tạo được bộ tệp private trên Windows. Chưa nhận kết quả
+đổi password trên Neon hoặc kết nối runtime/baseline từ máy An/Tài.
 
 Ngày ghi nhận: 21/10/2026. Phạm vi: review code, kiểm thử local riêng và chuẩn bị
 bằng chứng DB; không thay thế kết quả Neon trên máy An/Tài.
@@ -114,29 +115,30 @@ Khi hai người bàn giao, ghi mỗi fixture theo mẫu:
   `scripts/lib/sprint5-demo-data.js`, không phải dấu thời gian thực thi seed.
 - Không chạy lại seed/verify/migration chỉ để tìm ngày hoặc tái tạo log.
 
-## 5. Issue #36 và việc còn chờ
+## 5. Issue #36 đã đối chiếu; việc còn chờ
 
-GitHub GraphQL và REST GET từ môi trường này đều bị proxy trả Forbidden.
-Vì vậy chưa đọc được AC gốc và thảo luận mới của #36; chưa có căn cứ đóng issue.
-Không tự ánh xạ #36 sang một mục backlog chỉ dựa vào số issue hoặc branch cũ.
+Tú đã cung cấp đủ hai scenario về Migration 004 → 005 giữ lịch sử/CHECK điểm và
+transaction submit/rollback. [Bản mapping AC #36](SPRINT5_ISSUE36_AC_REVIEW.md)
+đối chiếu implementation hiện có trên main, các test migration/transaction và
+hai regression bổ sung trong PR #129. Không còn chờ Tú gửi lại AC.
 
-Đã chuẩn bị nguồn đối chiếu: `docs/backlog.md`, migrations 001–005,
-`docs/ADR-004-video-source-and-progress-embedding.md`, tests progress/migration.
-Local schema xác nhận UNIQUE(student_id,lesson_id), hai CHECK của 004 đã validated,
-và watch_sessions tồn tại. ADR ghi Sprint 4 log-only, không ghi watch_sessions.
-Những kết quả này chỉ là nguồn DB sẵn có, không tuyên bố đã khớp toàn bộ AC #36.
-Cần nội dung AC gốc để kết luận từng dòng và đề xuất cập nhật trạng thái.
+Local riêng: hai regression mới đạt; backend main + test mới đạt 204/204,
+0 fail/0 skip. Lượt review #128 có 202 test riêng; không cộng hai lượt hoặc gọi
+204 là CI của main. Có căn cứ cập nhật hoàn tất #36 trong phạm vi hai AC đã
+cung cấp sau khi gắn evidence. GitHub API chưa truy cập được nên chưa đọc được
+thảo luận mới/trạng thái đóng issue; không ghi là issue đã được đóng.
 
 Các trạng thái còn chờ:
 
 - An và Tài xác nhận nhận đủ thông tin và chạy đúng runtime role trên máy mình.
 - Snapshot baseline live trước/sau; IDs và evidence fixture mới.
 - Log/ngày thực thi seed Neon chính xác, nếu còn lưu.
-- Nội dung AC #36 để đối chiếu và quyết định trạng thái.
+- Đăng mapping/evidence #36 và cập nhật trạng thái theo quy trình nhóm.
 - UI/Player độc lập và QA còn thiếu theo phân công của Quân/Tài.
-- GitHub review/comment chưa được đăng từ cloud do API bị chặn; không merge PR
-  hoặc đóng issue trong lượt này. Nội dung review sẵn tại
-  [comment #128](SPRINT5_TU_PR128_REVIEW_COMMENT.md).
+- Tú đã approve #128 và mở #129 theo thông tin cung cấp; còn review/CI/merge và
+  mốc code chung do Quân chốt. Chưa đăng comment/đóng issue từ cloud.
+- Cập nhật #116 bằng [nội dung có thể sao chép](SPRINT5_TU_MESSAGES_20261022.md)
+  và bổ sung kết quả thực tế khi có; không gửi credentials lên issue.
 
 Giữ #116 mở. Các kết quả local và CI được báo từ nguồn khác không thay cho
 xác minh Neon/An/Tài và không kết luận toàn bộ Sprint 5 đạt.
