@@ -7,8 +7,10 @@ Theo dõi tại [#116](https://github.com/edutrack-lms/edutrack-lms/issues/116),
 
 **Bổ sung 22/10/2026:** An đã báo backend dùng `edutrack_backend_an` trên Neon,
 health/login và UI đạt trong phạm vi các ca mô tả. Xem
-[bản tiếp nhận An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Ma trận grants và
-gói evidence gốc chưa được review từ đây; Tài chưa có báo cáo. Các mục bên dưới
+[bản tiếp nhận An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Gói evidence đã
+review (18 JSON/23 PNG, checksum 41/41); xem
+[kết quả](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md). Ma trận quyền đầy đủ chưa có
+trong gói; Tài chưa có báo cáo. Các mục bên dưới
 là trạng thái tại bản bàn giao 21/10, không ghi đè evidence lịch sử.
 
 **Role đã được tạo theo kết quả SQL Neon do Tú cung cấp; việc backend trên máy

@@ -6,8 +6,10 @@
 AC đã được đối chiếu ở mục 5. Cập nhật 22/10/2026 giờ Việt Nam: Tú xác nhận đã
 approve #128, mở #129 và tạo được bộ tệp private trên Windows. Đã nhận ảnh báo
 cáo kết nối/runtime/UI và baseline từ An; xem
-[bản tiếp nhận 22/10](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Chưa nhận gói
-evidence gốc để review hoặc báo cáo của Tài. Rotation theo log riêng của Tú.
+[bản tiếp nhận 22/10](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Đã lấy gói
+evidence từ nhánh An và review 18 JSON/23 PNG, checksum 41/41 khớp; xem
+[kết quả review](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md). Báo cáo của Tài còn
+chờ; rotation theo log riêng của Tú.
 
 Ngày ghi nhận: 21/10/2026. Phạm vi: review code, kiểm thử local riêng và chuẩn bị
 bằng chứng DB; không thay thế kết quả Neon trên máy An/Tài.
@@ -24,7 +26,7 @@ bằng chứng DB; không thay thế kết quả Neon trên máy An/Tài.
 | Probe CLI | Root/backend cwd trả đúng role LOGIN không có cờ quản trị; shell ưu tiên hơn backend/.env; role test có default read-only; login không tồn tại trả exit 1, không in credentials |
 | Digest evidence Quân | SHA-256 `check-db.js` khớp trường `checkDbSha256` trong JSON của #128; không suy từ digest thành xác nhận toàn bộ CI |
 | Công cụ runtime | [verify-sprint5-runtime.cjs](../scripts/verify-sprint5-runtime.cjs): SELECT qua cấu hình backend trong transaction REPEATABLE READ READ ONLY, kiểm tra role/quyền/ownership/baseline và tạo fingerprint |
-| Fixture | Đã đối chiếu IDs baseline/#124/#125; nhận thêm IDs của An từ ảnh báo cáo 22/10, chờ đối chiếu JSON gốc; Tài chưa có báo cáo |
+| Fixture | Đã đối chiếu IDs baseline/#124/#125 và JSON gốc của An; sửa ID student chép sai từ ảnh, bổ sung module/lesson/asset/attempt IDs; Tài chưa có báo cáo |
 
 Bằng chứng của lượt kiểm tra này:
 [verification.json](evidence/sprint5-tu-followup-20261021/verification.json),
@@ -100,12 +102,13 @@ không phải phép đo live mới của Tú.
 Danh sách IDs chi tiết có tại [bàn giao dữ liệu](SPRINT5_NEON_DATA_HANDOFF.md).
 IDs mới của An đã được chép từ ảnh trong
 [bản tiếp nhận](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md#3-fixture-riêng-mới--ghi-nhận-ids-giữ-nguyên-để-review),
-chờ đối chiếu JSON gốc. Không tự tạo IDs module/attempt còn thiếu.
+đã đối chiếu JSON gốc và sửa ID student; module/attempt IDs đã được bổ sung
+trong [bản review](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md).
 Khi nhận tiếp evidence, ghi mỗi fixture theo mẫu:
 
 | Người tạo | Thời gian + múi giờ | SHA thực tế | DB | Course/student/module/lesson/quiz/attempt IDs | Mục đích | Link evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| An | Ngày báo cáo 22/10/2026 UTC+07; giờ chạy chờ JSON | bae1560667f6001d898e219c8d8ebfd56fccdce4 | edutrack_integration | Xem bản tiếp nhận An | UI/Player/Quiz riêng | Ảnh comment #116; gói JSON/PNG chờ đính kèm |
+| An | Before 00:15:28.308 / after CDN 00:41:23.604, 22/10/2026 UTC+07 | bae1560667f6001d898e219c8d8ebfd56fccdce4 | edutrack_integration | Xem bản review An | UI/Player/Quiz riêng | Gói tại 3043276: 41/41 checksum, 18 JSON/23 PNG đã review |
 | Tài | Chờ | Chờ | edutrack_integration | Chờ IDs thực tế | UI/Player/Quiz/QA riêng | Chờ |
 
 ## 4. Nguồn seed và ngày chạy
@@ -135,8 +138,8 @@ thảo luận mới/trạng thái đóng issue; không ghi là issue đã đư�
 
 Các trạng thái còn chờ:
 
-- An đã báo đúng runtime role và baseline trước/sau; chờ gói evidence để review,
-  ma trận quyền chi tiết, video dùng chung và thử cấp biến trong runtime mới.
+- Gói An đã review và baseline analytics/progress khớp trước/sau; còn ma trận
+  quyền đầy đủ, video dùng chung và thử cấp biến trong runtime mới.
 - Tài cung cấp kết quả độc lập, fixture IDs và QA còn thiếu.
 - Log/ngày thực thi seed Neon chính xác, nếu còn lưu.
 - Tú xác nhận đã cập nhật #36/#116; chờ chốt trạng thái theo quy trình nhóm.

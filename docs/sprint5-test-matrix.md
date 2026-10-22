@@ -5,6 +5,10 @@
 - Phạm vi: Quiz engine backend (FR-11, FR-12, FR-13, BR-03, BR-05), migration 005, và tiến độ khóa học liên quan.
 - Ngoài phạm vi D1: Browser E2E quiz (D3–D4), xem mục J.
 
+**Bổ sung review 22/10/2026:** mục L ghi evidence browser/API thủ công của An
+đã được Tú đối chiếu. Các trạng thái tự động ở A–K giữ nguyên mốc lịch sử D1;
+không dùng evidence thủ công để đổi skip/chưa chạy thành pass CI.
+
 ## Quy ước
 
 - **Loại test:** API = gọi HTTP; DB = kiểm tra trực tiếp PostgreSQL; E2E = trình duyệt.
@@ -116,3 +120,25 @@ Các ca này nằm trong PR [#123](https://github.com/edutrack-lms/edutrack-lms/
 3. Đã chốt theo góp ý của Quân (#115): xóa quiz đã có bài nộp trả 409 `QUIZ_LOCKED`.
 4. Chưa xác nhận đầy đủ các test rollback và quyền truy cập ở các endpoint phụ.
 5. Ca vượt quota khi bắt đầu đồng thời (QZ-ATT-04): cần viết thêm để xác nhận tổng lượt không vượt `maxAttempts`.
+
+## L. Evidence nghiệm thu độc lập của An — review 22/10/2026
+
+Nguồn artifact: `codex/an-neon-evidence-20261022` @
+`3043276e48395d0793bd9f2d22212d61bc465312`; application SHA
+`bae1560667f6001d898e219c8d8ebfd56fccdce4`. Backend/frontend/migrations/scripts
+giống main `1c2e046`; một số test E2E/tài liệu khác. Đã review 18 JSON/23 PNG,
+checksum 41/41 khớp. [Biên bản và IDs](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md),
+[bản ghi kiểm tra](evidence/sprint5-tu-an-review-20261022/verification.json).
+
+| Mapping / phần việc | Bằng chứng thủ công đã review | Phạm vi còn thiếu |
+| --- | --- | --- |
+| Editor; QZ-E2E-04, một phần AUTH-03 | Ảnh draft/publish/lock và log tạo/lưu/publish, sửa sau submit trả 409 | Không thay thế toàn bộ ca khóa trường/xóa hoặc E2E tự động |
+| QZ-SC-01/03, QZ-E2E-01/02 | Single/multiple, partial 50, full 100, empty 0; History ba submission IDs | Không phải toàn bộ scoring/security/quota matrix |
+| QZ-SUB-04 | Quiz completion vẫn giữ sau lượt 100 rồi 0 | Transaction/rollback có evidence local riêng, không suy từ UI thành ACID test live |
+| QZ-REV-01/02/03 | Reveal false/true/true ở chuỗi 50/100/0 với maxAttempts=3 | **REV-05 còn quota chưa đủ**: lượt trượt sau đạt đã là lượt thứ 3 |
+| Player 90%/sticky/pause/retry | 107/120 chưa complete, 108/120 complete, seek back 20/reload vẫn complete; pause/retry có JSON/ảnh | MP4 localhost; chưa phải E2E tự động mới hoặc đầy đủ CDN/mất mạng |
+| QZ-DASH-01/02, QZ-E2E-05 | Student latest0, progress50→100; Instructor best100, 1 học viên/1 cặp nộp; baseline 5 học viên/3 cặp giữ nguyên | Tài tiếp tục bộ dữ liệu kiểm mẫu số theo phân công |
+| Bốn skip: durations/dropped/processing-failed/draft course | Gói có video120s và CDN46s; ảnh processing lúc mới tạo | Không bao phủ durations100/1000/7/11/333, dropped, giữ progress khi processing/failed, hoặc draft course theo vai trò |
+
+Không thay đổi số CI 111 passed/4 skipped hoặc số backend local 202/204 theo
+số artifact/phép review. Quân/Tài chốt run/SHA mới khi có kiểm thử tương ứng.

@@ -1,0 +1,826 @@
+{
+  "recordedAt": "2026-10-22T12:57:59.632507+00:00",
+  "scope": "Review of supplied An artifacts; not a new browser/API/Neon execution or CI run",
+  "evidenceSource": {
+    "branch": "codex/an-neon-evidence-20261022",
+    "sha": "3043276e48395d0793bd9f2d22212d61bc465312",
+    "zipPath": "evidence/an-neon-20261022/evidence.zip",
+    "zipBytes": 3199322,
+    "zipSha256": "5247def66ab7c94dc32f9ee7dd9cc42bb6a72cf864df3d92718f82f8f9f37848",
+    "expectedSha256FromProvidedEmail": "5247def66ab7c94dc32f9ee7dd9cc42bb6a72cf864df3d92718f82f8f9f37848",
+    "applicationSha": "bae1560667f6001d898e219c8d8ebfd56fccdce4",
+    "commonMainSha": "1c2e0463696925bdf0f5b254ed81725f5cea5eb6"
+  },
+  "integrity": {
+    "manifestEntries": 41,
+    "matched": 41,
+    "failures": [],
+    "unlistedEvidenceFiles": [],
+    "externalManifestMatchesZip": true,
+    "outerReportMatchesZip": true,
+    "fileTypes": {
+      ".json": 18,
+      ".png": 23,
+      ".sha256": 1
+    },
+    "automatedSecretScanFindings": [],
+    "jsonFiles": [
+      {
+        "name": "final-api.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "rows"
+        ]
+      },
+      {
+        "name": "player-threshold.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "courseId",
+          "lessonId",
+          "steps"
+        ]
+      },
+      {
+        "name": "player-browser-partial.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "courseId",
+          "lessonId",
+          "studentId",
+          "media",
+          "steps"
+        ]
+      },
+      {
+        "name": "dashboard-lock.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "results"
+        ]
+      },
+      {
+        "name": "player-threshold-partial.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "courseId",
+          "lessonId",
+          "steps"
+        ]
+      },
+      {
+        "name": "db-role.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "role",
+          "database",
+          "version",
+          "can_create_schema_objects",
+          "postgres_ssl"
+        ]
+      },
+      {
+        "name": "cdn-direct-review.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "lessonId",
+          "media",
+          "directPlayback",
+          "directSeek",
+          "assetPatch"
+        ]
+      },
+      {
+        "name": "baseline-api.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "environment",
+          "courseId",
+          "quizId",
+          "reads"
+        ]
+      },
+      {
+        "name": "after-quiz-api.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "rows"
+        ]
+      },
+      {
+        "name": "cdn-player.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "lessonId",
+          "studentId",
+          "media",
+          "login",
+          "metadata",
+          "played",
+          "progress",
+          "resumed"
+        ]
+      },
+      {
+        "name": "fixture.json",
+        "type": "dict",
+        "topKeys": [
+          "tag",
+          "sha",
+          "createdAt",
+          "courseId",
+          "moduleId",
+          "videoLessonId",
+          "quizLessonId",
+          "studentId",
+          "studentEmail",
+          "requests",
+          "quizId",
+          "cdnLessonId"
+        ]
+      },
+      {
+        "name": "connection-check.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "db",
+          "health",
+          "connection",
+          "runtimeDatabaseUrlInjected"
+        ]
+      },
+      {
+        "name": "video-asset-patch.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "lessonId",
+          "status",
+          "requestId",
+          "body"
+        ]
+      },
+      {
+        "name": "post-cdn-api.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "demoBaselineUnchanged",
+          "ownProgress",
+          "cdnVideoProgress",
+          "rows"
+        ]
+      },
+      {
+        "name": "video-before.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "status",
+          "requestId",
+          "courseProgress",
+          "videoStatus",
+          "videoAsset",
+          "videoProgress"
+        ]
+      },
+      {
+        "name": "student-browser.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "courseId",
+          "studentId",
+          "quizId",
+          "steps"
+        ]
+      },
+      {
+        "name": "media-local-review.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "urlType",
+          "rangeStatus",
+          "duration",
+          "width",
+          "height",
+          "played",
+          "seeked",
+          "error"
+        ]
+      },
+      {
+        "name": "editor-browser-api.json",
+        "type": "dict",
+        "topKeys": [
+          "timestamp",
+          "sha",
+          "api"
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "file": "./after-quiz-api.json",
+        "bytes": 5406,
+        "sha256": "356a98929104bb297d451c3ba4028e0d185cdc65ca3dde6383fdf7c1d1a64424",
+        "matchesManifest": true
+      },
+      {
+        "file": "./baseline-api.json",
+        "bytes": 34116,
+        "sha256": "97e85e186a7f38c55cfa4c1a36676f8ae677a2b37977824acb6e05ecd93405a5",
+        "matchesManifest": true
+      },
+      {
+        "file": "./cdn-direct-playback.png",
+        "bytes": 572448,
+        "sha256": "34d229df7c7757384a8a1ea779d1879b2cb9cdc5f4155d20e46b3714d155db10",
+        "matchesManifest": true
+      },
+      {
+        "file": "./cdn-direct-review.json",
+        "bytes": 883,
+        "sha256": "6af280d59f5bed119c19275828e559c41bed560022c0880296fa7ff51ec0239a",
+        "matchesManifest": true
+      },
+      {
+        "file": "./cdn-player-progress.png",
+        "bytes": 504709,
+        "sha256": "82daf3ec196d3ebf5f06197495227956ca6c149421cfeb47da838e8579d91721",
+        "matchesManifest": true
+      },
+      {
+        "file": "./cdn-player-resume.png",
+        "bytes": 505413,
+        "sha256": "166438a2ad46809b6b47c6393635a2f986d9a8a7cfd9e57912dd6adb289a13b0",
+        "matchesManifest": true
+      },
+      {
+        "file": "./cdn-player.json",
+        "bytes": 759,
+        "sha256": "a388f5039725e41355876dc116af1986c02df7ccf0f1cc55cb89ed274b50f0b9",
+        "matchesManifest": true
+      },
+      {
+        "file": "./connection-check.json",
+        "bytes": 517,
+        "sha256": "206fd17623b947a040b246c45af74d4f7fea88cccd649690597eaeca85b99b15",
+        "matchesManifest": true
+      },
+      {
+        "file": "./dashboard-lock.json",
+        "bytes": 508,
+        "sha256": "bd31f70431e6446d28670708378c07bb06f8734627a57dfaefbe0a91f5951b9e",
+        "matchesManifest": true
+      },
+      {
+        "file": "./db-role.json",
+        "bytes": 212,
+        "sha256": "80070fb6fa7c879cc2844873fa3771c75f4468c9f2172cfcc0d44c572cdf3d6d",
+        "matchesManifest": true
+      },
+      {
+        "file": "./editor-before.png",
+        "bytes": 72728,
+        "sha256": "bf3dfea21a48a774e9709ce5de83355ea021e57a1a9bd421e3478e32e23ec7d3",
+        "matchesManifest": true
+      },
+      {
+        "file": "./editor-browser-api.json",
+        "bytes": 2964,
+        "sha256": "fc313cb6132009a073d2a48eda24f437af86e24ff9261387f7a7d3ff07cbc3d0",
+        "matchesManifest": true
+      },
+      {
+        "file": "./editor-draft.png",
+        "bytes": 152090,
+        "sha256": "84d9b67f36e12e3e9e3674a5cd8d8ac5ebf67cd6beba4ddc2442bfd37a54fbb8",
+        "matchesManifest": true
+      },
+      {
+        "file": "./editor-locked.png",
+        "bytes": 168600,
+        "sha256": "58a394ef1f207f14c3c452057980a879939ed814f28bc605ea5e4e1c648bce66",
+        "matchesManifest": true
+      },
+      {
+        "file": "./editor-published.png",
+        "bytes": 155622,
+        "sha256": "1a9ca5060a4b4455877fef47ccfc71abcaf842960d4e22481a43cc47383e8f87",
+        "matchesManifest": true
+      },
+      {
+        "file": "./final-api.json",
+        "bytes": 8055,
+        "sha256": "d868dc185793da049bdcff03048104999f52be6c92082e5a62d98b9a06069084",
+        "matchesManifest": true
+      },
+      {
+        "file": "./fixture.json",
+        "bytes": 3369,
+        "sha256": "7a505b9f2f1710daa9d11544ecf6a8d9eae45c28e6fb13dd8203415c10465ddf",
+        "matchesManifest": true
+      },
+      {
+        "file": "./instructor-dashboard-final.png",
+        "bytes": 99255,
+        "sha256": "40d42e0b7a1d8be2841fdedf158e7c5485881e4eee7d578f69a8b02ff5cb9506",
+        "matchesManifest": true
+      },
+      {
+        "file": "./instructor-dashboard.png",
+        "bytes": 99029,
+        "sha256": "6aacbb4739cd5839d094d8730ed40b4bdbd9250a07f7ebff4cee6b790f5c635b",
+        "matchesManifest": true
+      },
+      {
+        "file": "./media-local-direct.png",
+        "bytes": 6380,
+        "sha256": "8bf855004766de92643d4e5c915ea0694b15ee98516528feea8143b727840e0a",
+        "matchesManifest": true
+      },
+      {
+        "file": "./media-local-review.json",
+        "bytes": 217,
+        "sha256": "8d6c19a67ff87f8e075427fb1a4cd3a9b58328a0ca884bd2124a185820fa626f",
+        "matchesManifest": true
+      },
+      {
+        "file": "./player-107-below.png",
+        "bytes": 63610,
+        "sha256": "8f174710da51fbf947f1b2aaa954e1990a2c3d2cd24b17f65514eb7719c49ec4",
+        "matchesManifest": true
+      },
+      {
+        "file": "./player-browser-partial.json",
+        "bytes": 1310,
+        "sha256": "0842b668f4bd042acb5beabd3094a3a3a2bacac68929cefa63c5894cde025370",
+        "matchesManifest": true
+      },
+      {
+        "file": "./player-final.png",
+        "bytes": 71849,
+        "sha256": "a80a949693d8d3679a1f120f98ed9c8545db4d8398e4b063c000e305ea203147",
+        "matchesManifest": true
+      },
+      {
+        "file": "./player-pause-resume.png",
+        "bytes": 63547,
+        "sha256": "248a2a99c0554d028ab0dae9c70634c14df59e995bfce4d9047609504c0290a7",
+        "matchesManifest": true
+      },
+      {
+        "file": "./player-retry-recovered.png",
+        "bytes": 63214,
+        "sha256": "02b10dbd1bf36f6b8afc0969da918c95ae9ff7495b5858c6bc1addd014f3cbed",
+        "matchesManifest": true
+      },
+      {
+        "file": "./player-retry-visible.png",
+        "bytes": 66651,
+        "sha256": "3ce19bb4fbf2660bb52c3bd8f5a187a06f8cf696a8bae21ef780ca699e8dfd36",
+        "matchesManifest": true
+      },
+      {
+        "file": "./player-threshold-partial.json",
+        "bytes": 1065,
+        "sha256": "ab0a7db7798a3f23830d5623392d25a61c1a64ef5efa140dae15245e14cfd63c",
+        "matchesManifest": true
+      },
+      {
+        "file": "./player-threshold-sticky.png",
+        "bytes": 67075,
+        "sha256": "3f3153144eaca54dcb0149bcbd2028af70efb0f6dc1b9aed474d0e988015361a",
+        "matchesManifest": true
+      },
+      {
+        "file": "./player-threshold.json",
+        "bytes": 1491,
+        "sha256": "d5711614a2917c597f3005e8f316d8359b9d0cdd6f583ec2ee0ef538985ba18d",
+        "matchesManifest": true
+      },
+      {
+        "file": "./post-cdn-api.json",
+        "bytes": 8071,
+        "sha256": "6ba854ad8a146dd434a19192bc5d0b56b38caf1b839a3da9adadd55948ede8bd",
+        "matchesManifest": true
+      },
+      {
+        "file": "./quiz-history-3.png",
+        "bytes": 88227,
+        "sha256": "163844ab41e6b45634f41f2997ae298ba8c262e9a8e1e90f5db392a03577b8b9",
+        "matchesManifest": true
+      },
+      {
+        "file": "./quiz-result-0-sticky.png",
+        "bytes": 114745,
+        "sha256": "34de811806b4089e50972c0941d367ccbf6dd81356b822892d17f978ed97458f",
+        "matchesManifest": true
+      },
+      {
+        "file": "./quiz-result-100.png",
+        "bytes": 114313,
+        "sha256": "44e25d67ac4caad4d2fad0f56809c8b5607403f5f4ff5841ba565d25f93525b6",
+        "matchesManifest": true
+      },
+      {
+        "file": "./quiz-result-50.png",
+        "bytes": 105684,
+        "sha256": "bac3694646110cf12c7a28924282ba05e7902a96d43f09613bb8d4bfda7f2ec5",
+        "matchesManifest": true
+      },
+      {
+        "file": "./student-browser.json",
+        "bytes": 7264,
+        "sha256": "48cb84345cf44420b040ca8f934d94ff6cd0c92326f071fd11e709f680ff2ff9",
+        "matchesManifest": true
+      },
+      {
+        "file": "./student-dashboard-50-latest-0.png",
+        "bytes": 72712,
+        "sha256": "e415bc2fe992ee9d161a18c72b50cf70d825f42ee610758208008530b068e18d",
+        "matchesManifest": true
+      },
+      {
+        "file": "./student-dashboard-final.png",
+        "bytes": 72524,
+        "sha256": "66ad9fd8c850bbf5f71cdb4ca211fecca5706ddf28164484e3e5a315f07b59fd",
+        "matchesManifest": true
+      },
+      {
+        "file": "./student-video-processing.png",
+        "bytes": 64397,
+        "sha256": "b77f0a11ca3e1d050e5216a7a454b04b35454a5920a55219fb9b6ad7706f5d01",
+        "matchesManifest": true
+      },
+      {
+        "file": "./video-asset-patch.json",
+        "bytes": 498,
+        "sha256": "ca72b75c6faa2f4ab1b38358a80b278c867de063c60f5a57f0b8b4fea9642f3a",
+        "matchesManifest": true
+      },
+      {
+        "file": "./video-before.json",
+        "bytes": 526,
+        "sha256": "3eabb4ae2501a9c895ae15a5611904c9ea97bbe51f165b8fbce995d02539e0ee",
+        "matchesManifest": true
+      }
+    ]
+  },
+  "visualReview": {
+    "viewedFiles": [
+      "cdn-direct-playback.png",
+      "cdn-player-progress.png",
+      "cdn-player-resume.png",
+      "editor-before.png",
+      "editor-draft.png",
+      "editor-locked.png",
+      "editor-published.png",
+      "instructor-dashboard-final.png",
+      "instructor-dashboard.png",
+      "media-local-direct.png",
+      "player-107-below.png",
+      "player-final.png",
+      "player-pause-resume.png",
+      "player-retry-recovered.png",
+      "player-retry-visible.png",
+      "player-threshold-sticky.png",
+      "quiz-history-3.png",
+      "quiz-result-0-sticky.png",
+      "quiz-result-100.png",
+      "quiz-result-50.png",
+      "student-dashboard-50-latest-0.png",
+      "student-dashboard-final.png",
+      "student-video-processing.png"
+    ],
+    "count": 23,
+    "visibleCredentialsFound": false,
+    "method": "Each original PNG opened with view_image; no montage-only review"
+  },
+  "semanticChecks": [
+    {
+      "name": "all 41 manifest entries match and no unlisted JSON/PNG",
+      "passed": true,
+      "source": "manifest.sha256"
+    },
+    {
+      "name": "external and bundled manifests match",
+      "passed": true,
+      "source": "manifest.sha256"
+    },
+    {
+      "name": "external and bundled reports match",
+      "passed": true,
+      "source": "report.md"
+    },
+    {
+      "name": "automated scan found no credential patterns or non-redacted sensitive JSON string values",
+      "passed": true,
+      "source": "18 JSON + report/manifest text"
+    },
+    {
+      "name": "baseline metrics match historical #124",
+      "passed": true,
+      "source": "baseline-api.json; #124 connection-wss.json"
+    },
+    {
+      "name": "all five student progress values match #124",
+      "passed": true,
+      "source": "baseline-api.json; #124 connection-wss.json"
+    },
+    {
+      "name": "baseline analytics body identical after after-quiz-api.json",
+      "passed": true,
+      "source": "baseline-api.json + after-quiz-api.json"
+    },
+    {
+      "name": "baseline analytics body identical after final-api.json",
+      "passed": true,
+      "source": "baseline-api.json + final-api.json"
+    },
+    {
+      "name": "baseline analytics body identical after post-cdn-api.json",
+      "passed": true,
+      "source": "baseline-api.json + post-cdn-api.json"
+    },
+    {
+      "name": "corrected student identity consistent across fixture/browser/player/CDN",
+      "passed": true,
+      "source": "fixture.json + browser/player JSON"
+    },
+    {
+      "name": "recorded DB and health successful",
+      "passed": true,
+      "source": "connection-check.json"
+    },
+    {
+      "name": "recorded runtime role and denied schema create",
+      "passed": true,
+      "source": "db-role.json"
+    },
+    {
+      "name": "recorded fixture API creation statuses",
+      "passed": true,
+      "source": "fixture.json"
+    },
+    {
+      "name": "recorded Editor create/save/publish requests succeeded",
+      "passed": true,
+      "source": "editor-browser-api.json"
+    },
+    {
+      "name": "recorded Editor lock 409",
+      "passed": true,
+      "source": "dashboard-lock.json"
+    },
+    {
+      "name": "recorded quiz scores 50/100/0 and statuses",
+      "passed": true,
+      "source": "student-browser.json"
+    },
+    {
+      "name": "recorded reveal flags false/true/true",
+      "passed": true,
+      "source": "student-browser.json"
+    },
+    {
+      "name": "three final history attempts match submitted IDs and latest ordering",
+      "passed": true,
+      "source": "student-browser.json + final-api.json"
+    },
+    {
+      "name": "recorded pause saved 2 seconds",
+      "passed": true,
+      "source": "player-browser-partial.json"
+    },
+    {
+      "name": "recorded no writes during pause >10s and resume position 2",
+      "passed": true,
+      "source": "player-browser-partial.json"
+    },
+    {
+      "name": "recorded request 30 aborted and latest 60 persisted",
+      "passed": true,
+      "source": "player-browser-partial.json"
+    },
+    {
+      "name": "recorded 107/120 remains incomplete",
+      "passed": true,
+      "source": "player-threshold.json"
+    },
+    {
+      "name": "recorded 108/120 completes exactly at 90%",
+      "passed": true,
+      "source": "player-threshold.json"
+    },
+    {
+      "name": "recorded seek back and reload preserve completion and resume 20",
+      "passed": true,
+      "source": "player-threshold.json"
+    },
+    {
+      "name": "recorded dashboard 50 -> 100 while latest score stays 0",
+      "passed": true,
+      "source": "after-quiz-api.json + post-cdn-api.json"
+    },
+    {
+      "name": "recorded own analytics uses best 100 and one submitted student/quiz pair",
+      "passed": true,
+      "source": "post-cdn-api.json"
+    },
+    {
+      "name": "CDN ID is a lesson ID and optional",
+      "passed": true,
+      "source": "fixture.json + post-cdn-api.json"
+    },
+    {
+      "name": "CDN 25/46 integer duration explains 54.35 percent",
+      "passed": true,
+      "source": "cdn-player.json + post-cdn-api.json"
+    },
+    {
+      "name": "recorded CDN metadata playback and resume have no media error",
+      "passed": true,
+      "source": "cdn-player.json"
+    },
+    {
+      "name": "metadata SHA agrees wherever present",
+      "passed": true,
+      "source": "18 JSON"
+    },
+    {
+      "name": "application source trees equal common main",
+      "passed": true,
+      "source": "Git tree IDs"
+    }
+  ],
+  "semanticReviewStatus": "CONSISTENT_WITH_STATED_SCOPE",
+  "baselineComparison": {
+    "metrics": {
+      "totalStudents": 5,
+      "submittedStudentQuizPairs": 3,
+      "averageScore": 83.33,
+      "passRate": 66.67
+    },
+    "progress": {
+      "active": 0,
+      "failed": 50,
+      "new": 0,
+      "passed": 100,
+      "sticky": 100
+    },
+    "beforeLocalTime": "2026-10-22T00:15:28.308000+07:00",
+    "afterLocalTime": "2026-10-22T00:41:23.604000+07:00",
+    "scope": "recorded full analytics response bodies including five student progress entries; not full DB fingerprint or all demo accounts after run"
+  },
+  "fixture": {
+    "tag": "AN-NEON-20261022",
+    "createdAt": "2026-10-21T17:17:45.368Z",
+    "courseId": "dbabcfa8-6bc8-4586-9231-b37800b31e75",
+    "moduleId": "010221b4-20f4-41ad-ae46-c974acad3f97",
+    "videoLessonId": "f47a81b8-e0cc-4bbb-b6fc-c4278a63729d",
+    "quizLessonId": "e681d35e-9941-41b9-869c-6616e59f9869",
+    "studentId": "cc1f72ef-ba4e-47d2-ac49-6e2a3927c666",
+    "studentEmail": "s5.an.verify.20261022.001@example.test",
+    "quizId": "d6643743-cc1c-4fad-865f-12b31bcbad48",
+    "cdnLessonId": "48b9beab-5aba-4d2e-a76e-b78c308ad67b"
+  },
+  "videoAssets": {
+    "required120s": {
+      "id": "f8d0ec72-6a5a-450b-8f5c-a64051256a87",
+      "lessonId": "f47a81b8-e0cc-4bbb-b6fc-c4278a63729d",
+      "storageUrl": "http://localhost:4174/lesson-120s.mp4",
+      "duration": 120,
+      "status": "ready"
+    },
+    "optionalCdn": {
+      "id": "71181abb-4e7f-483b-a45b-610b7a580b48",
+      "lessonId": "48b9beab-5aba-4d2e-a76e-b78c308ad67b",
+      "storageUrl": "https://vjs.zencdn.net/v/oceans.mp4",
+      "duration": 46,
+      "status": "ready"
+    }
+  },
+  "submissions": [
+    {
+      "attempt": 1,
+      "id": "072b3d4a-aa39-4e08-816a-12876e348172",
+      "score": 50,
+      "answersRevealed": false
+    },
+    {
+      "attempt": 2,
+      "id": "9367b531-4edc-4647-af06-ceff7ff02c01",
+      "score": 100,
+      "answersRevealed": true
+    },
+    {
+      "attempt": 3,
+      "id": "e3250d67-6bdf-4721-b164-25635dd463ce",
+      "score": 0,
+      "answersRevealed": true
+    }
+  ],
+  "sourceTreeComparison": [
+    {
+      "path": "backend",
+      "applicationTree": "bccaccb220aa5f06d1d65bb710b6ba5599f1a3c9",
+      "commonMainTree": "bccaccb220aa5f06d1d65bb710b6ba5599f1a3c9",
+      "equal": true
+    },
+    {
+      "path": "frontend",
+      "applicationTree": "66d95e30e919474bc0bc6370b8753ff438f73a7b",
+      "commonMainTree": "66d95e30e919474bc0bc6370b8753ff438f73a7b",
+      "equal": true
+    },
+    {
+      "path": "migrations",
+      "applicationTree": "91efb09f0c35397fb07aa8fd48eb6396c7d9609f",
+      "commonMainTree": "91efb09f0c35397fb07aa8fd48eb6396c7d9609f",
+      "equal": true
+    },
+    {
+      "path": "scripts",
+      "applicationTree": "ca7232c8b9a47af2d0538153bbeeef308d64c057",
+      "commonMainTree": "ca7232c8b9a47af2d0538153bbeeef308d64c057",
+      "equal": true
+    },
+    {
+      "path": ".github",
+      "applicationTree": "d447c12b3b053cbb84fc35b61a8aa93362b6f42e",
+      "commonMainTree": "d447c12b3b053cbb84fc35b61a8aa93362b6f42e",
+      "equal": true
+    }
+  ],
+  "cdnHttpProbe": {
+    "recordedAt": "2026-10-22T12:55:13.345742+00:00",
+    "url": "https://vjs.zencdn.net/v/oceans.mp4",
+    "method": "GET Range bytes=0-4095",
+    "scope": "HTTP media availability in reviewer environment only; no playback/Neon verification",
+    "status": null,
+    "errorType": "URLError",
+    "error": "Media request unavailable from reviewer environment"
+  },
+  "outstanding": [
+    {
+      "item": "shared video URL and CDN 90 percent/retry scope",
+      "status": "NOT_VERIFIED_BY_THIS_REVIEW"
+    },
+    {
+      "item": "DATABASE_URL injection and startup in a fresh An cloud runtime",
+      "status": "NOT_VERIFIED; runtimeDatabaseUrlInjected=false in supplied connection check"
+    },
+    {
+      "item": "full runtime admin flags, inherited ownership and DML grants on 13 application tables",
+      "status": "NOT_IN_SUPPLIED_EVIDENCE"
+    },
+    {
+      "item": "QZ-REV-05 passed then failed with quota still remaining",
+      "status": "NOT_COVERED by 50/100/0 with maxAttempts=3"
+    },
+    {
+      "item": "four skipped QA cases and automated E2E additions assigned to Tai",
+      "status": "NOT_CLOSED_BY_THIS_MANUAL_EVIDENCE"
+    },
+    {
+      "item": "original Neon seed execution date",
+      "status": "NO_ORIGINAL_LOG"
+    },
+    {
+      "item": "old password revocation/session cleanup",
+      "status": "NOT_PROVEN_BY_RUNTIME_LOGIN_ALONE"
+    }
+  ],
+  "actions": {
+    "liveNeonConnectionMade": false,
+    "sharedNeonDataChanged": false,
+    "githubCommentPosted": false,
+    "issue116Closed": false,
+    "anEvidenceBranchMerged": false
+  }
+}

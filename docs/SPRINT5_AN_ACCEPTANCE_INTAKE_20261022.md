@@ -5,6 +5,13 @@ trên [#116](https://github.com/edutrack-lms/edutrack-lms/issues/116), tiêu đ�
 “An — nghiệm thu UI độc lập trên Neon, 22/10/2026 (Asia/Ho_Chi_Minh)”.
 Đây là bản tiếp nhận báo cáo của An, không phải lượt chạy live của Tú/Codex.
 
+**Đã nhận và review gói ZIP:** nhánh `codex/an-neon-evidence-20261022` tại
+`3043276e48395d0793bd9f2d22212d61bc465312`. ZIP khớp SHA email, manifest
+41/41 tệp khớp; đã đọc 18 JSON và xem 23 PNG. Xem
+[kết quả review đầy đủ](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md) và
+[bản ghi kiểm tra](evidence/sprint5-tu-an-review-20261022/verification.json).
+Các trạng thái dưới đã cập nhật theo JSON gốc; không còn chờ An gửi lại ZIP.
+
 ## 1. Kết nối và mốc code được báo cáo
 
 | Mục | Theo báo cáo của An |
@@ -48,27 +55,30 @@ nếu mốc chung được cập nhật tiếp, đối chiếu diff và chạy l
 - Sau các thao tác: An báo baseline khớp nguyên vẹn với trước khi ghi; không
   nộp bài hoặc thay đổi progress của tám tài khoản demo gốc.
 
-Các số được báo cáo khớp mốc tham chiếu #124 đã bàn giao. Chưa nhận các JSON
-before/after hoặc fingerprint để review độc lập; không gọi đây là xác minh
-toàn bộ database không đổi.
+Đã đọc các JSON: body analytics của baseline giống nhau ở trước thử và ba
+lượt đọc sau; metrics/progress khớp tham chiếu #124. Không có fingerprint DB
+đầy đủ hoặc lượt đọc lại mọi tài khoản/attempt sau thử, nên không gọi đây là
+xác minh toàn bộ database không đổi.
 
 ## 3. Fixture riêng mới — ghi nhận IDs, giữ nguyên để review
 
-Nhãn: `[AN-NEON-20261022]`. Thời gian chạy cụ thể của từng thao tác chờ file
-evidence; ngày báo cáo là 22/10/2026, UTC+07:00.
+Nhãn: `[AN-NEON-20261022]`. Đã đọc timestamp JSON: before 00:15:28.308, fixture
+createdAt 00:17:45.368, after CDN 00:41:23.604 ngày 22/10/2026, UTC+07:00.
 
 | Đối tượng | ID/giá trị theo ảnh báo cáo |
 | --- | --- |
 | course | `dbabcfa8-6bc8-4586-9231-b37800b31e75` |
-| student | `cc1f72ef-7be4-47d2-ac49-6e2a3927c666` |
+| module | `010221b4-20f4-41ad-ae46-c974acad3f97` |
+| student | `cc1f72ef-ba4e-47d2-ac49-6e2a3927c666` |
 | student email | `s5.an.verify.20261022.001@example.test` |
 | lesson video 120 giây | `f47a81b8-e0cc-4bbb-b6fc-c4278a63729d` |
 | quiz | `d6643743-cc1c-4fad-865f-12b31bcbad48` |
-| video CDN tùy chọn — ID theo báo cáo | `48b9beab-5aba-4d2e-a76e-b78c308ad67b` |
+| quiz lesson | `e681d35e-9941-41b9-869c-6616e59f9869` |
+| video CDN tùy chọn — lesson ID | `48b9beab-5aba-4d2e-a76e-b78c308ad67b` |
 
-Báo cáo chưa chỉ rõ ID video CDN là lesson ID hay video_asset ID; giữ nguyên
-nhãn trên cho đến khi đọc JSON. Chưa có module/attempt IDs, không tự tạo hoặc
-suy ra. Các IDs được chép từ ảnh; cần đối chiếu lại với JSON gốc khi nhận.
+Đã xác minh ID CDN là lesson ID. Các video_asset/attempt IDs đầy đủ nằm trong
+bản review mới. ID student ở bản chép ảnh trước đã được sửa theo JSON gốc;
+không có thay đổi dữ liệu Neon để thực hiện đính chính này.
 
 Trạng thái course riêng An báo sau kiểm tra: 1 học viên, 1 cặp đã nộp,
 averageScore=100, passRate=100%, course progress=100%; lịch sử 3 lần nộp,
@@ -79,16 +89,16 @@ fixture mới có nhãn người chạy.
 
 | Luồng | Kết quả đã được báo cáo | Giới hạn/chờ review |
 | --- | --- | --- |
-| Editor | Tạo UI, lưu draft, reload, sửa, lưu, publish giữ dữ liệu; sau có bài nộp thì sửa bị khóa HTTP 409 | Chờ JSON/ảnh gốc và requestId để đối chiếu |
+| Editor | Tạo UI, lưu draft, reload, sửa, lưu, publish giữ dữ liệu; sau có bài nộp thì sửa bị khóa HTTP 409 | Đã đối chiếu JSON/ảnh và requestId |
 | Quiz/Result/History | Tiếp tục cùng attempt giữ đáp án; ba lượt 50 → 100 → 0, History đủ ba lượt; trạng thái hoàn thành đã đạt vẫn giữ | Chưa suy thành đủ toàn bộ quota/review cases của Tài |
 | Player MP4 120 giây | Pause/lưu 2 giây; pause >10 giây không POST thêm; reload khôi phục; một request progress ở giây 30 bị chặn, UI retry và lần sau lưu vị trí 60 giây | Lỗi mạng mô phỏng bằng chặn một request, không phải toàn bộ tình huống mất mạng |
 | Ngưỡng/sticky | 107/120=89.17% chưa hoàn thành; 108/120=90% hoàn thành; tua về 20 giây rồi reload vẫn completed, vị trí 20 giây | Video thật được phục vụ ở localhost:4174 của máy thử |
-| MP4 CDN | `https://vjs.zencdn.net/v/oceans.mp4` phát/tua được trong Chromium; thời lượng An báo 46.61 giây; Player lưu 25 giây/54.35%, reload khôi phục 25 giây và giữ khung hình | Chưa chạy riêng ngưỡng 90%/mất mạng với CDN; cần đọc JSON để đối chiếu số đo |
+| MP4 CDN | `https://vjs.zencdn.net/v/oceans.mp4` phát/tua được trong Chromium; Player lưu 25 giây/54.35%, reload khôi phục 25 giây | Đã đọc JSON: asset DB 46 giây nên 54.35% là nhất quán; chưa chạy riêng ngưỡng 90%/mất mạng với CDN |
 | Dashboard | Student 50% khi chỉ quiz hoàn thành, 100% khi video bắt buộc đạt ngưỡng; latest score=0 dù từng đạt 100. Instructor: 1 học viên, 1 cặp nộp, average/pass=100% | Không gộp các số này với baseline demo hoặc course #124 |
 
 Đây là các ca An đã báo cáo đạt, không phải tuyên bố tất cả Sprint 5/QA/CI đạt.
 
-## 5. Evidence chưa có trong môi trường này
+## 5. Evidence đã được bàn giao và review
 
 An nêu thư mục `/workspace/an-acceptance/neon-evidence-20261022/`, gồm:
 
@@ -106,17 +116,17 @@ An nêu thư mục `/workspace/an-acceptance/neon-evidence-20261022/`, gồm:
 - `manifest.sha256` chứa checksum JSON/PNG; An báo đã rà soát không có password
   hoặc URL DB trong evidence.
 
-Đường dẫn trên thuộc workspace của An; kiểm tra tại môi trường này không có
-thư mục/file tương ứng. Chưa đọc nội dung JSON/PNG, chưa tính lại checksum hoặc
-độc lập xác nhận loại secrets. Cần An đính kèm ZIP đã rà secrets vào #116 hoặc
-bàn giao file/link tải mà reviewer truy cập được, kèm manifest. Không thay
-đường dẫn workspace thành một link GitHub giả hoặc ghi đã review toàn bộ gói.
+Đường dẫn workspace ban đầu không dùng trực tiếp từ môi trường reviewer.
+An đã cung cấp ZIP/manifest/report qua nhánh riêng; đã lấy đúng commit và
+kiểm 41/41 checksum, đọc toàn bộ JSON, xem toàn bộ ảnh, rà credentials trong
+nội dung đã review. Các link tải ghim và giới hạn nằm trong bản review mới;
+không cần An gửi lại ZIP và không đổi nhãn review thành chạy Neon live.
 
 ## 6. Phần còn cần chốt
 
-1. An đính kèm gói evidence; Tú/Tài/Quân đối chiếu checksum, fixture IDs,
-   baseline trước/sau và evidence #124. Danh tính DB/role được báo cáo; ma trận
-   grants/ownership/admin flags chi tiết chưa có trong ảnh để review độc lập.
+1. Review checksum/IDs/baseline của gói đã hoàn tất. Còn ma trận
+   grants/ownership/admin flags đầy đủ chưa có trong JSON; chỉ có danh tính
+   DB/role và CREATE schema=false. An/Tài bổ sung checker bằng cấu hình backend.
 2. Nhóm xác nhận URL video dùng chung. `localhost:4174` chỉ dùng trên máy phục
    vụ fixture; kết quả đó không làm URL localhost thành URL media dùng chung.
    CDN đã có smoke phát/tua/lưu/khôi phục; phạm vi CDN 90%/retry còn chưa chạy.

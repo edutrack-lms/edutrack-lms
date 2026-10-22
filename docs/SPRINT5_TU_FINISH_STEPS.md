@@ -6,9 +6,10 @@ Tú đã cung cấp. Nội dung sao chép để gửi nằm ở
 
 **Cập nhật sau báo cáo của An:** đã tiếp nhận kết quả kết nối/UI trên Neon,
 baseline trước/sau và IDs fixture mới. Xem
-[bản tiếp nhận An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Gói JSON/PNG và
-manifest chưa được bàn giao vào môi trường này để review; còn xác nhận video
-dùng chung, cấp biến trong runtime mới và phần QA của Tài. Không lặp lại các
+[bản tiếp nhận An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Đã lấy gói tại
+3043276, kiểm 41/41 checksum, đọc 18 JSON và xem 23 PNG; xem
+[review đầy đủ](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md). Còn xác nhận video dùng
+chung, cấp biến trong runtime mới, quyền đầy đủ và phần QA của Tài. Không lặp lại các
 bước đã thành công chỉ vì tài liệu có hướng dẫn từ đầu.
 
 ## Việc Tú đã làm, không cần làm lại
@@ -253,7 +254,8 @@ credentials; không chạy seed mới để tạo lại bằng chứng lịch s�
 
 An đã báo cáo chạy UI/Player/Quiz/Dashboard trên Neon bằng role runtime và
 baseline khớp trước/sau. Các IDs mới được tiếp nhận trong
-[bản ghi An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Còn thu gói evidence để
-review, xác nhận video dùng chung, cấp biến trong runtime mới và báo cáo/QA
-của Tài. Thu riêng kết quả từng người; không coi local/CI của Codex là kết quả
+[bản ghi An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Gói evidence đã review;
+ID student chép từ ảnh đã sửa theo JSON gốc. Còn xác nhận video dùng chung,
+cấp biến trong runtime mới, ma trận quyền đầy đủ và báo cáo/QA của Tài.
+Thu riêng kết quả từng người; không coi local/CI của Codex là kết quả
 của hai máy. Giữ #116 mở cho các phần còn thiếu.

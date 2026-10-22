@@ -6,8 +6,10 @@ Liên quan [#116](https://github.com/edutrack-lms/edutrack-lms/issues/116) và
 
 **Bổ sung 22/10/2026:** đã tiếp nhận ảnh báo cáo nghiệm thu của An, gồm baseline
 trước/sau và fixture riêng `[AN-NEON-20261022]`. IDs/trạng thái mới được ghi ở
-[bản tiếp nhận An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md); chưa có gói JSON/PNG
-gốc để review. Các mục dưới giữ nguyên bằng chứng lịch sử #124/#125.
+[bản tiếp nhận An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Đã review gói tại
+3043276: 41/41 checksum khớp, 18 JSON/23 PNG đã đọc/xem; xem
+[review và IDs đúng theo JSON](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md).
+Các mục dưới giữ nguyên bằng chứng lịch sử #124/#125.
 
 Phần việc lần này là tiếp nhận danh sách dữ liệu đã thay đổi để nhóm tiếp tục
 đối chiếu. **Không thực hiện ghi dữ liệu, seed, migration hoặc reset trên Neon.**
