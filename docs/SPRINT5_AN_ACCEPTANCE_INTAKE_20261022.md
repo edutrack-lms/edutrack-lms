@@ -23,6 +23,12 @@ qua Environment settings/kênh chia sẻ bí mật và An kiểm tra db:check/he
 trên runtime mới. Không gửi URL mới qua chat, kể cả tin nhắn riêng. Xem
 [quy trình hiện tại](SPRINT5_NEON_SECURE_ROTATION_20261023.md).
 
+**Bổ sung tiếp:** An xác nhận đã dừng backend; môi trường `edutrack-lms`
+để Chỉ mình tôi nên An tự cập nhật DATABASE_URL. Tài chưa có xác nhận dừng
+backend trong tin được chuyển tiếp. Nhóm chưa cung cấp tên kho bí mật đang
+dùng; chốt kênh/quyền đọc riêng cho An và chờ Tài trước khi thực thi rotation.
+Không yêu cầu Tú truy cập môi trường riêng của An hoặc gửi URL qua chat.
+
 Nguồn: ảnh email thông báo comment mới của `Vanan1507` trên #116 do Tú cung
 cấp, hiển thị giờ gửi 00:00. Đây là báo cáo bổ sung của An; chưa có SHA code,
 JSON/log của lượt runtime này để reviewer kiểm tra độc lập. Không dùng SHA

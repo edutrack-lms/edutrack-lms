@@ -13,16 +13,30 @@ gửi lại credential demo chỉ để An chạy db:check/health sau đổi pas
 
 ## 1. Thống nhất nơi nhập secret trước khi áp dụng password
 
-Ưu tiên Tú nhập trực tiếp `DATABASE_URL` trong **Environment settings của
-đúng môi trường An sử dụng**, nếu Tú đã được cấp quyền. Nếu chưa có quyền,
-nhờ An chỉ đúng môi trường và cấp quyền phù hợp, hoặc thống nhất một công cụ
-quản lý/chia sẻ bí mật có quyền truy cập cho người nhận. Chưa có thông tin
-kênh cụ thể hoặc quyền chỉnh môi trường An trong phiên này; không giả định
-đã bàn giao chỉ vì file03 được tạo.
+**Tin mới được Tú chuyển tiếp:** backend cloud của An đã dừng; môi trường
+`edutrack-lms` của An để **Chỉ mình tôi**. An sẽ tự cập nhật DATABASE_URL.
+Không tiếp tục yêu cầu Tú truy cập/chỉnh Environment settings của An. Tài
+vẫn cần xác nhận đã dừng backend của mình trước khi Tú áp dụng SQL.
 
-Nhờ An/Tài dừng các backend đang dùng role này trước khi áp dụng SQL. Thống
-nhất cách đưa secret tới môi trường để tránh đổi xong mà người chạy không
-nhận được cấu hình. An sẽ mở runtime mới sau khi cập nhật.
+Chưa có tên kho bí mật nhóm đang dùng trong thông tin/tài liệu đã kiểm tra.
+Tú hỏi Quân xác nhận công cụ có sẵn; không tuyên bố nhóm đang dùng 1Password,
+Bitwarden hoặc một dịch vụ nào khi chưa có xác nhận. Nếu nhóm chưa chốt,
+có thể đề xuất **1Password chia sẻ mục giới hạn đúng email An**, thời hạn
+ngắn. Đây là đề xuất, chưa phải công cụ đã được chọn/cấu hình.
+
+Với phương án 1Password, lấy email An dùng để xác minh, tạo mục chứa URL,
+chọn chia sẻ cho người cụ thể (`Some people`) và nhập đúng email An, đặt hết
+hạn ngắn (ví dụ 1 ngày). Không dùng lựa chọn ai có link cũng xem được. Gửi
+riêng **link chia sẻ mục 1Password** tới email An; không gửi DATABASE_URL
+trực tiếp qua email/chat/issue. An xác minh email để xem rồi tự nhập secret.
+Hướng dẫn sản phẩm: https://support.1password.com/share-items/ . Chưa thao tác
+trên tài khoản quản lý bí mật hoặc thử tính năng này trong phiên; lần truy
+cập tài liệu từ môi trường reviewer không thành công. Nếu dùng công cụ khác,
+giữ yêu cầu chỉ người nhận được cấp quyền mới đọc được bí mật.
+
+**Trước khi Run SQL:** phải có xác nhận Tài đã dừng backend và chốt kênh
+bàn giao/đúng người nhận. Không suy im lặng thành xác nhận. Chưa nhận hai
+thông tin này trong phiên; có thể chuẩn bị nhưng chưa coi rotation là xong.
 
 ## 2. Chuẩn bị đúng một bộ mới trên Windows
 
@@ -84,14 +98,19 @@ Sau khi áp dụng SQL đúng bộ, sao chép URL mới vào clipboard tại má
 Set-Clipboard -Value ([IO.File]::ReadAllText((Join-Path $rotationFolder '03-DATABASE_URL-PRIVATE.txt')).Trim())
 ```
 
-Trong Environment settings của đúng môi trường An: tìm **DATABASE_URL**,
-dán vào ô **giá trị** rồi lưu. Dán nguyên URL, không thêm `DATABASE_URL=`,
-dấu nháy hoặc ngoặc. Giữ nguyên các tham số TLS. Không đổi secret của môi
-trường khác. Nếu dùng kho bí mật đã thống nhất, đưa URL vào mục bí mật được
-cấp quyền cho người nhận để An cập nhật; không chuyển qua chat.
+Tú dán URL vào mục bí mật của công cụ đã thống nhất, chỉ cấp quyền An theo
+đúng người nhận. Clipboard/file03 vẫn ở máy Tú, không dán vào chat/issue.
 
-Tài cập nhật cấu hình backend tương ứng qua cùng kênh bảo mật. Không in URL
-để xác nhận. Không tự thêm lại `DEMO_LOGIN_PASSWORD` đã được An xóa.
+**An tự thực hiện** trong Environment settings của môi trường riêng: tìm
+DATABASE_URL, thay ô giá trị bằng nguyên URL nhận từ mục bí mật rồi lưu.
+Không thêm `DATABASE_URL=`, dấu nháy hoặc ngoặc; giữ tham số TLS. An mở
+runtime mới sau khi lưu, không chỉ thử lại trong runtime còn cấu hình cũ.
+
+Tài nếu dùng cùng role cũng nhận cấu hình qua kênh bảo mật với quyền riêng
+tương ứng để cập nhật backend; không để Tài tiếp tục dùng password cũ.
+Không in URL để xác nhận. Không thêm lại DEMO_LOGIN_PASSWORD đã được An xóa.
+Sau khi người nhận xác nhận đã cập nhật, thu hồi link chia sẻ tạm theo công
+cụ đã chọn; không coi thu hồi link là đã đổi lại password DB.
 
 ## 5. Xác nhận và báo kết quả
 
@@ -104,7 +123,7 @@ tệp hay xóa biến demo. Giữ #116 mở cho các mục QA/media còn thiếu
 Trước khi thao tác, Tú có thể nhắn An (không chứa secret):
 
 ```text
-Mình đã nhận kết quả login demo và việc xóa biến tạm. Mình sẽ đổi password role edutrack_backend_an, không gửi DATABASE_URL mới qua chat hay #116. Bạn chỉ giúp đúng Environment settings và cấp quyền để mình nhập trực tiếp, hoặc chốt kênh chia sẻ bí mật của nhóm nhé. Mình sẽ phối hợp dừng backend, áp dụng bộ password mới và xử lý session cũ. Khi cấu hình được cập nhật, nhờ bạn mở runtime mới, chạy db:check và /health rồi báo kết quả đã che thông tin vào #116.
+Mình đã nhận An dừng backend và sẽ tự cập nhật môi trường riêng. Hiện mình chưa có thông tin nhóm đang dùng kho bí mật nào. @Quân nhờ xác nhận công cụ đang dùng; nếu chưa có, mình đề xuất chia sẻ một mục 1Password giới hạn đúng email An, thời hạn ngắn. An cho mình email nhận/xác minh nhé. @Tài nhờ xác nhận đã dừng backend trước khi mình chạy SQL đổi password. Mình không gửi DATABASE_URL qua chat/#116; sau khi chốt kênh và Tài xác nhận, mình sẽ áp dụng bộ password mới, xử lý session cũ và bàn giao qua mục bí mật để An tự cập nhật.
 ```
 
 Các thao tác Neon/Environment settings cần chủ tài khoản thực hiện. Codex chưa

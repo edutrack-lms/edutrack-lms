@@ -6,8 +6,9 @@ thao tác từng bước ở [bản hoàn tất](SPRINT5_TU_FINISH_STEPS.md).
 
 **Đã nhận và review gói ZIP của An.** Không đăng lại comment cũ ở mục 1–2 hoặc
 yêu cầu An gửi lại ZIP ở mục 7–8. Mục 9–10 ghi phản hồi gói ZIP ngày 22/10;
-Mục 11 là tin chờ demo trước đó; **mục 12** là yêu cầu mới sau khi An báo login
-đã hoàn tất: đổi password DB và bàn giao qua kênh bí mật, không gửi URL qua chat.
+Mục 11 là tin chờ demo trước đó; mục 12 là yêu cầu rotation trước khi chốt
+ai cập nhật cấu hình. **Mục 13** là tin mới nhất: An đã dừng, An tự cập nhật
+môi trường riêng, chờ Tài dừng và chốt công cụ chia sẻ bí mật.
 Nguồn và giới hạn ở [bản review An](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md).
 
 **Nếu An báo URL vừa gửi có password giống URL cũ:** dùng
@@ -230,6 +231,9 @@ An đã kết nối/health và kiểm tra quyền DB thành công trên runtime 
 
 ## 12. An đã login demo; chờ rotation và cập nhật Environment settings
 
+Mục này giữ tin trước; An đã xác nhận sẽ tự cập nhật môi trường Chỉ mình tôi.
+Không gửi lại yêu cầu cấp quyền chỉnh môi trường. Dùng mục 13.
+
 Nguồn: Tú chuyển tiếp tin An báo đã cập nhật kết quả login vào #116 và xóa
 DEMO_LOGIN_PASSWORD tạm. An yêu cầu đổi password role DB vì URL cũ xuất hiện
 trong chat; không gửi URL mới qua bất kỳ chat nào. Chưa có xác nhận thực thi
@@ -240,4 +244,14 @@ Nhắn An ngay để chốt nơi nhập secret, không ghi đã đổi khi chưa
 
 ```text
 Mình đã nhận kết quả login demo và việc xóa biến tạm. Mình sẽ đổi password role edutrack_backend_an, không gửi DATABASE_URL mới qua chat hay #116. Bạn chỉ giúp đúng Environment settings và cấp quyền để mình nhập trực tiếp, hoặc chốt kênh chia sẻ bí mật của nhóm nhé. Mình sẽ phối hợp dừng backend, áp dụng bộ password mới và xử lý session cũ. Khi cấu hình được cập nhật, nhờ bạn mở runtime mới, chạy db:check và /health rồi báo kết quả đã che thông tin vào #116.
+```
+
+## 13. An đã dừng; chờ Tài và thống nhất kho bí mật
+
+Chưa biết nhóm đang dùng công cụ nào; không báo đã dùng/cấu hình một công cụ
+khi chưa có xác nhận. 1Password giới hạn email là phương án đề xuất, không
+phải trạng thái hiện có. Không cần cấp quyền Environment settings cho Tú.
+
+```text
+Mình đã nhận An dừng backend và sẽ tự cập nhật môi trường riêng. Hiện mình chưa có thông tin nhóm đang dùng kho bí mật nào. @Quân nhờ xác nhận công cụ đang dùng; nếu chưa có, mình đề xuất chia sẻ một mục 1Password giới hạn đúng email An, thời hạn ngắn. An cho mình email nhận/xác minh nhé. @Tài nhờ xác nhận đã dừng backend trước khi mình chạy SQL đổi password. Mình không gửi DATABASE_URL qua chat/#116; sau khi chốt kênh và Tài xác nhận, mình sẽ áp dụng bộ password mới, xử lý session cũ và bàn giao qua mục bí mật để An tự cập nhật.
 ```
