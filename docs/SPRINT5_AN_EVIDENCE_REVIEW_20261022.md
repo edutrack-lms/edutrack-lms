@@ -5,6 +5,12 @@ checksum và nội dung. Gói nhất quán với phạm vi báo cáo của An; c
 chặn về tính toàn vẹn artifact hoặc mâu thuẫn ở các kết quả được kiểm tra.
 Đây là review bằng chứng đã cung cấp, không phải lượt chạy browser/API/Neon mới.
 
+**Cập nhật nhận ngày 23/10:** An đã báo runtime mới có DATABASE_URL tự động,
+db:check/health thành công và quyền schema/13 bảng phù hợp; login mới chờ bàn
+giao credential demo. Xem [bản tiếp nhận bổ sung](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md#bổ-sung-nhận-ngày-23102026--cloud-runtime-mới).
+Đó là comment mới được tiếp nhận, chưa nằm trong ZIP ngày 22/10 được review
+bên dưới; không sửa kết quả lịch sử hoặc gán SHA của gói cũ cho runtime mới.
+
 ## 1. Nguồn được ghim và tính toàn vẹn
 
 | Mục | Kết quả |

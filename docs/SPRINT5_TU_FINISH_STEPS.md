@@ -1,6 +1,6 @@
 # Tú — Các bước hoàn tất sau cập nhật chat/mail
 
-Trạng thái cập nhật **22/10/2026, giờ Việt Nam**, theo Git remote và thông tin
+Trạng thái cập nhật **23/10/2026, giờ Việt Nam**, theo Git remote và thông tin
 Tú đã cung cấp. Nội dung sao chép để gửi nằm ở
 [mẫu tin nhắn/comment](SPRINT5_TU_MESSAGES_20261022.md).
 
@@ -9,8 +9,18 @@ baseline trước/sau và IDs fixture mới. Xem
 [bản tiếp nhận An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Đã lấy gói tại
 3043276, kiểm 41/41 checksum, đọc 18 JSON và xem 23 PNG; xem
 [review đầy đủ](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md). Còn xác nhận video dùng
-chung, cấp biến trong runtime mới, quyền đầy đủ và phần QA của Tài. Không lặp lại các
+chung, evidence runtime/quyền đầy đủ và phần QA của Tài. Không lặp lại các
 bước đã thành công chỉ vì tài liệu có hướng dẫn từ đầu.
+
+**Báo cáo mới của An nhận ngày 23/10:** `DATABASE_URL` đã được cấp tự động
+trong runtime mới, `db:check` thành công, health HTTP 200; schema public
+USAGE=true/CREATE=false và bốn quyền DML trên 13/13 bảng theo truy vấn chỉ đọc.
+Login trên runtime mới **chưa chạy vì thiếu credential demo**. Việc Tú làm
+tiếp là bàn giao riêng email/password ứng dụng của student/instructor, rồi
+nhận kết quả login và evidence/SHA mới của An. Nếu không giữ credentials demo,
+nhờ người giữ bản bàn giao gửi lại; không dùng password DB thay thế. Chi tiết ở
+[bổ sung runtime mới](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md#bổ-sung-nhận-ngày-23102026--cloud-runtime-mới).
+Không yêu cầu đổi password DB hoặc tăng quyền chỉ vì chưa có tài khoản demo.
 
 **Nếu An báo URL mới giống password cũ:** dùng
 [kiểm tra dán nhầm URL](SPRINT5_NEON_URL_COPY_CHECK.md) trước khi gửi lại hoặc
@@ -261,7 +271,9 @@ credentials; không chạy seed mới để tạo lại bằng chứng lịch s�
 An đã báo cáo chạy UI/Player/Quiz/Dashboard trên Neon bằng role runtime và
 baseline khớp trước/sau. Các IDs mới được tiếp nhận trong
 [bản ghi An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Gói evidence đã review;
-ID student chép từ ảnh đã sửa theo JSON gốc. Còn xác nhận video dùng chung,
-cấp biến trong runtime mới, ma trận quyền đầy đủ và báo cáo/QA của Tài.
+ID student chép từ ảnh đã sửa theo JSON gốc. Báo cáo mới của An đã xác nhận
+cấp biến/kết nối/health và schema/grants 13 bảng trên runtime mới; login mới
+chờ credential demo, SHA/evidence và admin flags/ownership vẫn cần bổ sung.
+Còn xác nhận video dùng chung và báo cáo/QA của Tài.
 Thu riêng kết quả từng người; không coi local/CI của Codex là kết quả
 của hai máy. Giữ #116 mở cho các phần còn thiếu.

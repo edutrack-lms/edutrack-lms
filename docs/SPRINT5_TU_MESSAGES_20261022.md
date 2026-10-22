@@ -1,12 +1,13 @@
 # Tú — Nội dung sao chép cho GitHub và nhóm
 
-Cập nhật 22/10/2026, giờ Việt Nam. Các đoạn dưới ghi theo kết quả đã có, không
+Cập nhật 23/10/2026, giờ Việt Nam. Các đoạn dưới ghi theo kết quả đã có, không
 khẳng định SQL Neon, gửi URL mới hoặc nghiệm thu live đã hoàn tất. Hướng dẫn
 thao tác từng bước ở [bản hoàn tất](SPRINT5_TU_FINISH_STEPS.md).
 
 **Đã nhận và review gói ZIP của An.** Không đăng lại comment cũ ở mục 1–2 hoặc
-yêu cầu An gửi lại ZIP ở mục 7–8. Dùng **mục 9–10** để phản hồi kết quả mới;
-nguồn và giới hạn ở [bản review An](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md).
+yêu cầu An gửi lại ZIP ở mục 7–8. Mục 9–10 ghi phản hồi gói ZIP ngày 22/10;
+**mục 11** dành cho comment mới về cloud runtime và thiếu credential demo.
+Nguồn và giới hạn ở [bản review An](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md).
 
 **Nếu An báo URL vừa gửi có password giống URL cũ:** dùng
 [hướng dẫn so sánh tại máy Tú](SPRINT5_NEON_URL_COPY_CHECK.md). Chưa xác nhận
@@ -202,4 +203,24 @@ Còn chờ: URL video dùng chung và phạm vi CDN 90%/retry; cấp DATABASE_UR
 @An Mình đã lấy được gói evidence và kiểm xong: ZIP đúng SHA, 41/41 tệp khớp manifest, đã đọc 18 JSON và xem 23 ảnh. Baseline analytics/progress trước-sau khớp #124. Mình đã ghi đủ IDs và sửa ID student chép từ ảnh trước theo JSON gốc; bạn không cần gửi lại ZIP nhé.
 
 @Tài @Quân Phần review evidence của Tú đã có trong PR #129. Nhờ tiếp tục chốt URL video dùng chung, thử cấp DATABASE_URL ở runtime mới và phần QA còn thiếu. Giữ #116 mở; kết quả này chưa phải toàn bộ Sprint 5/CI đạt.
+```
+
+## 11. Sau báo cáo runtime mới — nhận ngày 23/10/2026
+
+An đã đăng kết quả trên #116; không cần Tú đăng lặp lại nguyên báo cáo. Tú
+bàn giao riêng credential đăng nhập ứng dụng student/instructor đang dùng của
+nhóm. Không nhầm với file03 DATABASE_URL. Chưa có password demo trong hồ sơ
+reviewer; không tự tạo, reset tài khoản hay đưa credentials vào đoạn công khai.
+Nếu không giữ bản bàn giao, nhờ Quân/người giữ thông tin gửi lại qua kênh riêng.
+
+Nhắn An trước khi bàn giao, không khẳng định đã gửi khi chưa gửi:
+
+```text
+Mình đã nhận kết quả runtime mới: cấp DATABASE_URL tự động, db:check/health và quyền schema/13 bảng. Mình đang kiểm tra lại thông tin đăng nhập demo student/instructor để bàn giao riêng. Sau khi nhận, nhờ bạn thử login hai vai trò trên runtime mới và cập nhật #116 kèm SHA thực tế, thời gian và kết quả đã che password/token. Nhờ kèm log/JSON quyền của lượt mới nếu chưa đính kèm. Giữ #116 mở cho phần login và các mục QA còn lại nhé.
+```
+
+Nếu cần nhờ Quân gửi lại thông tin demo, nhắn riêng:
+
+```text
+An đã kết nối/health và kiểm tra quyền DB thành công trên runtime mới, nhưng chưa có email/password demo để thử login student/instructor. Mình chưa có lại bản thông tin đăng nhập này. Nhờ Quân hoặc người giữ bản bàn giao gửi lại qua kênh riêng để mình bàn giao cho An/Tài; không đăng password vào nhóm hoặc issue.
 ```

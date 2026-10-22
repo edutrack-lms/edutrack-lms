@@ -12,6 +12,37 @@ trên [#116](https://github.com/edutrack-lms/edutrack-lms/issues/116), tiêu đ�
 [bản ghi kiểm tra](evidence/sprint5-tu-an-review-20261022/verification.json).
 Các trạng thái dưới đã cập nhật theo JSON gốc; không còn chờ An gửi lại ZIP.
 
+## Bổ sung nhận ngày 23/10/2026 — cloud runtime mới
+
+Nguồn: ảnh email thông báo comment mới của `Vanan1507` trên #116 do Tú cung
+cấp, hiển thị giờ gửi 00:00. Đây là báo cáo bổ sung của An; chưa có SHA code,
+JSON/log của lượt runtime này để reviewer kiểm tra độc lập. Không dùng SHA
+hoặc kết quả login của lượt 22/10 thay cho lượt runtime mới.
+
+| Phạm vi | Theo comment mới của An | Trạng thái hồ sơ |
+| --- | --- | --- |
+| Cấp cấu hình | `DATABASE_URL` được cấp tự động trong cloud runtime mới | An đã báo thành công; chờ evidence/SHA của lượt mới |
+| Kết nối/health | `db:check` thành công, `/health` HTTP 200 | An đã báo thành công; không cần yêu cầu lặp lại chỉ vì thiếu login demo |
+| Schema public | `USAGE=true`, `CREATE=false` | Truy vấn chỉ đọc theo An |
+| 13 bảng ứng dụng | `SELECT/INSERT/UPDATE/DELETE=true` trên 13/13 bảng | Kiểm tra quyền bằng truy vấn chỉ đọc; không phải thử ghi dữ liệu trên 13 bảng |
+| Login student/instructor | Chưa chạy vì runtime mới chưa được bàn giao credential demo an toàn | NOT RUN / chờ bàn giao tài khoản đăng nhập ứng dụng |
+
+Tú gửi riêng **email và mật khẩu đăng nhập EduTrack** của student/instructor
+đã được nhóm bàn giao; không lưu credentials vào repo/issue. File
+`03-DATABASE_URL-PRIVATE.txt` là cấu hình DB, không cung cấp mật khẩu đăng nhập
+ứng dụng. Nếu Tú không còn thông tin demo, nhờ Quân/người giữ bản bàn giao gửi
+lại qua kênh riêng; không đoán password, seed lại hoặc reset các tài khoản demo.
+
+Sau khi nhận credentials, An thử login hai vai trò trên runtime mới, báo SHA
+thực tế, thời gian/môi trường và kết quả đã che password/token; lỗi API kèm
+HTTP status/requestId. Nhờ kèm evidence quyền/kết nối của chính lượt mới nếu
+chưa đính kèm. Các admin flags/ownership chưa được mô tả trong comment này.
+Không suy báo cáo kết nối thành xác nhận thu hồi password cũ hoặc đóng session.
+Giữ #116 mở cho login mới, evidence còn thiếu, media dùng chung và QA của Tài.
+
+Các mục đánh số bên dưới giữ phạm vi báo cáo/gói evidence ngày 22/10; phần
+chờ cấp biến và grants trong các mục đó đã có tiến triển theo bảng mới ở trên.
+
 ## 1. Kết nối và mốc code được báo cáo
 
 | Mục | Theo báo cáo của An |
