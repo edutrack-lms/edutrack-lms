@@ -8,6 +8,11 @@ thao tác từng bước ở [bản hoàn tất](SPRINT5_TU_FINISH_STEPS.md).
 yêu cầu An gửi lại ZIP ở mục 7–8. Dùng **mục 9–10** để phản hồi kết quả mới;
 nguồn và giới hạn ở [bản review An](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md).
 
+**Nếu An báo URL vừa gửi có password giống URL cũ:** dùng
+[hướng dẫn so sánh tại máy Tú](SPRINT5_NEON_URL_COPY_CHECK.md). Chưa xác nhận
+server đã đổi password chỉ qua việc tạo tệp hoặc cập nhật PR; câu trả lời tạm
+cho An nằm ở mục 4 của hướng dẫn đó. Không dán URL thật vào tài liệu này.
+
 ## 1. Comment cho issue #36
 
 Mở https://github.com/edutrack-lms/edutrack-lms/issues/36, dán đoạn sau vào ô

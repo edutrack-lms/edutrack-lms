@@ -12,6 +12,11 @@ baseline trước/sau và IDs fixture mới. Xem
 chung, cấp biến trong runtime mới, quyền đầy đủ và phần QA của Tài. Không lặp lại các
 bước đã thành công chỉ vì tài liệu có hướng dẫn từ đầu.
 
+**Nếu An báo URL mới giống password cũ:** dùng
+[kiểm tra dán nhầm URL](SPRINT5_NEON_URL_COPY_CHECK.md) trước khi gửi lại hoặc
+chạy lại SQL. Công cụ so sánh chỉ chạy tại máy Tú, nhận URL bằng nhập ẩn và
+in boolean; không xác nhận password server đã đổi.
+
 ## Việc Tú đã làm, không cần làm lại
 
 - Tú xác nhận đã **approve PR #128**.

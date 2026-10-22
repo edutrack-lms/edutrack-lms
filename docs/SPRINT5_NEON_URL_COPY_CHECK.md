@@ -1,0 +1,82 @@
+# Tú — Kiểm tra có gửi nhầm URL cũ không
+
+An báo password trong URL vừa nhận trông giống URL cũ. Chưa có căn cứ kết luận
+đã đổi password hoặc đã dán nhầm chỉ qua ảnh/chat. So sánh trên máy Tú; không
+gửi URL/password/file private lên nhóm, issue hoặc Codex.
+
+## 1. Chạy công cụ so sánh tại máy Tú
+
+Tải [Test-NeonRuntimeHandoff.ps1](../scripts/windows/Test-NeonRuntimeHandoff.ps1),
+lưu đúng tên vào `D:\Projects\tools`. Script chỉ đọc tệp và so sánh trong bộ nhớ;
+không kết nối Neon, chạy SQL, tạo/đổi password, ghi file hoặc đổi clipboard.
+
+PowerShell: thay RotationFolder bằng **đúng bộ SQL/URL đang kiểm tra** nếu đã tạo
+bộ mới hơn. Không tự chọn thư mục mới nhất hoặc trộn tệp từ nhiều bộ.
+
+```powershell
+$checkScript = 'D:\Projects\tools\Test-NeonRuntimeHandoff.ps1'
+Unblock-File -LiteralPath $checkScript
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $checkScript -RotationFolder 'D:\Private\EduTrack-Neon\rotation-20261021-234307-d0f799e0'
+```
+
+Hai lần nhập **ẩn** (dán rồi Enter, không thấy ký tự là bình thường):
+
+1. URL vừa gửi cho An: lấy đúng nội dung từ tin nhắn riêng vừa gửi.
+2. URL runtime cũ: lấy URL An đã có **trước lần đổi đang kiểm tra**. Không dùng
+   URL owner hoặc dán lại cùng URL vừa gửi nếu đó không phải URL cũ thực tế.
+
+Dán URL đầy đủ có password thật trong ô nhập ẩn, không dùng chuỗi che `***`
+hoặc placeholder; công cụ sẽ từ chối các dạng che phổ biến.
+
+Màn hình chỉ in boolean và dòng `SERVER_PASSWORD_STATE=NOT_CHECKED`, không in
+URL/password/host/hash password. Có thể gửi các dòng kết quả đó để phân tích.
+
+## 2. Hiểu kết quả và xử lý đúng nhánh
+
+| Kết quả | Ý nghĩa và việc làm |
+| --- | --- |
+| `SENT_PASSWORD_MATCHES_OLD=True` | Password vừa gửi giống password cũ đã nhập; chưa hoàn tất bàn giao password khác. Dùng các dòng dưới để xác định lỗi dán hay bộ chuẩn bị cũ. |
+| `FILE03_PASSWORD_MATCHES_OLD=False`, `SENT_URL_MATCHES_FILE03=False`, `SENT_PASSWORD_MATCHES_OLD=True` | Bộ file03 có password khác URL cũ nhưng tin vừa gửi vẫn dùng password cũ. Chỉ gửi lại file03 sau khi xác nhận SQL01 cùng bộ đã chạy thành công trên đúng Neon. |
+| `FILE03_PASSWORD_MATCHES_OLD=True` | Bộ đang kiểm tra vẫn dùng password giống URL cũ An có; không gửi lại bộ này như một password mới. Xác nhận nhập đúng URL cũ, rồi chuẩn bị **bộ mới**, chạy SQL mới và bàn giao theo quy trình rotation. |
+| `SQL01_PASSWORD_MATCHES_FILE03=False` | SQL/URL không khớp hoặc SQL không phải mẫu helper 64 hex. Không gửi/chạy lẫn các tệp; xác định đúng một bộ hoặc chuẩn bị lại bộ mới. |
+| `FILE03_EXPECTED_ROLE_DB=False` hoặc `FILE03_TLS_OK=False` | File03 sai role/DB hoặc thiếu TLS/channel binding theo helper. Kiểm tra nguồn URL/đúng bộ chuẩn bị trước khi bàn giao. |
+| `OLD_URL_EXPECTED_ROLE_DB=False` | URL nhập làm URL cũ không phải role runtime/DB cần so sánh; lấy lại đúng URL cũ của An, không dùng URL owner. |
+| `SENT_PASSWORD_MATCHES_FILE03=True` nhưng `SENT_URL_MATCHES_FILE03=False` | Password đúng nhưng endpoint, role, DB, port hoặc tham số khác. Lấy nguyên URL file03 sau khi xác nhận đúng bộ/server, không tự ghép các đoạn URL. |
+| `LOCAL_HANDOFF_CONSISTENT=True` | Tệp SQL/URL và tin vừa gửi nhất quán, password khác URL cũ đã nhập. Chưa chứng minh SQL đã được thực thi trên Neon. |
+
+Script so sánh password sau URL-decoding; không suy từ phần host/DB giống nhau
+hoặc dấu che password thành password giống nhau. Nếu URL cũ nhập sai thì kết
+luận về việc khác password cũ cũng không đáng tin.
+
+## 3. Xác nhận server và bàn giao
+
+Không chạy lại SQL của một bộ cũ khi đã đổi sang password mới hơn. Nếu chắc chắn
+chưa áp dụng bộ đang kiểm tra, nhờ các backend dùng role này tạm dừng, chạy SQL01
+trên đúng project/production/DB bằng owner, chờ thành công, rồi chạy file02 riêng.
+Theo [hướng dẫn rotation](SPRINT5_TU_FINISH_STEPS.md#2-thực-hiện-trên-neon--phần-cần-tú-thao-tác).
+
+Nếu không xác định được password hiện tại/bộ đã áp dụng hoặc bộ đang có vẫn trùng
+password cũ, thực hiện một lần rotation rõ ràng bằng **bộ mới**: chạy helper
+Prepare-NeonPasswordReset, dùng SQL01 và file03 từ chính thư mục mới đó, dừng
+backend/chạy SQL01 thành công/chạy file02 rồi gửi file03 riêng. Không tái dùng
+thư mục cũ hoặc ghi "đã đổi" khi mới tạo tệp.
+
+An cập nhật URL bằng kênh riêng, mở kết nối/runtime mới và kiểm tra DB/role,
+health/login. Để xác nhận thu hồi password cũ cần kiểm tra xác thực bằng **kết nối
+mới** và log đã che secrets; kết nối cũ còn mở hoặc một lần login thành công
+không chứng minh password cũ đã bị thu hồi.
+
+## 4. Tin nhắn trả lời An ngay lúc đang kiểm tra
+
+```text
+Mình đã nhận thông tin. Mình đang đối chiếu URL vừa gửi với URL cũ và bộ SQL/URL đã chuẩn bị ngay trên máy, đồng thời xác nhận bước đổi password trên Neon. Mình chưa khẳng định đã đổi xong khi chưa xác nhận được. Khi khớp đúng bộ đã áp dụng, mình sẽ bàn giao nguyên URL mới qua kênh riêng; không đăng URL/password lên nhóm hoặc #116.
+```
+
+## 5. Kiểm tra công cụ đã thực hiện
+
+[Kết quả validation](evidence/sprint5-tu-url-copy-check-20261022/validation.json)
+ghi các ca end-to-end bằng URL/tệp giả và nhập ẩn được mô phỏng: phát hiện dán
+URL cũ, bộ chuẩn bị trùng password cũ, SQL/URL không khớp, sai role/DB, endpoint,
+TLS, URL encoding và đầu vào sai. Kiểm tra cả việc không in canary/URL/host ra
+stdout/stderr. Chạy trên PowerShell 7.4/Linux; chưa chạy Windows PowerShell 5.1
+trên máy Tú. Không dùng credentials thật hoặc kết nối Neon trong validation.

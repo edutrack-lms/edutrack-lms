@@ -1,0 +1,176 @@
+{
+  "recordedAt": "2026-10-22T15:42:12.987621+00:00",
+  "script": "scripts/windows/Test-NeonRuntimeHandoff.ps1",
+  "scriptSha256": "2f71ea48839fc72b0c24095d521e1af6a5004a365b02a3d8913a91e1732753b9",
+  "environment": {
+    "powershell": "7.4.13",
+    "os": "Linux",
+    "windowsPowerShell51Executed": false
+  },
+  "scope": "Mocked hidden inputs and synthetic URL/file fixtures; no network or Neon changes; no real credentials used",
+  "cases": [
+    {
+      "name": "correct_new_handoff",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "sent_old_url",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "prepared_url_already_same_as_old",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "sql_url_password_mismatch",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "equivalent_encoding_scheme_host_port_and_query_order",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "different_sent_endpoint",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "wrong_prepared_role",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "wrong_prepared_database",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "old_url_uses_owner_role",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "old_url_uses_other_database",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "weak_tls",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "missing_channel_binding",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "unsupported_sql_password_format",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "masked_password_rejected",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "placeholder_password_rejected",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "query_password_override_rejected",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "duplicate_parameter_rejected",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "wrong_host_rejected",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "missing_private_folder",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "missing_sql_file",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "encoded_special_old_password",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "multiple_password_statements_not_accepted",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    },
+    {
+      "name": "oversized_private_file",
+      "passed": true,
+      "exitCodeMatches": true,
+      "expectedComparisonsMatch": true,
+      "credentialsNotInOutput": true
+    }
+  ],
+  "passed": 23,
+  "failed": 0
+}
