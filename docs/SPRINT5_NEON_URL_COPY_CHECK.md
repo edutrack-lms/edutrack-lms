@@ -28,8 +28,35 @@ Hai lần nhập **ẩn** (dán rồi Enter, không thấy ký tự là bình th
 Dán URL đầy đủ có password thật trong ô nhập ẩn, không dùng chuỗi che `***`
 hoặc placeholder; công cụ sẽ từ chối các dạng che phổ biến.
 
-Màn hình chỉ in boolean và dòng `SERVER_PASSWORD_STATE=NOT_CHECKED`, không in
-URL/password/host/hash password. Có thể gửi các dòng kết quả đó để phân tích.
+Bản 2 hiện `CHECK_VERSION=2`; chấp nhận khoảng trắng/xuống dòng ở hai đầu,
+một cặp dấu nháy bao quanh hoặc dạng `DATABASE_URL=...`. URL có xuống dòng ở
+giữa, lệnh `psql` hoặc placeholder vẫn bị từ chối. Công cụ kiểm tra từng URL
+ngay khi nhập để chỉ đúng ô gặp lỗi.
+
+Màn hình in boolean, phiên bản PowerShell và dòng `SERVER_PASSWORD_STATE=NOT_CHECKED`.
+Nếu lỗi, chỉ in mã bước/lý do/loại lỗi/số dòng script; không in URL/password/host,
+hash password hoặc nội dung exception. Có thể gửi các dòng kết quả đó để phân tích.
+
+### Nếu thấy CHECK_FAILED
+
+Bản đầu chỉ báo lỗi chung nên ảnh CHECK_FAILED chưa xác định được nguyên nhân.
+Lưu đè bằng bản 2 rồi chạy lại, gửi các dòng `CHECK_STAGE`, `CHECK_REASON`,
+`CHECK_ERROR_KIND`, `CHECK_SCRIPT_LINE` (không gửi URL). Các mã thường gặp:
+
+| Mã | Cách xử lý |
+| --- | --- |
+| Stage `FILE03_URL` | Lỗi khi đọc/parse URL trong file03 của bộ đang chọn |
+| Stage `SENT_URL` | Lỗi ở URL vừa gửi cho An vừa nhập ở ô 1 |
+| Stage `OLD_URL` | Lỗi ở URL cũ vừa nhập ở ô 2 |
+| `E_EMPTY_URL` | Ô nhập không có URL; copy lại đúng URL rồi dán/Enter một lần |
+| `E_MULTILINE_URL` | Có xuống dòng ở giữa; lấy nguyên một URL một dòng từ nguồn |
+| `E_COMMAND_NOT_URL` | Đã copy cả lệnh psql; chỉ lấy chuỗi bắt đầu postgres:// hoặc postgresql:// |
+| `E_MASKED_PASSWORD` / `E_URL_PLACEHOLDER` | URL bị che hoặc có placeholder; lấy URL đầy đủ qua kênh riêng |
+| `E_URL_FORMAT` / `E_URL_SCHEME` / `E_URL_HOST` | Dán thừa nội dung, thiếu đoạn hoặc không phải URL Neon chuẩn |
+| `E_URL_CREDENTIALS` | Thiếu username/password trong URL; không tự ghép từ nhiều bộ |
+| `E_URL_QUERY` | Tham số trùng hoặc ghi đè credentials/endpoint; copy nguyên URL chuẩn |
+| `E_FILE_MISSING` / `E_FILE_SIZE` | Kiểm tra đúng thư mục private và đúng tên tệp |
+| `E_RUNTIME` | Lỗi thực thi chưa được phân loại; gửi phiên bản, loại lỗi và số dòng script để kiểm tra |
 
 ## 2. Hiểu kết quả và xử lý đúng nhánh
 
