@@ -6,7 +6,8 @@ thao tác từng bước ở [bản hoàn tất](SPRINT5_TU_FINISH_STEPS.md).
 
 **Đã nhận và review gói ZIP của An.** Không đăng lại comment cũ ở mục 1–2 hoặc
 yêu cầu An gửi lại ZIP ở mục 7–8. Mục 9–10 ghi phản hồi gói ZIP ngày 22/10;
-**mục 11** dành cho comment mới về cloud runtime và thiếu credential demo.
+Mục 11 là tin chờ demo trước đó; **mục 12** là yêu cầu mới sau khi An báo login
+đã hoàn tất: đổi password DB và bàn giao qua kênh bí mật, không gửi URL qua chat.
 Nguồn và giới hạn ở [bản review An](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md).
 
 **Nếu An báo URL vừa gửi có password giống URL cũ:** dùng
@@ -68,16 +69,15 @@ Mình đang xử lý đổi mật khẩu role edutrack_backend_an do mật khẩ
 
 ## 4. Nhắn riêng sau khi SQL đổi password và xử lý phiên cũ thành công
 
-Chỉ dùng đoạn này khi đã thực hiện thật. Thay dòng [DÁN...] bằng nội dung file
-03 từ đúng bộ private vừa chạy SQL. Không dán URL vào tài liệu này, nhóm hoặc
-issue. Tài khoản/mật khẩu demo nhận qua kênh riêng, không dùng password DB.
+Chỉ dùng đoạn này khi đã thực hiện thật. Theo yêu cầu mới của An ngày 23/10,
+không dán URL vào chat (kể cả tin nhắn riêng); nhập trực tiếp Environment
+settings hoặc dùng kênh chia sẻ bí mật đã thống nhất. Mẫu này chỉ báo trạng
+thái, không chứa URL. Tài khoản demo không dùng password DB.
 
 ```text
-Mình đã đổi mật khẩu runtime trên Neon và xử lý các phiên kết nối cũ. Đây là URL mới dùng cho backend:
+Mình đã đổi mật khẩu runtime trên Neon và xử lý các phiên kết nối cũ. Cấu hình mới đã được cập nhật/bàn giao qua kênh bí mật đã thống nhất, không gửi URL qua chat.
 
-[DÁN NỘI DUNG FILE 03 CHỈ TRONG TIN NHẮN RIÊNG NÀY]
-
-Bạn thay DATABASE_URL trong backend/.env, giữ tham số TLS, để DATABASE_TRANSPORT=auto. Nếu terminal đang có DATABASE_URL cũ thì bỏ biến đó rồi khởi động lại backend. Nhờ xác nhận database edutrack_integration, current_user edutrack_backend_an, quyền runtime, /health và login student/instructor. Ghi SHA code thực tế, IDs dữ liệu thử riêng và baseline trước/sau. Không gửi lại URL/password/token lên nhóm hoặc GitHub.
+Bạn cập nhật DATABASE_URL trong đúng môi trường, giữ tham số TLS và DATABASE_TRANSPORT=auto. Nếu terminal có biến DATABASE_URL cũ thì bỏ biến đó rồi mở runtime/backend mới. Nhờ xác nhận database edutrack_integration, current_user edutrack_backend_an, db:check và /health. Ghi SHA/thời gian thực tế; không gửi URL/password/token lên chat hoặc GitHub.
 
 Hướng dẫn checker/evidence: https://github.com/edutrack-lms/edutrack-lms/blob/chore/s5-tu-runtime-followup-20261021/docs/SPRINT5_TU_FINISH_STEPS.md
 ```
@@ -207,6 +207,9 @@ Còn chờ: URL video dùng chung và phạm vi CDN 90%/retry; cấp DATABASE_UR
 
 ## 11. Sau báo cáo runtime mới — nhận ngày 23/10/2026
 
+**Đã có tin tiếp theo báo login hoàn tất; mục này giữ lịch sử, không gửi lại
+yêu cầu credential demo. Dùng mục 12 cho yêu cầu hiện tại.**
+
 An đã đăng kết quả trên #116; không cần Tú đăng lặp lại nguyên báo cáo. Tú
 bàn giao riêng credential đăng nhập ứng dụng student/instructor đang dùng của
 nhóm. Không nhầm với file03 DATABASE_URL. Chưa có password demo trong hồ sơ
@@ -223,4 +226,18 @@ Nếu cần nhờ Quân gửi lại thông tin demo, nhắn riêng:
 
 ```text
 An đã kết nối/health và kiểm tra quyền DB thành công trên runtime mới, nhưng chưa có email/password demo để thử login student/instructor. Mình chưa có lại bản thông tin đăng nhập này. Nhờ Quân hoặc người giữ bản bàn giao gửi lại qua kênh riêng để mình bàn giao cho An/Tài; không đăng password vào nhóm hoặc issue.
+```
+
+## 12. An đã login demo; chờ rotation và cập nhật Environment settings
+
+Nguồn: Tú chuyển tiếp tin An báo đã cập nhật kết quả login vào #116 và xóa
+DEMO_LOGIN_PASSWORD tạm. An yêu cầu đổi password role DB vì URL cũ xuất hiện
+trong chat; không gửi URL mới qua bất kỳ chat nào. Chưa có xác nhận thực thi
+rotation mới hoặc quyền chỉnh môi trường An từ phiên này. Xem
+[quy trình từng bước](SPRINT5_NEON_SECURE_ROTATION_20261023.md).
+
+Nhắn An ngay để chốt nơi nhập secret, không ghi đã đổi khi chưa thao tác:
+
+```text
+Mình đã nhận kết quả login demo và việc xóa biến tạm. Mình sẽ đổi password role edutrack_backend_an, không gửi DATABASE_URL mới qua chat hay #116. Bạn chỉ giúp đúng Environment settings và cấp quyền để mình nhập trực tiếp, hoặc chốt kênh chia sẻ bí mật của nhóm nhé. Mình sẽ phối hợp dừng backend, áp dụng bộ password mới và xử lý session cũ. Khi cấu hình được cập nhật, nhờ bạn mở runtime mới, chạy db:check và /health rồi báo kết quả đã che thông tin vào #116.
 ```

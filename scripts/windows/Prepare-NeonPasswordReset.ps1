@@ -151,9 +151,9 @@ PREPARED ONLY: this helper has NOT changed any password on Neon.
 2. In Neon SQL Editor, select the correct project, production branch and edutrack_integration database, using owner.
 3. Open 01-reset-password-PRIVATE.sql locally and execute its contents in that SQL Editor.
 4. After it succeeds, execute 02-end-old-runtime-sessions.sql separately. If permission is denied, ask the Neon project admin to terminate these runtime sessions.
-5. Only then send the contents of 03-DATABASE_URL-PRIVATE.txt separately to An and Tai via private messages. Do not send these files to the group, Git or screenshots.
-6. Everyone replaces DATABASE_URL in their private backend/.env, removes any obsolete shell override, then restarts their backend.
-7. Verify database, role, privileges, /health and login through that backend configuration. Record results without the URL/password.
+5. Only then copy 03-DATABASE_URL-PRIVATE.txt directly into DATABASE_URL in the correct Environment settings, or use the team's agreed secure secret-sharing tool. Do not send the URL in any chat, issue, Git or screenshot.
+6. An/Tai update DATABASE_URL in their own runtime/backend configuration through that secure channel, remove obsolete shell overrides, then start a fresh runtime/backend.
+7. Verify database, role, db:check and /health through the updated backend configuration in a fresh runtime. Follow the team's plan for application acceptance; record results without the URL/password.
 8. Remove exposed messages where possible; an already disclosed password still requires this reset.
 Do not execute these SQL files against another branch/database or repeat them with an older prepared password.
 '@

@@ -15,12 +15,16 @@ bước đã thành công chỉ vì tài liệu có hướng dẫn từ đầu.
 **Báo cáo mới của An nhận ngày 23/10:** `DATABASE_URL` đã được cấp tự động
 trong runtime mới, `db:check` thành công, health HTTP 200; schema public
 USAGE=true/CREATE=false và bốn quyền DML trên 13/13 bảng theo truy vấn chỉ đọc.
-Login trên runtime mới **chưa chạy vì thiếu credential demo**. Việc Tú làm
-tiếp là bàn giao riêng email/password ứng dụng của student/instructor, rồi
-nhận kết quả login và evidence/SHA mới của An. Nếu không giữ credentials demo,
-nhờ người giữ bản bàn giao gửi lại; không dùng password DB thay thế. Chi tiết ở
+**Tin tiếp theo:** An báo đã hoàn tất login demo, cập nhật #116 và xóa biến
+tạm DEMO_LOGIN_PASSWORD. Không còn chờ bàn giao demo theo tin trước. Chi tiết ở
 [bổ sung runtime mới](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md#bổ-sung-nhận-ngày-23102026--cloud-runtime-mới).
-Không yêu cầu đổi password DB hoặc tăng quyền chỉ vì chưa có tài khoản demo.
+
+**Việc tiếp theo:** An yêu cầu rotation role `edutrack_backend_an` do URL cũ
+xuất hiện trong chat, cập nhật DATABASE_URL qua Environment settings/kênh
+chia sẻ bí mật, rồi mở runtime mới kiểm tra db:check/health. **Không gửi URL
+mới qua chat, kể cả tin nhắn riêng.** Dùng [quy trình hiện tại](SPRINT5_NEON_SECURE_ROTATION_20261023.md)
+thay chỉ dẫn bàn giao qua tin nhắn trong các bản trước. Chưa có xác nhận áp
+dụng password/cập nhật secret/kiểm tra sau rotation này; không ghi đã xong.
 
 **Nếu An báo URL mới giống password cũ:** dùng
 [kiểm tra dán nhầm URL](SPRINT5_NEON_URL_COPY_CHECK.md) trước khi gửi lại hoặc
@@ -56,6 +60,11 @@ Enter bỏ qua URL cũ nếu không còn; phần so sánh với URL cũ ghi `NOT
   được thay đổi bởi Codex**; đây là việc cần làm trước khi tiếp tục nghiệm thu.
 
 ## 1. Dùng bộ tệp private đã tạo trên máy Tú
+
+Với yêu cầu rotation mới sau khi login đã hoàn tất, tạo đúng **một bộ mới**
+theo [quy trình 23/10](SPRINT5_NEON_SECURE_ROTATION_20261023.md), rồi dùng các
+tệp cùng thư mục đó. Phần bên dưới là hướng dẫn chung khi tiếp tục chính bộ
+đã chọn; không dùng lại bộ cũ đã xuất hiện trong chat/ảnh.
 
 Nhắn An/Tài dừng backend trong lúc đổi password và đóng session cũ. Chỉ đổi
 password role `edutrack_backend_an`, giữ owner cho quản trị/migration.
@@ -149,8 +158,11 @@ session cleanup chỉ kết thúc runtime. Đây chưa phải thực thi trên N
 
 ## 3. Gửi lại riêng và lấy xác nhận từ cả An và Tài
 
-Chỉ sau bước 2 thành công, gửi **nội dung file 03** riêng từng người. Tài đang
-tìm URL, nên gửi lại trực tiếp ở tin nhắn riêng, không chỉ trỏ về tin nhắn cũ.
+**Cập nhật 23/10: bàn giao qua Environment settings hoặc kênh chia sẻ bí mật,
+không gửi URL qua chat riêng.** Chỉ sau bước 2 thành công, dùng file03 cùng
+bộ để nhập trực tiếp secret của đúng môi trường An (nếu đã có quyền), hoặc
+đưa vào kho bí mật nhóm đã thống nhất cho An/Tài cập nhật. Nếu chưa có quyền
+hoặc chưa rõ kênh, thống nhất với An trước khi áp dụng password mới.
 URL đã có host thật và password mới; không thêm [] hay <> bao quanh.
 
 Mở file bằng PowerShell đang dùng ở mục 2:
@@ -159,14 +171,15 @@ Mở file bằng PowerShell đang dùng ở mục 2:
 notepad.exe (Join-Path $rotationFolder '03-DATABASE_URL-PRIVATE.txt')
 ```
 
-Copy nội dung riêng cho từng người, không gửi file hoặc URL lên nhóm/GitHub.
+Copy nội dung vào ô giá trị DATABASE_URL trong Environment settings hoặc
+kho bí mật đã thống nhất; không đưa file/URL vào bất kỳ chat nào hoặc GitHub.
 Hai người dùng mật khẩu demo đã bàn giao riêng; không dùng password DB làm
 password đăng nhập student/instructor.
 
 Gửi cùng hướng dẫn:
 
 ```text
-Mật khẩu runtime vừa được đổi. Đây là URL mới dành cho backend, giữ toàn bộ tham số TLS. Bạn thay DATABASE_URL trong backend/.env, bỏ biến DATABASE_URL cũ của terminal nếu có rồi khởi động lại backend. Nhờ xác nhận nhận đủ và gửi kết quả database/role, quyền, /health và login; không gửi lại URL/password vào nhóm hoặc issue.
+Mật khẩu runtime vừa được đổi. Cấu hình mới được bàn giao qua kênh bí mật đã thống nhất, không gửi URL qua chat. Bạn cập nhật DATABASE_URL trong đúng môi trường chạy, bỏ biến shell cũ nếu có rồi mở runtime/backend mới. Nhờ kiểm tra database/role, db:check và /health; chỉ báo kết quả đã che thông tin vào #116.
 ```
 
 Trên từng terminal chuẩn bị chạy backend, có thể bỏ biến shell cũ bằng:
@@ -272,8 +285,10 @@ An đã báo cáo chạy UI/Player/Quiz/Dashboard trên Neon bằng role runtime
 baseline khớp trước/sau. Các IDs mới được tiếp nhận trong
 [bản ghi An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Gói evidence đã review;
 ID student chép từ ảnh đã sửa theo JSON gốc. Báo cáo mới của An đã xác nhận
-cấp biến/kết nối/health và schema/grants 13 bảng trên runtime mới; login mới
-chờ credential demo, SHA/evidence và admin flags/ownership vẫn cần bổ sung.
+cấp biến/kết nối/health và schema/grants 13 bảng trên runtime mới; tin tiếp
+theo báo đã hoàn tất login demo và xóa biến tạm. SHA/evidence và admin
+flags/ownership vẫn cần bổ sung; rotation và kiểm tra kết nối sau rotation
+theo yêu cầu mới còn chờ thao tác/xác nhận thực tế.
 Còn xác nhận video dùng chung và báo cáo/QA của Tài.
 Thu riêng kết quả từng người; không coi local/CI của Codex là kết quả
 của hai máy. Giữ #116 mở cho các phần còn thiếu.

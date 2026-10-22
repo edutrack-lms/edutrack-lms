@@ -1,5 +1,10 @@
 # Tú — Kiểm tra có gửi nhầm URL cũ không
 
+**Cập nhật yêu cầu bàn giao ngày 23/10:** không gửi URL mới qua bất kỳ chat
+nào, kể cả tin nhắn riêng. Dùng [Environment settings/kênh chia sẻ bí mật](SPRINT5_NEON_SECURE_ROTATION_20261023.md).
+Hướng dẫn so sánh cục bộ bên dưới vẫn dùng được; không coi kết quả so sánh
+là đã áp dụng password hoặc đã bàn giao secret.
+
 An báo password trong URL vừa nhận trông giống URL cũ. Chưa có căn cứ kết luận
 đã đổi password hoặc đã dán nhầm chỉ qua ảnh/chat. So sánh trên máy Tú; không
 gửi URL/password/file private lên nhóm, issue hoặc Codex.

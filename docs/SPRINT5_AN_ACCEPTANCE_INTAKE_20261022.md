@@ -14,6 +14,15 @@ Các trạng thái dưới đã cập nhật theo JSON gốc; không còn chờ 
 
 ## Bổ sung nhận ngày 23/10/2026 — cloud runtime mới
 
+**Tin tiếp theo An được Tú chuyển tiếp:** đã hoàn tất đăng nhập demo, cập
+nhật kết quả vào #116 và xóa biến tạm DEMO_LOGIN_PASSWORD. Chưa đọc được
+comment/log mới qua API; trạng thái là An báo hoàn tất. Không tiếp tục yêu
+cầu bàn giao lại credential demo theo bảng lịch sử dưới đây. Việc tiếp theo
+là rotation password DB do URL cũ xuất hiện trong chat, cập nhật DATABASE_URL
+qua Environment settings/kênh chia sẻ bí mật và An kiểm tra db:check/health
+trên runtime mới. Không gửi URL mới qua chat, kể cả tin nhắn riêng. Xem
+[quy trình hiện tại](SPRINT5_NEON_SECURE_ROTATION_20261023.md).
+
 Nguồn: ảnh email thông báo comment mới của `Vanan1507` trên #116 do Tú cung
 cấp, hiển thị giờ gửi 00:00. Đây là báo cáo bổ sung của An; chưa có SHA code,
 JSON/log của lượt runtime này để reviewer kiểm tra độc lập. Không dùng SHA
