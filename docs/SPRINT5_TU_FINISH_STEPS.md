@@ -15,7 +15,8 @@ bước đã thành công chỉ vì tài liệu có hướng dẫn từ đầu.
 **Nếu An báo URL mới giống password cũ:** dùng
 [kiểm tra dán nhầm URL](SPRINT5_NEON_URL_COPY_CHECK.md) trước khi gửi lại hoặc
 chạy lại SQL. Công cụ so sánh chỉ chạy tại máy Tú, nhận URL bằng nhập ẩn và
-in boolean; không xác nhận password server đã đổi.
+in kết quả so sánh; không xác nhận password server đã đổi. Bản 3 cho phép nhấn
+Enter bỏ qua URL cũ nếu không còn; phần so sánh với URL cũ ghi `NOT_CHECKED`.
 
 ## Việc Tú đã làm, không cần làm lại
 

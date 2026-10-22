@@ -91,38 +91,52 @@ function Get-LocalHandoffComparison {
         $prepared = Get-NeonUrlParts -Text $PreparedUrl
         $script:CheckStage = 'SENT_URL'
         $sent = Get-NeonUrlParts -Text $SentUrl
-        $script:CheckStage = 'OLD_URL'
-        $old = Get-NeonUrlParts -Text $OldUrl
+        $hasOld = -not [string]::IsNullOrWhiteSpace($OldUrl)
+        if ($hasOld) {
+            $script:CheckStage = 'OLD_URL'
+            $old = Get-NeonUrlParts -Text $OldUrl
+        }
         $script:CheckStage = 'COMPARE'
         $matches = [regex]::Matches($SqlText, "(?im)^\s*ALTER\s+ROLE\s+edutrack_backend_an\s+PASSWORD\s+'([a-f0-9]{64})'\s*;\s*$")
         $expected = $prepared.Role -ceq 'edutrack_backend_an' -and $prepared.Database -ceq 'edutrack_integration'
-        $oldExpected = $old.Role -ceq 'edutrack_backend_an' -and $old.Database -ceq 'edutrack_integration'
         $tls = $prepared.Parameters.ContainsKey('sslmode') -and
             $prepared.Parameters['sslmode'] -in @('require', 'verify-ca', 'verify-full') -and
             $prepared.Parameters.ContainsKey('channel_binding') -and $prepared.Parameters['channel_binding'] -ceq 'require'
         $sqlMatch = $matches.Count -eq 1 -and
             [string]::Equals($matches[0].Groups[1].Value, $prepared.Password, [StringComparison]::Ordinal)
         $sentMatch = Test-SameNeonUrl -Left $sent -Right $prepared
-        $preparedOld = [string]::Equals($prepared.Password, $old.Password, [StringComparison]::Ordinal)
-        return [ordered]@{
+        $localFiles = [bool]($expected -and $tls -and $sqlMatch -and $sentMatch)
+        $comparison = [ordered]@{
+            OLD_URL_PROVIDED = [bool]$hasOld
             FILE03_EXPECTED_ROLE_DB = [bool]$expected
-            OLD_URL_EXPECTED_ROLE_DB = [bool]$oldExpected
             FILE03_TLS_OK = [bool]$tls
             SQL01_PASSWORD_MATCHES_FILE03 = [bool]$sqlMatch
             SENT_URL_MATCHES_FILE03 = [bool]$sentMatch
             SENT_PASSWORD_MATCHES_FILE03 = [string]::Equals($sent.Password, $prepared.Password, [StringComparison]::Ordinal)
-            SENT_PASSWORD_MATCHES_OLD = [string]::Equals($sent.Password, $old.Password, [StringComparison]::Ordinal)
-            FILE03_PASSWORD_MATCHES_OLD = [bool]$preparedOld
-            SENT_URL_MATCHES_OLD = [bool](Test-SameNeonUrl -Left $sent -Right $old)
-            LOCAL_HANDOFF_CONSISTENT = [bool]($expected -and $oldExpected -and $tls -and $sqlMatch -and $sentMatch -and -not $preparedOld)
+            LOCAL_FILES_CONSISTENT = $localFiles
         }
+        if ($hasOld) {
+            $oldExpected = $old.Role -ceq 'edutrack_backend_an' -and $old.Database -ceq 'edutrack_integration'
+            $preparedOld = [string]::Equals($prepared.Password, $old.Password, [StringComparison]::Ordinal)
+            $comparison['OLD_URL_EXPECTED_ROLE_DB'] = [bool]$oldExpected
+            $comparison['SENT_PASSWORD_MATCHES_OLD'] = [string]::Equals($sent.Password, $old.Password, [StringComparison]::Ordinal)
+            $comparison['FILE03_PASSWORD_MATCHES_OLD'] = [bool]$preparedOld
+            $comparison['SENT_URL_MATCHES_OLD'] = [bool](Test-SameNeonUrl -Left $sent -Right $old)
+            $comparison['LOCAL_HANDOFF_CONSISTENT'] = [bool]($localFiles -and $oldExpected -and -not $preparedOld)
+        } else {
+            foreach ($key in @('OLD_URL_EXPECTED_ROLE_DB', 'SENT_PASSWORD_MATCHES_OLD',
+                'FILE03_PASSWORD_MATCHES_OLD', 'SENT_URL_MATCHES_OLD', 'LOCAL_HANDOFF_CONSISTENT')) {
+                $comparison[$key] = 'NOT_CHECKED'
+            }
+        }
+        return $comparison
     } finally {
         $prepared = $sent = $old = $matches = $null
     }
 }
 
 $sqlText = $preparedUrl = $sentUrl = $oldUrl = $result = $null
-Write-Host 'CHECK_VERSION=2'
+Write-Host 'CHECK_VERSION=3'
 Write-Host ('POWERSHELL_VERSION=' + $PSVersionTable.PSVersion.ToString())
 try {
     $script:CheckStage = 'PRIVATE_FILES'
@@ -136,6 +150,7 @@ try {
     $preparedUrl = [IO.File]::ReadAllText($urlPath).Trim()
     Write-Host 'Local comparison only. No network, SQL execution, file writes or clipboard changes.'
     Write-Host 'Paste URLs at hidden prompts. Do not put a URL in the command line.'
+    Write-Host 'If the old URL is unavailable, press Enter at prompt 2. Old-password comparisons will be NOT_CHECKED.'
     $script:CheckStage = 'FILE03_URL'
     $null = Get-NeonUrlParts -Text $preparedUrl
     $script:CheckStage = 'READ_SENT_URL'
@@ -143,9 +158,11 @@ try {
     $script:CheckStage = 'SENT_URL'
     $null = Get-NeonUrlParts -Text $sentUrl
     $script:CheckStage = 'READ_OLD_URL'
-    $oldUrl = Read-HiddenUrl -Prompt '2. OLD runtime URL from BEFORE this rotation (hidden input)'
-    $script:CheckStage = 'OLD_URL'
-    $null = Get-NeonUrlParts -Text $oldUrl
+    $oldUrl = Read-HiddenUrl -Prompt '2. OLD runtime URL BEFORE this rotation; Enter to skip if unavailable (hidden input)'
+    if (-not [string]::IsNullOrWhiteSpace($oldUrl)) {
+        $script:CheckStage = 'OLD_URL'
+        $null = Get-NeonUrlParts -Text $oldUrl
+    }
     $result = Get-LocalHandoffComparison -SqlText $sqlText -PreparedUrl $preparedUrl -SentUrl $sentUrl -OldUrl $oldUrl
     $script:CheckStage = 'REPORT'
     foreach ($key in $result.Keys) { Write-Host ($key + '=' + $result[$key]) }

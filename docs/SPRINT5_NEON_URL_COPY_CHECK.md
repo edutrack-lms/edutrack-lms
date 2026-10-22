@@ -24,23 +24,26 @@ Hai lần nhập **ẩn** (dán rồi Enter, không thấy ký tự là bình th
 1. URL vừa gửi cho An: lấy đúng nội dung từ tin nhắn riêng vừa gửi.
 2. URL runtime cũ: lấy URL An đã có **trước lần đổi đang kiểm tra**. Không dùng
    URL owner hoặc dán lại cùng URL vừa gửi nếu đó không phải URL cũ thực tế.
+   **Nếu không còn hoặc không nhớ URL cũ, để trống và nhấn Enter để bỏ qua.**
+   Không đoán password hoặc lấy URL mới thay cho URL cũ.
 
 Dán URL đầy đủ có password thật trong ô nhập ẩn, không dùng chuỗi che `***`
 hoặc placeholder; công cụ sẽ từ chối các dạng che phổ biến.
 
-Bản 2 hiện `CHECK_VERSION=2`; chấp nhận khoảng trắng/xuống dòng ở hai đầu,
+Bản 3 hiện `CHECK_VERSION=3`; cho phép bỏ qua URL cũ, chấp nhận khoảng trắng/xuống dòng ở hai đầu,
 một cặp dấu nháy bao quanh hoặc dạng `DATABASE_URL=...`. URL có xuống dòng ở
 giữa, lệnh `psql` hoặc placeholder vẫn bị từ chối. Công cụ kiểm tra từng URL
 ngay khi nhập để chỉ đúng ô gặp lỗi.
 
-Màn hình in boolean, phiên bản PowerShell và dòng `SERVER_PASSWORD_STATE=NOT_CHECKED`.
+Màn hình in boolean, các kiểm tra bị bỏ qua là `NOT_CHECKED`, phiên bản PowerShell
+và dòng `SERVER_PASSWORD_STATE=NOT_CHECKED`.
 Nếu lỗi, chỉ in mã bước/lý do/loại lỗi/số dòng script; không in URL/password/host,
 hash password hoặc nội dung exception. Có thể gửi các dòng kết quả đó để phân tích.
 
 ### Nếu thấy CHECK_FAILED
 
 Bản đầu chỉ báo lỗi chung nên ảnh CHECK_FAILED chưa xác định được nguyên nhân.
-Lưu đè bằng bản 2 rồi chạy lại, gửi các dòng `CHECK_STAGE`, `CHECK_REASON`,
+Lưu đè bằng bản 3 rồi chạy lại, gửi các dòng `CHECK_STAGE`, `CHECK_REASON`,
 `CHECK_ERROR_KIND`, `CHECK_SCRIPT_LINE` (không gửi URL). Các mã thường gặp:
 
 | Mã | Cách xử lý |
@@ -48,7 +51,7 @@ Lưu đè bằng bản 2 rồi chạy lại, gửi các dòng `CHECK_STAGE`, `CH
 | Stage `FILE03_URL` | Lỗi khi đọc/parse URL trong file03 của bộ đang chọn |
 | Stage `SENT_URL` | Lỗi ở URL vừa gửi cho An vừa nhập ở ô 1 |
 | Stage `OLD_URL` | Lỗi ở URL cũ vừa nhập ở ô 2 |
-| `E_EMPTY_URL` | Ô nhập không có URL; copy lại đúng URL rồi dán/Enter một lần |
+| `E_EMPTY_URL` | File03 hoặc ô 1 không có URL; copy lại đúng URL rồi dán/Enter một lần. Ô 2 được phép bỏ trống ở bản 3. |
 | `E_MULTILINE_URL` | Có xuống dòng ở giữa; lấy nguyên một URL một dòng từ nguồn |
 | `E_COMMAND_NOT_URL` | Đã copy cả lệnh psql; chỉ lấy chuỗi bắt đầu postgres:// hoặc postgresql:// |
 | `E_MASKED_PASSWORD` / `E_URL_PLACEHOLDER` | URL bị che hoặc có placeholder; lấy URL đầy đủ qua kênh riêng |
@@ -62,6 +65,8 @@ Lưu đè bằng bản 2 rồi chạy lại, gửi các dòng `CHECK_STAGE`, `CH
 
 | Kết quả | Ý nghĩa và việc làm |
 | --- | --- |
+| `OLD_URL_PROVIDED=False` | Đã bỏ qua URL cũ. Các dòng so sánh với URL cũ và `LOCAL_HANDOFF_CONSISTENT` là `NOT_CHECKED`, không được coi là đã đổi hoặc thu hồi password cũ. |
+| `LOCAL_FILES_CONSISTENT=True` | File03 đúng role/DB/TLS, password khớp SQL01 và URL vừa gửi khớp file03. Kiểm tra được cả khi không còn URL cũ; chưa chứng minh SQL đã chạy hoặc password khác trước. |
 | `SENT_PASSWORD_MATCHES_OLD=True` | Password vừa gửi giống password cũ đã nhập; chưa hoàn tất bàn giao password khác. Dùng các dòng dưới để xác định lỗi dán hay bộ chuẩn bị cũ. |
 | `FILE03_PASSWORD_MATCHES_OLD=False`, `SENT_URL_MATCHES_FILE03=False`, `SENT_PASSWORD_MATCHES_OLD=True` | Bộ file03 có password khác URL cũ nhưng tin vừa gửi vẫn dùng password cũ. Chỉ gửi lại file03 sau khi xác nhận SQL01 cùng bộ đã chạy thành công trên đúng Neon. |
 | `FILE03_PASSWORD_MATCHES_OLD=True` | Bộ đang kiểm tra vẫn dùng password giống URL cũ An có; không gửi lại bộ này như một password mới. Xác nhận nhập đúng URL cũ, rồi chuẩn bị **bộ mới**, chạy SQL mới và bàn giao theo quy trình rotation. |
@@ -74,6 +79,11 @@ Lưu đè bằng bản 2 rồi chạy lại, gửi các dòng `CHECK_STAGE`, `CH
 Script so sánh password sau URL-decoding; không suy từ phần host/DB giống nhau
 hoặc dấu che password thành password giống nhau. Nếu URL cũ nhập sai thì kết
 luận về việc khác password cũ cũng không đáng tin.
+
+Không nhớ URL cũ không cản trở việc kiểm tra bộ SQL/URL và tin đã gửi. Không cần
+nhờ An gửi lại credential cũ: An có thể tự đối chiếu trên máy mình nếu còn giữ.
+Nếu không có bằng chứng đã thực thi đổi password và cũng không xác định được bộ
+đã áp dụng, dùng quy trình rotation bằng bộ mới ở mục 3 thay vì đoán URL cũ.
 
 ## 3. Xác nhận server và bàn giao
 
@@ -96,7 +106,7 @@ không chứng minh password cũ đã bị thu hồi.
 ## 4. Tin nhắn trả lời An ngay lúc đang kiểm tra
 
 ```text
-Mình đã nhận thông tin. Mình đang đối chiếu URL vừa gửi với URL cũ và bộ SQL/URL đã chuẩn bị ngay trên máy, đồng thời xác nhận bước đổi password trên Neon. Mình chưa khẳng định đã đổi xong khi chưa xác nhận được. Khi khớp đúng bộ đã áp dụng, mình sẽ bàn giao nguyên URL mới qua kênh riêng; không đăng URL/password lên nhóm hoặc #116.
+Mình đã nhận thông tin. Mình đang đối chiếu URL vừa gửi với bộ SQL/URL đã chuẩn bị trên máy và xác nhận bước đổi password trên Neon. Hiện mình không còn URL cũ để tự so sánh; mình chưa khẳng định đã đổi xong. Khi xác nhận đúng bộ đã áp dụng, mình sẽ bàn giao nguyên URL qua kênh riêng; không đăng URL/password lên nhóm hoặc #116.
 ```
 
 ## 5. Kiểm tra công cụ đã thực hiện
@@ -105,5 +115,6 @@ Mình đã nhận thông tin. Mình đang đối chiếu URL vừa gửi với U
 ghi các ca end-to-end bằng URL/tệp giả và nhập ẩn được mô phỏng: phát hiện dán
 URL cũ, bộ chuẩn bị trùng password cũ, SQL/URL không khớp, sai role/DB, endpoint,
 TLS, URL encoding và đầu vào sai. Kiểm tra cả việc không in canary/URL/host ra
-stdout/stderr. Chạy trên PowerShell 7.4/Linux; chưa chạy Windows PowerShell 5.1
+stdout/stderr, bỏ qua URL cũ không gây lỗi và không báo sai là đã kiểm tra password cũ.
+Chạy trên PowerShell 7.4/Linux; chưa chạy Windows PowerShell 5.1
 trên máy Tú. Không dùng credentials thật hoặc kết nối Neon trong validation.
