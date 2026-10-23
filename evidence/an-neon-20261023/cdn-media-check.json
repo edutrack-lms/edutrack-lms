@@ -1,0 +1,12 @@
+{
+  "source": "https://vjs.zencdn.net/v/oceans.mp4",
+  "browserMetadataSeconds": 46.613333,
+  "storedIntegerSeconds": 46,
+  "browserWidth": 960,
+  "browserHeight": 400,
+  "directPlaybackConfirmed": true,
+  "directSeekSeconds": 25.017737,
+  "directSeekReadyState": 3,
+  "browserError": null,
+  "probe": "Ephemeral isolated Chromium profile; TLS verified through proxy CA"
+}

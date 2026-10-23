@@ -1,0 +1,70 @@
+{
+  "at": "2026-10-23T16:49:47.180Z",
+  "sha": "48121b3b5031a5cf0274ae39625a54c857f18cc4",
+  "tag": "AN-CDN-20261023",
+  "courseId": "06415af8-7c0d-4e47-893d-fed78f41a88c",
+  "lessonId": "39c89c3c-546a-4967-9f30-868582a0a6fd",
+  "studentId": "ae76da99-d531-47ae-8e67-9affa1889082",
+  "steps": [
+    {
+      "step": "login",
+      "httpStatus": 200,
+      "requestId": "req_c68ff656-002e-4486-a904-05ebf2be18c5",
+      "role": "student"
+    },
+    {
+      "step": "cdn-playback",
+      "metadata": {
+        "duration": 46.613333,
+        "width": 960,
+        "height": 400,
+        "error": null
+      },
+      "playedSeconds": 41.011258
+    },
+    {
+      "step": "cdn-41-of-46-below-90-percent",
+      "httpStatus": 200,
+      "requestId": "req_c99643dd-343d-42d0-bd09-bc2127fe3e90",
+      "body": {
+        "percent": 89.13,
+        "completed": false,
+        "lastPosition": 41
+      },
+      "db": {
+        "last_position": 41,
+        "percent": "89.13",
+        "completed": false
+      }
+    },
+    {
+      "step": "cdn-network-failure",
+      "method": "POST",
+      "watchedSeconds": 42,
+      "failure": "net::ERR_INTERNET_DISCONNECTED",
+      "dbBeforeRetry": {
+        "last_position": 41,
+        "percent": "89.13",
+        "completed": false
+      }
+    },
+    {
+      "step": "cdn-42-of-46-retry-succeeds-above-90-percent",
+      "httpStatus": 200,
+      "requestId": "req_9ddd86f1-4dc0-47d9-ba7d-ac245617ec20",
+      "body": {
+        "percent": 91.3,
+        "completed": true,
+        "lastPosition": 42
+      },
+      "db": {
+        "last_position": 42,
+        "percent": "91.30",
+        "completed": true
+      },
+      "interceptedCount": 2
+    }
+  ],
+  "scope": "Confirmed CDN browser playback, 41/46 below threshold, one simulated POST network failure, automatic 42/46 retry with HTTP 200 and DB persistence. CDN rewind/reload was not confirmed in this run.",
+  "status": "PASS for listed steps only"
+}
