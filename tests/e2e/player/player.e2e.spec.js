@@ -6,6 +6,7 @@
   import { getDbClient, insertUser, insertCourse, insertModule, insertLesson, insertEnrollment } from '../helpers/db.js';
 
   const FE = process.env.FE_BASE_URL ?? 'http://localhost:5173';
+  const API = process.env.API_BASE_URL ?? 'http://localhost:3000/api/v1';
   const PASSWORD = 'password123';
   // Đường dẫn fixture trên máy: đặt trong biến môi trường, không ghi cứng.
   // Ví dụ (Windows): set VIDEO_FIXTURE_PATH=C:\Users\htai7\edutrack-fixtures\lesson-120s.mp4
@@ -374,58 +375,76 @@
       return rows.length ? rows[0].completed : null;
     }, { timeout: 15_000 }).toBe(true);
   });
-    test('PLAYER-STICKY-01: completed stays true after saving a position below 90 percent', async ({ page }) => {
-      const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
-      await db.query(
-        'INSERT INTO lesson_progress (student_id, lesson_id, percent, completed, last_position) VALUES ($1, $2, $3, $4, $5)',
-        [student.id, lesson.id, 100, true, 110]
-      );
-      await serveVideo(page);
-      await loginUI(page, email);
-      await page.goto(`${FE}/courses/${course.id}`);
-      await page.getByText('L1', { exact: true }).click();
-      const video = page.locator('video');
-      await expect(video).toBeVisible();
+      test('PLAYER-STICKY-01: completed stays true after saving a position below 90 percent', async ({ page }) => {
+    const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
+    await db.query(
+      'INSERT INTO lesson_progress (student_id, lesson_id, percent, completed, last_position) VALUES ($1, $2, $3, $4, $5)',
+      [student.id, lesson.id, 100, true, 110]
+    );
+    await serveVideo(page);
+    await loginUI(page, email);
+    await page.goto(`${FE}/courses/${course.id}`);
+    await page.getByText('L1', { exact: true }).click();
+    const video = page.locator('video');
+    await expect(video).toBeVisible();
 
-      const saveRes = page.waitForResponse(
-        (r) => r.url().includes('/progress') && r.request().method() === 'POST',
-        { timeout: 25_000 }
-      );
-      await video.evaluate(async (v) => {
-        await new Promise((res) => (v.readyState >= 1 ? res() : v.addEventListener('loadedmetadata', res, { once: true })));
-        v.currentTime = 0;
-        await v.play().catch(() => {});
-      });
-      await page.waitForTimeout(3000);
-      await video.evaluate((v) => v.pause());
+    // Ghi lại mọi POST progress để lấy lần lưu cuối cùng, không chỉ lần đầu.
+    const posts = [];
+    page.on('request', (r) => {
+      if (r.url().includes('/progress') && r.method() === 'POST') posts.push(r.postDataJSON());
+    });
+    const saveRes = page.waitForResponse(
+      (r) => r.url().includes('/progress') && r.request().method() === 'POST',
+      { timeout: 25_000 }
+    );
 
-      const res = await saveRes;
-      expect(res.status()).toBe(200);
-      const sent = res.request().postDataJSON();
-      // Seeded duration is 120 s; 108 s is 90 percent. The saved position must be below it.
-      expect(sent.watchedSeconds).toBeLessThan(108);
+    await video.evaluate(async (v) => {
+      await new Promise((res) => (v.readyState >= 1 ? res() : v.addEventListener('loadedmetadata', res, { once: true })));
+      v.currentTime = 0;
+      await v.play().catch(() => {});
+    });
+    await page.waitForTimeout(3000);
+    await video.evaluate((v) => v.pause());
+    await page.waitForTimeout(1500);
 
-      await expect.poll(async () => {
-        const { rows } = await db.query(
-          'SELECT completed, percent, last_position FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
-          [student.id, lesson.id]
-        );
-        return rows.length
-          ? { completed: rows[0].completed, percent: Number(rows[0].percent), last_position: Number(rows[0].last_position) }
-          : null;
-      }, { timeout: 15_000 }).toEqual({ completed: true, percent: 100, last_position: sent.watchedSeconds });
-      
-      // Đối chiếu reload: vị trí đã lưu được khôi phục, trạng thái hoàn thành không đổi.
-      await page.goto(`${FE}/courses/${course.id}`);
-      await page.getByText('L1', { exact: true }).click();
-      const reloaded = page.locator('video');
-      await expect(reloaded).toBeVisible();
-      await expect.poll(() => reloaded.evaluate((v) => v.currentTime), { timeout: 10_000 })
-        .toBeGreaterThanOrEqual(sent.watchedSeconds - 1);
-      const after = await db.query(
-        'SELECT completed, percent FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
+    const res = await saveRes;
+    expect(res.status()).toBe(200);
+    const last = posts[posts.length - 1];
+    // Seeded duration is 120 s; 108 s is 90 percent. The saved position must be below it.
+    expect(last.watchedSeconds).toBeLessThan(108);
+
+    await expect.poll(async () => {
+      const { rows } = await db.query(
+        'SELECT completed, percent, last_position FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
         [student.id, lesson.id]
       );
-      expect(after.rows[0].completed).toBe(true);
-      expect(Number(after.rows[0].percent)).toBe(100);
+      return rows.length
+        ? { completed: rows[0].completed, percent: Number(rows[0].percent), last_position: Number(rows[0].last_position) }
+        : null;
+    }, { timeout: 15_000 }).toEqual({ completed: true, percent: 100, last_position: last.watchedSeconds });
+
+    // Đối chiếu reload: vị trí đã lưu được khôi phục, trạng thái hoàn thành không đổi.
+    await page.goto(`${FE}/courses/${course.id}`);
+    await page.getByText('L1', { exact: true }).click();
+    const reloaded = page.locator('video');
+    await expect(reloaded).toBeVisible();
+    await expect.poll(() => reloaded.evaluate((v) => v.currentTime), { timeout: 10_000 })
+      .toBeGreaterThanOrEqual(last.watchedSeconds - 1);
+    const after = await db.query(
+      'SELECT completed, percent FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
+      [student.id, lesson.id]
+    );
+    expect(after.rows[0].completed).toBe(true);
+    expect(Number(after.rows[0].percent)).toBe(100);
+
+    // Đối chiếu GET API: course detail phải trả progress khớp DB và vị trí đã lưu.
+    const token = await page.evaluate(() => JSON.parse(localStorage.getItem('auth-storage')).state.token);
+    const detail = await page.request.get(`${API}/courses/${course.id}`, {
+      headers: { Authorization: `Bearer ${token}` },
     });
+    expect(detail.status()).toBe(200);
+    const lessonJson = (await detail.json()).modules[0].lessons[0];
+    expect(lessonJson.progress.completed).toBe(true);
+    expect(Number(lessonJson.progress.percent)).toBe(100);
+    expect(Number(lessonJson.progress.lastPosition)).toBe(last.watchedSeconds);
+  });
