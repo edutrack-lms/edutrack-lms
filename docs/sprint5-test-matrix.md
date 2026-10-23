@@ -5,6 +5,14 @@
 - Phạm vi: Quiz engine backend (FR-11, FR-12, FR-13, BR-03, BR-05), migration 005, và tiến độ khóa học liên quan.
 - Ngoài phạm vi D1: Browser E2E quiz (D3–D4), xem mục J.
 
+**Bổ sung review 22/10/2026:** mục L ghi evidence browser/API thủ công của An
+đã được Tú đối chiếu. Các trạng thái tự động ở A–K giữ nguyên mốc lịch sử D1;
+không dùng evidence thủ công để đổi skip/chưa chạy thành pass CI.
+
+**Bổ sung 23/10:** mục M ghi báo cáo runtime Tài và review Quân. Riêng
+REV-05 cập nhật source test có trong #130/chờ merge; không coi các trạng
+thái D1 khác là kết quả CI/main mới.
+
 ## Quy ước
 
 - **Loại test:** API = gọi HTTP; DB = kiểm tra trực tiếp PostgreSQL; E2E = trình duyệt.
@@ -63,7 +71,7 @@
 | QZ-REV-02 | Đạt thì lộ đáp án | Lượt đã đạt | Xem kết quả | `answersRevealed = true`. Kể cả khi lượt sau trượt (ví dụ maxAttempts=3: lượt 1 đạt 100, lượt 2 trượt 0, vẫn còn lượt 3 thì answersRevealed = true) | API | `backend/tests/quiz-threshold.integration.test.js` (dòng 85, 88); `backend/tests/sprint5.integration.test.js` (dòng 112) | Đã có |
 | QZ-REV-03 | Hết lượt, không còn lượt đang làm thì được mở đáp án dù chưa đạt | Đã dùng hết `maxAttempts`, không đạt, không có active attempt | Xem kết quả (`GET /submissions/:id`) | `answersRevealed = true` | API | `quiz.api.spec.js` (QZ-REV-03) | Đã có |
 | QZ-REV-04 | FE dùng `passed` từ backend, không tự suy từ điểm | Điểm 60 nhưng `passed` từ backend | Đối chiếu response | Field `passed` là nguồn duy nhất | API (contract) | Cần kiểm tra | Cần viết |
-| QZ-REV-05 | Đã từng đạt rồi trượt ở lượt sau vẫn được mở đáp án | maxAttempts=3, lượt 1 đạt 100, lượt 2 trượt 0, còn lượt 3 | Xem kết quả lượt 2 | `answersRevealed = true` | API | Chưa có | Cần viết |
+| QZ-REV-05 | Đã từng đạt, lượt sau trượt, còn quota thì đáp án vẫn mở | maxAttempts=4; lượt 1 trượt (59.995 làm tròn 60), lượt 2 đạt thật (60), lượt 3 nộp rỗng trượt, còn lượt 4 | Nộp lượt 3, GET lại submission lượt 3 | `passed=false`, `answersRevealed=true` ở cả response và GET lại | API | `backend/tests/quiz-threshold.integration.test.js` (PR #130) | Đã có test, chờ merge #130 |
 
 ## F. Quyền truy cập và bảo mật (BR-07, SEC-04)
 
@@ -116,3 +124,56 @@ Các ca này nằm trong PR [#123](https://github.com/edutrack-lms/edutrack-lms/
 3. Đã chốt theo góp ý của Quân (#115): xóa quiz đã có bài nộp trả 409 `QUIZ_LOCKED`.
 4. Chưa xác nhận đầy đủ các test rollback và quyền truy cập ở các endpoint phụ.
 5. Ca vượt quota khi bắt đầu đồng thời (QZ-ATT-04): cần viết thêm để xác nhận tổng lượt không vượt `maxAttempts`.
+
+## L. Evidence nghiệm thu độc lập của An — review 22/10/2026
+
+Nguồn artifact: `codex/an-neon-evidence-20261022` @
+`3043276e48395d0793bd9f2d22212d61bc465312`; application SHA
+`bae1560667f6001d898e219c8d8ebfd56fccdce4`. Backend/frontend/migrations/scripts
+giống main `1c2e046`; một số test E2E/tài liệu khác. Đã review 18 JSON/23 PNG,
+checksum 41/41 khớp. [Biên bản và IDs](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md),
+[bản ghi kiểm tra](evidence/sprint5-tu-an-review-20261022/verification.json).
+
+| Mapping / phần việc | Bằng chứng thủ công đã review | Phạm vi còn thiếu |
+| --- | --- | --- |
+| Editor; QZ-E2E-04, một phần AUTH-03 | Ảnh draft/publish/lock và log tạo/lưu/publish, sửa sau submit trả 409 | Không thay thế toàn bộ ca khóa trường/xóa hoặc E2E tự động |
+| QZ-SC-01/03, QZ-E2E-01/02 | Single/multiple, partial 50, full 100, empty 0; History ba submission IDs | Không phải toàn bộ scoring/security/quota matrix |
+| QZ-SUB-04 | Quiz completion vẫn giữ sau lượt 100 rồi 0 | Transaction/rollback có evidence local riêng, không suy từ UI thành ACID test live |
+| QZ-REV-01/02/03 | Reveal false/true/true ở chuỗi 50/100/0 với maxAttempts=3 | Gói An không bao phủ REV-05 còn quota; test bổ sung có ở #130, xem mục M |
+| Player 90%/sticky/pause/retry | 107/120 chưa complete, 108/120 complete, seek back 20/reload vẫn complete; pause/retry có JSON/ảnh | MP4 localhost; chưa phải E2E tự động mới hoặc đầy đủ CDN/mất mạng |
+| QZ-DASH-01/02, QZ-E2E-05 | Student latest0, progress50→100; Instructor best100, 1 học viên/1 cặp nộp; baseline 5 học viên/3 cặp giữ nguyên | Tài tiếp tục bộ dữ liệu kiểm mẫu số theo phân công |
+| Bốn skip: durations/dropped/processing-failed/draft course | Gói có video120s và CDN46s; ảnh processing lúc mới tạo | Không bao phủ durations100/1000/7/11/333, dropped, giữ progress khi processing/failed, hoặc draft course theo vai trò |
+
+Không thay đổi số CI 111 passed/4 skipped hoặc số backend local 202/204 theo
+số artifact/phép review. Quân/Tài chốt run/SHA mới khi có kiểm thử tương ứng.
+
+## M. Báo cáo Tài và review Quân — tiếp nhận 23/10/2026
+
+[Nguồn, SHA và việc tiếp theo của Tú](SPRINT5_TU_REVIEW_FOLLOWUP_20261023.md).
+Main Git b018eed đã merge #128. Tài báo db:check/health/instructor-student
+login đạt ở 49af414 trên Neon; Player/Quiz/Editor NOT RUN trong lượt đó.
+Quân chấp nhận evidence An theo đúng phạm vi, báo CI #129 204 backend,
+30 frontend/lint/build và 111 Playwright/4 skip; giữ #116 mở.
+
+Đã đọc #130 tại f6044ca: failed attempt sau một lần đạt vẫn còn quota,
+submit/reload đều answersRevealed=true, completion giữ nguyên. Test có trong
+PR, chưa thuộc main b018eed; không ghi chưa tồn tại hoặc đã merge/CI mới.
+Bốn placeholder skip, media demo đủ 90%/retry, dashboard nhiều cặp và snapshot
+admin flags/ownership/13 bảng còn cần evidence theo phân công của Quân.
+
+## N. QA bổ sung của Tài — tiếp nhận 21:40 ngày 23/10
+
+Đã đọc source #131–#134; main tại lần kiểm tra vẫn b018eed, các PR chưa có
+trên main này. [Chi tiết source/phạm vi](SPRINT5_TU_REVIEW_FOLLOWUP_20261023.md#7-bổ-sung-chatemail-lúc-21372140-ngày-2310).
+REV-05 ở mục E dùng cùng row #131. Không thực thi các nhánh QA trên Neon chung.
+
+| Phần việc | Source đã có | Trạng thái ghi nhận |
+| --- | --- | --- |
+| Browser completion/sticky | #132, PLAYER-COMP-90-01 và PLAYER-STICKY-01 | Tài báo 113 pass/4 skip; MP4 local, chưa thay CDN 90%/retry |
+| Dashboard latest/best | #133, dashboard-latest-best.integration.test.js | Tài báo backend203; một cặp đã nộp, nhiều cặp tiếp tục đối chiếu |
+| Bốn nhóm edge case | #134, progress-edge-cases.integration.test.js | Tài báo backend203/0/0; test thay thế đã có, bốn placeholder vẫn giữ để Quân quyết định khi merge |
+
+Không giữ trạng thái “chưa có test” cho nhóm đã bổ sung hoặc tự đổi bốn skip
+thành pass. Không cộng số CI của nhánh #132/#133/#134 vào lượt #129; ghi đúng
+head, môi trường và source từng run. Phần QA Neon độc lập của Tài còn chờ URL
+mới qua kênh bảo mật; cả An/Tài đã xác nhận dừng backend phục vụ rotation.

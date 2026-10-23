@@ -1,0 +1,17 @@
+{
+  "parser": "PowerShell 7.4 on Linux",
+  "minimumDeclaredVersion": "5.1",
+  "status": "passed",
+  "checks": [
+    "256-bit cryptographic password generation",
+    "new runtime user and password replace source credentials",
+    "endpoint, explicit port, stronger TLS and additional query options preserved",
+    "required sslmode and channel_binding added when absent",
+    "placeholder, bracketed URI, non-Neon host, wrong database, weak TLS and fragment rejected",
+    "duplicate parameters and authentication overrides rejected",
+    "prepared SQL uses guarded existing role and correct dollar quoting",
+    "CreateNew refuses overwrite"
+  ],
+  "windowsAclRuntimeTested": false,
+  "actualNeonPasswordChanged": false
+}

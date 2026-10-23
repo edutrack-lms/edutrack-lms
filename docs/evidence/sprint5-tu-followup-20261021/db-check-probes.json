@@ -1,0 +1,45 @@
+{
+  "scope": "isolated local DB only; no Neon connection",
+  "sourceSha": "49af414fdf61751eca3bdf609e0468bb39d6ed76",
+  "checks": [
+    {
+      "name": "root cwd returns current role, preserves fields, shell overrides backend/.env",
+      "status": "passed",
+      "result": {
+        "status": "OK",
+        "database": "tu128_review_89180d9c",
+        "role": "tu128_runtime_89180d9c",
+        "version": "PostgreSQL 14.24 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"
+      }
+    },
+    {
+      "name": "backend cwd returns current role, preserves fields, shell overrides backend/.env",
+      "status": "passed",
+      "result": {
+        "status": "OK",
+        "database": "tu128_review_89180d9c",
+        "role": "tu128_runtime_89180d9c",
+        "version": "PostgreSQL 14.24 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"
+      }
+    },
+    {
+      "name": "nonexistent login: exit 1; generic message; no credentials echoed",
+      "status": "passed"
+    },
+    {
+      "name": "Quan verification source digest matches reviewed check-db.js",
+      "status": "passed"
+    }
+  ],
+  "runtimeFlags": {
+    "role": "tu128_runtime_89180d9c",
+    "rolcanlogin": true,
+    "rolsuper": false,
+    "rolcreatedb": false,
+    "rolcreaterole": false,
+    "rolreplication": false,
+    "rolbypassrls": false,
+    "default_read_only": "on"
+  },
+  "checkDbSha256": "e01401428619d9a4759c3cba3a2f44d539bf14f63862f781babf230e4375f1bc"
+}

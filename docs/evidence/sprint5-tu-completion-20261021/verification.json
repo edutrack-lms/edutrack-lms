@@ -1,0 +1,65 @@
+{
+  "recordedAt": "2026-10-21T16:25:46.123546+00:00",
+  "commonMainSha": "1c2e0463696925bdf0f5b254ed81725f5cea5eb6",
+  "pr128": {
+    "reviewedHeadSha": "49af414fdf61751eca3bdf609e0468bb39d6ed76",
+    "reviewedMergeRefSha": "383962108be70a3bf0c0a3086e10e9c072bbc45b",
+    "independentLocalBackendPassed": 202,
+    "ciRun": 39624406941,
+    "ciStatusReportedByProvidedEmail": "success",
+    "ciApiIndependentlyRead": false
+  },
+  "issue36": {
+    "acSource": "two scenarios supplied by user in this conversation",
+    "acRead": true,
+    "coverage": "migration 004->005/history/checks; single-client transaction and full rollback",
+    "implementationAlreadyOnMain": true,
+    "implementationSha256": {
+      "migrations/005_quiz_engine.sql": "b406a97eb9e37fe3d4b8ee5a9f1e434b9f3e1ce1a6c6c37fd9d48d19889abc72",
+      "backend/services/quiz.service.js": "63fd8b5fa22d1ed662ce2e069b3f79b4effcb5712f46f483bdd8b1b192c0dca0",
+      "backend/services/transaction.js": "5af1bf8a6d2663eace42ab2ff5a608dfbe248f098f15c716c6e11ee8cfb7e436"
+    },
+    "newRegressionTestPath": "backend/tests/quiz-acid-rollback.integration.test.js",
+    "newRegressionTestSha256": "604b8268535e931cd2e6796b79e97beb75604e1d0586bec04ed0ca0f7b9ab74b",
+    "newRegressionTestsPassed": 2,
+    "mainPlusNewTestsPassed": 204,
+    "failed": 0,
+    "skipped": 0,
+    "githubIssueClosed": false,
+    "recommendation": "two supplied AC satisfied in code/local regression; update or close DB/transaction scope with evidence; #116 remains open"
+  },
+  "environment": {
+    "node": "v24.19.0",
+    "postgresql": "14.24",
+    "databaseScope": "fresh disposable container, separate local test DBs",
+    "testSourceDescription": "common main backend + the one new regression test file; not a run on unchanged main or CI #128"
+  },
+  "passwordRotation": {
+    "exposureReportedByAn": true,
+    "preparationHelper": "scripts/windows/Prepare-NeonPasswordReset.ps1",
+    "helperSha256": "c04b2883229943dbb57123101c3bbe811e51fb8eb216b2d111e5e2d5790f0d4e",
+    "sqlAndSessionCleanupValidatedOnLocalScram": true,
+    "windowsAclRuntimeTested": false,
+    "neonPasswordActuallyRotated": false,
+    "privateUrlActuallySentToAnTai": false,
+    "requiresUserAction": "run local helper, apply its private SQL using Neon owner, end old runtime sessions, send generated URL in separate private messages"
+  },
+  "seed": {
+    "sourceSha": "f8f4b24683ca4dd489871bb94fc1e1bddd4007e9",
+    "actualNeonExecutionTime": null,
+    "status": "original execution log not yet provided; no date invented"
+  },
+  "scope": {
+    "sharedNeonDataChanged": false,
+    "liveAnTaiConnectionVerified": false,
+    "uiPlayerAccepted": false,
+    "githubReviewsOrCommentsSubmitted": false,
+    "issue116": "remains open"
+  },
+  "evidenceSha256": {
+    "powershell-preparation-validation.json": "e618d8f57aaafbe3bf9d205a11d40d9348b42a14c7bccff9e16a069e29358e18",
+    "issue36-acid-tests.txt": "f990a4229fd6eedae0d8a2209c7123bba23070fe56609f2cd8e483b7816bcddd",
+    "password-reset-validation.json": "c7c8b8a03c5f93ab3975a2acd7937a22b5891e469e386d6dd32127717539b1b2",
+    "backend-tests.txt": "40f7078b2083f39b5cc8751fd3c66961b445dd4a670fdbb54c334450c6422526"
+  }
+}
