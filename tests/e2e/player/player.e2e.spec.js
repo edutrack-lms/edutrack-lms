@@ -6,7 +6,7 @@
   import { getDbClient, insertUser, insertCourse, insertModule, insertLesson, insertEnrollment } from '../helpers/db.js';
 
   const FE = process.env.FE_BASE_URL ?? 'http://localhost:5173';
-  const API = process.env.API_BASE_URL ?? 'http://localhost:3000/api/v1';
+  const API = process.env.API_BASE_URL ?? 'http://localhost:3000';
   const PASSWORD = 'password123';
   // Đường dẫn fixture trên máy: đặt trong biến môi trường, không ghi cứng.
   // Ví dụ (Windows): set VIDEO_FIXTURE_PATH=C:\Users\htai7\edutrack-fixtures\lesson-120s.mp4
@@ -439,7 +439,7 @@
 
     // Đối chiếu GET API: course detail phải trả progress khớp DB và vị trí đã lưu.
     const token = await page.evaluate(() => JSON.parse(localStorage.getItem('auth-storage')).state.token);
-    const detail = await page.request.get(`${API}/courses/${course.id}`, {
+    const detail = await page.request.get(`${API}/api/v1/courses/${course.id}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     expect(detail.status()).toBe(200);
