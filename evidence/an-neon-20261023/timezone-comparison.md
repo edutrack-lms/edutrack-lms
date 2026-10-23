@@ -1,0 +1,7 @@
+# Fingerprint comparison with Tu's 2026-10-23 snapshot
+
+Tu's attached ZIP at issue #116 contains a read-only checker JSON recorded at `2026-10-23T16:33:57.669Z`, source SHA `48121b3b5031a5cf0274ae39625a54c857f18cc4`, with 18/18 checks passing. Its manifest matches the JSON. The attached `review.json` is separate and is not listed in that manifest.
+
+The reported fingerprint is `036432fa9959a701b9ebb66add1b1f2a4bfe7b1dea658911fd8601ece9ef985c`. An's UTC before/after snapshots have `10922ee130b3c23597f86fd6b723b1f1cf603a55838ad9821b21be1f395f3be1`, unchanged before/after the isolated CDN test. Re-running the same read-only checker on An's cloud runtime with `TZ=Asia/Ho_Chi_Minh` produced `036432fa9959a701b9ebb66add1b1f2a4bfe7b1dea658911fd8601ece9ef985c`, an exact match to Tu's fingerprint. The database identity, role checks, permissions, baseline metrics/progress, row counts and protected fixture status agree across these snapshots.
+
+The checker hashes JSON-serialized PostgreSQL rows. The scoped tables contain `timestamp without time zone` fields, and Node's PostgreSQL driver parses them using the local process timezone. Their JSON date strings therefore differ between UTC and Asia/Ho_Chi_Minh even for the same stored values. The hash difference alone must not be interpreted as a data change. For future cross-machine comparisons, use a fixed `TZ` for the checker or canonicalize timestamp fields in the checker before hashing. This observation does not turn a scoped baseline fingerprint into proof that the whole database is unchanged.
