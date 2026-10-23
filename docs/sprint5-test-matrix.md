@@ -63,7 +63,7 @@
 | QZ-REV-02 | Đạt thì lộ đáp án | Lượt đã đạt | Xem kết quả | `answersRevealed = true`. Kể cả khi lượt sau trượt (ví dụ maxAttempts=3: lượt 1 đạt 100, lượt 2 trượt 0, vẫn còn lượt 3 thì answersRevealed = true) | API | `backend/tests/quiz-threshold.integration.test.js` (dòng 85, 88); `backend/tests/sprint5.integration.test.js` (dòng 112) | Đã có |
 | QZ-REV-03 | Hết lượt, không còn lượt đang làm thì được mở đáp án dù chưa đạt | Đã dùng hết `maxAttempts`, không đạt, không có active attempt | Xem kết quả (`GET /submissions/:id`) | `answersRevealed = true` | API | `quiz.api.spec.js` (QZ-REV-03) | Đã có |
 | QZ-REV-04 | FE dùng `passed` từ backend, không tự suy từ điểm | Điểm 60 nhưng `passed` từ backend | Đối chiếu response | Field `passed` là nguồn duy nhất | API (contract) | Cần kiểm tra | Cần viết |
-| QZ-REV-05 | Đã từng đạt rồi trượt ở lượt sau vẫn được mở đáp án | maxAttempts=3, lượt 1 đạt 100, lượt 2 trượt 0, còn lượt 3 | Xem kết quả lượt 2 | `answersRevealed = true` | API | Chưa có | Cần viết |
+| QZ-REV-05 | Đã từng đạt, lượt sau trượt, còn quota thì đáp án vẫn mở | maxAttempts=4; lượt 1 trượt (59.995 làm tròn 60), lượt 2 đạt thật (60), lượt 3 nộp rỗng trượt, còn lượt 4 | Nộp lượt 3, GET lại submission lượt 3 | `passed=false`, `answersRevealed=true` ở cả response và GET lại | API | `backend/tests/quiz-threshold.integration.test.js` (PR #130) | Đã có test, chờ merge #130 |
 
 ## F. Quyền truy cập và bảo mật (BR-07, SEC-04)
 
