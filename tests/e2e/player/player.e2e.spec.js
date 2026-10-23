@@ -414,4 +414,18 @@
           ? { completed: rows[0].completed, percent: Number(rows[0].percent), last_position: Number(rows[0].last_position) }
           : null;
       }, { timeout: 15_000 }).toEqual({ completed: true, percent: 100, last_position: sent.watchedSeconds });
+      
+      // Đối chiếu reload: vị trí đã lưu được khôi phục, trạng thái hoàn thành không đổi.
+      await page.goto(`${FE}/courses/${course.id}`);
+      await page.getByText('L1', { exact: true }).click();
+      const reloaded = page.locator('video');
+      await expect(reloaded).toBeVisible();
+      await expect.poll(() => reloaded.evaluate((v) => v.currentTime), { timeout: 10_000 })
+        .toBeGreaterThanOrEqual(sent.watchedSeconds - 1);
+      const after = await db.query(
+        'SELECT completed, percent FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
+        [student.id, lesson.id]
+      );
+      expect(after.rows[0].completed).toBe(true);
+      expect(Number(after.rows[0].percent)).toBe(100);
     });
