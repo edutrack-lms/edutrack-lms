@@ -4,6 +4,14 @@ Trạng thái cập nhật **23/10/2026, giờ Việt Nam**, theo Git remote và
 Tú đã cung cấp. Nội dung sao chép để gửi nằm ở
 [mẫu tin nhắn/comment](SPRINT5_TU_MESSAGES_20261022.md).
 
+**Ưu tiên theo review mới của Quân ngày 23/10:** Quân chưa thấy lỗi chặn
+merge ở c2862b8 nhưng #129 đang Draft tại thời điểm comment. Tú chuyển Ready
+for review; sau merge bổ sung snapshot chỉ đọc gồm admin flags, ownership/
+kế thừa và 13 bảng. Main đã merge #128 tại b018eed. Tài đã báo db:check/
+health/login đạt ở 49af414; Player/Quiz/Editor NOT RUN trong lượt đó.
+Không yêu cầu chạy lại phần đã có kết quả theo checklist cũ. Xem
+[nguồn, trạng thái và lệnh snapshot](SPRINT5_TU_REVIEW_FOLLOWUP_20261023.md).
+
 **Cập nhật sau báo cáo của An:** đã tiếp nhận kết quả kết nối/UI trên Neon,
 baseline trước/sau và IDs fixture mới. Xem
 [bản tiếp nhận An](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md). Đã lấy gói tại
@@ -37,26 +45,31 @@ Enter bỏ qua URL cũ nếu không còn; phần so sánh với URL cũ ghi `NOT
 
 ## Việc Tú đã làm, không cần làm lại
 
-- Tú xác nhận đã **approve PR #128**.
+- Tú đã **approve PR #128**; Git xác nhận #128 đã merge vào main.
 - Tú đã mở **[PR #129](https://github.com/edutrack-lms/edutrack-lms/pull/129)**
   từ `chore/s5-tu-runtime-followup-20261021`; đây là PR, không phải issue mới.
 - Ảnh PowerShell xác nhận helper đã tạo bộ tệp private trên Windows. Không cần
   tải/chạy helper lần nữa nếu vẫn đang dùng bộ tệp đó.
 - Tú xác nhận đã thực hiện các bước cập nhật GitHub (#36, #116, nhờ review
   #129); chưa kiểm tra các comment/reviewer qua API từ cloud.
-- An đã báo kết nối đúng DB/role và nghiệm thu UI trên Neon. Tài chưa có báo
-  cáo trong thông tin được cung cấp; SQL rotation/session cleanup theo log
+- An đã báo kết nối đúng DB/role và nghiệm thu UI trên Neon. Tài đã báo
+  db:check/health/login đạt ở 49af414; Player/Quiz/Editor chưa chạy ở lượt đó.
+  SQL rotation/session cleanup theo log
   riêng của Tú, không suy từ kết nối của An thành đã thu hồi password cũ.
 
 ## Trạng thái đã kiểm tra
 
-- Main remote: `1c2e0463696925bdf0f5b254ed81725f5cea5eb6`.
+- Main remote: `b018eed464f775ab80ff5d4605a0b3c523dfb7a1`, merge #128.
+  `1c2e046` là mốc cũ, giữ nguyên ở các evidence lịch sử.
 - Head #128: `49af414fdf61751eca3bdf609e0468bb39d6ed76`.
 - Merge-test ref #128: `383962108be70a3bf0c0a3086e10e9c072bbc45b` (đã đọc qua Git).
 - Email Quân cung cấp báo [CI run 39624406941](https://github.com/edutrack-lms/edutrack-lms/actions/runs/39624406941)
   success tại merge-test ref này: Node 22/PG14, backend 202, frontend 30/build,
   API/Browser/Player 111 passed/4 skipped. Đây là nguồn email, cloud chưa đọc CI API.
 - Review độc lập #128 đã có 202 backend tests local đạt và CLI probes.
+- Quân báo CI #129 run 39828486285: backend 204/0/0, frontend 30,
+  lint/build đạt, Playwright 111/4. Nguồn email, không phải run mới của
+  reviewer hoặc kết quả cho commit tài liệu cập nhật sau review.
 - Đã đối chiếu [AC #36](SPRINT5_ISSUE36_AC_REVIEW.md), thêm 2 regression rollback;
   backend main + test mới đạt 204/204 local. Không gộp hai lượt test hoặc coi 204 là CI #128.
 - An báo password runtime xuất hiện trong chat. Password thật trên Neon **chưa
@@ -259,22 +272,23 @@ Cloud chưa truy cập được GitHub API để đăng comment hoặc kiểm tr
 Git fetch/push vẫn dùng được. PR #129 đã do Tú tạo và approve #128 đã do Tú xác
 nhận; không gọi hai việc đó là thao tác được thực hiện từ cloud.
 
-1. [PR #128](https://github.com/edutrack-lms/edutrack-lms/pull/128): đã approve,
-   không cần gửi lại review trừ khi head thay đổi. Quân chốt merge/SHA chung.
-2. [PR #129](https://github.com/edutrack-lms/edutrack-lms/pull/129): mở sẵn;
-   chọn Reviewers → `minhquan006`/`tai194206` nếu chưa yêu cầu review. Xem Checks:
-   0 check/đang chạy không phải CI đạt. Nhờ Quân xử lý CI/review rồi chốt merge;
-   không mở PR trùng hoặc tự approve PR của mình.
+1. [PR #128](https://github.com/edutrack-lms/edutrack-lms/pull/128): đã merge
+   theo Git tại b018eed; không yêu cầu approve/merge lại.
+2. [PR #129](https://github.com/edutrack-lms/edutrack-lms/pull/129): Quân đã
+   review c2862b8, báo CI đạt, nhờ chuyển Draft sang **Ready for review**.
+   Tú mở Conversation, cuộn tới trạng thái Draft, bấm Ready for review nếu
+   chưa thực hiện. Quân hoàn tất approve/merge và chốt SHA. API workspace
+   trả Forbidden; chưa coi Ready/merge đã được đổi từ cloud.
 3. [#36](https://github.com/edutrack-lms/edutrack-lms/issues/36): mở ô comment,
    dán mục 1 trong [bản nội dung sẵn](SPRINT5_TU_MESSAGES_20261022.md). Với đúng
    hai AC đã cung cấp, bằng chứng cho implementation hiện có đủ căn cứ hoàn tất
    phạm vi DB/transaction; có thể chọn **Close with comment** nếu có quyền và
    quy trình nhóm cho phép. Nếu nhóm chờ Quân chốt, chọn Comment trước. Không
    mô tả các regression mới của #129 là đã merge/CI đạt.
-4. [#116](https://github.com/edutrack-lms/edutrack-lms/issues/116): dán mục 2 của
-   bản nội dung sẵn vào ô comment → Comment. Nội dung hiện tại ghi rõ chưa xác
-   nhận đổi password/kết nối live; chỉ cập nhật thành đã xong khi thực hiện thật.
-   Giữ issue mở cho runtime/baseline/UI/Player/QA còn thiếu.
+4. [#116](https://github.com/edutrack-lms/edutrack-lms/issues/116): giữ mở.
+   Dùng mục 14 của bản nội dung sẵn nếu cần phản hồi review mới; không đăng
+   lại mục 2 hoặc yêu cầu chạy lại login/health đã có báo cáo. Snapshot quyền
+   đầy đủ và QA/media còn thiếu ghi riêng, chưa suy toàn Sprint 5 đạt.
 
 ## 5. Ngày seed và các kết quả chưa thể xác nhận thay An/Tài
 
@@ -292,6 +306,7 @@ cấp biến/kết nối/health và schema/grants 13 bảng trên runtime mới;
 theo báo đã hoàn tất login demo và xóa biến tạm. SHA/evidence và admin
 flags/ownership vẫn cần bổ sung; rotation và kiểm tra kết nối sau rotation
 theo yêu cầu mới còn chờ thao tác/xác nhận thực tế.
-Còn xác nhận video dùng chung và báo cáo/QA của Tài.
+Còn snapshot quyền đầy đủ, video dùng chung và Player/Quiz/Editor/QA của Tài;
+db:check/health/login của Tài đã có báo cáo riêng, không còn ghi toàn bộ là chờ.
 Thu riêng kết quả từng người; không coi local/CI của Codex là kết quả
 của hai máy. Giữ #116 mở cho các phần còn thiếu.

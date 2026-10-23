@@ -9,6 +9,10 @@
 đã được Tú đối chiếu. Các trạng thái tự động ở A–K giữ nguyên mốc lịch sử D1;
 không dùng evidence thủ công để đổi skip/chưa chạy thành pass CI.
 
+**Bổ sung 23/10:** mục M ghi báo cáo runtime Tài và review Quân. Riêng
+REV-05 cập nhật source test có trong #130/chờ merge; không coi các trạng
+thái D1 khác là kết quả CI/main mới.
+
 ## Quy ước
 
 - **Loại test:** API = gọi HTTP; DB = kiểm tra trực tiếp PostgreSQL; E2E = trình duyệt.
@@ -67,7 +71,7 @@ không dùng evidence thủ công để đổi skip/chưa chạy thành pass CI.
 | QZ-REV-02 | Đạt thì lộ đáp án | Lượt đã đạt | Xem kết quả | `answersRevealed = true`. Kể cả khi lượt sau trượt (ví dụ maxAttempts=3: lượt 1 đạt 100, lượt 2 trượt 0, vẫn còn lượt 3 thì answersRevealed = true) | API | `backend/tests/quiz-threshold.integration.test.js` (dòng 85, 88); `backend/tests/sprint5.integration.test.js` (dòng 112) | Đã có |
 | QZ-REV-03 | Hết lượt, không còn lượt đang làm thì được mở đáp án dù chưa đạt | Đã dùng hết `maxAttempts`, không đạt, không có active attempt | Xem kết quả (`GET /submissions/:id`) | `answersRevealed = true` | API | `quiz.api.spec.js` (QZ-REV-03) | Đã có |
 | QZ-REV-04 | FE dùng `passed` từ backend, không tự suy từ điểm | Điểm 60 nhưng `passed` từ backend | Đối chiếu response | Field `passed` là nguồn duy nhất | API (contract) | Cần kiểm tra | Cần viết |
-| QZ-REV-05 | Đã từng đạt rồi trượt ở lượt sau vẫn được mở đáp án | maxAttempts=3, lượt 1 đạt 100, lượt 2 trượt 0, còn lượt 3 | Xem kết quả lượt 2 | `answersRevealed = true` | API | Chưa có | Cần viết |
+| QZ-REV-05 | Đã từng đạt rồi trượt ở lượt sau vẫn được mở đáp án | Từng đạt thật và lượt sau trượt khi còn quota; fixture #130 maxAttempts=4, lần 2 đạt, lần 3 trượt, còn lần 4 | Xem kết quả submit và reload lượt trượt | `answersRevealed = true`, completion vẫn giữ | API | `backend/tests/quiz-threshold.integration.test.js` trong [#130](https://github.com/edutrack-lms/edutrack-lms/pull/130) @ f6044ca | Đã có trên PR #130; chờ merge |
 
 ## F. Quyền truy cập và bảo mật (BR-07, SEC-04)
 
@@ -135,10 +139,24 @@ checksum 41/41 khớp. [Biên bản và IDs](SPRINT5_AN_EVIDENCE_REVIEW_20261022
 | Editor; QZ-E2E-04, một phần AUTH-03 | Ảnh draft/publish/lock và log tạo/lưu/publish, sửa sau submit trả 409 | Không thay thế toàn bộ ca khóa trường/xóa hoặc E2E tự động |
 | QZ-SC-01/03, QZ-E2E-01/02 | Single/multiple, partial 50, full 100, empty 0; History ba submission IDs | Không phải toàn bộ scoring/security/quota matrix |
 | QZ-SUB-04 | Quiz completion vẫn giữ sau lượt 100 rồi 0 | Transaction/rollback có evidence local riêng, không suy từ UI thành ACID test live |
-| QZ-REV-01/02/03 | Reveal false/true/true ở chuỗi 50/100/0 với maxAttempts=3 | **REV-05 còn quota chưa đủ**: lượt trượt sau đạt đã là lượt thứ 3 |
+| QZ-REV-01/02/03 | Reveal false/true/true ở chuỗi 50/100/0 với maxAttempts=3 | Gói An không bao phủ REV-05 còn quota; test bổ sung có ở #130, xem mục M |
 | Player 90%/sticky/pause/retry | 107/120 chưa complete, 108/120 complete, seek back 20/reload vẫn complete; pause/retry có JSON/ảnh | MP4 localhost; chưa phải E2E tự động mới hoặc đầy đủ CDN/mất mạng |
 | QZ-DASH-01/02, QZ-E2E-05 | Student latest0, progress50→100; Instructor best100, 1 học viên/1 cặp nộp; baseline 5 học viên/3 cặp giữ nguyên | Tài tiếp tục bộ dữ liệu kiểm mẫu số theo phân công |
 | Bốn skip: durations/dropped/processing-failed/draft course | Gói có video120s và CDN46s; ảnh processing lúc mới tạo | Không bao phủ durations100/1000/7/11/333, dropped, giữ progress khi processing/failed, hoặc draft course theo vai trò |
 
 Không thay đổi số CI 111 passed/4 skipped hoặc số backend local 202/204 theo
 số artifact/phép review. Quân/Tài chốt run/SHA mới khi có kiểm thử tương ứng.
+
+## M. Báo cáo Tài và review Quân — tiếp nhận 23/10/2026
+
+[Nguồn, SHA và việc tiếp theo của Tú](SPRINT5_TU_REVIEW_FOLLOWUP_20261023.md).
+Main Git b018eed đã merge #128. Tài báo db:check/health/instructor-student
+login đạt ở 49af414 trên Neon; Player/Quiz/Editor NOT RUN trong lượt đó.
+Quân chấp nhận evidence An theo đúng phạm vi, báo CI #129 204 backend,
+30 frontend/lint/build và 111 Playwright/4 skip; giữ #116 mở.
+
+Đã đọc #130 tại f6044ca: failed attempt sau một lần đạt vẫn còn quota,
+submit/reload đều answersRevealed=true, completion giữ nguyên. Test có trong
+PR, chưa thuộc main b018eed; không ghi chưa tồn tại hoặc đã merge/CI mới.
+Bốn placeholder skip, media demo đủ 90%/retry, dashboard nhiều cặp và snapshot
+admin flags/ownership/13 bảng còn cần evidence theo phân công của Quân.

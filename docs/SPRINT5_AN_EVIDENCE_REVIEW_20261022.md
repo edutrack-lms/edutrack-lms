@@ -6,8 +6,11 @@ chặn về tính toàn vẹn artifact hoặc mâu thuẫn ở các kết quả 
 Đây là review bằng chứng đã cung cấp, không phải lượt chạy browser/API/Neon mới.
 
 **Cập nhật nhận ngày 23/10:** An đã báo runtime mới có DATABASE_URL tự động,
-db:check/health thành công và quyền schema/13 bảng phù hợp; login mới chờ bàn
-giao credential demo. Xem [bản tiếp nhận bổ sung](SPRINT5_AN_ACCEPTANCE_INTAKE_20261022.md#bổ-sung-nhận-ngày-23102026--cloud-runtime-mới).
+db:check/health thành công và quyền schema/13 bảng phù hợp; tin tiếp theo báo
+login demo đã hoàn tất. Tài cũng báo db:check/health/login ở 49af414. Quân
+đã ghi nhận review gói và phần quyền/login bổ sung; xem
+[trạng thái sau review Quân](SPRINT5_TU_REVIEW_FOLLOWUP_20261023.md).
+Không giữ các mục chờ cũ thành yêu cầu chạy lại khi đã có kết quả mới.
 Đó là comment mới được tiếp nhận, chưa nằm trong ZIP ngày 22/10 được review
 bên dưới; không sửa kết quả lịch sử hoặc gán SHA của gói cũ cho runtime mới.
 

@@ -1,5 +1,11 @@
 # Tú — Review #128 và bàn giao xác minh runtime Sprint 5
 
+**Hiện trạng 23/10:** #128 đã merge main b018eed; An báo runtime/login mới
+đạt, Tài báo db:check/health/login ở 49af414. Quân review #129, nhờ Tú chuyển
+Ready và bổ sung snapshot admin flags/ownership/13 bảng sau merge. Xem
+[trạng thái hiện tại](SPRINT5_TU_REVIEW_FOLLOWUP_20261023.md); các mục chờ
+Tài/cấp biến/login dưới đây giữ ngữ cảnh lịch sử, không yêu cầu chạy lại.
+
 **Cập nhật sau khi nhận thêm chat/mail và AC #36:** xem
 [các bước hoàn tất](SPRINT5_TU_FINISH_STEPS.md) và
 [đối chiếu AC #36](SPRINT5_ISSUE36_AC_REVIEW.md). Người dùng đã cung cấp hai AC;

@@ -8,7 +8,8 @@ thao tác từng bước ở [bản hoàn tất](SPRINT5_TU_FINISH_STEPS.md).
 yêu cầu An gửi lại ZIP ở mục 7–8. Mục 9–10 ghi phản hồi gói ZIP ngày 22/10;
 Mục 11 là tin chờ demo trước đó; mục 12 là yêu cầu rotation trước khi chốt
 ai cập nhật cấu hình. **Mục 13** là tin mới nhất: An đã dừng, An tự cập nhật
-môi trường riêng, chờ Tài dừng và chốt công cụ chia sẻ bí mật.
+môi trường riêng, chờ Tài dừng và chốt công cụ chia sẻ bí mật. **Mục 14** là
+phản hồi review Quân và báo cáo runtime Tài; không bỏ qua rotation.
 Nguồn và giới hạn ở [bản review An](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md).
 
 **Nếu An báo URL vừa gửi có password giống URL cũ:** dùng
@@ -254,4 +255,26 @@ phải trạng thái hiện có. Không cần cấp quyền Environment settings
 
 ```text
 Mình đã nhận An dừng backend và sẽ tự cập nhật môi trường riêng. Hiện mình chưa có thông tin nhóm đang dùng kho bí mật nào. @Quân nhờ xác nhận công cụ đang dùng; nếu chưa có, mình đề xuất chia sẻ một mục 1Password giới hạn đúng email An, thời hạn ngắn. An cho mình email nhận/xác minh nhé. @Tài nhờ xác nhận đã dừng backend trước khi mình chạy SQL đổi password. Mình không gửi DATABASE_URL qua chat/#116; sau khi chốt kênh và Tài xác nhận, mình sẽ áp dụng bộ password mới, xử lý session cũ và bàn giao qua mục bí mật để An tự cập nhật.
+```
+
+## 14. Sau review #129 của Quân và smoke runtime của Tài
+
+Chưa khẳng định Ready/merge hoặc snapshot Neon đã xong. Chỉ sửa thành đã
+Ready khi đã bấm và xác nhận trên GitHub.
+
+```text
+@Quân Mình đã nhận review #129 và sẽ chuyển PR từ Draft sang Ready for review để bạn hoàn tất approve/merge. Mình đã cập nhật hồ sơ: An đã báo runtime/login mới đạt; Tài đã báo db:check/health/login thành công ở 49af414, Player/Quiz/Editor chưa chạy trong lượt đó. Giữ đúng SHA/phạm vi từng báo cáo, không yêu cầu chạy lại phần đã có kết quả.
+
+Mình đã mapping REV-05 tới test #130 tại f6044ca, ghi chờ merge; không còn để “chưa có”. Sau khi #129 merge, mình sẽ bổ sung snapshot chỉ đọc gồm admin flags, ownership/kế thừa và quyền 13 bảng. Reviewer chưa có cấu hình Neon; nếu cần nhờ An/Tài chạy checker trong runtime đã cấu hình và gửi JSON để mình đối chiếu, operator ghi đúng người chạy. Giữ #116 mở cho QA/media/snapshot còn thiếu.
+
+Rotation/bàn giao DATABASE_URL vẫn theo kênh bí mật, chờ Tài xác nhận dừng backend và chốt công cụ/người nhận; login thành công không được coi là đã hoàn tất rotation.
+```
+
+Sau merge #129, nếu nhờ An thực thi snapshot (không gửi secret):
+
+```text
+@An Sau khi cập nhật repo tới mốc merge #129, nhờ bạn dùng cấu hình backend đã có trong runtime, chạy từ root repo:
+node scripts/verify-sprint5-runtime.cjs --operator An --phase after > runtime-after-An.json
+
+Gửi giúp JSON đã rà secrets để mình đối chiếu admin flags, ownership/kế thừa, schema và quyền 13 bảng. Ghi SHA/thời gian thực tế; không gửi DATABASE_URL. Đây là snapshot sau các lượt thử, không đặt thành before; không cần chạy lại UI đã có kết quả chỉ để bổ sung quyền.
 ```
