@@ -186,7 +186,7 @@
     expect(Number(rows[0].last_position)).toBe(sent.watchedSeconds);
     expect(rows[0].completed).toBe(false);
   });
-      test('PLAYER-RETRY-01: lỗi mạng khi lưu progress → gửi lại sau khoảng 5 giây và lưu vào DB', async ({ page }) => {
+  test('PLAYER-RETRY-01: lỗi mạng khi lưu progress → gửi lại sau khoảng 5 giây và lưu vào DB', async ({ page }) => {
     const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
     await serveVideo(page);
     await loginUI(page, email);
@@ -254,7 +254,6 @@
       return rows.length ? Number(rows[0].last_position) : null;
     }, { timeout: 15_000 }).toBe(posts[0].body.watchedSeconds);
   });
-  
   test('PLAYER-RESUME-02: sau khi người dùng tua tay, canplay không kéo video về lastPosition', async ({ page }) => {
     const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
     await db.query(
@@ -279,3 +278,60 @@
     expect(Math.abs(t - 30)).toBeLessThanOrEqual(1);
   });
   // TODO: E2E-09 (không gửi khi pause) và E2E-08 chi tiết hơn sau khi các test trên pass.
+  test('PLAYER-COMP-90-01: reaching 90 percent marks the lesson completed in DB', async ({ page }) => {
+    const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
+    await serveVideo(page);
+    await loginUI(page, email);
+    await page.goto(`${FE}/courses/${course.id}`);
+    await page.getByText('L1', { exact: true }).click();
+    const video = page.locator('video');
+    await expect(video).toBeVisible();
+
+    // Seek to 92% of the real media duration, then let the player report progress.
+    await video.evaluate(async (v) => {
+      await new Promise((res) => (v.readyState >= 1 ? res() : v.addEventListener('loadedmetadata', res, { once: true })));
+      v.currentTime = v.duration * 0.92;
+      await v.play().catch(() => {});
+    });
+    await page.waitForTimeout(3000);
+    await video.evaluate((v) => v.pause());
+
+    await expect.poll(async () => {
+      const { rows } = await db.query(
+        'SELECT completed FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
+        [student.id, lesson.id]
+      );
+      return rows.length ? rows[0].completed : null;
+    }, { timeout: 15_000 }).toBe(true);
+  });
+
+  test('PLAYER-STICKY-01: completed stays true after seeking back to the start', async ({ page }) => {
+    const { course, lesson, student, email } = await seedPlayable({ status: 'ready' });
+    await db.query(
+      'INSERT INTO lesson_progress (student_id, lesson_id, percent, completed, last_position) VALUES ($1, $2, $3, $4, $5)',
+      [student.id, lesson.id, 100, true, 110]
+    );
+    await serveVideo(page);
+    await loginUI(page, email);
+    await page.goto(`${FE}/courses/${course.id}`);
+    await page.getByText('L1', { exact: true }).click();
+    const video = page.locator('video');
+    await expect(video).toBeVisible();
+
+    // Seek back to the start, play briefly, then pause so the player reports progress.
+    await video.evaluate(async (v) => {
+      await new Promise((res) => (v.readyState >= 1 ? res() : v.addEventListener('loadedmetadata', res, { once: true })));
+      v.currentTime = 0;
+      await v.play().catch(() => {});
+    });
+    await page.waitForTimeout(3000);
+    await video.evaluate((v) => v.pause());
+
+    await expect.poll(async () => {
+      const { rows } = await db.query(
+        'SELECT completed, percent FROM lesson_progress WHERE student_id = $1 AND lesson_id = $2',
+        [student.id, lesson.id]
+      );
+      return rows.length ? { completed: rows[0].completed, percent: Number(rows[0].percent) } : null;
+    }, { timeout: 15_000 }).toEqual({ completed: true, percent: 100 });
+  });
