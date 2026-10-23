@@ -1,0 +1,67 @@
+{
+  "recordedAt": "2026-10-21T15:12:41.044Z",
+  "sourceBaseSha": "1c2e0463696925bdf0f5b254ed81725f5cea5eb6",
+  "sourceDescription": "Working copy of codex/sprint5-closeout; check-db.js adds current_user as role. Changes are not yet merged into main.",
+  "checkDbSha256": "e01401428619d9a4759c3cba3a2f44d539bf14f63862f781babf230e4375f1bc",
+  "environment": {
+    "node": "26.5.0",
+    "postgresql": "18",
+    "databaseScope": "isolated local test databases",
+    "transport": "pg/TCP"
+  },
+  "backend": {
+    "command": "npm run coverage",
+    "passed": 202,
+    "failed": 0,
+    "skipped": 0,
+    "coverage": {
+      "scope": "routes/services/middleware",
+      "lines": 92.2,
+      "branches": 89.23,
+      "functions": 96
+    }
+  },
+  "frontend": {
+    "testsPassed": 30,
+    "testsFailed": 0,
+    "build": "passed",
+    "lintExitCode": 0,
+    "existingLintWarnings": 10,
+    "buildWarning": "Existing JavaScript chunk exceeds 500 kB after minification"
+  },
+  "databaseCheck": {
+    "checks": [
+      {
+        "name": "db:check role from root cwd",
+        "status": "passed",
+        "database": "edutrack_closeout_probe",
+        "role": "edutrack_closeout_runtime"
+      },
+      {
+        "name": "db:check role from backend cwd",
+        "status": "passed",
+        "database": "edutrack_closeout_probe",
+        "role": "edutrack_closeout_runtime"
+      },
+      {
+        "name": "failed login exits nonzero without echoing credentials",
+        "status": "passed"
+      }
+    ],
+    "returnedFields": [
+      "status",
+      "database",
+      "role",
+      "version"
+    ],
+    "newRepositoryTests": 0
+  },
+  "scope": {
+    "liveNeonConnection": false,
+    "sharedNeonDataChanged": false,
+    "independentAnTaiAcceptance": false,
+    "sprint5Accepted": false,
+    "issue116": "remains open"
+  },
+  "ci": "Local report only; CI for the new PR must be read separately using its tested SHA."
+}

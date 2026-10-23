@@ -58,8 +58,14 @@ npm run db:check
 npm start
 ```
 
-`db:check` chỉ đọc tên database/phiên bản PostgreSQL; mong đợi `status: OK` và
-`database: edutrack_integration`. Mở [health check](http://localhost:3000/health),
+`db:check` chỉ đọc tên database, role của kết nối và phiên bản PostgreSQL.
+Với URL runtime Tú bàn giao, mong đợi `status: OK`,
+`database: edutrack_integration` và `role: edutrack_backend_an`.
+Nếu thấy role owner hoặc role khác, kiểm tra URL trong file private và biến
+`DATABASE_URL` của shell có đang ghi đè `.env` hay không trước khi nghiệm thu.
+Role đúng chưa chứng minh đủ quyền trên bảng; đối chiếu thêm
+[ma trận quyền và checklist runtime](SPRINT5_NEON_RUNTIME_ROLE.md#3-kiểm-tra-thực-sự-chạy-bằng-role-runtime).
+Mở [health check](http://localhost:3000/health),
 mong đợi HTTP 200 với `status: OK`. Khởi động backend không chạy migration hay seed.
 Database chung đã được Tú khởi tạo; chỉ Tú phối hợp áp dụng thay đổi schema/seed.
 
