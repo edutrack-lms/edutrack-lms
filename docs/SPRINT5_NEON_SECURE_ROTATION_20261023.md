@@ -15,8 +15,15 @@ gửi lại credential demo chỉ để An chạy db:check/health sau đổi pas
 
 **Tin mới được Tú chuyển tiếp:** backend cloud của An đã dừng; môi trường
 `edutrack-lms` của An để **Chỉ mình tôi**. An sẽ tự cập nhật DATABASE_URL.
-Không tiếp tục yêu cầu Tú truy cập/chỉnh Environment settings của An. Tài
-vẫn cần xác nhận đã dừng backend của mình trước khi Tú áp dụng SQL.
+Không tiếp tục yêu cầu Tú truy cập/chỉnh Environment settings của An.
+**Tài đã xác nhận dừng backend dùng Neon lúc 21:37 ngày 23/10** trong ảnh
+chat Tú bổ sung; chỉ chạy QA trên DB local trong lúc chờ. An nhắc lại lúc
+21:40 rằng cả hai đã dừng. Không còn chờ Tài xác nhận lần nữa.
+
+An nhắc bàn giao qua kênh bảo mật đã thống nhất; trong thông tin reviewer
+nhận được chưa có tên công cụ/người nhận cụ thể. Nếu Tú/An đã chốt kênh,
+dùng đúng kênh đó, không bắt chọn lại hoặc chuyển sang công cụ khác.
+Nếu thực tế chưa chốt, có thể dùng các lựa chọn bên dưới.
 
 Chưa có tên kho bí mật nhóm đang dùng trong thông tin/tài liệu đã kiểm tra.
 Tú hỏi Quân xác nhận công cụ có sẵn; không tuyên bố nhóm đang dùng 1Password,
@@ -34,9 +41,10 @@ trên tài khoản quản lý bí mật hoặc thử tính năng này trong phi�
 cập tài liệu từ môi trường reviewer không thành công. Nếu dùng công cụ khác,
 giữ yêu cầu chỉ người nhận được cấp quyền mới đọc được bí mật.
 
-**Trước khi Run SQL:** phải có xác nhận Tài đã dừng backend và chốt kênh
-bàn giao/đúng người nhận. Không suy im lặng thành xác nhận. Chưa nhận hai
-thông tin này trong phiên; có thể chuẩn bị nhưng chưa coi rotation là xong.
+**Trước khi Run SQL:** xác nhận dừng backend của An/Tài đã có. Dùng kênh
+bàn giao/đúng người nhận đã chốt để tiếp tục rotation; chỉ làm rõ tên kênh
+nếu Tú chưa biết thực tế. Tạo tệp hoặc xác nhận đã dừng chưa đồng nghĩa
+password đã được áp dụng, secret đã được cập nhật hoặc runtime mới đã đạt.
 
 ## 2. Chuẩn bị đúng một bộ mới trên Windows
 
@@ -123,7 +131,7 @@ tệp hay xóa biến demo. Giữ #116 mở cho các mục QA/media còn thiếu
 Trước khi thao tác, Tú có thể nhắn An (không chứa secret):
 
 ```text
-Mình đã nhận An dừng backend và sẽ tự cập nhật môi trường riêng. Hiện mình chưa có thông tin nhóm đang dùng kho bí mật nào. @Quân nhờ xác nhận công cụ đang dùng; nếu chưa có, mình đề xuất chia sẻ một mục 1Password giới hạn đúng email An, thời hạn ngắn. An cho mình email nhận/xác minh nhé. @Tài nhờ xác nhận đã dừng backend trước khi mình chạy SQL đổi password. Mình không gửi DATABASE_URL qua chat/#116; sau khi chốt kênh và Tài xác nhận, mình sẽ áp dụng bộ password mới, xử lý session cũ và bàn giao qua mục bí mật để An tự cập nhật.
+Mình đã nhận An và Tài xác nhận dừng backend dùng Neon. Mình sẽ áp dụng một bộ password mới cho edutrack_backend_an, xử lý session cũ rồi bàn giao DATABASE_URL qua kênh bảo mật đã thống nhất, không gửi vào chat/#116. An tự cập nhật Environment settings rồi mở runtime mới kiểm tra db:check và /health; Tài cập nhật cấu hình riêng và kiểm tra kết nối trước khi tiếp tục QA Neon. Mình sẽ chỉ báo trạng thái thực tế đã thực hiện, không đăng URL/password.
 ```
 
 Các thao tác Neon/Environment settings cần chủ tài khoản thực hiện. Codex chưa

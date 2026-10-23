@@ -112,10 +112,35 @@ Ghi operator An, gửi JSON đã rà secrets để Tú review. Không cần ch�
 
 - Tú: Ready #129, snapshot quyền/baseline thật sau merge; nguồn/ngày seed
   gốc chưa có log. [Rotation/bàn giao secret](SPRINT5_NEON_SECURE_ROTATION_20261023.md)
-  vẫn chờ Tài xác nhận dừng, chốt kho bí mật và log thực thi/cập nhật secret.
+  đã có xác nhận cả An/Tài dừng Neon (Tài 21:37, An nhắc lại 21:40); còn
+  áp dụng password và bàn giao qua kênh đã thống nhất, log/cập nhật secret.
 - Tài: độc lập Player/Quiz/Editor, ưu tiên 90%/sticky kèm API/DB trên fixture
   riêng; đối chiếu bốn placeholder skip với test thay thế hoặc bổ sung khi thiếu.
 - Nhóm: media demo đủ 90%/retry, dashboard latest/best và mẫu số nhiều cặp;
   sau merge #130 cập nhật mapping/SHA theo thực tế.
 - Quân: approve/merge, chốt SHA và QA tổng hợp. Giữ #116 mở, chưa chốt toàn
   Sprint 5/C4 đạt; không đổi skip thành pass hoặc bắt chạy lại vì checklist cũ.
+
+## 7. Bổ sung chat/email lúc 21:37–21:40 ngày 23/10
+
+Tài đã xác nhận dừng backend Neon, trong lúc chờ chỉ chạy QA local. Sau khi
+nhận cấu hình mới qua kênh bảo mật, Tài sẽ cập nhật .env, health/login rồi
+tiếp tục QA Neon trên fixture riêng. An đã dừng, tự cập nhật môi trường riêng,
+mở runtime mới db:check/health. Xác nhận dừng không được coi là rotation đã xong.
+
+Đã fetch/đọc source các PR dưới đây. Main vẫn b018eed, chưa có các thay đổi
+này; không merge code QA vào #129. Số CI là Tài báo qua email, chưa đọc API
+hoặc chạy lại các nhánh trong lượt reviewer này; không cộng vào 204 của #129.
+
+| PR / head Git | Thay đổi đã đọc | Tài báo / giới hạn |
+| --- | --- | --- |
+| #131 / 162bd5c1a6f31e26755291bc0831aa03b1578f4b | Mapping REV-05 tới quiz-threshold của #130 | Checks xanh; row #129 được đồng bộ cùng nội dung để tránh xung đột |
+| #132 / 6f50cf8935da0f3bfa33fc330ac2fec0470fe1ef | PLAYER-COMP-90-01 seek 92% rồi kiểm completed; STICKY-01 từ progress đã hoàn thành, tua về đầu và kiểm DB | Playwright 113 pass/4 skip; media MP4 local, không thay evidence 90%/retry CDN dùng chung |
+| #133 / c98dcbf769a614476f05bf47233feae856536605 | Dashboard latest 59.94, best 79.92; ba attempts của một cặp student/quiz đã nộp | Backend 203 theo Tài; chưa thay đối chiếu nhiều cặp student/quiz |
+| #134 / ec9fbe8bfa487e9e6c01884049db84c97c72162f | PG-20 durations 100/1000/7/11/333; dropped 403; processing reject progress; failed giữ vị trí 50/ẩn URL; draft student404/owner200 | Backend 203/0/0 theo Tài; chưa xóa bốn placeholder skip, Quân quyết định mapping/dọn khi merge |
+
+Không còn ghi bốn nhóm edge-case là chưa có test: đã có source trong #134.
+Vẫn cần đối chiếu phạm vi trước khi đóng placeholder: #134 chưa assert giữ
+progress cũ khi chuyển processing hoặc visibility admin; không suy từ kiểm
+owner/failed thành đã phủ cả admin/processing. Tài/Quân chốt test thay thế.
+CDN 90%/retry và QA Neon Player/Quiz/Editor của Tài vẫn chờ kết nối mới.

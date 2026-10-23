@@ -1,4 +1,4 @@
-Refs #36, #116, #128, #130.
+Refs #36, #116, #128, #130, #131, #132, #133, #134.
 
 Thêm hai regression kiểm tra rollback toàn bộ answers/answer_options,
 submission, lesson_progress và enrollment khi lỗi progress INSERT hoặc
@@ -20,11 +20,14 @@ Quân review c2862b8 và báo CI run 39828486285: backend 204/0/0, frontend 30,
 lint/build đạt, Playwright 111/4 skip; báo riêng lượt ghép tạm main/#130 local
 204/0/0. Nguồn email review, chưa đọc CI qua API; không cộng các lượt hoặc
 gán kết quả cho commit tài liệu sau review. Cập nhật tiếp theo chỉ là hồ
-sơ/mapping: #128 đã merge main b018eed; REV-05 có source #130/chờ merge.
+sơ/mapping: #128 đã merge main b018eed; REV-05 có source #130/chờ merge,
+row đồng bộ #131. Đã đọc/ghi nhận #132 Player local, #133 latest/best và
+#134 edge cases; không coi các nhánh đó đã merge hoặc bốn skip đã pass.
 
 An báo runtime/login mới thành công; Tài báo db:check/health/login ở
 49af414, Player/Quiz/Editor chưa chạy trên lượt đó. Còn snapshot Neon đầy đủ
 admin flags/ownership/quyền 13 bảng sau merge #129, rotation/bàn giao secret
-theo log thực tế, ngày seed gốc chưa có log và QA/media theo phân công. Giữ
+theo log thực tế (An/Tài đã xác nhận dừng, chưa có log áp dụng password mới),
+ngày seed gốc chưa có log và QA/media theo phân công. Giữ
 #116 mở; không kết luận toàn Sprint 5/C4 đạt. Không thay schema/service sản
 phẩm hoặc dữ liệu/quyền Neon trong các thay đổi của PR.

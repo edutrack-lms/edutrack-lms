@@ -31,10 +31,11 @@ tạm DEMO_LOGIN_PASSWORD. Không còn chờ bàn giao demo theo tin trước. C
 xuất hiện trong chat, cập nhật DATABASE_URL qua Environment settings/kênh
 chia sẻ bí mật, rồi mở runtime mới kiểm tra db:check/health. **Không gửi URL
 mới qua chat, kể cả tin nhắn riêng.** Dùng [quy trình hiện tại](SPRINT5_NEON_SECURE_ROTATION_20261023.md)
-thay chỉ dẫn bàn giao qua tin nhắn trong các bản trước. **An đã dừng backend;
-Tài chưa xác nhận dừng trong thông tin nhận được. Môi trường An là Chỉ mình
-tôi, An sẽ tự cập nhật secret; không yêu cầu quyền chỉnh môi trường đó.** Cần
-chốt công cụ chia sẻ bí mật/người nhận và nhận xác nhận Tài trước khi Run SQL.
+thay chỉ dẫn bàn giao qua tin nhắn trong các bản trước. **An và Tài đều đã
+xác nhận dừng backend dùng Neon** (Tài 21:37, An nhắc lại 21:40 ngày 23/10).
+An tự cập nhật secret trong môi trường Chỉ mình tôi. Dùng kênh bảo mật đã
+thống nhất; nếu chưa biết tên kênh/người nhận thì làm rõ, không yêu cầu Tài
+xác nhận dừng lại hoặc bắt nhóm đổi công cụ đã chọn.
 Chưa xác nhận áp dụng password/cập nhật secret/kiểm tra sau rotation này.
 
 **Nếu An báo URL mới giống password cũ:** dùng
@@ -177,8 +178,8 @@ session cleanup chỉ kết thúc runtime. Đây chưa phải thực thi trên N
 **Cập nhật 23/10: bàn giao qua Environment settings hoặc kênh chia sẻ bí mật,
 không gửi URL qua chat riêng.** An sẽ tự cập nhật môi trường Chỉ mình tôi.
 Chỉ sau bước 2 thành công, dùng file03 cùng bộ đưa vào kho bí mật đã thống
-nhất, cấp quyền riêng cho người nhận để An/Tài tự cập nhật. Chốt công cụ và
-email/người nhận trước khi áp dụng password; chờ Tài xác nhận dừng backend.
+nhất, cấp quyền riêng cho người nhận để An/Tài tự cập nhật. Dùng đúng công
+cụ/người nhận đã thống nhất; xác nhận dừng backend của cả hai đã có.
 URL đã có host thật và password mới; không thêm [] hay <> bao quanh.
 
 Mở file bằng PowerShell đang dùng ở mục 2:

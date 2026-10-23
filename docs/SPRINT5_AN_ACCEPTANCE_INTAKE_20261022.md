@@ -24,9 +24,11 @@ trên runtime mới. Không gửi URL mới qua chat, kể cả tin nhắn riên
 [quy trình hiện tại](SPRINT5_NEON_SECURE_ROTATION_20261023.md).
 
 **Bổ sung tiếp:** An xác nhận đã dừng backend; môi trường `edutrack-lms`
-để Chỉ mình tôi nên An tự cập nhật DATABASE_URL. Tài chưa có xác nhận dừng
-backend trong tin được chuyển tiếp. Nhóm chưa cung cấp tên kho bí mật đang
-dùng; chốt kênh/quyền đọc riêng cho An và chờ Tài trước khi thực thi rotation.
+để Chỉ mình tôi nên An tự cập nhật DATABASE_URL. Tin bổ sung 21:37 ngày 23/10:
+Tài xác nhận đã dừng backend Neon, chỉ chạy QA local lúc chờ. An nhắc lại
+21:40 cả hai đã dừng, Tú có thể đổi password và bàn giao qua kênh đã thống
+nhất. Không còn chờ Tài xác nhận dừng. Reviewer chưa biết tên công cụ cụ thể;
+dùng kênh hai bên đã chốt, không bắt chọn lại vì thiếu tên trong hồ sơ.
 Không yêu cầu Tú truy cập môi trường riêng của An hoặc gửi URL qua chat.
 
 Nguồn: ảnh email thông báo comment mới của `Vanan1507` trên #116 do Tú cung

@@ -10,6 +10,8 @@ Mục 11 là tin chờ demo trước đó; mục 12 là yêu cầu rotation trư
 ai cập nhật cấu hình. **Mục 13** là tin mới nhất: An đã dừng, An tự cập nhật
 môi trường riêng, chờ Tài dừng và chốt công cụ chia sẻ bí mật. **Mục 14** là
 phản hồi review Quân và báo cáo runtime Tài; không bỏ qua rotation.
+**Mục 15** cập nhật tin bổ sung: Tài đã dừng, QA #131–#134 đã có source;
+không dùng lại câu chờ Tài xác nhận dừng ở các mẫu lịch sử.
 Nguồn và giới hạn ở [bản review An](SPRINT5_AN_EVIDENCE_REVIEW_20261022.md).
 
 **Nếu An báo URL vừa gửi có password giống URL cũ:** dùng
@@ -249,6 +251,9 @@ Mình đã nhận kết quả login demo và việc xóa biến tạm. Mình s�
 
 ## 13. An đã dừng; chờ Tài và thống nhất kho bí mật
 
+Mục này giữ tin trước khi Tài xác nhận dừng lúc 21:37; không gửi lại câu
+nhờ Tài dừng. Dùng mục 15 cho trạng thái hiện tại.
+
 Chưa biết nhóm đang dùng công cụ nào; không báo đã dùng/cấu hình một công cụ
 khi chưa có xác nhận. 1Password giới hạn email là phương án đề xuất, không
 phải trạng thái hiện có. Không cần cấp quyền Environment settings cho Tú.
@@ -267,7 +272,7 @@ Ready khi đã bấm và xác nhận trên GitHub.
 
 Mình đã mapping REV-05 tới test #130 tại f6044ca, ghi chờ merge; không còn để “chưa có”. Sau khi #129 merge, mình sẽ bổ sung snapshot chỉ đọc gồm admin flags, ownership/kế thừa và quyền 13 bảng. Reviewer chưa có cấu hình Neon; nếu cần nhờ An/Tài chạy checker trong runtime đã cấu hình và gửi JSON để mình đối chiếu, operator ghi đúng người chạy. Giữ #116 mở cho QA/media/snapshot còn thiếu.
 
-Rotation/bàn giao DATABASE_URL vẫn theo kênh bí mật, chờ Tài xác nhận dừng backend và chốt công cụ/người nhận; login thành công không được coi là đã hoàn tất rotation.
+Rotation/bàn giao DATABASE_URL vẫn theo kênh bí mật. An/Tài đều đã xác nhận dừng Neon; còn áp dụng password, bàn giao/cập nhật cấu hình và kiểm tra sau rotation. Login trước đó không được coi là đã hoàn tất rotation.
 ```
 
 Sau merge #129, nếu nhờ An thực thi snapshot (không gửi secret):
@@ -277,4 +282,15 @@ Sau merge #129, nếu nhờ An thực thi snapshot (không gửi secret):
 node scripts/verify-sprint5-runtime.cjs --operator An --phase after > runtime-after-An.json
 
 Gửi giúp JSON đã rà secrets để mình đối chiếu admin flags, ownership/kế thừa, schema và quyền 13 bảng. Ghi SHA/thời gian thực tế; không gửi DATABASE_URL. Đây là snapshot sau các lượt thử, không đặt thành before; không cần chạy lại UI đã có kết quả chỉ để bổ sung quyền.
+```
+
+## 15. Cả An/Tài đã dừng; tiếp tục rotation và ghi nhận QA mới
+
+Không ghi đã đổi password/Ready khi chưa thực hiện. Đây là tin để Tú sao
+chép; không có tin nào được gửi từ reviewer qua công cụ.
+
+```text
+Mình đã nhận cả An và Tài xác nhận dừng backend dùng Neon. Mình sẽ áp dụng một bộ password mới cho edutrack_backend_an, xử lý session cũ và bàn giao DATABASE_URL qua kênh bảo mật đã thống nhất, không gửi vào chat/#116. An tự cập nhật Environment settings rồi mở runtime mới kiểm tra db:check và /health; Tài cập nhật cấu hình riêng trước khi tiếp tục QA Neon.
+
+Mình đã cập nhật hồ sơ theo review của Quân và QA #130–#134; không yêu cầu chạy lại evidence An đã được chấp nhận hoặc viết lại test Tài đã gửi. Các PR/test bổ sung ghi đúng head và phạm vi, không coi bốn placeholder skip đã pass. Mình sẽ chuyển #129 Ready for review; sau merge bổ sung snapshot quyền chỉ đọc gồm admin flags, ownership/kế thừa và 13 bảng. Giữ #116 mở cho các phần còn thiếu.
 ```
