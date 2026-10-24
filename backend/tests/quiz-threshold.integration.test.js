@@ -91,8 +91,13 @@ test('unrounded quiz pass threshold stays consistent across API reads, retries a
         assert.equal((await request('POST', `/submissions/${first.id}/submit`, below)).passed, false);
         assert.equal((await request('GET', '/me/courses')).items[0].enrollmentStatus, 'completed');
 
-        const third = await start('student');
-        assert.equal((await request('POST', `/submissions/${third.id}/submit`, { answers: [] })).passed, false);
+                const third = await start('student');
+        // Fixture maxAttempts=4; lượt này là lượt thứ 3, còn quota.
+        // answersRevealed=true đến từ lần đạt thật trước đó.
+        const thirdResult = await request('POST', `/submissions/${third.id}/submit`, { answers: [] });
+        assert.equal(thirdResult.passed, false);
+        assert.equal(thirdResult.answersRevealed, true, 'after a genuine pass, a later failed attempt with quota left keeps solutions open');
+        assert.equal((await request('GET', `/submissions/${third.id}`)).answersRevealed, true, 'reload must keep solutions open');
         assert.equal((await request('GET', `/courses/${courseId}`)).courseProgress.percent, 100, 'completion remains sticky');
         const other = await start('second');
         const otherFailed = await request('POST', `/submissions/${other.id}/submit`, below, 'second');
