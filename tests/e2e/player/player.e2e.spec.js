@@ -393,6 +393,10 @@
     page.on('request', (r) => {
       if (r.url().includes('/progress') && r.method() === 'POST') posts.push(r.postDataJSON());
     });
+    const postResponses = [];
+    page.on('response', (r) => {
+      if (r.url().includes('/progress') && r.request().method() === 'POST') postResponses.push(r);
+    });
     const saveRes = page.waitForResponse(
       (r) => r.url().includes('/progress') && r.request().method() === 'POST',
       { timeout: 25_000 }
@@ -410,6 +414,8 @@
     const res = await saveRes;
     expect(res.status()).toBe(200);
     const last = posts[posts.length - 1];
+    const lastRes = postResponses[postResponses.length - 1];
+    expect(lastRes.status()).toBe(200);
     // Seeded duration is 120 s; 108 s is 90 percent. The saved position must be below it.
     expect(last.watchedSeconds).toBeLessThan(108);
 
