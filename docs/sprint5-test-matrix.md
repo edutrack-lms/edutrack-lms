@@ -29,7 +29,7 @@ thái D1 khác là kết quả CI/main mới.
 |---|---|---|---|---|---|---|---|
 | QZ-AUTH-01 | `maxAttempts` phải >= 1 | Giảng viên đăng nhập | Tạo quiz với `maxAttempts: 0` | HTTP 400, không tạo quiz | API | `sprint5.integration.test.js` (dòng ~48) | Đã có |
 | QZ-AUTH-02 | Đáp án đúng được lưu đầy đủ trong `options.is_correct`; `answer_options` chỉ lưu lựa chọn của bài nộp | Quiz có câu multiple choice | Tạo và đọc lại quiz definition | Đáp án đúng còn nguyên trong `options.is_correct`; không tạo dữ liệu `answer_options` khi tạo quiz | API, DB | `quiz-migration.integration.test.js` | Đã có (kiểm tra thêm ở D2) |
-| QZ-AUTH-03 | Sửa quiz khi đã có bài nộp phải bị khóa | Quiz đã có ít nhất 1 submission | Sửa nội dung quiz | HTTP 409, mã lỗi `QUIZ_LOCKED` | API | Có một phần trong `sprint5.integration.test.js` | Cần viết (kiểm tra đủ các trường hợp) |
+| QZ-AUTH-03 | Sửa quiz khi đã có bài nộp phải bị khóa | Quiz đã có ít nhất 1 submission | Sửa nội dung quiz | HTTP 409, mã lỗi `QUIZ_LOCKED` | API | `quiz.api.spec.js` (QZ-AUTH-03: sửa quiz khi đã có bài nộp bị 409) | Đã có (còn thiếu ca đổi loại câu và xóa quiz, xem QZ-AUTH-04/05) |
 | QZ-AUTH-04 | Đổi loại câu hỏi sau khi có bài nộp phải bị chặn | Quiz đã có submission | Đổi single ↔ multiple | HTTP 409 | API | Có một phần | Cần viết |
 | QZ-AUTH-05 | Xóa quiz đã có lượt làm bị khóa | Quiz đã có attempt | `DELETE /api/v1/quizzes/{quizId}` | HTTP 409 `QUIZ_LOCKED` | API | Cần kiểm tra | Cần viết |
 
@@ -62,6 +62,7 @@ thái D1 khác là kết quả CI/main mới.
 | QZ-SUB-03 | Lỗi khi ghi progress phải rollback toàn bộ | Có trigger giả lỗi trên `lesson_progress` | Nộp bài | HTTP 500; không lưu answers, score | API, DB | `sprint5.integration.test.js` (trigger trong try/finally) | Đã có |
 | QZ-SUB-04 | Completion đã đạt thì không bị hạ lại | Đã đạt bài trước đó | Nộp lượt sau với điểm thấp hơn | Completion vẫn giữ nguyên | API, DB | `sprint5.integration.test.js` ("... sticky completion ...") | Đã có |
 | QZ-SUB-05 | Migration bị lỗi giữa chừng không để dữ liệu nửa vời | Dữ liệu cũ đã có | Chạy migration lỗi | Rollback, schema và dữ liệu không đổi | DB | `quiz-migration.integration.test.js` | Đã có (kiểm tra thêm ở D2) |
+| QZ-SUB-06 | Nộp lại cùng đáp án vẫn được chấp nhận, điểm không đổi | Lượt đã nộp | Nộp lại cùng đáp án | HTTP 200, điểm không đổi | API | `quiz.api.spec.js` (tên trong log: "QZ-SUB-01: nộp lại cùng đáp án vẫn 200 và điểm không đổi") | Đã có |
 
 ## E. Công khai đáp án (BR-03)
 
