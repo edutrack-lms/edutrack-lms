@@ -1,0 +1,52 @@
+{
+  "tag": "AN-CDN-STICKY-20261025",
+  "sourceSha": "33b52d750d1dd5c2026954c2d3c77316519ae276",
+  "createdAt": "2026-10-24T20:35:21.451Z",
+  "courseId": "77d4e3fb-b839-4177-86f6-aaa79a03a3bc",
+  "moduleId": "be77d689-6f6d-4f30-823f-566997c01e22",
+  "lessonId": "94630425-988d-4c2a-91d3-79d90f854a3e",
+  "instructorId": "778418cd-b2ff-4f9f-9997-33f6d33d5131",
+  "studentId": "9e1e5893-4490-420f-a080-dea6146e7488",
+  "media": {
+    "url": "https://vjs.zencdn.net/v/oceans.mp4",
+    "storedDurationSeconds": 46,
+    "browserDurationSeconds": 46.613333
+  },
+  "requests": [
+    {
+      "name": "instructorLogin",
+      "status": 200,
+      "requestId": "req_8e92ec42-7c7c-4b17-b65c-ae3dd700f11a"
+    },
+    {
+      "name": "studentRegister",
+      "status": 201,
+      "requestId": "req_f5f53ccb-7670-4cf2-b7c9-4336f73af24b"
+    },
+    {
+      "name": "studentLogin",
+      "status": 200,
+      "requestId": "req_57c73507-c7b4-41d3-b05b-907239f73ce5"
+    },
+    {
+      "name": "courseCreate",
+      "status": 201,
+      "requestId": "req_6f968b9f-b2ad-481e-8c72-d01b3d18aece"
+    },
+    {
+      "name": "moduleCreate",
+      "status": 201,
+      "requestId": "req_16d3391c-4209-488e-a66f-788b067f1d8f"
+    },
+    {
+      "name": "lessonCreate",
+      "status": 201,
+      "requestId": "req_f1713419-9e25-4153-a6c5-a2ae29462d81"
+    },
+    {
+      "name": "studentEnroll",
+      "status": 201,
+      "requestId": "req_172fbcb8-3782-483f-97ec-20490861b6c5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "status": "OK",
+  "database": "edutrack_integration",
+  "role": "edutrack_backend_an",
+  "postgresVersion": "17.11",
+  "health": {
+    "httpStatus": 200,
+    "status": "OK",
+    "message": "Database connected"
+  }
+}

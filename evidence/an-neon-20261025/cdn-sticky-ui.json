@@ -1,0 +1,95 @@
+{
+  "recordedAt": "2026-10-24T20:41:36.904Z",
+  "sourceSha": "33b52d750d1dd5c2026954c2d3c77316519ae276",
+  "tag": "AN-CDN-STICKY-20261025",
+  "courseId": "77d4e3fb-b839-4177-86f6-aaa79a03a3bc",
+  "lessonId": "94630425-988d-4c2a-91d3-79d90f854a3e",
+  "studentId": "9e1e5893-4490-420f-a080-dea6146e7488",
+  "steps": [
+    {
+      "step": "student-login",
+      "httpStatus": 200,
+      "requestId": "req_64ee4ede-c83b-41ca-9965-5583826a7544"
+    },
+    {
+      "step": "cdn-browser-playback",
+      "media": {
+        "duration": 46.613333,
+        "width": 960,
+        "height": 400,
+        "error": null
+      }
+    },
+    {
+      "step": "42-of-46-completed",
+      "httpStatus": 200,
+      "requestId": "req_b35299d0-6f06-44e9-9db0-71fc28dc60db",
+      "body": {
+        "percent": 91.3,
+        "completed": true,
+        "lastPosition": 42
+      },
+      "db": {
+        "last_position": 42,
+        "percent": "91.30",
+        "completed": true
+      }
+    },
+    {
+      "step": "rewind-to-20-sticky-completion",
+      "httpStatus": 200,
+      "requestId": "req_1d09c1a0-fe38-4bf5-8746-19fd94734ef5",
+      "body": {
+        "percent": 91.3,
+        "completed": true,
+        "lastPosition": 20
+      },
+      "db": {
+        "last_position": 20,
+        "percent": "91.30",
+        "completed": true
+      }
+    },
+    {
+      "step": "reload-restores-position-and-sticky-completion",
+      "media": {
+        "currentTime": 20,
+        "readyState": 4,
+        "error": null
+      },
+      "api": {
+        "status": 200,
+        "requestId": "req_af74d9a1-5252-4aee-8c5a-dc41445e7d30",
+        "lessonProgress": {
+          "percent": 91.3,
+          "completed": true,
+          "lastPosition": 20
+        },
+        "courseProgress": {
+          "requiredLessons": 1,
+          "completedLessons": 1,
+          "percent": 100,
+          "completed": true
+        }
+      },
+      "db": {
+        "last_position": 20,
+        "percent": "91.30",
+        "completed": true
+      }
+    }
+  ],
+  "observedProgressPosts": [
+    {
+      "watchedSeconds": 20
+    },
+    {
+      "watchedSeconds": 42
+    },
+    {
+      "watchedSeconds": 20
+    }
+  ],
+  "status": "PASS",
+  "finalScreenshot": "unavailable-after-functional-assertions"
+}

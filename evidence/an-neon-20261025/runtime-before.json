@@ -1,0 +1,303 @@
+{
+  "recordedAt": "2026-10-24T20:34:28.790Z",
+  "sourceSha": "33b52d750d1dd5c2026954c2d3c77316519ae276",
+  "scope": "backend configuration; read-only DB snapshot; no HTTP/UI acceptance",
+  "seedSourceSha": "f8f4b24683ca4dd489871bb94fc1e1bddd4007e9",
+  "seedExecutedAt": null,
+  "checks": [
+    {
+      "name": "expected database",
+      "passed": true
+    },
+    {
+      "name": "expected runtime role",
+      "passed": true
+    },
+    {
+      "name": "read-only transaction",
+      "passed": true
+    },
+    {
+      "name": "LOGIN and schema USAGE",
+      "passed": true
+    },
+    {
+      "name": "no administrative flags or schema CREATE",
+      "passed": true
+    },
+    {
+      "name": "no database/schema/application table ownership, including inherited roles",
+      "passed": true
+    },
+    {
+      "name": "DML privileges on all 13 application tables",
+      "passed": true
+    },
+    {
+      "name": "eight original demo account identities",
+      "passed": true
+    },
+    {
+      "name": "baseline totalStudents",
+      "passed": true
+    },
+    {
+      "name": "baseline submittedStudentQuizPairs",
+      "passed": true
+    },
+    {
+      "name": "baseline averageScore",
+      "passed": true
+    },
+    {
+      "name": "baseline passRate",
+      "passed": true
+    },
+    {
+      "name": "baseline progress new",
+      "passed": true
+    },
+    {
+      "name": "baseline progress active",
+      "passed": true
+    },
+    {
+      "name": "baseline progress failed",
+      "passed": true
+    },
+    {
+      "name": "baseline progress passed",
+      "passed": true
+    },
+    {
+      "name": "baseline progress sticky",
+      "passed": true
+    },
+    {
+      "name": "sticky latest score remains 0",
+      "passed": true
+    }
+  ],
+  "operator": "An",
+  "phase": "before",
+  "connection": {
+    "database": "edutrack_integration",
+    "role": "edutrack_backend_an",
+    "postgres_version": "17.11 (11592b3)",
+    "transaction_read_only": "on"
+  },
+  "roleFlags": {
+    "rolcanlogin": true,
+    "rolsuper": false,
+    "rolcreatedb": false,
+    "rolcreaterole": false,
+    "rolreplication": false,
+    "rolbypassrls": false,
+    "schema_usage": true,
+    "schema_create": false
+  },
+  "ownership": {
+    "owns_database": false,
+    "owns_public_schema": false,
+    "owns_application_table": false
+  },
+  "tablePrivileges": [
+    {
+      "table_name": "answer_options",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "answers",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "courses",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "enrollments",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "lesson_progress",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "lessons",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "modules",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "options",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "questions",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "quizzes",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "submissions",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "users",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "video_assets",
+      "present": true,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    }
+  ],
+  "baseline": {
+    "courseId": "1ad2af83-de44-5cd8-a5f0-63ec34066177",
+    "metrics": {
+      "totalStudents": 5,
+      "submittedStudentQuizPairs": 3,
+      "averageScore": 83.33,
+      "passRate": 66.67
+    },
+    "progress": {
+      "new": {
+        "requiredLessons": 2,
+        "completedLessons": 0,
+        "percent": 0,
+        "completed": false
+      },
+      "active": {
+        "requiredLessons": 2,
+        "completedLessons": 0,
+        "percent": 0,
+        "completed": false
+      },
+      "failed": {
+        "requiredLessons": 2,
+        "completedLessons": 1,
+        "percent": 50,
+        "completed": false
+      },
+      "passed": {
+        "requiredLessons": 2,
+        "completedLessons": 2,
+        "percent": 100,
+        "completed": true
+      },
+      "sticky": {
+        "requiredLessons": 2,
+        "completedLessons": 2,
+        "percent": 100,
+        "completed": true
+      }
+    },
+    "stickyLatestScore": 0,
+    "fingerprintSha256": "10922ee130b3c23597f86fd6b723b1f1cf603a55838ad9821b21be1f395f3be1",
+    "fingerprintScope": "13 scoped tables; users only id/email/role/status; video assets only id/lesson_id/duration/status; excludes credentials and video URLs",
+    "rowCounts": {
+      "users": 8,
+      "courses": 1,
+      "modules": 1,
+      "lessons": 3,
+      "video_assets": 2,
+      "enrollments": 5,
+      "quizzes": 1,
+      "questions": 2,
+      "options": 5,
+      "submissions": 5,
+      "answers": 8,
+      "answer_options": 7,
+      "lesson_progress": 7
+    }
+  },
+  "protectedFixtures": {
+    "courses": [
+      {
+        "id": "1669375b-583c-5433-a434-a4e0dbb41845",
+        "status": "draft"
+      },
+      {
+        "id": "578a4af8-42f5-4ffb-93f1-2d6c13fe88ec",
+        "status": "published"
+      },
+      {
+        "id": "795e5d8c-02de-47cd-b6d5-8276a000c93f",
+        "status": "published"
+      }
+    ],
+    "quizzes": [
+      {
+        "id": "669c3db6-956c-4f59-9595-0f2f99b5ff51",
+        "lesson_id": "b7b684ac-218c-4794-8bf9-a94b1a25f46c",
+        "status": "published"
+      },
+      {
+        "id": "a385ae6a-38d3-487f-8fb6-eccafa2eb51b",
+        "lesson_id": "6bf397c0-d920-5035-ac08-61d4a20334c9",
+        "status": "published"
+      },
+      {
+        "id": "da65ce70-707a-4bf5-8231-93455c458d8c",
+        "lesson_id": "5868a924-d083-4e67-82df-35823b8cfab1",
+        "status": "published"
+      }
+    ]
+  },
+  "status": "PASS"
+}
