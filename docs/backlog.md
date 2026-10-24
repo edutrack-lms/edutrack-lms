@@ -14,8 +14,8 @@
 | **Sprint 1** | Khởi động, SRS, Kiến trúc nền tảng | 5 | Đã hoàn thiện Gherkin AC |
 | **Sprint 2** | Auth / RBAC & Database nền tảng | 5 | **Đã hoàn thành** — 23 Auth tests passed (Coverage 86.96%); 4 ownership tests pending ngoài phạm vi Sprint 2 (chờ Course/Submission API). Xem chi tiết tại `docs/sprint2-review.md`. |
 | **Sprint 3** | Quản lý khóa học & Enrollment | 8 | **Đã hoàn thành** — Hoàn tất luồng API và UI cho Course/Enrollment (PR #78, #79, #80), chốt contract OpenAPI. Chi tiết tại `docs/sprint3-review.md`. |
-| **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | **Đã kết thúc sprint, còn phần nghiệm thu chuyển tiếp** (Chờ bằng chứng Player E2E trên trình duyệt thực tế). Xem chi tiết tại `docs/sprint4-review.md`. |
-| **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 8 | **Đã hoàn thiện Gherkin AC** (Gồm 5 issue Quiz/AI + các issue Tiến độ/Dashboard cơ bản chuyển từ Sprint 6 theo D3). |
+| **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | **Đã kết thúc sprint, còn phần nghiệm thu chuyển tiếp** (Chờ bằng chứng Player E2E độc lập trên Neon & sửa test #132; Issue #33 còn mở). Xem `docs/sprint4-review.md`. |
+| **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 8 | **Triển khai lõi đã tích hợp, còn hoàn thiện QA và hồ sơ nghiệm thu** (Đã đóng #35, #36, #38, #39, #41, #75, #112; giữ mở #33, #37, #116). Xem `docs/sprint5-review.md`. |
 | **Sprint 6** | Tiến độ tổng quan & Dashboard cơ bản | 3 | Tiêu đề + User Story tóm tắt (Phần cơ bản đã chuyển sang Sprint 5; Sprint 6 giữ lại: Watch time, Drop-off point, Event aggregation, Audit log) |
 | **Sprint 7** | Video Analytics nâng cao & At-risk Flag | 8 | Tiêu đề + User Story tóm tắt |
 | **Sprint 8** | Testing, Deployment & Báo cáo bảo vệ | 5 | Tiêu đề + User Story tóm tắt |
@@ -645,10 +645,13 @@ Scenario: Hoàn thành tài liệu đặc tả Event Tracking
 
 ### SPRINT 5: Quiz Engine & Chấm điểm tự động
 
-> **Liên kết kỹ thuật & Scope:**
-> - Triển khai Backend tại PR [#109](https://github.com/edutrack-lms/edutrack-lms/pull/109) giải quyết Issue #35 và #39.
-> - Nguồn contract chuẩn: `docs/openapi-spec.yaml` và tài liệu bàn giao `backend/SPRINT5_HANDOFF.md` (nhánh `codex/sprint5-backend`).
-> **Ghi chú chuyển tiếp (Scope Transfer - Quyết định D3):** Tiếp nhận tính năng % hoàn thành khóa học (FR-16), Dashboard cá nhân (FR-17) và Dashboard giảng viên (FR-18, UI-08) từ Sprint 4 nhằm hoàn htiện phần tiến độ học tập song song với bài kiểm tra trắc nghiệm.
+> **Hiện trạng kỹ thuật & Minh chứng tích hợp (Snapshot 23/10/2026):**
+> - **Mốc code `main` tích hợp:** `48121b3b5031a5cf0274ae39625a54c857f18cc4` (Merge PR #129).
+> - **Các Issue đã đóng theo nghiệm thu thành phần:** #11, #12, #35 (Backend Quiz), #36 (DB Migration 005 & ACID), #38 (At-risk spec), #39 (Tiến độ khóa & Dashboard), #41 (Công thức tiến độ bài bắt buộc), #75 (Shared pool/DI), #112 (Lỗi resume cụ thể).
+> - **Các Issue nghiệm thu còn MỞ (Open):** 
+>   - Issue **#33**: QA Player chuyển tiếp C4 (chờ sửa test PR #132 và nghiệm thu CDN 90%/retry).
+>   - Issue **#37**: QA tổng hợp Quiz/Player, mapping test cases và dọn dẹp placeholder.
+>   - Issue **#116**: Hồ sơ tích hợp Neon, snapshot quyền runtime role và seed demo.
 
 #### [FE-QUIZ-01] Giao diện Quiz & Quiz Result (UI-05, UI-06)
 

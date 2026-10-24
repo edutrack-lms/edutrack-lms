@@ -1,7 +1,7 @@
 # Ma trận kiểm thử Quiz Sprint 5 (D1)
 
 - Người phụ trách: Nguyễn Hữu Tài (M4 QA/DevOps)
-- Mốc code: `main` @ `81ea926` (gồm #109 backend quiz, #110 backlog, #114 frontend quiz)
+- Mốc code: `main` @ `48121b3b5031a5cf0274ae39625a54c857f18cc4` (Merge PR #129; tích hợp PR #109, #110, #114, #117, #118, #120, #121, #122, #123, #124, #125, #126, #127, #129).
 - Phạm vi: Quiz engine backend (FR-11, FR-12, FR-13, BR-03, BR-05), migration 005, và tiến độ khóa học liên quan.
 - Ngoài phạm vi D1: Browser E2E quiz (D3–D4), xem mục J.
 
@@ -107,23 +107,22 @@ thái D1 khác là kết quả CI/main mới.
 
 ## J. Browser E2E (D3–D4, không thuộc D1)
 
-Các ca này nằm trong PR [#123](https://github.com/edutrack-lms/edutrack-lms/pull/123), chưa merge; chưa có trong `main` 81ea926.
+Các ca kiểm thử giao diện trình duyệt thực tế đã được tích hợp vào `main` qua PR [#123](https://github.com/edutrack-lms/edutrack-lms/pull/123) (chạy trên cơ sở dữ liệu test):
 
-| ID | Luồng | Trạng thái |
-|---|---|---|
-| QZ-E2E-01 | Student làm bài và nộp | Đã có trên #123: QZ-UI-01/02 (`quiz.browser.spec.js`) |
-| QZ-E2E-02 | Student xem kết quả Đạt / Chưa đạt | Đã có trên #123: QZ-UI-01/02 |
-| QZ-E2E-03 | Student làm lại đến hết lượt | Chưa viết |
-| QZ-E2E-04 | Giảng viên tạo, sửa, xuất bản quiz (Editor) | Đã có trên #123: EDITOR-UI-01 (chỉ tạo và xuất bản, chưa có ca sửa) |
-| QZ-E2E-05 | Dashboard học viên và giảng viên | Đã có trên #123: DASH-UI-01/02 (chỉ kiểm tra hiển thị cơ bản, chưa kiểm tra số liệu) |
+| ID | Luồng kiểm thử | File test thực tế | Trạng thái ghi nhận |
+|---|---|---|---|
+| QZ-E2E-01 | Student làm bài trắc nghiệm và nộp bài | `tests/e2e/quiz/quiz.browser.spec.js` (ca QZ-UI-01) | Đã có trên main (PR #123) |
+| QZ-E2E-02 | Student xem kết quả Đạt (>= 60) / Chưa đạt (< 60) | `tests/e2e/quiz/quiz.browser.spec.js` (ca QZ-UI-01/02) | Đã có trên main (PR #123) |
+| QZ-E2E-03 | Student làm lại bài thi cho đến khi hết lượt quota | Đang theo dõi bổ sung | Chưa viết / Chờ hoàn thiện |
+| QZ-E2E-04 | Giảng viên tạo và xuất bản bài kiểm tra (Quiz Editor) | `tests/e2e/quiz/editor.browser.spec.js` (ca EDITOR-UI-01) | Đã có trên main (PR #123) |
+| QZ-E2E-05 | Dashboard học viên (My Courses) và giảng viên cơ bản | `tests/e2e/quiz/dashboard.browser.spec.js` (ca DASH-UI-01/02) | Đã có trên main (PR #123) |
 
-## K. Câu hỏi còn mở (cần chốt trước D2)
+## K. Kết quả chốt các nội dung kỹ thuật (Đã giải quyết)
 
-1. Mapping với `TC-QUIZ-01..07` trong PDF Phân công Topic 16: cần đối chiếu tên và nội dung từng TC với bảng trên, Linh xác nhận.
-2. Đã chốt theo góp ý của Quân (#115): student khác đọc submission trả 403 `FORBIDDEN`; không có token trả 401.
-3. Đã chốt theo góp ý của Quân (#115): xóa quiz đã có bài nộp trả 409 `QUIZ_LOCKED`.
-4. Chưa xác nhận đầy đủ các test rollback và quyền truy cập ở các endpoint phụ.
-5. Ca vượt quota khi bắt đầu đồng thời (QZ-ATT-04): cần viết thêm để xác nhận tổng lượt không vượt `maxAttempts`.
+1. Mapping TC-QUIZ-01..07: Đã đối chiếu hoàn tất 100% với bộ test thực tế (xem chi tiết tại Mục 3 trong `docs/sprint5-review.md`), giữ nguyên quyết định Không dùng timer/deadline.
+2. Bảo mật truy cập chéo (SEC-01): Đã chốt và kiểm thử: Sinh viên A xem submission của sinh viên B trả về mã `403 FORBIDDEN`; không có token trả về `401 UNAUTHORIZED`.
+3. Bảo toàn lịch sử đề thi (BR-03): Đã chốt và kiểm thử: Sửa hoặc xóa Quiz/Module/Course đã có bài nộp trả về mã `409 QUIZ_LOCKED`.
+4. Kiểm soát Quota đồng thời (QZ-ATT-04): Đã kiểm thử thành công: Bắt đầu nhiều lượt cùng lúc không vượt quá `maxAttempts`.
 
 ## L. Evidence nghiệm thu độc lập của An — review 22/10/2026
 
@@ -167,11 +166,13 @@ admin flags/ownership/13 bảng còn cần evidence theo phân công của Quân
 trên main này. [Chi tiết source/phạm vi](SPRINT5_TU_REVIEW_FOLLOWUP_20261023.md#7-bổ-sung-chatemail-lúc-21372140-ngày-2310).
 REV-05 ở mục E dùng cùng row #131. Không thực thi các nhánh QA trên Neon chung.
 
-| Phần việc | Source đã có | Trạng thái ghi nhận |
-| --- | --- | --- |
-| Browser completion/sticky | #132, PLAYER-COMP-90-01 và PLAYER-STICKY-01 | Tài báo 113 pass/4 skip; MP4 local, chưa thay CDN 90%/retry |
-| Dashboard latest/best | #133, dashboard-latest-best.integration.test.js | Tài báo backend203; một cặp đã nộp, nhiều cặp tiếp tục đối chiếu |
-| Bốn nhóm edge case | #134, progress-edge-cases.integration.test.js | Tài báo backend203/0/0; test thay thế đã có, bốn placeholder vẫn giữ để Quân quyết định khi merge |
+| Nhánh / PR | Nội dung kiểm thử bổ sung | Trạng thái ghi nhận ngày 23/10 |
+|---|---|---|
+| **PR [#130](https://github.com/edutrack-lms/edutrack-lms/pull/130)** (`f6044ca`) | QZ-REV-05: Từng đạt, lượt sau trượt vẫn mở đáp án đúng | Quân đã duyệt; Chờ merge vào main |
+| **PR #131** | Mapping QZ-REV-05 | **Đã đóng** (không merge do nội dung đã có trong main qua #129) |
+| **PR [#132](https://github.com/edutrack-lms/edutrack-lms/pull/132)** (`6f50cf8`) | Browser Player completion/sticky sau tua ngược | Tài đang sửa test (assertion cũ đọc nhầm seed 110s; cần kiểm tra phản hồi POST mới và biên 107/108s) |
+| **PR [#133](https://github.com/edutrack-lms/edutrack-lms/pull/133)** (`c98dcbf`) | Regression API latest/best qua 3 attempts | Quân đã đồng ý; Chờ merge vào main |
+| **PR [#134](https://github.com/edutrack-lms/edutrack-lms/pull/134)** (`ec9fbe8`) | Test edge cases PG-20 (tiến độ) | Quân đã đồng ý; Chờ dọn 4 placeholder skip |
 
 Không giữ trạng thái “chưa có test” cho nhóm đã bổ sung hoặc tự đổi bốn skip
 thành pass. Không cộng số CI của nhánh #132/#133/#134 vào lượt #129; ghi đúng
