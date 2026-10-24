@@ -313,8 +313,4 @@ test.describe('Course Detail — lesson quiz và pending', () => {
     expect(lesson, 'lesson quiz phải có trong outline').toBeTruthy();
     expect(lesson.progress).toBeNull();
   });
-
-  test.skip('enrollment dropped => không có progress — TODO seed đổi status enrollment qua DB (cần tên bảng/cột từ Tú)', async () => {});
-  test.skip('video processing/failed vẫn giữ progress đã lưu nhưng ẩn URL — TODO seed asset 3 trạng thái (#99)', async () => {});
-  test.skip('course draft: student không thấy, owner/admin thấy — TODO seed course draft', async () => {});
 });
