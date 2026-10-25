@@ -119,7 +119,20 @@ Các ca kiểm thử giao diện trình duyệt thực tế đã được tích 
 
 ## K. Kết quả chốt các nội dung kỹ thuật (Đã giải quyết)
 
-1. Mapping TC-QUIZ-01..07: Đã đối chiếu hoàn tất 100% với bộ test thực tế (xem chi tiết tại Mục 3 trong `docs/sprint5-review.md`), giữ nguyên quyết định Không dùng timer/deadline.
+1. **Bảng đối chiếu chi tiết 7 Test Case cốt lõi (TC-QUIZ-01..07) với Test thực tế:**
+
+| TC gốc (Topic 16) | Ý nghĩa / Yêu cầu nghiệp vụ | Test File / Case thực tế | Loại | PR / Head / Run | Trạng thái ghi nhận |
+|---|---|---|---|---|---|
+| **TC-QUIZ-01** | Nộp bài rỗng tính 0 điểm, không crash | `backend/tests/sprint5.integration.test.js` (QZ-SC-01) | API | PR #109 (`0d21755`) | **Pass** |
+| **TC-QUIZ-02** | Chấm Single/Multiple choice all-or-nothing; đạt khi điểm thô $\ge 60\%$ | `quiz.api.spec.js` (QZ-SC-03/04), `quiz-threshold.integration.test.js` | API | PR #109, #118, #121 | **Pass** (59.995% hiển thị 60 nhưng passed = false) |
+| **TC-QUIZ-03** | Quota `maxAttempts` tính cả lượt đầu; hết lượt trả về 403 | `sprint5.integration.test.js` (QZ-ATT-01), `quiz.security-dashboard.api.spec.js` | API | PR #109, #118 | **Pass** (403 ATTEMPTS_EXHAUSTED) |
+| **TC-QUIZ-04** | Idempotency: nộp lại cùng đáp án trả kết quả cũ; đổi đáp án trả 409 | `sprint5.integration.test.js` (QZ-SUB-01/02) | API | PR #109 (`0d21755`) | **Pass** (409 SUBMISSION_LOCKED) |
+| **TC-QUIZ-05** | Chấm điểm tự động & Transaction ACID rollback toàn bộ | `sprint5.integration.test.js`, `quiz-acid-rollback.integration.test.js` | API, DB | PR #109, #129 | **Pass chức năng** (Hiệu năng < 1s là mục tiêu thiết kế, chưa đo benchmark tải) |
+| **TC-QUIZ-06** | Giấu đáp án khi chưa đạt/còn lượt; mở khi đạt hoặc hết lượt; chặn truy cập chéo (403) | `quiz.api.spec.js`, `quiz-threshold.integration.test.js` | API | PR #118, PR #130 (`f6044ca`, đã merge) | **Pass** (QZ-REV-01..03, QZ-SEC-01) |
+| **TC-QUIZ-07** | Khóa nội dung đề thi sau attempt đầu tiên (409 QUIZ_LOCKED) | `sprint5.integration.test.js` (QZ-AUTH-03..05), `editor.browser.spec.js` | API, UI | PR #109, PR #123, PR #135 | **Đang chờ xác nhận thêm** theo comment Tài ở #37 và review #135 |
+
+> *Ghi chú:* Giữ vững quyết định **Không dùng timer/deadline** trong Sprint 5; xử lý "quá hạn" hoàn toàn theo cơ chế kiểm soát Quota lượt làm bài (TC-QUIZ-03).
+
 2. Bảo mật truy cập chéo (SEC-01): Đã chốt và kiểm thử: Sinh viên A xem submission của sinh viên B trả về mã `403 FORBIDDEN`; không có token trả về `401 UNAUTHORIZED`.
 3. Bảo toàn lịch sử đề thi (BR-03): Đã chốt và kiểm thử: Sửa hoặc xóa Quiz/Module/Course đã có bài nộp trả về mã `409 QUIZ_LOCKED`.
 4. Kiểm soát Quota đồng thời (QZ-ATT-04): Đã kiểm thử thành công: Bắt đầu nhiều lượt cùng lúc không vượt quá `maxAttempts`.
@@ -168,11 +181,11 @@ REV-05 ở mục E dùng cùng row #131. Không thực thi các nhánh QA trên 
 
 | Nhánh / PR | Nội dung kiểm thử bổ sung | Trạng thái ghi nhận ngày 23/10 |
 |---|---|---|
-| **PR [#130](https://github.com/edutrack-lms/edutrack-lms/pull/130)** (`f6044ca`) | QZ-REV-05: Từng đạt, lượt sau trượt vẫn mở đáp án đúng | Quân đã duyệt; Chờ merge vào main |
+| **PR [#130](https://github.com/edutrack-lms/edutrack-lms/pull/130)** (`f6044ca`) | QZ-REV-05: Từng đạt, lượt sau trượt vẫn mở đáp án đúng | đã merge vào `main` |
 | **PR #131** | Mapping QZ-REV-05 | **Đã đóng** (không merge do nội dung đã có trong main qua #129) |
 | **PR [#132](https://github.com/edutrack-lms/edutrack-lms/pull/132)** (`6f50cf8`) | Browser Player completion/sticky sau tua ngược | Tài đang sửa test (assertion cũ đọc nhầm seed 110s; cần kiểm tra phản hồi POST mới và biên 107/108s) |
 | **PR [#133](https://github.com/edutrack-lms/edutrack-lms/pull/133)** (`c98dcbf`) | Regression API latest/best qua 3 attempts | Quân đã đồng ý; Chờ merge vào main |
-| **PR [#134](https://github.com/edutrack-lms/edutrack-lms/pull/134)** (`ec9fbe8`) | Test edge cases PG-20 (tiến độ) | Quân đã đồng ý; Chờ dọn 4 placeholder skip |
+| **PR [#134](https://github.com/edutrack-lms/edutrack-lms/pull/134)** (`ec9fbe8`) | Test edge cases PG-20 (tiến độ) | đã merge vào `main` |
 
 Không giữ trạng thái “chưa có test” cho nhóm đã bổ sung hoặc tự đổi bốn skip
 thành pass. Không cộng số CI của nhánh #132/#133/#134 vào lượt #129; ghi đúng

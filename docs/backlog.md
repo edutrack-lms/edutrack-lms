@@ -14,7 +14,7 @@
 | **Sprint 1** | Khởi động, SRS, Kiến trúc nền tảng | 5 | Đã hoàn thiện Gherkin AC |
 | **Sprint 2** | Auth / RBAC & Database nền tảng | 5 | **Đã hoàn thành** — 23 Auth tests passed (Coverage 86.96%); 4 ownership tests pending ngoài phạm vi Sprint 2 (chờ Course/Submission API). Xem chi tiết tại `docs/sprint2-review.md`. |
 | **Sprint 3** | Quản lý khóa học & Enrollment | 8 | **Đã hoàn thành** — Hoàn tất luồng API và UI cho Course/Enrollment (PR #78, #79, #80), chốt contract OpenAPI. Chi tiết tại `docs/sprint3-review.md`. |
-| **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | **Đã kết thúc sprint, còn phần nghiệm thu chuyển tiếp** (Chờ bằng chứng Player E2E độc lập trên Neon & sửa test #132; Issue #33 còn mở). Xem `docs/sprint4-review.md`. |
+| **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | **Đã kết thúc sprint, còn phần nghiệm thu chuyển tiếp** (Issue #33 còn mở). Xem `docs/sprint4-review.md`. |
 | **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 8 | **Triển khai lõi đã tích hợp, còn hoàn thiện QA và hồ sơ nghiệm thu** (Đã đóng #35, #36, #38, #39, #41, #75, #112; giữ mở #33, #37, #116). Xem `docs/sprint5-review.md`. |
 | **Sprint 6** | Tiến độ tổng quan & Dashboard cơ bản | 3 | Tiêu đề + User Story tóm tắt (Phần cơ bản đã chuyển sang Sprint 5; Sprint 6 giữ lại: Watch time, Drop-off point, Event aggregation, Audit log) |
 | **Sprint 7** | Video Analytics nâng cao & At-risk Flag | 8 | Tiêu đề + User Story tóm tắt |
@@ -645,6 +645,8 @@ Scenario: Hoàn thành tài liệu đặc tả Event Tracking
 
 ### SPRINT 5: Quiz Engine & Chấm điểm tự động
 
+> **Nguồn Contract:** `docs/openapi-spec.yaml` và `backend/SPRINT5-HANDOFF.md`
+> FR-16, FR-17 và FR-18 (scope D3) được chuyển tiếp từ Sprint 4 sang Sprint 5.
 > **Hiện trạng kỹ thuật & Minh chứng tích hợp (Snapshot 23/10/2026):**
 > - **Mốc code `main` tích hợp:** `48121b3b5031a5cf0274ae39625a54c857f18cc4` (Merge PR #129).
 > - **Các Issue đã đóng theo nghiệm thu thành phần:** #11, #12, #35 (Backend Quiz), #36 (DB Migration 005 & ACID), #38 (At-risk spec), #39 (Tiến độ khóa & Dashboard), #41 (Công thức tiến độ bài bắt buộc), #75 (Shared pool/DI), #112 (Lỗi resume cụ thể).

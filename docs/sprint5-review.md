@@ -27,8 +27,9 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
 - **Bằng chứng (PRs đã merge trên `main`):**
   - PR #109: Triển khai toàn bộ Quiz Engine, Progress và Dashboard APIs.
   - PR #124, #125, #127: Cấu hình DB pool dùng chung, tài liệu quyền runtime role trên Neon.
-  - Kết quả Backend test suite: **202 passed / 0 failed / 0 skipped** (Node 22 / PostgreSQL 14).
-
+  - Quiz Engine: Chấm điểm tự động chức năng pass (mục tiêu thiết kế < 1s, chưa có bài đo benchmark tải cụ thể); hỗ trợ Multiple-Choice all-or-nothing; kiểm soát quota `maxAttempts`.
+    - Khóa đề thi và bảo vệ lịch sử: Khóa đề thi (`409 QUIZ_LOCKED`) ngay **sau attempt đầu tiên** (kể cả chưa submit); không cho phép sửa đề hoặc xóa cha làm mất lịch sử thi.
+    - Số liệu kiểm thử Backend: Mốc PR #109 đạt 202 passed (local/isolated test); tích hợp trên `main` mốc PR #129 / PR #136 (CI run #40081825837) đạt **204 passed / 0 failed / 0 skipped**.
 ### 2.2 Frontend (An — M1)
 - **Tính năng hoàn thành:**
   - Giao diện Quiz Player (`FE-QUIZ-01`): hỗ trợ linh hoạt Radio (Single choice) và Checkbox (Multiple choice); **không hiển thị timer / không deadline** theo đúng cam kết trải nghiệm học tập không áp lực.
@@ -36,10 +37,10 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
   - Student Dashboard (`FE-PROGRESS-01` - UI-01): hiển thị danh sách khóa học kèm thanh tiến độ CSS và điểm quiz nộp gần nhất.
   - Instructor Analytics Dashboard (UI-08): kết xuất danh sách học viên, tiến độ và các chỉ số (Average Score, Pass Rate) bằng HTML/CSS thuần mượt mà.
   - Tích hợp và nghiệm thu độc lập trên cloud database Neon: hoàn tất kiểm thử trình duyệt thực tế các luồng Editor, Quiz, Player (mốc 90%, pause/resume, retry khi mất mạng) ngày 22/10/2026.
-- **Bằng chứng (PR đã merge trên `main`):**
-  - PR #114: Giao diện Quiz Player, Result và các màn hình Dashboard.
-  - Báo cáo nghiệm thu Neon độc lập ngày 22/10/2026 (SHA `bae1560`, 30 frontend unit tests pass, build pass).
-
+- **Bằng chứng nghiệm thu Frontend** (An bàn giao):
+    - Gói ngày 22/10 (MP4 localhost 120s): Đạt 107s incomplete, 108s complete, seek back 20s/reload giữ sticky.
+    - Gói bổ sung CDN (ref `f330880`, 11/11 checksums và 3 ảnh đã review): Chấp nhận các bước 41/46 incomplete, lỗi 1 POST và retry 42/46 complete thành công. Còn chờ: Evidence CDN tua ngược/reload sticky và kiểm thử Neon độc lập của Tài.
+    - Ngày seed gốc giữ trạng thái "chưa xác minh".
 ### 2.3 Database (Tú — M3)
 - **Tính năng hoàn thành:**
   - Triển khai `migrations/005_quiz_engine.sql`:
@@ -50,10 +51,10 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
   - Đảm bảo tính nhất quán Transaction ACID khi nộp bài: lưu answers, options, submission score, lesson_progress và enrollment trong 1 transaction duy nhất; rollback 100% khi phát sinh lỗi.
   - Xây dựng công cụ seed demo fixtures (`scripts/seed-sprint5-demo.js`) phục vụ kiểm thử lặp lại.
   - Tiếp nhận và bảo toàn dữ liệu Neon sau đợt verify ngày 20/10.
-- **Bằng chứng (PRs đã merge trên `main` & Test Evidence):**
-  - PR #109, #117, #120, #126: Migration 005, bộ seed fixtures và biên bản bàn giao dữ liệu Neon.
-  - Test evidence độc lập: `quiz-migration.integration.test.js` pass (kiểm tra upgrade/rerun/rollback) và 2 ca regression test ACID rollback đạt 100%.
-
+- **Bằng chứng & Nghiệm thu Database (Tú — M3):**
+  - Migration 005 (`005_quiz_engine.sql`) và 2 regression test ACID rollback đã merge trên `main`. Issue #36 đã đóng theo đúng AC.
+  - Snapshot quyền Database: Quân đã chính thức chấp nhận snapshot của Tú tại Issue #116 (comment 6372580173, đạt 18/18 checks, baseline quyền READ ONLY 13 bảng và timezone fingerprint khớp với An). Không yêu cầu Tú bổ sung snapshot nữa.
+  - Phần còn lại của Issue #116: Chờ Tài hoàn tất chạy kiểm thử và xác minh runtime độc lập trên máy Tài.
 ### 2.4 QA & Testing (Tài — M4)
 - **Tiến độ đã ghi nhận trên `main` (Mốc `48121b3`):**
   - Đã merge bộ test API Quiz/Progress/Video và Browser E2E Quiz/Editor/Dashboard (PR #118, #121, #123).
@@ -70,17 +71,17 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
 
 ## 3. CHECKPOINT C5 VERIFICATION
 ### 3.1 Các hạng mục ĐÃ NGHIỆM THU (Core Features):
-- [x] Quiz Engine hoạt động chính xác theo contract OpenAPI; nộp bài chấm tự động tức thì (< 1s).
-- [x] Multiple-choice thực thi đúng luật all-or-nothing; nộp bài rỗng tính 0 điểm; điểm thực $\ge 60$ đạt (passed: true).
-- [x] Database Migration 005 và cơ chế Transaction ACID rollback hoàn chỉnh (#36 đã đóng).
+- [x] Quiz Engine hoạt động chính xác theo contract OpenAPI; nộp bài chấm tự động (hiệu năng < 1s là mục tiêu thiết kế, chức năng đạt).
+- [x] Multiple-choice thực thi đúng luật all-or-nothing; nộp bài rỗng tính 0 điểm; điểm thực $\ge 60$ đạt (`passed: true`).
+- [x] Khóa đề thi sau attempt đầu tiên (`409 QUIZ_LOCKED`), bảo vệ đáp án theo `answersRevealed`.
+- [x] Database Migration 005 và Transaction ACID rollback hoàn chỉnh (#36 đã đóng). Snapshot quyền Tú đã được duyệt (#116).
 - [x] Dashboard học viên (My Courses/latest score) và giảng viên (analytics/best score) hiển thị đúng số liệu cơ bản qua CSS thuần.
-- [x] Cấu hình Neon WebSocket pool và script seed demo đã có trên `main` (#75 đã đóng).
 - [x] Đặc tả At-risk rule đã merge (#38 đã đóng).
 
 ### 3.2 Các hạng mục CÒN MỞ & ĐANG THEO DÕI (Open Items):
-- [ ] **Checkpoint C4 chuyển tiếp (Issue #33 còn MỞ):** Chưa chốt nghiệm thu toàn bộ. Chờ Tài sửa xong test PR #132 và bổ sung evidence CDN 90%/retry độc lập trên Neon.
-- [ ] **QA tổng hợp & Dọn dẹp test (Issue #37 còn MỞ):** Chờ dọn 4 placeholder skip trong Playwright và chốt mapping test sau khi merge #130, #133, #134.
-- [ ] **Hồ sơ tích hợp Neon (Issue #116 còn MỞ):** Tú bổ sung snapshot quyền runtime READ ONLY 13 bảng và xác minh độc lập trên máy Tài.
+- [ ] **Checkpoint C4 chuyển tiếp (Issue #33 còn MỞ):** Chưa nghiệm thu dứt điểm. Đã merge PR #113, #121 và evidence bước đầu của An; còn chờ Tài sửa test PR #132 (sửa biên 108s và seek race) cùng evidence CDN tua ngược/reload sticky.
+- [ ] **QA tổng hợp & Dọn dẹp test (Issue #37 còn MỞ):** Đã merge PR #130 (QZ-REV-05) và PR #134; còn chờ PR #133 và dọn 4 placeholder skip trong Playwright.
+- [ ] **Hồ sơ tích hợp Neon (Issue #116 còn MỞ):** Chờ Tài chạy kiểm thử và xác minh runtime độc lập trên máy Tài.
 ---
 
 ## 4. HẠNG MỤC CHUYỂN TIẾP SANG SPRINT 6
