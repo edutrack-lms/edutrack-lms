@@ -645,15 +645,15 @@ Scenario: Hoàn thành tài liệu đặc tả Event Tracking
 
 ### SPRINT 5: Quiz Engine & Chấm điểm tự động
 
-> **Nguồn Contract:** `docs/openapi-spec.yaml` và `backend/SPRINT5-HANDOFF.md`
-> FR-16, FR-17 và FR-18 (scope D3) được chuyển tiếp từ Sprint 4 sang Sprint 5.
-> **Hiện trạng kỹ thuật & Minh chứng tích hợp (Snapshot 23/10/2026):**
-> - **Mốc code `main` tích hợp:** `48121b3b5031a5cf0274ae39625a54c857f18cc4` (Merge PR #129).
+> **Nguồn Contract:** `docs/openapi-spec.yaml` và `backend/SPRINT5_HANDOFF.md`
+> FR-16, FR-17 và FR-18 (scope D3) được chuyển tiếp từ Sprint 4 sang Sprint 5 theo đúng quyết định đã chốt.
+> **Hiện trạng kỹ thuật & Minh chứng tích hợp (Snapshot 25/10/2026):**
+> - **Mốc code `main` tích hợp:** `bcbdf9a` (Merge PR #129, #130, #133, #134).
 > - **Các Issue đã đóng theo nghiệm thu thành phần:** #11, #12, #35 (Backend Quiz), #36 (DB Migration 005 & ACID), #38 (At-risk spec), #39 (Tiến độ khóa & Dashboard), #41 (Công thức tiến độ bài bắt buộc), #75 (Shared pool/DI), #112 (Lỗi resume cụ thể).
-> - **Các Issue nghiệm thu còn MỞ (Open):** 
->   - Issue **#33**: QA Player chuyển tiếp C4 (chờ sửa test PR #132 và nghiệm thu CDN 90%/retry).
->   - Issue **#37**: QA tổng hợp Quiz/Player, mapping test cases và dọn dẹp placeholder.
->   - Issue **#116**: Hồ sơ tích hợp Neon, snapshot quyền runtime role và seed demo.
+> - **Các Issue nghiệm thu BẮT BUỘC GIỮ MỞ (Open):** 
+>   - Issue **#33**: QA Player chuyển tiếp C4 (chờ Tài sửa test PR #132 timeout POST 0 và nghiệm thu Neon độc lập; gói CDN An ref `2c04ac6` đã đạt).
+>   - Issue **#37**: QA tổng hợp Quiz/Player (chờ hoàn tất PR #132).
+>   - Issue **#116**: Hồ sơ tích hợp Neon, snapshot quyền runtime role (Tú đã đạt 18/18 checks; chờ Tài chạy test độc lập).
 
 #### [FE-QUIZ-01] Giao diện Quiz & Quiz Result (UI-05, UI-06)
 

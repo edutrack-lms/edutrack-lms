@@ -1,7 +1,7 @@
 # Ma trận kiểm thử Quiz Sprint 5 (D1)
 
 - Người phụ trách: Nguyễn Hữu Tài (M4 QA/DevOps)
-- Mốc code: `main` @ `48121b3b5031a5cf0274ae39625a54c857f18cc4` (Merge PR #129; tích hợp PR #109, #110, #114, #117, #118, #120, #121, #122, #123, #124, #125, #126, #127, #129).
+- Mốc code: `main` @ `bcbdf9a` (đã merge PR #130, #133, #134; tích hợp đầy đủ backend quiz, course progress, regression latest/best và dọn dẹp placeholder).
 - Phạm vi: Quiz engine backend (FR-11, FR-12, FR-13, BR-03, BR-05), migration 005, và tiến độ khóa học liên quan.
 - Ngoài phạm vi D1: Browser E2E quiz (D3–D4), xem mục J.
 
@@ -119,23 +119,23 @@ Các ca kiểm thử giao diện trình duyệt thực tế đã được tích 
 
 ## K. Kết quả chốt các nội dung kỹ thuật (Đã giải quyết)
 
-1. **Bảng đối chiếu chi tiết 7 Test Case cốt lõi (TC-QUIZ-01..07) với Test thực tế:**
+### 1. Bảng đối chiếu 7 Test Case cốt lõi (TC-QUIZ-01..07)
 
-| TC gốc (Topic 16) | Ý nghĩa / Yêu cầu nghiệp vụ | Test File / Case thực tế | Loại | PR / Head / Run | Trạng thái ghi nhận |
-|---|---|---|---|---|---|
-| **TC-QUIZ-01** | Nộp bài rỗng tính 0 điểm, không crash | `backend/tests/sprint5.integration.test.js` (QZ-SC-01) | API | PR #109 (`0d21755`) | **Pass** |
-| **TC-QUIZ-02** | Chấm Single/Multiple choice all-or-nothing; đạt khi điểm thô $\ge 60\%$ | `quiz.api.spec.js` (QZ-SC-03/04), `quiz-threshold.integration.test.js` | API | PR #109, #118, #121 | **Pass** (59.995% hiển thị 60 nhưng passed = false) |
-| **TC-QUIZ-03** | Quota `maxAttempts` tính cả lượt đầu; hết lượt trả về 403 | `sprint5.integration.test.js` (QZ-ATT-01), `quiz.security-dashboard.api.spec.js` | API | PR #109, #118 | **Pass** (403 ATTEMPTS_EXHAUSTED) |
-| **TC-QUIZ-04** | Idempotency: nộp lại cùng đáp án trả kết quả cũ; đổi đáp án trả 409 | `sprint5.integration.test.js` (QZ-SUB-01/02) | API | PR #109 (`0d21755`) | **Pass** (409 SUBMISSION_LOCKED) |
-| **TC-QUIZ-05** | Chấm điểm tự động & Transaction ACID rollback toàn bộ | `sprint5.integration.test.js`, `quiz-acid-rollback.integration.test.js` | API, DB | PR #109, #129 | **Pass chức năng** (Hiệu năng < 1s là mục tiêu thiết kế, chưa đo benchmark tải) |
-| **TC-QUIZ-06** | Giấu đáp án khi chưa đạt/còn lượt; mở khi đạt hoặc hết lượt; chặn truy cập chéo (403) | `quiz.api.spec.js`, `quiz-threshold.integration.test.js` | API | PR #118, PR #130 (`f6044ca`, đã merge) | **Pass** (QZ-REV-01..03, QZ-SEC-01) |
-| **TC-QUIZ-07** | Khóa nội dung đề thi sau attempt đầu tiên (409 QUIZ_LOCKED) | `sprint5.integration.test.js` (QZ-AUTH-03..05), `editor.browser.spec.js` | API, UI | PR #109, PR #123, PR #135 | **Đang chờ xác nhận thêm** theo comment Tài ở #37 và review #135 |
+| Mã TC gốc | Yêu cầu nghiệp vụ gốc | Test Case / File test thực tế | Loại | Mốc tích hợp & PR | Trạng thái ghi nhận |
+|:---:|---|---|:---:|:---:|:---:|
+| **TC-QUIZ-01** | Nộp bài hợp lệ | `sprint5.integration.test.js` (ca QZ-SC-02: nộp bài hợp lệ 60đ đạt)<br>`quiz.api.spec.js` (QZ-SC-02) | API | PR #109 (main `bcbdf9a`) | **Đã có trên main (Pass)** |
+| **TC-QUIZ-02** | Nộp bài rỗng | `sprint5.integration.test.js` (ca QZ-SC-01: nộp rỗng 0 điểm, không lỗi) | API | PR #109 (main `bcbdf9a`) | **Đã có trên main (Pass)** |
+| **TC-QUIZ-03** | Nộp 2 lần (cùng attempt) | `sprint5.integration.test.js` (ca QZ-SUB-01/02: gửi lại cùng đáp án trả kết quả cũ - Idempotent) | API/DB | PR #109 (main `bcbdf9a`) | **Đã có trên main (Pass)** |
+| **TC-QUIZ-04** | Sửa attempt đã submit bị chặn | `sprint5.integration.test.js` (ca QZ-SUB-02: nộp khác đáp án sau submit trả `409 SUBMISSION_LOCKED`) | API/DB | PR #109 (main `bcbdf9a`) | **Đã có trên main (Pass)** |
+| **TC-QUIZ-05** | Đáp án sai (Multiple-choice all-or-nothing) | `quiz.api.spec.js` (ca QZ-SC-03 chọn thiếu đáp án → 0đ; ca QZ-SC-04 chọn thêm đáp án sai → 0đ) | API | PR #118, #121 (main `bcbdf9a`) | **Đã có trên main (Pass)** |
+| **TC-QUIZ-06** | Đáp án đúng & Ngưỡng đạt | `quiz-threshold.integration.test.js` (đạt khi điểm thực $\ge 60\%$; ca 59.995% hiển thị 60 nhưng `passed = false`) | API/DB | PR #109 (main `bcbdf9a`) | **Đã có trên main (Pass)** |
+| **TC-QUIZ-07** | Quiz không có quyền truy cập | `sprint5.integration.test.js` (author validation: outsider đọc draft/chưa publish trả 403, no-token trả 401)<br>`quiz.security-dashboard.api.spec.js` (SEC04/05/06: start chưa enroll trả 403, instructor không sở hữu trả 403, khách trả 401) | API | PR #109, #118 (main `bcbdf9a`) | **Đã có trên main (Pass)** |
 
-> *Ghi chú:* Giữ vững quyết định **Không dùng timer/deadline** trong Sprint 5; xử lý "quá hạn" hoàn toàn theo cơ chế kiểm soát Quota lượt làm bài (TC-QUIZ-03).
-
-2. Bảo mật truy cập chéo (SEC-01): Đã chốt và kiểm thử: Sinh viên A xem submission của sinh viên B trả về mã `403 FORBIDDEN`; không có token trả về `401 UNAUTHORIZED`.
-3. Bảo toàn lịch sử đề thi (BR-03): Đã chốt và kiểm thử: Sửa hoặc xóa Quiz/Module/Course đã có bài nộp trả về mã `409 QUIZ_LOCKED`.
-4. Kiểm soát Quota đồng thời (QZ-ATT-04): Đã kiểm thử thành công: Bắt đầu nhiều lượt cùng lúc không vượt quá `maxAttempts`.
+### 2. Các kịch bản kiểm thử bổ sung (Ngoài 7 TC gốc)
+- **Kiểm soát Quota (FR-13):** `QZ-ATT-01..04` kiểm tra `maxAttempts` tính cả lượt đầu; hết lượt trả về `403 ATTEMPTS_EXHAUSTED` (đã pass trên `main`).
+- **Chính sách giấu/mở đáp án (BR-03):** `QZ-REV-01..03` và ca `QZ-REV-05` (từng đạt, lượt sau trượt vẫn mở đáp án) đã merge trên `main` qua PR #130 (`f6044ca`).
+- **Khóa đề thi sau attempt đầu tiên:** `QZ-AUTH-03..05` trả về `409 QUIZ_LOCKED` khi sửa/xóa quiz đã có attempt (đã có ở PR #109, #123 và #135).
+- **Quy định về thời gian:** Hệ thống phục vụ tự học (self-paced), **không có timer/deadline trong Sprint 5**; không đồng nhất khái niệm "quá hạn" với quota số lượt làm bài.
 
 ## L. Evidence nghiệm thu độc lập của An — review 22/10/2026
 
@@ -179,13 +179,12 @@ admin flags/ownership/13 bảng còn cần evidence theo phân công của Quân
 trên main này. [Chi tiết source/phạm vi](SPRINT5_TU_REVIEW_FOLLOWUP_20261023.md#7-bổ-sung-chatemail-lúc-21372140-ngày-2310).
 REV-05 ở mục E dùng cùng row #131. Không thực thi các nhánh QA trên Neon chung.
 
-| Nhánh / PR | Nội dung kiểm thử bổ sung | Trạng thái ghi nhận ngày 23/10 |
+| Nhánh / PR | Nội dung kiểm thử bổ sung | Trạng thái ghi nhận |
 |---|---|---|
-| **PR [#130](https://github.com/edutrack-lms/edutrack-lms/pull/130)** (`f6044ca`) | QZ-REV-05: Từng đạt, lượt sau trượt vẫn mở đáp án đúng | đã merge vào `main` |
-| **PR #131** | Mapping QZ-REV-05 | **Đã đóng** (không merge do nội dung đã có trong main qua #129) |
-| **PR [#132](https://github.com/edutrack-lms/edutrack-lms/pull/132)** (`6f50cf8`) | Browser Player completion/sticky sau tua ngược | Tài đang sửa test (assertion cũ đọc nhầm seed 110s; cần kiểm tra phản hồi POST mới và biên 107/108s) |
-| **PR [#133](https://github.com/edutrack-lms/edutrack-lms/pull/133)** (`c98dcbf`) | Regression API latest/best qua 3 attempts | Quân đã đồng ý; Chờ merge vào main |
-| **PR [#134](https://github.com/edutrack-lms/edutrack-lms/pull/134)** (`ec9fbe8`) | Test edge cases PG-20 (tiến độ) | đã merge vào `main` |
+| **PR [#130](https://github.com/edutrack-lms/edutrack-lms/pull/130)** (`f6044ca`) | QZ-REV-05: Từng đạt, lượt sau trượt vẫn mở đáp án đúng | **Đã merge vào `main`** (`bcbdf9a`) |
+| **PR [#133](https://github.com/edutrack-lms/edutrack-lms/pull/133)** (`c98dcbf`) | Regression API latest/best qua 3 attempts (2 cặp đã nộp) | **Đã merge vào `main`** (`bcbdf9a`) |
+| **PR [#134](https://github.com/edutrack-lms/edutrack-lms/pull/134)** (`7a58957`) | Bổ sung test edge cases PG-20 và **dọn sạch 4 placeholder skip** | **Đã merge vào `main`** (`bcbdf9a`) |
+| **PR [#132](https://github.com/edutrack-lms/edutrack-lms/pull/132)** (Head `5f6f68e`) | Browser Player completion/sticky sau tua ngược | Đã sửa điểm 108s và đọc seed cũ; reviewer ghi nhận còn lỗi timeout 2/3 lượt tại POST 0 do race condition khi seek. **Chưa merge**. |
 
 Không giữ trạng thái “chưa có test” cho nhóm đã bổ sung hoặc tự đổi bốn skip
 thành pass. Không cộng số CI của nhánh #132/#133/#134 vào lượt #129; ghi đúng
