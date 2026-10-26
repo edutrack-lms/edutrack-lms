@@ -55,23 +55,17 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
   - Snapshot quyền Database: Quân đã chấp nhận snapshot của Tú tại Issue #116 (comment 6372580173, đạt 18/18 checks, baseline và timezone fingerprint khớp với An).
   - Làm rõ cơ chế quyền: Script checker chạy transaction READ ONLY để đối soát an toàn, còn runtime role thực tế có đầy đủ quyền DML trên 13 bảng (không phải role chỉ đọc). Không yêu cầu Tú bổ sung snapshot.
   - Phần còn lại của Issue #116: Chờ Tài hoàn tất chạy kiểm thử và xác minh runtime độc lập trên máy Tài.
-- **Tiến độ đã ghi nhận trên `main` (Mốc `48121b3`):**
-  - Đã merge bộ test API Quiz/Progress/Video và Browser E2E Quiz/Editor/Dashboard (PR #118, #121, #123).
-    - Đóng Issue #41 theo AC công thức tiến độ bài bắt buộc (0/25/50/75/100%).
-    - Đóng Issue #112 giải quyết lỗi resume cụ thể của Player.
-    - Số liệu CI chính thức (Run #39828486285 tại PR #129): **Backend 204 passed / 0 failed / 0 skipped**; **Playwright 111 passed / 4 skipped**; Frontend unit tests 30 passed.
-- **Các phần bổ sung đang hoàn thiện (Chưa merge vào `main`):**
-  - PR #130: Test QZ-REV-05 (mở đáp án khi từng đạt dù lần sau trượt) — Quân đã duyệt, chờ merge.
-  - PR #132: Kiểm thử Browser Player Sticky/Completion — **Tài đang sửa test** do assertion chưa bắt đúng lần lưu mới (DB giữ last_position=110 từ seed).
-  - PR #133: Regression API latest/best qua 3 attempts — Chờ merge.
-  - PR #134: Test edge cases PG-20 — Chờ dọn 4 placeholder skip.
-  - 
+
 ### 2.4 QA & Testing (Tài — M4)
-- **Tiến độ đã ghi nhận trên `main` (Mốc `bcbdf9a`):**
+- **Tiến độ đã ghi nhận trên `main` (Mốc `f4b69c6`):**
   - Đã merge đầy đủ các PR kiểm thử: PR #118, #121, #123, PR #130 (QZ-REV-05), PR #133 (regression latest/best), PR #134 (edge cases PG-20 và **đã dọn sạch 4 placeholder skip**).
-  - Số liệu CI chính thức (Run #40167641977 tại PR #136): **Backend 207 passed / 0 failed / 0 skipped**; **Frontend 30 passed**; **Playwright 111 passed / 0 skipped**. (Lưu ý: Run #39828486285 tại mốc PR #129 với số liệu 204/111/4 skip được lưu làm nhãn lịch sử).
-- **Phần bổ sung còn chờ:**
-  - PR #132 (Head `5f6f68e`): Đã sửa lỗi biên 108s và điểm đọc seed cũ; đang khắc phục lỗi timeout 2/3 lượt tại POST 0 do race condition khi seek trước khi merge.
+  - Đóng Issue #41 theo AC công thức tiến độ bài bắt buộc (0/25/50/75/100%).
+  - Đóng Issue #112 giải quyết lỗi resume cụ thể của Player.
+  - **Số liệu CI cập nhật:**
+    - CI Run #40301148942 (merge `01aad57` với `main` `f4b69c6`): **Backend 208 passed / 0 failed / 0 skipped**; **Frontend 30 passed**; **Playwright 111 passed / 0 failed / 0 skipped** (đã tích hợp các dòng AUTH03/SUB04/SUB06 từ #135).
+    - *(Nhãn lịch sử các lần chạy trước: Run #39828486285 tại mốc PR #129 đạt 204/111/4 skip; Run #40167641977 đạt 207 passed)*.
+- **Cập nhật mốc review 26/10 cho PR #132 (Player E2E):**
+  - PR #132 (Head `23dd75f`) đã khắc phục hoàn toàn lỗi biên 108s và race condition, **đạt 12/12 lượt test Player local và Quân đã đồng ý merge**. Phần QA độc lập trên Neon của Tài tiếp tục theo dõi riêng.
 
 ---
 
