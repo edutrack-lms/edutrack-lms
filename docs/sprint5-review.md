@@ -4,7 +4,7 @@
 - **Sprint:** Sprint 5 (Quiz Engine, Chấm điểm tự động & Tiến độ / Dashboard cơ bản)
 - **Người lập (PO/BA):** Trần Nguyễn Nhật Linh (M5)
 - **Tình trạng:** Triển khai lõi đã tích hợp, còn hoàn thiện QA và hồ sơ nghiệm thu (Chưa chốt toàn bộ Sprint 5 hay Checkpoint C4 đạt)
-- **Commit SHA tích hợp trên main:** `bcbdf9a2330ed1c96032e8d0dea49997cbd393f0` (Merge PR #130, #133, #134)
+- **Commit SHA tích hợp trên main:** `8c4ebbed67572d66ae8c4714edd2256a46c7fc5b` (Merge PR #130, #132, #133, #134, #135, #137)
 
 ---
 
@@ -28,7 +28,7 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
   - Cấu hình kết nối Neon PostgreSQL qua WebSocket pool kết hợp fallback local pool.
 - **Bằng chứng & Số liệu Backend:**
   - PR #109: Triển khai Quiz Engine, Course Progress, Dashboard APIs (Mốc PR #109 đạt 202 passed tại local/isolated test).
-  - Tích hợp trên `main` mốc PR #129 đạt **204 passed** (CI Run #39828486285); mốc hiện tại `bcbdf9a` (Run #40167641977) đạt **207 passed / 0 failed / 0 skipped**.
+  - Số liệu kiểm thử Backend: Mốc PR #109 đạt 202 passed; mốc PR #129 đạt 204 passed; mốc hiện tại `8c4ebbe` (CI Run #40367457519) đạt **208 passed / 0 failed / 0 skipped**; Frontend 30 passed; Playwright đạt **115 passed / 0 failed / 0 skipped**.
   - Khóa đề thi (`409 QUIZ_LOCKED`): Nội dung đề thi, câu hỏi và đáp án bị khóa hoàn toàn **ngay sau khi phát sinh attempt đầu tiên** (kể cả khi attempt đang `in_progress`), không cho phép sửa đề hoặc xóa nội dung cha làm mất lịch sử thi.
   - Chấm điểm tự động: Chức năng nộp và chấm điểm pass 100%; tiêu chí phản hồi < 1.0s là mục tiêu thiết kế (chưa đo kiểm tải hiệu năng chính thức).
 
@@ -71,8 +71,9 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
   - **Số liệu CI cập nhật:**
     - CI Run #40301148942 (merge `01aad57` với `main` `f4b69c6`): **Backend 208 passed / 0 failed / 0 skipped**; **Frontend 30 passed**; **Playwright 111 passed / 0 failed / 0 skipped** (đã tích hợp các dòng AUTH03/SUB04/SUB06 từ #135).
     - *(Nhãn lịch sử các lần chạy trước: Run #39828486285 tại mốc PR #129 đạt 204/111/4 skip; Run #40167641977 đạt 207 passed)*.
-- **Cập nhật mốc review 26/10 cho PR #132 (Player E2E):**
-  - PR #132 (Head `23dd75f`) đã khắc phục hoàn toàn lỗi biên 108s và race condition, **đạt 12/12 lượt test Player local và Quân đã đồng ý merge**. Tài đã báo PASS 107/108/sticky/reload trên Neon với student mới; trạng thái: đã có báo cáo, chờ Quân đối chiếu gói evidence (chưa ghi là đã nghiệm thu đầy đủ).
+- **Cập nhật mốc 27/10 cho PR #132 & Nghiệm thu Neon:**
+  - PR [#132](https://github.com/edutrack-lms/edutrack-lms/pull/132) (Head `23dd75f`) đã khắc phục hoàn toàn lỗi biên 108s và race condition, đạt 12/12 lượt local và **đã chính thức merge vào `main` (`8c4ebbe`)**.
+  - **Báo cáo từ Tài trên môi trường Neon:** Tài đã báo cáo kết quả kiểm thử trên Neon với tài khoản sinh viên mới: đạt mốc 107s incomplete, 108s complete, tua ngược và reload giữ nguyên trạng thái sticky. Trạng thái hiện tại: **Đã có báo cáo từ QA, đang chờ Quân đối chiếu gói evidence** (chưa tự ý đổi thành đã nghiệm thu đầy đủ).
   
 ---
 
@@ -89,9 +90,9 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
 
 ### 3.2 Các hạng mục CÒN MỞ & ĐANG THEO DÕI (Open Items):
 
-- [ ] **Checkpoint C4 chuyển tiếp (Issue #33 còn MỞ):** Chưa nghiệm thu dứt điểm. Gói CDN của An (ref `2c04ac6`) đã đạt; #132 đã merge; còn chờ Tài đối chiếu evidence QA độc lập trên Neon.
-- [ ] **QA tổng hợp (Issue #37 còn MỞ):** Đã merge #130, #132, #133, #134 (đã dọn 4 placeholder skip); chờ đối chiếu evidence Neon để đóng issue.
-- [ ] **Hồ sơ tích hợp Neon (Issue #116 còn MỞ):** Chờ Tài hoàn tất xác minh runtime role độc lập trên máy Tài.
+- [ ] **Checkpoint C4 chuyển tiếp (Issue #33 còn MỞ):** Chưa chốt nghiệm thu toàn bộ C4. PR #132 đã merge vào `main` (`8c4ebbe`); An đã bàn giao gói CDN (ref `2c04ac6`). Tài đã báo PASS trên Neon; hiện đang chờ Quân đối chiếu gói evidence thực tế để hoàn tất đóng checkpoint.
+- [ ] **QA tổng hợp (Issue #37 còn MỞ):** Đã merge đầy đủ #130, #132, #133, #134, #135, #137 (Playwright đạt 115 pass / 0 skip); chờ đối chiếu evidence Neon để đóng issue.
+- [ ] **Hồ sơ tích hợp Neon (Issue #116 còn MỞ):** Tú đã đạt 18/18 checks snapshot; giữ mở chờ xác minh độc lập runtime trên máy Tài.
 
 ---
 

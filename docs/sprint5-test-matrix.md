@@ -3,7 +3,7 @@
 # Ma trận kiểm thử Quiz Sprint 5 (D1)
 
 - Người phụ trách: Nguyễn Hữu Tài (M4 QA/DevOps)
-- Mốc code: `main` @ `bcbdf9a` (đã merge PR #130, #133, #134; tích hợp đầy đủ backend quiz, course progress, regression latest/best và dọn dẹp placeholder).
+- Mốc code: `main` @ `8c4ebbe` (đã merge PR #130, #132, #133, #134, #135, #137; tích hợp đầy đủ backend quiz, course progress, regression latest/best, dọn dẹp placeholder và player E2E).
 - Phạm vi: Quiz engine backend (FR-11, FR-12, FR-13, BR-03, BR-05), migration 005, và tiến độ khóa học liên quan.
 - Ngoài phạm vi D1: Browser E2E quiz (D3–D4), xem mục J.
 
