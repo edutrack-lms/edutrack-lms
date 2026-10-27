@@ -1,3 +1,5 @@
+> **Hiện trạng 27/10 — main `8c4ebbe`:** #132 đã merge (head `23dd75f`), #130/#133/#134/#135/#137 đã merge. Issue #33 và Checkpoint C4 vẫn MỞ, chờ đối chiếu evidence QA độc lập trên Neon của Tài. Các mục bên dưới giữ nguyên làm lịch sử mốc 25/10; trạng thái mới nhất xem khối này.
+
 # BIÊN BẢN RÚT KINH NGHIỆM SPRINT 5 (RETROSPECTIVE)
 
 - **Thời gian:** Bản dự thảo tổng hợp cập nhật ngày 25/10/2026 (Dự thảo nghiệm thu Sprint 5)
@@ -9,9 +11,8 @@
 ## 1. WHAT WENT WELL (ĐIỂM LÀM TỐT)
 - **Hoàn thành khối lượng công việc kép xuất sắc:** Dù tiếp nhận khối lượng lớn công việc dời từ Sprint 4 (FR-16, FR-17, FR-18) cộng với toàn bộ phân hệ Quiz Engine, toàn đội đã phối hợp hoàn tất các tính năng cốt lõi đúng tiến độ trên `main` mốc `bcbdf9a`.
 - **Tính toàn vẹn dữ liệu và bảo mật được nâng lên cấp độ cao nhất:** Migration 005 và Transaction ACID rollback 100% khi lỗi; khóa đề thi `409 QUIZ_LOCKED` ngay sau attempt đầu tiên; chính sách giấu đáp án được thực thi nghiêm ngặt.
-- **Tiến độ thu hẹp nợ kỹ thuật Checkpoint C4 (Player E2E):** An đã hoàn thành xuất sắc việc bàn giao evidence UI trên Neon cho cả video MP4 local và gói CDN (ref `2c04ac6`, đạt POST 42 complete, POST 20 giữ sticky, reload khôi phục 20). Tuy nhiên, nhóm thống nhất **giữ Issue #33 và Checkpoint C4 ở trạng thái MỞ** cho đến khi Tài khắc phục lỗi test PR #132 và hoàn tất QA độc lập trên Neon.
-- **Tự động hóa kiểm thử đa tầng:** CI mốc mới (Run #40167641977) đạt 207 backend pass, 30 frontend pass và 111 Playwright pass / 0 skip (đã dọn sạch 4 placeholder qua PR #134).
-
+- **Tiến độ thu hẹp nợ kỹ thuật Checkpoint C4 (Player E2E):** An đã hoàn thành xuất sắc việc bàn giao evidence UI trên Neon cho cả video MP4 local và gói CDN (ref `2c04ac6`, đạt POST 42 complete, POST 20 giữ sticky, reload khôi phục 20). Tuy nhiên, nhóm thống nhất **giữ Issue #33 và Checkpoint C4 ở trạng thái MỞ** cho đến khi hoàn tất đối chiếu evidence QA độc lập trên Neon của Tài (#132 đã merge vào `main` `8c4ebbe`).
+- **Tự động hóa kiểm thử đa tầng:** CI mới nhất trên `main` (Run #40301148942, merge `01aad57`) đạt 208 backend pass, 30 frontend pass và 111 Playwright pass / 0 skip (đã dọn sạch 4 placeholder qua PR #134).
 ---
 
 ## 2. PROBLEMS & BOTTLENECKS (VẤN ĐỀ TỒN TẠI)
@@ -19,8 +20,8 @@
 - **Phụ thuộc vào fixture video cục bộ:** Bộ test Player E2E ngưỡng 90% vẫn dựa vào server fixture cục bộ (`localhost:4174`), chưa hoàn toàn độc lập với video CDN trên môi trường cloud.
 - **Gánh nặng kiểm thử do dồn tính năng:** Số lượng test case tăng vọt khiến việc chạy test và đối chiếu mất nhiều thời gian; xuất hiện tình trạng một số ca test phụ bị skip chưa được giải quyết dứt điểm.
 - **Lỗ hổng trong kịch bản kiểm thử (Test Flaws & Race Conditions):**
-  - *Head cũ của PR #132:* Assertion bị lỗi logic khi đọc lại dữ liệu seed tĩnh `last_position=110` khiến test báo "xanh giả".
-  - *Head mới `5f6f68e` của PR #132:* Đã sửa lỗi 108s và điểm seed cũ, nhưng phát sinh blocker mới: timeout 2/3 lượt tại POST 0 do race condition giữa thao tác seek và thời điểm chờ phản hồi lưu tiến độ.
+  - *(Lịch sử) Head cũ của PR #132:* Assertion bị lỗi logic khi đọc lại dữ liệu seed tĩnh `last_position=110` khiến test báo "xanh giả".
+  - *(Lịch sử) Head `5f6f68e` của PR #132:* Đã sửa lỗi 108s và điểm seed cũ, nhưng phát sinh blocker: timeout 2/3 lượt tại POST 0 do race condition giữa thao tác seek và thời điểm chờ phản hồi lưu tiến độ. → Đã xử lý ở head `23dd75f` và merge vào `main` (`8c4ebbe`).
 - **Nhầm lẫn kênh trao đổi PR:** Reviewer đăng nhầm nhận xét của PR #132 sang PR #133, gây hiểu lầm rằng test Dashboard bị lỗi Player.
 
 ---

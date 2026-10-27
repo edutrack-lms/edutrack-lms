@@ -1,3 +1,5 @@
+> **Hiện trạng 27/10 — main `8c4ebbe`:** đã merge #130, #132, #133, #134, #135, #137. Các mục bên dưới giữ nguyên làm lịch sử mốc 22–23/10; trạng thái mới nhất xem khối này.
+
 # Ma trận kiểm thử Quiz Sprint 5 (D1)
 
 - Người phụ trách: Nguyễn Hữu Tài (M4 QA/DevOps)
@@ -10,7 +12,7 @@
 không dùng evidence thủ công để đổi skip/chưa chạy thành pass CI.
 
 **Bổ sung 23/10:** mục M ghi báo cáo runtime Tài và review Quân. Riêng
-REV-05 cập nhật source test có trong #130/chờ merge; không coi các trạng
+REV-05 đã merge vào main qua PR #130; không coi các trạng
 thái D1 khác là kết quả CI/main mới.
 
 ## Quy ước
@@ -71,7 +73,7 @@ thái D1 khác là kết quả CI/main mới.
 | QZ-REV-02 | Đạt thì lộ đáp án | Lượt đã đạt | Xem kết quả | `answersRevealed = true`. Kể cả khi lượt sau trượt (ví dụ maxAttempts=3: lượt 1 đạt 100, lượt 2 trượt 0, vẫn còn lượt 3 thì answersRevealed = true) | API | `backend/tests/quiz-threshold.integration.test.js` (dòng 85, 88); `backend/tests/sprint5.integration.test.js` (dòng 112) | Đã có |
 | QZ-REV-03 | Hết lượt, không còn lượt đang làm thì được mở đáp án dù chưa đạt | Đã dùng hết `maxAttempts`, không đạt, không có active attempt | Xem kết quả (`GET /submissions/:id`) | `answersRevealed = true` | API | `quiz.api.spec.js` (QZ-REV-03) | Đã có |
 | QZ-REV-04 | FE dùng `passed` từ backend, không tự suy từ điểm | Điểm 60 nhưng `passed` từ backend | Đối chiếu response | Field `passed` là nguồn duy nhất | API (contract) | Cần kiểm tra | Cần viết |
-| QZ-REV-05 | Đã từng đạt, lượt sau trượt, còn quota thì đáp án vẫn mở | maxAttempts=4; lượt 1 trượt (59.995 làm tròn 60), lượt 2 đạt thật (60), lượt 3 nộp rỗng trượt, còn lượt 4 | Nộp lượt 3, GET lại submission lượt 3 | `passed=false`, `answersRevealed=true` ở cả response và GET lại | API | `backend/tests/quiz-threshold.integration.test.js` (PR #130) | Đã có test, chờ merge #130 |
+| QZ-REV-05 | Đã từng đạt, lượt sau trượt, còn quota thì đáp án vẫn mở | maxAttempts=4; lượt 1 trượt (59.995 làm tròn 60), lượt 2 đạt thật (60), lượt 3 nộp rỗng trượt, còn lượt 4 | Nộp lượt 3, GET lại submission lượt 3 | `passed=false`, `answersRevealed=true` ở cả response và GET lại | API | `backend/tests/quiz-threshold.integration.test.js` (PR #130) | Đã có trên main (PR #130, f6044ca) |
 
 ## F. Quyền truy cập và bảo mật (BR-07, SEC-04)
 
@@ -175,7 +177,7 @@ admin flags/ownership/13 bảng còn cần evidence theo phân công của Quân
 
 ## N. QA bổ sung của Tài — tiếp nhận 21:40 ngày 23/10
 
-Đã đọc source #131–#134; main tại lần kiểm tra vẫn b018eed, các PR chưa có
+(Lịch sử 23/10) Đã đọc source #131–#134; main tại lần kiểm tra vẫn b018eed, các PR chưa có
 trên main này. [Chi tiết source/phạm vi](SPRINT5_TU_REVIEW_FOLLOWUP_20261023.md#7-bổ-sung-chatemail-lúc-21372140-ngày-2310).
 REV-05 ở mục E dùng cùng row #131. Không thực thi các nhánh QA trên Neon chung.
 
@@ -184,7 +186,7 @@ REV-05 ở mục E dùng cùng row #131. Không thực thi các nhánh QA trên 
 | **PR [#130](https://github.com/edutrack-lms/edutrack-lms/pull/130)** (`f6044ca`) | QZ-REV-05: Từng đạt, lượt sau trượt vẫn mở đáp án đúng | **Đã merge vào `main`** (`bcbdf9a`) |
 | **PR [#133](https://github.com/edutrack-lms/edutrack-lms/pull/133)** (`c98dcbf`) | Regression API latest/best qua 3 attempts (2 cặp đã nộp) | **Đã merge vào `main`** (`bcbdf9a`) |
 | **PR [#134](https://github.com/edutrack-lms/edutrack-lms/pull/134)** (`7a58957`) | Bổ sung test edge cases PG-20 và **dọn sạch 4 placeholder skip** | **Đã merge vào `main`** (`bcbdf9a`) |
-| **PR [#132](https://github.com/edutrack-lms/edutrack-lms/pull/132)** (Head `5f6f68e`) | Browser Player completion/sticky sau tua ngược | Đã sửa điểm 108s và đọc seed cũ; reviewer ghi nhận còn lỗi timeout 2/3 lượt tại POST 0 do race condition khi seek. **Chưa merge**. |
+| **PR [#132](https://github.com/edutrack-lms/edutrack-lms/pull/132)** (Head `23dd75f`) | Browser Player completion/sticky sau tua ngược | Đã sửa điểm 108s, race condition và timeout POST 0 (lỗi 2/3 lượt ở head cũ `5f6f68e`). **Đã merge vào `main`** (`8c4ebbe`). |
 
 Không giữ trạng thái “chưa có test” cho nhóm đã bổ sung hoặc tự đổi bốn skip
 thành pass. Không cộng số CI của nhánh #132/#133/#134 vào lượt #129; ghi đúng

@@ -9,6 +9,7 @@
 ---
 
 ## 1. SPRINT GOAL (MỤC TIÊU SPRINT)
+
 Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ trợ câu hỏi đơn và nhiều lựa chọn, kiểm soát quota lượt làm bài, chống gian lận và rò rỉ đáp án, thực thi giao dịch ACID với Migration 005). Đồng thời tiếp nhận và hoàn thiện tính năng tính % tiến độ khóa học (FR-16), màn hình Student Dashboard (FR-17) và Instructor Dashboard (FR-18) dời từ Sprint 4; nghiệm thu dứt điểm Checkpoint C4 (Player E2E).
 
 ---
@@ -16,6 +17,7 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
 ## 2. COMPLETED FEATURES & PR EVIDENCE
 
 ### 2.1 Backend (Quân — M2)
+
 - **Tính năng hoàn thành:**
   - Xây dựng Quiz Engine đầy đủ vòng đời `IN_PROGRESS -> SUBMITTED`: chấm điểm tự động tức thì, hỗ trợ Multiple-Choice chấm theo cơ chế all-or-nothing (chọn đúng toàn bộ mới có điểm, chọn thêm đáp án sai được 0 điểm).
   - Quản lý Quota (`maxAttempts` tính cả lần đầu): từ chối `403 ATTEMPTS_EXHAUSTED` khi hết lượt.
@@ -29,7 +31,9 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
   - Tích hợp trên `main` mốc PR #129 đạt **204 passed** (CI Run #39828486285); mốc hiện tại `bcbdf9a` (Run #40167641977) đạt **207 passed / 0 failed / 0 skipped**.
   - Khóa đề thi (`409 QUIZ_LOCKED`): Nội dung đề thi, câu hỏi và đáp án bị khóa hoàn toàn **ngay sau khi phát sinh attempt đầu tiên** (kể cả khi attempt đang `in_progress`), không cho phép sửa đề hoặc xóa nội dung cha làm mất lịch sử thi.
   - Chấm điểm tự động: Chức năng nộp và chấm điểm pass 100%; tiêu chí phản hồi < 1.0s là mục tiêu thiết kế (chưa đo kiểm tải hiệu năng chính thức).
+
 ### 2.2 Frontend (An — M1)
+
 - **Tính năng hoàn thành:**
   - Giao diện Quiz Player (`FE-QUIZ-01`): hỗ trợ linh hoạt Radio (Single choice) và Checkbox (Multiple choice); **không hiển thị timer / không deadline** theo đúng cam kết trải nghiệm học tập không áp lực.
   - Giao diện Quiz Result: đọc trạng thái `passed` trực tiếp từ backend (không tự suy luận từ điểm làm tròn); chỉ hiển thị đáp án khi `answersRevealed = true`; khóa toàn bộ ô chọn khi đã nộp.
@@ -39,8 +43,10 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
 - **Bằng chứng nghiệm thu Frontend (An bàn giao):**
   - Gói ngày 22/10 (MP4 localhost 120s): Đạt 107s incomplete, 108s complete, seek back 20s/reload giữ sticky.
   - Gói CDN ngày 25/10 (ref `2c04ac6`, 14/14 checksums, 9 JSON/README và 4 PNG đã đối chiếu): Đạt POST 42s complete; POST 20s mới giữ nguyên sticky; GET/reload khôi phục đúng vị trí 20s, DB khớp dữ liệu.
-  - Ngày seed gốc giữ trạng thái "chưa xác minh". Phần còn chờ đối với C4 là hoàn thiện test tự động #132 và QA độc lập của Tài trên Neon.
+  - #132 đã merge (main `8c4ebbe`); phần còn lại là đối chiếu gói evidence QA Neon của Tài.
+
 ### 2.3 Database (Tú — M3)
+
 - **Tính năng hoàn thành:**
   - Triển khai `migrations/005_quiz_engine.sql`:
     - Tạo bảng liên kết `answer_options`, bổ sung cột `questions.type` ('single'/'multiple').
@@ -57,6 +63,7 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
   - Phần còn lại của Issue #116: Chờ Tài hoàn tất chạy kiểm thử và xác minh runtime độc lập trên máy Tài.
 
 ### 2.4 QA & Testing (Tài — M4)
+
 - **Tiến độ đã ghi nhận trên `main` (Mốc `f4b69c6`):**
   - Đã merge đầy đủ các PR kiểm thử: PR #118, #121, #123, PR #130 (QZ-REV-05), PR #133 (regression latest/best), PR #134 (edge cases PG-20 và **đã dọn sạch 4 placeholder skip**).
   - Đóng Issue #41 theo AC công thức tiến độ bài bắt buộc (0/25/50/75/100%).
@@ -72,6 +79,7 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
 ## 3. CHECKPOINT C5 VERIFICATION & PHÂN ĐỊNH RANH GIỚI
 
 ### 3.1 Các hạng mục ĐÃ NGHIỆM THU (Core Features):
+
 - [x] Quiz Engine hoạt động chính xác theo contract OpenAPI; nộp bài chấm tự động (hiệu năng < 1s là mục tiêu thiết kế).
 - [x] Multiple-choice all-or-nothing; nộp bài rỗng tính 0 điểm; điểm thực $\ge 60$ đạt (`passed: true`).
 - [x] Khóa đề thi ngay sau attempt đầu tiên (`409 QUIZ_LOCKED`), bảo vệ đáp án theo `answersRevealed`.
@@ -80,13 +88,16 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
 - [x] Đặc tả At-risk rule đã merge (#38 đã đóng).
 
 ### 3.2 Các hạng mục CÒN MỞ & ĐANG THEO DÕI (Open Items):
-- [ ] **Checkpoint C4 chuyển tiếp (Issue #33 còn MỞ):** Chưa nghiệm thu dứt điểm. Gói CDN của An (ref `2c04ac6`) đã đạt; còn chờ Tài khắc phục lỗi timeout/race condition tại PR #132 và hoàn tất QA độc lập trên Neon.
-- [ ] **QA tổng hợp (Issue #37 còn MỞ):** Đã merge #130, #133, #134 (đã dọn 4 placeholder skip); chờ hoàn tất #132 để đóng issue.
+
+- [ ] **Checkpoint C4 chuyển tiếp (Issue #33 còn MỞ):** Chưa nghiệm thu dứt điểm. Gói CDN của An (ref `2c04ac6`) đã đạt; #132 đã merge; còn chờ Tài đối chiếu evidence QA độc lập trên Neon.
+- [ ] **QA tổng hợp (Issue #37 còn MỞ):** Đã merge #130, #132, #133, #134 (đã dọn 4 placeholder skip); chờ đối chiếu evidence Neon để đóng issue.
 - [ ] **Hồ sơ tích hợp Neon (Issue #116 còn MỞ):** Chờ Tài hoàn tất xác minh runtime role độc lập trên máy Tài.
 
 ---
 
 ## 4. HẠNG MỤC CHUYỂN TIẾP SANG SPRINT 6
+
 1. **Video Analytics nâng cao:** Biểu đồ tương tác (Chart.js/Recharts), phân tích điểm rơi (Drop-off point), tổng thời gian xem (Watch time).
 2. **Audit Log & AnalyticsSnapshot (DB-AUDIT-01):** Lưu trữ định kỳ chỉ số lớp học.
+
 *(Lưu ý: Các ca test PG-20, dropped enrollment và video processing đã có test thay thế trên main qua PR #134, không chuyển sang Sprint 6 nữa).*
