@@ -72,8 +72,8 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
     - CI Run #40301148942 (merge `01aad57` với `main` `f4b69c6`): **Backend 208 passed / 0 failed / 0 skipped**; **Frontend 30 passed**; **Playwright 111 passed / 0 failed / 0 skipped** (đã tích hợp các dòng AUTH03/SUB04/SUB06 từ #135).
     - *(Nhãn lịch sử các lần chạy trước: Run #39828486285 tại mốc PR #129 đạt 204/111/4 skip; Run #40167641977 đạt 207 passed)*.
 - **Cập nhật mốc review 26/10 cho PR #132 (Player E2E):**
-  - PR #132 (Head `23dd75f`) đã khắc phục hoàn toàn lỗi biên 108s và race condition, **đạt 12/12 lượt test Player local và Quân đã đồng ý merge**. Phần QA độc lập trên Neon của Tài tiếp tục theo dõi riêng.
-
+  - PR #132 (Head `23dd75f`) đã khắc phục hoàn toàn lỗi biên 108s và race condition, **đạt 12/12 lượt test Player local và Quân đã đồng ý merge**. Tài đã báo PASS 107/108/sticky/reload trên Neon với student mới; trạng thái: đã có báo cáo, chờ Quân đối chiếu gói evidence (chưa ghi là đã nghiệm thu đầy đủ).
+  
 ---
 
 ## 3. CHECKPOINT C5 VERIFICATION & PHÂN ĐỊNH RANH GIỚI

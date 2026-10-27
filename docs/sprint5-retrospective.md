@@ -12,7 +12,8 @@
 - **Hoàn thành khối lượng công việc kép xuất sắc:** Dù tiếp nhận khối lượng lớn công việc dời từ Sprint 4 (FR-16, FR-17, FR-18) cộng với toàn bộ phân hệ Quiz Engine, toàn đội đã phối hợp hoàn tất các tính năng cốt lõi đúng tiến độ trên `main` mốc `bcbdf9a`.
 - **Tính toàn vẹn dữ liệu và bảo mật được nâng lên cấp độ cao nhất:** Migration 005 và Transaction ACID rollback 100% khi lỗi; khóa đề thi `409 QUIZ_LOCKED` ngay sau attempt đầu tiên; chính sách giấu đáp án được thực thi nghiêm ngặt.
 - **Tiến độ thu hẹp nợ kỹ thuật Checkpoint C4 (Player E2E):** An đã hoàn thành xuất sắc việc bàn giao evidence UI trên Neon cho cả video MP4 local và gói CDN (ref `2c04ac6`, đạt POST 42 complete, POST 20 giữ sticky, reload khôi phục 20). Tuy nhiên, nhóm thống nhất **giữ Issue #33 và Checkpoint C4 ở trạng thái MỞ** cho đến khi hoàn tất đối chiếu evidence QA độc lập trên Neon của Tài (#132 đã merge vào `main` `8c4ebbe`).
-- **Tự động hóa kiểm thử đa tầng:** CI mới nhất trên `main` (Run #40301148942, merge `01aad57`) đạt 208 backend pass, 30 frontend pass và 111 Playwright pass / 0 skip (đã dọn sạch 4 placeholder qua PR #134).
+- **Tự động hóa kiểm thử đa tầng:** CI mới nhất (Run #40367457519, merge `f38cfb1` với `main` `8c4ebbe`) đạt 208 backend pass / 0 fail / 0 skip, 30 frontend pass và 115 Playwright pass / 0 fail / 0 skip (4 placeholder đã dọn qua PR #134).
+
 ---
 
 ## 2. PROBLEMS & BOTTLENECKS (VẤN ĐỀ TỒN TẠI)
