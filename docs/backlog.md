@@ -15,8 +15,8 @@
 | **Sprint 2** | Auth / RBAC & Database nền tảng | 5 | **Đã hoàn thành** — 23 Auth tests passed (Coverage 86.96%); 4 ownership tests pending ngoài phạm vi Sprint 2 (chờ Course/Submission API). Xem chi tiết tại `docs/sprint2-review.md`. |
 | **Sprint 3** | Quản lý khóa học & Enrollment | 8 | **Đã hoàn thành** — Hoàn tất luồng API và UI cho Course/Enrollment (PR #78, #79, #80), chốt contract OpenAPI. Chi tiết tại `docs/sprint3-review.md`. |
 | **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | **Đã kết thúc sprint, còn phần nghiệm thu chuyển tiếp** (Issue #33 còn mở). Xem `docs/sprint4-review.md`. |
-| **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 8 | **Triển khai lõi đã tích hợp, còn hoàn thiện QA và hồ sơ nghiệm thu** (Đã đóng #35, #36, #38, #39, #41, #75, #112; giữ mở #33, #37, #116). Xem `docs/sprint5-review.md`. |
-| **Sprint 6** | Tiến độ tổng quan & Dashboard cơ bản | 3 | Tiêu đề + User Story tóm tắt (Phần cơ bản đã chuyển sang Sprint 5; Sprint 6 giữ lại: Watch time, Drop-off point, Event aggregation, Audit log) |
+| **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 8 | **Đã hoàn thành** — Đã nghiệm thu toàn bộ tính năng lõi (Quiz, Course Progress, Dashboards cơ bản), PR #136 đã merge; các issue #116, #33, #37 đã đóng tại mốc main `1fadaa9`. Xem `docs/sprint5-review.md`. |
+| **Sprint 6** | Learning Analytics nâng cao, Khung Dashboard biểu đồ, AnalyticsSnapshot & Audit Log | 5 | **Đã hoàn thiện Gherkin AC** (Gồm #13 Frontend Dashboard biểu đồ, #40 Database Snapshot/Audit, #42 PM Metrics & Dữ liệu mẫu, Backend Aggregation và QA Matrix) |
 | **Sprint 7** | Video Analytics nâng cao & At-risk Flag | 8 | Tiêu đề + User Story tóm tắt |
 | **Sprint 8** | Testing, Deployment & Báo cáo bảo vệ | 5 | Tiêu đề + User Story tóm tắt |
 
@@ -871,13 +871,125 @@ Scenario: Tỷ lệ đạt tính trên các cặp sinh viên/quiz đã nộp
   And tỷ lệ đạt là 75% (3/4)
 ```
 
-### SPRINT 6 Tiến độ tổng quan & Dashboard cơ bản
+### SPRINT 6: Learning Analytics nâng cao, Khung Dashboard biểu đồ, AnalyticsSnapshot & Audit Log
+
+> **Mốc bắt đầu (Sprint 6 Baseline):** `main` @ `1fadaa9cd446b41acee59742d223c5aaf0d03db6` (sau khi merge PR #136 và đóng dứt điểm các issue nghiệm thu Sprint 5).
+> **Phạm vi trọng tâm:** 
+> - Xây dựng khung biểu đồ trực quan hóa dữ liệu học tập cho Giảng viên (UI-08).
+> - Thiết lập bảng lưu trữ ảnh chụp định kỳ `AnalyticsSnapshot` và nhật ký kiểm toán `AuditLog` (SEC-08, FR-04).
+> - Chuẩn hóa công thức Metrics và đối chiếu kiểm thử trên 3 bộ dữ liệu mẫu độc lập.
+> - Bảo toàn các luồng nghiệp vụ lõi (Video Player, Progress, Quiz) không bị chậm trễ khi tổng hợp số liệu.
 
 #### [FE-ANALYTICS-01] Dựng khung Instructor Analytics Dashboard bằng chart.js/recharts (UI-08)
 
+- **Assignee:** Lê Nguyễn Vạn An
+
+- **User Story:** Là một Giảng viên (`instructor`), tôi muốn xem các biểu đồ trực quan về tỷ lệ hoàn thành, phân bố điểm số và tình hình học tập của lớp, để nắm bắt nhanh chóng chất lượng đào tạo mà không phải tự đọc bảng số liệu thô.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Hiển thị Khung Dashboard biểu đồ và các thẻ KPI tổng quan
+  Given giảng viên truy cập trang Instructor Analytics Dashboard (UI-08)
+  When dữ liệu phân tích được tải thành công từ API
+  Then hiển thị các thẻ KPI cards: Tổng số học viên, Tỷ lệ hoàn thành lớp (Completion Rate), Điểm quiz trung bình, Tổng thời gian xem
+  And hiển thị biểu đồ trực quan (cột/thanh phân bố) thể hiện tiến độ học viên theo module và phổ điểm quiz
+
+Scenario: Xử lý trạng thái giao diện khi chưa có dữ liệu hoặc đang tải
+  Given khóa học ở trạng thái mới tạo chưa có học viên hoặc đang chờ phản hồi API
+  When giảng viên xem màn hình Analytics
+  Then giao diện hiển thị trạng thái đang tải (Loading Skeleton) rõ ràng
+  And hiển thị thông báo "Chưa có dữ liệu thống kê" trực quan nếu khóa học chưa có hoạt động, không bị lỗi vỡ khung giao diện
+```
+
 #### [DB-AUDIT-01] Thiết lập Bảng AnalyticsSnapshot & Hệ thống ghi Audit Log cho hành động nhạy cảm (SEC-08, FR-04)
 
+- **Assignee:** Phạm Văn Tú
+
+- **User Story:** Là một Kỹ sư Cơ sở dữ liệu, tôi muốn thiết kế bảng lưu ảnh chụp số liệu định kỳ (AnalyticsSnapshot) và bảng ghi nhật ký kiểm toán (AuditLog), để lưu giữ lịch sử phân tích và truy vết các hành động nhạy cảm trong hệ thống.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Thiết lập cấu trúc lưu trữ ảnh chụp số liệu định kỳ (AnalyticsSnapshot)
+  Given cấu trúc cơ sở dữ liệu phân hệ Analytics
+  When thực thi migration bổ sung bảng "analytics_snapshots"
+  Then bảng lưu đủ: course_id, metric_type, metric_value, period_start, period_end, created_at
+  And có cơ chế ràng buộc hoặc index chống ghi đè/tạo trùng lặp ảnh chụp trong cùng một chu kỳ thống kê
+
+Scenario: Ghi nhận nhật ký kiểm toán an toàn (AuditLog - SEC-08)
+  Given các hành động nhạy cảm diễn ra (xóa khóa học, sửa điểm, thay đổi quyền người dùng, publish/unpublish khóa học)
+  When hệ thống ghi một bản ghi vào bảng "audit_logs"
+  Then bản ghi lưu đủ: actor_id (lấy từ JWT xác thực), action, resource_type, resource_id, created_at
+  And tuyệt đối không ghi nhận mật khẩu, token JWT, secret hay chuỗi kết nối nhạy cảm vào trường chi tiết của log
+```
+
 #### [PM-METRIC-01] Xây dựng logic tổng hợp số liệu (Metrics) cùng M2 & Đối chiếu tay trên 3 bộ dữ liệu khóa học mẫu
+
+- **Assignee:** Trần Nguyễn Nhật Linh
+
+- **User Story:** Là một Product Owner / Business Analyst, tôi muốn đặc tả chi tiết từng chỉ số phân tích học tập và lập 3 bộ dữ liệu mẫu tính tay chuẩn xác, để làm thước đo tham chiếu chung cho Backend truy vấn, Frontend hiển thị và QA kiểm thử.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Đặc tả chi tiết từng chỉ số phân tích học tập (docs/analytics-metrics-spec.md)
+  Given tài liệu đặc tả số liệu phân tích được thiết lập
+  When M5 chuẩn hóa danh mục các chỉ số: Completion Rate, Average Score, Pass Rate, Watch Time, Drop-off point sơ khởi
+  Then mỗi chỉ số phải nêu rõ: ý nghĩa, công thức toán học, tử số/mẫu số, nguồn bảng DB, kiểu dữ liệu và cách hiển thị khi chưa có dữ liệu (null hoặc 0)
+  And giữ nguyên sự phân biệt đã chốt: điểm nộp gần nhất (latestScore) cho cá nhân sinh viên và điểm cao nhất (bestScore) cho phân tích lớp học
+
+Scenario: Xây dựng 3 bộ dữ liệu mẫu tính tay chuẩn (Ground Truth Datasets)
+  Given yêu cầu kiểm thử đối chiếu độc lập trên hệ thống
+  When M5 lập bảng tính kết quả kỳ vọng cho 3 kịch bản:
+    - Bộ 1 (Cold Start): Khóa học mới tạo, chưa có sinh viên hoặc chưa có bài nộp nào
+    - Bộ 2 (In-progress): Có sinh viên đang học, có bài nộp dở dang, chưa ai hoàn thành 100%
+    - Bộ 3 (Full Benchmark): Lớp học đông học viên, nhiều quiz với kết quả đạt và trượt đa dạng
+  Then bảng kết quả tính tay (expected values) được công bố công khai trong thư mục /docs làm căn cứ nghiệm thu chung cho cả nhóm
+```
+
+#### [BE-SNAPSHOT-01] Triển khai API Tổng hợp Metrics & Hỗ trợ Chụp Snapshot Định kỳ
+
+- **Assignee:** Nguyễn Minh Quân
+
+- **User Story:** Là một Lập trình viên Backend, tôi muốn cung cấp các endpoint truy vấn số liệu phân tích và tiến trình tạo ảnh chụp định kỳ, để phục vụ giao diện Dashboard biểu đồ và lưu trữ dữ liệu lịch sử.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Cung cấp API phân tích lớp học nâng cao khớp chuẩn OpenAPI
+  Given giảng viên sở hữu khóa học gọi API lấy dữ liệu phân tích
+  When Backend thực thi truy vấn tổng hợp
+  Then cấu trúc DTO trả về đầy đủ các chỉ số: completionRate, averageScore, passRate, totalWatchTime khớp với tài liệu metrics của M5
+  And thời gian phản hồi API tổng hợp không làm ảnh hưởng tới luồng học tập, xem video hay nộp bài thông thường
+
+Scenario: Tạo và lưu trữ AnalyticsSnapshot tự động
+  Given hệ thống được kích hoạt lệnh chụp ảnh số liệu theo chu kỳ (ngày/tuần)
+  When Backend tính toán và ghi nhận vào bảng analytics_snapshots
+  Then số liệu được lưu chính xác, không sinh bản ghi rác khi chạy lại nhiều lần (idempotent snapshot)
+```
+
+#### [QA-ANALYTICS-01] Thiết lập Ma trận Kiểm thử Sprint 6 & Đối chứng 3 Bộ Dữ liệu Mẫu
+
+- **Assignee:** Nguyễn Hữu Tài
+
+- **User Story:** Là một Kỹ sư QA, tôi muốn xây dựng ma trận kiểm thử đối chiếu 3 bộ dữ liệu mẫu độc lập và tự động hóa kiểm thử Audit Log, để bảo đảm tính chính xác tuyệt đối của số liệu báo cáo trước khi demo.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Đối chứng số liệu thực tế với 3 bộ dữ liệu mẫu tính tay
+  Given 3 bộ dữ liệu mẫu (Cold start, In-progress, Full benchmark) do M5 cung cấp
+  When Tài thực thi kiểm thử trên môi trường test độc lập
+  Then số liệu trả về từ Backend API, lưu trong AnalyticsSnapshot và hiển thị trên Frontend khớp 100% với số liệu tính tay kỳ vọng
+  And không có hiện tượng sai lệch công thức, mẫu số rỗng (Zero Division) hay lỗi làm tròn số
+
+Scenario: Kiểm thử tự động tính toàn vẹn của Audit Log
+  Given các thao tác nhạy cảm được thực hiện qua API
+  When kiểm tra dữ liệu trong bảng audit_logs
+  Then bản ghi ghi nhận chính xác actor_id và thông tin hành động
+  And toàn bộ các bộ regression test Sprint 5 (Player/Quiz/Progress) vẫn pass 100% trên CI
+```
 
 ### SPRINT 7: Video Analytics nâng cao & At-risk flag
 
