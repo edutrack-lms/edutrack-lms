@@ -1,4 +1,4 @@
-> **Hiện trạng 27/10 — main `8c4ebbe`:** đã merge #130, #132, #133, #134, #135, #137. Các mục bên dưới giữ nguyên làm lịch sử mốc 22–23/10; trạng thái mới nhất xem khối này.
+> **Hiện trạng 28/10 — main `8c4ebbe`:** Đã merge #130, #132, #133, #134, #135, #137. Evidence Player/runtime của Tài trên Neon đã được Quân đối chiếu và chấp nhận tại [Issue #116 comment 6448195510](https://github.com/edutrack-lms/edutrack-lms/issues/116#issuecomment-6448195510). Các Issue #33, #37, #116 hiện mở để Quân chốt kết luận và thực hiện đóng issue. Các mục bên dưới giữ nguyên làm lịch sử mốc 22–23/10; trạng thái mới nhất xem khối này.
 
 # Ma trận kiểm thử Quiz Sprint 5 (D1)
 

@@ -1,4 +1,4 @@
-> **Hiện trạng 27/10 — main `8c4ebbe`:** #132 đã merge (head `23dd75f`), #130/#133/#134/#135/#137 đã merge. Issue #33 và Checkpoint C4 vẫn MỞ, chờ đối chiếu evidence QA độc lập trên Neon của Tài. Các mục bên dưới giữ nguyên làm lịch sử mốc 25/10; trạng thái mới nhất xem khối này.
+> **Hiện trạng 28/10 — main `8c4ebbe`:** #132 đã merge (head `23dd75f`), #130/#133/#134/#135/#137 đã merge. Evidence Player/runtime của Tài trên Neon đã được Quân đối chiếu và chấp nhận tại [Issue #116 comment 6448195510](https://github.com/edutrack-lms/edutrack-lms/issues/116#issuecomment-6448195510). Các Issue #33, #37, #116 hiện mở để Quân chốt kết luận và thực hiện đóng issue. Các mục bên dưới giữ nguyên làm lịch sử; trạng thái mới nhất xem khối này.
 
 # BIÊN BẢN RÚT KINH NGHIỆM SPRINT 5 (RETROSPECTIVE)
 
@@ -11,7 +11,7 @@
 ## 1. WHAT WENT WELL (ĐIỂM LÀM TỐT)
 - **Hoàn thành khối lượng công việc kép xuất sắc:** Dù tiếp nhận khối lượng lớn công việc dời từ Sprint 4 (FR-16, FR-17, FR-18) cộng với toàn bộ phân hệ Quiz Engine, toàn đội đã phối hợp hoàn tất các tính năng cốt lõi đúng tiến độ trên `main` mốc `bcbdf9a`.
 - **Tính toàn vẹn dữ liệu và bảo mật được nâng lên cấp độ cao nhất:** Migration 005 và Transaction ACID rollback 100% khi lỗi; khóa đề thi `409 QUIZ_LOCKED` ngay sau attempt đầu tiên; chính sách giấu đáp án được thực thi nghiêm ngặt.
-- **Tiến độ thu hẹp nợ kỹ thuật Checkpoint C4 (Player E2E):** An đã hoàn thành xuất sắc việc bàn giao evidence UI trên Neon cho cả video MP4 local và gói CDN (ref `2c04ac6`, đạt POST 42 complete, POST 20 giữ sticky, reload khôi phục 20). Tuy nhiên, nhóm thống nhất **giữ Issue #33 và Checkpoint C4 ở trạng thái MỞ** cho đến khi hoàn tất đối chiếu evidence QA độc lập trên Neon của Tài (#132 đã merge vào `main` `8c4ebbe`).
+- **Tiến độ thu hẹp nợ kỹ thuật Checkpoint C4 (Player E2E):** An đã hoàn thành xuất sắc việc bàn giao evidence UI trên Neon cho cả video MP4 local và gói CDN (ref `2c04ac6`). Evidence Player/runtime của Tài trên Neon đã được Quân đối chiếu và chấp nhận tại [Issue #116 comment 6448195510](https://github.com/edutrack-lms/edutrack-lms/issues/116#issuecomment-6448195510); Issue #33 và C4 hiện mở để Quân chốt kết luận và thực hiện đóng issue.
 - **Tự động hóa kiểm thử đa tầng:** CI mới nhất (Run #40367457519, merge `f38cfb1` với `main` `8c4ebbe`) đạt 208 backend pass / 0 fail / 0 skip, 30 frontend pass và 115 Playwright pass / 0 fail / 0 skip (4 placeholder đã dọn qua PR #134).
 
 ---

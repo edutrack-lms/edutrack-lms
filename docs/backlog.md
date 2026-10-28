@@ -651,9 +651,9 @@ Scenario: Hoàn thành tài liệu đặc tả Event Tracking
 > - **Mốc code `main` tích hợp:** `8c4ebbe` (Merge PR #129, #130, #132, #133, #134, #135, #137).
 > - **Các Issue đã đóng theo nghiệm thu thành phần:** #11, #12, #35 (Backend Quiz), #36 (DB Migration 005 & ACID), #38 (At-risk spec), #39 (Tiến độ khóa & Dashboard), #41 (Công thức tiến độ bài bắt buộc), #75 (Shared pool/DI), #112 (Lỗi resume cụ thể).
 > - **Các Issue nghiệm thu BẮT BUỘC GIỮ MỞ (Open):** 
->   - Issue **#33**: QA Player chuyển tiếp C4 (#132 đã merge vào `main` `8c4ebbe`; Tài đã báo PASS trên Neon; chờ Quân đối chiếu gói evidence).
->   - Issue **#37**: QA tổng hợp Quiz/Player (#132 đã merge; chờ đối chiếu evidence Neon để đóng issue).
->   - Issue **#116**: Hồ sơ tích hợp Neon, snapshot quyền runtime role (Tú đã đạt 18/18 checks; chờ Tài chạy test độc lập).
+  >   - Issue **#33**: QA Player chuyển tiếp C4 (#132 đã merge; evidence Player/runtime của Tài trên Neon đã được Quân đối chiếu và chấp nhận tại [Issue #116 comment 6448195510](https://github.com/edutrack-lms/edutrack-lms/issues/116#issuecomment-6448195510); hiện mở để Quân chốt kết luận và đóng issue).
+  >   - Issue **#37**: QA tổng hợp Quiz/Player (#132 đã merge; evidence QA đã được chấp nhận; hiện mở để Quân chốt kết luận và đóng issue).
+  >   - Issue **#116**: Hồ sơ tích hợp Neon (snapshot Tú 18/18 checks và evidence runtime của Tài đã được chấp nhận tại comment 6448195510; hiện mở để Quân chốt kết luận và đóng issue).
 
 #### [FE-QUIZ-01] Giao diện Quiz & Quiz Result (UI-05, UI-06)
 

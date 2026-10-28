@@ -43,7 +43,7 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
 - **Bằng chứng nghiệm thu Frontend (An bàn giao):**
   - Gói ngày 22/10 (MP4 localhost 120s): Đạt 107s incomplete, 108s complete, seek back 20s/reload giữ sticky.
   - Gói CDN ngày 25/10 (ref `2c04ac6`, 14/14 checksums, 9 JSON/README và 4 PNG đã đối chiếu): Đạt POST 42s complete; POST 20s mới giữ nguyên sticky; GET/reload khôi phục đúng vị trí 20s, DB khớp dữ liệu.
-  - #132 đã merge (main `8c4ebbe`); phần còn lại là đối chiếu gói evidence QA Neon của Tài.
+  - #132 đã merge (`main` `8c4ebbe`); evidence Player/runtime của Tài trên Neon đã được Quân đối chiếu và chấp nhận tại [Issue #116 comment 6448195510](https://github.com/edutrack-lms/edutrack-lms/issues/116#issuecomment-6448195510).
 
 ### 2.3 Database (Tú — M3)
 
@@ -60,7 +60,7 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
   - Migration 005 (`005_quiz_engine.sql`) và các test ACID rollback đã merge trên `main`. Issue #36 đã đóng theo đúng AC.
   - Snapshot quyền Database: Quân đã chấp nhận snapshot của Tú tại Issue #116 (comment 6372580173, đạt 18/18 checks, baseline và timezone fingerprint khớp với An).
   - Làm rõ cơ chế quyền: Script checker chạy transaction READ ONLY để đối soát an toàn, còn runtime role thực tế có đầy đủ quyền DML trên 13 bảng (không phải role chỉ đọc). Không yêu cầu Tú bổ sung snapshot.
-  - Phần còn lại của Issue #116: Chờ Tài hoàn tất chạy kiểm thử và xác minh runtime độc lập trên máy Tài.
+  - Phần còn lại của Issue #116: Snapshot quyền của Tú (18/18 checks) và evidence runtime của Tài đã được Quân đối chiếu và chấp nhận tại [Issue #116 comment 6448195510](https://github.com/edutrack-lms/edutrack-lms/issues/116#issuecomment-6448195510); Issue #116 hiện mở để Quân chốt kết luận và thực hiện đóng issue.
 
 ### 2.4 QA & Testing (Tài — M4)
 
@@ -71,9 +71,9 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
   - **Số liệu CI cập nhật:**
     - CI Run #40301148942 (merge `01aad57` với `main` `f4b69c6`): **Backend 208 passed / 0 failed / 0 skipped**; **Frontend 30 passed**; **Playwright 111 passed / 0 failed / 0 skipped** (đã tích hợp các dòng AUTH03/SUB04/SUB06 từ #135).
     - *(Nhãn lịch sử các lần chạy trước: Run #39828486285 tại mốc PR #129 đạt 204/111/4 skip; Run #40167641977 đạt 207 passed)*.
-- **Cập nhật mốc 27/10 cho PR #132 & Nghiệm thu Neon:**
-  - PR [#132](https://github.com/edutrack-lms/edutrack-lms/pull/132) (Head `23dd75f`) đã khắc phục hoàn toàn lỗi biên 108s và race condition, đạt 12/12 lượt local và **đã chính thức merge vào `main` (`8c4ebbe`)**.
-  - **Báo cáo từ Tài trên môi trường Neon:** Tài đã báo cáo kết quả kiểm thử trên Neon với tài khoản sinh viên mới: đạt mốc 107s incomplete, 108s complete, tua ngược và reload giữ nguyên trạng thái sticky. Trạng thái hiện tại: **Đã có báo cáo từ QA, đang chờ Quân đối chiếu gói evidence** (chưa tự ý đổi thành đã nghiệm thu đầy đủ).
+- **Nghiệm thu Player E2E & Runtime Neon của Tài:**
+  - PR [#132](https://github.com/edutrack-lms/edutrack-lms/pull/132) đã merge vào `main` (`8c4ebbe`).
+  - **Evidence Player/runtime của Tài trên Neon đã được Quân đối chiếu và chấp nhận** tại [Issue #116 comment 6448195510](https://github.com/edutrack-lms/edutrack-lms/issues/116#issuecomment-6448195510). Giữ rõ giới hạn: thiếu ảnh riêng payload/status 107/108 (không yêu cầu chạy lại hoặc cấp thêm student). Ngày seed gốc vẫn giữ trạng thái "chưa xác minh".
   
 ---
 
@@ -90,9 +90,9 @@ Xây dựng Quiz Engine hoàn chỉnh (chấm điểm tự động < 1s, hỗ tr
 
 ### 3.2 Các hạng mục CÒN MỞ & ĐANG THEO DÕI (Open Items):
 
-- [ ] **Checkpoint C4 chuyển tiếp (Issue #33 còn MỞ):** Chưa chốt nghiệm thu toàn bộ C4. PR #132 đã merge vào `main` (`8c4ebbe`); An đã bàn giao gói CDN (ref `2c04ac6`). Tài đã báo PASS trên Neon; hiện đang chờ Quân đối chiếu gói evidence thực tế để hoàn tất đóng checkpoint.
-- [ ] **QA tổng hợp (Issue #37 còn MỞ):** Đã merge đầy đủ #130, #132, #133, #134, #135, #137 (Playwright đạt 115 pass / 0 skip); chờ đối chiếu evidence Neon để đóng issue.
-- [ ] **Hồ sơ tích hợp Neon (Issue #116 còn MỞ):** Tú đã đạt 18/18 checks snapshot; giữ mở chờ xác minh độc lập runtime trên máy Tài.
+- [ ] **Checkpoint C4 chuyển tiếp (Issue #33 còn MỞ):** Evidence Player/runtime của Tài trên Neon đã được Quân đối chiếu và chấp nhận tại [Issue #116 comment 6448195510](https://github.com/edutrack-lms/edutrack-lms/issues/116#issuecomment-6448195510); Issue #33 hiện mở để Quân chốt kết luận và thực hiện đóng issue.
+- [ ] **QA tổng hợp (Issue #37 còn MỞ):** Đã merge đầy đủ #130, #132, #133, #134, #135, #137 (Playwright đạt 115 pass / 0 skip); evidence QA đã được Quân đối chiếu và chấp nhận; Issue #37 hiện mở để Quân chốt kết luận và thực hiện đóng issue.
+- [ ] **Hồ sơ tích hợp Neon (Issue #116 còn MỞ):** Snapshot của Tú (18/18 checks) và evidence runtime của Tài đã được Quân đối chiếu và chấp nhận tại comment 6448195510; Issue #116 hiện mở để Quân chốt kết luận và thực hiện đóng issue.
 
 ---
 
