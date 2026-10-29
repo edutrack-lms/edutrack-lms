@@ -1,0 +1,143 @@
+{
+  "status": "CREATED",
+  "tag": "S6-DB-AUDIT-20261029",
+  "sourceSha": "2c6f79b5cdff3c3809bfce1459b0d01595860245",
+  "environment": {
+    "database": "edutrack_s6_test",
+    "schema": "public",
+    "operator": "postgres",
+    "recorded_at": "2026-10-29T14:25:38.058Z"
+  },
+  "kind": "technical_fixture_not_official_M5_dataset",
+  "syntheticWatchCounters": true,
+  "expectedApplies": "Initial synthetic state only; reused fixtures preserve any later QA activity",
+  "accounts": [
+    {
+      "id": "af5259fb-533f-47c2-ad3c-afaf535dd0ae",
+      "email": "owner.s6-db-audit-20261029@example.test",
+      "role": "instructor",
+      "status": "active"
+    },
+    {
+      "id": "906fc747-2714-4aab-9a11-e1feb86ae6d9",
+      "email": "student.a.s6-db-audit-20261029@example.test",
+      "role": "student",
+      "status": "active"
+    },
+    {
+      "id": "28ba0b70-88f2-4d34-adaf-3bbd2fd69847",
+      "email": "student.b.s6-db-audit-20261029@example.test",
+      "role": "student",
+      "status": "active"
+    },
+    {
+      "id": "48f0e2c2-bb47-4aed-88be-18b6e0ab96bb",
+      "email": "student.c.s6-db-audit-20261029@example.test",
+      "role": "student",
+      "status": "active"
+    }
+  ],
+  "cases": [
+    {
+      "courseId": "9bf27723-5f8b-4f88-99a6-2ac7dcfd1870",
+      "title": "[S6-DB-AUDIT-20261029] Cold-start",
+      "enrollment": [],
+      "lessons": [],
+      "initialSyntheticExpected": {
+        "totalStudents": 0,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": null,
+        "totalWatchTime": null
+      }
+    },
+    {
+      "courseId": "1a81e6a3-b888-4fae-96c6-4c39481bdf73",
+      "title": "[S6-DB-AUDIT-20261029] In-progress",
+      "enrollment": [
+        {
+          "id": "7378cd01-e4c7-4ac4-b197-091f896c5cbf",
+          "student_id": "28ba0b70-88f2-4d34-adaf-3bbd2fd69847",
+          "status": "active"
+        },
+        {
+          "id": "964b3ff1-55cf-4eba-aaa1-46a368da37ce",
+          "student_id": "906fc747-2714-4aab-9a11-e1feb86ae6d9",
+          "status": "active"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "34e44fe4-035c-41ff-9fb8-a1fa8c80b9a8",
+          "type": "video",
+          "video_asset_id": "655e2afc-b14e-470a-a2fc-55eed2680cb9",
+          "quiz_id": null
+        },
+        {
+          "id": "48e5723a-7305-4bc1-ae37-ac1b58c0ee99",
+          "type": "quiz",
+          "video_asset_id": null,
+          "quiz_id": "2fd8d09e-123d-4538-a18d-4aa4597493ce"
+        }
+      ],
+      "initialSyntheticExpected": {
+        "totalStudents": 2,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": 0,
+        "totalWatchTime": null
+      }
+    },
+    {
+      "courseId": "e9cf1279-d332-4334-b696-6d63c8cc4177",
+      "title": "[S6-DB-AUDIT-20261029] Benchmark",
+      "enrollment": [
+        {
+          "id": "b1f451b7-ad56-4497-a37d-09785f87b0ae",
+          "student_id": "28ba0b70-88f2-4d34-adaf-3bbd2fd69847",
+          "status": "active"
+        },
+        {
+          "id": "5532d03c-e709-4a7b-8304-afd51a41ea5a",
+          "student_id": "48f0e2c2-bb47-4aed-88be-18b6e0ab96bb",
+          "status": "active"
+        },
+        {
+          "id": "0dba7605-e02f-478f-a017-4502c8b2905a",
+          "student_id": "906fc747-2714-4aab-9a11-e1feb86ae6d9",
+          "status": "active"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "f4826cef-cd8e-4016-add2-a95b53b6874c",
+          "type": "video",
+          "video_asset_id": "1314d306-0946-4045-803a-11f48e99aec6",
+          "quiz_id": null
+        },
+        {
+          "id": "5677381e-a2f6-45fd-8505-25cebd70a51b",
+          "type": "quiz",
+          "video_asset_id": null,
+          "quiz_id": "fca81244-9031-4449-b655-4bea0f128362"
+        },
+        {
+          "id": "735333ba-12d7-4cde-b58a-58d2954f2189",
+          "type": "quiz",
+          "video_asset_id": null,
+          "quiz_id": "f98bd2e0-3074-44e3-9357-b39ddc195cd2"
+        }
+      ],
+      "initialSyntheticExpected": {
+        "totalStudents": 3,
+        "submittedStudentQuizPairs": 4,
+        "averageScore": 87.5,
+        "passRate": 75,
+        "completionRate": 33.33,
+        "totalWatchTime": 40
+      }
+    }
+  ]
+}

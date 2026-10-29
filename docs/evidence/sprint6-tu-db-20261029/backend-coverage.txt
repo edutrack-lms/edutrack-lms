@@ -1,0 +1,313 @@
+
+> backend@1.0.0 coverage
+> c8 --all --include=services/**/*.js --include=middleware/**/*.js --include=routes/**/*.js --check-coverage --lines 60 node --test tests/*.test.js
+
+✔ 006 preserves all 16 legacy tables, unknown timestamps/counters, and safe rerun (1717.52748ms)
+✔ 006 rejects duplicate snapshot without changing history/schema (860.261127ms)
+✔ 006 rejects invalid period without changing history/schema (769.314598ms)
+✔ 006 rejects nonfinite metric without changing history/schema (675.43398ms)
+✔ 006 rejects wrong precision without changing history/schema (835.758746ms)
+✔ 006 rejects invented default counter without changing history/schema (812.379683ms)
+✔ 006 rejects wrong capture time type without changing history/schema (1140.427081ms)
+✔ 006 rejects same index name on wrong columns without changing history/schema (1543.453796ms)
+✔ 006 rejects same check name, wrong expression without changing history/schema (1185.938916ms)
+✔ 006 rejects unvalidated check without changing history/schema (1016.448468ms)
+✔ 006 rejects partial tracking with known counter only without changing history/schema (737.253454ms)
+✔ 006 rejects negative old counter without changing history/schema (677.426708ms)
+✔ 006 rejects changed audit retention FK without changing history/schema (524.784379ms)
+✔ 006 rolls back preceding DDL on a late failure, then succeeds after repair (622.995107ms)
+✔ 006 handles compatible partial upgrades and ignores check names on another table (660.844812ms)
+✔ 006 concurrent installers serialize and preserve existing data (729.495071ms)
+✔ reviewed role grants enforce append-only audit/frozen snapshots and course locking (751.923786ms)
+✔ Sprint 6 technical fixture creates isolated IDs and preserves later QA activity/passwords on rerun (2023.493339ms)
+✔ Sprint 6 fixture rejects partial existing accounts and leaves existing data untouched (523.639199ms)
+✔ daily period validates calendar dates and crosses month/year boundaries (6.761986ms)
+▶ Sprint 6 source, Watch Time, frozen snapshots and transactional audit on PostgreSQL
+  ✔ cold start: unknown metrics remain NULL, including persisted snapshot (265.005664ms)
+  ✔ in-progress submissions are excluded, zero completion differs from no population (69.076519ms)
+  ✔ benchmark: best per eligible pair, raw pass threshold and all pages (596.233177ms)
+  ✔ Watch Time: JWT ownership, heartbeat MAX, replay, validation and no progress writes (449.717042ms)
+  ✔ snapshot freezes all six metrics once, concurrent retries keep IDs/values/timestamps (327.066803ms)
+  ✔ snapshot write failure leaves no partial batch; retry succeeds (50.342723ms)
+  ✔ audit only actual successful status transitions; failures roll back course and deletion (170.329926ms)
+✔ Sprint 6 source, Watch Time, frozen snapshots and transactional audit on PostgreSQL (3066.155277ms)
+✔ 006 upgrades legacy analytics data without inventing capture times or watch counters (541.098803ms)
+✔ register normalizes email and returns a public user (1190.6972ms)
+✔ login issues tokens and me returns the user directly (896.835334ms)
+✔ auth router requires a bearer token (420.266132ms)
+✔ malformed JSON returns a stable 400 error with a request ID (363.861694ms)
+✔ payloads over 32kb return a stable 413 error with a request ID (381.536501ms)
+✔ invalid and expired access tokens return 401 without internal details (318.562194ms)
+✔ incorrect login password returns 401 (666.881395ms)
+✔ suspended users are rejected at login (725.548707ms)
+▶ Course Detail resume with PostgreSQL, JWT and Progress API
+  ✔ active/completed enrollments receive only their own saved progress in one batch (203.121192ms)
+  ✔ progress history remains readable without exposing unready/missing video URLs (25.212412ms)
+  ✔ public/non-student readers never query progress despite existing rows/enrollments (103.007746ms)
+  ✔ query parameter identity spoofing cannot select another student or course (18.542013ms)
+  ✔ fresh GET is read-only: no rows, timestamps or analytics events are changed (29.806585ms)
+  ✔ #92 POST followed by a fresh GET resumes the latest position with sticky completion (669.424984ms)
+  ✔ GET does not infer completed=true from a rounded 90 percent (101.719917ms)
+  ✔ enrollment revocation hides existing history on the next GET (41.038421ms)
+  ✔ invalid/expired token and suspended user get 401 without reading progress (32.038192ms)
+  ✔ draft and invalid/missing course IDs do not disclose progress (129.053078ms)
+  ✔ read failures return a sanitized 500 instead of an empty successful progress response (23.474012ms)
+  ✔ no standalone GET progress endpoint was added (7.497585ms)
+✔ Course Detail resume with PostgreSQL, JWT and Progress API (2080.942223ms)
+✔ resume preserves stored max percent, sticky completed and lower lastPosition (5.539711ms)
+✔ rounded 90 percent with completed=false is returned without recalculation (0.546745ms)
+✔ one batch query binds authenticated student and only current-course lesson IDs (video and quiz) (2.954029ms)
+✔ public content or absent student context never queries or exposes progress (0.743372ms)
+✔ missing history stays null while an explicitly saved zero stays an object (2.534375ms)
+✔ missing course and empty modules/lessons need no lesson progress query (0.564232ms)
+✔ progress query error propagates rather than pretending the student has no history (1.122614ms)
+▶ Course Detail video metadata on PostgreSQL
+  ✔ anonymous receives public outline with no video URLs (211.556073ms)
+  ✔ unenrolled receives public outline with no video URLs (62.573387ms)
+  ✔ dropped receives public outline with no video URLs (66.859465ms)
+  ✔ other receives public outline with no video URLs (42.985634ms)
+  ✔ active sees only ready assets and explicit processing/failed states (47.112473ms)
+  ✔ completed sees only ready assets and explicit processing/failed states (28.29618ms)
+  ✔ owner sees only ready assets and explicit processing/failed states (30.225432ms)
+  ✔ admin sees only ready assets and explicit processing/failed states (26.18872ms)
+  ✔ enrollment in a different course grants no video access (35.99235ms)
+  ✔ invalid token and suspended account return 401, not public fallback (25.926945ms)
+  ✔ draft course remains hidden from students/non-owner; owner/admin can inspect (158.191966ms)
+  ✔ invalid/missing course IDs return 400/404 without metadata (26.11047ms)
+  ✔ #90 write/review/update is reflected immediately in #91 reads (195.468935ms)
+✔ Course Detail video metadata on PostgreSQL (2099.807747ms)
+✔ authorized course detail maps ready metadata without legacy URL or raw DB fields (4.824475ms)
+✔ processing video exposes its status but not metadata or any playable URL (0.41076ms)
+✔ failed video exposes its status but not metadata or any playable URL (0.177718ms)
+✔ a video without an asset does not fall back to legacy contentUrl (1.66277ms)
+✔ public outline neither fetches nor exposes video metadata/status/private content (7.111318ms)
+✔ quiz keeps existing authorized content and never loads its retained video asset (1.505542ms)
+✔ batch metadata query is course-scoped and preserves module/lesson ordering (8.316641ms)
+✔ missing course and empty content do not query video assets (0.832056ms)
+✔ metadata query failure propagates instead of silently returning a public fallback (2.649548ms)
+✔ student enrolls in a published course (165.054813ms)
+✔ non-student cannot enroll (52.030855ms)
+✔ draft course is not exposed for enrollment (17.795036ms)
+✔ duplicate enrollment returns conflict from the database constraint (19.600221ms)
+✔ non-owner instructor cannot patch a course or execute an update (150.256488ms)
+✔ non-owner instructor cannot delete a course or execute a delete (21.420336ms)
+✔ non-owner instructor cannot create a module or execute an insert (24.008032ms)
+✔ non-owner instructor cannot mutate modules or lessons (72.240071ms)
+✔ course patch with no supported fields returns a request error before update (13.622013ms)
+✔ TC-ENROLL-02: unenrolled student receives public outline without lesson content (9.861046ms)
+✔ published course metadata and outline remain public (13.416654ms)
+✔ TC-ENROLL-03: enrolled student receives lesson content (7.116554ms)
+✔ admin and course owner receive lesson content without enrollment (12.105314ms)
+✔ dashboard latest and best scores with three attempts (1956.62599ms)
+✔ dashboard latest vs best with two student-quiz pairs (1880.078096ms)
+✔ dashboard analytics counts student-quiz pairs across two quizzes (1539.189498ms)
+✔ auto transport keeps local/CI on pg and supports PG* defaults (2.011657ms)
+✔ Neon auto transport uses session-capable secure WebSockets (20.858037ms)
+✔ explicit TCP override supports Neon without changing local behavior (0.31136ms)
+✔ invalid config is rejected without echoing credentials (1.340364ms)
+✔ idle connection errors are handled without logging the URL or query (5.624079ms)
+✔ app uses the shared database pool from config/db (1.7491ms)
+✔ video asset validation accepts only complete bounded HTTP(S) metadata (6.536384ms)
+✔ nested-only PATCH uses stored type and rejects legacy video/status input (0.711583ms)
+✔ processing and failed assets never expose URLs in mutation responses (0.360444ms)
+✔ lesson and asset writes share one client and COMMIT only after both succeed (1.147571ms)
+✔ failure at BEGIN releases the connection and rolls back if begun (1.02048ms)
+✔ failure at INSERT INTO lessons releases the connection and rolls back if begun (0.368726ms)
+✔ failure at INSERT INTO video_assets releases the connection and rolls back if begun (0.368326ms)
+✔ failure at COMMIT releases the connection and rolls back if begun (0.319472ms)
+✔ failed rollback discards the client while preserving the original error (0.702119ms)
+✔ ownership is rechecked under the transaction lock before inserting (1.997555ms)
+✔ missing lesson rolls back and returns 404 (1.147461ms)
+✔ internal status review rejects invalid inputs and stale results (0.730853ms)
+✔ auth middleware rejects suspended users (1.654787ms)
+✔ RBAC middleware allows only configured roles (0.368446ms)
+✔ Hash dùng bcrypt với cost ít nhất 10 (339.164784ms)
+✔ Mật khẩu đúng được chấp nhận, mật khẩu sai bị từ chối (900.135992ms)
+✔ Cùng mật khẩu tạo ra hai hash khác nhau (1279.672134ms)
+✔ Từ chối mật khẩu dưới 8 ký tự (3.003904ms)
+✔ Chấp nhận 72 byte, từ chối hơn 72 byte (591.126769ms)
+✔ Giới hạn tính theo byte UTF-8, không chỉ số ký tự (0.464631ms)
+✔ Từ chối đầu vào không phải chuỗi (0.213212ms)
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"cc34a8ac-efdf-4ab1-9c01-5471cf11ea88","videoAssetId":"5f100dbc-67a7-4e65-bcb2-22d7a215e4bc","currentTime":89,"duration":100,"timestamp":"2026-10-29T14:21:19.391Z","requestId":"req_b5e9183b-91a8-444f-9311-71ce2f4f237e","eventId":"4c807b06-5de4-4e62-8b59-a8af198829a7","eventName":"video_progress_updated","metadata":{"positionPercent":89}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"cc34a8ac-efdf-4ab1-9c01-5471cf11ea88","videoAssetId":"5f100dbc-67a7-4e65-bcb2-22d7a215e4bc","currentTime":90,"duration":100,"timestamp":"2026-10-29T14:21:19.462Z","requestId":"req_53b22822-8867-4455-a922-a3248d93a270","eventId":"7c36ee57-7cf5-4980-bba9-12f9a6208535","eventName":"video_progress_updated","metadata":{"positionPercent":90}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"cc34a8ac-efdf-4ab1-9c01-5471cf11ea88","videoAssetId":"5f100dbc-67a7-4e65-bcb2-22d7a215e4bc","currentTime":90,"duration":100,"timestamp":"2026-10-29T14:21:19.462Z","requestId":"req_53b22822-8867-4455-a922-a3248d93a270","eventId":"ebc08de6-b0ed-44a2-b0bb-b7c3a5438c5f","eventName":"video_completed","metadata":{"thresholdRatio":0.9,"isSticky":true}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"eaaf705e-1fb1-46e7-8ebb-ed12c9d0003a","videoAssetId":"5c94d110-1a1b-4ae5-bcad-4bff7bedffff","currentTime":899,"duration":1000,"timestamp":"2026-10-29T14:21:19.518Z","requestId":"req_7fc05392-08a2-4f87-a851-47f4329b1716","eventId":"e175312b-65e4-4118-ade4-4e43e770d62f","eventName":"video_progress_updated","metadata":{"positionPercent":89.9}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"eaaf705e-1fb1-46e7-8ebb-ed12c9d0003a","videoAssetId":"5c94d110-1a1b-4ae5-bcad-4bff7bedffff","currentTime":900,"duration":1000,"timestamp":"2026-10-29T14:21:19.550Z","requestId":"req_08dd8aff-160d-4c41-adcf-8a6c7de06ef5","eventId":"c6401949-0dd9-4fe5-be21-0cb482d9b3d8","eventName":"video_progress_updated","metadata":{"positionPercent":90}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"eaaf705e-1fb1-46e7-8ebb-ed12c9d0003a","videoAssetId":"5c94d110-1a1b-4ae5-bcad-4bff7bedffff","currentTime":900,"duration":1000,"timestamp":"2026-10-29T14:21:19.550Z","requestId":"req_08dd8aff-160d-4c41-adcf-8a6c7de06ef5","eventId":"cb4fcf3d-a636-49aa-9984-b654484b72e2","eventName":"video_completed","metadata":{"thresholdRatio":0.9,"isSticky":true}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"71056108-1723-48e6-873d-6d079daf5597","videoAssetId":"ac9bb4a8-4907-4d3a-a59c-7c385eb249ca","currentTime":6,"duration":7,"timestamp":"2026-10-29T14:21:19.582Z","requestId":"req_559bf581-6dde-496a-a29b-0458a2d7f7cd","eventId":"194a92f2-a5fe-4d6b-91aa-c9838cc43409","eventName":"video_progress_updated","metadata":{"positionPercent":85.71}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"71056108-1723-48e6-873d-6d079daf5597","videoAssetId":"ac9bb4a8-4907-4d3a-a59c-7c385eb249ca","currentTime":7,"duration":7,"timestamp":"2026-10-29T14:21:19.612Z","requestId":"req_1aae415e-b950-4f50-95f8-bdde5ad5290d","eventId":"2be853ff-7c34-45da-b4ba-8f9f8c1e8c9d","eventName":"video_progress_updated","metadata":{"positionPercent":100}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"71056108-1723-48e6-873d-6d079daf5597","videoAssetId":"ac9bb4a8-4907-4d3a-a59c-7c385eb249ca","currentTime":7,"duration":7,"timestamp":"2026-10-29T14:21:19.612Z","requestId":"req_1aae415e-b950-4f50-95f8-bdde5ad5290d","eventId":"f7ddfa17-9414-4107-8dc6-b8ee416ea7d8","eventName":"video_completed","metadata":{"thresholdRatio":0.9,"isSticky":true}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"da8452a5-827e-4d1a-9641-1631aa04e5a4","videoAssetId":"432296db-6d26-4122-8e73-9c834a96d950","currentTime":9,"duration":11,"timestamp":"2026-10-29T14:21:19.659Z","requestId":"req_1a0850dd-f9b0-4d84-8fc2-1aee9468bb4b","eventId":"6824f506-6ff5-41e8-b6ba-35ae8519071a","eventName":"video_progress_updated","metadata":{"positionPercent":81.82}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"da8452a5-827e-4d1a-9641-1631aa04e5a4","videoAssetId":"432296db-6d26-4122-8e73-9c834a96d950","currentTime":10,"duration":11,"timestamp":"2026-10-29T14:21:19.698Z","requestId":"req_ec6a0425-419e-4a6a-9eed-4fd9cf7b44bb","eventId":"2b6f40f9-224f-4e0f-a47a-21518e94f647","eventName":"video_progress_updated","metadata":{"positionPercent":90.91}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"da8452a5-827e-4d1a-9641-1631aa04e5a4","videoAssetId":"432296db-6d26-4122-8e73-9c834a96d950","currentTime":10,"duration":11,"timestamp":"2026-10-29T14:21:19.698Z","requestId":"req_ec6a0425-419e-4a6a-9eed-4fd9cf7b44bb","eventId":"940713a5-9c97-4f33-82e0-00ae340d20b1","eventName":"video_completed","metadata":{"thresholdRatio":0.9,"isSticky":true}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"1adab98c-6516-4537-955a-4228d20f29fb","videoAssetId":"0311a24e-0a1d-41ad-8710-ca9612ed51e6","currentTime":299,"duration":333,"timestamp":"2026-10-29T14:21:19.731Z","requestId":"req_f4c0de32-59dd-422f-af73-fbfb04cbefe4","eventId":"2130185f-eeb3-4e3d-9752-cf95d182470e","eventName":"video_progress_updated","metadata":{"positionPercent":89.79}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"1adab98c-6516-4537-955a-4228d20f29fb","videoAssetId":"0311a24e-0a1d-41ad-8710-ca9612ed51e6","currentTime":300,"duration":333,"timestamp":"2026-10-29T14:21:19.752Z","requestId":"req_d35c6ffa-b6ae-407d-8973-f2385c2566b2","eventId":"51e010b7-352c-46a7-b819-8c341703bd3b","eventName":"video_progress_updated","metadata":{"positionPercent":90.09}}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"c18cee8c-9c2b-4398-80fb-5a6191bf9d39","lessonId":"1adab98c-6516-4537-955a-4228d20f29fb","videoAssetId":"0311a24e-0a1d-41ad-8710-ca9612ed51e6","currentTime":300,"duration":333,"timestamp":"2026-10-29T14:21:19.752Z","requestId":"req_d35c6ffa-b6ae-407d-8973-f2385c2566b2","eventId":"d7506036-3a18-4ae0-a0d8-58761f082ba7","eventName":"video_completed","metadata":{"thresholdRatio":0.9,"isSticky":true}}
+{"eventId":"71d84ab9-87a8-4b9d-98af-83049671880e","eventName":"video_progress_rejected","timestamp":"2026-10-29T14:21:19.838Z","requestId":"req_535cd819-3b07-4674-bd9a-bf1ce2da7ac5","studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","lessonId":"c4fb57df-bd73-4f72-8865-bc7cc8f72912","code":"INVALID_PROGRESS"}
+{"studentId":"1ff5b296-2f08-4f77-92ee-f8c32b0bee08","courseId":"5573a830-389f-4bc4-8a1d-1af91bfc1214","lessonId":"79b5de84-04ba-41e5-ad41-65f67ac17697","videoAssetId":"2debe1f0-081c-4f79-a999-8cd6c87e999b","currentTime":50,"duration":100,"timestamp":"2026-10-29T14:21:19.861Z","requestId":"req_bfa70746-6ced-48b9-af1d-8cd852202f8e","eventId":"a2f341b7-7281-4a5a-97ed-eef3fef9217b","eventName":"video_progress_updated","metadata":{"positionPercent":50}}
+✔ progress edge cases: PG-20 boundaries, dropped enrollment, video not ready, draft course (1217.888365ms)
+▶ Progress API with real PostgreSQL, JWT, concurrency and logs
+  ✔ authentication and student-only role checks run before any progress write (123.160475ms)
+  ✔ unenrolled/dropped student and enrollment in another course are forbidden (36.695907ms)
+  ✔ 539/540/541 seconds, retry and seek-back preserve monotonic/sticky state (176.407883ms)
+  ✔ rounded 90 percent does not complete before the raw 90 percent threshold (51.707692ms)
+  ✔ invalid data/overflow return INVALID_PROGRESS without changing existing state (64.993854ms)
+  ✔ forged identity/duration/completion fields cannot alter another student or logs (31.080606ms)
+  ✔ completed enrollment can update, and two students have separate rows (39.308801ms)
+  ✔ missing/invalid IDs and draft course do not write or log success (46.421382ms)
+  ✔ quiz and absent/non-ready assets are rejected by the API (153.255124ms)
+  ✔ database rejects non-positive video duration (75.452706ms)
+  ✔ concurrent first writes/retries create one row and one completion transition (165.939181ms)
+  ✔ real transaction failures roll back new/existing progress without success logs (122.651341ms)
+  ✔ events are emitted only after commit and logger failure never undoes success (62.002568ms)
+  ✔ course completion is updated while watch_sessions and GET-progress remain absent (47.435144ms)
+✔ Progress API with real PostgreSQL, JWT, concurrency and logs (1668.55522ms)
+✔ watchedSeconds must be an integer within PostgreSQL INTEGER bounds (3.23276ms)
+✔ completion uses raw ratio, not the rounded percent (1.919839ms)
+✔ role, UUID and payload fail before opening a database transaction (1.320733ms)
+✔ trusted identity/duration and one transaction produce numeric response after commit (2.231418ms)
+✔ sticky completion response does not generate another completion transition (0.41715ms)
+✔ missing lesson rolls back without writing progress (0.359403ms)
+✔ draft course rolls back without writing progress (0.135615ms)
+✔ no enrollment rolls back without writing progress (0.252691ms)
+✔ dropped enrollment rolls back without writing progress (0.366012ms)
+✔ quiz rolls back without writing progress (0.189767ms)
+✔ missing asset rolls back without writing progress (0.170558ms)
+✔ processing asset rolls back without writing progress (0.591923ms)
+✔ failed asset rolls back without writing progress (0.1455ms)
+✔ zero duration rolls back without writing progress (0.524832ms)
+✔ position above duration rolls back without writing progress (0.151899ms)
+✔ failure at BEGIN rolls back if begun and releases the client (0.220202ms)
+✔ failure at SELECT status FROM enrollments rolls back if begun and releases the client (0.376178ms)
+✔ failure at INSERT INTO lesson_progress rolls back if begun and releases the client (0.162085ms)
+✔ failure at COMMIT rolls back if begun and releases the client (0.497461ms)
+✔ failed rollback discards connection without replacing original error (0.548148ms)
+✔ log-only sink tolerates synchronous and asynchronous failures (13.536554ms)
+✔ #36 submit fully rolls back on progress insert after answers/options and score; retry commits all records (645.32982ms)
+✔ #36 submit fully rolls back on enrollment update after progress was written; retry commits all records (634.811538ms)
+✔ 005 upgrades existing quiz history without losing selections; safe rerun (580.203061ms)
+✔ 005 classifies legacy multiple-choice questions without inventing selections or regrading history (561.578258ms)
+✔ 005 restores missing checks when only chk_question_type already exists (588.276784ms)
+✔ 005 restores missing checks when only chk_question_points already exists (730.174412ms)
+✔ 005 restores missing checks when only chk_quiz_attempts already exists (443.871785ms)
+✔ 005 restores missing checks when only chk_submission_score already exists (824.935456ms)
+✔ 005 restores missing checks when only chk_submission_attempt_no already exists (713.241963ms)
+✔ 005 scopes existing constraint names to their target tables (582.587845ms)
+✔ 005 rolls back all DDL/backfill on duplicate active attempts, then succeeds after data repair (810.889848ms)
+✔ 005 rolls back all DDL/backfill on nonpositive question points, then succeeds after data repair (1020.838007ms)
+✔ 005 rolls back all DDL/backfill on nonpositive maxAttempts, then succeeds after data repair (1037.522601ms)
+✔ 005 rolls back all DDL/backfill on out-of-range historical score, then succeeds after data repair (833.466887ms)
+✔ 005 rolls back all DDL/backfill on nonpositive attempt number, then succeeds after data repair (2672.845709ms)
+✔ 005 rolls back all DDL/backfill on invalid type in a partially upgraded schema, then succeeds after data repair (2266.267819ms)
+✔ unrounded quiz pass threshold stays consistent across API reads, retries and analytics (2222.406777ms)
+▶ demo seed is atomic, idempotent and compatible with quiz/progress services
+  ✔ wrong database guard makes no writes (112.226111ms)
+  ✔ injected failure rolls back all seed rows (565.160244ms)
+  ✔ two concurrent seeds create one dataset; rerun and verify preserve everything (1042.279398ms)
+  ✔ real service reads match documented initial metrics and result disclosure (546.10512ms)
+  ✔ editor create/update/publish survive rerun and preserve reference analytics (466.86335ms)
+  ✔ real demo activity survives a seed rerun (212.291635ms)
+  ✔ missing or modified baseline rows are reported without repair/deletion (433.117666ms)
+✔ demo seed is atomic, idempotent and compatible with quiz/progress services (4052.413973ms)
+✔ demo has deterministic identities, resolvable relationships and no duplicate keys (9.057603ms)
+✔ demo scores, selections, sticky progress and dashboard expectations agree (2.261464ms)
+✔ runner requires explicit database, demo confirmation, real URL and duration (1.45692ms)
+✔ editor playground starts editable and isolated from reference metrics (0.449118ms)
+▶ Sprint 5 real DB/API: upgrade, quiz, security, concurrency, rollback, dashboard
+  ✔ author validation and permissions; publish and safe learner read (354.433736ms)
+  ✔ concurrent start reuses one attempt; locks quiz and parent deletion (211.219181ms)
+  ✔ invalid selections rejected; no cross-student read/submit (223.214294ms)
+  ✔ partial multi-choice gets zero; answers hidden before pass; immutable retry (130.322653ms)
+  ✔ sequential changed-answer resubmission returns 409 and preserves stored state (54.784791ms)
+  ✔ concurrent submit yields one result; completion=100 not score; reordered retry (274.046747ms)
+  ✔ empty submission scores zero, sticky completion and quota (173.274935ms)
+  ✔ transaction rollback if progress write fails; retry succeeds (155.739251ms)
+  ✔ course detail includes quiz completion; dashboards use best score, latest result (143.799827ms)
+  ✔ author can replace/delete unattempted quiz; empty publish is rejected (292.347756ms)
+  ✔ 60 points passes with percent 100; final failed attempt reveals answers only after submit (383.676022ms)
+  ✔ competing different submissions cannot overwrite winner (332.614226ms)
+  ✔ start racing parent deletion never loses an accepted attempt (1050.927923ms)
+  ✔ required-only progress 0/25/50/75/100, optional ignored, zero denominator (148.446154ms)
+✔ Sprint 5 real DB/API: upgrade, quiz, security, concurrency, rollback, dashboard (4593.034474ms)
+ℹ two concurrent local submits: 106ms
+✔ Cấp và verify token cho đủ ba role (18.802967ms)
+✔ Từ chối dùng nhầm access và refresh token (7.243331ms)
+✔ Từ chối token có chữ ký sai (4.225197ms)
+✔ Từ chối cả hai loại token đã hết hạn (1.559753ms)
+✔ Từ chối token thiếu hoặc sai định dạng (0.647066ms)
+✔ Từ chối token sai issuer, audience hoặc thuật toán (4.967616ms)
+✔ Từ chối sai loại token dù chữ ký đúng (0.896623ms)
+✔ Từ chối token thiếu exp hoặc có thời hạn vượt giới hạn (1.495146ms)
+✔ Từ chối role không hợp lệ khi cấp và verify token (2.854377ms)
+✔ Từ chối cấu hình thiếu khóa, khóa ngắn hoặc trùng nhau (0.593786ms)
+✔ normalizeEmail (2.06048ms)
+✔ isActiveUser (1.046219ms)
+▶ Kiểm thử tạo tài khoản trên PostgreSQL
+  ✔ Tạo tài khoản student, không trả mật khẩu (412.389552ms)
+  ✔ Database lưu bcrypt với cost >= 10 (995.061274ms)
+  ✔ Email trùng bị từ chối, chỉ có một tài khoản (357.229517ms)
+  ✔ Email trùng bị từ chối kể cả khác hoa/thường và khoảng trắng (398.244792ms)
+  ✔ findUserByEmail tìm đúng user dù input có hoa/thường và khoảng trắng (5.423297ms)
+  ✔ findUserByEmail trả về null khi không tồn tại (12.599267ms)
+  ✔ findUserById tìm đúng user theo id (17.623252ms)
+  ✔ findUserById trả về null khi id không tồn tại (15.251396ms)
+✔ Kiểm thử tạo tài khoản trên PostgreSQL (2272.827386ms)
+▶ VideoAsset mutations on an isolated PostgreSQL schema
+  ✔ owner creates lesson and processing asset; no legacy URL (1089.04686ms)
+  ✔ non-owner/student/anonymous cannot create or patch (354.210186ms)
+  ✔ invalid metadata, client status and quiz assets return 400 (2175.513815ms)
+  ✔ asset-only PATCH succeeds without repeating lesson type; admin allowed (38.888651ms)
+  ✔ internal review handles ready/failed and rejects stale token (181.087043ms)
+  ✔ omitted or identical asset preserves ready; changed source resets processing (184.21162ms)
+  ✔ video without asset and quiz mutations remain supported (195.41252ms)
+  ✔ real transaction rolls back create/update when asset insert fails (38.129204ms)
+  ✔ concurrent upserts retain a single asset (60.230116ms)
+  ✔ operator CLI requires confirmation and refuses stale reviews (869.935041ms)
+  ✔ invalid/missing resource IDs are 400/404 (53.415106ms)
+✔ VideoAsset mutations on an isolated PostgreSQL schema (5997.165904ms)
+ℹ tests 237
+ℹ suites 0
+ℹ pass 237
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31653.194864
+--------------------------------|---------|----------|---------|---------|--------------------------
+File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s        
+--------------------------------|---------|----------|---------|---------|--------------------------
+All files                       |   93.75 |    90.52 |   97.24 |   93.75 |                          
+ middleware                     |   89.41 |    90.32 |     100 |   89.41 |                          
+  auth.middleware.js            |   94.11 |    91.66 |     100 |   94.11 | 3-4                      
+  optional-auth.middleware.js   |   81.08 |    84.61 |     100 |   81.08 | 5-6,14-18                
+  rbac.middleware.js            |     100 |      100 |     100 |     100 |                          
+ routes                         |   89.85 |    88.06 |   95.23 |   89.85 |                          
+  auth.routes.js                |   83.87 |     61.9 |   83.33 |   83.87 | ...-51,57-58,67-68,86-87 
+  course.routes.js              |   88.46 |    87.12 |     100 |   88.46 | ...62-63,100-106,131-134 
+  progress.routes.js            |     100 |      100 |     100 |     100 |                          
+  quiz.routes.js                |     100 |      100 |     100 |     100 |                          
+  watch-session.routes.js       |     100 |      100 |     100 |     100 |                          
+ services                       |   95.09 |    91.23 |   97.59 |   95.09 |                          
+  analytics-snapshot.service.js |     100 |       95 |     100 |     100 | 18                       
+  analytics-source.service.js   |     100 |      100 |     100 |     100 |                          
+  audit.service.js              |     100 |       75 |     100 |     100 | 5                        
+  content-history.service.js    |     100 |    84.61 |     100 |     100 | 12-14                    
+  course-mutation.service.js    |     100 |       80 |     100 |     100 | 8-10                     
+  course-summary.service.js     |     100 |       85 |     100 |     100 | 24-38,46                 
+  course.service.js             |   87.06 |    88.46 |    87.5 |   87.06 | ...9-121,223-231,265-266 
+  lesson.service.js             |     100 |    98.57 |     100 |     100 | 48                       
+  password.service.js           |     100 |      100 |     100 |     100 |                          
+  progress.service.js           |     100 |    98.03 |     100 |     100 | 92                       
+  quiz-grading.service.js       |     100 |      100 |     100 |     100 |                          
+  quiz.service.js               |     100 |    88.46 |     100 |     100 | ...5,160,176,196,222,238 
+  token.service.js              |     100 |      100 |     100 |     100 |                          
+  transaction.js                |    92.3 |    71.42 |     100 |    92.3 | 18-19                    
+  user.service.js               |   77.62 |       60 |     100 |   77.62 | ...94-98,104-105,117-121 
+  video-asset.service.js        |     100 |      100 |     100 |     100 |                          
+  watch-session.service.js      |     100 |    91.42 |     100 |     100 | 17,23,30                 
+--------------------------------|---------|----------|---------|---------|--------------------------
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+npm notice To update run: npm install -g npm@12.2.1
+npm notice

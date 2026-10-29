@@ -1,0 +1,56 @@
+{
+  "status": "PASS_LOCAL",
+  "task": "#40 DB-AUDIT-01",
+  "baseSha": "1fadaa9cd446b41acee59742d223c5aaf0d03db6",
+  "dbImplementationCommit": "2c6f79b5cdff3c3809bfce1459b0d01595860245",
+  "backendDependencySha": "f09ac197f65baf22d2a8364ae4c596b260e23e37",
+  "backlogReviewedSha": "5cc8156e56754f9aabc7118d1929ad2177988ce6",
+  "composition": "Backend PR #139 plus byte-identical DB implementation files; not a main/CI/Neon run",
+  "node": "v24.19.0",
+  "postgres": "14.24",
+  "backend": {
+    "tests": 237,
+    "pass": 237,
+    "fail": 0,
+    "skipped": 0
+  },
+  "backendLineCoveragePercent": 93.75,
+  "newDbTestsIncluded": 19,
+  "restrictedRoleChecks": 22,
+  "effectiveRoles": [
+    {
+      "kind": "runtime",
+      "status": "PASS"
+    },
+    {
+      "kind": "snapshot",
+      "status": "PASS"
+    }
+  ],
+  "technicalFixtures": {
+    "courses": 3,
+    "officialM5Expected": false,
+    "initialManifest": "fixture-manifest-initial.json",
+    "consumedByProbe": true,
+    "initialBenchmarkWatchTime": 40,
+    "afterSyntheticProbeWatchTime": 70,
+    "newPeriodLabel": "2026-10-30",
+    "timeReconstructionClaimed": false
+  },
+  "liveNeonChanged": false,
+  "githubCiRunClaimed": false,
+  "browserQaClaimed": false,
+  "officialExpectedComparison": "PENDING_LINH_42",
+  "courseLockTradeoff": "Operator template grants UPDATE(id) for #139 FOR SHARE; Quan review required before rollout",
+  "fileSha256": {
+    "backend/package.json": "cae1ac20c50cf4c619c1b9036e911248dc344762d96a6e1cfdc5995bade2bf21",
+    "backend/scripts/create-analytics-fixture.js": "8748261083fc28df6fd51fb6f083c932bbef008851936ec5c51427b83fa5a210",
+    "backend/scripts/lib/analytics-db-preflight.js": "fc857ac3e80cf9cd2432141062007d44c52118e39b701c0636def6a49ea3d1f3",
+    "backend/scripts/lib/sprint6-db-fixture.js": "61c52d0ab74b817e63952da9a8dece516b31e05a1c4afc4399679c56e65d10ad",
+    "backend/scripts/preflight-analytics-db.js": "969a325d28011f7829c8d7ea825ad848986aee795cab83b08de3b9b21ead44b5",
+    "backend/tests/analytics-db-migration.integration.test.js": "33ebed7864f8b1f8a59262022145ab144070638afea4021777408d29d945a05c",
+    "docs/sprint6-db-audit-runbook.md": "98a0747027cdf366dbed9e1b4f0243bc45fddeda28abb33369134d5857e9551d",
+    "migrations/006_analytics_foundation.sql": "9028e7d13692c3dff1cf7f5b21e2f85169fbb8d3855254a7e566ba69f1cf1bf4",
+    "scripts/sql/grant-sprint6-access.sql": "ff8005688d35a3fcbd814a181df790ec440450e318427682bae6582945f7c570"
+  }
+}
