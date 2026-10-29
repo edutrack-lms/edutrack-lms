@@ -730,6 +730,8 @@ components:
       - submittedStudentQuizPairs
       - averageScore
       - passRate
+      - completionRate
+      - totalWatchTime
       - items
       - page
       - limit
@@ -754,6 +756,15 @@ components:
           - 'null'
           minimum: 0
           maximum: 100
+        completionRate:
+          type: [number, 'null']
+          minimum: 0
+          maximum: 100
+          description: Percent of active/completed enrollees who currently completed all required lessons. Null with no eligible students; zero if students exist but no required lessons. Uses sticky lesson completion, not historical enrollment status alone. Rounded to two decimals across all pages.
+        totalWatchTime:
+          type: [number, 'null']
+          minimum: 0
+          description: Seconds of recorded wall-clock playing time across instrumented sessions of eligible active/completed enrollees. Sum of each session's maximum accepted cumulative counter, rounded down to hundredths per sample. Null when no instrumented sessions exist; zero is a known zero counter. Legacy sessions without counters are excluded; this does not reconstruct historical/unreported watch time. Independent of resume, media position and playback speed.
         items:
           type: array
           items:
@@ -770,7 +781,106 @@ components:
         does not establish a pass. Averages use rounded stored best scores. No submitted
         pairs => null. Metrics span all pages; items are paginated.
 
+    WatchSessionStart:
+      type: object
+      required: [sessionId]
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+          description: Stable client-generated session ID; reuse on start retry. Bound to authenticated student and the lesson's server-resolved video asset.
+    WatchSessionSample:
+      type: object
+      required: [sessionWatchSeconds, currentTime]
+      properties:
+        sessionWatchSeconds:
+          type: number
+          minimum: 0
+          maximum: 1000000000
+          description: Cumulative wall-clock playing seconds since the acknowledged start, excluding pause/buffering/seeking. Server rejects values beyond elapsed server time plus 2 seconds tolerance. Duplicate/out-of-order samples merge by MAX, not SUM.
+        currentTime:
+          type: number
+          minimum: 0
+          description: Media position in seconds, validated against DB duration; contributes only to maxPosition, never to watch time/completion.
+        ended:
+          type: boolean
+          default: false
+          description: Best-effort end marker. Later delayed samples may still increase the cumulative maximum; no end marker is required for counting received time.
+    WatchSession:
+      type: object
+      required: [sessionId, sessionWatchSeconds, maxPosition]
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+        sessionWatchSeconds:
+          type: number
+          minimum: 0
+        maxPosition:
+          type: integer
+          minimum: 0
+
 paths:
+  "/lessons/{lessonId}/watch-sessions":
+    post:
+      summary: Start or retry an instrumented Watch Time session
+      description: Student only, active account and active/completed enrollment in a published course with a ready video. Student identity comes from authentication; course/video/duration are resolved by the server. Start is idempotent for the same student/video/session ID. This endpoint never writes progress or completion.
+      tags: [Sprint 6]
+      security: [{bearerAuth: []}]
+      parameters:
+      - name: lessonId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"$ref": "#/components/schemas/WatchSessionStart"}
+      responses:
+        '200':
+          description: Session started or original session returned
+          content:
+            application/json:
+              schema: {"$ref": "#/components/schemas/WatchSession"}
+        '400': {description: Invalid UUID or video not ready}
+        '401': {description: Authentication required}
+        '403': {description: Student role or eligible enrollment required}
+        '404': {description: Lesson not found or course unpublished}
+        '409': {description: WATCH_SESSION_CONFLICT; ID already belongs to a different student/video or legacy uninstrumented session}
+        '500': {description: Transaction failed; no partial write}
+  "/lessons/{lessonId}/watch-sessions/{sessionId}":
+    put:
+      summary: Record a cumulative Watch Time sample
+      description: Uses the same student/enrollment/ready-video checks as start. Session must have been acknowledged by start. Merge cumulative time and max position monotonically, preserving retry/out-of-order safety. Telemetry is client reported and is not an attendance or assessment guarantee. Existing Progress API remains the sole video-completion authority.
+      tags: [Sprint 6]
+      security: [{bearerAuth: []}]
+      parameters:
+      - name: lessonId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      - name: sessionId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"$ref": "#/components/schemas/WatchSessionSample"}
+      responses:
+        '200':
+          description: Persisted session maxima
+          content:
+            application/json:
+              schema: {"$ref": "#/components/schemas/WatchSession"}
+        '400': {description: INVALID_WATCH_SESSION or INVALID_UUID; invalid counters, position or elapsed-time bound}
+        '401': {description: Authentication required}
+        '403': {description: Student role or eligible enrollment required}
+        '404': {description: Lesson/session not found or course unpublished}
+        '409': {description: WATCH_SESSION_CONFLICT; mismatched authenticated student/video}
+        '500': {description: Transaction failed; no partial write}
   /auth/register:
     post:
       summary: Đăng ký tài khoản bằng email
@@ -1887,7 +1997,7 @@ paths:
   "/courses/{courseId}/analytics":
     get:
       summary: Basic class dashboard for owner instructor/admin
-      description: ''
+      description: Includes Sprint 6 completionRate and recorded totalWatchTime. All headline metrics cover the complete eligible class, regardless of item pagination. Module distribution and score histogram are not yet part of this DTO.
       tags:
       - Sprint 5
       security:

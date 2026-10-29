@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState, useCallback } from "react"
 import { api } from "@/lib/api"
 import { AlertCircle } from "lucide-react"
+import { trackWatchSession } from "@/lib/watch-session"
 
 interface VideoPlayerProps {
   lessonId: string
@@ -13,6 +14,11 @@ interface VideoPlayerProps {
 
 export function VideoPlayer({ lessonId, url, durationFromDB, lastPosition = 0, canTrackProgress = true, onProgressUpdate }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || !canTrackProgress) return
+    return trackWatchSession(video, lessonId, api)
+  }, [lessonId, url, canTrackProgress])
   
   const isMountedRef = useRef(true)
   const isSyncingRef = useRef(false)

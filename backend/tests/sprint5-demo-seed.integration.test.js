@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
-const { readFileSync } = require('node:fs');
+const { readFileSync, readdirSync } = require('node:fs');
 const path = require('node:path');
 const { seedDemo } = require('../../scripts/seed-sprint5-demo');
 const { id, buildFixture } = require('../../scripts/lib/sprint5-demo-data');
@@ -14,7 +14,7 @@ async function isolated(action) {
   const db = new Pool({ connectionString: url, options: `-c search_path=${schema},public`, max: 4 });
   try {
     await control.query(`CREATE SCHEMA ${schema}`);
-    for (const file of ['001_init_schema.sql','002_auth_hardening.sql','003_course_content_fields.sql','004_video_progress_constraints.sql','005_quiz_engine.sql'])
+    for (const file of readdirSync(path.join(__dirname, '../../migrations')).filter(file => file.endsWith('.sql')).sort())
       await db.query(readFileSync(path.join(__dirname, '../../migrations', file), 'utf8'));
     const expectedDatabase = (await db.query('SELECT current_database() AS name')).rows[0].name;
     await action(db, { expectedDatabase, videoUrl: 'https://example.test/demo.mp4', duration: 600, password: 'OnlyForIsolatedTest123!' });

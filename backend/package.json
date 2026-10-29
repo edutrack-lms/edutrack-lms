@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node index.js",
     "db:check": "node scripts/check-db.js",
+    "analytics:capture": "node scripts/capture-analytics.js",
     "test": "node --test tests/*.test.js",
     "coverage": "c8 --all --include=services/**/*.js --include=middleware/**/*.js --include=routes/**/*.js --check-coverage --lines 60 node --test tests/*.test.js"
   },
