@@ -1,10 +1,10 @@
 # Contract Backend Sprint 6 — Quân, 29/10/2026
 
-Baseline main: `1fadaa9cd446b41acee59742d223c5aaf0d03db6`. Nhánh local: `codex/sprint6-backend-foundation`.
+Baseline main: `1fadaa9cd446b41acee59742d223c5aaf0d03db6`. Nhánh local: `feature/BE-SNAPSHOT-01-analytics-foundation`.
 
 ## Trạng thái quyết định
 
-PR [#138](https://github.com/edutrack-lms/edutrack-lms/pull/138) ở head `61dcdfd` chưa merge. Tài liệu này ghi **các quyết định Quân đã xác nhận trực tiếp trong phiên ngày 29/10**, cùng thiết kế/code local để review; chưa coi chúng đã có trên main/Neon. Không thay thế ba bộ expected của Linh hoặc nghiệm thu QA của Tài.
+PR [#138](https://github.com/edutrack-lms/edutrack-lms/pull/138) ở head `61dcdfd` chưa merge. Tài liệu này ghi **contract Backend được Quân xác nhận ngày 29/10**, cùng thiết kế/code local để review; chưa coi chúng đã có trên main/Neon. Không thay thế ba bộ expected của Linh hoặc nghiệm thu QA của Tài.
 
 Quân chốt bổ sung Watch Time tối thiểu trong Sprint 6; snapshot current-state bất biến theo ngày Việt Nam, kích hoạt bằng lệnh vận hành trước; Audit thành công cùng transaction cho xóa course và đổi trạng thái publish. Completion Rate theo tiến độ hiện tại của mọi bài bắt buộc; hai biểu đồ module/phổ điểm chỉ làm khung chờ đặc tả. At-risk, Drop-off API/UI, scheduler triển khai thực tế và load 1.000 users không thuộc phần code này. Sprint 5 giữ trạng thái đã đóng.
 
@@ -38,7 +38,7 @@ Watch Time là **thời gian xem đã ghi nhận từ các phiên có instrument
 
 ## Snapshot
 
-`npm run analytics:capture -- <courseId> <YYYY-MM-DD>` trong backend, dùng private env vận hành đã được kiểm đúng DB/role. Không truyền URL/credential vào docs/log. Lệnh không được nối tự động vào start server; không có Codex automation/cron tự tạo.
+`npm run analytics:capture -- <courseId> <YYYY-MM-DD>` trong backend, dùng private env vận hành đã được kiểm đúng DB/role. Không truyền URL/credential vào docs/log. Lệnh chạy độc lập theo yêu cầu vận hành; lịch chạy tự động chưa được triển khai.
 
 Kỳ ngày có ý nghĩa ngày dân sự **Asia/Ho_Chi_Minh**, biên `[00:00 ngày D,00:00 D+1)`. Ví dụ kỳ 29/10 là `[2026-10-28T17:00:00Z,2026-10-29T17:00:00Z)`. Hai cột TIMESTAMP cũ lưu nhãn local không offset (`2026-10-29 00:00:00` → `2026-10-30 00:00:00`); không phụ thuộc timezone của PostgreSQL/Node. `created_at` là TIMESTAMPTZ thời điểm ghi thực.
 
@@ -60,7 +60,7 @@ Kiểm lại owner/admin dưới khóa course trong transaction. Ghi mutation + 
 
 ## Migration và tích hợp với Tú
 
-Migration local kế tiếp là `006_analytics_foundation.sql`, cần Tú review/đối chiếu migration number trước khi tích hợp. Không sửa 001–005 và chưa áp lên Neon. Các thay đổi:
+Theo xác nhận của Quân, **Tú phụ trách bản migration cuối cùng**. `006_analytics_foundation.sql` trong nhánh Backend là bản nháp phục vụ implementation/test, để Tú đối chiếu và hoàn thiện; không xem đây là bản DB đã chốt để áp dụng. Trước khi tích hợp, thống nhất số/tên migration và chỉ giữ một bản cuối. Không sửa 001–005 và chưa áp lên Neon. Các thay đổi trong bản nháp:
 
 - Watch: thêm counter nullable và `tracking_started_at TIMESTAMPTZ` cho phiên instrumentation mới. Giữ cột thời gian cũ; start/end của phiên mới ghi UTC vào TIMESTAMP. Không tự diễn giải/chuyển timezone dữ liệu cũ.
 - Snapshot: metric_value nullable và NUMERIC(20,2) đủ tổng giây lớn hơn giới hạn DECIMAL(10,2) cũ; thêm created_at TIMESTAMPTZ/default cho bản ghi mới. Legacy created_at giữ null vì không biết lúc capture; không bịa thời điểm cũ bằng lúc migration. Unique và CHECK end>start; migration chạy lại an toàn với chính schema này.
@@ -83,7 +83,7 @@ Mã dưới đây là task breakdown local, chưa tạo issue/assignee trên Git
 | BE-SNAPSHOT-01.5 Audit API | Schema/quyền Audit | Actor xác thực; transitions/delete cùng transaction; audit lỗi rollback; giữ quiz lock | Đã code |
 | BE-SNAPSHOT-01.6 Integration | Tú/Linh/An/Tài review | DB preflight/quyền, expected M5, CI đúng SHA, UI đối chiếu capture đúng lúc | Chưa nghiệm thu |
 
-Linh sở hữu metrics spec và ba bộ expected chính thức; Backend fixtures mới chỉ là kiểm thử kỹ thuật độc lập. Tài bổ sung matrix API/DB/snapshot/UI và browser thật cho tracking; An sở hữu khung biểu đồ/loading/empty/error. DB-AUDIT-01 vẫn do Tú review schema/index/quyền/fixture; phần nâng cấp local là đề xuất tích hợp để tránh hai migration trùng số.
+Linh sở hữu metrics spec và ba bộ expected chính thức; Backend fixtures mới chỉ là kiểm thử kỹ thuật độc lập. Tài bổ sung matrix API/DB/snapshot/UI và browser thật cho tracking; An sở hữu khung biểu đồ/loading/empty/error. Tú phụ trách bản cuối của DB-AUDIT-01, gồm migration/schema/index/quyền/fixture; Quân cung cấp bản nháp và yêu cầu từ Backend, rồi đồng bộ code/test theo bản Tú chốt để tránh hai migration trùng số.
 
 ## Kiểm thử và giới hạn
 
