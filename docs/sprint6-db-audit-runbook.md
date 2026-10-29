@@ -1,0 +1,87 @@
+# #40 — migration Analytics, preflight và quyền vận hành
+
+Ngày bàn giao: 29/10/2026. Baseline main `1fadaa9cd446b41acee59742d223c5aaf0d03db6`.
+Backend phối hợp: PR #139, head `f09ac197f65baf22d2a8364ae4c596b260e23e37`.
+
+## Phạm vi và thứ tự tích hợp
+
+Migration `006_analytics_foundation.sql` này là bản nâng cấp cho ba bảng từ 001, thay bản 006 nháp trong #139. **Chỉ giữ một file 006 cuối cùng.** Không đổi 001–005. Quân đồng bộ migration và tests này trước khi tích hợp Backend. Schema mới không được suy ra từ snapshot 18/18 của 13 bảng Sprint 5.
+
+Snapshot giữ nguyên giá trị/ID/created_at sau lần tạo thành công đầu tiên, không upsert kỳ cũ. Sáu metric và nhãn ngày Asia/Ho_Chi_Minh/local TIMESTAMP giữ contract #139; created_at là TIMESTAMPTZ. Capture là trạng thái hiện tại, không dựng lại lịch sử. Audit giữ bảng/FK cũ, chỉ dùng success action có thật theo Backend. Không mở API đọc snapshot, scheduler, histogram/module series hoặc tính năng Sprint 7.
+
+## 1. Preflight chỉ đọc
+
+Chạy từ backend, bằng private environment vận hành được xác nhận đúng DB/schema. Dùng DB local/test trước; chưa áp lên Neon chung nếu chưa review. Không đưa connection string lên terminal command line, PR hoặc log.
+
+```text
+npm run db:preflight
+npm run db:preflight -- --runtime-role ROLE_RUNTIME --snapshot-role ROLE_OPERATOR
+```
+
+Preflight chạy BEGIN READ ONLY rồi ROLLBACK. Nó dùng chính block validation của migration, không có DDL/backfill hoặc quyền GRANT. `permissionsChecked: false` nghĩa là chưa kiểm role, kể cả status schema là PASS. Report chỉ có tên DB/schema/operator, số dòng, flags/checks và thời điểm; không dump user/password/payload.
+
+Phát hiện schema không tương thích, index/check cùng tên nhưng sai định nghĩa, FK/deletion policy sai, duplicate snapshot, period sai, nonfinite metric/counter hoặc tracking partial thì dừng. Không tự dedupe, gán counter 0, đổi timestamp cũ hoặc xóa dòng cho migration chạy được. Owner review dữ liệu gốc rồi quyết định cách xử lý riêng.
+
+Pin search_path vào schema ứng dụng đã xác nhận. Migration kiểm rằng ba tên bảng resolve vào đúng current_schema; không thao tác nhầm một bảng khác bị shadow trong search_path.
+
+## 2. Áp migration và kiểm tra lại
+
+Owner áp bằng runner/psql của nhóm với ON_ERROR_STOP=1, trên connection riêng. File tự BEGIN/COMMIT và giữ lock ba bảng trong transaction. Khi lỗi qua pg driver, phải ROLLBACK hoặc đóng đúng connection đã lỗi; không tiếp tục trên transaction aborted.
+
+- Giữ legacy value/ID và các timestamp hiện có. created_at legacy mới thêm vẫn NULL; default clock_timestamp chỉ cho insert tương lai.
+- Cho metric_value NULL; mở precision NUMERIC(20,2) cho tổng watch time.
+- Counter mới NUMERIC(12,2) nullable, tracking_started_at TIMESTAMPTZ nullable. Không suy thời gian xem từ maxPosition/lastPosition/started_at.
+- CHECK counter 0..1e9 thống nhất validation API #139, đồng thời chặn NaN. UNIQUE course/metric/period và CHECK end>start. FK snapshot CASCADE, actor audit RESTRICT được kiểm và giữ.
+- Sau apply, chạy lại migration trong test để chứng minh idempotency, rồi chạy preflight lần nữa.
+
+**Rollback:** failure trước COMMIT tự rollback DDL/data khi connection được rollback. Không có down migration xóa cột/dữ liệu đã phát sinh. Sau rollout thành công, nếu cần lùi phiên bản, ngừng writer mới, giữ schema mở rộng tương thích và điều tra/forward-fix; không DROP cột chứa evidence để “quay về”. Chứng minh rollback failure bằng bộ test trên DB riêng.
+
+## 3. Quyền tối thiểu và điểm cần Quân review
+
+Template owner-review: `scripts/sql/grant-sprint6-access.sql`. Đây là lệnh GRANT/REVOKE **tách riêng migration**, không tạo/đổi mật khẩu hoặc role. Dùng các psql variables target_schema/runtime_role/snapshot_role đã xác nhận; không copy metacommand psql vào Neon SQL Editor như SQL thường.
+
+- Runtime: SELECT/INSERT/UPDATE watch_sessions; INSERT audit_logs, không UPDATE/DELETE/TRUNCATE audit. Các quyền 13 bảng nghiệp vụ có sẵn vẫn theo policy nhóm.
+- Snapshot operator: SELECT các nguồn thực sự dùng, SELECT/INSERT analytics_snapshots; không UPDATE/DELETE/TRUNCATE snapshot. Không cần đọc password_hash/users cho truy vấn metrics chung.
+- **Khóa course:** service #139 dùng SELECT FOR SHARE, cần UPDATE trên ít nhất một cột courses. Template đề xuất UPDATE(id) cho operator tin cậy, không UPDATE title/status/instructor_id. Quyền này cũng cho phép thay id ngoài service, nên Quân phải review tradeoff trước rollout; không mô tả operator là read-only tuyệt đối. Nếu không chấp nhận, Quân đổi cơ chế khóa/service và test lại, không âm thầm cấp UPDATE toàn bảng.
+- Owner/superuser không phải role để nghiệm thu least privilege. Checker phát hiện flags quản trị, DB/schema ownership qua quyền, grants hiệu lực và membership có thể SET ROLE vào quyền sửa protected table, kể cả NOINHERIT.
+- REVOKE trực tiếp không xóa quyền qua PUBLIC/membership/ownership. Nếu preflight còn FAIL, dừng để review nguồn cấp quyền. Không REVOKE toàn schema hoặc dừng runtime An/Tài tùy tiện.
+- Schema USAGE/CONNECT và UUID defaults được kiểm theo môi trường; không cấp quyền tất cả sequences khi schema không dùng sequence.
+
+## 4. Fixture riêng, credentials riêng
+
+Sau migration và review target, chạy ở backend trên DB test/QA riêng đã được nhóm chỉ định:
+
+```text
+npm run db:fixture:s6 -- --tag S6-DB-AUDIT-20261029 --credentials-file DUONG_DAN_NGOAI_REPOSITORY.json
+```
+
+File credentials bắt buộc nằm ngoài repository, tạo mới bằng exclusive open và mode 0600; stdout chỉ in safe report/IDs, không mật khẩu. Gửi tài khoản qua kênh riêng đã thống nhất. Không đính kèm file credentials lên issue.
+
+Helper tạo instructor + ba student, ba course published và dữ liệu liên quan. Tag tạo namespace riêng. Rerun cùng tag giữ nguyên passwords, enrollment, attempts và progress; partial/conflicting fixture bị từ chối, không sửa đè. Khi REUSED, expected chỉ còn là mô tả trạng thái đầu, không phải lời khẳng định dữ liệu hiện hành chưa đổi.
+
+Ba bộ này là **technical fixtures**, chưa thay ba bộ expected chính thức của Linh #42. Các counter là input tổng hợp để test DB, không phải watch time đã đo từ browser. Report ghi rõ điều đó. Video công khai 120 giây dùng lại cho fixture có khung đen; không dùng kết quả DB này để nghiệm thu nội dung hình/CDN/tracker.
+
+| Bộ kỹ thuật | Học viên | Cặp đã nộp | Average | Pass | Completion | Watch |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cold-start | 0 | 0 | null | null | null | null |
+| In-progress | 2 | 0 | null | null | 0 | null |
+| Benchmark | 3 | 4 | 87.50 | 75% | 33.33% | 40 giây |
+
+Benchmark có A Q1 best 100 nhưng latest 0, A Q2 50, B hai quiz 100, C chưa nộp; có hai counter 30/10 và một legacy counter NULL. Fixture chứa answer/option/awarded points thật cho dữ liệu tổng hợp, không chỉ sửa cột score.
+
+## 5. Kiểm thử và bằng chứng
+
+Database URL test chỉ đến PostgreSQL riêng. Dùng ANALYTICS_TEST_DATABASE_URL cho bộ DB mới, và override QUIZ_TEST_DATABASE_URL/PROGRESS_TEST_DATABASE_URL/VIDEO_TEST_DATABASE_URL/DATABASE_URL khi chạy bộ Backend kết hợp. Phải áp 001–006 lên schema public test trước; các test riêng vẫn tạo schema UUID và dọn sạch sau chạy.
+
+```text
+node --test backend/tests/analytics-db-migration.integration.test.js
+npm --prefix backend run coverage
+```
+
+19 ca DB mới kiểm preservation của 16 bảng, preflight read-only, rerun, dữ liệu/schema sai, rollback DDL, concurrent migration, effective grants/NOINHERIT, fixture idempotency và không reset activity/passwords. Bộ Backend kết hợp #139 kiểm frozen snapshot/concurrency/atomicity, Watch MAX và audit transaction bên cạnh regression Sprint 5.
+
+Đây là validation local, không gọi là CI/GitHub Actions hoặc nghiệm thu Neon/browser. Linh còn bàn giao ba bộ expected chính thức; Quân review/đồng bộ migration và quyền; Tài đối chiếu độc lập trên SHA tích hợp. Evidence gồm mã nguồn ghép, hash file, log test, safe fixture manifest và role report, không gồm credentials.
+
+## 6. Phạm vi AI hỗ trợ
+
+AI hỗ trợ đối chiếu #138/#139, viết migration/preflight/template grants/fixture/test/runbook và chạy kiểm thử local. Tú đọc/review phần bàn giao bằng tài khoản của mình; không nhận số test local của Quân thành số test của Tú. Không có thay đổi trên Neon chung, không có seed/reset/snapshot lại cho Sprint 5.
