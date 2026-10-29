@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { randomUUID } = require('node:crypto');
+const { randomUUID, randomBytes } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const { Pool } = require('pg');
@@ -166,8 +166,14 @@ test('reviewed role grants enforce append-only audit/frozen snapshots and course
         const fixture = await legacy(client);
         await client.query(migration);
         const runtime = schema + '_r', operator = schema + '_o';
+        const passwords = new Map();
         for (const role of [runtime, operator]) {
-            await control.query(`CREATE ROLE ${quote(role)} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS`);
+            const password = randomBytes(24).toString('hex');
+            passwords.set(role, password);
+            const statement = (await control.query(`SELECT format(
+                'CREATE ROLE %I LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L',
+                $1::text,$2::text) AS sql`, [role, password])).rows[0].sql;
+            await control.query(statement);
             roles.push(role);
         }
         const permissions = readFileSync(path.join(root, 'scripts/sql/grant-sprint6-access.sql'), 'utf8')
@@ -177,8 +183,14 @@ test('reviewed role grants enforce append-only audit/frozen snapshots and course
         await client.query(permissions);
         assert.equal((await roleReport(client, runtime, 'runtime')).status, 'PASS');
         assert.equal((await roleReport(client, operator, 'snapshot')).status, 'PASS');
-        // Explicit user override via URL keeps the test independent of pg option precedence.
-        const roleUrl = role => { const value = new URL(url); value.username = role; return value.toString(); };
+        // CI uses password authentication. Each test role must use its own
+        // password, not the administrator password inherited from DATABASE_URL.
+        const roleUrl = role => {
+            const value = new URL(url);
+            value.username = role;
+            value.password = passwords.get(role);
+            return value.toString();
+        };
         const r = new Pool({ connectionString: roleUrl(runtime), options: `-c search_path=${schema},public` });
         const o = new Pool({ connectionString: roleUrl(operator), options: `-c search_path=${schema},public` });
         try {

@@ -1,5 +1,7 @@
 # Bằng chứng local #40 — 29/10/2026
 
+> **Cập nhật sau lỗi CI #140:** xem [bản sửa xác thực test role và kết quả đúng nhánh PR](ci-auth-fix/README.md). Node 22 + PostgreSQL 14 SCRAM: 227/227, coverage 92.20%; constraints/lint/build đạt. Số 237 dưới đây là bộ ghép #139 trước đó, không phải số test CI của nhánh PR độc lập.
+
 - Implementation DB: commit `2c6f79b` trên baseline main `1fadaa9`.
 - Backend phụ thuộc: #139 head `f09ac197f65baf22d2a8364ae4c596b260e23e37`; file DB được ghép byte-identical theo hash trong verification.json.
 - PostgreSQL 14 trong container riêng, Node 24.19.0. Không kết nối/ghi dữ liệu Neon chung.

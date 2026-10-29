@@ -26,6 +26,8 @@ Snapshot theo contract #139: current-state lúc capture, frozen sau lần thành
 
 ## 4. Verification & Evidence Checklist
 
+Cập nhật sau khi tái hiện lỗi xác thực CI: đã sửa test role để dùng password riêng và kiểm lại trên Node 22/PostgreSQL 14 SCRAM. **PR #140 độc lập: 227 PASS / 0 FAIL / 0 SKIP, coverage 92.20%; constraints/lint/build đạt.** [Chi tiết và log](https://github.com/edutrack-lms/edutrack-lms/tree/feature/DB-AUDIT-01-sprint6-schema/docs/evidence/sprint6-tu-db-20261029/ci-auth-fix). Chờ GitHub CI chạy lại; 237 bên dưới thuộc composition riêng với Backend #139.
+
 - [x] Kiểm thử DB mới: 19 ca, gồm rollback và quyền role hạn chế.
 - [x] Backend kết hợp #139 f09ac19 + DB implementation 2c6f79b: **237 pass / 0 fail / 0 skip**; coverage dòng **93.75%**.
 - [x] Probe ứng dụng bằng role runtime/operator hạn chế: **22/22 PASS**; actual login, metrics ba fixture, concurrent capture, Watch retry/MAX, audit failure rollback và bảo vệ dữ liệu frozen.

@@ -1,0 +1,28 @@
+{
+  "status": "PASS_LOCAL_CI_EQUIVALENT",
+  "pr": 140,
+  "baseHeadBeforeFix": "188cfd34e71bb82264546a8e3eb2b1b0c46f8509",
+  "scope": "PR #140 standalone, without Backend #139",
+  "node": "22.23.4",
+  "postgresMajor": 14,
+  "postgresAuthentication": "scram-sha-256 (password required; not trust)",
+  "failureReproduced": {
+    "code": "28P01",
+    "cause": "New test roles had no password; role URLs retained administrator password"
+  },
+  "fix": "Generate independent passwords, quote role/password via PostgreSQL format(%I,%L), and set both role URL username/password",
+  "backend": {
+    "tests": 227,
+    "pass": 227,
+    "fail": 0,
+    "skipped": 0
+  },
+  "backendLineCoveragePercent": 92.2,
+  "constraints": "PASS",
+  "frontendLint": "PASS with existing warnings",
+  "frontendBuild": "PASS with existing bundle-size warning",
+  "currentTestFileSha256": "8a13c16bf5602eb432622fc6566dbb055ebe7dc7492dae8df778abedaad12726",
+  "githubCiSuccessClaimed": false,
+  "sharedNeonChanged": false,
+  "priorCombined237": "Historical separate validation with Backend #139; not the standalone PR #140 test count"
+}

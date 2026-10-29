@@ -1,0 +1,40 @@
+✖ reviewed role grants enforce append-only audit/frozen snapshots and course locking (2072.977785ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2916.77691
+
+✖ failing tests:
+
+test at backend/tests/analytics-db-migration.integration.test.js:164:1
+✖ reviewed role grants enforce append-only audit/frozen snapshots and course locking (2072.977785ms)
+  error: password authentication failed for user "s6_db_8610b4730c0f4a7ebe964a189cee2c67_r"
+      at /workspace/edutrack-s6-db-final/backend/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async /workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:185:13
+      at async withSchema (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:27:9)
+      at async TestContext.<anonymous> (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:165:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 136,
+    severity: 'FATAL',
+    code: '28P01',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'auth.c',
+    line: '343',
+    routine: 'auth_failed'
+  }
