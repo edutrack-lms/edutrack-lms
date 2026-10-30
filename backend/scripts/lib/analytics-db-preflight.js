@@ -33,21 +33,40 @@ async function roleReport(client, role, kind) {
            r.oid IN (SELECT nspowner FROM pg_namespace WHERE nspname=$2) OR
            r.oid IN (SELECT c.relowner FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
                      WHERE n.nspname=$2 AND c.relname IN ('watch_sessions','analytics_snapshots','audit_logs')) OR
-           has_table_privilege(r.oid,format('%I.%I',$2::text,$3::text),'UPDATE,DELETE,TRUNCATE'))) AS allowed`,
-        [role, schema, kind === 'runtime' ? 'audit_logs' : 'analytics_snapshots'], false);
+           has_table_privilege(r.oid,format('%I.%I',$2::text,$3::text),'UPDATE,DELETE,TRUNCATE') OR
+           has_any_column_privilege(r.oid,format('%I.%I',$2::text,$3::text),'UPDATE') OR
+           ($4::boolean AND (
+             has_table_privilege(r.oid,format('%I.courses',$2::text),'UPDATE') OR
+             EXISTS (SELECT 1 FROM pg_attribute a
+               WHERE a.attrelid=format('%I.courses',$2::text)::regclass AND a.attnum>0
+                 AND NOT a.attisdropped AND a.attname<>'id'
+                 AND has_column_privilege(r.oid,a.attrelid,a.attnum,'UPDATE')))))) AS allowed`,
+        [role, schema, kind === 'runtime' ? 'audit_logs' : 'analytics_snapshots', kind === 'snapshot'], false);
     await check('schema_usage', 'SELECT has_schema_privilege($1,$2,\'USAGE\') AS allowed', [role, schema]);
     await check('no_schema_create', 'SELECT has_schema_privilege($1,$2,\'CREATE\') AS allowed', [role, schema], false);
     const table = (name, privilege, expected = true) => check(`${name}:${privilege}`,
         'SELECT has_table_privilege($1,format(\'%I.%I\',$2::text,$3::text),$4) AS allowed',
         [role, schema, name, privilege], expected);
+    // Table ACLs do not include grants on individual columns. Both scopes must
+    // be checked, including PUBLIC/inherited access and SET ROLE via NOINHERIT.
+    const noColumnUpdate = name => check(`${name}:UPDATE(any_column)`,
+        "SELECT has_any_column_privilege($1,format('%I.%I',$2::text,$3::text),'UPDATE') AS allowed",
+        [role, schema, name], false);
     if (kind === 'runtime') {
         for (const privilege of ['SELECT', 'INSERT', 'UPDATE']) await table('watch_sessions', privilege);
         await table('audit_logs', 'INSERT');
         for (const privilege of ['UPDATE', 'DELETE', 'TRUNCATE']) await table('audit_logs', privilege, false);
+        await noColumnUpdate('audit_logs');
     } else {
         for (const name of sourceTables) await table(name, 'SELECT');
         for (const privilege of ['SELECT', 'INSERT']) await table('analytics_snapshots', privilege);
         for (const privilege of ['UPDATE', 'DELETE', 'TRUNCATE']) await table('analytics_snapshots', privilege, false);
+        await noColumnUpdate('analytics_snapshots');
+        await table('courses', 'UPDATE', false);
+        await check('courses:no_update_except_id', `SELECT EXISTS (SELECT 1 FROM pg_attribute a
+            WHERE a.attrelid=format('%I.courses',$2::text)::regclass AND a.attnum>0
+              AND NOT a.attisdropped AND a.attname<>'id'
+              AND has_column_privilege($1,a.attrelid,a.attnum,'UPDATE')) AS allowed`, [role, schema], false);
         await check('courses:locking_update_column',
             'SELECT has_any_column_privilege($1,format(\'%I.courses\',$2::text),\'UPDATE\') AS allowed', [role, schema]);
     }

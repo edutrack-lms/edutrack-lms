@@ -1,0 +1,257 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-10-30T14:20:10.731Z",
+  "environment": {
+    "kind": "isolated_local_postgresql_14_scram",
+    "schema": "s6_review_29a24763504b492c96c21ca34a61213e",
+    "node": "v22.23.4"
+  },
+  "scope": "Technical fixture plus readAnalyticsSource from Backend #139 f09ac19; not the PR #140 suite or official M5 datasets",
+  "analyticsSourceSha256": "7cc3b011d5c0e9a070369b090297ef1263b14f6a6724975fb966f406c32f5df9",
+  "safeManifest": {
+    "status": "CREATED",
+    "tag": "S6-TU-REVIEW-20261030",
+    "sourceSha": null,
+    "environment": {
+      "database": "edutrack_lms",
+      "schema": "s6_review_29a24763504b492c96c21ca34a61213e",
+      "operator": "postgres",
+      "recorded_at": "2026-10-30T14:20:10.707Z"
+    },
+    "kind": "technical_fixture_not_official_M5_dataset",
+    "syntheticWatchCounters": true,
+    "expectedApplies": "Initial synthetic state only; reused fixtures preserve any later QA activity",
+    "accounts": [
+      {
+        "id": "730224d5-0494-4de5-9ba9-80bdd5ca9359",
+        "email": "owner.s6-tu-review-20261030@example.test",
+        "role": "instructor",
+        "status": "active"
+      },
+      {
+        "id": "1dbc3776-6275-4726-a7bd-0df378239b61",
+        "email": "student.a.s6-tu-review-20261030@example.test",
+        "role": "student",
+        "status": "active"
+      },
+      {
+        "id": "53feee73-f86d-4570-ba79-e7f1ba108f33",
+        "email": "student.b.s6-tu-review-20261030@example.test",
+        "role": "student",
+        "status": "active"
+      },
+      {
+        "id": "c3c1ae0b-cbf9-43f7-86c1-10963ee742bd",
+        "email": "student.c.s6-tu-review-20261030@example.test",
+        "role": "student",
+        "status": "active"
+      }
+    ],
+    "cases": [
+      {
+        "courseId": "79df254a-3c84-4c07-9569-fd6e50f6077b",
+        "title": "[S6-TU-REVIEW-20261030] Cold-start",
+        "enrollment": [],
+        "lessons": [],
+        "initialSyntheticExpected": {
+          "totalStudents": 0,
+          "submittedStudentQuizPairs": 0,
+          "averageScore": null,
+          "passRate": null,
+          "completionRate": null,
+          "totalWatchTime": null
+        }
+      },
+      {
+        "courseId": "985c376b-5ffc-49d7-a747-d86c43e28b3c",
+        "title": "[S6-TU-REVIEW-20261030] In-progress",
+        "enrollment": [
+          {
+            "id": "b5726b55-f503-4148-b313-0d476755b9fd",
+            "student_id": "1dbc3776-6275-4726-a7bd-0df378239b61",
+            "status": "active"
+          },
+          {
+            "id": "9a9badf3-acc9-4018-ab22-67345e169b27",
+            "student_id": "53feee73-f86d-4570-ba79-e7f1ba108f33",
+            "status": "active"
+          }
+        ],
+        "lessons": [
+          {
+            "id": "ba5a049b-69b9-4883-8aa1-31dd432012a5",
+            "type": "video",
+            "video_asset_id": "04a4dc9a-bd2c-41f4-ab33-f7fc76e215bf",
+            "quiz_id": null
+          },
+          {
+            "id": "7d67e70a-a5e1-4116-8a6e-0b2ea64ae0e0",
+            "type": "quiz",
+            "video_asset_id": null,
+            "quiz_id": "ee0d66fc-d9ca-40dc-89f0-d95339b58564"
+          }
+        ],
+        "initialSyntheticExpected": {
+          "totalStudents": 2,
+          "submittedStudentQuizPairs": 0,
+          "averageScore": null,
+          "passRate": null,
+          "completionRate": 0,
+          "totalWatchTime": null
+        }
+      },
+      {
+        "courseId": "cb028e6b-3cf7-400a-bde7-cc30bbd47ccd",
+        "title": "[S6-TU-REVIEW-20261030] Benchmark",
+        "enrollment": [
+          {
+            "id": "57ac883c-6e52-4483-8552-6068ab3fac05",
+            "student_id": "1dbc3776-6275-4726-a7bd-0df378239b61",
+            "status": "active"
+          },
+          {
+            "id": "b24127bc-6117-4552-92dd-58b52e6024b1",
+            "student_id": "53feee73-f86d-4570-ba79-e7f1ba108f33",
+            "status": "active"
+          },
+          {
+            "id": "293a73c3-63cf-4a61-a8ca-c1cbbd55af3a",
+            "student_id": "c3c1ae0b-cbf9-43f7-86c1-10963ee742bd",
+            "status": "active"
+          }
+        ],
+        "lessons": [
+          {
+            "id": "f5e2b891-59be-4e72-b0ed-45ed0161fd1e",
+            "type": "video",
+            "video_asset_id": "a64ec8bb-aba7-46cd-8972-5958ebc2a42f",
+            "quiz_id": null
+          },
+          {
+            "id": "89e1b11b-a6d8-4bc2-929c-770e8d8e2ff8",
+            "type": "quiz",
+            "video_asset_id": null,
+            "quiz_id": "a6b41fca-1e13-446d-bfef-444dd09763ad"
+          },
+          {
+            "id": "88d5c9f9-928f-4e09-9956-3a8ddc621baa",
+            "type": "quiz",
+            "video_asset_id": null,
+            "quiz_id": "57d495a1-9066-40ca-acbc-494a6d4875ac"
+          }
+        ],
+        "initialSyntheticExpected": {
+          "totalStudents": 3,
+          "submittedStudentQuizPairs": 4,
+          "averageScore": 87.5,
+          "passRate": 75,
+          "completionRate": 33.33,
+          "totalWatchTime": 40
+        }
+      }
+    ]
+  },
+  "quizProgress": [
+    {
+      "student_id": "1dbc3776-6275-4726-a7bd-0df378239b61",
+      "email": "student.a.s6-tu-review-20261030@example.test",
+      "lesson_id": "89e1b11b-a6d8-4bc2-929c-770e8d8e2ff8",
+      "title": "Quiz 1",
+      "percent": 100,
+      "completed": true,
+      "best_score": 100
+    },
+    {
+      "student_id": "1dbc3776-6275-4726-a7bd-0df378239b61",
+      "email": "student.a.s6-tu-review-20261030@example.test",
+      "lesson_id": "88d5c9f9-928f-4e09-9956-3a8ddc621baa",
+      "title": "Quiz 2",
+      "percent": 0,
+      "completed": false,
+      "best_score": 50
+    },
+    {
+      "student_id": "53feee73-f86d-4570-ba79-e7f1ba108f33",
+      "email": "student.b.s6-tu-review-20261030@example.test",
+      "lesson_id": "89e1b11b-a6d8-4bc2-929c-770e8d8e2ff8",
+      "title": "Quiz 1",
+      "percent": 100,
+      "completed": true,
+      "best_score": 100
+    },
+    {
+      "student_id": "53feee73-f86d-4570-ba79-e7f1ba108f33",
+      "email": "student.b.s6-tu-review-20261030@example.test",
+      "lesson_id": "88d5c9f9-928f-4e09-9956-3a8ddc621baa",
+      "title": "Quiz 2",
+      "percent": 100,
+      "completed": true,
+      "best_score": 100
+    }
+  ],
+  "headlineMetrics": [
+    {
+      "courseId": "79df254a-3c84-4c07-9569-fd6e50f6077b",
+      "expected": {
+        "totalStudents": 0,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": null,
+        "totalWatchTime": null
+      },
+      "actual": {
+        "totalStudents": 0,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": null,
+        "totalWatchTime": null
+      },
+      "status": "PASS"
+    },
+    {
+      "courseId": "985c376b-5ffc-49d7-a747-d86c43e28b3c",
+      "expected": {
+        "totalStudents": 2,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": 0,
+        "totalWatchTime": null
+      },
+      "actual": {
+        "totalStudents": 2,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": 0,
+        "totalWatchTime": null
+      },
+      "status": "PASS"
+    },
+    {
+      "courseId": "cb028e6b-3cf7-400a-bde7-cc30bbd47ccd",
+      "expected": {
+        "totalStudents": 3,
+        "submittedStudentQuizPairs": 4,
+        "averageScore": 87.5,
+        "passRate": 75,
+        "completionRate": 33.33,
+        "totalWatchTime": 40
+      },
+      "actual": {
+        "totalStudents": 3,
+        "submittedStudentQuizPairs": 4,
+        "averageScore": 87.5,
+        "passRate": 75,
+        "completionRate": 33.33,
+        "totalWatchTime": 40
+      },
+      "status": "PASS"
+    }
+  ],
+  "credentialsIncluded": false,
+  "sharedNeonChanged": false,
+  "schemaDroppedAfterCheck": true
+}

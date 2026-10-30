@@ -1,5 +1,7 @@
 # Bằng chứng local #40 — 29/10/2026
 
+> **Lịch sử, trước review 30/10:** checker ở lượt này chưa chặn đủ UPDATE từng cột và fixture A/Q2 dùng progress 50/false. Các role PASS/fixture cũ không chứng minh hai điểm đã sửa. Xem [bằng chứng review mới](../sprint6-tu-db-review-20261030/README.md); không dùng gói cũ để thay kết quả hiện tại. Metadata tác giả năm commit được sửa email liên kết GitHub; bảng ánh xạ SHA ở [ghi chú Git](../../sprint6-tu-git-identity.md).
+
 > **Cập nhật sau lỗi CI #140:** xem [bản sửa xác thực test role và kết quả đúng nhánh PR](ci-auth-fix/README.md). Node 22 + PostgreSQL 14 SCRAM: 227/227, coverage 92.20%; constraints/lint/build đạt. Số 237 dưới đây là bộ ghép #139 trước đó, không phải số test CI của nhánh PR độc lập.
 
 - Implementation DB: commit `2c6f79b` trên baseline main `1fadaa9`.

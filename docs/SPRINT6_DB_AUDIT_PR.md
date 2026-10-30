@@ -1,47 +1,44 @@
 ## 1. Linked Issue
 
-Related to #40. Coordinates with #138 and Backend #139; does not close #40 before integrated QA/official expected comparison.
+Refs #40, phối hợp #138 và Backend #139. Chưa tự động đóng #40 trước review và nghiệm thu tích hợp.
 
 ## 2. Description of Changes
 
-Nâng cấp ba bảng Analytics đã có từ 001 bằng một migration 006 cuối, giữ nguyên 001–005 và lịch sử. Thay file 006 nháp trong #139 bằng file này khi tích hợp; không giữ hai migration cùng số.
+Hoàn thiện migration `006_analytics_foundation.sql` để nâng cấp ba bảng Analytics hiện có, giữ nguyên 001–005 và lịch sử. Quân đồng bộ thay bản 006 nháp trong #139 để chỉ giữ một migration cuối.
 
-- Cho metric_value NULL, mở precision NUMERIC(20,2), thêm capture timestamp chỉ cho insert mới; legacy capture/counter chưa biết giữ NULL.
-- Unique snapshot course/metric/period, CHECK period và counter 0..1e9 theo API; kiểm schema/index/constraint/FK trước DDL, fail atomic thay vì xóa trùng/backfill giả.
-- Thêm preflight READ ONLY dùng cùng validation của migration và kiểm quyền hiệu lực/membership, kể cả NOINHERIT. Migration không tự GRANT quyền hoặc thay role/password.
-- Template quyền owner-review tách riêng, technical fixtures riêng và credentials-file ngoài repository; rerun giữ passwords/progress/attempts, manifest không chứa secrets.
-- 19 integration tests cho preservation 16 bảng, fresh/upgrade/rerun/rollback, mismatch/concurrency, grants và fixture idempotency; runbook/bằng chứng đầy đủ.
+- Giữ legacy chưa xác định ở NULL, kiểm schema/index/constraint/FK trước DDL; không dedupe/backfill giả. Thêm unique snapshot, kiểm period/counter và bảo toàn dữ liệu khi migration lỗi.
+- Preflight READ ONLY kiểm schema và quyền hiệu lực. Sau review 30/10, kiểm thêm UPDATE từng cột, PUBLIC, membership/NOINHERIT nhiều cấp; từ chối quyền sửa Audit/Snapshot và UPDATE courses rộng hơn đề xuất id-only.
+- Sửa fixture A/Quiz 2: score 50 nhưng chưa từng đạt thì progress **0/false**. Có assertion cho toàn bộ progress Quiz, best/latest và bảo toàn activity/passwords khi rerun. Headline expected không đổi.
+- Template quyền tách khỏi migration; technical fixtures, credentials-file riêng và runbook vận hành.
 
-### Điểm cần review trước rollout
+### Điểm cần thống nhất trước rollout
 
-Backend #139 dùng SELECT FOR SHARE trên courses. Operator chỉ SELECT nguồn sẽ lỗi; template đề xuất UPDATE(id) cho operator tin cậy, cũng cho phép thay id ngoài service. Cần Quân review tradeoff hoặc thống nhất thay cơ chế khóa. Không tự cấp quyền rộng trên Neon.
+Backend #139 dùng `FOR SHARE`, cần UPDATE trên ít nhất một cột courses. Template đề xuất `UPDATE(id)` vẫn là quyền sửa ID thật; **chưa được chốt cấp trên Neon**. Nhờ Quân thống nhất policy hoặc điều chỉnh khóa Backend trước rollout; không mở UPDATE toàn bảng.
 
-Snapshot theo contract #139: current-state lúc capture, frozen sau lần thành công đầu, ngày Asia/Ho_Chi_Minh/local TIMESTAMP, không upsert kỳ cũ. Audit chỉ success delete course/publish transitions theo Backend; giữ actor FK RESTRICT và resource không FK course.
+Snapshot giữ current-state tại capture, frozen ở lần thành công đầu, kỳ ngày Asia/Ho_Chi_Minh. Audit success cùng transaction với mutation; không mở thêm API hoặc scope Sprint 7.
 
 ## 3. Type of Change
 
 - [x] New feature
+- [x] Bug fix after review
 - [x] Documentation update
 - [ ] Breaking change
 
 ## 4. Verification & Evidence Checklist
 
-Cập nhật sau khi tái hiện lỗi xác thực CI: đã sửa test role để dùng password riêng và kiểm lại trên Node 22/PostgreSQL 14 SCRAM. **PR #140 độc lập: 227 PASS / 0 FAIL / 0 SKIP, coverage 92.20%; constraints/lint/build đạt.** [Chi tiết và log](https://github.com/edutrack-lms/edutrack-lms/tree/feature/DB-AUDIT-01-sprint6-schema/docs/evidence/sprint6-tu-db-20261029/ci-auth-fix). Chờ GitHub CI chạy lại; 237 bên dưới thuộc composition riêng với Backend #139.
+- [x] Tái hiện hai lỗi review trước sửa; log giữ riêng.
+- [x] Local **PR #140 độc lập: 232/232 PASS**, 0 fail/skip, coverage dòng Backend **92.20%**; Node 22.23.4/PostgreSQL 14.24 SCRAM. Trong đó có **24 ca DB**.
+- [x] Database constraints đạt; đối chiếu riêng ba technical fixture bằng nguồn metrics #139 `f09ac19` đạt, headline không đổi.
+- [x] [Evidence review mới và log](https://github.com/edutrack-lms/edutrack-lms/tree/feature/DB-AUDIT-01-sprint6-schema/docs/evidence/sprint6-tu-db-review-20261030), [runbook](https://github.com/edutrack-lms/edutrack-lms/blob/feature/DB-AUDIT-01-sprint6-schema/docs/sprint6-db-audit-runbook.md).
+- [ ] GitHub CI trên head sau bản sửa review — cần đối chiếu run mới. CI ở `897b4bd` trước sửa đã xanh.
+- [ ] Quân chốt policy quyền/khóa course và đồng bộ đúng một migration 006 với #139.
+- [ ] Linh bàn giao ba bộ expected chính thức #42; Tài đối chiếu độc lập API/DB/Snapshot/UI trên SHA tích hợp.
+- [ ] Rollout Neon sau review; hiện chưa thay đổi schema/quyền/dữ liệu trên Neon chung.
 
-- [x] Kiểm thử DB mới: 19 ca, gồm rollback và quyền role hạn chế.
-- [x] Backend kết hợp #139 f09ac19 + DB implementation 2c6f79b: **237 pass / 0 fail / 0 skip**; coverage dòng **93.75%**.
-- [x] Probe ứng dụng bằng role runtime/operator hạn chế: **22/22 PASS**; actual login, metrics ba fixture, concurrent capture, Watch retry/MAX, audit failure rollback và bảo vệ dữ liệu frozen.
-- [x] Evidence đã rà secrets: [verification](https://github.com/edutrack-lms/edutrack-lms/blob/feature/DB-AUDIT-01-sprint6-schema/docs/evidence/sprint6-tu-db-20261029/verification.json), [test log](https://github.com/edutrack-lms/edutrack-lms/blob/feature/DB-AUDIT-01-sprint6-schema/docs/evidence/sprint6-tu-db-20261029/backend-coverage.txt), [roles](https://github.com/edutrack-lms/edutrack-lms/blob/feature/DB-AUDIT-01-sprint6-schema/docs/evidence/sprint6-tu-db-20261029/roles-preflight.json), [fixture IDs](https://github.com/edutrack-lms/edutrack-lms/blob/feature/DB-AUDIT-01-sprint6-schema/docs/evidence/sprint6-tu-db-20261029/fixture-manifest-initial.json), [22 checks](https://github.com/edutrack-lms/edutrack-lms/blob/feature/DB-AUDIT-01-sprint6-schema/docs/evidence/sprint6-tu-db-20261029/restricted-role-integration.json).
-- [x] [Runbook](https://github.com/edutrack-lms/edutrack-lms/blob/feature/DB-AUDIT-01-sprint6-schema/docs/sprint6-db-audit-runbook.md) có preflight, quyền, rollback failure, fixture và hướng tích hợp.
-- [ ] GitHub Actions của PR này — chờ run thực tế.
-- [ ] Ba bộ expected chính thức của Linh #42 và đối chiếu QA độc lập.
-- [ ] Quyền/schema và rollout Neon sau review; chưa có thay đổi lên Neon chung.
-- [ ] Browser/CDN/tracker QA trên SHA tích hợp; không lấy kiểm thử DB làm nghiệm thu browser.
+**Các lượt lịch sử:** 227/227 là PR #140 trước review; 237/237, coverage 93.75% và probe 22 checks thuộc lượt local ghép #139 ngày 29/10. Không dùng số 237 làm số test CI của PR #140. Evidence cũ đã đánh dấu giới hạn checker/fixture trước sửa. Local DB không thay nghiệm thu browser/tracker hoặc dữ liệu expected chính thức.
 
-Tất cả kết quả trên là AI chạy trong workspace của phiên làm việc, PostgreSQL 14 riêng và Node 24.19.0; không phải kết quả trên máy Windows của Tú, GitHub CI hoặc Neon. Technical fixture dùng counter tổng hợp, không thay bộ dữ liệu M5. Probe đã làm benchmark Watch Time đổi từ 40 sang 70; snapshot cũ vẫn 40 đúng frozen rule, nhãn kỳ kế tiếp ghi 70 — không phải job lịch ngày đó đã triển khai.
-
-AI hỗ trợ đối chiếu contract, viết code/test/runbook và chạy local validation. Tú cần đọc/review bàn giao; không claim tự chạy trên máy cá nhân. Không seed/reset hoặc chụp lại baseline Sprint 5.
+Metadata tác giả năm commit được sửa sang email đã dùng với tài khoản GitHub `vantu242006-wq`, nên SHA đổi; cây mã và nội dung commit cũ giữ nguyên. Xem [ánh xạ SHA và cấu hình Git](https://github.com/edutrack-lms/edutrack-lms/blob/feature/DB-AUDIT-01-sprint6-schema/docs/sprint6-tu-git-identity.md). AI hỗ trợ code và local validation; review/QA độc lập tiếp tục theo phân công. Không chạy lại seed/reset/snapshot Sprint 5.
 
 ## 5. Peer Review Request
 
-Nhờ Quân review final migration và quyền khóa course, đồng bộ đúng một 006 với #139. Tài đối chiếu role/DB và CI trên SHA tích hợp; Linh bàn giao expected chính thức để chốt nghiệm thu #40.
+Nhờ Quân review hai điểm đã sửa, migration cuối và policy khóa course trước khi đồng bộ #139. Nhờ Tài cập nhật matrix với kết quả trên SHA tích hợp khi đủ đầu vào; phần expected chính thức #42 và rollout vẫn chờ xác nhận.

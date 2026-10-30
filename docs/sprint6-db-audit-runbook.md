@@ -1,6 +1,6 @@
 # #40 — migration Analytics, preflight và quyền vận hành
 
-Ngày bàn giao: 29/10/2026. Baseline main `1fadaa9cd446b41acee59742d223c5aaf0d03db6`.
+Ngày bàn giao: 29/10/2026; cập nhật review ngày 30/10/2026. Baseline main `1fadaa9cd446b41acee59742d223c5aaf0d03db6`.
 Backend phối hợp: PR #139, head `f09ac197f65baf22d2a8364ae4c596b260e23e37`.
 
 ## Phạm vi và thứ tự tích hợp
@@ -44,6 +44,7 @@ Template owner-review: `scripts/sql/grant-sprint6-access.sql`. Đây là lệnh 
 - Snapshot operator: SELECT các nguồn thực sự dùng, SELECT/INSERT analytics_snapshots; không UPDATE/DELETE/TRUNCATE snapshot. Không cần đọc password_hash/users cho truy vấn metrics chung.
 - **Khóa course:** service #139 dùng SELECT FOR SHARE, cần UPDATE trên ít nhất một cột courses. Template đề xuất UPDATE(id) cho operator tin cậy, không UPDATE title/status/instructor_id. Quyền này cũng cho phép thay id ngoài service, nên Quân phải review tradeoff trước rollout; không mô tả operator là read-only tuyệt đối. Nếu không chấp nhận, Quân đổi cơ chế khóa/service và test lại, không âm thầm cấp UPDATE toàn bảng.
 - Owner/superuser không phải role để nghiệm thu least privilege. Checker phát hiện flags quản trị, DB/schema ownership qua quyền, grants hiệu lực và membership có thể SET ROLE vào quyền sửa protected table, kể cả NOINHERIT.
+- Kiểm cả quyền UPDATE toàn bảng và từng cột: không cho sửa bất kỳ cột Audit/Snapshot được bảo vệ. Với snapshot operator, chỉ chấp nhận đề xuất UPDATE(id) trên courses, từ chối UPDATE toàn bảng hoặc cột khác. Kiểm quyền trực tiếp, PUBLIC và mọi role có thể SET ROLE tới, kể cả membership nhiều cấp/NOINHERIT. Đây là kiểm template đề xuất, **không phải quyết định cấp UPDATE(id) trên Neon**.
 - REVOKE trực tiếp không xóa quyền qua PUBLIC/membership/ownership. Nếu preflight còn FAIL, dừng để review nguồn cấp quyền. Không REVOKE toàn schema hoặc dừng runtime An/Tài tùy tiện.
 - Schema USAGE/CONNECT và UUID defaults được kiểm theo môi trường; không cấp quyền tất cả sequences khi schema không dùng sequence.
 
@@ -67,7 +68,7 @@ Ba bộ này là **technical fixtures**, chưa thay ba bộ expected chính th�
 | In-progress | 2 | 0 | null | null | 0 | null |
 | Benchmark | 3 | 4 | 87.50 | 75% | 33.33% | 40 giây |
 
-Benchmark có A Q1 best 100 nhưng latest 0, A Q2 50, B hai quiz 100, C chưa nộp; có hai counter 30/10 và một legacy counter NULL. Fixture chứa answer/option/awarded points thật cho dữ liệu tổng hợp, không chỉ sửa cột score.
+Benchmark có A Q1 best 100 nhưng latest 0, A Q2 score 50, B hai quiz 100, C chưa nộp; có hai counter 30/10 và một legacy counter NULL. A Q2 chưa từng đạt nên lesson_progress là **0/false**, còn A Q1 giữ **100/true** dù lần nộp mới nhất bị trượt. Không dùng score 50 làm percent tiến độ Quiz. Fixture chứa answer/option/awarded points thật cho dữ liệu tổng hợp, không chỉ sửa cột score. Rerun không sửa dữ liệu fixture đã cấp; dùng tag mới trên DB test riêng để xác minh bản tạo mới.
 
 ## 5. Kiểm thử và bằng chứng
 
@@ -78,7 +79,9 @@ node --test backend/tests/analytics-db-migration.integration.test.js
 npm --prefix backend run coverage
 ```
 
-19 ca DB mới kiểm preservation của 16 bảng, preflight read-only, rerun, dữ liệu/schema sai, rollback DDL, concurrent migration, effective grants/NOINHERIT, fixture idempotency và không reset activity/passwords. Bộ Backend kết hợp #139 kiểm frozen snapshot/concurrency/atomicity, Watch MAX và audit transaction bên cạnh regression Sprint 5.
+24 ca DB kiểm preservation của 16 bảng, preflight read-only, rerun, dữ liệu/schema sai, rollback DDL, concurrent migration, effective grants/NOINHERIT, fixture idempotency và không reset activity/passwords. Năm ca bổ sung duyệt mọi cột được bảo vệ, UPDATE courses rộng hơn id, grants trực tiếp/kế thừa/NOINHERIT/nhiều cấp/PUBLIC; chứng minh UPDATE thực thi được rồi rollback và checker phải FAIL. Fixture test đối chiếu progress Quiz với lịch sử đạt, tách score khỏi completion. Bộ Backend kết hợp #139 trước đó kiểm frozen snapshot/concurrency/atomicity, Watch MAX và audit transaction bên cạnh regression Sprint 5.
+
+Lượt local ngày 30/10 cho **PR #140 độc lập**: 232/232, không fail/skip, coverage Backend 92.20%, Node 22/PostgreSQL 14 SCRAM. Xem [evidence review](evidence/sprint6-tu-db-review-20261030/README.md). 227/227 là lượt trước review; 237/237 là lượt ghép Backend #139 ngày 29/10. Không gộp các lượt hoặc gọi kết quả local mới là GitHub CI đã xanh.
 
 Đây là validation local, không gọi là CI/GitHub Actions hoặc nghiệm thu Neon/browser. Linh còn bàn giao ba bộ expected chính thức; Quân review/đồng bộ migration và quyền; Tài đối chiếu độc lập trên SHA tích hợp. Evidence gồm mã nguồn ghép, hash file, log test, safe fixture manifest và role report, không gồm credentials.
 

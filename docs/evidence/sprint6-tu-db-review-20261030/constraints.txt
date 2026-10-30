@@ -1,0 +1,13 @@
+BEGIN
+DO
+ROLLBACK
+NOTICE:  PASS: duration = 0 bị từ chối
+NOTICE:  PASS: duration = -5 bị từ chối
+NOTICE:  PASS: duration = 600 được chấp nhận
+NOTICE:  PASS: percent = 50, completed = false được chấp nhận
+NOTICE:  PASS: completed = true với percent = 50 bị từ chối
+NOTICE:  PASS: completed = true với percent = 89.99 bị từ chối
+NOTICE:  PASS: completed = true với percent = 90 (biên) được chấp nhận
+NOTICE:  PASS: completed = true với percent = 100 được chấp nhận
+NOTICE:  PASS: percent = 90, completed = false được chấp nhận
+NOTICE:  PASS: percent = 92, completed = true, last_position = 60 được chấp nhận

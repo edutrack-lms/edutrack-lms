@@ -70,7 +70,7 @@ async function createTechnicalFixture(db, { tag, sourceSha = null }) {
                             await client.query('INSERT INTO answer_options(answer_id,option_id) VALUES($1,$2)', [answer, choice]);
                         }
                     }
-                    for (const [accountIndex, quizIndex, percent, completed] of [[1, 0, 100, true], [1, 1, 50, false], [2, 0, 100, true], [2, 1, 100, true]])
+                    for (const [accountIndex, quizIndex, percent, completed] of [[1, 0, 100, true], [1, 1, 0, false], [2, 0, 100, true], [2, 1, 100, true]])
                         await client.query('INSERT INTO lesson_progress(student_id,lesson_id,percent,completed) VALUES($1,$2,$3,$4)', [accounts[accountIndex].id, quizzes[quizIndex].lesson, percent, completed]);
                     for (const counter of [30, 10]) await client.query(`INSERT INTO watch_sessions(student_id,video_id,started_at,tracking_started_at,session_watch_seconds,max_position)
                         VALUES($1,$2,clock_timestamp() AT TIME ZONE 'UTC',clock_timestamp()-interval '120 seconds',$3,108)`, [accounts[1].id, video, counter]);

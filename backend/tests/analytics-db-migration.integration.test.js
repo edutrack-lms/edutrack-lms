@@ -6,6 +6,7 @@ const path = require('node:path');
 const { Pool } = require('pg');
 const { preflight, roleReport } = require('../scripts/lib/analytics-db-preflight');
 const { createTechnicalFixture } = require('../scripts/lib/sprint6-db-fixture');
+const { submissionPassedSql } = require('../services/quiz-grading.service');
 const url = process.env.ANALYTICS_TEST_DATABASE_URL || (process.env.CI === 'true' ? process.env.DATABASE_URL : null);
 const root = path.join(__dirname, '../..');
 const migration = readFileSync(path.join(root, 'migrations/006_analytics_foundation.sql'), 'utf8');
@@ -13,6 +14,32 @@ const tables = ['users', 'courses', 'modules', 'lessons', 'video_assets', 'enrol
     'questions', 'options', 'submissions', 'answers', 'answer_options', 'lesson_progress',
     'watch_sessions', 'analytics_snapshots', 'audit_logs'];
 const quote = value => '"' + value.replaceAll('"', '""') + '"';
+async function testRoles(client, control, schema, roles) {
+    const runtime = schema + '_r', operator = schema + '_o';
+    const passwords = new Map();
+    for (const role of [runtime, operator]) {
+        const password = randomBytes(24).toString('hex');
+        passwords.set(role, password);
+        const statement = (await control.query(`SELECT format(
+            'CREATE ROLE %I LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L',
+            $1::text,$2::text) AS sql`, [role, password])).rows[0].sql;
+        await control.query(statement);
+        roles.push(role);
+    }
+    const permissions = readFileSync(path.join(root, 'scripts/sql/grant-sprint6-access.sql'), 'utf8')
+        .split('\n').filter(line => !line.startsWith('\\')).join('\n')
+        .replaceAll(':"target_schema"', quote(schema)).replaceAll(':"runtime_role"', quote(runtime))
+        .replaceAll(':"snapshot_role"', quote(operator));
+    await client.query(permissions);
+    // CI requires each LOGIN role's own password, not the administrator password.
+    const pool = role => {
+        const value = new URL(url);
+        value.username = role;
+        value.password = passwords.get(role);
+        return new Pool({ connectionString: value.toString(), options: `-c search_path=${schema},public` });
+    };
+    return { runtime, operator, r: pool(runtime), o: pool(operator) };
+}
 async function withSchema(action) {
     const schema = 's6_db_' + randomUUID().replaceAll('-', '');
     const control = new Pool({ connectionString: url });
@@ -165,34 +192,9 @@ test('reviewed role grants enforce append-only audit/frozen snapshots and course
     await withSchema(async ({ client, control, schema, roles }) => {
         const fixture = await legacy(client);
         await client.query(migration);
-        const runtime = schema + '_r', operator = schema + '_o';
-        const passwords = new Map();
-        for (const role of [runtime, operator]) {
-            const password = randomBytes(24).toString('hex');
-            passwords.set(role, password);
-            const statement = (await control.query(`SELECT format(
-                'CREATE ROLE %I LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L',
-                $1::text,$2::text) AS sql`, [role, password])).rows[0].sql;
-            await control.query(statement);
-            roles.push(role);
-        }
-        const permissions = readFileSync(path.join(root, 'scripts/sql/grant-sprint6-access.sql'), 'utf8')
-            .split('\n').filter(line => !line.startsWith('\\')).join('\n')
-            .replaceAll(':"target_schema"', quote(schema)).replaceAll(':"runtime_role"', quote(runtime))
-            .replaceAll(':"snapshot_role"', quote(operator));
-        await client.query(permissions);
+        const { runtime, operator, r, o } = await testRoles(client, control, schema, roles);
         assert.equal((await roleReport(client, runtime, 'runtime')).status, 'PASS');
         assert.equal((await roleReport(client, operator, 'snapshot')).status, 'PASS');
-        // CI uses password authentication. Each test role must use its own
-        // password, not the administrator password inherited from DATABASE_URL.
-        const roleUrl = role => {
-            const value = new URL(url);
-            value.username = role;
-            value.password = passwords.get(role);
-            return value.toString();
-        };
-        const r = new Pool({ connectionString: roleUrl(runtime), options: `-c search_path=${schema},public` });
-        const o = new Pool({ connectionString: roleUrl(operator), options: `-c search_path=${schema},public` });
         try {
             await r.query("INSERT INTO audit_logs(actor_id,action,resource_type,resource_id) VALUES($1,'course.published','course',$2)", [fixture.owner, fixture.course]);
             for (const sql of ['UPDATE audit_logs SET action=action', 'DELETE FROM audit_logs', 'TRUNCATE audit_logs'])
@@ -214,6 +216,78 @@ test('reviewed role grants enforce append-only audit/frozen snapshots and course
     });
 });
 
+for (const mode of ['direct', 'inherited', 'NOINHERIT', 'nested NOINHERIT', 'PUBLIC'])
+    test(`preflight rejects forbidden column/table UPDATE via ${mode}`, { skip: !url }, async () => {
+        await withSchema(async ({ client, db, control, schema, roles }) => {
+            await legacy(client);
+            await client.query(migration);
+            const { runtime, operator, r, o } = await testRoles(client, control, schema, roles);
+            try {
+                await client.query(`GRANT SELECT ON audit_logs TO ${quote(runtime)}`);
+                let parent;
+                if (!['direct', 'PUBLIC'].includes(mode)) {
+                    parent = schema + '_parent';
+                    await control.query(`CREATE ROLE ${quote(parent)} NOLOGIN`); roles.push(parent);
+                    await client.query(`GRANT USAGE ON SCHEMA ${quote(schema)} TO ${quote(parent)};
+                        GRANT SELECT ON audit_logs,analytics_snapshots,courses TO ${quote(parent)}`);
+                    let membership = parent;
+                    if (mode === 'nested NOINHERIT') {
+                        membership = schema + '_middle';
+                        await control.query(`CREATE ROLE ${quote(membership)} NOLOGIN NOINHERIT`); roles.push(membership);
+                        await control.query(`GRANT ${quote(parent)} TO ${quote(membership)}`);
+                    }
+                    for (const role of [runtime, operator]) {
+                        await control.query(`GRANT ${quote(membership)} TO ${quote(role)}`);
+                        if (mode.includes('NOINHERIT')) await control.query(`ALTER ROLE ${quote(role)} NOINHERIT`);
+                    }
+                }
+                for (const [kind, role, connection, table] of [
+                    ['runtime', runtime, r, 'audit_logs'],
+                    ['snapshot', operator, o, 'analytics_snapshots'],
+                    ['snapshot', operator, o, 'courses'],
+                ]) {
+                    const baseline = await roleReport(client, role, kind);
+                    assert.equal(baseline.status, 'PASS', JSON.stringify(baseline));
+                    const grantee = mode === 'PUBLIC' ? 'PUBLIC' : quote(parent || role);
+                    const columns = (await client.query(`SELECT attname FROM pg_attribute
+                        WHERE attrelid=$1::regclass AND attnum>0 AND NOT attisdropped
+                        AND ($2::text<>'courses' OR attname<>'id') ORDER BY attnum`, [table, table])).rows;
+                    for (const privilege of [...columns.map(row => `UPDATE (${quote(row.attname)})`), 'UPDATE']) {
+                        const label = `${mode} ${kind} ${table} ${privilege}`;
+                        await client.query(`GRANT ${privilege} ON ${table} TO ${grantee}`);
+                        if (privilege !== 'UPDATE') assert.equal((await client.query(
+                            "SELECT has_table_privilege($1,$2,'UPDATE') AS allowed", [role, table])).rows[0].allowed, false,
+                        'table-level-only checks miss column grants');
+                        // Prove the forbidden write is executable, then roll it back.
+                        const probe = await connection.connect();
+                        try {
+                            await probe.query('BEGIN');
+                            if (parent) await probe.query(`SET LOCAL ROLE ${quote(parent)}`);
+                            const column = privilege === 'UPDATE' ? columns[0].attname : columns.find(row => privilege.includes(quote(row.attname))).attname;
+                            const updated = await probe.query(`UPDATE ${table} SET ${quote(column)}=${quote(column)}`);
+                            assert.ok(updated.rowCount > 0, label);
+                        } finally { await probe.query('ROLLBACK'); probe.release(); }
+                        const report = await roleReport(client, role, kind);
+                        assert.equal(report.status, 'FAIL', label);
+                        if (parent) assert.equal(report.checks.find(row => row.name === 'no_privileged_membership').pass, false, label);
+                        const full = await preflight(db, kind === 'runtime' ? { runtimeRole: role } : { snapshotRole: role });
+                        assert.equal(full.status, 'FAIL', label);
+                        assert.equal(full.environment.read_only, 'on');
+                        await client.query(`REVOKE ${privilege} ON ${table} FROM ${grantee}`);
+                        if (mode === 'direct' && table === 'courses' && privilege === 'UPDATE') {
+                            // Revoking table UPDATE also removes that grantee's
+                            // column grants; restore the reviewed id-only baseline.
+                            const revoked = await roleReport(client, role, kind);
+                            assert.equal(revoked.checks.find(row => row.name === 'courses:locking_update_column').pass, false);
+                            await client.query(`GRANT UPDATE(id) ON courses TO ${quote(operator)}`);
+                        }
+                        assert.equal((await roleReport(client, role, kind)).status, 'PASS', `${label} revoked`);
+                    }
+                }
+            } finally { await r.end(); await o.end(); }
+        });
+    });
+
 test('Sprint 6 technical fixture creates isolated IDs and preserves later QA activity/passwords on rerun', { skip: !url }, async () => {
     await withSchema(async ({ client, db }) => {
         await client.query(migration);
@@ -224,6 +298,26 @@ test('Sprint 6 technical fixture creates isolated IDs and preserves later QA act
         const serialized = JSON.stringify(created.safeReport);
         assert.ok(created.credentials.every(row => !serialized.includes(row.password)), 'safe report must not expose passwords');
         const cases = created.safeReport.cases;
+        const studentA = created.safeReport.accounts.find(row => row.email.startsWith('student.a.')).id;
+        const quiz2 = cases[2].lessons.filter(row => row.type === 'quiz')[1];
+        const failedQuizProgress = (await client.query(`SELECT percent::float,completed FROM lesson_progress
+            WHERE student_id=$1 AND lesson_id=$2`, [studentA, quiz2.id])).rows[0];
+        assert.deepEqual(failedQuizProgress, { percent: 0, completed: false },
+            'a never-passed quiz contributes 0 progress even when its best score is 50');
+        assert.equal((await client.query(`SELECT max(score)::float AS score FROM submissions
+            WHERE student_id=$1 AND quiz_id=$2`, [studentA, quiz2.quiz_id])).rows[0].score, 50);
+        const quizProgress = (await client.query(`SELECT p.percent::float,p.completed,
+            (SELECT bool_or(${submissionPassedSql}) FROM submissions s
+             WHERE s.student_id=p.student_id AND s.quiz_id=q.id) AS ever_passed
+            FROM lesson_progress p JOIN quizzes q ON q.lesson_id=p.lesson_id
+            JOIN lessons l ON l.id=p.lesson_id JOIN modules m ON m.id=l.module_id
+            WHERE m.course_id=$1`, [cases[2].courseId])).rows;
+        assert.equal(quizProgress.length, 4);
+        for (const progress of quizProgress) {
+            assert.equal(progress.completed, progress.ever_passed);
+            assert.equal(progress.percent, progress.ever_passed ? 100 : 0,
+                'quiz progress is sticky completion, not the displayed score');
+        }
         assert.equal((await client.query('SELECT count(*)::int AS n FROM enrollments WHERE course_id=$1', [cases[0].courseId])).rows[0].n, 0);
         assert.equal((await client.query(`SELECT sum(w.session_watch_seconds)::float AS seconds FROM watch_sessions w
             JOIN video_assets v ON v.id=w.video_id JOIN lessons l ON l.id=v.lesson_id JOIN modules m ON m.id=l.module_id
