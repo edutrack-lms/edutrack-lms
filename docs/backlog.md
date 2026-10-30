@@ -867,7 +867,7 @@ Scenario: Tỷ lệ đạt tính trên các cặp sinh viên/quiz đã nộp
   And tỷ lệ đạt là 75% (3/4)
 ```
 
-### SPRINT 6: Learning Analytics nâng cao, Khung Dashboard biểu đồ, AnalyticsSnapshot & Audit Log
+### SPRINT 6: Nền tảng Analytics cơ bản, Khung Dashboard biểu đồ, AnalyticsSnapshot & Audit Log
 
 > **Mốc bắt đầu (Sprint 6 Baseline):** `main` @ `1fadaa9cd446b41acee59742d223c5aaf0d03db6` (sau khi merge PR #136 và đóng chính thức Sprint 5).
 > **Nguồn quyết định & Thống nhất kỹ thuật (Trao đổi ngày 29/10/2026):**
@@ -928,11 +928,13 @@ Scenario: Nâng cấp schema bảng analytics_snapshots đảm bảo tính bất
   And khi khóa học bị xóa, dữ liệu snapshot tuân theo khóa ngoại ON DELETE CASCADE hiện có
 
 Scenario: Quy tắc chụp ảnh số liệu định kỳ (AnalyticsSnapshot Lifecycle)
-  Given hệ thống kích hoạt lệnh vận hành chụp ảnh số liệu theo chu kỳ ngày (Asia/Ho_Chi_Minh [start, end))
+  Given hệ thống kích hoạt lệnh vận hành chụp ảnh số liệu thủ công
   When Backend thực thi tính toán và ghi nhận snapshot
-  Then toàn bộ các chỉ số của khóa học được ghi thành công trong một Database Transaction duy nhất (lỗi thì rollback toàn bộ)
+  Then snapshot chụp toàn bộ trạng thái hiện tại (current-state) của khóa học tại đúng thời điểm thực thi lệnh
+  And các trường "period_start" và "period_end" đóng vai trò là nhãn định danh chu kỳ ngày Việt Nam (Asia/Ho_Chi_Minh [start, end)), tuyệt đối không phải bộ lọc chỉ gom các hoạt động (activities) phát sinh trong kỳ và không hỗ trợ dựng lại quá khứ
+  And toàn bộ các chỉ số của khóa học được ghi thành công trong một Database Transaction duy nhất (lỗi thì rollback toàn bộ)
   And bản ghi snapshot là bất biến (frozen) ngay sau lần ghi thành công đầu tiên; các lần chạy lại cùng kỳ giữ nguyên ID, giá trị và created_at
-  And dữ liệu phát sinh muộn sẽ được phản ánh vào chu kỳ chụp tiếp theo, không cập nhật ngược vào snapshot của kỳ cũ
+  And khi có hoạt động học tập mới phát sinh sau thời điểm chụp, snapshot cũ vẫn giữ nguyên (frozen); số liệu mới sẽ được phản ánh vào lần chụp của chu kỳ tiếp theo
 
 Scenario: Nâng cấp và ghi nhật ký kiểm toán an toàn (AuditLog - SEC-08)
   Given các hành động nhạy cảm thực tế diễn ra (xóa khóa học, chuyển trạng thái draft <-> published)
@@ -968,7 +970,8 @@ Scenario: Phân ranh giới và quy tắc tính Watch Time tối thiểu
   Given hệ thống triển khai pipeline thu thập thời gian xem video
   When tính toán chỉ số Watch Time trong Sprint 6
   Then chỉ tính trên các phiên (sessions) thực tế được ghi nhận qua pipeline mới, không suy diễn từ vị trí video (watchedSeconds/lastPosition) lịch sử
-  And tổng Watch Time trong một phiên chỉ cộng thời gian phát thực tế (loại trừ khoảng dừng pause, buffering và tua nhảy seek)
+  And thời gian xem trong một phiên chỉ cộng thời lượng phát thực tế (ví dụ: chuỗi nhịp tim 10s -> 20s -> 30s trong cùng 1 session được tính là 30s của phiên đó; tổng Watch Time bằng tổng thời gian của các phiên hợp lệ cộng lại)
+  And loại trừ hoàn toàn khoảng dừng pause, buffering và các khoảng tua nhảy seek
   And khóa học hoặc học viên chưa có phiên xem hợp lệ nào thì Watch Time trả về null
   And biểu đồ phân tích điểm rơi người xem (Drop-off point) chuyên sâu được khoanh vùng chuyển tiếp sang Sprint 7
 ```
@@ -977,7 +980,7 @@ Scenario: Phân ranh giới và quy tắc tính Watch Time tối thiểu
 
 - **Assignee:** Nguyễn Minh Quân
 
-- **Nhiệm vụ phối hợp:** An (Frontend) nhận DTO; Tú (Database) kết nối schema; Tài (QA) kiểm thử tải và retry.
+- **Nhiệm vụ phối hợp:** An (Frontend) nhận DTO; Tú (Database) kết nối schema; Tài (QA) kiểm thử hồi quy chức năng và cơ chế retry (kiểm thử tải 1.000 users thuộc phạm vi Sprint 7).
 
 - **User Story:** Là một Lập trình viên Backend, tôi muốn cung cấp API phân tích lớp học, script vận hành chụp snapshot định kỳ và endpoint thu thập nhịp tim xem video, để cung cấp dữ liệu số liệu chính xác cho hệ thống.
 
@@ -994,8 +997,8 @@ Scenario: Cung cấp API phân tích lớp học và lệnh vận hành Snapshot
   Given giảng viên gọi API lấy số liệu lớp học hoặc kỹ sư vận hành chạy lệnh chụp snapshot
   When hệ thống tính toán tổng hợp các chỉ số
   Then API trả về đúng các DTO đã chốt (Completion Rate, Average/Pass Rate trên best score, Watch Time thực tế)
-  And lệnh chụp snapshot ghi nhận dữ liệu theo chu kỳ ngày Việt Nam (Asia/Ho_Chi_Minh), bảo đảm tính idempotent khi chạy lại
-  And quá trình tính toán số liệu không gây ảnh hưởng hay làm chậm luồng phát video và làm bài thi của học viên
+  And lệnh chụp snapshot ghi nhận dữ liệu current-state theo chu kỳ ngày Việt Nam (Asia/Ho_Chi_Minh), bảo đảm tính idempotent khi chạy lại
+  And các tiến trình tổng hợp số liệu và lệnh snapshot đảm bảo vượt qua 100% bộ kiểm thử hồi quy (regression test) chức năng trên CI tích hợp đúng SHA, không gây lỗi hay gián đoạn các luồng phát video, lưu tiến độ và làm quiz đã có
 ```
 
 #### [QA-ANALYTICS-01] Thiết lập Ma trận Kiểm thử Sprint 6 & Đối chứng 3 Bộ Dữ liệu Mẫu
@@ -1012,7 +1015,8 @@ Scenario: Cung cấp API phân tích lớp học và lệnh vận hành Snapshot
 Scenario: Đối chứng số liệu với 3 bộ dữ liệu mẫu tính tay
   Given 3 bộ dữ liệu mẫu chuẩn (Cold-start, In-progress, Full benchmark) do M5 bàn giao
   When Tài thực thi kiểm thử độc lập trên môi trường test cô lập
-  Then số liệu tính toán từ API và giá trị lưu trong AnalyticsSnapshot khớp 100% với giá trị tính tay kỳ vọng
+  Then số liệu tính toán từ API và giá trị lưu trong AnalyticsSnapshot khớp 100% với giá trị tính tay kỳ vọng tại cùng thời điểm capture dữ liệu
+  And kiểm tra xác nhận tính bất biến: khi có hoạt động mới phát sinh sau thời điểm capture, API live thay đổi theo dữ liệu mới còn bản ghi snapshot đã chụp trước đó vẫn giữ nguyên (frozen)
   And kiểm tra chính xác các ca biên: lớp chưa có học viên (null), lớp chưa có bài bắt buộc (0%), sinh viên chỉ nộp 1 lần bị trượt
 
 Scenario: Kiểm thử tự động Pipeline Watch Time và Audit Log
