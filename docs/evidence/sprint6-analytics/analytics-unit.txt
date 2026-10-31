@@ -1,0 +1,31 @@
+Verified source: 117d3a28a870743868c9f5837cc4ef4affbc568a
+
+✔ missing metrics use explicit text while zero retains its unit (1.219061ms)
+✔ completion and recorded watch time render absent DTO values with units (252.524328ms)
+✔ completion and recorded watch time render null DTO values with units (80.730375ms)
+✔ completion and recorded watch time render zero DTO values with units (65.259838ms)
+✔ completion and recorded watch time render positive DTO values with units (70.092558ms)
+✔ score and module series have separate pending frames without fabricated chart data (56.686865ms)
+✔ switching courses replaces completion and watch metrics with the new API response (76.400789ms)
+✔ progress buckets cover decimal boundaries and keep missing progress separate from zero (0.854431ms)
+✔ rendered headline metrics use whole-course API values even with one student on the page (47.317188ms)
+✔ rendered zero scores and rates are not replaced by a missing-data label (43.798993ms)
+✔ no enrollments renders zero counts, explicit missing metrics and no chart (78.98318ms)
+✔ filtering names changes only table rows, never metrics or distribution; next page resets filter (60.723353ms)
+✔ empty later page keeps whole-course metrics and allows returning to previous page (56.31937ms)
+✔ course-list error has retry; retry can resolve to no published courses (51.783115ms)
+✔ analytics loading, error and retry never render stale metrics (43.805213ms)
+✔ late response for course A is aborted and cannot overwrite course B (38.841213ms)
+✔ published catalog is fully paginated and filtered by instructor; admin sees other instructors (95.930816ms)
+✔ course loading is announced before empty catalog resolves (31.776484ms)
+✔ real chart component preserves raw counts, starts scale at zero and destroys obsolete instances (4.80509ms)
+✔ chart failure retains metrics and the accessible source table (21.559784ms)
+✔ selecting the current course keeps loaded analytics and does not send a redundant request (49.785638ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2032.31172
