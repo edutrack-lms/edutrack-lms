@@ -1,0 +1,1458 @@
+
+> backend@1.0.0 coverage
+> c8 --all --include=services/**/*.js --include=middleware/**/*.js --include=routes/**/*.js --check-coverage --lines 60 node --test tests/*.test.js
+
+TAP version 13
+# Subtest: 006 preserves all 16 legacy tables, unknown timestamps/counters, and safe rerun
+ok 1 - 006 preserves all 16 legacy tables, unknown timestamps/counters, and safe rerun
+  ---
+  duration_ms: 795.654914
+  type: 'test'
+  ...
+# Subtest: 006 rejects duplicate snapshot without changing history/schema
+ok 2 - 006 rejects duplicate snapshot without changing history/schema
+  ---
+  duration_ms: 562.027788
+  type: 'test'
+  ...
+# Subtest: 006 rejects invalid period without changing history/schema
+ok 3 - 006 rejects invalid period without changing history/schema
+  ---
+  duration_ms: 565.252782
+  type: 'test'
+  ...
+# Subtest: 006 rejects nonfinite metric without changing history/schema
+ok 4 - 006 rejects nonfinite metric without changing history/schema
+  ---
+  duration_ms: 714.305926
+  type: 'test'
+  ...
+# Subtest: 006 rejects wrong precision without changing history/schema
+ok 5 - 006 rejects wrong precision without changing history/schema
+  ---
+  duration_ms: 370.406857
+  type: 'test'
+  ...
+# Subtest: 006 rejects invented default counter without changing history/schema
+ok 6 - 006 rejects invented default counter without changing history/schema
+  ---
+  duration_ms: 311.693395
+  type: 'test'
+  ...
+# Subtest: 006 rejects wrong capture time type without changing history/schema
+ok 7 - 006 rejects wrong capture time type without changing history/schema
+  ---
+  duration_ms: 299.375154
+  type: 'test'
+  ...
+# Subtest: 006 rejects same index name on wrong columns without changing history/schema
+ok 8 - 006 rejects same index name on wrong columns without changing history/schema
+  ---
+  duration_ms: 318.982544
+  type: 'test'
+  ...
+# Subtest: 006 rejects same check name, wrong expression without changing history/schema
+ok 9 - 006 rejects same check name, wrong expression without changing history/schema
+  ---
+  duration_ms: 352.31216
+  type: 'test'
+  ...
+# Subtest: 006 rejects unvalidated check without changing history/schema
+ok 10 - 006 rejects unvalidated check without changing history/schema
+  ---
+  duration_ms: 372.624357
+  type: 'test'
+  ...
+# Subtest: 006 rejects partial tracking with known counter only without changing history/schema
+ok 11 - 006 rejects partial tracking with known counter only without changing history/schema
+  ---
+  duration_ms: 430.068511
+  type: 'test'
+  ...
+# Subtest: 006 rejects negative old counter without changing history/schema
+ok 12 - 006 rejects negative old counter without changing history/schema
+  ---
+  duration_ms: 428.449173
+  type: 'test'
+  ...
+# Subtest: 006 rejects changed audit retention FK without changing history/schema
+ok 13 - 006 rejects changed audit retention FK without changing history/schema
+  ---
+  duration_ms: 331.830889
+  type: 'test'
+  ...
+# Subtest: 006 rolls back preceding DDL on a late failure, then succeeds after repair
+ok 14 - 006 rolls back preceding DDL on a late failure, then succeeds after repair
+  ---
+  duration_ms: 312.289103
+  type: 'test'
+  ...
+# Subtest: 006 handles compatible partial upgrades and ignores check names on another table
+ok 15 - 006 handles compatible partial upgrades and ignores check names on another table
+  ---
+  duration_ms: 251.654799
+  type: 'test'
+  ...
+# Subtest: 006 concurrent installers serialize and preserve existing data
+ok 16 - 006 concurrent installers serialize and preserve existing data
+  ---
+  duration_ms: 325.67575
+  type: 'test'
+  ...
+# Subtest: reviewed role grants enforce append-only audit/frozen snapshots and course locking
+ok 17 - reviewed role grants enforce append-only audit/frozen snapshots and course locking
+  ---
+  duration_ms: 490.592525
+  type: 'test'
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via direct
+ok 18 - preflight rejects forbidden column/table UPDATE via direct
+  ---
+  duration_ms: 1818.074998
+  type: 'test'
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via inherited
+ok 19 - preflight rejects forbidden column/table UPDATE via inherited
+  ---
+  duration_ms: 1563.675244
+  type: 'test'
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via NOINHERIT
+ok 20 - preflight rejects forbidden column/table UPDATE via NOINHERIT
+  ---
+  duration_ms: 1287.028197
+  type: 'test'
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via nested NOINHERIT
+ok 21 - preflight rejects forbidden column/table UPDATE via nested NOINHERIT
+  ---
+  duration_ms: 1173.253022
+  type: 'test'
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via PUBLIC
+ok 22 - preflight rejects forbidden column/table UPDATE via PUBLIC
+  ---
+  duration_ms: 1110.272396
+  type: 'test'
+  ...
+# Subtest: Sprint 6 technical fixture creates isolated IDs and preserves later QA activity/passwords on rerun
+ok 23 - Sprint 6 technical fixture creates isolated IDs and preserves later QA activity/passwords on rerun
+  ---
+  duration_ms: 1171.652632
+  type: 'test'
+  ...
+# Subtest: Sprint 6 fixture rejects partial existing accounts and leaves existing data untouched
+ok 24 - Sprint 6 fixture rejects partial existing accounts and leaves existing data untouched
+  ---
+  duration_ms: 181.32873
+  type: 'test'
+  ...
+# Subtest: register normalizes email and returns a public user
+ok 25 - register normalizes email and returns a public user
+  ---
+  duration_ms: 759.606689
+  type: 'test'
+  ...
+# Subtest: login issues tokens and me returns the user directly
+ok 26 - login issues tokens and me returns the user directly
+  ---
+  duration_ms: 648.471459
+  type: 'test'
+  ...
+# Subtest: auth router requires a bearer token
+ok 27 - auth router requires a bearer token
+  ---
+  duration_ms: 357.037292
+  type: 'test'
+  ...
+# Subtest: malformed JSON returns a stable 400 error with a request ID
+ok 28 - malformed JSON returns a stable 400 error with a request ID
+  ---
+  duration_ms: 311.852305
+  type: 'test'
+  ...
+# Subtest: payloads over 32kb return a stable 413 error with a request ID
+ok 29 - payloads over 32kb return a stable 413 error with a request ID
+  ---
+  duration_ms: 321.644799
+  type: 'test'
+  ...
+# Subtest: invalid and expired access tokens return 401 without internal details
+ok 30 - invalid and expired access tokens return 401 without internal details
+  ---
+  duration_ms: 294.875519
+  type: 'test'
+  ...
+# Subtest: incorrect login password returns 401
+ok 31 - incorrect login password returns 401
+  ---
+  duration_ms: 490.22265
+  type: 'test'
+  ...
+# Subtest: suspended users are rejected at login
+ok 32 - suspended users are rejected at login
+  ---
+  duration_ms: 473.912864
+  type: 'test'
+  ...
+# Subtest: Course Detail resume with PostgreSQL, JWT and Progress API
+    # Subtest: active/completed enrollments receive only their own saved progress in one batch
+    ok 1 - active/completed enrollments receive only their own saved progress in one batch
+      ---
+      duration_ms: 128.720623
+      type: 'test'
+      ...
+    # Subtest: progress history remains readable without exposing unready/missing video URLs
+    ok 2 - progress history remains readable without exposing unready/missing video URLs
+      ---
+      duration_ms: 21.074892
+      type: 'test'
+      ...
+    # Subtest: public/non-student readers never query progress despite existing rows/enrollments
+    ok 3 - public/non-student readers never query progress despite existing rows/enrollments
+      ---
+      duration_ms: 89.00778
+      type: 'test'
+      ...
+    # Subtest: query parameter identity spoofing cannot select another student or course
+    ok 4 - query parameter identity spoofing cannot select another student or course
+      ---
+      duration_ms: 14.099776
+      type: 'test'
+      ...
+    # Subtest: fresh GET is read-only: no rows, timestamps or analytics events are changed
+    ok 5 - fresh GET is read-only: no rows, timestamps or analytics events are changed
+      ---
+      duration_ms: 19.873254
+      type: 'test'
+      ...
+    # Subtest: \#92 POST followed by a fresh GET resumes the latest position with sticky completion
+    ok 6 - \#92 POST followed by a fresh GET resumes the latest position with sticky completion
+      ---
+      duration_ms: 319.652385
+      type: 'test'
+      ...
+    # Subtest: GET does not infer completed=true from a rounded 90 percent
+    ok 7 - GET does not infer completed=true from a rounded 90 percent
+      ---
+      duration_ms: 28.064139
+      type: 'test'
+      ...
+    # Subtest: enrollment revocation hides existing history on the next GET
+    ok 8 - enrollment revocation hides existing history on the next GET
+      ---
+      duration_ms: 15.107446
+      type: 'test'
+      ...
+    # Subtest: invalid/expired token and suspended user get 401 without reading progress
+    ok 9 - invalid/expired token and suspended user get 401 without reading progress
+      ---
+      duration_ms: 10.625427
+      type: 'test'
+      ...
+    # Subtest: draft and invalid/missing course IDs do not disclose progress
+    ok 10 - draft and invalid/missing course IDs do not disclose progress
+      ---
+      duration_ms: 47.395871
+      type: 'test'
+      ...
+    # Subtest: read failures return a sanitized 500 instead of an empty successful progress response
+    ok 11 - read failures return a sanitized 500 instead of an empty successful progress response
+      ---
+      duration_ms: 15.549765
+      type: 'test'
+      ...
+    # Subtest: no standalone GET progress endpoint was added
+    ok 12 - no standalone GET progress endpoint was added
+      ---
+      duration_ms: 11.295797
+      type: 'test'
+      ...
+    1..12
+ok 33 - Course Detail resume with PostgreSQL, JWT and Progress API
+  ---
+  duration_ms: 1208.222267
+  type: 'test'
+  ...
+# Subtest: resume preserves stored max percent, sticky completed and lower lastPosition
+ok 34 - resume preserves stored max percent, sticky completed and lower lastPosition
+  ---
+  duration_ms: 3.760092
+  type: 'test'
+  ...
+# Subtest: rounded 90 percent with completed=false is returned without recalculation
+ok 35 - rounded 90 percent with completed=false is returned without recalculation
+  ---
+  duration_ms: 0.449037
+  type: 'test'
+  ...
+# Subtest: one batch query binds authenticated student and only current-course lesson IDs (video and quiz)
+ok 36 - one batch query binds authenticated student and only current-course lesson IDs (video and quiz)
+  ---
+  duration_ms: 0.566344
+  type: 'test'
+  ...
+# Subtest: public content or absent student context never queries or exposes progress
+ok 37 - public content or absent student context never queries or exposes progress
+  ---
+  duration_ms: 0.472723
+  type: 'test'
+  ...
+# Subtest: missing history stays null while an explicitly saved zero stays an object
+ok 38 - missing history stays null while an explicitly saved zero stays an object
+  ---
+  duration_ms: 1.416217
+  type: 'test'
+  ...
+# Subtest: missing course and empty modules/lessons need no lesson progress query
+ok 39 - missing course and empty modules/lessons need no lesson progress query
+  ---
+  duration_ms: 0.355917
+  type: 'test'
+  ...
+# Subtest: progress query error propagates rather than pretending the student has no history
+ok 40 - progress query error propagates rather than pretending the student has no history
+  ---
+  duration_ms: 0.663741
+  type: 'test'
+  ...
+# Subtest: Course Detail video metadata on PostgreSQL
+    # Subtest: anonymous receives public outline with no video URLs
+    ok 1 - anonymous receives public outline with no video URLs
+      ---
+      duration_ms: 94.727993
+      type: 'test'
+      ...
+    # Subtest: unenrolled receives public outline with no video URLs
+    ok 2 - unenrolled receives public outline with no video URLs
+      ---
+      duration_ms: 25.854671
+      type: 'test'
+      ...
+    # Subtest: dropped receives public outline with no video URLs
+    ok 3 - dropped receives public outline with no video URLs
+      ---
+      duration_ms: 21.894197
+      type: 'test'
+      ...
+    # Subtest: other receives public outline with no video URLs
+    ok 4 - other receives public outline with no video URLs
+      ---
+      duration_ms: 15.818534
+      type: 'test'
+      ...
+    # Subtest: active sees only ready assets and explicit processing/failed states
+    ok 5 - active sees only ready assets and explicit processing/failed states
+      ---
+      duration_ms: 19.228782
+      type: 'test'
+      ...
+    # Subtest: completed sees only ready assets and explicit processing/failed states
+    ok 6 - completed sees only ready assets and explicit processing/failed states
+      ---
+      duration_ms: 25.033302
+      type: 'test'
+      ...
+    # Subtest: owner sees only ready assets and explicit processing/failed states
+    ok 7 - owner sees only ready assets and explicit processing/failed states
+      ---
+      duration_ms: 19.187285
+      type: 'test'
+      ...
+    # Subtest: admin sees only ready assets and explicit processing/failed states
+    ok 8 - admin sees only ready assets and explicit processing/failed states
+      ---
+      duration_ms: 14.205546
+      type: 'test'
+      ...
+    # Subtest: enrollment in a different course grants no video access
+    ok 9 - enrollment in a different course grants no video access
+      ---
+      duration_ms: 26.874314
+      type: 'test'
+      ...
+    # Subtest: invalid token and suspended account return 401, not public fallback
+    ok 10 - invalid token and suspended account return 401, not public fallback
+      ---
+      duration_ms: 10.941703
+      type: 'test'
+      ...
+    # Subtest: draft course remains hidden from students/non-owner; owner/admin can inspect
+    ok 11 - draft course remains hidden from students/non-owner; owner/admin can inspect
+      ---
+      duration_ms: 74.663794
+      type: 'test'
+      ...
+    # Subtest: invalid/missing course IDs return 400/404 without metadata
+    ok 12 - invalid/missing course IDs return 400/404 without metadata
+      ---
+      duration_ms: 8.952403
+      type: 'test'
+      ...
+    # Subtest: \#90 write/review/update is reflected immediately in \#91 reads
+    ok 13 - \#90 write/review/update is reflected immediately in \#91 reads
+      ---
+      duration_ms: 85.629205
+      type: 'test'
+      ...
+    1..13
+ok 41 - Course Detail video metadata on PostgreSQL
+  ---
+  duration_ms: 1067.817736
+  type: 'test'
+  ...
+# Subtest: authorized course detail maps ready metadata without legacy URL or raw DB fields
+ok 42 - authorized course detail maps ready metadata without legacy URL or raw DB fields
+  ---
+  duration_ms: 2.322864
+  type: 'test'
+  ...
+# Subtest: processing video exposes its status but not metadata or any playable URL
+ok 43 - processing video exposes its status but not metadata or any playable URL
+  ---
+  duration_ms: 0.325972
+  type: 'test'
+  ...
+# Subtest: failed video exposes its status but not metadata or any playable URL
+ok 44 - failed video exposes its status but not metadata or any playable URL
+  ---
+  duration_ms: 0.122945
+  type: 'test'
+  ...
+# Subtest: a video without an asset does not fall back to legacy contentUrl
+ok 45 - a video without an asset does not fall back to legacy contentUrl
+  ---
+  duration_ms: 0.152911
+  type: 'test'
+  ...
+# Subtest: public outline neither fetches nor exposes video metadata/status/private content
+ok 46 - public outline neither fetches nor exposes video metadata/status/private content
+  ---
+  duration_ms: 0.268545
+  type: 'test'
+  ...
+# Subtest: quiz keeps existing authorized content and never loads its retained video asset
+ok 47 - quiz keeps existing authorized content and never loads its retained video asset
+  ---
+  duration_ms: 0.181704
+  type: 'test'
+  ...
+# Subtest: batch metadata query is course-scoped and preserves module/lesson ordering
+ok 48 - batch metadata query is course-scoped and preserves module/lesson ordering
+  ---
+  duration_ms: 1.23342
+  type: 'test'
+  ...
+# Subtest: missing course and empty content do not query video assets
+ok 49 - missing course and empty content do not query video assets
+  ---
+  duration_ms: 0.978706
+  type: 'test'
+  ...
+# Subtest: metadata query failure propagates instead of silently returning a public fallback
+ok 50 - metadata query failure propagates instead of silently returning a public fallback
+  ---
+  duration_ms: 0.620606
+  type: 'test'
+  ...
+# Subtest: student enrolls in a published course
+ok 51 - student enrolls in a published course
+  ---
+  duration_ms: 71.288474
+  type: 'test'
+  ...
+# Subtest: non-student cannot enroll
+ok 52 - non-student cannot enroll
+  ---
+  duration_ms: 11.724784
+  type: 'test'
+  ...
+# Subtest: draft course is not exposed for enrollment
+ok 53 - draft course is not exposed for enrollment
+  ---
+  duration_ms: 8.556956
+  type: 'test'
+  ...
+# Subtest: duplicate enrollment returns conflict from the database constraint
+ok 54 - duplicate enrollment returns conflict from the database constraint
+  ---
+  duration_ms: 12.442457
+  type: 'test'
+  ...
+# Subtest: non-owner instructor cannot patch a course or execute an update
+ok 55 - non-owner instructor cannot patch a course or execute an update
+  ---
+  duration_ms: 69.266845
+  type: 'test'
+  ...
+# Subtest: non-owner instructor cannot delete a course or execute a delete
+ok 56 - non-owner instructor cannot delete a course or execute a delete
+  ---
+  duration_ms: 9.984399
+  type: 'test'
+  ...
+# Subtest: non-owner instructor cannot create a module or execute an insert
+ok 57 - non-owner instructor cannot create a module or execute an insert
+  ---
+  duration_ms: 5.881031
+  type: 'test'
+  ...
+# Subtest: non-owner instructor cannot mutate modules or lessons
+ok 58 - non-owner instructor cannot mutate modules or lessons
+  ---
+  duration_ms: 25.633433
+  type: 'test'
+  ...
+# Subtest: course patch with no supported fields returns a request error before update
+ok 59 - course patch with no supported fields returns a request error before update
+  ---
+  duration_ms: 5.355277
+  type: 'test'
+  ...
+# Subtest: TC-ENROLL-02: unenrolled student receives public outline without lesson content
+ok 60 - TC-ENROLL-02: unenrolled student receives public outline without lesson content
+  ---
+  duration_ms: 5.370721
+  type: 'test'
+  ...
+# Subtest: published course metadata and outline remain public
+ok 61 - published course metadata and outline remain public
+  ---
+  duration_ms: 4.62731
+  type: 'test'
+  ...
+# Subtest: TC-ENROLL-03: enrolled student receives lesson content
+ok 62 - TC-ENROLL-03: enrolled student receives lesson content
+  ---
+  duration_ms: 5.345182
+  type: 'test'
+  ...
+# Subtest: admin and course owner receive lesson content without enrollment
+ok 63 - admin and course owner receive lesson content without enrollment
+  ---
+  duration_ms: 7.250005
+  type: 'test'
+  ...
+# Subtest: dashboard latest and best scores with three attempts
+ok 64 - dashboard latest and best scores with three attempts
+  ---
+  duration_ms: 626.535818
+  type: 'test'
+  ...
+# Subtest: dashboard latest vs best with two student-quiz pairs
+ok 65 - dashboard latest vs best with two student-quiz pairs
+  ---
+  duration_ms: 725.087463
+  type: 'test'
+  ...
+# Subtest: dashboard analytics counts student-quiz pairs across two quizzes
+ok 66 - dashboard analytics counts student-quiz pairs across two quizzes
+  ---
+  duration_ms: 866.662324
+  type: 'test'
+  ...
+# Subtest: auto transport keeps local/CI on pg and supports PG* defaults
+ok 67 - auto transport keeps local/CI on pg and supports PG* defaults
+  ---
+  duration_ms: 1.762518
+  type: 'test'
+  ...
+# Subtest: Neon auto transport uses session-capable secure WebSockets
+ok 68 - Neon auto transport uses session-capable secure WebSockets
+  ---
+  duration_ms: 13.201612
+  type: 'test'
+  ...
+# Subtest: explicit TCP override supports Neon without changing local behavior
+ok 69 - explicit TCP override supports Neon without changing local behavior
+  ---
+  duration_ms: 0.293142
+  type: 'test'
+  ...
+# Subtest: invalid config is rejected without echoing credentials
+ok 70 - invalid config is rejected without echoing credentials
+  ---
+  duration_ms: 0.680797
+  type: 'test'
+  ...
+# Subtest: idle connection errors are handled without logging the URL or query
+ok 71 - idle connection errors are handled without logging the URL or query
+  ---
+  duration_ms: 1.192048
+  type: 'test'
+  ...
+# Subtest: app uses the shared database pool from config/db
+ok 72 - app uses the shared database pool from config/db
+  ---
+  duration_ms: 0.974119
+  type: 'test'
+  ...
+# Subtest: video asset validation accepts only complete bounded HTTP(S) metadata
+ok 73 - video asset validation accepts only complete bounded HTTP(S) metadata
+  ---
+  duration_ms: 4.422841
+  type: 'test'
+  ...
+# Subtest: nested-only PATCH uses stored type and rejects legacy video/status input
+ok 74 - nested-only PATCH uses stored type and rejects legacy video/status input
+  ---
+  duration_ms: 0.900908
+  type: 'test'
+  ...
+# Subtest: processing and failed assets never expose URLs in mutation responses
+ok 75 - processing and failed assets never expose URLs in mutation responses
+  ---
+  duration_ms: 0.242105
+  type: 'test'
+  ...
+# Subtest: lesson and asset writes share one client and COMMIT only after both succeed
+ok 76 - lesson and asset writes share one client and COMMIT only after both succeed
+  ---
+  duration_ms: 0.91456
+  type: 'test'
+  ...
+# Subtest: failure at BEGIN releases the connection and rolls back if begun
+ok 77 - failure at BEGIN releases the connection and rolls back if begun
+  ---
+  duration_ms: 0.446644
+  type: 'test'
+  ...
+# Subtest: failure at INSERT INTO lessons releases the connection and rolls back if begun
+ok 78 - failure at INSERT INTO lessons releases the connection and rolls back if begun
+  ---
+  duration_ms: 0.208575
+  type: 'test'
+  ...
+# Subtest: failure at INSERT INTO video_assets releases the connection and rolls back if begun
+ok 79 - failure at INSERT INTO video_assets releases the connection and rolls back if begun
+  ---
+  duration_ms: 0.194503
+  type: 'test'
+  ...
+# Subtest: failure at COMMIT releases the connection and rolls back if begun
+ok 80 - failure at COMMIT releases the connection and rolls back if begun
+  ---
+  duration_ms: 0.227052
+  type: 'test'
+  ...
+# Subtest: failed rollback discards the client while preserving the original error
+ok 81 - failed rollback discards the client while preserving the original error
+  ---
+  duration_ms: 0.51743
+  type: 'test'
+  ...
+# Subtest: ownership is rechecked under the transaction lock before inserting
+ok 82 - ownership is rechecked under the transaction lock before inserting
+  ---
+  duration_ms: 1.719864
+  type: 'test'
+  ...
+# Subtest: missing lesson rolls back and returns 404
+ok 83 - missing lesson rolls back and returns 404
+  ---
+  duration_ms: 0.509768
+  type: 'test'
+  ...
+# Subtest: internal status review rejects invalid inputs and stale results
+ok 84 - internal status review rejects invalid inputs and stale results
+  ---
+  duration_ms: 0.586654
+  type: 'test'
+  ...
+# Subtest: auth middleware rejects suspended users
+ok 85 - auth middleware rejects suspended users
+  ---
+  duration_ms: 1.978314
+  type: 'test'
+  ...
+# Subtest: RBAC middleware allows only configured roles
+ok 86 - RBAC middleware allows only configured roles
+  ---
+  duration_ms: 0.37812
+  type: 'test'
+  ...
+# Subtest: Hash dùng bcrypt với cost ít nhất 10
+ok 87 - Hash dùng bcrypt với cost ít nhất 10
+  ---
+  duration_ms: 257.277308
+  type: 'test'
+  ...
+# Subtest: Mật khẩu đúng được chấp nhận, mật khẩu sai bị từ chối
+ok 88 - Mật khẩu đúng được chấp nhận, mật khẩu sai bị từ chối
+  ---
+  duration_ms: 731.563668
+  type: 'test'
+  ...
+# Subtest: Cùng mật khẩu tạo ra hai hash khác nhau
+ok 89 - Cùng mật khẩu tạo ra hai hash khác nhau
+  ---
+  duration_ms: 999.858365
+  type: 'test'
+  ...
+# Subtest: Từ chối mật khẩu dưới 8 ký tự
+ok 90 - Từ chối mật khẩu dưới 8 ký tự
+  ---
+  duration_ms: 2.205336
+  type: 'test'
+  ...
+# Subtest: Chấp nhận 72 byte, từ chối hơn 72 byte
+ok 91 - Chấp nhận 72 byte, từ chối hơn 72 byte
+  ---
+  duration_ms: 547.599974
+  type: 'test'
+  ...
+# Subtest: Giới hạn tính theo byte UTF-8, không chỉ số ký tự
+ok 92 - Giới hạn tính theo byte UTF-8, không chỉ số ký tự
+  ---
+  duration_ms: 2.939704
+  type: 'test'
+  ...
+# Subtest: Từ chối đầu vào không phải chuỗi
+ok 93 - Từ chối đầu vào không phải chuỗi
+  ---
+  duration_ms: 0.415626
+  type: 'test'
+  ...
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"9cdd0b19-04bd-420b-a567-7d88c1ecbf78","videoAssetId":"f9eb2f37-6ade-48a8-bfb2-62b24d321dd1","currentTime":89,"duration":100,"timestamp":"2026-10-30T14:19:10.626Z","requestId":"req_a8a04c74-a845-4b2d-bc12-f3213c8bada4","eventId":"851e9d8c-7c92-46f8-a1f8-ec44fd5f0926","eventName":"video_progress_updated","metadata":{"positionPercent":89}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"9cdd0b19-04bd-420b-a567-7d88c1ecbf78","videoAssetId":"f9eb2f37-6ade-48a8-bfb2-62b24d321dd1","currentTime":90,"duration":100,"timestamp":"2026-10-30T14:19:10.654Z","requestId":"req_684ce677-7143-45ff-9885-988b95b985cc","eventId":"007ef069-dbb4-4292-90af-9e4a7fa2ef87","eventName":"video_progress_updated","metadata":{"positionPercent":90}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"9cdd0b19-04bd-420b-a567-7d88c1ecbf78","videoAssetId":"f9eb2f37-6ade-48a8-bfb2-62b24d321dd1","currentTime":90,"duration":100,"timestamp":"2026-10-30T14:19:10.654Z","requestId":"req_684ce677-7143-45ff-9885-988b95b985cc","eventId":"ab9a9f0f-e647-4561-9a3a-980bf1b1b1c7","eventName":"video_completed","metadata":{"thresholdRatio":0.9,"isSticky":true}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"3a4f2aee-01d3-4ec1-9792-3429b328c7f8","videoAssetId":"6020746e-7f8b-455d-b318-0cd11f33424d","currentTime":899,"duration":1000,"timestamp":"2026-10-30T14:19:10.672Z","requestId":"req_005974dc-7fd4-4356-82ef-449869dd9dc0","eventId":"afa399f8-df8b-4cf5-895c-03bde83aac6e","eventName":"video_progress_updated","metadata":{"positionPercent":89.9}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"3a4f2aee-01d3-4ec1-9792-3429b328c7f8","videoAssetId":"6020746e-7f8b-455d-b318-0cd11f33424d","currentTime":900,"duration":1000,"timestamp":"2026-10-30T14:19:10.687Z","requestId":"req_602585af-a378-44a7-b3c4-961a5235dacb","eventId":"225e68a4-24e6-4858-bbbb-425ce89e442e","eventName":"video_progress_updated","metadata":{"positionPercent":90}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"3a4f2aee-01d3-4ec1-9792-3429b328c7f8","videoAssetId":"6020746e-7f8b-455d-b318-0cd11f33424d","currentTime":900,"duration":1000,"timestamp":"2026-10-30T14:19:10.687Z","requestId":"req_602585af-a378-44a7-b3c4-961a5235dacb","eventId":"05dd73a7-1b73-4c40-9ce5-40ebecd2d43a","eventName":"video_completed","metadata":{"thresholdRatio":0.9,"isSticky":true}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"57717c11-c7fd-4e95-b039-548fd12245f9","videoAssetId":"a113986c-a99b-401c-b271-7a81cd4de69d","currentTime":6,"duration":7,"timestamp":"2026-10-30T14:19:10.700Z","requestId":"req_5ea9c137-cdf4-4d9b-af6f-6b4dcf6492e3","eventId":"02813368-6ea0-4a80-877c-0b82ee988272","eventName":"video_progress_updated","metadata":{"positionPercent":85.71}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"57717c11-c7fd-4e95-b039-548fd12245f9","videoAssetId":"a113986c-a99b-401c-b271-7a81cd4de69d","currentTime":7,"duration":7,"timestamp":"2026-10-30T14:19:10.710Z","requestId":"req_e0f993cb-077c-49e1-992d-e2d9c72c803c","eventId":"7994e0bd-31a9-439d-abf1-1594aa0c20e8","eventName":"video_progress_updated","metadata":{"positionPercent":100}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"57717c11-c7fd-4e95-b039-548fd12245f9","videoAssetId":"a113986c-a99b-401c-b271-7a81cd4de69d","currentTime":7,"duration":7,"timestamp":"2026-10-30T14:19:10.710Z","requestId":"req_e0f993cb-077c-49e1-992d-e2d9c72c803c","eventId":"a80c427b-815c-4f79-a813-6e910b4c36e4","eventName":"video_completed","metadata":{"thresholdRatio":0.9,"isSticky":true}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"5320bde5-d143-42dd-bdf9-8f5f50c39f4c","videoAssetId":"8d8d55e8-5e7e-4305-8f71-c43eef988fa1","currentTime":9,"duration":11,"timestamp":"2026-10-30T14:19:10.723Z","requestId":"req_62f82f2d-467b-4048-9edd-e0d326df7962","eventId":"fd128813-c053-4360-a069-9632f2215096","eventName":"video_progress_updated","metadata":{"positionPercent":81.82}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"5320bde5-d143-42dd-bdf9-8f5f50c39f4c","videoAssetId":"8d8d55e8-5e7e-4305-8f71-c43eef988fa1","currentTime":10,"duration":11,"timestamp":"2026-10-30T14:19:10.732Z","requestId":"req_403ecb85-eda3-49b6-99c6-7c707e121428","eventId":"f8acabdf-3a89-4e37-ad06-2a3c836c2462","eventName":"video_progress_updated","metadata":{"positionPercent":90.91}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"5320bde5-d143-42dd-bdf9-8f5f50c39f4c","videoAssetId":"8d8d55e8-5e7e-4305-8f71-c43eef988fa1","currentTime":10,"duration":11,"timestamp":"2026-10-30T14:19:10.732Z","requestId":"req_403ecb85-eda3-49b6-99c6-7c707e121428","eventId":"7d4f63d7-7fdc-443b-bab1-ceb65ef42c56","eventName":"video_completed","metadata":{"thresholdRatio":0.9,"isSticky":true}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"581b2fa9-3158-4c70-bbc8-45a071de6167","videoAssetId":"bd9dbd56-80a4-4fdd-8f97-3edf3609aa22","currentTime":299,"duration":333,"timestamp":"2026-10-30T14:19:10.743Z","requestId":"req_5dba0c64-8f55-488f-88a9-71926b6e91dd","eventId":"7e3a28ba-420f-479a-a975-dba3e20586f7","eventName":"video_progress_updated","metadata":{"positionPercent":89.79}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"581b2fa9-3158-4c70-bbc8-45a071de6167","videoAssetId":"bd9dbd56-80a4-4fdd-8f97-3edf3609aa22","currentTime":300,"duration":333,"timestamp":"2026-10-30T14:19:10.753Z","requestId":"req_9b7cf9ae-e60a-4fb1-a64a-9157cf0f2f49","eventId":"9ac9eb0a-3321-4153-b996-bfea13ab828f","eventName":"video_progress_updated","metadata":{"positionPercent":90.09}}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"bba86aca-1daa-4115-9965-5ca4c132001c","lessonId":"581b2fa9-3158-4c70-bbc8-45a071de6167","videoAssetId":"bd9dbd56-80a4-4fdd-8f97-3edf3609aa22","currentTime":300,"duration":333,"timestamp":"2026-10-30T14:19:10.753Z","requestId":"req_9b7cf9ae-e60a-4fb1-a64a-9157cf0f2f49","eventId":"b76f3139-fcf9-471b-8955-115c0d90fc69","eventName":"video_completed","metadata":{"thresholdRatio":0.9,"isSticky":true}}
+# {"eventId":"2a4b3265-fb40-47f9-bd72-6cf4a805c9e7","eventName":"video_progress_rejected","timestamp":"2026-10-30T14:19:10.786Z","requestId":"req_481674e1-a96d-4619-ae47-36be9be0cce3","studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","lessonId":"6c092f0f-6795-4cad-afc2-6c3bb6ffab79","code":"INVALID_PROGRESS"}
+# {"studentId":"833f3e55-6891-4f8b-9cd3-6f1ac2cd429c","courseId":"2079ba3f-ad76-43e0-a341-f514a19caf00","lessonId":"a4ce3cbc-b057-4afd-96bd-0dcbf4be903a","videoAssetId":"3f572dfc-33d7-4229-b833-d805e17213f4","currentTime":50,"duration":100,"timestamp":"2026-10-30T14:19:10.801Z","requestId":"req_66adca99-3429-4cbe-a746-c136ef73817d","eventId":"1ea8b6b3-27a5-4aba-8d42-f33b8165478e","eventName":"video_progress_updated","metadata":{"positionPercent":50}}
+# Subtest: progress edge cases: PG-20 boundaries, dropped enrollment, video not ready, draft course
+ok 94 - progress edge cases: PG-20 boundaries, dropped enrollment, video not ready, draft course
+  ---
+  duration_ms: 527.504544
+  type: 'test'
+  ...
+# Subtest: Progress API with real PostgreSQL, JWT, concurrency and logs
+    # Subtest: authentication and student-only role checks run before any progress write
+    ok 1 - authentication and student-only role checks run before any progress write
+      ---
+      duration_ms: 77.00678
+      type: 'test'
+      ...
+    # Subtest: unenrolled/dropped student and enrollment in another course are forbidden
+    ok 2 - unenrolled/dropped student and enrollment in another course are forbidden
+      ---
+      duration_ms: 26.567467
+      type: 'test'
+      ...
+    # Subtest: 539/540/541 seconds, retry and seek-back preserve monotonic/sticky state
+    ok 3 - 539/540/541 seconds, retry and seek-back preserve monotonic/sticky state
+      ---
+      duration_ms: 90.337938
+      type: 'test'
+      ...
+    # Subtest: rounded 90 percent does not complete before the raw 90 percent threshold
+    ok 4 - rounded 90 percent does not complete before the raw 90 percent threshold
+      ---
+      duration_ms: 44.603917
+      type: 'test'
+      ...
+    # Subtest: invalid data/overflow return INVALID_PROGRESS without changing existing state
+    ok 5 - invalid data/overflow return INVALID_PROGRESS without changing existing state
+      ---
+      duration_ms: 41.532905
+      type: 'test'
+      ...
+    # Subtest: forged identity/duration/completion fields cannot alter another student or logs
+    ok 6 - forged identity/duration/completion fields cannot alter another student or logs
+      ---
+      duration_ms: 14.4835
+      type: 'test'
+      ...
+    # Subtest: completed enrollment can update, and two students have separate rows
+    ok 7 - completed enrollment can update, and two students have separate rows
+      ---
+      duration_ms: 26.781064
+      type: 'test'
+      ...
+    # Subtest: missing/invalid IDs and draft course do not write or log success
+    ok 8 - missing/invalid IDs and draft course do not write or log success
+      ---
+      duration_ms: 22.092137
+      type: 'test'
+      ...
+    # Subtest: quiz and absent/non-ready assets are rejected by the API
+    ok 9 - quiz and absent/non-ready assets are rejected by the API
+      ---
+      duration_ms: 45.337027
+      type: 'test'
+      ...
+    # Subtest: database rejects non-positive video duration
+    ok 10 - database rejects non-positive video duration
+      ---
+      duration_ms: 64.540687
+      type: 'test'
+      ...
+    # Subtest: concurrent first writes/retries create one row and one completion transition
+    ok 11 - concurrent first writes/retries create one row and one completion transition
+      ---
+      duration_ms: 120.865628
+      type: 'test'
+      ...
+    # Subtest: real transaction failures roll back new/existing progress without success logs
+    ok 12 - real transaction failures roll back new/existing progress without success logs
+      ---
+      duration_ms: 93.382019
+      type: 'test'
+      ...
+    # Subtest: events are emitted only after commit and logger failure never undoes success
+    ok 13 - events are emitted only after commit and logger failure never undoes success
+      ---
+      duration_ms: 90.504258
+      type: 'test'
+      ...
+    # Subtest: course completion is updated while watch_sessions and GET-progress remain absent
+    ok 14 - course completion is updated while watch_sessions and GET-progress remain absent
+      ---
+      duration_ms: 19.486467
+      type: 'test'
+      ...
+    1..14
+ok 95 - Progress API with real PostgreSQL, JWT, concurrency and logs
+  ---
+  duration_ms: 1031.988947
+  type: 'test'
+  ...
+# Subtest: watchedSeconds must be an integer within PostgreSQL INTEGER bounds
+ok 96 - watchedSeconds must be an integer within PostgreSQL INTEGER bounds
+  ---
+  duration_ms: 5.548489
+  type: 'test'
+  ...
+# Subtest: completion uses raw ratio, not the rounded percent
+ok 97 - completion uses raw ratio, not the rounded percent
+  ---
+  duration_ms: 1.958634
+  type: 'test'
+  ...
+# Subtest: role, UUID and payload fail before opening a database transaction
+ok 98 - role, UUID and payload fail before opening a database transaction
+  ---
+  duration_ms: 1.448315
+  type: 'test'
+  ...
+# Subtest: trusted identity/duration and one transaction produce numeric response after commit
+ok 99 - trusted identity/duration and one transaction produce numeric response after commit
+  ---
+  duration_ms: 3.578578
+  type: 'test'
+  ...
+# Subtest: sticky completion response does not generate another completion transition
+ok 100 - sticky completion response does not generate another completion transition
+  ---
+  duration_ms: 0.589479
+  type: 'test'
+  ...
+# Subtest: missing lesson rolls back without writing progress
+ok 101 - missing lesson rolls back without writing progress
+  ---
+  duration_ms: 1.671982
+  type: 'test'
+  ...
+# Subtest: draft course rolls back without writing progress
+ok 102 - draft course rolls back without writing progress
+  ---
+  duration_ms: 0.162906
+  type: 'test'
+  ...
+# Subtest: no enrollment rolls back without writing progress
+ok 103 - no enrollment rolls back without writing progress
+  ---
+  duration_ms: 0.338972
+  type: 'test'
+  ...
+# Subtest: dropped enrollment rolls back without writing progress
+ok 104 - dropped enrollment rolls back without writing progress
+  ---
+  duration_ms: 0.427615
+  type: 'test'
+  ...
+# Subtest: quiz rolls back without writing progress
+ok 105 - quiz rolls back without writing progress
+  ---
+  duration_ms: 0.337068
+  type: 'test'
+  ...
+# Subtest: missing asset rolls back without writing progress
+ok 106 - missing asset rolls back without writing progress
+  ---
+  duration_ms: 0.309867
+  type: 'test'
+  ...
+# Subtest: processing asset rolls back without writing progress
+ok 107 - processing asset rolls back without writing progress
+  ---
+  duration_ms: 0.279482
+  type: 'test'
+  ...
+# Subtest: failed asset rolls back without writing progress
+ok 108 - failed asset rolls back without writing progress
+  ---
+  duration_ms: 0.260373
+  type: 'test'
+  ...
+# Subtest: zero duration rolls back without writing progress
+ok 109 - zero duration rolls back without writing progress
+  ---
+  duration_ms: 0.309667
+  type: 'test'
+  ...
+# Subtest: position above duration rolls back without writing progress
+ok 110 - position above duration rolls back without writing progress
+  ---
+  duration_ms: 0.325201
+  type: 'test'
+  ...
+# Subtest: failure at BEGIN rolls back if begun and releases the client
+ok 111 - failure at BEGIN rolls back if begun and releases the client
+  ---
+  duration_ms: 0.279131
+  type: 'test'
+  ...
+# Subtest: failure at SELECT status FROM enrollments rolls back if begun and releases the client
+ok 112 - failure at SELECT status FROM enrollments rolls back if begun and releases the client
+  ---
+  duration_ms: 0.131929
+  type: 'test'
+  ...
+# Subtest: failure at INSERT INTO lesson_progress rolls back if begun and releases the client
+ok 113 - failure at INSERT INTO lesson_progress rolls back if begun and releases the client
+  ---
+  duration_ms: 0.183897
+  type: 'test'
+  ...
+# Subtest: failure at COMMIT rolls back if begun and releases the client
+ok 114 - failure at COMMIT rolls back if begun and releases the client
+  ---
+  duration_ms: 0.184588
+  type: 'test'
+  ...
+# Subtest: failed rollback discards connection without replacing original error
+ok 115 - failed rollback discards connection without replacing original error
+  ---
+  duration_ms: 0.365481
+  type: 'test'
+  ...
+# Subtest: log-only sink tolerates synchronous and asynchronous failures
+ok 116 - log-only sink tolerates synchronous and asynchronous failures
+  ---
+  duration_ms: 11.061503
+  type: 'test'
+  ...
+# Subtest: \#36 submit fully rolls back on progress insert after answers/options and score; retry commits all records
+ok 117 - \#36 submit fully rolls back on progress insert after answers/options and score; retry commits all records
+  ---
+  duration_ms: 467.492463
+  type: 'test'
+  ...
+# Subtest: \#36 submit fully rolls back on enrollment update after progress was written; retry commits all records
+ok 118 - \#36 submit fully rolls back on enrollment update after progress was written; retry commits all records
+  ---
+  duration_ms: 322.356162
+  type: 'test'
+  ...
+# Subtest: 005 upgrades existing quiz history without losing selections; safe rerun
+ok 119 - 005 upgrades existing quiz history without losing selections; safe rerun
+  ---
+  duration_ms: 335.053935
+  type: 'test'
+  ...
+# Subtest: 005 classifies legacy multiple-choice questions without inventing selections or regrading history
+ok 120 - 005 classifies legacy multiple-choice questions without inventing selections or regrading history
+  ---
+  duration_ms: 283.886573
+  type: 'test'
+  ...
+# Subtest: 005 restores missing checks when only chk_question_type already exists
+ok 121 - 005 restores missing checks when only chk_question_type already exists
+  ---
+  duration_ms: 255.582427
+  type: 'test'
+  ...
+# Subtest: 005 restores missing checks when only chk_question_points already exists
+ok 122 - 005 restores missing checks when only chk_question_points already exists
+  ---
+  duration_ms: 231.660946
+  type: 'test'
+  ...
+# Subtest: 005 restores missing checks when only chk_quiz_attempts already exists
+ok 123 - 005 restores missing checks when only chk_quiz_attempts already exists
+  ---
+  duration_ms: 272.390489
+  type: 'test'
+  ...
+# Subtest: 005 restores missing checks when only chk_submission_score already exists
+ok 124 - 005 restores missing checks when only chk_submission_score already exists
+  ---
+  duration_ms: 239.599335
+  type: 'test'
+  ...
+# Subtest: 005 restores missing checks when only chk_submission_attempt_no already exists
+ok 125 - 005 restores missing checks when only chk_submission_attempt_no already exists
+  ---
+  duration_ms: 246.114536
+  type: 'test'
+  ...
+# Subtest: 005 scopes existing constraint names to their target tables
+ok 126 - 005 scopes existing constraint names to their target tables
+  ---
+  duration_ms: 320.133324
+  type: 'test'
+  ...
+# Subtest: 005 rolls back all DDL/backfill on duplicate active attempts, then succeeds after data repair
+ok 127 - 005 rolls back all DDL/backfill on duplicate active attempts, then succeeds after data repair
+  ---
+  duration_ms: 281.773482
+  type: 'test'
+  ...
+# Subtest: 005 rolls back all DDL/backfill on nonpositive question points, then succeeds after data repair
+ok 128 - 005 rolls back all DDL/backfill on nonpositive question points, then succeeds after data repair
+  ---
+  duration_ms: 262.026141
+  type: 'test'
+  ...
+# Subtest: 005 rolls back all DDL/backfill on nonpositive maxAttempts, then succeeds after data repair
+ok 129 - 005 rolls back all DDL/backfill on nonpositive maxAttempts, then succeeds after data repair
+  ---
+  duration_ms: 262.481002
+  type: 'test'
+  ...
+# Subtest: 005 rolls back all DDL/backfill on out-of-range historical score, then succeeds after data repair
+ok 130 - 005 rolls back all DDL/backfill on out-of-range historical score, then succeeds after data repair
+  ---
+  duration_ms: 273.116484
+  type: 'test'
+  ...
+# Subtest: 005 rolls back all DDL/backfill on nonpositive attempt number, then succeeds after data repair
+ok 131 - 005 rolls back all DDL/backfill on nonpositive attempt number, then succeeds after data repair
+  ---
+  duration_ms: 274.310725
+  type: 'test'
+  ...
+# Subtest: 005 rolls back all DDL/backfill on invalid type in a partially upgraded schema, then succeeds after data repair
+ok 132 - 005 rolls back all DDL/backfill on invalid type in a partially upgraded schema, then succeeds after data repair
+  ---
+  duration_ms: 338.400763
+  type: 'test'
+  ...
+# Subtest: unrounded quiz pass threshold stays consistent across API reads, retries and analytics
+ok 133 - unrounded quiz pass threshold stays consistent across API reads, retries and analytics
+  ---
+  duration_ms: 1040.721349
+  type: 'test'
+  ...
+# Subtest: demo seed is atomic, idempotent and compatible with quiz/progress services
+    # Subtest: wrong database guard makes no writes
+    ok 1 - wrong database guard makes no writes
+      ---
+      duration_ms: 26.808987
+      type: 'test'
+      ...
+    # Subtest: injected failure rolls back all seed rows
+    ok 2 - injected failure rolls back all seed rows
+      ---
+      duration_ms: 382.775694
+      type: 'test'
+      ...
+    # Subtest: two concurrent seeds create one dataset; rerun and verify preserve everything
+    ok 3 - two concurrent seeds create one dataset; rerun and verify preserve everything
+      ---
+      duration_ms: 521.47124
+      type: 'test'
+      ...
+    # Subtest: real service reads match documented initial metrics and result disclosure
+    ok 4 - real service reads match documented initial metrics and result disclosure
+      ---
+      duration_ms: 303.197284
+      type: 'test'
+      ...
+    # Subtest: editor create/update/publish survive rerun and preserve reference analytics
+    ok 5 - editor create/update/publish survive rerun and preserve reference analytics
+      ---
+      duration_ms: 158.203155
+      type: 'test'
+      ...
+    # Subtest: real demo activity survives a seed rerun
+    ok 6 - real demo activity survives a seed rerun
+      ---
+      duration_ms: 69.569352
+      type: 'test'
+      ...
+    # Subtest: missing or modified baseline rows are reported without repair/deletion
+    ok 7 - missing or modified baseline rows are reported without repair/deletion
+      ---
+      duration_ms: 130.100431
+      type: 'test'
+      ...
+    1..7
+ok 134 - demo seed is atomic, idempotent and compatible with quiz/progress services
+  ---
+  duration_ms: 1886.320488
+  type: 'test'
+  ...
+# Subtest: demo has deterministic identities, resolvable relationships and no duplicate keys
+ok 135 - demo has deterministic identities, resolvable relationships and no duplicate keys
+  ---
+  duration_ms: 5.787895
+  type: 'test'
+  ...
+# Subtest: demo scores, selections, sticky progress and dashboard expectations agree
+ok 136 - demo scores, selections, sticky progress and dashboard expectations agree
+  ---
+  duration_ms: 1.04778
+  type: 'test'
+  ...
+# Subtest: runner requires explicit database, demo confirmation, real URL and duration
+ok 137 - runner requires explicit database, demo confirmation, real URL and duration
+  ---
+  duration_ms: 0.629619
+  type: 'test'
+  ...
+# Subtest: editor playground starts editable and isolated from reference metrics
+ok 138 - editor playground starts editable and isolated from reference metrics
+  ---
+  duration_ms: 0.389668
+  type: 'test'
+  ...
+# Subtest: Sprint 5 real DB/API: upgrade, quiz, security, concurrency, rollback, dashboard
+    # Subtest: author validation and permissions; publish and safe learner read
+    ok 1 - author validation and permissions; publish and safe learner read
+      ---
+      duration_ms: 127.959723
+      type: 'test'
+      ...
+    # Subtest: concurrent start reuses one attempt; locks quiz and parent deletion
+    ok 2 - concurrent start reuses one attempt; locks quiz and parent deletion
+      ---
+      duration_ms: 115.310957
+      type: 'test'
+      ...
+    # Subtest: invalid selections rejected; no cross-student read/submit
+    ok 3 - invalid selections rejected; no cross-student read/submit
+      ---
+      duration_ms: 48.132371
+      type: 'test'
+      ...
+    # Subtest: partial multi-choice gets zero; answers hidden before pass; immutable retry
+    ok 4 - partial multi-choice gets zero; answers hidden before pass; immutable retry
+      ---
+      duration_ms: 49.463438
+      type: 'test'
+      ...
+    # Subtest: sequential changed-answer resubmission returns 409 and preserves stored state
+    ok 5 - sequential changed-answer resubmission returns 409 and preserves stored state
+      ---
+      duration_ms: 19.999059
+      type: 'test'
+      ...
+    # Subtest: concurrent submit yields one result; completion=100 not score; reordered retry
+    ok 6 - concurrent submit yields one result; completion=100 not score; reordered retry
+      ---
+      duration_ms: 80.910638
+      type: 'test'
+      ...
+    # Subtest: empty submission scores zero, sticky completion and quota
+    ok 7 - empty submission scores zero, sticky completion and quota
+      ---
+      duration_ms: 43.858312
+      type: 'test'
+      ...
+    # Subtest: transaction rollback if progress write fails; retry succeeds
+    ok 8 - transaction rollback if progress write fails; retry succeeds
+      ---
+      duration_ms: 55.42721
+      type: 'test'
+      ...
+    # Subtest: course detail includes quiz completion; dashboards use best score, latest result
+    ok 9 - course detail includes quiz completion; dashboards use best score, latest result
+      ---
+      duration_ms: 43.092857
+      type: 'test'
+      ...
+    # Subtest: author can replace/delete unattempted quiz; empty publish is rejected
+    ok 10 - author can replace/delete unattempted quiz; empty publish is rejected
+      ---
+      duration_ms: 66.578007
+      type: 'test'
+      ...
+    # Subtest: 60 points passes with percent 100; final failed attempt reveals answers only after submit
+    ok 11 - 60 points passes with percent 100; final failed attempt reveals answers only after submit
+      ---
+      duration_ms: 88.339142
+      type: 'test'
+      ...
+    # Subtest: competing different submissions cannot overwrite winner
+    ok 12 - competing different submissions cannot overwrite winner
+      ---
+      duration_ms: 59.692759
+      type: 'test'
+      ...
+    # Subtest: start racing parent deletion never loses an accepted attempt
+    ok 13 - start racing parent deletion never loses an accepted attempt
+      ---
+      duration_ms: 214.573469
+      type: 'test'
+      ...
+    # Subtest: required-only progress 0/25/50/75/100, optional ignored, zero denominator
+    ok 14 - required-only progress 0/25/50/75/100, optional ignored, zero denominator
+      ---
+      duration_ms: 21.640351
+      type: 'test'
+      ...
+    1..14
+ok 139 - Sprint 5 real DB/API: upgrade, quiz, security, concurrency, rollback, dashboard
+  ---
+  duration_ms: 1313.373398
+  type: 'test'
+  ...
+# two concurrent local submits: 54ms
+# Subtest: Cấp và verify token cho đủ ba role
+ok 140 - Cấp và verify token cho đủ ba role
+  ---
+  duration_ms: 6.416979
+  type: 'test'
+  ...
+# Subtest: Từ chối dùng nhầm access và refresh token
+ok 141 - Từ chối dùng nhầm access và refresh token
+  ---
+  duration_ms: 1.49141
+  type: 'test'
+  ...
+# Subtest: Từ chối token có chữ ký sai
+ok 142 - Từ chối token có chữ ký sai
+  ---
+  duration_ms: 0.707688
+  type: 'test'
+  ...
+# Subtest: Từ chối cả hai loại token đã hết hạn
+ok 143 - Từ chối cả hai loại token đã hết hạn
+  ---
+  duration_ms: 0.676861
+  type: 'test'
+  ...
+# Subtest: Từ chối token thiếu hoặc sai định dạng
+ok 144 - Từ chối token thiếu hoặc sai định dạng
+  ---
+  duration_ms: 0.515588
+  type: 'test'
+  ...
+# Subtest: Từ chối token sai issuer, audience hoặc thuật toán
+ok 145 - Từ chối token sai issuer, audience hoặc thuật toán
+  ---
+  duration_ms: 2.427231
+  type: 'test'
+  ...
+# Subtest: Từ chối sai loại token dù chữ ký đúng
+ok 146 - Từ chối sai loại token dù chữ ký đúng
+  ---
+  duration_ms: 0.714287
+  type: 'test'
+  ...
+# Subtest: Từ chối token thiếu exp hoặc có thời hạn vượt giới hạn
+ok 147 - Từ chối token thiếu exp hoặc có thời hạn vượt giới hạn
+  ---
+  duration_ms: 1.895229
+  type: 'test'
+  ...
+# Subtest: Từ chối role không hợp lệ khi cấp và verify token
+ok 148 - Từ chối role không hợp lệ khi cấp và verify token
+  ---
+  duration_ms: 2.13455
+  type: 'test'
+  ...
+# Subtest: Từ chối cấu hình thiếu khóa, khóa ngắn hoặc trùng nhau
+ok 149 - Từ chối cấu hình thiếu khóa, khóa ngắn hoặc trùng nhau
+  ---
+  duration_ms: 0.338671
+  type: 'test'
+  ...
+# Subtest: normalizeEmail
+ok 150 - normalizeEmail
+  ---
+  duration_ms: 0.850553
+  type: 'test'
+  ...
+# Subtest: isActiveUser
+ok 151 - isActiveUser
+  ---
+  duration_ms: 0.243617
+  type: 'test'
+  ...
+# Subtest: Kiểm thử tạo tài khoản trên PostgreSQL
+    # Subtest: Tạo tài khoản student, không trả mật khẩu
+    ok 1 - Tạo tài khoản student, không trả mật khẩu
+      ---
+      duration_ms: 250.689422
+      type: 'test'
+      ...
+    # Subtest: Database lưu bcrypt với cost >= 10
+    ok 2 - Database lưu bcrypt với cost >= 10
+      ---
+      duration_ms: 496.838211
+      type: 'test'
+      ...
+    # Subtest: Email trùng bị từ chối, chỉ có một tài khoản
+    ok 3 - Email trùng bị từ chối, chỉ có một tài khoản
+      ---
+      duration_ms: 233.5795
+      type: 'test'
+      ...
+    # Subtest: Email trùng bị từ chối kể cả khác hoa/thường và khoảng trắng
+    ok 4 - Email trùng bị từ chối kể cả khác hoa/thường và khoảng trắng
+      ---
+      duration_ms: 240.364411
+      type: 'test'
+      ...
+    # Subtest: findUserByEmail tìm đúng user dù input có hoa/thường và khoảng trắng
+    ok 5 - findUserByEmail tìm đúng user dù input có hoa/thường và khoảng trắng
+      ---
+      duration_ms: 1.469477
+      type: 'test'
+      ...
+    # Subtest: findUserByEmail trả về null khi không tồn tại
+    ok 6 - findUserByEmail trả về null khi không tồn tại
+      ---
+      duration_ms: 0.790833
+      type: 'test'
+      ...
+    # Subtest: findUserById tìm đúng user theo id
+    ok 7 - findUserById tìm đúng user theo id
+      ---
+      duration_ms: 0.835831
+      type: 'test'
+      ...
+    # Subtest: findUserById trả về null khi id không tồn tại
+    ok 8 - findUserById trả về null khi id không tồn tại
+      ---
+      duration_ms: 1.20001
+      type: 'test'
+      ...
+    1..8
+ok 152 - Kiểm thử tạo tài khoản trên PostgreSQL
+  ---
+  duration_ms: 1248.821248
+  type: 'test'
+  ...
+# Subtest: VideoAsset mutations on an isolated PostgreSQL schema
+    # Subtest: owner creates lesson and processing asset; no legacy URL
+    ok 1 - owner creates lesson and processing asset; no legacy URL
+      ---
+      duration_ms: 73.943683
+      type: 'test'
+      ...
+    # Subtest: non-owner/student/anonymous cannot create or patch
+    ok 2 - non-owner/student/anonymous cannot create or patch
+      ---
+      duration_ms: 22.342084
+      type: 'test'
+      ...
+    # Subtest: invalid metadata, client status and quiz assets return 400
+    ok 3 - invalid metadata, client status and quiz assets return 400
+      ---
+      duration_ms: 91.898459
+      type: 'test'
+      ...
+    # Subtest: asset-only PATCH succeeds without repeating lesson type; admin allowed
+    ok 4 - asset-only PATCH succeeds without repeating lesson type; admin allowed
+      ---
+      duration_ms: 24.317184
+      type: 'test'
+      ...
+    # Subtest: internal review handles ready/failed and rejects stale token
+    ok 5 - internal review handles ready/failed and rejects stale token
+      ---
+      duration_ms: 28.025103
+      type: 'test'
+      ...
+    # Subtest: omitted or identical asset preserves ready; changed source resets processing
+    ok 6 - omitted or identical asset preserves ready; changed source resets processing
+      ---
+      duration_ms: 30.636736
+      type: 'test'
+      ...
+    # Subtest: video without asset and quiz mutations remain supported
+    ok 7 - video without asset and quiz mutations remain supported
+      ---
+      duration_ms: 43.311323
+      type: 'test'
+      ...
+    # Subtest: real transaction rolls back create/update when asset insert fails
+    ok 8 - real transaction rolls back create/update when asset insert fails
+      ---
+      duration_ms: 12.068886
+      type: 'test'
+      ...
+    # Subtest: concurrent upserts retain a single asset
+    ok 9 - concurrent upserts retain a single asset
+      ---
+      duration_ms: 23.522846
+      type: 'test'
+      ...
+    # Subtest: operator CLI requires confirmation and refuses stale reviews
+    ok 10 - operator CLI requires confirmation and refuses stale reviews
+      ---
+      duration_ms: 347.983254
+      type: 'test'
+      ...
+    # Subtest: invalid/missing resource IDs are 400/404
+    ok 11 - invalid/missing resource IDs are 400/404
+      ---
+      duration_ms: 16.89431
+      type: 'test'
+      ...
+    1..11
+ok 153 - VideoAsset mutations on an isolated PostgreSQL schema
+  ---
+  duration_ms: 906.837356
+  type: 'test'
+  ...
+1..153
+# tests 232
+# suites 0
+# pass 232
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15800.538289
+------------------------------|---------|----------|---------|---------|----------------------------
+File                          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+------------------------------|---------|----------|---------|---------|----------------------------
+All files                     |    92.2 |    89.48 |      96 |    92.2 |
+ middleware                   |   89.41 |    90.32 |     100 |   89.41 |
+  auth.middleware.js          |   94.11 |    91.66 |     100 |   94.11 | 3-4
+  optional-auth.middleware.js |   81.08 |    84.61 |     100 |   81.08 | 5-6,14-18
+  rbac.middleware.js          |     100 |      100 |     100 |     100 |
+ routes                       |   89.09 |    84.56 |      95 |   89.09 |
+  auth.routes.js              |   83.87 |     61.9 |   83.33 |   83.87 | ...50-51,57-58,67-68,86-87
+  course.routes.js            |   87.84 |    83.15 |     100 |   87.84 | ...61-62,90,99-105,130-133
+  progress.routes.js          |     100 |      100 |     100 |     100 |
+  quiz.routes.js              |     100 |    96.96 |     100 |     100 | 8
+ services                     |    93.3 |    90.94 |      96 |    93.3 |
+  content-history.service.js  |     100 |    81.81 |     100 |     100 | 11-13
+  course-summary.service.js   |     100 |    88.46 |     100 |     100 | 24-38,46
+  course.service.js           |   81.46 |    86.73 |   81.25 |   81.46 | ...223-231,265-266,269-280
+  lesson.service.js           |     100 |    98.57 |     100 |     100 | 48
+  password.service.js         |     100 |      100 |     100 |     100 |
+  progress.service.js         |     100 |    98.03 |     100 |     100 | 92
+  quiz-grading.service.js     |     100 |      100 |     100 |     100 |
+  quiz.service.js             |     100 |    88.46 |     100 |     100 | ...155,160,176,196,222,238
+  token.service.js            |     100 |      100 |     100 |     100 |
+  transaction.js              |    92.3 |    71.42 |     100 |    92.3 | 18-19
+  user.service.js             |   77.62 |       60 |     100 |   77.62 | ...7,94-98,104-105,117-121
+  video-asset.service.js      |     100 |      100 |     100 |     100 |
+------------------------------|---------|----------|---------|---------|----------------------------

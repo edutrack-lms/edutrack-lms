@@ -1,0 +1,169 @@
+TAP version 13
+# Subtest: preflight rejects forbidden column/table UPDATE via direct
+not ok 1 - preflight rejects forbidden column/table UPDATE via direct
+  ---
+  duration_ms: 417.413021
+  type: 'test'
+  location: '/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:219:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    direct runtime audit_logs UPDATE ("id")
+
+    'PASS' !== 'FAIL'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'FAIL'
+  actual: 'PASS'
+  operator: 'strictEqual'
+  stack: |-
+    /workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:270:32
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withSchema (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:53:9)
+    async TestContext.<anonymous> (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:220:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via inherited
+not ok 2 - preflight rejects forbidden column/table UPDATE via inherited
+  ---
+  duration_ms: 311.369009
+  type: 'test'
+  location: '/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:219:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    inherited runtime audit_logs UPDATE ("id")
+
+    'PASS' !== 'FAIL'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'FAIL'
+  actual: 'PASS'
+  operator: 'strictEqual'
+  stack: |-
+    /workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:270:32
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withSchema (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:53:9)
+    async TestContext.<anonymous> (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:220:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via NOINHERIT
+not ok 3 - preflight rejects forbidden column/table UPDATE via NOINHERIT
+  ---
+  duration_ms: 323.88621
+  type: 'test'
+  location: '/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:219:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    NOINHERIT runtime audit_logs UPDATE ("id")
+
+    'PASS' !== 'FAIL'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'FAIL'
+  actual: 'PASS'
+  operator: 'strictEqual'
+  stack: |-
+    /workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:270:32
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withSchema (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:53:9)
+    async TestContext.<anonymous> (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:220:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via nested NOINHERIT
+not ok 4 - preflight rejects forbidden column/table UPDATE via nested NOINHERIT
+  ---
+  duration_ms: 767.992439
+  type: 'test'
+  location: '/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:219:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    nested NOINHERIT runtime audit_logs UPDATE ("id")
+
+    'PASS' !== 'FAIL'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'FAIL'
+  actual: 'PASS'
+  operator: 'strictEqual'
+  stack: |-
+    /workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:270:32
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withSchema (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:53:9)
+    async TestContext.<anonymous> (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:220:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via PUBLIC
+not ok 5 - preflight rejects forbidden column/table UPDATE via PUBLIC
+  ---
+  duration_ms: 648.070164
+  type: 'test'
+  location: '/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:219:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    PUBLIC runtime audit_logs UPDATE ("id")
+
+    'PASS' !== 'FAIL'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'FAIL'
+  actual: 'PASS'
+  operator: 'strictEqual'
+  stack: |-
+    /workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:270:32
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withSchema (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:53:9)
+    async TestContext.<anonymous> (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:220:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Sprint 6 technical fixture creates isolated IDs and preserves later QA activity/passwords on rerun
+not ok 6 - Sprint 6 technical fixture creates isolated IDs and preserves later QA activity/passwords on rerun
+  ---
+  duration_ms: 1692.437494
+  type: 'test'
+  location: '/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:283:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a never-passed quiz contributes 0 progress even when its best score is 50
+    + actual - expected
+
+      {
+        completed: false,
+    +   percent: 50
+    -   percent: 0
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    percent: 0
+    completed: false
+  actual:
+    percent: 50
+    completed: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    /workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:297:16
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withSchema (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:53:9)
+    async TestContext.<anonymous> (/workspace/edutrack-s6-db-final/backend/tests/analytics-db-migration.integration.test.js:284:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4300.817902
