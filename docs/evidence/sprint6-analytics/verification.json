@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-31",
+  "timezone": "Asia/Bangkok",
+  "verified_source_sha": "117d3a28a870743868c9f5837cc4ef4affbc568a",
+  "frontend_implementation_sha": "c9964567b01fd7bc680842da2f2f4df09c9fe4f8",
+  "base_main_sha": "c0ceeae5590dc1b57936f8906897006023438e74",
+  "frontend_tree": "35a7d7c03eba07e9929ce159d33d4516072f6ba2",
+  "tests_tree": "33950ffb65681335a20b84b3a6bfa2f245a80d23",
+  "runtime": {
+    "node": "24.19.0",
+    "database": "PostgreSQL 14, isolated loopback Docker database/schema",
+    "browser": "Firefox 155 / Playwright"
+  },
+  "dependencies": {
+    "api_pr139_sha": "f09ac197f65baf22d2a8364ae4c596b260e23e37",
+    "migration_fixture_pr142_sha": "c55d9f8a59df6778c98d48553fedd3bf8339e920",
+    "migration_sha256": "9028e7d13692c3dff1cf7f5b21e2f85169fbb8d3855254a7e566ba69f1cf1bf4",
+    "fixture_sha256": "4584868fd55437f3837bfeb17e8dd82d3a61cea758d3e59690a91c863ac5c26a"
+  },
+  "results": {
+    "required_lint_and_build_exit": 0,
+    "lint_warnings": 10,
+    "frontend_unit": {
+      "passed": 51,
+      "failed": 0
+    },
+    "analytics_unit": {
+      "passed": 21,
+      "failed": 0
+    },
+    "fixture_browser": {
+      "passed": 9,
+      "failed": 0
+    },
+    "live_api_browser": {
+      "passed": 2,
+      "failed": 0
+    },
+    "temporary_session_removed": true
+  },
+  "limitations": [
+    "Main does not yet include the two #139 fields; absent fields display no-data.",
+    "Series/bins for score distribution and module progress remain pending.",
+    "Live API uses synthetic technical DB fixtures, not official PO expected datasets.",
+    "Watch counters are seeded; real video tracking is not verified.",
+    "No shared Neon access or Sprint 5 re-acceptance.",
+    "Evidence-only commits may follow; frontend/tests trees must match this source."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "source": "Real #139 API, #142 migration and synthetic DB fixture; not official PO expected or real video telemetry",
+  "results": [
+    {
+      "scenario": "cold-start",
+      "expected": {
+        "totalStudents": 0,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": null,
+        "totalWatchTime": null
+      },
+      "pages": [
+        {
+          "page": 1,
+          "items": 0
+        },
+        {
+          "page": 2,
+          "items": 0
+        },
+        {
+          "page": 99,
+          "items": 0
+        }
+      ],
+      "apiAndUiMatched": true
+    },
+    {
+      "scenario": "in-progress",
+      "expected": {
+        "totalStudents": 2,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": 0,
+        "totalWatchTime": null
+      },
+      "pages": [
+        {
+          "page": 1,
+          "items": 1
+        },
+        {
+          "page": 2,
+          "items": 1
+        },
+        {
+          "page": 99,
+          "items": 0
+        }
+      ],
+      "apiAndUiMatched": true
+    },
+    {
+      "scenario": "benchmark",
+      "expected": {
+        "totalStudents": 3,
+        "submittedStudentQuizPairs": 4,
+        "averageScore": 87.5,
+        "passRate": 75,
+        "completionRate": 33.33,
+        "totalWatchTime": 40
+      },
+      "pages": [
+        {
+          "page": 1,
+          "items": 1
+        },
+        {
+          "page": 2,
+          "items": 1
+        },
+        {
+          "page": 99,
+          "items": 0
+        }
+      ],
+      "apiAndUiMatched": true
+    }
+  ]
+}
