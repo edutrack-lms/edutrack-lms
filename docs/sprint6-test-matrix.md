@@ -6,10 +6,10 @@
 | **Sprint** | Sprint 6 — Nền tảng Analytics, Watch Time tối thiểu, Khung biểu đồ Dashboard, AnalyticsSnapshot & Audit Log |
 | **Checkpoint mục tiêu** | C6 — Analytics Dashboard cơ bản chạy đúng dữ liệu thật |
 | **Mốc code cơ sở (Baseline)** | `main` @ `1fadaa9cd446b41acee59742d223c5aaf0d03db6` (sau merge #136) |
-| **Căn cứ kỹ thuật** | `docs/sprint6-backend-contract.md` (PR #139), `docs/backlog.md` (PR #138), PR DB #142 (thay #140), `docs/openapi-spec.yaml` |
+| **Căn cứ kỹ thuật** | `docs/sprint6-backend-contract.md` (PR #139), `docs/backlog.md` (PR #138, đã merge), PR DB #142 (đã merge, thay #140), `docs/openapi-spec.yaml` |
 | **Người phụ trách QA** | Nguyễn Hữu Tài (`@tai194206` — M4 QA/DevOps) |
-| **Phạm vi Issue / Task** | Refs `#13` (FE-ANALYTICS-01), `#40` (DB-AUDIT-01 / PR #142), `#42` (PM-METRIC-01), `#138`, `#139`, `BE-SNAPSHOT-01`, `QA-ANALYTICS-01` |
-| **Trạng thái tài liệu** | **v1.2 — Khung thiết kế kiểm thử đã bám Contract Backend 29/10/2026** (Giữ rõ `READY`/`PENDING`, chưa gắn `PASS` cho các ca mới chưa có bằng chứng thực thi; chờ `#42`, `#40`/`#142`, `#13`) |
+| **Phạm vi Issue / Task** | Refs `#13` (FE-ANALYTICS-01), `#40` (DB-AUDIT-01 / PR #142), `#42` (PM-METRIC-01), `#138`, `#139`, `#141`, `BE-SNAPSHOT-01`, `QA-ANALYTICS-01` |
+| **Trạng thái tài liệu** | **v1.3 — Khung thiết kế kiểm thử bám Contract Backend 29/10/2026 và `main` @ `ce7c895`** (Giữ rõ `READY`/`PENDING`, chưa gắn `PASS-CI`. #138 và #142 đã merge; còn chờ `#139` tích hợp, `#40` kiểm quyền/QA, `#42` expected, `#13` UI) |
 
 ---
 
@@ -18,7 +18,7 @@
 ### 1.1 Phân tầng trạng thái Test Case
 - `READY`: Đã chốt công thức và contract, sẵn sàng viết/chạy test trên DB test riêng.
 - `PENDING #42`: Chờ 3 bộ dữ liệu mẫu và kết quả tính tay chính thức từ PO (Linh).
-- `PENDING #40`: Chờ bản chốt cuối cùng của Migration 006 và xác minh quyền runtime từ DB (Tú — PR `#142`, thay `#140`).
+- `PENDING #40`: Chờ xác minh quyền runtime/operator trên DB test và chốt chính sách FOR SHARE/UPDATE(id) (Tú, Quân — migration 006 đã merge từ PR `#142`).
 - `PENDING #13`: Chờ khung UI Dashboard và mã `data-testid` từ FE (An).
 - `PASS-LOCAL`: Đã chạy pass trên môi trường PostgreSQL local / DB test cô lập (**không** thay thế CI hoặc bộ expected của PO).
 - `PASS-CI`: Đã pass trên GitHub Actions CI gắn với commit SHA tích hợp cụ thể (**chỉ `PASS-CI` mới là bằng chứng nghiệm thu tự động**; CI xanh của PR tài liệu chỉ chạy regression hiện có, không chứng minh các case mới trong matrix đã được triển khai/chạy).
@@ -40,7 +40,7 @@
 | **Q3** | Danh sách hành động ghi `Audit Log` (`#40`) | Linh, Quân, Tú | `CLOSED` | Chỉ ghi các hành động thành công có thật trên API hiện tại: `course.deleted` (`DELETE` course), `course.published` (`PATCH draft -> published`), `course.unpublished` (`PATCH published -> draft`). Ghi cùng transaction với mutation; lỗi ghi audit thì rollback mutation. |
 | **Q4** | Cơ chế tạo và quy tắc bất biến của `AnalyticsSnapshot` (`#40`) | Quân, Tú | `CLOSED` | Chạy lệnh vận hành thủ công `npm run analytics:capture -- <courseId> <YYYY-MM-DD>` theo kỳ ngày Việt Nam (`Asia/Ho_Chi_Minh` `[00:00 D, 00:00 D+1)`). Ghi trọn 6 metrics trong 1 transaction; **bất biến (frozen)** ở lần thành công đầu tiên; gọi lại hoặc gọi đồng thời giữ nguyên `id`, `metric_value`, `created_at` cũ. |
 | **Q5** | Ba bộ dữ liệu mẫu tính tay (`Cold-start`, `In-progress`, `Full benchmark`) | Linh (`#42`) | `PENDING #42` | _[Chờ Linh bàn giao bảng số liệu tính tay để điền vào Mục 9]_ |
-| **Q6** | Bản chốt Migration `006` (PR `#142`) và danh sách `data-testid` trên UI Analytics | Tú (`#40` / `#142`), An (`#13`) | `PENDING #40 / #13` | _[Chờ Tú chốt Migration & script kiểm quyền ở PR `#142` (thay `#140`) và chờ An báo mã `data-testid`]_ |
+| **Q6** | Migration `006` (PR `#142`, đã merge) và danh sách `data-testid` trên UI Analytics | Tú (`#40` / `#142`), Quân (`#139`), An (`#13`) | `PENDING #139 / #40 / #13` | _[Migration 006 đã merge từ `#142`. Còn chờ: (a) `#139` đồng bộ `main` mới và chạy CI trên head tích hợp; (b) Tú và Quân chốt chính sách FOR SHARE/UPDATE(id) và kiểm quyền trước rollout; (c) An xác nhận `data-testid` của UI hiện hành (`#143` hoặc `#144`, cần xác nhận)]_ |
 
 ---
 
@@ -113,8 +113,8 @@
 | ID | Hạng mục kiểm tra | Nội dung thực thi | Kỳ vọng (Expected) | Trạng thái |
 |---|---|---|---|---|
 | **REG-S5-01** | Regression Suite trên DB test riêng & GitHub Actions CI | Chạy toàn bộ test Backend (Quiz, ACID, Progress, Dashboard, Analytics foundation), Frontend (`node --test`, `tsc -b`, `vite build`) và Playwright E2E | Toàn bộ pass trên CI tại đúng SHA tích hợp, không làm gãy luồng Player 90%/sticky, lưu tiến độ và nộp bài Quiz | `READY` |
-| **REG-S5-02** | Preflight Schema, Migration `006` và Runtime Permissions theo bản DB cuối (Issue `#40` / PR `#142` thay `#140`) | Phối hợp với Tú kiểm tra preflight dữ liệu trùng/lệch trước migration; áp bản chốt Migration `006` trên môi trường tích hợp và kiểm tra quyền role runtime + thiết kế các ca kiểm quyền mức cột, role membership, `NOINHERIT` và `PUBLIC` | Migration chạy sạch và idempotent; role runtime có `SELECT/INSERT/UPDATE watch_sessions`, `INSERT audit_logs` (không `UPDATE/DELETE` audit), `SELECT` nguồn analytics; operator snapshot có `SELECT/INSERT analytics_snapshots` (không `UPDATE/DELETE` snapshot) | `PENDING #40` |
-| **PERM-COL-01** | Kiểm tra quyền cấp theo cột (Column-level privileges) | Cấp thử hoặc kiểm tra quyền `UPDATE (metric_value)` trên `analytics_snapshots` hoặc `UPDATE (action)` trên `audit_logs` trong `information_schema.column_privileges` | Runtime/operator role bị từ chối `UPDATE` ở mọi cột của `audit_logs` và `analytics_snapshots`; script checker phải phát hiện quyền cấp theo cột và báo `FAIL` | `PENDING #40` |
+| **REG-S5-02** | Preflight Schema, Migration `006` và Runtime Permissions theo bản DB cuối (Issue `#40` / PR `#142` đã merge) | Phối hợp với Tú kiểm tra preflight dữ liệu trùng/lệch trước migration; áp Migration `006` từ `#142` trên DB test và kiểm tra quyền role runtime, operator, cùng các ca PERM-COL-01 và PERM-MEM-01 bên dưới | Migration chạy sạch và idempotent; role runtime có `SELECT/INSERT/UPDATE watch_sessions`, `INSERT audit_logs` (không `UPDATE/DELETE` audit), `SELECT` nguồn analytics; operator snapshot có `SELECT/INSERT analytics_snapshots` (không `UPDATE/DELETE` snapshot) | `PENDING #40` |
+| **PERM-COL-01** | Quyền cấp theo cột (Column-level privileges), tách hai pha | **Pha A — Baseline (quyền đúng):** với quyền đúng theo thiết kế, thử `UPDATE(action)` trên `audit_logs` (runtime), `UPDATE(metric_value)` trên `analytics_snapshots` (operator) và `UPDATE` ngoài cột `id` trên `courses` (operator) đều bị từ chối; checker phải PASS.<br>**Pha B — Cấp sai cố ý (chỉ trên DB test):** `GRANT UPDATE(action)` trên `audit_logs` cho runtime, hoặc `GRANT UPDATE(metric_value)` trên `analytics_snapshots` cho operator; xác nhận lệnh UPDATE thực thi được; checker phải báo `FAIL` và chỉ ra quyền cấp theo cột (qua `information_schema.column_privileges`). Sau đó `REVOKE` và chạy lại Pha A để xác nhận trở về baseline. | Pha A: `42501` và checker PASS. Pha B: UPDATE thành công trên DB test, checker `FAIL`. Không suy ra rằng PostgreSQL luôn từ chối UPDATE sau khi cấp sai, hay checker đã kiểm mọi tổ hợp role/bảng; mỗi cặp (runtime–`audit_logs`, operator–`analytics_snapshots`) được kiểm riêng theo checker của `#142` | `PENDING #40` |
 | **PERM-MEM-01** | Kiểm tra kế thừa role, `NOINHERIT` và quyền từ `PUBLIC` (`pg_auth_members`) | Kiểm tra trường hợp runtime role là member của role có quyền cao hơn (kể cả qua chuỗi kế thừa nhiều cấp hoặc `NOINHERIT` / `SET ROLE`) hoặc bảng bị cấp quyền `UPDATE`/`DELETE` cho `PUBLIC` | Không cấp owner/superuser, không có membership vào role có quyền ghi/xóa trái phép và không lộ quyền qua `PUBLIC`; checker phải phát hiện và báo `FAIL` | `PENDING #40` |
 
 ---
