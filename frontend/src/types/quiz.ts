@@ -122,6 +122,10 @@ export interface CourseAnalytics {
   submittedStudentQuizPairs: number
   averageScore: number | null
   passRate: number | null
+  // Sprint 6 contract #139; optional while the backend rollout is pending.
+  completionRate?: number | null
+  // Recorded playing time in seconds; excludes legacy sessions without counters.
+  totalWatchTime?: number | null
   items: StudentAnalytics[]
   page: number
   limit: number

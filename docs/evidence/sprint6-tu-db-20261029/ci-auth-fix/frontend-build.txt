@@ -1,0 +1,234 @@
+
+> edutrack-lms-fe@0.0.0 prebuild
+> npm test
+
+
+> edutrack-lms-fe@0.0.0 test
+> node --test src/tests/*.test.js
+
+TAP version 13
+# Subtest: pending A -> B: B can enroll; late A 201 cannot replace B or reset B's pending state
+ok 1 - pending A -> B: B can enroll; late A 201 cannot replace B or reset B's pending state
+  ---
+  duration_ms: 516.416
+  type: 'test'
+  ...
+# Subtest: pending A -> B: after late A 201, B's idle enrollment button remains enabled
+ok 2 - pending A -> B: after late A 201, B's idle enrollment button remains enabled
+  ---
+  duration_ms: 175.682497
+  type: 'test'
+  ...
+# Subtest: staying on A: enrollment 201 refreshes course authorization as before
+ok 3 - staying on A: enrollment 201 refreshes course authorization as before
+  ---
+  duration_ms: 135.794776
+  type: 'test'
+  ...
+# Bạn đã enroll khóa học này rồi!
+# Subtest: pending A -> B: B can enroll; late A 409 cannot replace B or reset B's pending state
+ok 4 - pending A -> B: B can enroll; late A 409 cannot replace B or reset B's pending state
+  ---
+  duration_ms: 122.341576
+  type: 'test'
+  ...
+# Bạn đã enroll khóa học này rồi!
+# Subtest: pending A -> B: after late A 409, B's idle enrollment button remains enabled
+ok 5 - pending A -> B: after late A 409, B's idle enrollment button remains enabled
+  ---
+  duration_ms: 134.224662
+  type: 'test'
+  ...
+# Bạn đã enroll khóa học này rồi!
+# Subtest: staying on A: enrollment 409 refreshes course authorization as before
+ok 6 - staying on A: enrollment 409 refreshes course authorization as before
+  ---
+  duration_ms: 169.484303
+  type: 'test'
+  ...
+# Subtest: changing course aborts the initial read and ignores its late response
+ok 7 - changing course aborts the initial read and ignores its late response
+  ---
+  duration_ms: 95.632643
+  type: 'test'
+  ...
+# Subtest: Quiz Result: Khi score là 60 nhưng passed là false (ví dụ 59.995% làm tròn) -> UI phải hiển thị CHƯA ĐẠT
+ok 8 - Quiz Result: Khi score là 60 nhưng passed là false (ví dụ 59.995% làm tròn) -> UI phải hiển thị CHƯA ĐẠT
+  ---
+  duration_ms: 1.280869
+  type: 'test'
+  ...
+# Subtest: Quiz Result: Khi score là 60 và passed là true (đạt đúng 60.00%) -> UI hiển thị ĐẠT
+ok 9 - Quiz Result: Khi score là 60 và passed là true (đạt đúng 60.00%) -> UI hiển thị ĐẠT
+  ---
+  duration_ms: 0.210367
+  type: 'test'
+  ...
+# Subtest: Quiz Disclosure: Khi answersRevealed là false -> Ẩn đáp án đúng và điểm chi tiết từng câu
+ok 10 - Quiz Disclosure: Khi answersRevealed là false -> Ẩn đáp án đúng và điểm chi tiết từng câu
+  ---
+  duration_ms: 0.211468
+  type: 'test'
+  ...
+# Subtest: Quiz Disclosure: Khi answersRevealed là true -> Hiển thị đáp án đúng và awardedPoints
+ok 11 - Quiz Disclosure: Khi answersRevealed là true -> Hiển thị đáp án đúng và awardedPoints
+  ---
+  duration_ms: 0.247443
+  type: 'test'
+  ...
+# Subtest: Quiz Submit Payload: Dùng UUID thật của question và options, không dùng index
+ok 12 - Quiz Submit Payload: Dùng UUID thật của question và options, không dùng index
+  ---
+  duration_ms: 1.08845
+  type: 'test'
+  ...
+# Subtest: Course Progress: Kiểm tra tính toán và hiển thị thanh tiến độ hoàn thành
+ok 13 - Course Progress: Kiểm tra tính toán và hiển thị thanh tiến độ hoàn thành
+  ---
+  duration_ms: 0.162946
+  type: 'test'
+  ...
+# Subtest: Instructor Dashboard: Tính đúng phân bố số lượng học viên theo 5 mốc tiến độ (CSS Buckets)
+ok 14 - Instructor Dashboard: Tính đúng phân bố số lượng học viên theo 5 mốc tiến độ (CSS Buckets)
+  ---
+  duration_ms: 0.294964
+  type: 'test'
+  ...
+# Subtest: Quiz Selection: Xử lý chọn đáp án single và multiple choice chuẩn xác
+ok 15 - Quiz Selection: Xử lý chọn đáp án single và multiple choice chuẩn xác
+  ---
+  duration_ms: 0.35838
+  type: 'test'
+  ...
+# Subtest: Quiz Attempt Retention: Giữ nguyên bài làm dở khi tạm dừng và quay lại cùng attempt
+ok 16 - Quiz Attempt Retention: Giữ nguyên bài làm dở khi tạm dừng và quay lại cùng attempt
+  ---
+  duration_ms: 0.488385
+  type: 'test'
+  ...
+# Subtest: Quiz Submit Lock: Khóa tương tác khi isSubmitting = true
+ok 17 - Quiz Submit Lock: Khóa tương tác khi isSubmitting = true
+  ---
+  duration_ms: 0.504009
+  type: 'test'
+  ...
+# Subtest: Instructor Dashboard: Lọc chính xác khóa học của giảng viên, loại bỏ cờ || true
+ok 18 - Instructor Dashboard: Lọc chính xác khóa học của giảng viên, loại bỏ cờ || true
+  ---
+  duration_ms: 0.383267
+  type: 'test'
+  ...
+# Subtest: Student Dashboard: Thống kê số lượng hoàn thành và đang học dựa trên danh sách tổng thể
+ok 19 - Student Dashboard: Thống kê số lượng hoàn thành và đang học dựa trên danh sách tổng thể
+  ---
+  duration_ms: 0.207713
+  type: 'test'
+  ...
+# Subtest: Component Test (CourseEditor): Tải UUID thật và gọi POST /lessons/:id/quiz với lessonId thật thay vì q1
+ok 20 - Component Test (CourseEditor): Tải UUID thật và gọi POST /lessons/:id/quiz với lessonId thật thay vì q1
+  ---
+  duration_ms: 579.796156
+  type: 'test'
+  ...
+# Subtest: Component Test (QuizPlayer): Click chọn đáp án multiple choice toggle chính xác một lần, không double click
+ok 21 - Component Test (QuizPlayer): Click chọn đáp án multiple choice toggle chính xác một lần, không double click
+  ---
+  duration_ms: 146.61697
+  type: 'test'
+  ...
+# Subtest: Component Test (QuizPlayer): Tạm dừng và tiếp tục cùng attempt không làm mất đáp án đã chọn
+ok 22 - Component Test (QuizPlayer): Tạm dừng và tiếp tục cùng attempt không làm mất đáp án đã chọn
+  ---
+  duration_ms: 132.803251
+  type: 'test'
+  ...
+# Không thể cập nhật lại danh sách lượt nộp bài sau khi submit: Error: Network error on history fetch
+#     at Object.get (file:///workspace/edutrack-s6-db-final/frontend/src/tests/quiz-engine-ui.test.js:512:48)
+#     at handleSubmit (eval at load (file:///workspace/edutrack-s6-db-final/frontend/src/tests/helpers/render.js:43:5), <anonymous>:150:53)
+# Subtest: Component Test (QuizPlayer): Submit thành công hiển thị màn hình kết quả ngay cả khi fetch history lỗi
+ok 23 - Component Test (QuizPlayer): Submit thành công hiển thị màn hình kết quả ngay cả khi fetch history lỗi
+  ---
+  duration_ms: 122.595067
+  type: 'test'
+  ...
+# Lỗi tải danh mục khóa học: Error: API down
+#     at Object.get (file:///workspace/edutrack-s6-db-final/frontend/src/tests/quiz-engine-ui.test.js:599:39)
+#     at eval (eval at load (file:///workspace/edutrack-s6-db-final/frontend/src/tests/helpers/render.js:43:5), <anonymous>:32:19)
+#     at Object.react_stack_bottom_frame (/workspace/edutrack-s6-db-final/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:25989:20)
+#     at runWithFiberInDEV (/workspace/edutrack-s6-db-final/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:871:30)
+#     at commitHookEffectListMount (/workspace/edutrack-s6-db-final/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:13249:29)
+#     at commitHookPassiveMountEffects (/workspace/edutrack-s6-db-final/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:13336:11)
+#     at commitPassiveMountOnFiber (/workspace/edutrack-s6-db-final/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:15484:13)
+#     at recursivelyTraversePassiveMountEffects (/workspace/edutrack-s6-db-final/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:15439:11)
+#     at commitPassiveMountOnFiber (/workspace/edutrack-s6-db-final/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:15519:11)
+#     at flushPassiveEffects (/workspace/edutrack-s6-db-final/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:18432:9)
+# Subtest: Component Test (QuizPlayer): Giảng viên xem trước đề thi không bị sập trang khi /attempts trả 403
+ok 24 - Component Test (QuizPlayer): Giảng viên xem trước đề thi không bị sập trang khi /attempts trả 403
+  ---
+  duration_ms: 117.475037
+  type: 'test'
+  ...
+# Subtest: Component Test (CourseCatalog): Bấm nút "Thử lại" kích hoạt gọi lại API fetch courses
+ok 25 - Component Test (CourseCatalog): Bấm nút "Thử lại" kích hoạt gọi lại API fetch courses
+  ---
+  duration_ms: 149.481189
+  type: 'test'
+  ...
+# Subtest: Component Test (QuizPlayer): Đổi trang lịch sử (page 2) không làm mất active attempt và nút Tiếp tục
+ok 26 - Component Test (QuizPlayer): Đổi trang lịch sử (page 2) không làm mất active attempt và nút Tiếp tục
+  ---
+  duration_ms: 175.234772
+  type: 'test'
+  ...
+# Subtest: Component Test (StudentDashboard): Tải đủ các trang khi tổng số khóa > 100 để tính đúng số khóa hoàn thành
+ok 27 - Component Test (StudentDashboard): Tải đủ các trang khi tổng số khóa > 100 để tính đúng số khóa hoàn thành
+  ---
+  duration_ms: 160.313427
+  type: 'test'
+  ...
+# Subtest: Component Test (InstructorDashboard): Tải đủ các trang catalog để không bỏ sót khóa của giảng viên ở trang 2
+ok 28 - Component Test (InstructorDashboard): Tải đủ các trang catalog để không bỏ sót khóa của giảng viên ở trang 2
+  ---
+  duration_ms: 146.077142
+  type: 'test'
+  ...
+# Subtest: VideoPlayer Retry: POST 100 đang chờ, pending nhận 120, POST 100 lỗi mạng -> retry phải gửi 120 thay vì 100
+ok 29 - VideoPlayer Retry: POST 100 đang chờ, pending nhận 120, POST 100 lỗi mạng -> retry phải gửi 120 thay vì 100
+  ---
+  duration_ms: 2.242357
+  type: 'test'
+  ...
+# Subtest: VideoPlayer Unmount: Không kích hoạt timer retry ngầm sau khi đã rời player
+ok 30 - VideoPlayer Unmount: Không kích hoạt timer retry ngầm sau khi đã rời player
+  ---
+  duration_ms: 0.335225
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3284.585689
+
+> edutrack-lms-fe@0.0.0 build
+> tsc -b && vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 2054 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:   0.30 kB
+dist/assets/index-5U4e_bE2.css   34.79 kB │ gzip:   7.24 kB
+dist/assets/index-DcCvy_QE.js   572.68 kB │ gzip: 170.63 kB
+
+✓ built in 1.79s
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

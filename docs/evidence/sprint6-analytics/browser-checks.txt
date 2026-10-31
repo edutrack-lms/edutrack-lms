@@ -1,0 +1,27 @@
+Verified source: 117d3a28a870743868c9f5837cc4ef4affbc568a
+
+[WebServer] (node:4531) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:4550) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:4593) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 sprint6/analytics.spec.js:67:3 › dashboard at 1440px: real Chart.js, page scope, filtering and pagination (3.4s)
+  ✓  2 sprint6/analytics.spec.js:67:3 › dashboard at 768px: real Chart.js, page scope, filtering and pagination (1.3s)
+  ✓  3 sprint6/analytics.spec.js:67:3 › dashboard at 375px: real Chart.js, page scope, filtering and pagination (1.3s)
+  ✓  4 sprint6/analytics.spec.js:108:3 › dashboard state: empty (704ms)
+  ✓  5 sprint6/analytics.spec.js:108:3 › dashboard state: no-courses (608ms)
+  ✓  6 sprint6/analytics.spec.js:108:3 › dashboard state: loading (596ms)
+  ✓  7 sprint6/analytics.spec.js:108:3 › dashboard state: course-error (669ms)
+  ✓  8 sprint6/analytics.spec.js:108:3 › dashboard state: analytics-error (653ms)
+  ✓  9 sprint6/analytics.spec.js:128:1 › admin dashboard shares the real chart UI (899ms)
+
+  9 passed (14.0s)
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+npm notice To update run: npm install -g npm@12.2.1
+npm notice

@@ -1,0 +1,80 @@
+{
+  "recordedAt": "2026-10-30T14:24:12.057171+00:00",
+  "status": "PASS_LOCAL_REVIEW_FIXES",
+  "pr": 140,
+  "reviewedOldHead": "897b4bd114f5450128ad6b4da35e025f9b79ac08",
+  "baselineMain": "1fadaa9cd446b41acee59742d223c5aaf0d03db6",
+  "scope": "PR #140 standalone, without Backend #139",
+  "environment": {
+    "node": "22.23.4",
+    "postgres": "14.24",
+    "authentication": "scram-sha-256",
+    "kind": "isolated local Docker database"
+  },
+  "beforeFix": {
+    "selectedTests": 6,
+    "pass": 0,
+    "fail": 6,
+    "reason": "Five forbidden-write access paths incorrectly PASS; fixture A/Q2 progress is 50 instead of 0"
+  },
+  "backend": {
+    "tests": 232,
+    "pass": 232,
+    "fail": 0,
+    "skip": 0,
+    "lineCoveragePercent": 92.2,
+    "dbTestsIncluded": 24
+  },
+  "constraints": "PASS",
+  "negativePermissions": {
+    "paths": [
+      "direct",
+      "inherited",
+      "NOINHERIT",
+      "nested NOINHERIT",
+      "PUBLIC"
+    ],
+    "columns": "Every Audit/Snapshot column; every courses column except id; whole-table UPDATE also tested",
+    "proof": "Actual UPDATE succeeds under the polluted role; rolled back; roleReport and read-only preflight must FAIL; restored minimum grants PASS"
+  },
+  "fixture": {
+    "quizA2": {
+      "bestScore": 50,
+      "percent": 0,
+      "completed": false
+    },
+    "allQuizProgressMatchesEverPassed": true,
+    "headlineMetrics": "Three technical fixture cases unchanged; separate readAnalyticsSource probe using #139 f09ac19, not additional PR #140 tests",
+    "officialM5Expected": false,
+    "credentialsIncluded": false
+  },
+  "hashes": {
+    "backend/scripts/lib/analytics-db-preflight.js": "73b3dcc7b6c077f5bb5e7757b2ef7cdecf0f7cc444b0842b8edf655aa06445fa",
+    "backend/scripts/lib/sprint6-db-fixture.js": "4584868fd55437f3837bfeb17e8dd82d3a61cea758d3e59690a91c863ac5c26a",
+    "backend/tests/analytics-db-migration.integration.test.js": "61edf7125b147851f5e8bf6e752db0e0ae70faa8d6d3328348dfd24d8152147c",
+    "migrations/006_analytics_foundation.sql": "9028e7d13692c3dff1cf7f5b21e2f85169fbb8d3855254a7e566ba69f1cf1bf4"
+  },
+  "githubCi": {
+    "latestLocalFixResult": "PENDING_NEW_HEAD",
+    "previous897b4bd": "Green per Quan review/user screenshot",
+    "githubApiLogsRead": false
+  },
+  "historicalRuns": {
+    "227": "Standalone PR #140 before review fixes",
+    "237": "Separate composition with #139 from 29/10; not PR #140 CI"
+  },
+  "sharedNeonChanged": false,
+  "issue40Closed": false,
+  "courseLockPolicy": "UPDATE(id) proposal still requires Quan decision before rollout",
+  "identity": {
+    "author": "Pham Van Tu",
+    "email": "vantu242006@gmail.com",
+    "metadataOnlyRewrites": {
+      "2c6f79b5cdff3c3809bfce1459b0d01595860245": "fc265d0f5f06780c3d167dccbecfe3900a06c4a8",
+      "111fb8f05250629bb4262fd4101613946594c397": "23e77603aed571907964075e18893d09816f9025",
+      "f929cdb975764b001c1b17dda613dd6803eae6eb": "8dd1fd96a4e2902e68d9f17e0902197a4fb70b91",
+      "188cfd34e71bb82264546a8e3eb2b1b0c46f8509": "4307543e9ec43cb3dc4830ebec578fd1d5ac2be0",
+      "897b4bd114f5450128ad6b4da35e025f9b79ac08": "e8627e20356a8c56e75623bc5a7ae68500599baa"
+    }
+  }
+}

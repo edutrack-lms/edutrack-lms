@@ -1,0 +1,146 @@
+Excerpt: first 24 DB subtests from the full 232-test backend-coverage.txt run.
+
+# Subtest: 006 preserves all 16 legacy tables, unknown timestamps/counters, and safe rerun
+ok 1 - 006 preserves all 16 legacy tables, unknown timestamps/counters, and safe rerun
+  ---
+  duration_ms: 795.654914
+  type: 'test'
+  ...
+# Subtest: 006 rejects duplicate snapshot without changing history/schema
+ok 2 - 006 rejects duplicate snapshot without changing history/schema
+  ---
+  duration_ms: 562.027788
+  type: 'test'
+  ...
+# Subtest: 006 rejects invalid period without changing history/schema
+ok 3 - 006 rejects invalid period without changing history/schema
+  ---
+  duration_ms: 565.252782
+  type: 'test'
+  ...
+# Subtest: 006 rejects nonfinite metric without changing history/schema
+ok 4 - 006 rejects nonfinite metric without changing history/schema
+  ---
+  duration_ms: 714.305926
+  type: 'test'
+  ...
+# Subtest: 006 rejects wrong precision without changing history/schema
+ok 5 - 006 rejects wrong precision without changing history/schema
+  ---
+  duration_ms: 370.406857
+  type: 'test'
+  ...
+# Subtest: 006 rejects invented default counter without changing history/schema
+ok 6 - 006 rejects invented default counter without changing history/schema
+  ---
+  duration_ms: 311.693395
+  type: 'test'
+  ...
+# Subtest: 006 rejects wrong capture time type without changing history/schema
+ok 7 - 006 rejects wrong capture time type without changing history/schema
+  ---
+  duration_ms: 299.375154
+  type: 'test'
+  ...
+# Subtest: 006 rejects same index name on wrong columns without changing history/schema
+ok 8 - 006 rejects same index name on wrong columns without changing history/schema
+  ---
+  duration_ms: 318.982544
+  type: 'test'
+  ...
+# Subtest: 006 rejects same check name, wrong expression without changing history/schema
+ok 9 - 006 rejects same check name, wrong expression without changing history/schema
+  ---
+  duration_ms: 352.31216
+  type: 'test'
+  ...
+# Subtest: 006 rejects unvalidated check without changing history/schema
+ok 10 - 006 rejects unvalidated check without changing history/schema
+  ---
+  duration_ms: 372.624357
+  type: 'test'
+  ...
+# Subtest: 006 rejects partial tracking with known counter only without changing history/schema
+ok 11 - 006 rejects partial tracking with known counter only without changing history/schema
+  ---
+  duration_ms: 430.068511
+  type: 'test'
+  ...
+# Subtest: 006 rejects negative old counter without changing history/schema
+ok 12 - 006 rejects negative old counter without changing history/schema
+  ---
+  duration_ms: 428.449173
+  type: 'test'
+  ...
+# Subtest: 006 rejects changed audit retention FK without changing history/schema
+ok 13 - 006 rejects changed audit retention FK without changing history/schema
+  ---
+  duration_ms: 331.830889
+  type: 'test'
+  ...
+# Subtest: 006 rolls back preceding DDL on a late failure, then succeeds after repair
+ok 14 - 006 rolls back preceding DDL on a late failure, then succeeds after repair
+  ---
+  duration_ms: 312.289103
+  type: 'test'
+  ...
+# Subtest: 006 handles compatible partial upgrades and ignores check names on another table
+ok 15 - 006 handles compatible partial upgrades and ignores check names on another table
+  ---
+  duration_ms: 251.654799
+  type: 'test'
+  ...
+# Subtest: 006 concurrent installers serialize and preserve existing data
+ok 16 - 006 concurrent installers serialize and preserve existing data
+  ---
+  duration_ms: 325.67575
+  type: 'test'
+  ...
+# Subtest: reviewed role grants enforce append-only audit/frozen snapshots and course locking
+ok 17 - reviewed role grants enforce append-only audit/frozen snapshots and course locking
+  ---
+  duration_ms: 490.592525
+  type: 'test'
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via direct
+ok 18 - preflight rejects forbidden column/table UPDATE via direct
+  ---
+  duration_ms: 1818.074998
+  type: 'test'
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via inherited
+ok 19 - preflight rejects forbidden column/table UPDATE via inherited
+  ---
+  duration_ms: 1563.675244
+  type: 'test'
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via NOINHERIT
+ok 20 - preflight rejects forbidden column/table UPDATE via NOINHERIT
+  ---
+  duration_ms: 1287.028197
+  type: 'test'
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via nested NOINHERIT
+ok 21 - preflight rejects forbidden column/table UPDATE via nested NOINHERIT
+  ---
+  duration_ms: 1173.253022
+  type: 'test'
+  ...
+# Subtest: preflight rejects forbidden column/table UPDATE via PUBLIC
+ok 22 - preflight rejects forbidden column/table UPDATE via PUBLIC
+  ---
+  duration_ms: 1110.272396
+  type: 'test'
+  ...
+# Subtest: Sprint 6 technical fixture creates isolated IDs and preserves later QA activity/passwords on rerun
+ok 23 - Sprint 6 technical fixture creates isolated IDs and preserves later QA activity/passwords on rerun
+  ---
+  duration_ms: 1171.652632
+  type: 'test'
+  ...
+# Subtest: Sprint 6 fixture rejects partial existing accounts and leaves existing data untouched
+ok 24 - Sprint 6 fixture rejects partial existing accounts and leaves existing data untouched
+  ---
+  duration_ms: 181.32873
+  type: 'test'
+  ...

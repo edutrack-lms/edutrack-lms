@@ -1,0 +1,248 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-10-29T14:27:30.731Z",
+  "environment": "isolated local PostgreSQL; not Neon or browser QA",
+  "syntheticClockAdjustment": true,
+  "officialM5Datasets": false,
+  "checks": [
+    {
+      "name": "real_app_login:instructor:owner.s6-db-audit-20261029@example.test",
+      "status": "PASS"
+    },
+    {
+      "name": "real_app_login:student:student.a.s6-db-audit-20261029@example.test",
+      "status": "PASS"
+    },
+    {
+      "name": "real_app_login:student:student.b.s6-db-audit-20261029@example.test",
+      "status": "PASS"
+    },
+    {
+      "name": "real_app_login:student:student.c.s6-db-audit-20261029@example.test",
+      "status": "PASS"
+    },
+    {
+      "name": "real_runtime_analytics:[S6-DB-AUDIT-20261029] Cold-start",
+      "status": "PASS"
+    },
+    {
+      "name": "restricted_operator_capture_concurrent:[S6-DB-AUDIT-20261029] Cold-start",
+      "status": "PASS"
+    },
+    {
+      "name": "real_runtime_analytics:[S6-DB-AUDIT-20261029] In-progress",
+      "status": "PASS"
+    },
+    {
+      "name": "restricted_operator_capture_concurrent:[S6-DB-AUDIT-20261029] In-progress",
+      "status": "PASS"
+    },
+    {
+      "name": "real_runtime_analytics:[S6-DB-AUDIT-20261029] Benchmark",
+      "status": "PASS"
+    },
+    {
+      "name": "restricted_operator_capture_concurrent:[S6-DB-AUDIT-20261029] Benchmark",
+      "status": "PASS"
+    },
+    {
+      "name": "watch_start_by_runtime_role",
+      "status": "PASS"
+    },
+    {
+      "name": "watch_retry_max_actual_api",
+      "status": "PASS"
+    },
+    {
+      "name": "watch_does_not_change_progress",
+      "status": "PASS"
+    },
+    {
+      "name": "watch_session_sum_actual_api",
+      "status": "PASS"
+    },
+    {
+      "name": "late_data_does_not_rewrite_frozen_snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "next_period_label_captures_new_state",
+      "status": "PASS"
+    },
+    {
+      "name": "audit_failure_returns_error",
+      "status": "PASS"
+    },
+    {
+      "name": "audit_failure_rolls_back_business_delete",
+      "status": "PASS"
+    },
+    {
+      "name": "audit_success_with_insert_only_runtime",
+      "status": "PASS"
+    },
+    {
+      "name": "deleted_course_audit_retained",
+      "status": "PASS"
+    },
+    {
+      "name": "runtime_cannot_delete_audit",
+      "status": "PASS"
+    },
+    {
+      "name": "operator_cannot_update_frozen_snapshot",
+      "status": "PASS"
+    }
+  ],
+  "periods": [
+    {
+      "courseId": "9bf27723-5f8b-4f88-99a6-2ac7dcfd1870",
+      "period": {
+        "start": "2026-10-29T00:00:00",
+        "end": "2026-10-30T00:00:00",
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "items": [
+        {
+          "id": "36ea0951-c74d-4377-9595-2fc108e10ee6",
+          "metric_type": "averageScore",
+          "metric_value": null,
+          "created_at": "2026-10-29T14:27:30.188Z"
+        },
+        {
+          "id": "05be0430-42d2-4dc1-85bb-379fabd2f9cd",
+          "metric_type": "completionRate",
+          "metric_value": null,
+          "created_at": "2026-10-29T14:27:30.188Z"
+        },
+        {
+          "id": "79cb6b2f-f61a-474d-a73c-8b6bcc00cbd4",
+          "metric_type": "passRate",
+          "metric_value": null,
+          "created_at": "2026-10-29T14:27:30.188Z"
+        },
+        {
+          "id": "216b1aae-2503-42f4-8d67-9e683def8d69",
+          "metric_type": "submittedStudentQuizPairs",
+          "metric_value": "0.00",
+          "created_at": "2026-10-29T14:27:30.188Z"
+        },
+        {
+          "id": "dbeab3ff-39d4-4518-a2a9-37c440b0ab46",
+          "metric_type": "totalStudents",
+          "metric_value": "0.00",
+          "created_at": "2026-10-29T14:27:30.188Z"
+        },
+        {
+          "id": "62002784-2d85-4e2a-b975-310e58ffb8a2",
+          "metric_type": "totalWatchTime",
+          "metric_value": null,
+          "created_at": "2026-10-29T14:27:30.188Z"
+        }
+      ]
+    },
+    {
+      "courseId": "1a81e6a3-b888-4fae-96c6-4c39481bdf73",
+      "period": {
+        "start": "2026-10-29T00:00:00",
+        "end": "2026-10-30T00:00:00",
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "items": [
+        {
+          "id": "bfc60094-241f-4200-a669-a2193c3731f7",
+          "metric_type": "averageScore",
+          "metric_value": null,
+          "created_at": "2026-10-29T14:27:30.244Z"
+        },
+        {
+          "id": "8107f264-1429-41d3-b6f8-9ddd14c3fbe9",
+          "metric_type": "completionRate",
+          "metric_value": "0.00",
+          "created_at": "2026-10-29T14:27:30.244Z"
+        },
+        {
+          "id": "fdfbde22-7926-4986-b1cb-bcfb9acd7c61",
+          "metric_type": "passRate",
+          "metric_value": null,
+          "created_at": "2026-10-29T14:27:30.244Z"
+        },
+        {
+          "id": "a8ecd4ae-e32c-4bc0-9fff-9a5849fff226",
+          "metric_type": "submittedStudentQuizPairs",
+          "metric_value": "0.00",
+          "created_at": "2026-10-29T14:27:30.244Z"
+        },
+        {
+          "id": "a35d6fae-f0e9-492a-8d2e-669806a7935d",
+          "metric_type": "totalStudents",
+          "metric_value": "2.00",
+          "created_at": "2026-10-29T14:27:30.244Z"
+        },
+        {
+          "id": "a9a9fe62-8460-45dd-9c2a-bd5871cde823",
+          "metric_type": "totalWatchTime",
+          "metric_value": null,
+          "created_at": "2026-10-29T14:27:30.244Z"
+        }
+      ]
+    },
+    {
+      "courseId": "e9cf1279-d332-4334-b696-6d63c8cc4177",
+      "period": {
+        "start": "2026-10-29T00:00:00",
+        "end": "2026-10-30T00:00:00",
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "items": [
+        {
+          "id": "e26145e5-0312-449a-81c4-1dbad71baca3",
+          "metric_type": "averageScore",
+          "metric_value": "87.50",
+          "created_at": "2026-10-29T14:27:30.320Z"
+        },
+        {
+          "id": "e80e44b6-61af-4bbf-aa2d-a516cac3c5c2",
+          "metric_type": "completionRate",
+          "metric_value": "33.33",
+          "created_at": "2026-10-29T14:27:30.320Z"
+        },
+        {
+          "id": "93ea3efb-3b36-4370-9c68-9247ed116e96",
+          "metric_type": "passRate",
+          "metric_value": "75.00",
+          "created_at": "2026-10-29T14:27:30.320Z"
+        },
+        {
+          "id": "ae7d7fdd-d047-485e-9767-f8f9eee7ae46",
+          "metric_type": "submittedStudentQuizPairs",
+          "metric_value": "4.00",
+          "created_at": "2026-10-29T14:27:30.320Z"
+        },
+        {
+          "id": "ef106662-a7c6-4091-88ea-61cc180f7ce0",
+          "metric_type": "totalStudents",
+          "metric_value": "3.00",
+          "created_at": "2026-10-29T14:27:30.320Z"
+        },
+        {
+          "id": "f74e201b-4feb-4cc9-81d2-cd65969f035b",
+          "metric_type": "totalWatchTime",
+          "metric_value": "40.00",
+          "created_at": "2026-10-29T14:27:30.320Z"
+        }
+      ]
+    }
+  ],
+  "finalWatchTimeInBenchmark": 70,
+  "newPeriodLabel": "2026-10-30",
+  "audit": [
+    {
+      "id": "94ecd020-ece8-4992-9db2-8e765132d517",
+      "actor_id": "af5259fb-533f-47c2-ad3c-afaf535dd0ae",
+      "action": "course.deleted",
+      "resource_type": "course",
+      "resource_id": "5e68d565-871f-4e97-ac3c-57c178916d0f"
+    }
+  ]
+}
