@@ -950,7 +950,7 @@ Scenario: Nâng cấp và ghi nhật ký kiểm toán an toàn (AuditLog - SEC-0
 - **Assignee:** Trần Nguyễn Nhật Linh
 
 - **Nhiệm vụ phối hợp:** Quân (Backend) nối truy vấn; Tú (Database) kiểm tra kiểu dữ liệu; Tài (QA) dùng làm baseline đối chứng test matrix.
-- 
+
 - **User Story:** Là một Product Owner / Business Analyst, tôi muốn chuẩn hóa công thức tính toán các chỉ số phân tích và bàn giao 3 bộ dữ liệu mẫu có kết quả tính tay, để toàn đội ngũ kỹ thuật có căn cứ thống nhất triển khai Backend, Frontend và QA.
 
 - **Acceptance Criteria:**
