@@ -1,5 +1,7 @@
 # An — Dashboard/Player trên Backend head 01a3c63
 
+Lịch sử: evidence và hashes bộ thử trong thư mục này thuộc lượt ban đầu, được An commit tại `cda187bed3792a0cfcf313078ff39e892b38b90f` (#147). Bản siết assertion buffering, lượt chạy lại và tình trạng expected #146 được ghi riêng ở [buffering review 03/11](../sprint6-an-buffering-review-20261103/README.md); không đổi nguồn của bằng chứng cũ.
+
 Lượt kiểm thực chạy ngày **02/11/2026 (UTC+7)**. Mã có AI hỗ trợ triển khai bộ thử và thực thi local; **chưa commit/push, chưa đăng comment/review/Approve lên GitHub**. Không sửa mã sản phẩm trong lượt kiểm này.
 
 ## Nguồn đúng head và ranh giới bằng chứng

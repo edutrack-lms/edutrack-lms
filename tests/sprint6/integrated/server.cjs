@@ -112,7 +112,7 @@ async function main() {
     emptyOwnerToken: tokenService.issueTokenPair(emptyOwner).accessToken,
     studentId: student.id, cases: fixture.safeReport.cases, paginated, zeroResults, playback,
   }), { mode: 0o600 });
-  const out = path.join(root, 'docs/evidence/sprint6-an-integration-20261102');
+  const out = path.resolve(process.env.S6_EVIDENCE_DIR || path.join(root, 'docs/evidence/sprint6-an-integration-20261102'));
   fs.mkdirSync(out, { recursive: true });
   fs.rmSync(path.join(out, 'results.json'), { force: true });
   fs.writeFileSync(path.join(out, 'role-preflight.json'), JSON.stringify({ ...report, apiConnection: who }, null, 2) + '\n');

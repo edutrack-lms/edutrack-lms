@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import pg from 'pg';
 
-const output = path.resolve(import.meta.dirname, '../../../docs/evidence/sprint6-an-integration-20261102');
+const output = path.resolve(process.env.S6_EVIDENCE_DIR || path.resolve(import.meta.dirname, '../../../docs/evidence/sprint6-an-integration-20261102'));
 const metrics = { totalStudents: ['total-students', ''], submittedStudentQuizPairs: ['submitted-pairs', ''], averageScore: ['average-score', ' / 100'], passRate: ['pass-rate', '%'], completionRate: ['completion-rate', '%'], totalWatchTime: ['total-watch-time', ' giây'] };
 let session, db, browserVersion;
 const results = [];
@@ -205,9 +205,28 @@ test('real stream starvation produces native waiting; buffering duration does no
     await screenshot(page, 'player-buffering', 'NGẮT LUỒNG MEDIA THỰC → NATIVE WAITING; COUNTER KHÔNG TĂNG');
     await control(request, { blockMedia: false });
     await expect.poll(() => page.evaluate(() => window.nativeWatchEvents.filter(e => e.type === 'playing').length)).toBeGreaterThan(1);
-    await page.waitForTimeout(1500); await page.locator('video').evaluate(video => video.pause());
-    await expect.poll(async () => (await sessions(course))[0].seconds).toBeGreaterThan(after[0].seconds + 1);
-    results.push({ name: 'native-buffering', before, duringWaiting: after, resumed: await sessions(course), events: await eventEvidence(page), pass: true });
+    await page.waitForTimeout(1500);
+    await pause(page, course); // Wait for this pause's sample to reach the DB.
+    const resumed = await sessions(course);
+    const events = await eventEvidence(page);
+    const pausedAt = events.findLastIndex(event => event.type === 'pause');
+    const playingAt = events.findLastIndex(event => event.type === 'playing');
+    const waitingAt = events.findLastIndex(event => event.type === 'waiting');
+    expect(waitingAt).toBeGreaterThanOrEqual(0);
+    expect(playingAt).toBeGreaterThan(waitingAt);
+    expect(pausedAt).toBeGreaterThan(playingAt);
+    expect(events.slice(playingAt + 1, pausedAt).some(event => ['waiting', 'seeking', 'ended'].includes(event.type))).toBe(false);
+    const waitingSeconds = (events[playingAt].at - events[waitingAt].at) / 1000;
+    const resumedPlayingSeconds = (events[pausedAt].at - events[playingAt].at) / 1000;
+    const storedDeltaSeconds = resumed[0].seconds - after[0].seconds;
+    const toleranceSeconds = 0.35; // Event scheduling and stored counter rounding.
+    expect(waitingSeconds).toBeGreaterThanOrEqual(2.5);
+    expect(storedDeltaSeconds).toBeGreaterThan(1);
+    // A buffering interval incorrectly added on resume must fail this upper
+    // bound, even when no heartbeat was sent during the short waiting period.
+    expect(Math.abs(storedDeltaSeconds - resumedPlayingSeconds)).toBeLessThanOrEqual(toleranceSeconds);
+    results.push({ name: 'native-buffering', before, duringWaiting: after, resumed,
+      timing: { waitingSeconds, resumedPlayingSeconds, storedDeltaSeconds, toleranceSeconds }, events, pass: true });
   } finally { await control(request, { blockMedia: false }); }
 });
 
