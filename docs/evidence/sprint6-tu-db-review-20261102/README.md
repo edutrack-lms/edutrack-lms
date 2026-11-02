@@ -4,6 +4,8 @@ Reviewed SHA: `01a3c63f35b0c4ca36d8214911a712592a663925`.
 Main đã nhận: `ce7c895ce19372972ec788378278a04435bf41bb`.
 Refs #139, #40, #142, #42. Policy được Quân chốt: FOR SHARE + operator nội bộ riêng có UPDATE(id), chấp nhận đây là quyền sửa course ID thật khi FK không chặn.
 
+Bàn giao tiếp theo: [output checker cho QA, nội dung review và điều kiện rollout](handoff-and-rollout.md). Phần kiểm DB local đã hoàn tất; môi trường Neon vẫn PENDING vì chưa chốt target/role/bước áp dụng, không phải policy UPDATE(id) còn chờ quyết định.
+
 ## Kết quả thực thi local mới
 
 | Phạm vi | Kết quả |

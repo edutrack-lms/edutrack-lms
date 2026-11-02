@@ -8,4 +8,9 @@ Mình đã kiểm độc lập phần DB/quyền tại Backend head `01a3c63f35b
 
 Chưa phát hiện blocker trong phạm vi DB/quyền đã kiểm trên SHA này. Kết quả trên là local, tách với CI của Quân; fixture/counter tổng hợp chưa thay expected chính thức #42 hoặc video tracking thật. Chưa áp migration/grants/seed lên Neon chung. #40 tiếp tục giữ mở cho các mục chưa nghiệm thu và bước vận hành riêng.
 
-Gói evidence: [README](README.md), [verification](verification.json), [Backend log](backend-coverage.txt), [probe 40 checks](restricted-roles-probe.json).
+Gói evidence đã phát hành tại commit `01804c3`:
+https://github.com/edutrack-lms/edutrack-lms/tree/01804c37e1f28f24e36405792d668e6831612e53/docs/evidence/sprint6-tu-db-review-20261102
+
+Nhờ Tài lưu ý output từng check của PERM-MEM-01: trong probe này PUBLIC làm check quyền cột FAIL nhưng `no_privileged_membership` vẫn PASS; NOINHERIT có đường SET ROLE làm `no_privileged_membership` FAIL dù check quyền cột ở role hiện tại có thể PASS. Không bắt cả hai cùng FAIL cho mọi đường cấp quyền; log giữ đầy đủ `failedChecks` của từng ca. Baseline đúng vẫn PASS và ca cấp sai chỉ chạy trên DB riêng.
+
+Policy UPDATE(id) đã được Quân chốt. Bước rollout/target/role Neon chưa được chốt, nên trạng thái đó tiếp tục PENDING. Kết luận trên chỉ là review phần DB trên head 01a3c63, chưa phải Approve/merge toàn PR hoặc nghiệm thu Sprint 6.
