@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-11-02T12:54:07.373Z",
+  "permissionsChecked": false,
+  "environment": {
+    "database": "edutrack_s6_review",
+    "operator": "postgres",
+    "schema": "public",
+    "read_only": "on",
+    "postgres_version": "14.24"
+  },
+  "counts": {
+    "watch_sessions": "0",
+    "analytics_snapshots": "0",
+    "audit_logs": "0"
+  },
+  "roles": []
+}

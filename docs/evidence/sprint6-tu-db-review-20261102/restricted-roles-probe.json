@@ -1,0 +1,726 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-11-02T13:00:01.878Z",
+  "sourceSha": "01a3c63f35b0c4ca36d8214911a712592a663925",
+  "node": "v22.23.4",
+  "environment": {
+    "version": "PostgreSQL 14.24 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "database": "edutrack_s6_review",
+    "schema": "s6_tu_f5920e6428684af1a041e633ab5aa90c"
+  },
+  "scope": "Independent AI-assisted local execution; not Windows/GitHub CI/Neon/browser acceptance",
+  "baselinePreflight": {
+    "status": "PASS",
+    "recordedAt": "2026-11-02T12:59:58.761Z",
+    "permissionsChecked": true,
+    "environment": {
+      "database": "edutrack_s6_review",
+      "operator": "postgres",
+      "schema": "s6_tu_f5920e6428684af1a041e633ab5aa90c",
+      "read_only": "on",
+      "postgres_version": "14.24"
+    },
+    "counts": {
+      "watch_sessions": "0",
+      "analytics_snapshots": "0",
+      "audit_logs": "0"
+    },
+    "roles": [
+      {
+        "role": "s6_tu_f5920e6428684af1a041e633ab5aa90c_r",
+        "kind": "runtime",
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "no_administration",
+            "pass": true
+          },
+          {
+            "name": "login_role",
+            "pass": true
+          },
+          {
+            "name": "database_connect",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "no_database_ownership",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "no_privileged_membership",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "schema_usage",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "no_schema_create",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "watch_sessions:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "watch_sessions:INSERT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "watch_sessions:UPDATE",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "audit_logs:INSERT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "audit_logs:UPDATE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "audit_logs:DELETE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "audit_logs:TRUNCATE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "audit_logs:UPDATE(any_column)",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          }
+        ]
+      },
+      {
+        "role": "s6_tu_f5920e6428684af1a041e633ab5aa90c_o",
+        "kind": "snapshot",
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "no_administration",
+            "pass": true
+          },
+          {
+            "name": "login_role",
+            "pass": true
+          },
+          {
+            "name": "database_connect",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "no_database_ownership",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "no_privileged_membership",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "schema_usage",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "no_schema_create",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "courses:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "enrollments:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "modules:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "lessons:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "submissions:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "quizzes:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "questions:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "answers:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "lesson_progress:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "video_assets:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "watch_sessions:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "analytics_snapshots:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "analytics_snapshots:INSERT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "analytics_snapshots:UPDATE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "analytics_snapshots:DELETE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "analytics_snapshots:TRUNCATE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "analytics_snapshots:UPDATE(any_column)",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "courses:UPDATE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "courses:no_update_except_id",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "courses:locking_update_column",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          }
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "effective_preflight_baseline",
+      "status": "PASS",
+      "roles": [
+        "s6_tu_f5920e6428684af1a041e633ab5aa90c_r",
+        "s6_tu_f5920e6428684af1a041e633ab5aa90c_o"
+      ]
+    },
+    {
+      "name": "actual_login_connections_are_non_admin",
+      "status": "PASS",
+      "roles": [
+        {
+          "current_user": "s6_tu_f5920e6428684af1a041e633ab5aa90c_r",
+          "rolcanlogin": true,
+          "rolsuper": false,
+          "rolcreatedb": false,
+          "rolcreaterole": false,
+          "rolbypassrls": false
+        },
+        {
+          "current_user": "s6_tu_f5920e6428684af1a041e633ab5aa90c_o",
+          "rolcanlogin": true,
+          "rolsuper": false,
+          "rolcreatedb": false,
+          "rolcreaterole": false,
+          "rolbypassrls": false
+        }
+      ]
+    },
+    {
+      "name": "owner_preflight_CLI_checks_actual_runtime_and_operator",
+      "status": "PASS"
+    },
+    {
+      "name": "restricted_operator_capture_CLI_create_and_retry_on_separate_period_label",
+      "status": "PASS"
+    },
+    {
+      "name": "health_via_runtime",
+      "status": "PASS"
+    },
+    {
+      "name": "real_fixture_login",
+      "status": "PASS",
+      "role": "instructor"
+    },
+    {
+      "name": "real_fixture_login",
+      "status": "PASS",
+      "role": "student"
+    },
+    {
+      "name": "real_fixture_login",
+      "status": "PASS",
+      "role": "student"
+    },
+    {
+      "name": "real_fixture_login",
+      "status": "PASS",
+      "role": "student"
+    },
+    {
+      "name": "runtime_metrics_match_technical_fixture",
+      "status": "PASS",
+      "courseId": "88fa6ec2-4624-441b-aaeb-929d6c5870a9"
+    },
+    {
+      "name": "restricted_operator_concurrent_six_metric_capture",
+      "status": "PASS",
+      "courseId": "88fa6ec2-4624-441b-aaeb-929d6c5870a9"
+    },
+    {
+      "name": "runtime_metrics_match_technical_fixture",
+      "status": "PASS",
+      "courseId": "993b1926-a302-4291-b35a-b3dab39f8ee6"
+    },
+    {
+      "name": "restricted_operator_concurrent_six_metric_capture",
+      "status": "PASS",
+      "courseId": "993b1926-a302-4291-b35a-b3dab39f8ee6"
+    },
+    {
+      "name": "runtime_metrics_match_technical_fixture",
+      "status": "PASS",
+      "courseId": "3bbf1314-cad1-4357-a21a-1c177f7413d3"
+    },
+    {
+      "name": "restricted_operator_concurrent_six_metric_capture",
+      "status": "PASS",
+      "courseId": "3bbf1314-cad1-4357-a21a-1c177f7413d3"
+    },
+    {
+      "name": "runtime_watch_session_start",
+      "status": "PASS"
+    },
+    {
+      "name": "runtime_watch_MAX_retry_out_of_order_preserves_progress",
+      "status": "PASS"
+    },
+    {
+      "name": "live_watch_sum_changed_40_to_70",
+      "status": "PASS"
+    },
+    {
+      "name": "retry_preserves_all_frozen_ids_values_timestamps",
+      "status": "PASS"
+    },
+    {
+      "name": "new_period_label_captures_current_state_not_scheduler",
+      "status": "PASS"
+    },
+    {
+      "name": "runtime_audit_failure_rolls_back_API_course_delete",
+      "status": "PASS"
+    },
+    {
+      "name": "runtime_audit_insert_retained_after_delete",
+      "status": "PASS"
+    },
+    {
+      "name": "runtime_cannot_update_delete_truncate_audit",
+      "status": "PASS"
+    },
+    {
+      "name": "operator_cannot_mutate_snapshot_or_course_title",
+      "status": "PASS"
+    },
+    {
+      "name": "operator_UPDATE_id_is_real_write_capability",
+      "status": "PASS",
+      "previousId": "d923a051-7861-49d6-8cb0-5cb7f95bfdf6",
+      "newId": "f7ccc2c5-f39a-4c2c-842b-a8a735b5ae6c"
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "direct",
+      "kind": "runtime",
+      "table": "audit_logs",
+      "column": "action",
+      "failedChecks": [
+        "audit_logs:UPDATE(any_column)"
+      ]
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "direct",
+      "kind": "snapshot",
+      "table": "analytics_snapshots",
+      "column": "metric_value",
+      "failedChecks": [
+        "analytics_snapshots:UPDATE(any_column)"
+      ]
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "direct",
+      "kind": "snapshot",
+      "table": "courses",
+      "column": "title",
+      "failedChecks": [
+        "courses:no_update_except_id"
+      ]
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "PUBLIC",
+      "kind": "runtime",
+      "table": "audit_logs",
+      "column": "action",
+      "failedChecks": [
+        "audit_logs:UPDATE(any_column)"
+      ]
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "PUBLIC",
+      "kind": "snapshot",
+      "table": "analytics_snapshots",
+      "column": "metric_value",
+      "failedChecks": [
+        "analytics_snapshots:UPDATE(any_column)"
+      ]
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "PUBLIC",
+      "kind": "snapshot",
+      "table": "courses",
+      "column": "title",
+      "failedChecks": [
+        "courses:no_update_except_id"
+      ]
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "inherited",
+      "kind": "runtime",
+      "table": "audit_logs",
+      "column": "action",
+      "failedChecks": [
+        "no_privileged_membership",
+        "audit_logs:UPDATE(any_column)"
+      ]
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "inherited",
+      "kind": "snapshot",
+      "table": "analytics_snapshots",
+      "column": "metric_value",
+      "failedChecks": [
+        "no_privileged_membership",
+        "analytics_snapshots:UPDATE(any_column)"
+      ]
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "inherited",
+      "kind": "snapshot",
+      "table": "courses",
+      "column": "title",
+      "failedChecks": [
+        "no_privileged_membership",
+        "courses:no_update_except_id"
+      ]
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "NOINHERIT",
+      "kind": "runtime",
+      "table": "audit_logs",
+      "column": "action",
+      "failedChecks": [
+        "no_privileged_membership"
+      ]
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "NOINHERIT",
+      "kind": "snapshot",
+      "table": "analytics_snapshots",
+      "column": "metric_value",
+      "failedChecks": [
+        "no_privileged_membership"
+      ]
+    },
+    {
+      "name": "polluted_column_grant_is_executable_and_checker_FAIL",
+      "status": "PASS",
+      "mode": "NOINHERIT",
+      "kind": "snapshot",
+      "table": "courses",
+      "column": "title",
+      "failedChecks": [
+        "no_privileged_membership"
+      ]
+    },
+    {
+      "name": "whole_table_course_UPDATE_rejected_id_only_baseline_restored",
+      "status": "PASS"
+    },
+    {
+      "name": "operator_capture_blocks_runtime_delete_then_cascade_retains_audit",
+      "status": "PASS",
+      "courseId": "58190780-e25d-4fc9-8ca6-372d4bb798aa"
+    },
+    {
+      "name": "runtime_delete_blocks_operator_capture_then_NOT_FOUND_no_partial_snapshot",
+      "status": "PASS",
+      "courseId": "02734192-7832-4f8d-a513-f48cf9a5e6bb"
+    }
+  ],
+  "technicalFixture": {
+    "status": "CREATED",
+    "tag": "S6-TU-INDEPENDENT-20261102",
+    "sourceSha": "01a3c63f35b0c4ca36d8214911a712592a663925",
+    "environment": {
+      "database": "edutrack_s6_review",
+      "schema": "s6_tu_f5920e6428684af1a041e633ab5aa90c",
+      "operator": "postgres",
+      "recorded_at": "2026-11-02T12:59:59.759Z"
+    },
+    "kind": "technical_fixture_not_official_M5_dataset",
+    "syntheticWatchCounters": true,
+    "expectedApplies": "Initial synthetic state only; reused fixtures preserve any later QA activity",
+    "accounts": [
+      {
+        "id": "3780b925-ac61-4077-b446-72f580f3a341",
+        "email": "owner.s6-tu-independent-20261102@example.test",
+        "role": "instructor",
+        "status": "active"
+      },
+      {
+        "id": "abcdaee4-2ce0-446c-8a9d-971d47c086ec",
+        "email": "student.a.s6-tu-independent-20261102@example.test",
+        "role": "student",
+        "status": "active"
+      },
+      {
+        "id": "d6a55bf6-f5d0-4f79-b539-d11cc8ab71d0",
+        "email": "student.b.s6-tu-independent-20261102@example.test",
+        "role": "student",
+        "status": "active"
+      },
+      {
+        "id": "2312ec1b-a468-4d7e-a9d3-08eed9c11c31",
+        "email": "student.c.s6-tu-independent-20261102@example.test",
+        "role": "student",
+        "status": "active"
+      }
+    ],
+    "cases": [
+      {
+        "courseId": "88fa6ec2-4624-441b-aaeb-929d6c5870a9",
+        "title": "[S6-TU-INDEPENDENT-20261102] Cold-start",
+        "enrollment": [],
+        "lessons": [],
+        "initialSyntheticExpected": {
+          "totalStudents": 0,
+          "submittedStudentQuizPairs": 0,
+          "averageScore": null,
+          "passRate": null,
+          "completionRate": null,
+          "totalWatchTime": null
+        }
+      },
+      {
+        "courseId": "993b1926-a302-4291-b35a-b3dab39f8ee6",
+        "title": "[S6-TU-INDEPENDENT-20261102] In-progress",
+        "enrollment": [
+          {
+            "id": "8235afde-ad83-4ddc-b72f-da7d7e9ee95d",
+            "student_id": "abcdaee4-2ce0-446c-8a9d-971d47c086ec",
+            "status": "active"
+          },
+          {
+            "id": "e5308b5d-09f3-4cc9-96a0-148418244b0e",
+            "student_id": "d6a55bf6-f5d0-4f79-b539-d11cc8ab71d0",
+            "status": "active"
+          }
+        ],
+        "lessons": [
+          {
+            "id": "eb1e2771-92a5-427e-8eaa-54a0e9d620f4",
+            "type": "video",
+            "video_asset_id": "e71ec41a-6795-4d8b-972e-5378ebbf5a52",
+            "quiz_id": null
+          },
+          {
+            "id": "8f36559c-bb8d-4494-bd53-2f4cf5c7d3f8",
+            "type": "quiz",
+            "video_asset_id": null,
+            "quiz_id": "4b8c4ef4-2d11-496a-8394-372a961cfbf6"
+          }
+        ],
+        "initialSyntheticExpected": {
+          "totalStudents": 2,
+          "submittedStudentQuizPairs": 0,
+          "averageScore": null,
+          "passRate": null,
+          "completionRate": 0,
+          "totalWatchTime": null
+        }
+      },
+      {
+        "courseId": "3bbf1314-cad1-4357-a21a-1c177f7413d3",
+        "title": "[S6-TU-INDEPENDENT-20261102] Benchmark",
+        "enrollment": [
+          {
+            "id": "c0a20286-cfc3-497e-9243-c42e3b1d6114",
+            "student_id": "2312ec1b-a468-4d7e-a9d3-08eed9c11c31",
+            "status": "active"
+          },
+          {
+            "id": "9a03dad5-f1fe-4f84-8c6a-b96f51c4517e",
+            "student_id": "abcdaee4-2ce0-446c-8a9d-971d47c086ec",
+            "status": "active"
+          },
+          {
+            "id": "26da7ade-46a1-4d0d-96e7-ef6bae67741a",
+            "student_id": "d6a55bf6-f5d0-4f79-b539-d11cc8ab71d0",
+            "status": "active"
+          }
+        ],
+        "lessons": [
+          {
+            "id": "e99bb78c-d9ef-4ef2-ac01-26e6ef0e1307",
+            "type": "video",
+            "video_asset_id": "9749f227-c625-47c8-9950-bdfd030d1725",
+            "quiz_id": null
+          },
+          {
+            "id": "d68ba704-3c4a-4f09-9848-1b5d74006894",
+            "type": "quiz",
+            "video_asset_id": null,
+            "quiz_id": "a7054109-de17-4b4b-ba63-eca66f2d8e26"
+          },
+          {
+            "id": "2c683ec6-a30a-4836-bccb-ea57e6edd730",
+            "type": "quiz",
+            "video_asset_id": null,
+            "quiz_id": "f7e48553-79dd-40e9-bbef-4a8d5baffdb3"
+          }
+        ],
+        "initialSyntheticExpected": {
+          "totalStudents": 3,
+          "submittedStudentQuizPairs": 4,
+          "averageScore": 87.5,
+          "passRate": 75,
+          "completionRate": 33.33,
+          "totalWatchTime": 40
+        }
+      }
+    ]
+  },
+  "runtimeBusinessGrants": "SELECT/INSERT/UPDATE/DELETE on 13 business tables; Sprint 6 grants from reviewed template; audit INSERT only; snapshot operator separate",
+  "syntheticClockAdjustment": true,
+  "officialExpectedDataset": false,
+  "realBrowserTelemetry": false,
+  "raceDeletionUsedRestrictedRuntime": true,
+  "operatorIdWriteProven": true,
+  "sharedNeonChanged": false,
+  "credentialsIncluded": false,
+  "cleanup": "Isolated schema and temporary roles dropped after probe"
+}
