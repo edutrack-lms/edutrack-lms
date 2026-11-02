@@ -1,0 +1,83 @@
+
+> edutrack-lms-fe@0.0.0 lint
+> oxlint
+
+src/pages/instructor/CourseEditor.tsx:47:5: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+src/pages/instructor/InstructorDashboard.tsx:44:5: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+src/pages/instructor/InstructorDashboard.tsx:101:5: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+src/components/quiz/QuizPlayer.tsx:92:5: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+src/pages/student/StudentDashboard.tsx:81:5: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+src/pages/courses/CourseDetail.tsx:92:5: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+src/components/quiz/QuizEditor.tsx:84:7: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+src/pages/courses/CourseCatalog.tsx:32:5: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+src/components/ui/button.tsx:57:18: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/components/ui/form.tsx:168:3: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+
+
+> edutrack-lms-fe@0.0.0 prebuild
+> npm test
+
+
+> edutrack-lms-fe@0.0.0 test
+> node --test src/tests/*.test.js
+
+TAP version 13
+# Subtest: src/tests/course-enroll-race.test.js
+ok 1 - src/tests/course-enroll-race.test.js
+  ---
+  duration_ms: 3946.349155
+  type: 'test'
+  ...
+# Subtest: src/tests/instructor-analytics.test.js
+ok 2 - src/tests/instructor-analytics.test.js
+  ---
+  duration_ms: 4614.381493
+  type: 'test'
+  ...
+# Subtest: src/tests/quiz-engine-ui.test.js
+ok 3 - src/tests/quiz-engine-ui.test.js
+  ---
+  duration_ms: 3205.538085
+  type: 'test'
+  ...
+# Subtest: src/tests/video-player-retry.test.js
+ok 4 - src/tests/video-player-retry.test.js
+  ---
+  duration_ms: 98.237037
+  type: 'test'
+  ...
+# Subtest: src/tests/watch-session.test.js
+ok 5 - src/tests/watch-session.test.js
+  ---
+  duration_ms: 1420.560432
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13297.29427
+
+> edutrack-lms-fe@0.0.0 build
+> tsc -b && vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 2061 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.46 kB │ gzip:   0.30 kB
+dist/assets/index-gxA-WIRm.css          35.00 kB │ gzip:   7.37 kB
+dist/assets/ProgressChart-Df9SmT0P.js  150.48 kB │ gzip:  52.57 kB
+dist/assets/index-DFGzEJnI.js          577.42 kB │ gzip: 172.89 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.36s

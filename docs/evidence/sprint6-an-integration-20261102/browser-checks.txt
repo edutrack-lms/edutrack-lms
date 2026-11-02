@@ -1,0 +1,18 @@
+Product head: 01a3c63f35b0c4ca36d8214911a712592a663925
+
+
+Running 9 tests using 1 worker
+
+(node:4649) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 sprint6/integrated/integration.spec.js:110:1 › six KPI values match three original technical datasets, including null and known zero (1.7s)
+  ✓  2 sprint6/integrated/integration.spec.js:123:1 › course selection, actual page 2, name filter, empty page API and seeded watch zero keep global headline (1.2s)
+  ✓  3 sprint6/integrated/integration.spec.js:138:1 › known zero quiz score/pass/completion/watch counters retain all units through the real API (1.0s)
+  ✓  4 sprint6/integrated/integration.spec.js:146:1 › real-response loading skeleton, transport failure/retry, and empty instructor catalog stay distinct (2.4s)
+  ✓  5 sprint6/integrated/integration.spec.js:162:1 › actual video playing and pause write request/DB counters and live Dashboard watch KPI (6.1s)
+  ✓  6 sprint6/integrated/integration.spec.js:176:1 › actual seek and playback rate 2x/0.5x use elapsed playing time, not media-position delta (6.2s)
+  ✓  7 sprint6/integrated/integration.spec.js:194:1 › real stream starvation produces native waiting; buffering duration does not increase the counter (10.3s)
+  ✓  8 sprint6/integrated/integration.spec.js:214:1 › a lost response after DB commit retries the same session/counter without double counting (3.6s)
+  ✓  9 sprint6/integrated/integration.spec.js:229:1 › changing lessons flushes the old session and sends new traffic only to the new lesson (14.8s)
+
+  9 passed (50.4s)
