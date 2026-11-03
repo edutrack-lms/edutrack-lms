@@ -29,8 +29,7 @@
 | **Quy tắc làm tròn** | - Tỷ lệ phần trăm (`Completion Rate`, `Pass Rate`): Làm tròn **2 chữ số thập phân** khi hiển thị (VD: `66.67%`).<br>- Điểm trung bình (`Average Score`): Tính trên điểm cao nhất đã lưu (`bestScore` dạng số làm tròn 2 chữ số thập phân).<br>- Điều kiện đạt bài Quiz: So sánh trên **điểm thô chưa làm tròn** ($\text{earnedPoints} \times 100 \ge \text{totalPoints} \times 60$). |
 | **Bản chất Snapshot** | Chụp toàn bộ trạng thái tích lũy hiện tại (**Current-State**) tại thời điểm chạy lệnh. Nhãn `[period_start, period_end)` là định danh chu kỳ, **không lọc riêng các hoạt động phát sinh trong kỳ**. Snapshot là bất biến (Frozen) ngay sau lần ghi thành công đầu tiên. |
 | **Tách biệt Score** | - **Cá nhân sinh viên (`My Courses`):** Hiển thị điểm của bài nộp gần nhất (`latestScore`).<br>- **Phân tích lớp học (`Course Analytics`):** Chỉ số lớp sử dụng điểm cao nhất (`bestScore`) của từng cặp sinh viên/quiz đã nộp bài. |
-| **Xử lý Cold-Start** | Khi chưa có dữ liệu phát sinh (chưa có học viên, chưa có bài nộp, chưa có phiên xem), hệ thống trả về **`null`** (trên UI hiển thị nhãn *"Chưa có dữ liệu"*), tuyệt đối không gán ép về `0` gây sai lệch bản chất thống kê. |
-
+| **Xử lý Cold-Start** | Với khóa học chưa có sinh viên ghi danh (0 enrollment): hai chỉ số đếm số lượng trả về `0` (`totalStudents = 0`, `submittedStudentQuizPairs = 0`); bốn chỉ số phân tích còn lại trả về **`null`** (`completionRate`, `totalWatchTime`, `averageScore`, `passRate`). Trên giao diện hiển thị nhãn *"Chưa có dữ liệu"* cho các trường null. Trường hợp đã có sinh viên nhưng chưa có bài học bắt buộc thì `completionRate = 0.00%`. |
 ---
 
 ## 3. ĐẶC TẢ CHI TIẾT TỪNG CHỈ SỐ (METRICS SPECIFICATION)
@@ -40,12 +39,12 @@
 - **Công thức:**
   $$\text{Completion Rate} = \frac{N_{\text{completed\_students}}}{N_{\text{total\_eligible\_enrollments}}} \times 100\%$$
 - **Thành phần công thức:**
-  - **Tử số ($N_{\text{completed\_students}}$):** Số lượng sinh viên có trạng thái `enrollments.status = 'completed'` (hoặc đã hoàn thành 100% các bài học có `lessons.required = true`).
-  - **Mẫu số ($N_{\text{total\_eligible\_enrollments}}$):** Tổng số bản ghi ghi danh hợp lệ có `enrollments.status IN ('active', 'completed')`. (Loại trừ hoàn toàn trạng thái `dropped`).
-- **Nguồn dữ liệu:** Bảng `enrollments`, `courses`, `lessons`, `lesson_progress`.
+  - **Tử số ($N_{\text{completed\_students}}$):** Số lượng sinh viên hợp lệ (eligible) đã hoàn thành toàn bộ các bài học bắt buộc hiện tại của khóa học (có `lesson_progress.completed = true` trên 100% bài có `lessons.required = true`). Lưu ý: Trạng thái `enrollments.status = 'completed'` trong lịch sử không đủ điều kiện nếu khóa học phát sinh thêm bài bắt buộc mới mà sinh viên chưa hoàn thành.
+  - **Mẫu số ($N_{\text{total\_eligible\_enrollments}}$):** Tổng số sinh viên ghi danh hợp lệ có `enrollments.status IN ('active', 'completed')`. (Loại trừ hoàn toàn trạng thái `dropped`).
+- **Nguồn dữ liệu:** Bảng `enrollments`, `lessons`, `lesson_progress`.
 - **Xử lý ngoại lệ:**
   - Nếu khóa học chưa có sinh viên ghi danh hợp lệ nào ($N_{\text{mẫu}} = 0$) $\implies$ Trả về **`null`**.
-  - Nếu khóa học có sinh viên ghi danh nhưng khóa học **chưa có bài học bắt buộc nào** (`required = true`) $\implies$ Trả về **`0.00%`** (chưa ai thỏa mãn điều kiện hoàn thành).
+  - Nếu khóa học có sinh viên ghi danh hợp lệ ($N_{\text{mẫu}} > 0$) nhưng khóa học **chưa có bài học bắt buộc nào** (`required = true`) $\implies$ Trả về **`0.00%`** (chưa có ai thỏa mãn điều kiện hoàn thành mọi bài bắt buộc).
 
 ---
 
@@ -93,24 +92,36 @@
 ### 3.5. Điểm rơi bài giảng video (Drop-off Point sơ khởi)
 - **Ý nghĩa:** Mốc thời gian trong video có tỷ lệ học viên dừng xem cao nhất.
 - **Công thức:** Xác định mốc vị trí $T_{\text{drop}}$ có tần suất kết thúc phiên cao nhất dựa trên phân bố `max_position` trong bảng `watch_sessions` của từng video bài giảng.
-- **Ranh giới:** Sprint 6 chỉ định nghĩa công thức thu thập; biểu đồ trực quan hóa đường cong rơi rớt chi tiết sẽ triển khai tại Sprint 7.
+- **Ranh giới kỹ thuật:** Sprint 6 chỉ dừng ở mức nghiên cứu đề xuất cho Sprint 7. Lưu ý: trường `max_position` trong `watch_sessions` chỉ ghi nhận mốc vị trí cao nhất đầu phát đạt tới (có thể tăng do người dùng tua/seek), không đại diện cho điểm kết thúc thực tế của phiên xem. Không coi đây là contract Sprint 6 đã chốt và Backend không triển khai thêm trong #139.
 
 ---
 
 ### 3.6. Ma trận Ánh xạ sang Bảng `analytics_snapshots`
 
-Khi thực thi tiến trình chụp ảnh số liệu thủ công định kỳ theo chu kỳ ngày Việt Nam (`[period_start, period_end)`), hệ thống lưu các bản ghi bất biến vào cơ sở dữ liệu:
+Khi thực thi tiến trình chụp ảnh số liệu thủ công định kỳ theo chu kỳ ngày Việt Nam (`[period_start, period_end)`), hệ thống lưu nguyên batch **6 metrics chuẩn** (đúng tên case-sensitive theo runner Snapshot) vào cơ sở dữ liệu. Cột `metric_value` sử dụng kiểu dữ liệu dùng chung **`NUMERIC(20,2)`** (từ migration 006):
 
-| `metric_type` | Kiểu giá trị (`metric_value`) | Giá trị khi Cold-start | Ý nghĩa bản ghi |
+| `metric_type` (Tên chuẩn) | Kiểu giá trị DB | Giá trị khi Cold-start (0 enrollment) | Ý nghĩa bản ghi |
 |:---|:---:|:---:|:---|
-| `COMPLETION_RATE` | `DECIMAL(5,2)` | `NULL` | Tỷ lệ hoàn thành khóa học tính đến thời điểm chụp (%) |
-| `AVERAGE_QUIZ_SCORE` | `DECIMAL(5,2)` | `NULL` | Điểm trung bình tốt nhất của các cặp đã nộp bài (thang 100) |
-| `QUIZ_PASS_RATE` | `DECIMAL(5,2)` | `NULL` | Tỷ lệ cặp bài thi đạt chuẩn $\ge 60\%$ thực tế (%) |
-| `TOTAL_WATCH_TIME` | `DECIMAL(10,2)` | `NULL` | Tổng số giây xem video thực tế tích lũy của khóa học |
+| `totalStudents` | `NUMERIC(20,2)` | `0.00` | Tổng số học viên ghi danh hợp lệ (active + completed) |
+| `submittedStudentQuizPairs` | `NUMERIC(20,2)` | `0.00` | Tổng số cặp (học viên, quiz) đã nộp bài |
+| `completionRate` | `NUMERIC(20,2)` | `NULL` | Tỷ lệ học viên hoàn thành mọi bài bắt buộc (%) |
+| `averageScore` | `NUMERIC(20,2)` | `NULL` | Điểm trung bình tốt nhất của các cặp đã nộp (thang 100) |
+| `passRate` | `NUMERIC(20,2)` | `NULL` | Tỷ lệ cặp bài thi đạt chuẩn thực tế $\ge 60\%$ (%) |
+| `totalWatchTime` | `NUMERIC(20,2)` | `NULL` | Tổng số giây xem video thực tế tích lũy (giây) |
 
+*Ghi chú:* 
+- Khóa chính logic (Unique): `UNIQUE(course_id, metric_type, period_start, period_end)`. Nếu gửi thiếu metric hoặc dùng tên khác contract, runner sẽ báo lỗi `SNAPSHOT_CONFLICT`.
+- `period_start` và `period_end` lưu trực tiếp mốc ngày địa phương (`TIMESTAMP without time zone`). Ví dụ ngày 31/10/2026: `period_start = '2026-10-31 00:00:00'` và `period_end = '2026-11-01 00:00:00'`.
+- 
 ---
 
 ## 4. BA BỘ DỮ LIỆU MẪU ĐỐI CHỨNG TÍNH TAY CHUẨN (GROUND TRUTH DATASETS)
+
+> **Quy ước kỹ thuật để QA (Tài) tái lập dữ liệu kiểm thử:**
+> - Các định danh `crs_*`, `std_*` trong các ví dụ dưới đây là alias đại diện, khi chạy test tự động/seed cần được map tương ứng sang chuỗi UUID hợp lệ.
+> - Danh sách mảng `items` trong response API được Backend sắp xếp mặc định theo **`name ASC, id ASC`**. Khi viết test assertion, QA có thể đối chiếu theo thứ tự này hoặc map theo key `studentId`.
+> - **Tách biệt luồng dữ liệu:** Dữ liệu tiến độ bài học (`lesson_progress`) và thời gian xem video (`watch_sessions`) được ghi nhận qua hai luồng độc lập; pipeline tracking Watch Time không tự động cập nhật `lesson_progress`.
+> - Dữ liệu seed trong các bộ test này phục vụ kiểm chứng công thức tính toán số học, không thay thế bằng chứng playback video thực tế.
 
 Ba bộ dữ liệu dưới đây là thước đo chuẩn mực (Ground Truth) để đối chứng độc lập giữa Backend API, cơ sở dữ liệu, Snapshot và giao diện Frontend.
 
@@ -147,11 +158,16 @@ Ba bộ dữ liệu dưới đây là thước đo chuẩn mực (Ground Truth) 
 
 #### D. Bản ghi kỳ vọng trong `analytics_snapshots`:
 ```sql
--- Chu kỳ: 2026-10-31 00:00:00+07 đến 2026-11-01 00:00:00+07
-('crs_cold_01', 'COMPLETION_RATE', NULL, '2026-10-30 17:00:00Z', '2026-10-31 17:00:00Z')
-('crs_cold_01', 'AVERAGE_QUIZ_SCORE', NULL, '2026-10-30 17:00:00Z', '2026-10-31 17:00:00Z')
-('crs_cold_01', 'QUIZ_PASS_RATE', NULL, '2026-10-30 17:00:00Z', '2026-10-31 17:00:00Z')
-('crs_cold_01', 'TOTAL_WATCH_TIME', NULL, '2026-10-30 17:00:00Z', '2026-10-31 17:00:00Z')
+-- Chu kỳ ngày 31/10/2026 (Asia/Ho_Chi_Minh):
+-- Cột period_start/end lưu TIMESTAMP local: '2026-10-31 00:00:00' và '2026-11-01 00:00:00'
+-- created_at là TIMESTAMPTZ ghi nhận thời điểm chụp thực tế.
+INSERT INTO analytics_snapshots (course_id, metric_type, metric_value, period_start, period_end) VALUES
+('crs_cold_01', 'totalStudents', 0.00, '2026-10-31 00:00:00', '2026-11-01 00:00:00'),
+('crs_cold_01', 'submittedStudentQuizPairs', 0.00, '2026-10-31 00:00:00', '2026-11-01 00:00:00'),
+('crs_cold_01', 'completionRate', NULL, '2026-10-31 00:00:00', '2026-11-01 00:00:00'),
+('crs_cold_01', 'averageScore', NULL, '2026-10-31 00:00:00', '2026-11-01 00:00:00'),
+('crs_cold_01', 'passRate', NULL, '2026-10-31 00:00:00', '2026-11-01 00:00:00'),
+('crs_cold_01', 'totalWatchTime', NULL, '2026-10-31 00:00:00', '2026-11-01 00:00:00');
 ```
 
 ---
@@ -391,9 +407,15 @@ Ba bộ dữ liệu dưới đây là thước đo chuẩn mực (Ground Truth) 
    - Triển khai câu truy vấn tổng hợp trên `GET /api/v1/courses/{courseId}/analytics` trả về đủ 2 trường mới: `completionRate` và `totalWatchTime`.
    - Script chụp `AnalyticsSnapshot` ghi nhận dữ liệu theo chu kỳ ngày Việt Nam (`Asia/Ho_Chi_Minh`), đảm bảo lưu đúng 4 bản ghi với kiểu dữ liệu và trường hợp `NULL` nêu tại Mục 3.6.
 2. **Dành cho Frontend (An — M1):**
-   - Hiển thị 4 thẻ KPI Cards chính: Tổng học viên, Tỷ lệ hoàn thành, Điểm trung bình, Thời gian xem. Nếu giá trị `null` $\implies$ hiển thị nhãn *"Chưa có dữ liệu"*.
-   - Khung biểu đồ phân bố điểm số và tiến độ theo module: Dựng khung trực quan sẵn sàng nhận chuỗi dữ liệu (Data series) sau khi cấu hình bins.
-   - Xử lý 3 trạng thái giao diện riêng biệt: Đang tải (Loading Skeleton), Rỗng (Empty State) và Lỗi kết nối (Error Banner).
+   - Kết nối hiển thị đầy đủ **6 thẻ KPI tổng quan** đã triển khai tại PR #143:
+     1. Tổng số học viên (`totalStudents`)
+     2. Số học viên hoàn thành & Tỷ lệ hoàn thành (`completionRate`)
+     3. Tổng thời gian xem video (`totalWatchTime`)
+     4. Số cặp bài quiz đã nộp (`submittedStudentQuizPairs`)
+     5. Điểm kiểm tra trung bình (`averageScore`)
+     6. Tỷ lệ đạt kiểm tra (`passRate`)
+   - Với các trường mang giá trị `null`, hiển thị nhãn trực quan *"Chưa có dữ liệu"*.
+   - Khung 2 biểu đồ (phân bố điểm và tiến độ module): Giữ nguyên khung skeleton/canvas chờ chốt cấu trúc bins dữ liệu ở sprint sau.
 3. **Dành cho Database (Tú — M3):**
    - Kiểm tra migration nâng cấp cho `analytics_snapshots`: cho phép `metric_value` nhận `NULL`, bổ sung `created_at` và ràng buộc `UNIQUE (course_id, metric_type, period_start, period_end)`.
 4. **Dành cho QA (Tài — M4):**
