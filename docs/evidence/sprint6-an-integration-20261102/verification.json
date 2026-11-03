@@ -1,0 +1,61 @@
+{
+  "recorded_date": "2026-11-02",
+  "timezone": "Asia/Bangkok",
+  "product_head": "01a3c63f35b0c4ca36d8214911a712592a663925",
+  "main_included": "ce7c895ce19372972ec788378278a04435bf41bb",
+  "dashboard_pr143_head": "db4ebbc3fc48320afbc9f2eb73f4fc722d7a9e6c",
+  "ci_reference": {
+    "run": 41231486090,
+    "merge_ref_reported": "d24f2725b9653cd7335db274886cef8050acfb5e",
+    "source": "Quan handoff and successful jobs; local execution below is head 01a3c63"
+  },
+  "product_tree_hashes": {
+    "frontend": "5f1e7d18e268a7c65ad8114ef0737da91f1c692d",
+    "backend": "92ace8a74cfb345102010c439f7c2f902f93e321",
+    "migrations": "671e473c3b2ee7f15845897581a8d0eddb0bae42"
+  },
+  "tracked_product_diff_clean": true,
+  "harness_sha256": {
+    "tests/sprint6/integrated/integration.spec.js": "7a4fc0429cddd67f4fc0075b12a4b36b7c2c3deebd587f1d7b454f10bb244480",
+    "tests/sprint6/integrated/playwright.config.js": "cd6a6b34a5a44a7a33918bac9bcea2f0e76b81990f01a000baeeaf4a05a65a87",
+    "tests/sprint6/integrated/prepare-local.cjs": "5932a38b3acc7f016994b261694b6c76c1bd42e32e103523618b00782a56712e",
+    "tests/sprint6/integrated/server.cjs": "efdc75ba1b7ba0035c545f04396fd9f44f54bffb00faa96ef431fe4c0f84218c"
+  },
+  "environment": {
+    "node": "v22.23.4",
+    "chromium": "154.0.8037.57",
+    "postgres": "14.24, local Docker SCRAM, restricted runtime LOGIN"
+  },
+  "media": {
+    "kind": "Generated H264/MP4 faststart, actual native playback through local HTTP Range",
+    "duration_seconds": 120,
+    "size": 10580472,
+    "sha256": "64099647d0b21e535cbead2045044c99344fb2896a8bca12c38db3ec863f6198"
+  },
+  "results": {
+    "browser_api_db_passed": 9,
+    "failed": 0,
+    "frontend_passed": 54,
+    "frontend_failed": 0,
+    "lint_errors": 0,
+    "lint_warnings": 10,
+    "build_exit": 0,
+    "watch_starts": 6,
+    "watch_samples": 20,
+    "response_loss_after_commit": 1,
+    "native_event_trust_asserted": true,
+    "temporary_session_removed": true
+  },
+  "pending": [
+    "Official #42 expected handoff",
+    "Independent Tai QA and complete API/DB/Snapshot/UI matrix",
+    "Peer approval/merge of #139",
+    "Production CDN/storage and rollout to shared Neon"
+  ],
+  "disclosure": "AI assisted local execution; no commit, push, GitHub comments, review or merge performed.",
+  "handoff_smoke": {
+    "cases_passed": 2,
+    "failed": 0,
+    "kind": "Subset replay from main-based harness against external pinned product worktree; separate from full run"
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "backendHead": "01a3c63f35b0c4ca36d8214911a712592a663925",
+  "mainIncluded": "ce7c895ce19372972ec788378278a04435bf41bb",
+  "node": "v22.23.4",
+  "chromium": "154.0.8037.57",
+  "kind": "Real API and restricted-runtime PostgreSQL; technical seeds separated from native video telemetry; not official #42 expected",
+  "results": [
+    {
+      "name": "technical-cold-start",
+      "expected": {
+        "totalStudents": 0,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": null,
+        "totalWatchTime": null
+      },
+      "actual": {
+        "totalStudents": 0,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": null,
+        "totalWatchTime": null
+      },
+      "pass": true
+    },
+    {
+      "name": "technical-in-progress",
+      "expected": {
+        "totalStudents": 2,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": 0,
+        "totalWatchTime": null
+      },
+      "actual": {
+        "totalStudents": 2,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": 0,
+        "totalWatchTime": null
+      },
+      "pass": true
+    },
+    {
+      "name": "technical-benchmark",
+      "expected": {
+        "totalStudents": 3,
+        "submittedStudentQuizPairs": 4,
+        "averageScore": 87.5,
+        "passRate": 75,
+        "completionRate": 33.33,
+        "totalWatchTime": 40
+      },
+      "actual": {
+        "totalStudents": 3,
+        "submittedStudentQuizPairs": 4,
+        "averageScore": 87.5,
+        "passRate": 75,
+        "completionRate": 33.33,
+        "totalWatchTime": 40
+      },
+      "pass": true
+    },
+    {
+      "name": "real-pagination-and-filter",
+      "expected": {
+        "totalStudents": 23,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": 4.35,
+        "totalWatchTime": 0
+      },
+      "page2Items": 3,
+      "emptyApiPage": 99,
+      "pass": true
+    },
+    {
+      "name": "known-zero-api-ui",
+      "expected": {
+        "totalStudents": 1,
+        "submittedStudentQuizPairs": 1,
+        "averageScore": 0,
+        "passRate": 0,
+        "completionRate": 0,
+        "totalWatchTime": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "loading-error-retry-empty-catalog",
+      "faultInjection": "Delay before real API response; one deliberately injected gateway 503",
+      "pass": true
+    },
+    {
+      "name": "native-playing-pause-and-live-kpi",
+      "before": [
+        {
+          "id": "20a424cc-ea6c-42dc-840c-11c9f52c5f45",
+          "lesson_id": "4823d36c-65ce-4582-b505-4909a6bda0ee",
+          "seconds": 2.35,
+          "max_position": 2,
+          "ended_at": null
+        }
+      ],
+      "after": [
+        {
+          "id": "20a424cc-ea6c-42dc-840c-11c9f52c5f45",
+          "lesson_id": "4823d36c-65ce-4582-b505-4909a6bda0ee",
+          "seconds": 2.35,
+          "max_position": 2,
+          "ended_at": null
+        }
+      ],
+      "events": [
+        {
+          "type": "playing",
+          "trusted": true,
+          "at": 684.7999999998137,
+          "position": 0.007369,
+          "rate": 1
+        },
+        {
+          "type": "pause",
+          "trusted": true,
+          "at": 3061.2000000001863,
+          "position": 2.379855,
+          "rate": 1
+        }
+      ],
+      "apiWatchTime": 2.35,
+      "pass": true
+    },
+    {
+      "name": "native-seek-and-rate",
+      "wallAt2x": 2.254,
+      "first": 2.44,
+      "afterSeek": 2.44,
+      "after": [
+        {
+          "id": "b48ef8a7-0494-4d1d-a5a9-0b70b6609686",
+          "lesson_id": "2c903eeb-94ae-41cd-91ae-caf53a87cf31",
+          "seconds": 4.66,
+          "max_position": 76,
+          "ended_at": null
+        }
+      ],
+      "events": [
+        {
+          "type": "playing",
+          "trusted": true,
+          "at": 546.2999999998137,
+          "position": 0.001378,
+          "rate": 1
+        },
+        {
+          "type": "ratechange",
+          "trusted": true,
+          "at": 787.7000000001863,
+          "position": 0.242947,
+          "rate": 2
+        },
+        {
+          "type": "pause",
+          "trusted": true,
+          "at": 3015.5,
+          "position": 4.667843,
+          "rate": 2
+        },
+        {
+          "type": "seeking",
+          "trusted": true,
+          "at": 3059.9000000003725,
+          "position": 75,
+          "rate": 2
+        },
+        {
+          "type": "seeked",
+          "trusted": true,
+          "at": 3084.7999999998137,
+          "position": 75,
+          "rate": 2
+        },
+        {
+          "type": "ratechange",
+          "trusted": true,
+          "at": 3505.7999999998137,
+          "position": 75,
+          "rate": 0.5
+        },
+        {
+          "type": "playing",
+          "trusted": true,
+          "at": 3511.4000000003725,
+          "position": 75.002759,
+          "rate": 0.5
+        },
+        {
+          "type": "pause",
+          "trusted": true,
+          "at": 5729.299999999814,
+          "position": 76.110033,
+          "rate": 0.5
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "native-buffering",
+      "before": [
+        {
+          "id": "9dcf9d76-5d7f-4df6-b82e-3957b21eb16e",
+          "lesson_id": "18c460dd-9bba-4ad1-82ba-cc5f75731a6d",
+          "seconds": 4.88,
+          "max_position": 4,
+          "ended_at": null
+        }
+      ],
+      "duringWaiting": [
+        {
+          "id": "9dcf9d76-5d7f-4df6-b82e-3957b21eb16e",
+          "lesson_id": "18c460dd-9bba-4ad1-82ba-cc5f75731a6d",
+          "seconds": 4.88,
+          "max_position": 4,
+          "ended_at": null
+        }
+      ],
+      "resumed": [
+        {
+          "id": "9dcf9d76-5d7f-4df6-b82e-3957b21eb16e",
+          "lesson_id": "18c460dd-9bba-4ad1-82ba-cc5f75731a6d",
+          "seconds": 6.47,
+          "max_position": 6,
+          "ended_at": null
+        }
+      ],
+      "timing": {
+        "waitingSeconds": 2.976,
+        "resumedPlayingSeconds": 1.5898999999994412,
+        "storedDeltaSeconds": 1.5899999999999999,
+        "toleranceSeconds": 0.35
+      },
+      "events": [
+        {
+          "type": "playing",
+          "trusted": true,
+          "at": 595.4000000003725,
+          "position": 0.002549,
+          "rate": 1
+        },
+        {
+          "type": "waiting",
+          "trusted": true,
+          "at": 5506.800000000745,
+          "position": 4.910348,
+          "rate": 1
+        },
+        {
+          "type": "playing",
+          "trusted": true,
+          "at": 8482.800000000745,
+          "position": 4.912692,
+          "rate": 1
+        },
+        {
+          "type": "pause",
+          "trusted": true,
+          "at": 10072.700000000186,
+          "position": 6.498118,
+          "rate": 1
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "post-commit-response-loss-retry",
+      "before": [
+        {
+          "id": "55da5d53-a47d-4bf6-bfc8-b22e3a3b7eac",
+          "lesson_id": "228072e3-9691-43f3-8c9c-0b128802666f",
+          "seconds": 2.04,
+          "max_position": 2,
+          "ended_at": null
+        }
+      ],
+      "after": [
+        {
+          "id": "55da5d53-a47d-4bf6-bfc8-b22e3a3b7eac",
+          "lesson_id": "228072e3-9691-43f3-8c9c-0b128802666f",
+          "seconds": 2.04,
+          "max_position": 2,
+          "ended_at": null
+        }
+      ],
+      "observations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/lessons/228072e3-9691-43f3-8c9c-0b128802666f/watch-sessions",
+          "sample": {
+            "sessionId": "55da5d53-a47d-4bf6-bfc8-b22e3a3b7eac"
+          },
+          "at": "2026-11-02T17:24:42.110Z",
+          "status": 200,
+          "saved": {
+            "sessionId": "55da5d53-a47d-4bf6-bfc8-b22e3a3b7eac",
+            "sessionWatchSeconds": 0,
+            "maxPosition": 0
+          }
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/lessons/228072e3-9691-43f3-8c9c-0b128802666f/watch-sessions/55da5d53-a47d-4bf6-bfc8-b22e3a3b7eac",
+          "sample": {
+            "sessionWatchSeconds": 0,
+            "currentTime": 0.000759,
+            "ended": false
+          },
+          "at": "2026-11-02T17:24:42.125Z",
+          "status": 200,
+          "saved": {
+            "sessionId": "55da5d53-a47d-4bf6-bfc8-b22e3a3b7eac",
+            "sessionWatchSeconds": 0,
+            "maxPosition": 0
+          }
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/lessons/228072e3-9691-43f3-8c9c-0b128802666f/watch-sessions/55da5d53-a47d-4bf6-bfc8-b22e3a3b7eac",
+          "sample": {
+            "sessionWatchSeconds": 2.04,
+            "currentTime": 2.062607,
+            "ended": false
+          },
+          "at": "2026-11-02T17:24:44.177Z",
+          "status": 200,
+          "saved": {
+            "sessionId": "55da5d53-a47d-4bf6-bfc8-b22e3a3b7eac",
+            "sessionWatchSeconds": 2.04,
+            "maxPosition": 2
+          },
+          "deliberatelyLostResponse": true
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/lessons/228072e3-9691-43f3-8c9c-0b128802666f/watch-sessions/55da5d53-a47d-4bf6-bfc8-b22e3a3b7eac",
+          "sample": {
+            "sessionWatchSeconds": 2.04,
+            "currentTime": 2.062607,
+            "ended": false
+          },
+          "at": "2026-11-02T17:24:44.819Z",
+          "status": 200,
+          "saved": {
+            "sessionId": "55da5d53-a47d-4bf6-bfc8-b22e3a3b7eac",
+            "sessionWatchSeconds": 2.04,
+            "maxPosition": 2
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "playing",
+          "trusted": true,
+          "at": 529.2999999998137,
+          "position": 0.002001,
+          "rate": 1
+        },
+        {
+          "type": "pause",
+          "trusted": true,
+          "at": 2594,
+          "position": 2.062607,
+          "rate": 1
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "native-lesson-change",
+      "before": [
+        {
+          "id": "f3a6cb20-c06e-4a01-9dc0-2bf16b5e0469",
+          "lesson_id": "ed95318f-62ce-4b16-bbdc-996a40ac507d",
+          "seconds": 1.74,
+          "max_position": 1,
+          "ended_at": "2026-11-02T17:24:47.630Z"
+        },
+        {
+          "id": "f30d85c7-1059-49bc-8582-8953f6d5127f",
+          "lesson_id": "e581b801-81a1-4002-92cf-5f457e6bc45c",
+          "seconds": 0,
+          "max_position": 0,
+          "ended_at": null
+        }
+      ],
+      "after": [
+        {
+          "id": "f3a6cb20-c06e-4a01-9dc0-2bf16b5e0469",
+          "lesson_id": "ed95318f-62ce-4b16-bbdc-996a40ac507d",
+          "seconds": 1.74,
+          "max_position": 1,
+          "ended_at": "2026-11-02T17:24:47.630Z"
+        },
+        {
+          "id": "f30d85c7-1059-49bc-8582-8953f6d5127f",
+          "lesson_id": "e581b801-81a1-4002-92cf-5f457e6bc45c",
+          "seconds": 1.61,
+          "max_position": 1,
+          "ended_at": null
+        }
+      ],
+      "observations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/lessons/ed95318f-62ce-4b16-bbdc-996a40ac507d/watch-sessions",
+          "sample": {
+            "sessionId": "f3a6cb20-c06e-4a01-9dc0-2bf16b5e0469"
+          },
+          "at": "2026-11-02T17:24:45.850Z",
+          "status": 200,
+          "saved": {
+            "sessionId": "f3a6cb20-c06e-4a01-9dc0-2bf16b5e0469",
+            "sessionWatchSeconds": 0,
+            "maxPosition": 0
+          }
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/lessons/ed95318f-62ce-4b16-bbdc-996a40ac507d/watch-sessions/f3a6cb20-c06e-4a01-9dc0-2bf16b5e0469",
+          "sample": {
+            "sessionWatchSeconds": 0,
+            "currentTime": 0,
+            "ended": false
+          },
+          "at": "2026-11-02T17:24:45.873Z",
+          "status": 200,
+          "saved": {
+            "sessionId": "f3a6cb20-c06e-4a01-9dc0-2bf16b5e0469",
+            "sessionWatchSeconds": 0,
+            "maxPosition": 0
+          }
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/lessons/ed95318f-62ce-4b16-bbdc-996a40ac507d/watch-sessions/f3a6cb20-c06e-4a01-9dc0-2bf16b5e0469",
+          "sample": {
+            "sessionWatchSeconds": 1.74,
+            "currentTime": 1.767025,
+            "ended": true
+          },
+          "at": "2026-11-02T17:24:47.617Z",
+          "status": 200,
+          "saved": {
+            "sessionId": "f3a6cb20-c06e-4a01-9dc0-2bf16b5e0469",
+            "sessionWatchSeconds": 1.74,
+            "maxPosition": 1
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/lessons/e581b801-81a1-4002-92cf-5f457e6bc45c/watch-sessions",
+          "sample": {
+            "sessionId": "f30d85c7-1059-49bc-8582-8953f6d5127f"
+          },
+          "at": "2026-11-02T17:24:47.665Z",
+          "status": 200,
+          "saved": {
+            "sessionId": "f30d85c7-1059-49bc-8582-8953f6d5127f",
+            "sessionWatchSeconds": 0,
+            "maxPosition": 0
+          }
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/lessons/e581b801-81a1-4002-92cf-5f457e6bc45c/watch-sessions/f30d85c7-1059-49bc-8582-8953f6d5127f",
+          "sample": {
+            "sessionWatchSeconds": 0,
+            "currentTime": 0.001116,
+            "ended": false
+          },
+          "at": "2026-11-02T17:24:47.683Z",
+          "status": 200,
+          "saved": {
+            "sessionId": "f30d85c7-1059-49bc-8582-8953f6d5127f",
+            "sessionWatchSeconds": 0,
+            "maxPosition": 0
+          }
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/lessons/e581b801-81a1-4002-92cf-5f457e6bc45c/watch-sessions/f30d85c7-1059-49bc-8582-8953f6d5127f",
+          "sample": {
+            "sessionWatchSeconds": 1.61,
+            "currentTime": 1.628808,
+            "ended": false
+          },
+          "at": "2026-11-02T17:24:49.301Z",
+          "status": 200,
+          "saved": {
+            "sessionId": "f30d85c7-1059-49bc-8582-8953f6d5127f",
+            "sessionWatchSeconds": 1.61,
+            "maxPosition": 1
+          }
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

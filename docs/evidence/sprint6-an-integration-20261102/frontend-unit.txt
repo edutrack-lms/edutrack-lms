@@ -1,0 +1,402 @@
+Product head: 01a3c63f35b0c4ca36d8214911a712592a663925
+
+File: src/tests/course-enroll-race.test.js
+TAP version 13
+# Subtest: pending A -> B: B can enroll; late A 201 cannot replace B or reset B's pending state
+ok 1 - pending A -> B: B can enroll; late A 201 cannot replace B or reset B's pending state
+  ---
+  duration_ms: 538.605967
+  type: 'test'
+  ...
+# Subtest: pending A -> B: after late A 201, B's idle enrollment button remains enabled
+ok 2 - pending A -> B: after late A 201, B's idle enrollment button remains enabled
+  ---
+  duration_ms: 182.810104
+  type: 'test'
+  ...
+# Subtest: staying on A: enrollment 201 refreshes course authorization as before
+ok 3 - staying on A: enrollment 201 refreshes course authorization as before
+  ---
+  duration_ms: 175.05284
+  type: 'test'
+  ...
+# Subtest: pending A -> B: B can enroll; late A 409 cannot replace B or reset B's pending state
+ok 4 - pending A -> B: B can enroll; late A 409 cannot replace B or reset B's pending state
+  ---
+  duration_ms: 121.913803
+  type: 'test'
+  ...
+# Subtest: pending A -> B: after late A 409, B's idle enrollment button remains enabled
+ok 5 - pending A -> B: after late A 409, B's idle enrollment button remains enabled
+  ---
+  duration_ms: 104.735244
+  type: 'test'
+  ...
+# Subtest: staying on A: enrollment 409 refreshes course authorization as before
+ok 6 - staying on A: enrollment 409 refreshes course authorization as before
+  ---
+  duration_ms: 90.863898
+  type: 'test'
+  ...
+# Subtest: changing course aborts the initial read and ignores its late response
+ok 7 - changing course aborts the initial read and ignores its late response
+  ---
+  duration_ms: 93.722246
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1316.79087
+Bạn đã enroll khóa học này rồi!
+Bạn đã enroll khóa học này rồi!
+Bạn đã enroll khóa học này rồi!
+
+File: src/tests/instructor-analytics.test.js
+TAP version 13
+# Subtest: missing metrics use explicit text while zero retains its unit
+ok 1 - missing metrics use explicit text while zero retains its unit
+  ---
+  duration_ms: 1.088696
+  type: 'test'
+  ...
+# Subtest: completion and recorded watch time render absent DTO values with units
+ok 2 - completion and recorded watch time render absent DTO values with units
+  ---
+  duration_ms: 297.125967
+  type: 'test'
+  ...
+# Subtest: completion and recorded watch time render null DTO values with units
+ok 3 - completion and recorded watch time render null DTO values with units
+  ---
+  duration_ms: 139.279918
+  type: 'test'
+  ...
+# Subtest: completion and recorded watch time render zero DTO values with units
+ok 4 - completion and recorded watch time render zero DTO values with units
+  ---
+  duration_ms: 126.995649
+  type: 'test'
+  ...
+# Subtest: completion and recorded watch time render positive DTO values with units
+ok 5 - completion and recorded watch time render positive DTO values with units
+  ---
+  duration_ms: 82.815433
+  type: 'test'
+  ...
+# Subtest: score and module series have separate pending frames without fabricated chart data
+ok 6 - score and module series have separate pending frames without fabricated chart data
+  ---
+  duration_ms: 86.602208
+  type: 'test'
+  ...
+# Subtest: switching courses replaces completion and watch metrics with the new API response
+ok 7 - switching courses replaces completion and watch metrics with the new API response
+  ---
+  duration_ms: 139.675315
+  type: 'test'
+  ...
+# Subtest: progress buckets cover decimal boundaries and keep missing progress separate from zero
+ok 8 - progress buckets cover decimal boundaries and keep missing progress separate from zero
+  ---
+  duration_ms: 1.733115
+  type: 'test'
+  ...
+# Subtest: rendered headline metrics use whole-course API values even with one student on the page
+ok 9 - rendered headline metrics use whole-course API values even with one student on the page
+  ---
+  duration_ms: 69.167139
+  type: 'test'
+  ...
+# Subtest: rendered zero scores and rates are not replaced by a missing-data label
+ok 10 - rendered zero scores and rates are not replaced by a missing-data label
+  ---
+  duration_ms: 67.574311
+  type: 'test'
+  ...
+# Subtest: no enrollments renders zero counts, explicit missing metrics and no chart
+ok 11 - no enrollments renders zero counts, explicit missing metrics and no chart
+  ---
+  duration_ms: 66.299975
+  type: 'test'
+  ...
+# Subtest: filtering names changes only table rows, never metrics or distribution; next page resets filter
+ok 12 - filtering names changes only table rows, never metrics or distribution; next page resets filter
+  ---
+  duration_ms: 94.675025
+  type: 'test'
+  ...
+# Subtest: empty later page keeps whole-course metrics and allows returning to previous page
+ok 13 - empty later page keeps whole-course metrics and allows returning to previous page
+  ---
+  duration_ms: 91.341107
+  type: 'test'
+  ...
+# Subtest: course-list error has retry; retry can resolve to no published courses
+ok 14 - course-list error has retry; retry can resolve to no published courses
+  ---
+  duration_ms: 41.792231
+  type: 'test'
+  ...
+# Subtest: analytics loading, error and retry never render stale metrics
+ok 15 - analytics loading, error and retry never render stale metrics
+  ---
+  duration_ms: 77.155424
+  type: 'test'
+  ...
+# Subtest: late response for course A is aborted and cannot overwrite course B
+ok 16 - late response for course A is aborted and cannot overwrite course B
+  ---
+  duration_ms: 68.4769
+  type: 'test'
+  ...
+# Subtest: published catalog is fully paginated and filtered by instructor; admin sees other instructors
+ok 17 - published catalog is fully paginated and filtered by instructor; admin sees other instructors
+  ---
+  duration_ms: 115.037785
+  type: 'test'
+  ...
+# Subtest: course loading is announced before empty catalog resolves
+ok 18 - course loading is announced before empty catalog resolves
+  ---
+  duration_ms: 46.883767
+  type: 'test'
+  ...
+# Subtest: real chart component preserves raw counts, starts scale at zero and destroys obsolete instances
+ok 19 - real chart component preserves raw counts, starts scale at zero and destroys obsolete instances
+  ---
+  duration_ms: 7.955454
+  type: 'test'
+  ...
+# Subtest: chart failure retains metrics and the accessible source table
+ok 20 - chart failure retains metrics and the accessible source table
+  ---
+  duration_ms: 26.764156
+  type: 'test'
+  ...
+# Subtest: selecting the current course keeps loaded analytics and does not send a redundant request
+ok 21 - selecting the current course keeps loaded analytics and does not send a redundant request
+  ---
+  duration_ms: 62.984028
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1718.972428
+
+File: src/tests/quiz-engine-ui.test.js
+TAP version 13
+# Subtest: Quiz Result: Khi score là 60 nhưng passed là false (ví dụ 59.995% làm tròn) -> UI phải hiển thị CHƯA ĐẠT
+ok 1 - Quiz Result: Khi score là 60 nhưng passed là false (ví dụ 59.995% làm tròn) -> UI phải hiển thị CHƯA ĐẠT
+  ---
+  duration_ms: 1.747078
+  type: 'test'
+  ...
+# Subtest: Quiz Result: Khi score là 60 và passed là true (đạt đúng 60.00%) -> UI hiển thị ĐẠT
+ok 2 - Quiz Result: Khi score là 60 và passed là true (đạt đúng 60.00%) -> UI hiển thị ĐẠT
+  ---
+  duration_ms: 0.415427
+  type: 'test'
+  ...
+# Subtest: Quiz Disclosure: Khi answersRevealed là false -> Ẩn đáp án đúng và điểm chi tiết từng câu
+ok 3 - Quiz Disclosure: Khi answersRevealed là false -> Ẩn đáp án đúng và điểm chi tiết từng câu
+  ---
+  duration_ms: 0.186882
+  type: 'test'
+  ...
+# Subtest: Quiz Disclosure: Khi answersRevealed là true -> Hiển thị đáp án đúng và awardedPoints
+ok 4 - Quiz Disclosure: Khi answersRevealed là true -> Hiển thị đáp án đúng và awardedPoints
+  ---
+  duration_ms: 0.285872
+  type: 'test'
+  ...
+# Subtest: Quiz Submit Payload: Dùng UUID thật của question và options, không dùng index
+ok 5 - Quiz Submit Payload: Dùng UUID thật của question và options, không dùng index
+  ---
+  duration_ms: 0.958297
+  type: 'test'
+  ...
+# Subtest: Course Progress: Kiểm tra tính toán và hiển thị thanh tiến độ hoàn thành
+ok 6 - Course Progress: Kiểm tra tính toán và hiển thị thanh tiến độ hoàn thành
+  ---
+  duration_ms: 0.197177
+  type: 'test'
+  ...
+# Subtest: Instructor Dashboard: Tính đúng phân bố số lượng học viên theo 5 mốc tiến độ (CSS Buckets)
+ok 7 - Instructor Dashboard: Tính đúng phân bố số lượng học viên theo 5 mốc tiến độ (CSS Buckets)
+  ---
+  duration_ms: 0.22505
+  type: 'test'
+  ...
+# Subtest: Quiz Selection: Xử lý chọn đáp án single và multiple choice chuẩn xác
+ok 8 - Quiz Selection: Xử lý chọn đáp án single và multiple choice chuẩn xác
+  ---
+  duration_ms: 0.278701
+  type: 'test'
+  ...
+# Subtest: Quiz Attempt Retention: Giữ nguyên bài làm dở khi tạm dừng và quay lại cùng attempt
+ok 9 - Quiz Attempt Retention: Giữ nguyên bài làm dở khi tạm dừng và quay lại cùng attempt
+  ---
+  duration_ms: 0.367404
+  type: 'test'
+  ...
+# Subtest: Quiz Submit Lock: Khóa tương tác khi isSubmitting = true
+ok 10 - Quiz Submit Lock: Khóa tương tác khi isSubmitting = true
+  ---
+  duration_ms: 0.843083
+  type: 'test'
+  ...
+# Subtest: Instructor Dashboard: Lọc chính xác khóa học của giảng viên, loại bỏ cờ || true
+ok 11 - Instructor Dashboard: Lọc chính xác khóa học của giảng viên, loại bỏ cờ || true
+  ---
+  duration_ms: 0.209116
+  type: 'test'
+  ...
+# Subtest: Student Dashboard: Thống kê số lượng hoàn thành và đang học dựa trên danh sách tổng thể
+ok 12 - Student Dashboard: Thống kê số lượng hoàn thành và đang học dựa trên danh sách tổng thể
+  ---
+  duration_ms: 0.110337
+  type: 'test'
+  ...
+# Subtest: Component Test (CourseEditor): Tải UUID thật và gọi POST /lessons/:id/quiz với lessonId thật thay vì q1
+ok 13 - Component Test (CourseEditor): Tải UUID thật và gọi POST /lessons/:id/quiz với lessonId thật thay vì q1
+  ---
+  duration_ms: 404.732235
+  type: 'test'
+  ...
+# Subtest: Component Test (QuizPlayer): Click chọn đáp án multiple choice toggle chính xác một lần, không double click
+ok 14 - Component Test (QuizPlayer): Click chọn đáp án multiple choice toggle chính xác một lần, không double click
+  ---
+  duration_ms: 133.576867
+  type: 'test'
+  ...
+# Subtest: Component Test (QuizPlayer): Tạm dừng và tiếp tục cùng attempt không làm mất đáp án đã chọn
+ok 15 - Component Test (QuizPlayer): Tạm dừng và tiếp tục cùng attempt không làm mất đáp án đã chọn
+  ---
+  duration_ms: 111.627257
+  type: 'test'
+  ...
+# Subtest: Component Test (QuizPlayer): Submit thành công hiển thị màn hình kết quả ngay cả khi fetch history lỗi
+ok 16 - Component Test (QuizPlayer): Submit thành công hiển thị màn hình kết quả ngay cả khi fetch history lỗi
+  ---
+  duration_ms: 81.429685
+  type: 'test'
+  ...
+# Subtest: Component Test (QuizPlayer): Giảng viên xem trước đề thi không bị sập trang khi /attempts trả 403
+ok 17 - Component Test (QuizPlayer): Giảng viên xem trước đề thi không bị sập trang khi /attempts trả 403
+  ---
+  duration_ms: 58.392305
+  type: 'test'
+  ...
+# Subtest: Component Test (CourseCatalog): Bấm nút "Thử lại" kích hoạt gọi lại API fetch courses
+ok 18 - Component Test (CourseCatalog): Bấm nút "Thử lại" kích hoạt gọi lại API fetch courses
+  ---
+  duration_ms: 49.00791
+  type: 'test'
+  ...
+# Subtest: Component Test (QuizPlayer): Đổi trang lịch sử (page 2) không làm mất active attempt và nút Tiếp tục
+ok 19 - Component Test (QuizPlayer): Đổi trang lịch sử (page 2) không làm mất active attempt và nút Tiếp tục
+  ---
+  duration_ms: 101.759309
+  type: 'test'
+  ...
+# Subtest: Component Test (StudentDashboard): Tải đủ các trang khi tổng số khóa > 100 để tính đúng số khóa hoàn thành
+ok 20 - Component Test (StudentDashboard): Tải đủ các trang khi tổng số khóa > 100 để tính đúng số khóa hoàn thành
+  ---
+  duration_ms: 59.260931
+  type: 'test'
+  ...
+# Subtest: Component Test (InstructorDashboard): Tải đủ các trang catalog để không bỏ sót khóa của giảng viên ở trang 2
+ok 21 - Component Test (InstructorDashboard): Tải đủ các trang catalog để không bỏ sót khóa của giảng viên ở trang 2
+  ---
+  duration_ms: 75.510999
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1092.506612
+Không thể cập nhật lại danh sách lượt nộp bài sau khi submit: Error: Network error on history fetch
+    at Object.get (file:///workspace/edutrack-an-s6-20261102/frontend/src/tests/quiz-engine-ui.test.js:512:48)
+    at handleSubmit (eval at load (file:///workspace/edutrack-an-s6-20261102/frontend/src/tests/helpers/render.js:43:5), <anonymous>:150:53)
+Lỗi tải danh mục khóa học: Error: API down
+    at Object.get (file:///workspace/edutrack-an-s6-20261102/frontend/src/tests/quiz-engine-ui.test.js:599:39)
+    at eval (eval at load (file:///workspace/edutrack-an-s6-20261102/frontend/src/tests/helpers/render.js:43:5), <anonymous>:32:19)
+    at Object.react_stack_bottom_frame (/workspace/edutrack-an-s6-20261102/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:25989:20)
+    at runWithFiberInDEV (/workspace/edutrack-an-s6-20261102/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:871:30)
+    at commitHookEffectListMount (/workspace/edutrack-an-s6-20261102/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:13249:29)
+    at commitHookPassiveMountEffects (/workspace/edutrack-an-s6-20261102/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:13336:11)
+    at commitPassiveMountOnFiber (/workspace/edutrack-an-s6-20261102/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:15484:13)
+    at recursivelyTraversePassiveMountEffects (/workspace/edutrack-an-s6-20261102/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:15439:11)
+    at commitPassiveMountOnFiber (/workspace/edutrack-an-s6-20261102/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:15519:11)
+    at flushPassiveEffects (/workspace/edutrack-an-s6-20261102/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:18432:9)
+
+File: src/tests/video-player-retry.test.js
+TAP version 13
+# Subtest: VideoPlayer Retry: POST 100 đang chờ, pending nhận 120, POST 100 lỗi mạng -> retry phải gửi 120 thay vì 100
+ok 1 - VideoPlayer Retry: POST 100 đang chờ, pending nhận 120, POST 100 lỗi mạng -> retry phải gửi 120 thay vì 100
+  ---
+  duration_ms: 1.660727
+  type: 'test'
+  ...
+# Subtest: VideoPlayer Unmount: Không kích hoạt timer retry ngầm sau khi đã rời player
+ok 2 - VideoPlayer Unmount: Không kích hoạt timer retry ngầm sau khi đã rời player
+  ---
+  duration_ms: 0.292312
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10.266373
+
+File: src/tests/watch-session.test.js
+TAP version 13
+# Subtest: real Watch tracker excludes pause, buffering and seeking; counts wall time at any playback rate
+ok 1 - real Watch tracker excludes pause, buffering and seeking; counts wall time at any playback rate
+  ---
+  duration_ms: 4.557301
+  type: 'test'
+  ...
+# Subtest: Watch tracker retries cumulative counter after network loss and stops on denied access
+ok 2 - Watch tracker retries cumulative counter after network loss and stops on denied access
+  ---
+  duration_ms: 2.517281
+  type: 'test'
+  ...
+# Subtest: VideoPlayer mounts the actual tracker; instructor preview produces no Watch traffic
+ok 3 - VideoPlayer mounts the actual tracker; instructor preview produces no Watch traffic
+  ---
+  duration_ms: 160.858945
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 173.45124

@@ -1,0 +1,282 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-11-02T16:38:30.094Z",
+  "permissionsChecked": true,
+  "environment": {
+    "database": "an_s6_test_20261102",
+    "operator": "postgres",
+    "schema": "an_s6_probe_7214475247a8",
+    "read_only": "on",
+    "postgres_version": "14.24 (Debian 14.24-1.pgdg13+2)"
+  },
+  "counts": {
+    "watch_sessions": "0",
+    "analytics_snapshots": "0",
+    "audit_logs": "0"
+  },
+  "roles": [
+    {
+      "role": "an_s6_runtime",
+      "kind": "runtime",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "no_administration",
+          "pass": true
+        },
+        {
+          "name": "login_role",
+          "pass": true
+        },
+        {
+          "name": "database_connect",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "no_database_ownership",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "no_privileged_membership",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "schema_usage",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "no_schema_create",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "watch_sessions:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "watch_sessions:INSERT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "watch_sessions:UPDATE",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "audit_logs:INSERT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "audit_logs:UPDATE",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "audit_logs:DELETE",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "audit_logs:TRUNCATE",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "audit_logs:UPDATE(any_column)",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        }
+      ]
+    },
+    {
+      "role": "an_s6_operator",
+      "kind": "snapshot",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "no_administration",
+          "pass": true
+        },
+        {
+          "name": "login_role",
+          "pass": true
+        },
+        {
+          "name": "database_connect",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "no_database_ownership",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "no_privileged_membership",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "schema_usage",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "no_schema_create",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "courses:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "enrollments:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "modules:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "lessons:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "submissions:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "quizzes:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "questions:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "answers:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "lesson_progress:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "video_assets:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "watch_sessions:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "analytics_snapshots:SELECT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "analytics_snapshots:INSERT",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "analytics_snapshots:UPDATE",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "analytics_snapshots:DELETE",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "analytics_snapshots:TRUNCATE",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "analytics_snapshots:UPDATE(any_column)",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "courses:UPDATE",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "courses:no_update_except_id",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "courses:locking_update_column",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        }
+      ]
+    }
+  ],
+  "apiConnection": {
+    "role": "an_s6_runtime",
+    "schema": "an_s6_probe_7214475247a8",
+    "superuser": false
+  }
+}
