@@ -128,7 +128,7 @@ Ba bộ dữ liệu dưới đây là thước đo chuẩn mực (Ground Truth) 
 ---
 
 ### 4.1. BỘ DỮ LIỆU 1: KHỞI ĐẦU LẠNH (COLD-START / EMPTY COURSE)
-*Kịch bản:* Khóa học mới được tạo, đã xuất bản nhưng chưa có học viên nào ghi danh hoặc học viên mới ghi danh nhưng chưa thực hiện bất kỳ hoạt động nào.
+*Kịch bản:* Khóa học mới được tạo, đã xuất bản nhưng chưa có học viên nào ghi danh (0 enrollment).
 
 #### A. Dữ liệu đầu vào:
 - Khóa học `crs_cold_01`: Có 2 module, gồm 2 bài video (`required = true`), 1 bài quiz (`required = true`, 100đ, đạt từ 60đ).
@@ -405,7 +405,7 @@ INSERT INTO analytics_snapshots (course_id, metric_type, metric_value, period_st
 
 1. **Dành cho Backend (Quân — M2):**
    - Triển khai câu truy vấn tổng hợp trên `GET /api/v1/courses/{courseId}/analytics` trả về đủ 2 trường mới: `completionRate` và `totalWatchTime`.
-   - Script chụp `AnalyticsSnapshot` ghi nhận dữ liệu theo chu kỳ ngày Việt Nam (`Asia/Ho_Chi_Minh`), đảm bảo lưu đúng 4 bản ghi với kiểu dữ liệu và trường hợp `NULL` nêu tại Mục 3.6.
+   - Script chụp `AnalyticsSnapshot` ghi nhận dữ liệu theo chu kỳ ngày Việt Nam (`Asia/Ho_Chi_Minh`), ...đảm bảo lưu đúng nguyên batch 6 metrics chuẩn camelCase (`totalStudents`, `submittedStudentQuizPairs`, `averageScore`, `passRate`, `completionRate`, `totalWatchTime`) với kiểu dữ liệu `NUMERIC(20,2)` và trường hợp NULL nêu tại Mục 3.6.
 2. **Dành cho Frontend (An — M1):**
    - Kết nối hiển thị đầy đủ **6 thẻ KPI tổng quan** đã triển khai tại PR #143:
      1. Tổng số học viên (`totalStudents`)
