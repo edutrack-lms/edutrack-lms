@@ -1,0 +1,11 @@
+Harness on main-based evidence branch, S6_PRODUCT_PATH points to pinned 01a3c63. Subset replay only; not added to the nine-test full run count.
+
+
+Running 2 tests using 1 worker
+
+(node:6488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 sprint6/integrated/integration.spec.js:110:1 › six KPI values match three original technical datasets, including null and known zero (2.4s)
+  ✓  2 sprint6/integrated/integration.spec.js:162:1 › actual video playing and pause write request/DB counters and live Dashboard watch KPI (6.4s)
+
+  2 passed (12.1s)

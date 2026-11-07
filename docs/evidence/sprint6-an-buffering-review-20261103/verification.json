@@ -1,0 +1,68 @@
+{
+  "recorded_at_utc": "2026-11-02T17:26:13.527362+00:00",
+  "recorded_date_vietnam": "2026-11-03",
+  "harness_base_commit": "cda187bed3792a0cfcf313078ff39e892b38b90f",
+  "harness_revision": "uncommitted review fix; identify final user commit separately",
+  "product_head": "01a3c63f35b0c4ca36d8214911a712592a663925",
+  "main_included": "ce7c895ce19372972ec788378278a04435bf41bb",
+  "product_tree_hashes": {
+    "frontend": "5f1e7d18e268a7c65ad8114ef0737da91f1c692d",
+    "backend": "92ace8a74cfb345102010c439f7c2f902f93e321",
+    "migrations": "671e473c3b2ee7f15845897581a8d0eddb0bae42"
+  },
+  "tracked_product_diff_clean": true,
+  "harness_sha256": {
+    "tests/sprint6/integrated/integration.spec.js": "46ee31599e280d17b045d67cc8e7dd8c0e4cb7aaa5ae8842afb8f4fad29db706",
+    "tests/sprint6/integrated/playwright.config.js": "cd6a6b34a5a44a7a33918bac9bcea2f0e76b81990f01a000baeeaf4a05a65a87",
+    "tests/sprint6/integrated/prepare-local.cjs": "5932a38b3acc7f016994b261694b6c76c1bd42e32e103523618b00782a56712e",
+    "tests/sprint6/integrated/server.cjs": "fe57d471ae220d0320099725dbb42026d1923a6cfc4ff0b7a7a656e2f3f4b7ee"
+  },
+  "evidence_sha256": {
+    "README.md": "c5940e80749384896f84eb9cc5428f9e275619527440b60795c72b5ca4b9d157",
+    "browser-checks.txt": "505cf1c231fe84e9a548526fad13570781ba15f706be5710b8b2907160f88890",
+    "dashboard-benchmark.png": "19f86e70698fa7ba2e38e0a3e322ee60573f432124f09a31c24384b3a33320f0",
+    "dashboard-cold-start.png": "d639d2bb839672492d936572458b63158fafb8f03cbc45e084b225989031eec8",
+    "dashboard-in-progress.png": "d3d98b53fcd7a8e0279a8c27bc92bb0ee355f78debf5e38e9a4e0063b0bd6022",
+    "dashboard-known-zero.png": "fbb8b908cfe3b78b20f3ccea48b15461b57637272352006a52a2fd6fa8499502",
+    "dashboard-network-error.png": "c92c22f1d72740cd2dcf66031026955f24ada067c8aa0291c324917065a01ec1",
+    "dashboard-page-2.png": "eb4e8253882aaf9482f467f8b8f1da17cc471a00e6ca7c15e0bfe19b8861417f",
+    "dashboard-real-telemetry.png": "30fb79356d01594747da0fb0c07cc3a449f7843abe4a0f17ea40773dfdfce752",
+    "player-buffering.png": "b23d80e10e96c1ef9ddf499adba6cbb57243a07ac2f876dfdf6f45fc4a41a70f",
+    "player-playing-paused.png": "0c7248653e8d6675526a25b4350a433a1c2a2e5ea3937be32f7ff8b9118dbe03",
+    "player-seek-rate.png": "584d6f364bacfdc77d6a347941ffdb788e0f373af807356dab514bfe3cb3d2fa",
+    "results.json": "8eb614faaf4cce3f9684ab7d2b790519f89127e903420af116db2bc83168afa3",
+    "role-preflight.json": "9891cf8ca002882a7b0d18f1953f96185e47000c117a9d8e1a8e40e048c96671",
+    "watch-requests.json": "2c37dc8f153818f3e4326557400d04092c1c2bddd19e252a70a8d2dce38678c8"
+  },
+  "environment": {
+    "node": "v22.23.4",
+    "chromium": "154.0.8037.57",
+    "postgres": "14.24, dedicated local Docker, restricted runtime LOGIN"
+  },
+  "results": {
+    "browser_api_db_passed": 9,
+    "failed": 0,
+    "result_records": 11,
+    "watch_requests": 24,
+    "watch_starts": 6,
+    "watch_samples": 18,
+    "response_loss_after_commit": 1,
+    "temporary_session_removed": true
+  },
+  "buffering_timing": {
+    "waitingSeconds": 2.976,
+    "resumedPlayingSeconds": 1.5898999999994412,
+    "storedDeltaSeconds": 1.5899999999999999,
+    "toleranceSeconds": 0.35
+  },
+  "prior_results_not_rerun": [
+    "Frontend 54/54 and lint/build belong to 2026-11-02 baseline"
+  ],
+  "expected_status": {
+    "pr": 146,
+    "head": "bc8686b5931a60fb36bdf30c8a254a16c8f6b634",
+    "status": "Open; pending final review and comparison. Current fixtures remain technical, not official expected."
+  },
+  "ci_status": "Previous green PR #147 CI belongs to cda187b; final user fix commit must get its own checks",
+  "disclosure": "AI assisted editing and local verification. No commit, push or GitHub writes performed."
+}
