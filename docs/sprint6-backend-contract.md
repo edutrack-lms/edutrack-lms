@@ -1,5 +1,7 @@
 # Contract Backend Sprint 6 — Quân, cập nhật 01/11/2026
 
+> **Trạng thái 08/11/2026:** #139 đã merge tại main `1b1dcaea31e6f5065267ca713277edc59dfc81e2`; code/QA đã nghiệm thu theo [Sprint Review](sprint6-review.md). Expected #146 đã chốt, #42 đã đóng; Quân đã tiếp nhận thực thi QA từ Tài. Contract nghiệp vụ bên dưới giữ nguyên; các mốc đồng bộ/chờ review ngày 01/11 là lịch sử. Rollout môi trường chung bàn giao sang [#50](sprint6-rollout-handoff.md).
+
 Baseline Sprint 6: `1fadaa9cd446b41acee59742d223c5aaf0d03db6`. Main đã tích hợp vào nhánh Backend: `ce7c895ce19372972ec788378278a04435bf41bb` (gồm #138, #142, #143 và #141). Nhánh: `feature/BE-SNAPSHOT-01-analytics-foundation`, PR #139.
 
 ## Trạng thái quyết định

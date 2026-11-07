@@ -1,0 +1,92 @@
+{
+  "reviewDate": "2026-11-08",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "decisionOwner": "Quân",
+  "scope": "Accept Sprint 6 code/QA; close #13/#40 through the closeout PR; retain deployment under #50 with #51 coordination.",
+  "observed": {
+    "pr139": {
+      "merged": true,
+      "head": "8c7119f9ea38338372fe392938b8e354ebb42241",
+      "merge": "1b1dcaea31e6f5065267ca713277edc59dfc81e2"
+    },
+    "issues": [
+      {
+        "number": 13,
+        "state": "open"
+      },
+      {
+        "number": 40,
+        "state": "open"
+      },
+      {
+        "number": 42,
+        "state": "closed"
+      },
+      {
+        "number": 50,
+        "state": "open"
+      },
+      {
+        "number": 51,
+        "state": "open"
+      }
+    ],
+    "main": "1b1dcaea31e6f5065267ca713277edc59dfc81e2",
+    "implementationCiMerge": "ad4628eb98cb1cf72d78ac627e655e374ff07fa4",
+    "mainTree": "7a24d0b1b676c96be96785f0e8ae483129f3128f",
+    "ciTree": "7a24d0b1b676c96be96785f0e8ae483129f3128f",
+    "sameTree": true,
+    "ciRun": 42386152826,
+    "jobs": [
+      {
+        "id": 128443856186,
+        "name": "test-and-build",
+        "conclusion": "success"
+      },
+      {
+        "id": 128443856368,
+        "name": "sprint4-api-tests",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "implementationResults": {
+    "backend": 255,
+    "frontend": 54,
+    "regression": 115,
+    "officialBrowser": 6,
+    "failed": 0,
+    "skipped": 0,
+    "coverage": {
+      "lines": 93.75,
+      "branches": 90.94,
+      "functions": 97.24
+    },
+    "lint": {
+      "warnings": 10,
+      "errors": 0
+    }
+  },
+  "historicalEvidence": {
+    "an": {
+      "pr": 147,
+      "head": "cc62366a4bab0714c804b34636634a16f5bf6091",
+      "product": "01a3c63f35b0c4ca36d8214911a712592a663925",
+      "nativeLocal": 9
+    },
+    "tu": {
+      "ref": "84f9f39172d38bf346cbe110e21408d7d148080f",
+      "product": "01a3c63f35b0c4ca36d8214911a712592a663925",
+      "backendLocal": 245,
+      "roleProbesLocal": 40,
+      "deltaApprovedHead": "8c7119f9ea38338372fe392938b8e354ebb42241"
+    }
+  },
+  "limits": [
+    "No new test run claimed from Git-tree equality.",
+    "Native local evidence is not the official Dashboard CI suite.",
+    "No shared Neon migration/grants/seed or automated writes performed.",
+    "GitHub issues remain in observed state until the peer-reviewed closeout PR is merged.",
+    "No meeting attendance or team-wide acknowledgement claimed."
+  ]
+}

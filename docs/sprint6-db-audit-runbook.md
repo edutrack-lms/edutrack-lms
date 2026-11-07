@@ -1,5 +1,7 @@
 # #40 — migration Analytics, preflight và quyền vận hành
 
+> **Kết luận 08/11/2026:** Code/schema/quyền của #40 đã nghiệm thu cùng #139 tại main `1b1dcae`. [Sprint Review](sprint6-review.md) chốt đóng #40 theo AC; rollout Neon/môi trường chung tiếp tục ở [#50](sprint6-rollout-handoff.md), phối hợp #51. Các trạng thái chờ Quân/Tài/Linh và số liệu local phía dưới là checkpoint lịch sử. Các bước preflight/apply/grants vẫn dùng cho đợt rollout, chưa được nhận là đã thực thi trên Neon.
+
 Ngày bàn giao: 29/10/2026; cập nhật review ngày 30/10/2026. Baseline main `1fadaa9cd446b41acee59742d223c5aaf0d03db6`.
 Backend phối hợp: PR #139; f09ac19 là head trước tích hợp. Cập nhật ngày 01/11/2026: Quân đã nhận main ce7c895 gồm DB #142/UI #143/matrix #141. Xác định head chạy thực tế bằng git rev-parse HEAD và bàn giao [Backend](sprint6-backend-integration.md).
 
