@@ -22,7 +22,7 @@ S6_EVIDENCE_DIR=/absolute/new-evidence-directory node tests/sprint6/official/run
 
 `prepare` chỉ dùng một lần trên DB test rỗng: áp 001–006 ở public trước khi các test schema chạy song song, tránh tranh tạo extension và bảo đảm test users có bảng gốc như CI. Launcher ghi đè toàn bộ biến DB trước khi load ứng dụng, không bật `CI=true`, không in cấu hình bí mật. `build` dùng `VITE_API_URL=/api/v1`; harness loopback port 5198 proxy tới API thật. Không bật Backend/Frontend khác trên cổng này. Token chỉ lưu ở `official-session.json` bên cạnh cấu hình private; tắt trace/video/storageState artifact.
 
-4. Kiểm `official-results.json`, sáu ảnh trước/sau và exit code. JSON có checkout SHA, hash nguồn QA, diff sản phẩm với `01a3c63`, phiên bản Node/PG/browser, từng actual API/snapshot, từng attempt điểm thô, kết quả frozen. Khi chạy trên source chưa commit, ghi rõ trạng thái đó trong report; CI artifact là kết quả của merge ref cụ thể, không tự coi `testedCheckout` local là head mới nhất.
+4. Kiểm `official-results.json`, sáu ảnh trước/sau và exit code. JSON có checkout SHA, hash nguồn QA, diff sản phẩm với `01a3c63`, phiên bản Node/PG/browser, từng actual API/snapshot, từng attempt điểm thô, kết quả frozen. Git checkout cần có commit tham chiếu `01a3c63`; job browser CI dùng `fetch-depth: 0` cho bước này. Khi chạy trên source chưa commit, ghi rõ trạng thái đó trong report; CI artifact là kết quả của merge ref cụ thể, không tự coi `testedCheckout` local là head mới nhất.
 
 ## Những gì được đối chiếu
 
