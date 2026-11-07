@@ -1,5 +1,6 @@
 const { transaction } = require('./transaction');
 const { assertUuid, serviceError } = require('./course.service');
+const { recordCourseAudit } = require('./audit.service');
 const tables = { course: 'courses', module: 'modules', lesson: 'lessons' };
 async function deleteContent(db, kind, id, user) {
     assertUuid(id, `${kind}Id`);
@@ -17,6 +18,7 @@ async function deleteContent(db, kind, id, user) {
         if (exists)
             throw serviceError('QUIZ_LOCKED', 'Không được xóa lịch sử bài làm.', 409);
         await c.query(`DELETE FROM ${tables[kind]} WHERE id=$1`, [id]);
+        if (kind === 'course') await recordCourseAudit(c, user.id, 'course.deleted', id);
     });
 }
 module.exports = { deleteContent };

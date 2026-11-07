@@ -5,6 +5,7 @@ const { findUserById } = require('../services/user.service');
 const course = require('../services/course.service');
 const lesson = require('../services/lesson.service');
 const { deleteContent } = require('../services/content-history.service');
+const { updateCourseWithAudit } = require('../services/course-mutation.service');
 
 function createCourseRouter({ db, tokenService }) {
   const router = express.Router();
@@ -77,7 +78,7 @@ function createCourseRouter({ db, tokenService }) {
       const row = await course.findCourse(db, req.params.courseId);
       if (!row) throw course.serviceError('NOT_FOUND', 'Không tìm thấy khóa học.', 404);
       if (ownerOrAdmin(row, req, next)) return;
-      res.json(await course.updateCourse(db, req.params.courseId, course.validateCourseInput(req.body, true)));
+      res.json(await updateCourseWithAudit(db, req.params.courseId, course.validateCourseInput(req.body, true), req.auth.user));
     } catch (error) { next(error); }
   });
 

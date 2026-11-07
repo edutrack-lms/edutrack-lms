@@ -7,6 +7,7 @@ const { createTokenService } = require('./services/token.service');
 const { createAuthRouter } = require('./routes/auth.routes');
 const { createCourseRouter } = require('./routes/course.routes');
 const { createProgressRouter } = require('./routes/progress.routes');
+const { createWatchSessionRouter } = require('./routes/watch-session.routes');
 
 const { createQuizRouter } = require('./routes/quiz.routes');
 
@@ -29,6 +30,7 @@ function createApp({ db = pool, tokenService, progressLogger } = {}) {
   app.use('/api/v1/auth', createAuthRouter({ db, tokenService }));
   app.use('/api/v1/courses', createCourseRouter({ db, tokenService }));
   app.use('/api/v1/lessons', createProgressRouter({ db, tokenService, logger: progressLogger }));
+  app.use('/api/v1/lessons', createWatchSessionRouter({ db, tokenService }));
 
   app.use('/api/v1', createQuizRouter({ db, tokenService }));
 

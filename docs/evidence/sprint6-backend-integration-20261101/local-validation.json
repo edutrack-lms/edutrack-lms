@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-01",
+  "scope": "Local integration verification; not CI, shared Neon rollout, official PO expected, or real browser video telemetry",
+  "integratedMain": "ce7c895ce19372972ec788378278a04435bf41bb",
+  "integrationMerge": "0dd769b",
+  "node": "22.23.4",
+  "postgres": "14-alpine; private loopback test container with SCRAM",
+  "backend": {
+    "mode": "backend",
+    "exitCode": 0,
+    "node": "v22.23.4",
+    "target": "Private PostgreSQL 14, loopback 55497 only",
+    "totals": [
+      "# tests 245",
+      "# pass 245",
+      "# fail 0",
+      "# skipped 0",
+      "All files                       |   93.75 |    90.49 |   97.24 |   93.75 |                          "
+    ],
+    "failures": []
+  },
+  "frontend": {
+    "mode": "frontend",
+    "exitCode": 0,
+    "node": "v22.23.4",
+    "target": "Private PostgreSQL 14, loopback 55497 only",
+    "totals": [
+      "# tests 54",
+      "# pass 54",
+      "# fail 0",
+      "# skipped 0",
+      "✓ built in 1.03s"
+    ],
+    "failures": []
+  },
+  "lint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 10
+  },
+  "focusedOperatorTests": {
+    "pass": 3,
+    "fail": 0,
+    "skipped": 0,
+    "includedInBackendTotal": true
+  },
+  "existingUntrackedFilesPreserved": 132,
+  "sha256": {
+    "backend/tests/analytics-operator.integration.test.js": "e96a30d49419b04c40e11d22cc2f6657d0c6cbbbe3ab5a473ea8ce1b97e6676b",
+    "docs/sprint6-backend-contract.md": "3c5cecc18bf637e4cbd5ed02e5f9dd326c2fc5f050ee5e1317cef66220c35d2c",
+    "docs/sprint6-db-audit-runbook.md": "84a8883f6a7bef48f0b143105eaa6fba402adff653cffef79ccfdf8b3e1257b0",
+    "docs/sprint6-backend-integration.md": "2a7125da0126da45e8b614657edefd89930b83f59b55a017e826295ba3f06dbc",
+    "scripts/sql/grant-sprint6-access.sql": "ce5dd08b9a36701e8225feb943ccb40c0aff45cf0d8145cc084586b69b5c432d",
+    "migrations/006_analytics_foundation.sql": "9028e7d13692c3dff1cf7f5b21e2f85169fbb8d3855254a7e566ba69f1cf1bf4"
+  }
+}

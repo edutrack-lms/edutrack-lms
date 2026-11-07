@@ -1,0 +1,15 @@
+[WebServer] (node:95757) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:95796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 sprint6/official/official.spec.js:47:3 › cold: official expected reaches real Dashboard from API/DB/operator snapshot (554ms)
+  ✓  2 sprint6/official/official.spec.js:57:3 › cold: live activity changes Dashboard while prior snapshot remains frozen (467ms)
+  ✓  3 sprint6/official/official.spec.js:47:3 › progress: official expected reaches real Dashboard from API/DB/operator snapshot (337ms)
+  ✓  4 sprint6/official/official.spec.js:57:3 › progress: live activity changes Dashboard while prior snapshot remains frozen (1.7s)
+  ✓  5 sprint6/official/official.spec.js:47:3 › benchmark: official expected reaches real Dashboard from API/DB/operator snapshot (346ms)
+  ✓  6 sprint6/official/official.spec.js:57:3 › benchmark: live activity changes Dashboard while prior snapshot remains frozen (1.8s)
+
+  6 passed (8.7s)

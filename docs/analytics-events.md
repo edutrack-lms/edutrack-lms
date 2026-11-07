@@ -8,6 +8,12 @@
 
 ---
 
+## Triển khai tối thiểu Sprint 6 (Quân chốt ngày 29/10/2026)
+
+[Contract Backend Sprint 6](sprint6-backend-contract.md) và [OpenAPI](openapi-spec.yaml) bổ sung protocol session tối thiểu: POST start và PUT cumulative sample dưới `/lessons/{lessonId}/watch-sessions`. Đây là luồng lưu counter để có Watch Time thật từ Player; không phải API ingest đầy đủ năm event JSON dự kiến bên dưới. Không đổi request/structured log/hoàn thành của Progress. Session ID bắt buộc trong protocol mới, identity lấy từ xác thực và video/duration lấy từ DB.
+
+Counter đo wall-clock khi video thực sự playing sau khi start được server xác nhận; loại pause/buffering/seeking, không nhân playbackRate. Retry/trễ lấy maximum counter theo session rồi cộng giữa session. Legacy counter/capture time không biết thì giữ null; tổng thời gian chỉ phản ánh các phiên instrumented đã nhận, không dựng lại lịch sử hoặc cam kết thu đủ đầu/đuôi phiên khi offline/đóng trình duyệt. Drop-off API/UI và full event transport vẫn chưa triển khai ở thay đổi này.
+
 ## 1. MỤC TIÊU VÀ NGUYÊN TẮC THIẾT KẾ
 
 1. Mục tiêu:

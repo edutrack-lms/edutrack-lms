@@ -1,7 +1,7 @@
 # #40 — migration Analytics, preflight và quyền vận hành
 
 Ngày bàn giao: 29/10/2026; cập nhật review ngày 30/10/2026. Baseline main `1fadaa9cd446b41acee59742d223c5aaf0d03db6`.
-Backend phối hợp: PR #139, head `f09ac197f65baf22d2a8364ae4c596b260e23e37`.
+Backend phối hợp: PR #139; f09ac19 là head trước tích hợp. Cập nhật ngày 01/11/2026: Quân đã nhận main ce7c895 gồm DB #142/UI #143/matrix #141. Xác định head chạy thực tế bằng git rev-parse HEAD và bàn giao [Backend](sprint6-backend-integration.md).
 
 ## Phạm vi và thứ tự tích hợp
 
@@ -36,15 +36,15 @@ Owner áp bằng runner/psql của nhóm với ON_ERROR_STOP=1, trên connection
 
 **Rollback:** failure trước COMMIT tự rollback DDL/data khi connection được rollback. Không có down migration xóa cột/dữ liệu đã phát sinh. Sau rollout thành công, nếu cần lùi phiên bản, ngừng writer mới, giữ schema mở rộng tương thích và điều tra/forward-fix; không DROP cột chứa evidence để “quay về”. Chứng minh rollback failure bằng bộ test trên DB riêng.
 
-## 3. Quyền tối thiểu và điểm cần Quân review
+## 3. Quyền tối thiểu và policy Quân chốt ngày 01/11
 
 Template owner-review: `scripts/sql/grant-sprint6-access.sql`. Đây là lệnh GRANT/REVOKE **tách riêng migration**, không tạo/đổi mật khẩu hoặc role. Dùng các psql variables target_schema/runtime_role/snapshot_role đã xác nhận; không copy metacommand psql vào Neon SQL Editor như SQL thường.
 
 - Runtime: SELECT/INSERT/UPDATE watch_sessions; INSERT audit_logs, không UPDATE/DELETE/TRUNCATE audit. Các quyền 13 bảng nghiệp vụ có sẵn vẫn theo policy nhóm.
 - Snapshot operator: SELECT các nguồn thực sự dùng, SELECT/INSERT analytics_snapshots; không UPDATE/DELETE/TRUNCATE snapshot. Không cần đọc password_hash/users cho truy vấn metrics chung.
-- **Khóa course:** service #139 dùng SELECT FOR SHARE, cần UPDATE trên ít nhất một cột courses. Template đề xuất UPDATE(id) cho operator tin cậy, không UPDATE title/status/instructor_id. Quyền này cũng cho phép thay id ngoài service, nên Quân phải review tradeoff trước rollout; không mô tả operator là read-only tuyệt đối. Nếu không chấp nhận, Quân đổi cơ chế khóa/service và test lại, không âm thầm cấp UPDATE toàn bảng.
+- **Khóa course:** Quân chốt giữ SELECT FOR SHARE và snapshot operator nội bộ riêng có UPDATE(id), không UPDATE title/status/instructor_id hoặc toàn bảng. Role này cũng có thể sửa course ID thật ngoài service khi không bị FK chặn; Quân đã chấp nhận tradeoff cho operator tin cậy. Không mô tả là read-only và không dùng connection này làm API runtime/browser. Owner vẫn kiểm target/effective grants trước khi áp; policy đã chốt không đồng nghĩa Neon đã được cấp quyền.
 - Owner/superuser không phải role để nghiệm thu least privilege. Checker phát hiện flags quản trị, DB/schema ownership qua quyền, grants hiệu lực và membership có thể SET ROLE vào quyền sửa protected table, kể cả NOINHERIT.
-- Kiểm cả quyền UPDATE toàn bảng và từng cột: không cho sửa bất kỳ cột Audit/Snapshot được bảo vệ. Với snapshot operator, chỉ chấp nhận đề xuất UPDATE(id) trên courses, từ chối UPDATE toàn bảng hoặc cột khác. Kiểm quyền trực tiếp, PUBLIC và mọi role có thể SET ROLE tới, kể cả membership nhiều cấp/NOINHERIT. Đây là kiểm template đề xuất, **không phải quyết định cấp UPDATE(id) trên Neon**.
+- Kiểm UPDATE toàn bảng/từng cột: runtime không được sửa Audit, snapshot operator không được sửa Snapshot. Với operator, chỉ chấp nhận UPDATE(id) trên courses, từ chối UPDATE toàn bảng/cột khác. Kiểm quyền trực tiếp, PUBLIC và role có thể SET ROLE tới, kể cả nhiều cấp/NOINHERIT. Template thể hiện policy đã chốt, **chưa phải bằng chứng áp quyền trên Neon**.
 - REVOKE trực tiếp không xóa quyền qua PUBLIC/membership/ownership. Nếu preflight còn FAIL, dừng để review nguồn cấp quyền. Không REVOKE toàn schema hoặc dừng runtime An/Tài tùy tiện.
 - Schema USAGE/CONNECT và UUID defaults được kiểm theo môi trường; không cấp quyền tất cả sequences khi schema không dùng sequence.
 
@@ -80,6 +80,8 @@ npm --prefix backend run coverage
 ```
 
 24 ca DB kiểm preservation của 16 bảng, preflight read-only, rerun, dữ liệu/schema sai, rollback DDL, concurrent migration, effective grants/NOINHERIT, fixture idempotency và không reset activity/passwords. Năm ca bổ sung duyệt mọi cột được bảo vệ, UPDATE courses rộng hơn id, grants trực tiếp/kế thừa/NOINHERIT/nhiều cấp/PUBLIC; chứng minh UPDATE thực thi được rồi rollback và checker phải FAIL. Fixture test đối chiếu progress Quiz với lịch sử đạt, tách score khỏi completion. Bộ Backend kết hợp #139 trước đó kiểm frozen snapshot/concurrency/atomicity, Watch MAX và audit transaction bên cạnh regression Sprint 5.
+
+Bản Backend tích hợp bổ sung `analytics-operator.integration.test.js`: dùng operator LOGIN có mật khẩu riêng và grants hạn chế để gọi capture thật, retry/concurrent/frozen; chứng minh UPDATE(id) là quyền ghi thật và snapshot UPDATE/DELETE/TRUNCATE bị từ chối. Hai ca cạnh tranh xác nhận khóa qua pg_blocking_pids: capture thắng thì delete chờ rồi cascade/giữ audit; delete thắng thì capture NOT_FOUND và không có partial. Lượt này không thay validation độc lập của Tú trên head được bàn giao.
 
 Lượt local ngày 30/10 cho **PR #140 độc lập**: 232/232, không fail/skip, coverage Backend 92.20%, Node 22/PostgreSQL 14 SCRAM. Xem [evidence review](evidence/sprint6-tu-db-review-20261030/README.md). 227/227 là lượt trước review; 237/237 là lượt ghép Backend #139 ngày 29/10. Không gộp các lượt hoặc gọi kết quả local mới là GitHub CI đã xanh.
 

@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "3cc4dd4d164ccba7fd157fb24630b90acb93141b",
+  "backendExecutionState": "same source content executed before commit; UI rerun on committed source",
+  "node": "v22.23.4",
+  "postgres": "14.24",
+  "chromium": "156.0.8078.4",
+  "backend": {
+    "passed": 255,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "coverage": {
+      "lines": 93.75,
+      "statements": 93.75,
+      "branches": 90.78,
+      "functions": 97.24
+    }
+  },
+  "frontend": {
+    "passed": 54,
+    "failed": 0,
+    "skipped": 0,
+    "lintErrors": 0,
+    "lintWarnings": 10,
+    "build": "PASS; existing bundle-size warning"
+  },
+  "officialBrowser": {
+    "passed": 6,
+    "failed": 0
+  },
+  "preexistingUntracked": {
+    "count": 150,
+    "changed": 0
+  },
+  "qaSourceHashes": {
+    "backend/tests/helpers/official-analytics.js": "e5ce8a680632380dd376c709e10f27e4e90cc6b9ce576c0a2ae8a182bed540a2",
+    "backend/tests/analytics-official-datasets.integration.test.js": "4aa9f81cec3ac464049bd1904fd4ac2e40f1ec07fe934ea2db75f10ca646450e",
+    "tests/sprint6/official/server.cjs": "1982d35aaba4b16729ac7c863b60a3f29efc80b74a4c51cf9265c0a9ef51785f",
+    "tests/sprint6/official/official.spec.js": "77430be1ef8765665d7884e75954ee10914c4aa2faa196306c4f735af7723764",
+    "tests/sprint6/official/playwright.config.js": "5a2c2d28d42eb6edf31acf2d756af7ea5671223d6f2fd7cf5d907f25b89310bb"
+  },
+  "ci": "Separate run required on final pushed PR head; local results only."
+}

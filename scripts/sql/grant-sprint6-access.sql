@@ -17,8 +17,9 @@ GRANT SELECT ON :"target_schema".courses, :"target_schema".enrollments,
 GRANT SELECT, INSERT ON :"target_schema".analytics_snapshots TO :"snapshot_role";
 REVOKE UPDATE, DELETE, TRUNCATE ON :"target_schema".analytics_snapshots FROM :"snapshot_role";
 -- #139 SELECT FOR SHARE requires UPDATE on at least one course column.
--- Deliberate tradeoff for a trusted operator: this also permits changing course id.
--- Do not issue this role/connection to browser clients. Quan must review it.
+-- Quan accepted this trusted-operator policy on 2026-11-01: UPDATE(id) is a real
+-- write capability. Use a separate internal operator connection, never runtime
+-- or browser clients. Owner must still review the target/effective grants.
 GRANT UPDATE (id) ON :"target_schema".courses TO :"snapshot_role";
 -- Direct REVOKE does not remove grants inherited through PUBLIC/membership or
 -- ownership. Run the effective privilege preflight; stop if it still fails.

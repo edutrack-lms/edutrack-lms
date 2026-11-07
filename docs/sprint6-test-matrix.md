@@ -7,9 +7,9 @@
 | **Checkpoint mục tiêu** | C6 — Analytics Dashboard cơ bản chạy đúng dữ liệu thật |
 | **Mốc code cơ sở (Baseline)** | `main` @ `1fadaa9cd446b41acee59742d223c5aaf0d03db6` (sau merge #136) |
 | **Căn cứ kỹ thuật** | `docs/sprint6-backend-contract.md` (PR #139 @ `01a3c63`), `docs/backlog.md` (PR #138, đã merge), PR DB #142 (đã merge, thay #140), UI PR #143 (đã merge, `docs/sprint6-analytics.md`), `docs/openapi-spec.yaml` |
-| **Người phụ trách QA** | Nguyễn Hữu Tài (`@tai194206` — M4 QA/DevOps) |
+| **Người phụ trách QA** | Nguyễn Minh Quân tiếp nhận phần thực thi QA từ Nguyễn Hữu Tài ngày 07/11/2026. Tài là người khởi tạo ma trận; bằng chứng mới do Quân thực hiện, không ghi thành lượt QA của Tài. |
 | **Phạm vi Issue / Task** | Refs `#13` (FE-ANALYTICS-01), `#40` (DB-AUDIT-01 / PR #142), `#42` (PM-METRIC-01), `#138`, `#139`, `#141`, `#142`, `BE-SNAPSHOT-01`, `QA-ANALYTICS-01` |
-| **Trạng thái tài liệu** | **v1.3 — Cập nhật tách pha `PERM-COL-01`, chuẩn hóa expected `PERM-MEM-01` theo từng mode & đồng bộ phụ thuộc Sprint 6**: `#138`, `#141`, `#142` (DB) và `#143` (UI chính thức) đã merge; `#144` đã đóng; `#139` đã đồng bộ `main` tại head `01a3c63` (CI `41231486090`: `245` BE / `54` FE / `115` regression), đang để Draft, chưa merge. Phần còn chờ: merge `#139` và kiểm tích hợp; kiểm UI/DTO/video trên head mới (`#13`); kiểm thực thi độc lập và rollout quyền (`#40`); bộ expected từ `#42`. |
+| **Trạng thái tài liệu** | **v1.4 — Quân tiếp nhận thực thi QA**: `#138`, `#141`, `#142`, `#143`, `#145`, `#146`, `#147` đã merge; `#144` đã đóng. `#42` đã đóng sau #146; expected chính thức ở `docs/analytics-metrics-spec.md`. #139 đã Ready for review, chưa merge; nhánh Backend đã nhận `main` `672903b` qua merge `2c34ed2`. Kết quả mới và nguồn bằng chứng ở §10; chờ CI xác minh head cập nhật. Rollout Neon #40 vẫn chờ target/kế hoạch riêng. |
 
 ---
 
@@ -17,9 +17,9 @@
 
 ### 1.1 Phân tầng trạng thái Test Case
 - `READY`: Đã chốt công thức và contract, sẵn sàng viết/chạy test trên DB test riêng.
-- `PENDING #42`: Chờ 3 bộ dữ liệu mẫu và kết quả tính tay chính thức từ PO (Linh).
+- `PENDING #42`: Nhãn lịch sử trước #146; expected đã được bàn giao, #42 đã đóng. Kết quả đối chiếu mới ở §9–10.
 - `PENDING #40`: Migration `006` và bộ test kiểm quyền đã merge qua PR `#142` (thay `#140`). Policy khóa đã được Quân và Tú thống nhất: giữ `FOR SHARE` + operator nội bộ riêng có `UPDATE(id)` trên `courses`, chấp nhận khả năng sửa `courses.id` thật. Đã có bằng chứng kiểm quyền local (`24/24` tại `c55d9f8`, PostgreSQL 14) và CI trên `#145` (head `7b8cb08` / merge ref `28af2cb` tại run `41253510995`; head `7a72a7b` / merge ref `88e3109` tại run `41319037735`: `232` BE / `51` FE / `115` regression, coverage dòng `92.20%`, lint `10 warnings / 0 errors`). Giữ `PENDING #40` cho phần kiểm thực thi độc lập và rollout trên môi trường đích (Neon). Cần kiểm lại nếu đổi cơ chế khóa.
-- `PENDING #13`: UI chính thức là `#143` (đã merge; `#144` đã đóng), selector `data-testid` có trong `docs/sprint6-analytics.md`. Giữ `PENDING #13` cho phần kiểm tích hợp UI/DTO/video thật trên head `#139` mới.
+- `PENDING #13`: UI chính thức là `#143`; selector có trong `docs/sprint6-analytics.md`. Bằng chứng native Player ở #147 và kiểm expected Dashboard mới ở §10; việc đóng issue do nhóm quyết định sau tích hợp.
 - `PASS-LOCAL`: Đã chạy pass trên môi trường PostgreSQL local / DB test cô lập (**không** thay thế CI tích hợp toàn bộ hoặc bộ expected của PO).
 - `PASS-CI`: Đã pass trên GitHub Actions CI gắn với commit SHA tích hợp cụ thể (**chỉ `PASS-CI` mới là bằng chứng nghiệm thu tự động**; không gắn `PASS` toàn matrix chỉ từ một lượt kiểm quyền DB hoặc từ CI của PR tài liệu).
 
@@ -39,8 +39,8 @@
 | **Q2** | Phạm vi `Watch Time`, `Completion Rate` và Biểu đồ trong Sprint 6 | Linh, Quân, Tú, An | `CLOSED` | - **Watch Time:** Triển khai pipeline tối thiểu (`POST/PUT watch-sessions`), chỉ cộng max counter hợp lệ của các phiên có instrumentation mới; không suy từ `lastPosition`/`maxPosition`/lịch sử cũ; chưa có phiên hợp lệ trả `null`.<br>- **Completion Rate:** Số SV hoàn thành **mọi** bài có `lessons.required = true` hiện tại / tổng enrollment có `enrollments.status IN ('active', 'completed')` (0 SV → `null`; có SV nhưng 0 bài `lessons.required = true` → `0`).<br>- **Biểu đồ:** 2 biểu đồ (phổ điểm, tiến độ module) chỉ dựng khung chờ chốt bins/series; Drop-off chuyên sâu và At-risk giữ ở Sprint 7. |
 | **Q3** | Danh sách hành động ghi `Audit Log` (`#40`) | Linh, Quân, Tú | `CLOSED` | Chỉ ghi các hành động thành công có thật trên API hiện tại: `course.deleted` (`DELETE` course), `course.published` (`PATCH draft -> published`), `course.unpublished` (`PATCH published -> draft`). Ghi cùng transaction với mutation; lỗi ghi audit thì rollback mutation. |
 | **Q4** | Cơ chế tạo và quy tắc bất biến của `AnalyticsSnapshot` (`#40`) | Quân, Tú | `CLOSED` | Chạy lệnh vận hành thủ công `npm run analytics:capture -- <courseId> <YYYY-MM-DD>` theo kỳ ngày Việt Nam (`Asia/Ho_Chi_Minh` `[00:00 D, 00:00 D+1)`). Ghi trọn 6 metrics trong 1 transaction; **bất biến (frozen)** ở lần thành công đầu tiên; gọi lại hoặc gọi đồng thời giữ nguyên `id`, `metric_value`, `created_at` cũ. |
-| **Q5** | Ba bộ dữ liệu mẫu tính tay (`Cold-start`, `In-progress`, `Full benchmark`) | Linh (`#42`) | `PENDING #42` | _[Chờ Linh bàn giao bảng số liệu tính tay để điền vào Mục 9]_ |
-| **Q6** | Migration `006`, chính sách khóa Snapshot và UI/Selector (`#40`, `#13`) | Tú (`#142`), Quân (`#139`), An (`#143`) | `CLOSED (Spec) / PENDING Verification` | - **DB (`#142`):** Migration `006` và test kiểm quyền đã merge vào `main`. Policy đã thống nhất giữa Quân và Tú: giữ `FOR SHARE` + operator nội bộ riêng có `UPDATE(id)` trên `courses` (chấp nhận khả năng sửa `courses.id` thật).<br>- **BE (`#139`):** Đã đồng bộ `main` tại head `01a3c63` (CI `41231486090`: `245` BE / `54` FE / `115` regression), hiện vẫn là Draft chưa merge.<br>- **FE (`#143`):** PR `#143` là UI chính thức đã merge (`#144` đã đóng); selector QA đã có tại `docs/sprint6-analytics.md`.<br>- **Phần còn chờ:** kiểm thực thi độc lập/rollout (`#40`) và kiểm tích hợp UI/DTO/video thật trên head mới (`#13`, `#139`). |
+| **Q5** | Ba bộ dữ liệu mẫu tính tay (`Cold-start`, `In-progress`, `Full benchmark`) | Linh (`#42`) | `CLOSED` | #146 head `85dba68` đã merge; đối chiếu actual ở §9–10. Không đổi expected từ kết quả tính của Backend. |
+| **Q6** | Migration `006`, chính sách khóa Snapshot và UI/Selector (`#40`, `#13`) | Tú (`#142`), Quân (`#139`), An (`#143`) | `CLOSED (Spec) / PASS-LOCAL / PENDING rollout` | DB #142, UI #143 và harness/evidence #147 đã merge. Tú đã Approve DB tại product `01a3c63`. Quân tiếp nhận lượt kiểm expected và hồi quy local ở §10; nhánh đã nhận main `672903b`, #139 Ready nhưng chưa merge. Policy `FOR SHARE` + operator riêng có `UPDATE(id)` giữ nguyên. CI phải xác minh head QA mới; rollout #40 chờ môi trường đích và kế hoạch riêng. |
 
 ---
 
@@ -119,12 +119,37 @@
 
 ---
 
-## 9. BẢNG ĐỐI CHIẾU 3 BỘ DỮ LIỆU MẪU (`PM-METRIC-01` — Điền khi nhận từ Linh)
+## 9. BẢNG ĐỐI CHIẾU 3 BỘ DỮ LIỆU MẪU (`PM-METRIC-01` — #146 / #42)
 
 > **Lưu ý đối chiếu:** So sánh kết quả giữa **Bảng tính tay của Linh (Expected)** ↔ **DB Query** ↔ **API `/analytics`** ↔ **Snapshot (tại thời điểm capture)** ↔ **UI Dashboard**.
 
 | Bộ dữ liệu | `totalStudents` | `submittedStudentQuizPairs` | `averageScore` | `passRate` | `completionRate` | `totalWatchTime` | Trạng thái đối chiếu |
 |---|---|---|---|---|---|---|---|
-| **Bộ 1: Cold-start (Chưa có hoạt động)** | _[Chờ #42]_ | `0` | `null` | `null` | _[Chờ #42]_ | `null` | `PENDING #42` |
-| **Bộ 2: In-progress (Đang học dở dang)** | _[Chờ #42]_ | _[Chờ #42]_ | _[Chờ #42]_ | _[Chờ #42]_ | _[Chờ #42]_ | _[Chờ #42]_ | `PENDING #42` |
-| **Bộ 3: Full benchmark (Nhiều SV / Nhiều Quiz)** | _[Chờ #42]_ | _[Chờ #42]_ | _[Chờ #42]_ | _[Chờ #42]_ | _[Chờ #42]_ | _[Chờ #42]_ | `PENDING #42` |
+| **Bộ 1: Cold-start (Chưa có hoạt động)** | `0` | `0` | `null` | `null` | `null` | `null` | `PASS-LOCAL` API / DB / Snapshot / UI |
+| **Bộ 2: In-progress (Đang học dở dang)** | `3` | `2` | `62.50` | `50` | `0` | `1250` | `PASS-LOCAL` API / DB / Snapshot / UI |
+| **Bộ 3: Full benchmark (Nhiều SV / Nhiều Quiz)** | `4` | `7` | `70` | `71.43` | `50` | `4750` | `PASS-LOCAL` API / DB / Snapshot / UI |
+
+## 10. KẾT QUẢ THỰC THI DO QUÂN TIẾP NHẬN (07/11/2026)
+
+Các nhãn `READY` trong bảng kịch bản §3–8 mô tả thiết kế test. Bảng dưới là nguồn trạng thái thực thi mới, phân biệt local, bằng chứng cũ và CI. Không suy từ CI của PR tài liệu rằng toàn bộ ma trận đã pass.
+
+Refs #139, #145, #146, #147, #13, #40, #42.
+
+- Mã sản phẩm giữ nguyên so với Backend `01a3c63`; nhánh đã nhận main `672903b`. Bổ sung harness/test/CI/tài liệu; không sửa migrations hoặc logic sản phẩm.
+- Môi trường mới: Node 22.23.4, PostgreSQL 14.24 local riêng, runtime và operator LOGIN riêng; preflight PASS. Operator giữ đúng policy `FOR SHARE` + `UPDATE(id)` đã chốt.
+- [Báo cáo và giới hạn](evidence/sprint6-quan-official-qa-20261107/README.md), [actual JSON](evidence/sprint6-quan-official-qa-20261107/official-results.json), [cách chạy lại](../tests/sprint6/official/README.md).
+
+| Nhóm case | Đường kiểm / nguồn bằng chứng | Trạng thái |
+|---|---|---|
+| `ANA-FM-01`, `03`, `04/04b/04c`, dữ liệu §9 | `analytics-official-datasets.integration.test.js`: quiz create/publish/start/submit qua HTTP; DB tính riêng; ba expected cố định; best 70/latest 40; 11999/20000 trượt và 12000/20000 đạt; dropped E bị loại | `PASS-LOCAL` |
+| `ANA-FM-02`, `05`, `06` | Suite mới kiểm không bài bắt buộc và enrollment completed lịch sử; suite foundation kiểm mẫu số 103, optional/required và phân trang; expected mới kiểm từng học viên, page 1/2/99 limit 1 | `PASS-LOCAL` |
+| `ANA-WT-01/01a–01e`, `02`, `04`, `05` | Suite foundation + suite QA mới: DB trước/sau lỗi; JWT; ready/draft/legacy; MAX 10→20→30; retry, elapsed bounds, counter 0/null; không đổi Progress | `PASS-LOCAL` API/DB, FE component |
+| `ANA-WT-03` | 54 FE tests gồm tracker thực: playing/pause/buffer/seek/rate/retry/preview. Native browser telemetry của An giữ nguồn #147 head `cc62366`, product `01a3c63`, 9/9; không ghi thành lượt playback mới của Quân | `PASS-LOCAL` component mới; native evidence kế thừa #147 |
+| `SNAP-01`, `02` | Ba bộ × capture đồng thời 3 runner, CLI retry; giữ local labels 00:00, 6 metric, id/value/created_at; activity thật qua API làm live đổi, snapshot cũ frozen, kỳ test tiếp theo nhận trạng thái mới | `PASS-LOCAL` API/DB/CLI/UI |
+| `SNAP-03`, `04` | Foundation: lỗi giữa batch rollback; QA mới: partial → `SNAPSHOT_CONFLICT` không sửa dữ liệu; operator integration: capture/delete cả hai thứ tự, cascade và audit retention | `PASS-LOCAL` |
+| `AUD-01–04` | Foundation + QA mới: HTTP publish/unpublish/delete thành công; no-op/title/403/404/409; actor JWT; ép lỗi audit và đối chiếu rollback DB; schema audit không có raw body/token | `PASS-LOCAL` |
+| `ANA-SEC-01`, `ANA-UI-01`, `02` | RBAC HTTP; 54 FE tests cho loading/error/retry/null/0/khung biểu đồ; 6 Chromium cases expected chính thức, cả KPI và từng dòng học viên trước/sau activity | `PASS-LOCAL` |
+| `REG-S5-01` | Backend coverage, 54 FE tests, lint/build local; workflow CI bổ sung 6 browser cases sau regression 115 cases hiện hữu | `PASS-LOCAL`; `PASS-CI` chỉ khi run head mới thành công |
+| `REG-S5-02`, `PERM-COL-01`, `PERM-MEM-01` | Migration/preflight/operator integration chạy trong suite local; giữ evidence peer DB của Tú trên product `01a3c63`. Không thay thế kiểm quyền/rollout môi trường chung | `PASS-LOCAL`; rollout `PENDING #40` |
+
+Đây là lượt QA do Quân tiếp nhận, dùng expected độc lập của Linh và phép tính DB riêng. Không nhận thành QA do Tài thực hiện hoặc thay cho peer approval. Sprint 5 vẫn đóng; chưa áp migration/grants/seed lên Neon chung. Sau CI mới, dùng SHA/run URL thật để bổ sung kết luận PR; không tự đóng #13/#40 hoặc chốt rollout.

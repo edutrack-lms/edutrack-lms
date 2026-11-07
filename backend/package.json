@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node index.js",
     "db:check": "node scripts/check-db.js",
+    "analytics:capture": "node scripts/capture-analytics.js",
     "db:preflight": "node scripts/preflight-analytics-db.js",
     "db:fixture:s6": "node scripts/create-analytics-fixture.js",
     "test": "node --test tests/*.test.js",

@@ -1003,7 +1003,7 @@ Scenario: Cung cấp API phân tích lớp học và lệnh vận hành Snapshot
 
 #### [QA-ANALYTICS-01] Thiết lập Ma trận Kiểm thử Sprint 6 & Đối chứng 3 Bộ Dữ liệu Mẫu
 
-- **Assignee:** Nguyễn Hữu Tài
+- **Assignee:** Nguyễn Minh Quân (tiếp nhận thực thi QA từ Nguyễn Hữu Tài ngày 07/11/2026; giữ nguyên nguồn ma trận và bằng chứng Tài đã bàn giao)
 
 - **Nhiệm vụ phối hợp:** Sử dụng 3 bộ dữ liệu do Linh bàn giao; kiểm tra CI trên SHA tích hợp.
 
@@ -1014,7 +1014,7 @@ Scenario: Cung cấp API phân tích lớp học và lệnh vận hành Snapshot
 ```gherkin
 Scenario: Đối chứng số liệu với 3 bộ dữ liệu mẫu tính tay
   Given 3 bộ dữ liệu mẫu chuẩn (Cold-start, In-progress, Full benchmark) do M5 bàn giao
-  When Tài thực thi kiểm thử độc lập trên môi trường test cô lập
+  When người phụ trách QA đối chiếu độc lập theo expected của M5 trên môi trường test cô lập
   Then số liệu tính toán từ API và giá trị lưu trong AnalyticsSnapshot khớp 100% với giá trị tính tay kỳ vọng tại cùng thời điểm capture dữ liệu
   And kiểm tra xác nhận tính bất biến: khi có hoạt động mới phát sinh sau thời điểm capture, API live thay đổi theo dữ liệu mới còn bản ghi snapshot đã chụp trước đó vẫn giữ nguyên (frozen)
   And kiểm tra chính xác các ca biên: lớp chưa có học viên (null), lớp chưa có bài bắt buộc (0%), sinh viên chỉ nộp 1 lần bị trượt
