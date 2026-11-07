@@ -1,0 +1,856 @@
+{
+  "testedCheckout": "3cc4dd4d164ccba7fd157fb24630b90acb93141b",
+  "productReference": "01a3c63f35b0c4ca36d8214911a712592a663925",
+  "productDiff": [],
+  "expectedSource": "#146 head 85dba684f308eae3acbe0ee1c2567282e56b1f1d / docs/analytics-metrics-spec.md",
+  "executor": "Quân tiếp nhận QA từ Tài",
+  "node": "v22.23.4",
+  "qaSourceHashes": {
+    "backend/tests/helpers/official-analytics.js": "e5ce8a680632380dd376c709e10f27e4e90cc6b9ce576c0a2ae8a182bed540a2",
+    "backend/tests/analytics-official-datasets.integration.test.js": "4aa9f81cec3ac464049bd1904fd4ac2e40f1ec07fe934ea2db75f10ca646450e",
+    "tests/sprint6/official/server.cjs": "1982d35aaba4b16729ac7c863b60a3f29efc80b74a4c51cf9265c0a9ef51785f",
+    "tests/sprint6/official/official.spec.js": "77430be1ef8765665d7884e75954ee10914c4aa2faa196306c4f735af7723764",
+    "tests/sprint6/official/playwright.config.js": "5a2c2d28d42eb6edf31acf2d756af7ea5671223d6f2fd7cf5d907f25b89310bb"
+  },
+  "postgres": "14.24",
+  "permissions": {
+    "status": "PASS",
+    "permissionsChecked": true,
+    "runtime": "separate LOGIN",
+    "operator": "separate LOGIN + UPDATE(id)"
+  },
+  "inputKind": "Quiz definitions/start/submit via real API; video Progress and baseline Watch Time are explicit synthetic fixture inputs; +1s Watch Time via HTTP is API instrumentation, not browser playback evidence.",
+  "baseline": {
+    "cold": {
+      "api": {
+        "courseId": "509cf601-0ce2-4609-a1e1-8c90ca2571a9",
+        "totalStudents": 0,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": null,
+        "totalWatchTime": null,
+        "items": [],
+        "page": 1,
+        "limit": 20,
+        "total": 0
+      },
+      "frozen": {
+        "courseId": "509cf601-0ce2-4609-a1e1-8c90ca2571a9",
+        "period": {
+          "start": "2026-11-07T00:00:00",
+          "end": "2026-11-08T00:00:00",
+          "timezone": "Asia/Ho_Chi_Minh"
+        },
+        "created": true,
+        "items": [
+          {
+            "id": "3d4dca1d-504a-42c5-8d23-46741c9b37f1",
+            "metric_type": "averageScore",
+            "metric_value": null,
+            "created_at": "2026-11-07T15:16:24.477Z"
+          },
+          {
+            "id": "f29c0f0d-b430-42e3-9a20-bd1acfa4f174",
+            "metric_type": "completionRate",
+            "metric_value": null,
+            "created_at": "2026-11-07T15:16:24.477Z"
+          },
+          {
+            "id": "4ec19d3b-705f-426f-b14d-e74d2528027a",
+            "metric_type": "passRate",
+            "metric_value": null,
+            "created_at": "2026-11-07T15:16:24.477Z"
+          },
+          {
+            "id": "0c1c1136-b688-4fd2-98ba-94759e386287",
+            "metric_type": "submittedStudentQuizPairs",
+            "metric_value": "0.00",
+            "created_at": "2026-11-07T15:16:24.477Z"
+          },
+          {
+            "id": "ebd940ff-0936-41ed-8732-314298a78659",
+            "metric_type": "totalStudents",
+            "metric_value": "0.00",
+            "created_at": "2026-11-07T15:16:24.477Z"
+          },
+          {
+            "id": "491a7cdf-c4d7-48c2-9638-2f8897927ae3",
+            "metric_type": "totalWatchTime",
+            "metric_value": null,
+            "created_at": "2026-11-07T15:16:24.477Z"
+          }
+        ]
+      },
+      "concurrentCreators": 1,
+      "cliRetry": true
+    },
+    "progress": {
+      "api": {
+        "courseId": "79ed8124-207e-4355-a9b2-b5725483c2c4",
+        "totalStudents": 3,
+        "submittedStudentQuizPairs": 2,
+        "averageScore": 62.5,
+        "passRate": 50,
+        "completionRate": 0,
+        "totalWatchTime": 1250,
+        "items": [
+          {
+            "studentId": "a78d604c-2ca0-415f-8f90-70755c4aea43",
+            "name": "std_01",
+            "courseProgress": {
+              "requiredLessons": 2,
+              "completedLessons": 1,
+              "percent": 50,
+              "completed": false
+            },
+            "submittedStudentQuizPairs": 0,
+            "averageScore": null,
+            "passRate": null
+          },
+          {
+            "studentId": "66ec1807-acc7-44ac-abff-0a170396fb54",
+            "name": "std_02",
+            "courseProgress": {
+              "requiredLessons": 2,
+              "completedLessons": 1,
+              "percent": 50,
+              "completed": false
+            },
+            "submittedStudentQuizPairs": 1,
+            "averageScore": 80,
+            "passRate": 100
+          },
+          {
+            "studentId": "77f96364-7d9f-413f-87fb-9d7a2102c615",
+            "name": "std_03",
+            "courseProgress": {
+              "requiredLessons": 2,
+              "completedLessons": 0,
+              "percent": 0,
+              "completed": false
+            },
+            "submittedStudentQuizPairs": 1,
+            "averageScore": 45,
+            "passRate": 0
+          }
+        ],
+        "page": 1,
+        "limit": 20,
+        "total": 3
+      },
+      "frozen": {
+        "courseId": "79ed8124-207e-4355-a9b2-b5725483c2c4",
+        "period": {
+          "start": "2026-11-07T00:00:00",
+          "end": "2026-11-08T00:00:00",
+          "timezone": "Asia/Ho_Chi_Minh"
+        },
+        "created": true,
+        "items": [
+          {
+            "id": "4ea19f2f-ba5e-475a-a8ec-931512e02c0c",
+            "metric_type": "averageScore",
+            "metric_value": "62.50",
+            "created_at": "2026-11-07T15:16:24.606Z"
+          },
+          {
+            "id": "1c655122-193b-45c5-8f27-2787741f2e67",
+            "metric_type": "completionRate",
+            "metric_value": "0.00",
+            "created_at": "2026-11-07T15:16:24.606Z"
+          },
+          {
+            "id": "6100e930-96b2-467f-9f26-65a05fac98bd",
+            "metric_type": "passRate",
+            "metric_value": "50.00",
+            "created_at": "2026-11-07T15:16:24.606Z"
+          },
+          {
+            "id": "7c415cb4-92f5-4456-a7e7-c74019b482b2",
+            "metric_type": "submittedStudentQuizPairs",
+            "metric_value": "2.00",
+            "created_at": "2026-11-07T15:16:24.606Z"
+          },
+          {
+            "id": "21f30611-d3d6-4567-ba58-bbacb790759a",
+            "metric_type": "totalStudents",
+            "metric_value": "3.00",
+            "created_at": "2026-11-07T15:16:24.606Z"
+          },
+          {
+            "id": "07432eb4-d700-407f-8fb7-7ace32526383",
+            "metric_type": "totalWatchTime",
+            "metric_value": "1250.00",
+            "created_at": "2026-11-07T15:16:24.606Z"
+          }
+        ]
+      },
+      "concurrentCreators": 1,
+      "cliRetry": true
+    },
+    "benchmark": {
+      "api": {
+        "courseId": "d6828ed0-53c0-4141-988a-13883313bc50",
+        "totalStudents": 4,
+        "submittedStudentQuizPairs": 7,
+        "averageScore": 70,
+        "passRate": 71.43,
+        "completionRate": 50,
+        "totalWatchTime": 4750,
+        "items": [
+          {
+            "studentId": "183c1b82-6d07-4759-8fcb-313c1b16fe7a",
+            "name": "A",
+            "courseProgress": {
+              "requiredLessons": 4,
+              "completedLessons": 4,
+              "percent": 100,
+              "completed": true
+            },
+            "submittedStudentQuizPairs": 2,
+            "averageScore": 100,
+            "passRate": 100
+          },
+          {
+            "studentId": "068da80b-8d00-4a5f-9ed3-56388530f990",
+            "name": "B",
+            "courseProgress": {
+              "requiredLessons": 4,
+              "completedLessons": 3,
+              "percent": 75,
+              "completed": false
+            },
+            "submittedStudentQuizPairs": 2,
+            "averageScore": 65,
+            "passRate": 50
+          },
+          {
+            "studentId": "e2fb0227-ea9f-4eb2-a9bd-8703564b3dfe",
+            "name": "C",
+            "courseProgress": {
+              "requiredLessons": 4,
+              "completedLessons": 0,
+              "percent": 0,
+              "completed": false
+            },
+            "submittedStudentQuizPairs": 1,
+            "averageScore": 0,
+            "passRate": 0
+          },
+          {
+            "studentId": "b31d0371-cb2a-4774-a8bf-7ec6be079cf1",
+            "name": "D",
+            "courseProgress": {
+              "requiredLessons": 4,
+              "completedLessons": 4,
+              "percent": 100,
+              "completed": true
+            },
+            "submittedStudentQuizPairs": 2,
+            "averageScore": 80,
+            "passRate": 100
+          }
+        ],
+        "page": 1,
+        "limit": 20,
+        "total": 4
+      },
+      "frozen": {
+        "courseId": "d6828ed0-53c0-4141-988a-13883313bc50",
+        "period": {
+          "start": "2026-11-07T00:00:00",
+          "end": "2026-11-08T00:00:00",
+          "timezone": "Asia/Ho_Chi_Minh"
+        },
+        "created": false,
+        "items": [
+          {
+            "id": "af597319-e38c-4f59-b2ba-0cd259ca1631",
+            "metric_type": "averageScore",
+            "metric_value": "70.00",
+            "created_at": "2026-11-07T15:16:24.779Z"
+          },
+          {
+            "id": "9a8c3ee6-858b-4a0e-85ea-2aaadd0938ed",
+            "metric_type": "completionRate",
+            "metric_value": "50.00",
+            "created_at": "2026-11-07T15:16:24.779Z"
+          },
+          {
+            "id": "d1d11d7b-b512-43d9-9333-502b70002513",
+            "metric_type": "passRate",
+            "metric_value": "71.43",
+            "created_at": "2026-11-07T15:16:24.779Z"
+          },
+          {
+            "id": "e6d4ff0a-ac16-4ca5-8f18-678261311662",
+            "metric_type": "submittedStudentQuizPairs",
+            "metric_value": "7.00",
+            "created_at": "2026-11-07T15:16:24.779Z"
+          },
+          {
+            "id": "314f48e4-38fe-46b9-a23c-0dcfa72faca5",
+            "metric_type": "totalStudents",
+            "metric_value": "4.00",
+            "created_at": "2026-11-07T15:16:24.779Z"
+          },
+          {
+            "id": "1822b605-dc80-4e94-bed4-6502435fa13d",
+            "metric_type": "totalWatchTime",
+            "metric_value": "4750.00",
+            "created_at": "2026-11-07T15:16:24.779Z"
+          }
+        ]
+      },
+      "concurrentCreators": 1,
+      "cliRetry": true
+    }
+  },
+  "activity": {
+    "cold": {
+      "api": {
+        "courseId": "509cf601-0ce2-4609-a1e1-8c90ca2571a9",
+        "totalStudents": 1,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": 0,
+        "totalWatchTime": null,
+        "items": [
+          {
+            "studentId": "a78d604c-2ca0-415f-8f90-70755c4aea43",
+            "name": "std_01",
+            "courseProgress": {
+              "requiredLessons": 3,
+              "completedLessons": 0,
+              "percent": 0,
+              "completed": false
+            },
+            "submittedStudentQuizPairs": 0,
+            "averageScore": null,
+            "passRate": null
+          }
+        ],
+        "page": 1,
+        "limit": 20,
+        "total": 1
+      },
+      "frozenUnchanged": true,
+      "next": {
+        "courseId": "509cf601-0ce2-4609-a1e1-8c90ca2571a9",
+        "period": {
+          "start": "2026-11-08T00:00:00",
+          "end": "2026-11-09T00:00:00",
+          "timezone": "Asia/Ho_Chi_Minh"
+        },
+        "created": true,
+        "items": [
+          {
+            "id": "e8cabf81-1306-426e-9f53-95ae658be023",
+            "metric_type": "averageScore",
+            "metric_value": null,
+            "created_at": "2026-11-07T15:16:26.494Z"
+          },
+          {
+            "id": "97afa999-2dc8-4954-9f22-cc17e891bb90",
+            "metric_type": "completionRate",
+            "metric_value": "0.00",
+            "created_at": "2026-11-07T15:16:26.494Z"
+          },
+          {
+            "id": "c202346e-3954-48ba-adb8-4fd7b6a58ca3",
+            "metric_type": "passRate",
+            "metric_value": null,
+            "created_at": "2026-11-07T15:16:26.494Z"
+          },
+          {
+            "id": "59573c53-284f-454e-ad8c-f8b5fe1f319b",
+            "metric_type": "submittedStudentQuizPairs",
+            "metric_value": "0.00",
+            "created_at": "2026-11-07T15:16:26.494Z"
+          },
+          {
+            "id": "56e20a0d-fb1b-4e74-a7b8-e669e84aafb6",
+            "metric_type": "totalStudents",
+            "metric_value": "1.00",
+            "created_at": "2026-11-07T15:16:26.494Z"
+          },
+          {
+            "id": "623bbe13-1a95-44b2-ab93-debc8a45c64f",
+            "metric_type": "totalWatchTime",
+            "metric_value": null,
+            "created_at": "2026-11-07T15:16:26.494Z"
+          }
+        ]
+      }
+    },
+    "progress": {
+      "api": {
+        "courseId": "79ed8124-207e-4355-a9b2-b5725483c2c4",
+        "totalStudents": 3,
+        "submittedStudentQuizPairs": 3,
+        "averageScore": 75,
+        "passRate": 66.67,
+        "completionRate": 33.33,
+        "totalWatchTime": 1251,
+        "items": [
+          {
+            "studentId": "a78d604c-2ca0-415f-8f90-70755c4aea43",
+            "name": "std_01",
+            "courseProgress": {
+              "requiredLessons": 2,
+              "completedLessons": 2,
+              "percent": 100,
+              "completed": true
+            },
+            "submittedStudentQuizPairs": 1,
+            "averageScore": 100,
+            "passRate": 100
+          },
+          {
+            "studentId": "66ec1807-acc7-44ac-abff-0a170396fb54",
+            "name": "std_02",
+            "courseProgress": {
+              "requiredLessons": 2,
+              "completedLessons": 1,
+              "percent": 50,
+              "completed": false
+            },
+            "submittedStudentQuizPairs": 1,
+            "averageScore": 80,
+            "passRate": 100
+          },
+          {
+            "studentId": "77f96364-7d9f-413f-87fb-9d7a2102c615",
+            "name": "std_03",
+            "courseProgress": {
+              "requiredLessons": 2,
+              "completedLessons": 0,
+              "percent": 0,
+              "completed": false
+            },
+            "submittedStudentQuizPairs": 1,
+            "averageScore": 45,
+            "passRate": 0
+          }
+        ],
+        "page": 1,
+        "limit": 20,
+        "total": 3
+      },
+      "frozenUnchanged": true,
+      "next": {
+        "courseId": "79ed8124-207e-4355-a9b2-b5725483c2c4",
+        "period": {
+          "start": "2026-11-08T00:00:00",
+          "end": "2026-11-09T00:00:00",
+          "timezone": "Asia/Ho_Chi_Minh"
+        },
+        "created": true,
+        "items": [
+          {
+            "id": "e5fcae12-e4e1-47bc-9632-e18fcdacc9b3",
+            "metric_type": "averageScore",
+            "metric_value": "75.00",
+            "created_at": "2026-11-07T15:16:28.542Z"
+          },
+          {
+            "id": "fbb51e5e-7bf5-4855-8cec-035a62d52698",
+            "metric_type": "completionRate",
+            "metric_value": "33.33",
+            "created_at": "2026-11-07T15:16:28.542Z"
+          },
+          {
+            "id": "9379a7b7-ac01-4be6-83d9-ebb8e1cc5b29",
+            "metric_type": "passRate",
+            "metric_value": "66.67",
+            "created_at": "2026-11-07T15:16:28.542Z"
+          },
+          {
+            "id": "d3573dd3-d6f9-4ccf-b137-d87026b72bc3",
+            "metric_type": "submittedStudentQuizPairs",
+            "metric_value": "3.00",
+            "created_at": "2026-11-07T15:16:28.542Z"
+          },
+          {
+            "id": "687e12ff-f17e-4f59-98df-82ce01606086",
+            "metric_type": "totalStudents",
+            "metric_value": "3.00",
+            "created_at": "2026-11-07T15:16:28.542Z"
+          },
+          {
+            "id": "28d52787-4492-4bfc-bd93-dde730bf6454",
+            "metric_type": "totalWatchTime",
+            "metric_value": "1251.00",
+            "created_at": "2026-11-07T15:16:28.542Z"
+          }
+        ]
+      }
+    },
+    "benchmark": {
+      "api": {
+        "courseId": "d6828ed0-53c0-4141-988a-13883313bc50",
+        "totalStudents": 4,
+        "submittedStudentQuizPairs": 8,
+        "averageScore": 68.75,
+        "passRate": 75,
+        "completionRate": 50,
+        "totalWatchTime": 4751,
+        "items": [
+          {
+            "studentId": "183c1b82-6d07-4759-8fcb-313c1b16fe7a",
+            "name": "A",
+            "courseProgress": {
+              "requiredLessons": 4,
+              "completedLessons": 4,
+              "percent": 100,
+              "completed": true
+            },
+            "submittedStudentQuizPairs": 2,
+            "averageScore": 100,
+            "passRate": 100
+          },
+          {
+            "studentId": "068da80b-8d00-4a5f-9ed3-56388530f990",
+            "name": "B",
+            "courseProgress": {
+              "requiredLessons": 4,
+              "completedLessons": 3,
+              "percent": 75,
+              "completed": false
+            },
+            "submittedStudentQuizPairs": 2,
+            "averageScore": 65,
+            "passRate": 50
+          },
+          {
+            "studentId": "e2fb0227-ea9f-4eb2-a9bd-8703564b3dfe",
+            "name": "C",
+            "courseProgress": {
+              "requiredLessons": 4,
+              "completedLessons": 1,
+              "percent": 25,
+              "completed": false
+            },
+            "submittedStudentQuizPairs": 2,
+            "averageScore": 30,
+            "passRate": 50
+          },
+          {
+            "studentId": "b31d0371-cb2a-4774-a8bf-7ec6be079cf1",
+            "name": "D",
+            "courseProgress": {
+              "requiredLessons": 4,
+              "completedLessons": 4,
+              "percent": 100,
+              "completed": true
+            },
+            "submittedStudentQuizPairs": 2,
+            "averageScore": 80,
+            "passRate": 100
+          }
+        ],
+        "page": 1,
+        "limit": 20,
+        "total": 4
+      },
+      "frozenUnchanged": true,
+      "next": {
+        "courseId": "d6828ed0-53c0-4141-988a-13883313bc50",
+        "period": {
+          "start": "2026-11-08T00:00:00",
+          "end": "2026-11-09T00:00:00",
+          "timezone": "Asia/Ho_Chi_Minh"
+        },
+        "created": true,
+        "items": [
+          {
+            "id": "41471302-f048-47ad-8777-253d7fd760b7",
+            "metric_type": "averageScore",
+            "metric_value": "68.75",
+            "created_at": "2026-11-07T15:16:30.684Z"
+          },
+          {
+            "id": "e710d9ab-41af-4b1b-a9cb-ac07e4d67de5",
+            "metric_type": "completionRate",
+            "metric_value": "50.00",
+            "created_at": "2026-11-07T15:16:30.684Z"
+          },
+          {
+            "id": "b2a3de65-1d1b-4b84-a6a6-726a59bff719",
+            "metric_type": "passRate",
+            "metric_value": "75.00",
+            "created_at": "2026-11-07T15:16:30.684Z"
+          },
+          {
+            "id": "98da3ff2-e12a-43f2-9ca9-d9dcb140729a",
+            "metric_type": "submittedStudentQuizPairs",
+            "metric_value": "8.00",
+            "created_at": "2026-11-07T15:16:30.684Z"
+          },
+          {
+            "id": "9309749a-8f8a-42a5-bdac-afc1ba2ebf38",
+            "metric_type": "totalStudents",
+            "metric_value": "4.00",
+            "created_at": "2026-11-07T15:16:30.684Z"
+          },
+          {
+            "id": "736d2732-b2fd-4441-982e-7cffb5eda1ee",
+            "metric_type": "totalWatchTime",
+            "metric_value": "4751.00",
+            "created_at": "2026-11-07T15:16:30.684Z"
+          }
+        ]
+      }
+    }
+  },
+  "attempts": [
+    {
+      "dataset": "crs_prog_02",
+      "student": "std_02",
+      "quiz": 1,
+      "attempt": 1,
+      "earned": 40,
+      "total": 100,
+      "score": 40,
+      "passed": false
+    },
+    {
+      "dataset": "crs_prog_02",
+      "student": "std_02",
+      "quiz": 1,
+      "attempt": 2,
+      "earned": 80,
+      "total": 100,
+      "score": 80,
+      "passed": true
+    },
+    {
+      "dataset": "crs_prog_02",
+      "student": "std_03",
+      "quiz": 1,
+      "attempt": 1,
+      "earned": 45,
+      "total": 100,
+      "score": 45,
+      "passed": false
+    },
+    {
+      "dataset": "crs_bench_03",
+      "student": "A",
+      "quiz": 1,
+      "attempt": 1,
+      "earned": 100,
+      "total": 100,
+      "score": 100,
+      "passed": true
+    },
+    {
+      "dataset": "crs_bench_03",
+      "student": "A",
+      "quiz": 2,
+      "attempt": 1,
+      "earned": 20000,
+      "total": 20000,
+      "score": 100,
+      "passed": true
+    },
+    {
+      "dataset": "crs_bench_03",
+      "student": "B",
+      "quiz": 1,
+      "attempt": 1,
+      "earned": 70,
+      "total": 100,
+      "score": 70,
+      "passed": true
+    },
+    {
+      "dataset": "crs_bench_03",
+      "student": "B",
+      "quiz": 2,
+      "attempt": 1,
+      "earned": 11999,
+      "total": 20000,
+      "score": 60,
+      "passed": false
+    },
+    {
+      "dataset": "crs_bench_03",
+      "student": "B",
+      "quiz": 1,
+      "attempt": 2,
+      "earned": 40,
+      "total": 100,
+      "score": 40,
+      "passed": false
+    },
+    {
+      "dataset": "crs_bench_03",
+      "student": "C",
+      "quiz": 1,
+      "attempt": 1,
+      "earned": 0,
+      "total": 100,
+      "score": 0,
+      "passed": false
+    },
+    {
+      "dataset": "crs_bench_03",
+      "student": "D",
+      "quiz": 1,
+      "attempt": 1,
+      "earned": 80,
+      "total": 100,
+      "score": 80,
+      "passed": true
+    },
+    {
+      "dataset": "crs_bench_03",
+      "student": "D",
+      "quiz": 2,
+      "attempt": 1,
+      "earned": 16000,
+      "total": 20000,
+      "score": 80,
+      "passed": true
+    },
+    {
+      "dataset": "crs_bench_03",
+      "student": "E",
+      "quiz": 1,
+      "attempt": 1,
+      "earned": 90,
+      "total": 100,
+      "score": 90,
+      "passed": true
+    },
+    {
+      "dataset": "crs_bench_03",
+      "student": "E",
+      "quiz": 2,
+      "attempt": 1,
+      "earned": 18000,
+      "total": 20000,
+      "score": 90,
+      "passed": true
+    },
+    {
+      "dataset": "crs_prog_02",
+      "student": "std_01",
+      "quiz": 1,
+      "attempt": 1,
+      "earned": 100,
+      "total": 100,
+      "score": 100,
+      "passed": true
+    },
+    {
+      "dataset": "crs_bench_03",
+      "student": "C",
+      "quiz": 2,
+      "attempt": 1,
+      "earned": 12000,
+      "total": 20000,
+      "score": 60,
+      "passed": true
+    }
+  ],
+  "chromium": "156.0.8078.4",
+  "browserResults": [
+    {
+      "name": "cold-baseline",
+      "expected": {
+        "totalStudents": 0,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": null,
+        "totalWatchTime": null
+      },
+      "api": true,
+      "ui": true,
+      "pass": true
+    },
+    {
+      "name": "cold-after-activity",
+      "expected": {
+        "totalStudents": 1,
+        "submittedStudentQuizPairs": 0,
+        "averageScore": null,
+        "passRate": null,
+        "completionRate": 0,
+        "totalWatchTime": null
+      },
+      "api": true,
+      "db": true,
+      "cliFrozen": true,
+      "nextSnapshot": true,
+      "ui": true,
+      "pass": true
+    },
+    {
+      "name": "progress-baseline",
+      "expected": {
+        "totalStudents": 3,
+        "submittedStudentQuizPairs": 2,
+        "averageScore": 62.5,
+        "passRate": 50,
+        "completionRate": 0,
+        "totalWatchTime": 1250
+      },
+      "api": true,
+      "ui": true,
+      "pass": true
+    },
+    {
+      "name": "progress-after-activity",
+      "expected": {
+        "totalStudents": 3,
+        "submittedStudentQuizPairs": 3,
+        "averageScore": 75,
+        "passRate": 66.67,
+        "completionRate": 33.33,
+        "totalWatchTime": 1251
+      },
+      "api": true,
+      "db": true,
+      "cliFrozen": true,
+      "nextSnapshot": true,
+      "ui": true,
+      "pass": true
+    },
+    {
+      "name": "benchmark-baseline",
+      "expected": {
+        "totalStudents": 4,
+        "submittedStudentQuizPairs": 7,
+        "averageScore": 70,
+        "passRate": 71.43,
+        "completionRate": 50,
+        "totalWatchTime": 4750
+      },
+      "api": true,
+      "ui": true,
+      "pass": true
+    },
+    {
+      "name": "benchmark-after-activity",
+      "expected": {
+        "totalStudents": 4,
+        "submittedStudentQuizPairs": 8,
+        "averageScore": 68.75,
+        "passRate": 75,
+        "completionRate": 50,
+        "totalWatchTime": 4751
+      },
+      "api": true,
+      "db": true,
+      "cliFrozen": true,
+      "nextSnapshot": true,
+      "ui": true,
+      "pass": true
+    }
+  ]
+}
