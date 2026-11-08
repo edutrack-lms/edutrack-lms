@@ -35,4 +35,20 @@ Docker PG14.24 riêng, schema `s7_tu_d0_analyzed`; dùng `pg_dump --format=custo
 
 Có thể kiểm lại bằng `S7_BACKEND_DIR=/absolute/backend node scripts/sprint7-verify-local-restore.cjs /absolute/private/fixture.json`. Script chỉ đọc, giới hạn loopback DB test, không tự backup/restore/drop. DB đích kiểm có tên cố định như trên.
 
-Drill dùng `--no-owner --no-acl`: **chưa kiểm phục hồi role/grants/ownership**, full database/extensions/cloud recovery, app trên bản restore, RPO/RTO hay target Neon. Vì vậy #50 tiếp tục mở. Bước tiếp theo là nhóm chỉ định target và kế hoạch triển khai; không yêu cầu chạy lại toàn bộ S6 để chờ Neon.
+Giới hạn **lượt D0 trên**: dùng `--no-owner --no-acl`, chưa kiểm phục hồi role/grants/ownership, full database/extensions/cloud recovery, app trên bản restore, RPO/RTO hay target Neon. Kết quả lịch sử này giữ nguyên nguồn, không đổi thành đã chạy đủ phạm vi.
+
+## Bổ sung 09/11/2026 — phục hồi owner/quyền và chạy ứng dụng local
+
+Đã hoàn thành lượt độc lập không cần chờ review: backup schema **giữ owner/ACL**, backup role không mang password hash PostgreSQL; restore sang container PG14.24 mới hoàn toàn, role credentials được đặt mới qua cấu hình private. Node22.23.4; code app S6 không đổi tại `adacf731a6e9a1c0638415d0905e7d710a761d1c`, baseline product `1fa32e5`; script diễn tập còn local chưa commit lúc chạy.
+
+- Trước smoke: 16 bảng khớp count/hash, 65 object owner, 94 cột, 49 index, 56 constraints; 7 role attributes và ACL schema/bảng/cột khớp. Đối chiếu constraint có một quy tắc tương đương deparse PostgreSQL14 được nêu riêng, không bỏ qua mọi khác biệt SQL.
+- Preflight nguồn/trước smoke/sau smoke đều PASS. Kết nối runtime/operator thật bị từ chối ba lệnh UPDATE trái policy với `42501`; operator vẫn có UPDATE(id) courses và capture được batch6 metric.
+- 12 HTTP checks trên ứng dụng dùng runtime đã restore: login, MyCourses, đọc/ghi progress, watch start/update/retry, basic Analytics, publish/unpublish. Watch tăng theo thời gian thực mô phỏng, retry không cộng đôi; Audit có hai action và actor JWT đúng.
+- Capture rồi thêm activity, retry giữ nguyên ID/value/created_at của6 Snapshot, có so timestamp dạng text giữ độ chính xác microsecond. Dữ liệu và catalog nguồn được đối chiếu trước/sau và không đổi.
+- Guard từ chối source remote và target đã tồn tại, không tạo/ghi đè container. Container test được dừng sau kiểm; backup/credentials nằm private, không vào Git.
+
+[Biên bản, cách tái hiện và raw report](evidence/sprint7-tu-recovery-20261109/README.md). Đây vẫn là **schema-scoped recovery trên dữ liệu synthetic**, chưa phải full DB/cloud/PITR, chưa có RPO/RTO được duyệt và chưa triển khai Neon. #50 tiếp tục mở; rollout chung chờ nhóm chỉ định target theo #51, không yêu cầu chạy lại toàn bộ S6 để chờ môi trường.
+
+## Delta theo review checker PR150
+
+Đã sửa checker D0 để chặn source trùng DB đích và xác nhận namespace/current_schema đúng trên **cả hai** connection trước inventory; không fallback public. Thêm11 unit regression trong bộ Backend tự được CI nhận,8 ca PostgreSQL riêng và đối chiếu4 false match trước/sau sửa. Checker mới đọc lại bản restore16 bảng vẫn khớp. [Evidence delta](evidence/sprint7-tu-restore-guards-20261109/README.md); không chạy lại toàn bộ D0/S6 hoặc sửa workflow chung. CI head mới chờ chạy/xác nhận trên GitHub.

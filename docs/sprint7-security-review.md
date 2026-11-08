@@ -53,3 +53,9 @@ Chưa có query mới để EXPLAIN nên **T0 chưa hoàn tất**, chưa đủ c
 - D0 Tú mới chạy: xem [biên bản D0](evidence/sprint7-tu-d0/README.md); chưa có kết luận PASS SEC-01–08 hoặc Closes #45.
 - Nhận product SHA API từ Quân, expected từ Linh; probe SEC, chụp evidence đúng người/commit/môi trường/expected/actual; gửi finding có bước tái hiện. Quân sửa Backend/shared CI, An phối hợp UI/CORS. Không sửa router/OpenAPI/CI chung ở nhánh review này.
 - #45 chỉ đóng sau khi đủ AC và peer review. Nhánh hiện dùng Refs #45 #43 #44 #50.
+
+## Bổ sung review thiết kế PR151 và recovery local
+
+Ngày09/11: đã rà PR151 head `6bc3a48` theo nguồn/quyền/timestamp/kế hoạch tải; [nhận xét và hai điểm cần làm rõ](sprint7-pr151-tu-review.md). Các probe NUMERIC/UTC là kiểm semantics DB, không phải expected của Linh hoặc actual API Sprint7. Chưa gửi GitHub Approve/comment tự động.
+
+Đã bổ sung [recovery drill giữ owner/ACL và app smoke](evidence/sprint7-tu-recovery-20261109/README.md) trên container mới; nguồn không đổi, target runtime/operator thật qua preflight và probe. Phần này phục vụ chuẩn bị #50, không đổi trạng thái #45/#46 thành PASS, không nhận là rollout Neon và không cộng12 HTTP smoke vào suite Backend245 cũ.
