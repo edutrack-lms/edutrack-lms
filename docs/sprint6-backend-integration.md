@@ -1,5 +1,7 @@
 # Bàn giao Backend tích hợp Sprint 6 — 01/11/2026
 
+> **Cập nhật 08/11/2026:** #139 đã merge tại main `1b1dcae`. CI cuối của implementation đạt 255 Backend / 54 Frontend / 115 regression / 6 official browser cases. [Kết luận nghiệm thu](sprint6-review.md) và [bàn giao rollout #50](sprint6-rollout-handoff.md) thay các mục chờ tích hợp/review/expected trong checkpoint 01/11 bên dưới. Giữ nguyên nguồn và số liệu lịch sử; không nhận thành đã áp lên Neon.
+
 Refs #139, #138, #142, #141, #143, #40, #42, #13.
 
 ## Phiên bản và phạm vi đã hoàn tất

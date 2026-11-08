@@ -16,7 +16,7 @@
 | **Sprint 3** | Quản lý khóa học & Enrollment | 8 | **Đã hoàn thành** — Hoàn tất luồng API và UI cho Course/Enrollment (PR #78, #79, #80), chốt contract OpenAPI. Chi tiết tại `docs/sprint3-review.md`. |
 | **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | **Đã hoàn thành** — Đã nghiệm thu đầy đủ luồng Video, Progress, Resume; phần kiểm thử chuyển tiếp đã được khép lại tại mốc kết luận Sprint 5. Xem `docs/sprint4-review.md`. |
 | **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 8 | **Đã hoàn thành** — Đã nghiệm thu toàn bộ tính năng lõi (Quiz, Course Progress, Dashboards cơ bản), PR #136 đã merge; các issue #116, #33, #37 đã đóng tại mốc main `1fadaa9`. Xem `docs/sprint5-review.md`. |
-| **Sprint 6** | Nền tảng Analytics cơ bản, Khung biểu đồ Dashboard, AnalyticsSnapshot & Audit Log | 3 | **AC đang review (PR #138)** — 3 issue gốc: #13 Frontend (dựng khung), #40 Database (nâng cấp schema snapshot/audit), #42 PM (công thức metrics & 3 bộ dữ liệu mẫu); bổ sung pipeline tracking Watch Time tối thiểu. |
+| **Sprint 6** | Nền tảng Analytics cơ bản, Khung biểu đồ Dashboard, AnalyticsSnapshot & Audit Log | 3 | **Đã nghiệm thu code/QA** — #139 đã merge tại main `1b1dcae`; CI đạt 255 Backend / 54 Frontend / 115 regression / 6 official browser cases. Hồ sơ này chốt #13/#40 theo AC đã đạt; #42 đã đóng qua #146. Rollout môi trường chung chuyển sang #50, phối hợp #51. Xem `docs/sprint6-review.md`. |
 | **Sprint 7** | Video Analytics nâng cao & At-risk Flag | 8 | Tiêu đề + User Story tóm tắt |
 | **Sprint 8** | Testing, Deployment & Báo cáo bảo vệ | 5 | Tiêu đề + User Story tóm tắt |
 
@@ -877,6 +877,7 @@ Scenario: Tỷ lệ đạt tính trên các cặp sinh viên/quiz đã nộp
 >   - **#13 — FE-ANALYTICS-01 (An):** Khung biểu đồ Instructor Analytics (UI-08), hiển thị chỉ số có sẵn, tách 3 trạng thái Loading / Empty / Error; khung 2 biểu đồ chờ Linh & Quân chốt DTO series.
 >   - **#40 — DB-AUDIT-01 (Tú):** Migration nâng cấp sau 005 cho 3 bảng sẵn có (`watch_sessions`, `analytics_snapshots`, `audit_logs`).
 > - **Bổ sung Pipeline Watch Time tối thiểu:** Player phát event $\rightarrow$ API start/sample $\rightarrow$ ghi nhận `watch_sessions` $\rightarrow$ QA kiểm thử tương tranh/out-of-order.
+> - **Kết luận ngày 08/11/2026:** Nghiệm thu phạm vi code/QA trên DB test cô lập và CI đã xác minh. Rollout Neon/môi trường chung được bàn giao cho Tú tại #50, Quân phối hợp kiểm ứng dụng; không giữ #13/#40 mở chỉ để chờ deployment. Việc đóng hai issue thực hiện qua PR hồ sơ nghiệm thu, không suy ra đã rollout. Chi tiết và nguồn evidence ở `docs/sprint6-review.md` và `docs/sprint6-rollout-handoff.md`.
 
 #### [FE-ANALYTICS-01] Dựng khung Instructor Analytics Dashboard bằng chart.js/recharts (UI-08)
 
@@ -913,6 +914,7 @@ Scenario: Xử lý độc lập 3 trạng thái giao diện (Loading, Empty, Err
 - **Assignee:** Phạm Văn Tú
 
 - **Nhiệm vụ phối hợp:** Quân (Backend) rà soát transaction và kết nối service; Tài (QA) kiểm thử preflight dữ liệu và quyền runtime.
+- **Bàn giao nghiệm thu:** Quân tiếp nhận thực thi QA từ Tài ngày 07/11; code/schema/quyền của Sprint 6 đã đạt. Rollout môi trường chung tiếp tục ở #50 theo quyết định 08/11, giữ nguyên AC dưới đây.
 
 - **User Story:** Là một Kỹ sư Cơ sở dữ liệu, tôi muốn viết migration nâng cấp cấu trúc cho 3 bảng đã có (`analytics_snapshots`, `audit_logs`, `watch_sessions`), để hỗ trợ lưu ảnh chụp định kỳ bất biến, ghi nhật ký kiểm toán an toàn và thu thập phiên xem video.
 
