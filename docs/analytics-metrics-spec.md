@@ -1,5 +1,7 @@
 # ĐẶC TẢ CÔNG THỨC SỐ LIỆU PHÂN TÍCH & 3 BỘ DỮ LIỆU MẪU ĐỐI CHỨNG (ANALYTICS METRICS SPECIFICATION & GROUND TRUTH DATASETS)
 
+> **Chuyển tiếp Sprint 7 (Quân, 08/11/2026):** công thức/samples/khung Snapshot Sprint 6 trong tài liệu này giữ nguyên. Các phần trước đây chỉ đề xuất Drop-off Curve/series ở Sprint 7 được chốt theo [contract mới](sprint7-contract.md): module completion, histogram best stored learner/quiz pairs, position-session Drop-off proxy và At-risk theo luật. Không nhận proxy thành exit time hoặc playback thực. Linh cung cấp bốn bộ expected Sprint 7 riêng; không sửa số liệu ba bộ đã nghiệm thu Sprint 6 để khớp tính năng mới.
+
 - **Dự án:** EduTrack LMS — Learning Management System & Video Course Analytics
 - **Phân hệ:** Learning Analytics, Khung Dashboard biểu đồ & AnalyticsSnapshot (Sprint 6)
 - **Tác giả:** Trần Nguyễn Nhật Linh (M5 — PO/BA & Video Analytics Lead)
