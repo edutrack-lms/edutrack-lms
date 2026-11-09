@@ -4,14 +4,12 @@ import { createRoot } from 'react-dom/client'
 import { useState } from 'react'
 import { InstructorDashboard } from '@/pages/instructor/InstructorDashboard'
 import { api } from '@/lib/api'
-import { useAuthStore } from '@/store/authStore'
+import { initializePreviewAuth } from '@/tests/helpers/previewAuth'
 import { overviewFixture, videosFixture, quizzesFixture, riskFixture, fixtureSource } from '@/tests/fixtures/sprint7'
 import '@/index.css'
 
 if (import.meta.env.DEV) {
-  // Keep mock identity in memory; never overwrite a saved login.
-  useAuthStore.persist.setOptions({ storage: undefined })
-  useAuthStore.setState({ user: { id: 'mock-owner', name: 'Giảng viên mẫu', email: 'mock@example.invalid', role: 'instructor' }, token: null, refreshToken: null })
+  initializePreviewAuth()
   let scenario = 'normal'
   api.defaults.adapter = async config => {
     await new Promise(resolve => setTimeout(resolve, config.url?.includes('/course-b/') ? 50 : 250))
