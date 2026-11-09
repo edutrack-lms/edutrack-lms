@@ -17,7 +17,7 @@
 | **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | **Đã hoàn thành** — Đã nghiệm thu đầy đủ luồng Video, Progress, Resume; phần kiểm thử chuyển tiếp đã được khép lại tại mốc kết luận Sprint 5. Xem `docs/sprint4-review.md`. |
 | **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 8 | **Đã hoàn thành** — Đã nghiệm thu toàn bộ tính năng lõi (Quiz, Course Progress, Dashboards cơ bản), PR #136 đã merge; các issue #116, #33, #37 đã đóng tại mốc main `1fadaa9`. Xem `docs/sprint5-review.md`. |
 | **Sprint 6** | Nền tảng Analytics cơ bản, Khung biểu đồ Dashboard, AnalyticsSnapshot & Audit Log | 3 | **Đã nghiệm thu code/QA** — #139 đã merge tại main `1b1dcae`; CI đạt 255 Backend / 54 Frontend / 115 regression / 6 official browser cases. Hồ sơ này chốt #13/#40 theo AC đã đạt; #42 đã đóng qua #146. Rollout môi trường chung chuyển sang #50, phối hợp #51. Xem `docs/sprint6-review.md`. |
-| **Sprint 7** | Video Analytics nâng cao & At-risk Flag | 8 | Tiêu đề + User Story tóm tắt |
+| **Sprint 7** | Analytics nâng cao & Cảnh báo học viên (At-risk) | 8 | **Đã hoàn thiện Gherkin AC** — Khớp contract thiết kế D0 (PR #151); phân rã 8 issue: An (#14, #15), Quân (#43, #44, điều phối #47), Tú (#45, #46), Linh (#48). Baseline main `1fa32e5`. |
 | **Sprint 8** | Testing, Deployment & Báo cáo bảo vệ | 5 | Tiêu đề + User Story tóm tắt |
 
 ---
@@ -1031,21 +1031,254 @@ Scenario: Kiểm thử tự động Pipeline Watch Time và Audit Log
 
 ### SPRINT 7: Video Analytics nâng cao & At-risk flag
 
+> **Mốc bắt đầu (Sprint 7 Baseline):** `main` @ `1fa32e5480174afbb6274cf430481dc2e242990b` (sau khi merge PR #148; Sprint 5 và Sprint 6 giữ nguyên trạng thái đóng).
+> **Nguồn Hợp đồng & Kế hoạch duy nhất:** `docs/sprint7-contract.md` và `docs/sprint7-execution-plan.md` (chốt ngày 08/11/2026, PR #151).
+> **Nguyên tắc kỹ thuật cốt lõi:**
+> - Toàn bộ dữ liệu Analytics và Cảnh báo học viên phản ánh trạng thái hiện tại (**Current-state**) tại thời điểm đọc, chỉ đọc (Read-only); không có date range, không dựng lịch sử quá khứ; không gọi tính toán trong transaction học tập.
+> - Sử dụng thư viện Chart.js có sẵn trong frontend cho các biểu đồ (Module completion bar chart, Score histogram 5 bins, Video position bins chart); không thêm thư viện biểu đồ thứ hai.
+> - Điểm rơi bài giảng video sử dụng cơ chế **Drop-off Proxy** dựa trên phân bố `max_position` của các phiên xem hợp lệ, ghi rõ cảnh báo ảnh hưởng bởi tua/seek.
+> - Phân hệ Cảnh báo học viên (At-risk) tuân thủ luật Heuristic tường minh, hỗ trợ 3 mức cảnh báo (`HIGH_RISK`, `MODERATE_RISK`, `ON_TRACK`) với cơ chế ân hạn 7 ngày đầu (Grace period).
+> - Tính năng nâng cao được bảo vệ bởi Feature Flag `ADVANCED_ANALYTICS_ENABLED` (khi tắt trả về 503 Service Unavailable, LMS lõi vẫn hoạt động bình thường 100%).
+  
 #### [FE-ANALYTICS-02] Hoàn thiện Instructor Analytics Dashboard & Responsive (UI-10)
+
+- **Assignee:** Lê Nguyễn Vạn An (M1)
+
+- **Nhiệm vụ phối hợp:** Quân (Backend) cung cấp API DTO thật; Linh (PO) đối chiếu nhãn và expected.
+
+- **User Story:** Là một Giảng viên (`instructor`), tôi muốn xem các biểu đồ trực quan về tiến độ theo module, phổ điểm quiz, bảng thống kê video/quiz và biểu đồ vị trí xem video trên giao diện chuẩn responsive, để nắm bắt toàn diện tình hình học tập của lớp học trên mọi thiết bị.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Hiển thị Biểu đồ Tiến độ Module và Phổ điểm thi (Module Completion & Score Histogram)
+  Given giảng viên truy cập trang Instructor Analytics Dashboard (UI-08)
+  When dữ liệu tải thành công từ "GET /api/v1/courses/{courseId}/analytics/overview"
+  Then hiển thị biểu đồ cột thể hiện tỷ lệ hoàn thành từng module (sắp xếp theo orderIndex ASC, id ASC)
+  And hiển thị biểu đồ phổ điểm (Score Histogram) chia thành đúng 5 bins cố định: [0,20), [20,40), [40,60), [60,80), [80,100]
+  And tổng số mẫu trong biểu đồ phổ điểm bằng đúng số cặp học viên/quiz đã nộp bài (sampleCount)
+  And nếu khóa học chưa có bài nộp nào, hiển thị nhãn "Chưa có bài nộp" mà không bị lỗi giao diện
+
+Scenario: Hiển thị Bảng Video Analytics kèm Biểu đồ Vị trí xem và Bảng Quiz Analytics
+  Given dữ liệu tải từ "GET /api/v1/courses/{courseId}/analytics/videos" và "GET /api/v1/courses/{courseId}/analytics/quizzes"
+  When giảng viên xem khu vực phân tích Video và Quiz
+  Then hiển thị bảng video kèm số phiên mẫu, tỷ lệ phiên đạt 90%, tổng thời gian xem và biểu đồ 10 bins vị trí tối đa [0,10) ... [90,100]
+  And hiển thị nhãn "Điểm rơi ước tính theo vị trí tối đa" kèm tooltip giải thích rõ số liệu có thể chịu ảnh hưởng do tua/seek
+  And hiển thị bảng quiz kèm số học viên tham gia, số lượt nộp, điểm trung bình, tỷ lệ đạt và câu hỏi khó nhất (hardestQuestion)
+  And các bảng hỗ trợ phân trang (mặc định limit = 20) với dữ liệu hàng ổn định
+
+Scenario: Đảm bảo khả năng tương thích Responsive trên 3 kích thước màn hình (UI-10)
+  Given giao diện Analytics Dashboard trên các thiết bị khác nhau
+  When kiểm tra hiển thị tại độ phân giải Desktop (1440px), Tablet (768px) và Mobile (375px)
+  Then toàn bộ trang web không bị tràn ngang (no horizontal page scroll), các bảng số liệu có vùng cuộn ngang riêng biệt
+  And mỗi panel dữ liệu có trạng thái Loading, Empty và Error/Retry độc lập; lỗi của một panel không làm vỡ các panel còn lại
+```
 
 #### [FE-AI-01] Xây dựng UI cho tính năng Advanced Scope đã chọn
 
+- **Assignee:** Lê Nguyễn Vạn An (M1)
+
+- **Nhiệm vụ phối hợp:** Quân (Backend) cung cấp API DTO; Linh (PO) kiểm tra nhãn hiển thị và mã lý do tiếng Việt.
+
+- **User Story:** Là một Giảng viên hoặc Quản trị viên, tôi muốn có bảng điều khiển riêng hiển thị danh sách học viên có nguy cơ bỏ cuộc kèm bộ lọc và nguyên nhân chi tiết, để kịp thời đưa ra biện pháp hỗ trợ học vụ phù hợp.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Hiển thị Bảng Cảnh báo học viên và Thẻ thống kê tổng quan (Summary)
+  Given người dùng có quyền Giảng viên chủ sở hữu hoặc Quản trị viên
+  When truy cập tab hoặc khu vực "Cảnh báo học viên" và API "GET /api/v1/courses/{courseId}/risk-students" phản hồi thành công
+  Then hiển thị khối thẻ tổng kết (Summary) chứa: Tổng học viên đang học (activeStudents), Số lượng Nguy cơ cao (highRisk), Nguy cơ trung bình (moderateRisk), Chưa có cảnh báo (onTrack)
+  And tổng số lượng 3 mức cảnh báo phải bằng đúng tổng số học viên đang học (activeStudents)
+  And hiển thị bảng danh sách học viên kèm badge mức độ cảnh báo, số ngày không học video, điểm quiz trung bình, tiến độ khóa học và lý do vi phạm chi tiết bằng tiếng Việt
+
+Scenario: Lọc danh sách học viên theo mức độ nguy cơ
+  Given bảng danh sách cảnh báo học viên đang hiển thị
+  When người dùng chọn bộ lọc mức độ: "ALL", "HIGH_RISK", "MODERATE_RISK", hoặc "ON_TRACK"
+  Then danh sách học viên tự động lọc và cập nhật phân trang tương ứng
+  And khối thẻ tổng kết (Summary) ở đầu trang vẫn giữ nguyên số liệu toàn cohort, không bị thay đổi theo bộ lọc hoặc trang hiện tại
+
+Scenario: Xử lý trạng thái khi phân hệ Nâng cao bị tắt qua cấu hình
+  Given tính năng Analytics nâng cao bị tắt bởi hệ thống (ADVANCED_ANALYTICS_ENABLED = false)
+  When người dùng truy cập trang Cảnh báo học viên và nhận mã HTTP 503 ADVANCED_ANALYTICS_DISABLED
+  Then giao diện hiển thị thông báo "Tính năng cảnh báo học viên hiện đang tạm tắt để bảo trì"
+  And toàn bộ các chức năng học tập, xem video, làm quiz và Dashboard cơ bản của LMS vẫn hoạt động bình thường
+```
+
 #### [BE-ANALYTICS-01] Triển khai API Analytics nâng cao (mục 14.2)
+
+- **Assignee:** Nguyễn Minh Quân (M2)
+
+- **Nhiệm vụ phối hợp:** Tú (Database) rà soát truy vấn và index; Linh (PO) đối chiếu công thức và dữ liệu mẫu.
+
+- **User Story:** Là một Lập trình viên Backend, tôi muốn xây dựng 3 endpoint tổng hợp số liệu chuyên sâu về tiến độ module, phổ điểm, thống kê video và bài thi quiz, để cung cấp dữ liệu số học chính xác và tối ưu cho giao diện Dashboard giảng viên.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Cung cấp API Tổng quan lớp học (GET /api/v1/courses/{courseId}/analytics/overview)
+  Given giảng viên sở hữu khóa học gửi yêu cầu hợp lệ
+  When Backend thực thi tính toán trong transaction READ ONLY REPEATABLE READ
+  Then trả về mã HTTP 200 kèm: danh sách modules (kèm completionRate tính trên các bài required hiện tại của từng module)
+  And trả về scoreHistogram với 5 bins cố định: [0,20), [20,40), [40,60), [60,80), [80,100] dựa trên Best Stored Score của các cặp student/quiz đã nộp
+  And nếu khóa học chưa có bài nộp nào thì sampleCount = 0 và cả 5 bins đều có count = 0
+
+Scenario: Cung cấp API Phân tích Video (GET /api/v1/courses/{courseId}/analytics/videos)
+  Given client gửi yêu cầu phân trang hợp lệ (page, limit)
+  When Backend tổng hợp các phiên xem hợp lệ (position sample sessions có tracking_started_at, session_watch_seconds > 0, max_position <= duration)
+  Then trả về totalWatchTime (tổng thời gian xem thực tế), videoCompletionRate (tỷ lệ phiên đạt max_position >= 90% thời lượng)
+  And trả về mảng 10 bins vị trí [0,10) ... [90,100] và dropOffProxy (xác định bin có số lượng dừng xem lớn nhất trong 9 bins dưới 90%)
+  And nếu không có phiên xem nào dưới 90% thì dropOffProxy trả về null
+
+Scenario: Cung cấp API Phân tích Quiz (GET /api/v1/courses/{courseId}/analytics/quizzes)
+  Given client gửi yêu cầu phân trang hợp lệ
+  When Backend tổng hợp dữ liệu bài kiểm tra của khóa học
+  Then trả về danh sách quiz kèm: attemptedStudents, submittedStudents, attemptRate, averageScore (AVG best score), passRate (tính trên điểm thô trước làm tròn >= 60%)
+  And trả về hardestQuestion (câu hỏi có Question Success Rate thấp nhất tính trên toàn bộ các lượt nộp submitted)
+  And response tuyệt đối không làm lộ đáp án đúng (isCorrect) hay bài làm cụ thể của học viên
+
+Scenario: Kiểm soát phân quyền RBAC và Feature Flag
+  Given request gọi tới một trong 3 endpoint Analytics nâng cao
+  When người gọi là sinh viên hoặc giảng viên không sở hữu khóa học -> trả về HTTP 403 Forbidden
+  When người gọi chưa xác thực hoặc token hết hạn -> trả về HTTP 401 Unauthorized
+  When biến môi trường ADVANCED_ANALYTICS_ENABLED = false -> trả về HTTP 503 ADVANCED_ANALYTICS_DISABLED
+```
 
 #### [BE-AI-01] Hỗ trợ M5 xử lý event thu thập & hỗ trợ xây API risk-students cho Advanced Scope
 
+- **Assignee:** Nguyễn Minh Quân (M2)
+
+- **Nhiệm vụ phối hợp:** Tú (Database) rà soát quyền; Linh (PO) đối chiếu quy tắc và ca biên.
+
+- **User Story:** Là một Lập trình viên Backend, tôi muốn xây dựng API tự động đánh giá và gắn nhãn mức độ nguy cơ bỏ cuộc của học viên theo luật Heuristic tường minh, để hỗ trợ giảng viên theo dõi sát sao tình hình lớp học.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Đánh giá và phân loại chính xác mức độ nguy cơ học viên
+  Given khóa học có các học viên ghi danh với trạng thái enrollment = "active" (loại trừ dropped và completed)
+  When Backend đánh giá theo thời điểm asOf của server:
+    - Tiêu chí 1: lastActivityAt < (asOf - 7*24h) tính trên mốc cập nhật tiến độ video gần nhất -> inactive = true
+    - Tiêu chí 2: averageQuizScore < 50.0 tính trên điểm lưu cao nhất (best stored score) của các quiz đã nộp -> lowScore = true
+  Then phân loại chính xác:
+    - HIGH_RISK: thỏa mãn đồng thời cả inactive VÀ lowScore
+    - MODERATE_RISK: chỉ vi phạm một trong hai điều kiện inactive HOẶC lowScore
+    - ON_TRACK: không vi phạm điều kiện nào (hoặc đang trong thời gian ân hạn)
+  And danh sách trả về được sắp xếp ưu tiên: HIGH_RISK -> MODERATE_RISK -> ON_TRACK, sau đó đến lastActivityAt ASC, studentId ASC
+
+Scenario: Áp dụng quy tắc Ân hạn 7 ngày đầu và Xử lý thiếu điểm Quiz
+  Given học viên có ngày ghi danh enrolledAt >= (asOf - 7*24h) (đăng ký trong vòng 7 ngày gần nhất)
+  When hệ thống đánh giá nguy cơ
+  Then mặc định xếp loại ON_TRACK (grace = true) và gắn mã lý do "NEW_ENROLLMENT_GRACE_PERIOD" (không hiển thị các vi phạm bị ghi đè)
+  And học viên chưa từng nộp bài quiz nào thì averageQuizScore = null, lowScore = false và gắn lý do "NO_QUIZ_SUBMISSION" (không tự coi là 0 điểm)
+
+Scenario: Phân trang và Tính toán Summary toàn cohort
+  Given client gọi API với tham số phân trang (page, limit) và bộ lọc (riskLevel)
+  When Backend thực thi truy vấn
+  Then object "summary" (activeStudents, highRisk, moderateRisk, onTrack) được tính toán trên TOÀN BỘ học viên active của khóa học trước khi phân trang hoặc lọc
+  And trường "total" phản ánh đúng số lượng bản ghi sau khi lọc theo riskLevel nhưng trước khi phân trang limit
+```
+
 #### [SEC-ALL-01] Rà soát và kiểm thử toàn bộ 8 chuẩn bảo mật (SEC-01 -> SEC-08), chống truy cập trái phép chéo sinh viên
+
+- **Assignee:** Phạm Văn Tú (M3)
+
+- **User Story:** Là một Kỹ sư Bảo mật & Dữ liệu, tôi muốn kiểm thử và lập báo cáo rà soát 8 chuẩn bảo mật (SEC-01 đến SEC-08) trên toàn bộ hệ thống (đặc biệt là 4 endpoint Analytics mới), để đảm bảo an toàn thông tin, quyền sở hữu dữ liệu và ngăn chặn rò rỉ đề thi/bí mật.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Kiểm thử Kiểm soát Truy cập Đối tượng và Phân quyền chéo (SEC-02, SEC-03, SEC-04)
+  Given các endpoint Analytics nâng cao và Cảnh báo học viên mới được bổ sung
+  When thực thi các ca kiểm thử bảo mật tự động:
+    - Sinh viên cố tình gọi các endpoint Analytics/Risk của giảng viên -> nhận mã lỗi HTTP 403 Forbidden
+    - Giảng viên A cố tình truy vấn dữ liệu phân tích khóa học của Giảng viên B -> nhận mã lỗi HTTP 403 Forbidden
+    - Quản trị viên (Admin) gọi API -> truy cập thành công mọi khóa học
+    - Token JWT hết hạn hoặc không hợp lệ -> nhận mã lỗi HTTP 401 Unauthorized
+  Then toàn bộ các ca kiểm tra phân quyền đều bị chặn chính xác ở tầng Backend
+
+Scenario: Kiểm thử An toàn Dữ liệu, Chống SQL Injection và Bảo vệ Bí mật (SEC-05, SEC-06, SEC-07, SEC-08)
+  Given toàn bộ hệ thống API của LMS
+  When kiểm tra mã nguồn và gửi request chứa ký tự dị thường (SQL Injection payloads, UUID sai định dạng)
+  Then hệ thống từ chối qua tham số hóa truy vấn (Parameterized queries), trả về mã lỗi HTTP 400 và không làm lộ cấu trúc SQL/stack trace
+  And dữ liệu phản hồi Analytics tuyệt đối không chứa đáp án đúng (isCorrect) hay thông tin mật khẩu/token của học viên
+  And các thao tác nhạy cảm (xóa khóa học, publish/unpublish) ghi nhận đầy đủ Audit Log an toàn trong cùng một database transaction
+  And lập tài liệu báo cáo nghiệm thu bảo mật chính thức tại "docs/sprint7-security-review.md"
+```
 
 #### [QA-LOAD-01] Thực hiện Load Test 1.000 users đồng thời (NFR-05)
 
+- **Assignee:** Phạm Văn Tú (M3) chủ trì chạy và lập report (Quân hỗ trợ account/flow, An hỗ trợ thứ tự request)
+
+- **User Story:** Là một Kỹ sư QA & Vận hành, tôi muốn thực hiện kiểm thử tải bằng công cụ k6 mô phỏng 1.000 người dùng ảo đồng thời trên môi trường test cô lập, để đo lường mức độ suy giảm hiệu năng và xác nhận kiến trúc đáp ứng yêu cầu NFR-05.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Thực thi Kiểm thử Tải Baseline 100 VUs và Load 1.000 VUs trên k6
+  Given môi trường thử nghiệm cô lập và bộ dữ liệu seed chuẩn (1.000 tài khoản, 100 khóa học có dữ liệu progress/quiz phân bố)
+  When thực thi 3 cặp phép đo độc lập (mỗi run gồm: 60s warmup, 5 phút steady state, 30s cooldown):
+    - Baseline: 100 VUs (90 student, 10 instructor) với think-time 3s
+    - Load: 1.000 VUs (900 student, 100 instructor) với think-time 3s mô phỏng luồng đọc/ghi thực tế
+  Then ghi nhận giá trị trung vị (Median P95) của từng endpoint mục tiêu và toàn bộ workload
+  And tỷ lệ lỗi toàn bộ quá trình chạy tải (Request Failures) đạt < 1% và tỷ lệ phản hồi hợp lệ (Checks) đạt >= 99%
+
+Scenario: Đánh giá Tiêu chuẩn Suy giảm Hiệu năng theo NFR-05
+  Given kết quả đo lường P95 từ 3 cặp chạy tải hợp lệ
+  When tính toán tỷ lệ suy giảm hiệu năng theo công thức: ((P95_1000 / P95_100) - 1) * 100%
+  Then mức suy giảm hiệu năng của toàn workload và các endpoint mục tiêu đạt < 20% so với baseline 100 VUs
+  And lập báo cáo kiểm thử tải chi tiết tại "docs/sprint7-load-test-report.md" kèm raw JSON summary và thông số phần cứng kiểm thử
+```
+
 #### [QA-AC-01] Test toàn bộ Acceptance Criteria (AC-01 -> AC-11) & Kiểm thử 3 kịch bản E2E toàn hệ thống
 
+- **Assignee:** Nguyễn Minh Quân (M2) điều phối (Linh expected, An browser/E2E, Tú DB/security)
+
+- **User Story:** Là một Kỹ sư QA Điều phối, tôi muốn xây dựng ma trận kiểm thử toàn diện đối chiếu 11 Tiêu chí Chấp nhận hệ thống và 3 kịch bản End-to-End lớn, để xác nhận toàn bộ hệ thống EduTrack LMS sẵn sàng cho việc đóng gói phát hành.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Kiểm chứng 3 Kịch bản End-to-End (E2E) lớn toàn hệ thống
+  Given hệ thống được triển khai tích hợp đầy đủ
+  When thực thi lần lượt 3 kịch bản:
+    - Kịch bản 1: Instructor tạo/publish khóa học -> Student tìm kiếm, enroll, xem video, resume và lưu tiến độ
+    - Kịch bản 2: Student làm quiz, nộp bài, nhận điểm tức thì, xem lịch sử -> cập nhật tiến độ toàn khóa và bảng phân tích lớp
+    - Kịch bản 3: Hai instructor sở hữu 2 khóa học khác nhau kiểm tra phân quyền độc lập, admin giám sát toàn quyền và kiểm tra việc tắt/bật Feature Flag không phá vỡ luồng học tập lõi
+  Then toàn bộ 3 kịch bản E2E đều pass thông suốt không phát sinh lỗi
+
+Scenario: Nghiệm thu Toàn diện Ma trận AC-01 đến AC-11 và Docker Compose (AC-11)
+  Given ma trận kiểm thử hệ thống tại "docs/sprint7-test-matrix.md"
+  When đối chiếu bằng chứng kiểm thử thực tế với 11 Tiêu chí Chấp nhận (AC-01 đến AC-11)
+  Then 100% tiêu chí từ AC-01 đến AC-10 đều có bằng chứng pass và liên kết PR/run CI xác thực
+  And tiêu chí AC-11 được chứng minh thông qua việc khởi chạy thành công toàn bộ hệ thống bằng một lệnh "docker-compose up" duy nhất trên môi trường test
+  And duy trì tỷ lệ bao phủ mã nguồn nghiệp vụ lõi (Code Coverage) đạt >= 60% và toàn bộ bài test hồi quy (Regression) pass trên CI
+```
+
 #### [PM-DROPOFF-01] Nghiệm thu phân tích điểm rơi (Drop-off point) & Viết tài liệu giải nghĩa các chỉ số Analytics
+
+- **Assignee:** Trần Nguyễn Nhật Linh (M5)
+
+- **User Story:** Là một Product Owner / Business Analyst, tôi muốn xây dựng 4 bộ dữ liệu mẫu tính tay chuẩn xác (Ground Truth), đồng bộ hóa các tài liệu đặc tả cũ và lập bảng giải nghĩa số liệu, để toàn đội ngũ có căn cứ đối chiếu kiểm thử độc lập và phục vụ buổi bảo vệ đồ án.
+
+- **Acceptance Criteria:**
+
+```gherkin
+Scenario: Xây dựng và Bàn giao 4 Bộ Dữ liệu Mẫu tính tay chuẩn (docs/sprint7-ground-truth.md)
+  Given tài liệu dữ liệu mẫu kiểm chứng Sprint 7
+  When Linh thiết lập và tính tay kết quả kỳ vọng cho 4 kịch bản độc lập:
+    - Bộ S7-A (Empty/Cold-start): Không enrollment, không submission, không session video (counts = 0, rates = null, bins đầy đủ)
+    - Bộ S7-B (Boundaries): Bao phủ đầy đủ các mốc điểm biên [0,20), [20,40), [40,60), [60,80), [80,100], ca điểm thô 59.995%, module rỗng/bắt buộc
+    - Bộ S7-C (Video/Quiz Analytics): Dữ liệu phiên xem video xác định Drop-off Proxy, tỷ lệ video completion và bài quiz xác định câu hỏi khó nhất (hardestQuestion)
+    - Bộ S7-D (At-risk): Ma trận học viên tại mốc asOf UTC cố định kiểm chứng luật ân hạn 7 ngày, điểm trung bình biên 49.995% và phân loại 3 mức nguy cơ
+  Then toàn bộ bảng tính tay kỳ vọng được bàn giao độc lập làm căn cứ đối chứng cho Backend, Frontend và QA
+
+Scenario: Đồng bộ hóa các Tài liệu Đặc tả cũ và Lập Từ điển Giải nghĩa Nghiệp vụ
+  Given các tài liệu "at-risk-rules.md", "analytics-events.md", "analytics-metrics-spec.md" đã ban hành từ các sprint trước
+  When Linh cập nhật các tài liệu này bám sát Hợp đồng thiết kế Sprint 7 (sprint7-contract.md)
+  Then làm rõ khái niệm Drop-off Proxy dựa trên vị trí tối đa (không khẳng định là điểm thoát thật), làm rõ nguồn tính Best Stored Score và Raw Pass Rate
+  And hoàn thiện tài liệu thuật ngữ giải nghĩa (Glossary & Metric Explanation) sẵn sàng phục vụ kịch bản demo và bảo vệ đồ án
+```
 
 ### SPRINT 8: Testing, Triển khai & Báo cáo bảo vệ
 
