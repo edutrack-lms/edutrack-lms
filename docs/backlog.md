@@ -1116,26 +1116,31 @@ Scenario: Xử lý trạng thái khi phân hệ Nâng cao bị tắt qua cấu h
 - **Acceptance Criteria:**
 
 ```gherkin
-Scenario: Cung cấp API Tổng quan lớp học (GET /api/v1/courses/{courseId}/analytics/overview)
-  Given giảng viên sở hữu khóa học gửi yêu cầu hợp lệ
-  When Backend thực thi tính toán trong transaction READ ONLY REPEATABLE READ
-  Then trả về mã HTTP 200 kèm: danh sách modules (kèm completionRate tính trên các bài required hiện tại của từng module)
-  And trả về scoreHistogram với 5 bins cố định: [0,20), [20,40), [40,60), [60,80), [80,100] dựa trên Best Stored Score của các cặp student/quiz đã nộp
-  And nếu khóa học chưa có bài nộp nào thì sampleCount = 0 và cả 5 bins đều có count = 0
-
 Scenario: Cung cấp API Phân tích Video (GET /api/v1/courses/{courseId}/analytics/videos)
   Given client gửi yêu cầu phân trang hợp lệ (page, limit)
-  When Backend tổng hợp các phiên xem hợp lệ (position sample sessions có tracking_started_at, session_watch_seconds > 0, max_position <= duration)
-  Then trả về totalWatchTime (tổng thời gian xem thực tế), videoCompletionRate (tỷ lệ phiên đạt max_position >= 90% thời lượng)
-  And trả về mảng 10 bins vị trí [0,10) ... [90,100] và dropOffProxy (xác định bin có số lượng dừng xem lớn nhất trong 9 bins dưới 90%)
-  And nếu không có phiên xem nào dưới 90% thì dropOffProxy trả về null
+  When Backend tổng hợp dữ liệu video của các học viên eligible (active + completed)
+  Then "totalWatchTime" được tính bằng tổng counter hợp lệ của mọi eligible session (bao gồm cả counter = 0); nếu chưa có phiên nào có counter hợp lệ thì trả về null
+  And tập "positionSampleSessions" được lọc riêng biệt: bắt buộc có tracking_started_at khác null, session_watch_seconds > 0 và max_position hợp lệ trong khoảng [0, duration]
+  And các session eligible còn lại không đủ điều kiện trên được đưa vào "excludedPositionSessions" để giải thích telemetry, không tính vào mẫu số của completion và drop-off
+  And "videoCompletionRate" tính bằng (số position sample có max_position * 10 >= duration * 9) / positionSampleSessions * 100 (mẫu số = 0 trả về null)
+  And "positionBins" trả về đủ 10 bins phân bố vị trí tối đa [0,10) ... [90,100], trong đó mỗi giá trị count đại diện cho số position sample nằm trong bin (không suy diễn là số lượng dừng hay thoát xem thực tế)
+  And "dropOffProxy" xác định bin có count lớn nhất trong 9 bins dưới 90%; nếu đồng hạng (tie) thì chọn bin xuất hiện sớm hơn; "shareOfSample" tính trên mẫu số toàn bộ positionSampleSessions (trả về null nếu không có mẫu dưới 90%)
 
 Scenario: Cung cấp API Phân tích Quiz (GET /api/v1/courses/{courseId}/analytics/quizzes)
   Given client gửi yêu cầu phân trang hợp lệ
   When Backend tổng hợp dữ liệu bài kiểm tra của khóa học
-  Then trả về danh sách quiz kèm: attemptedStudents, submittedStudents, attemptRate, averageScore (AVG best score), passRate (tính trên điểm thô trước làm tròn >= 60%)
-  And trả về hardestQuestion (câu hỏi có Question Success Rate thấp nhất tính trên toàn bộ các lượt nộp submitted)
+  Then tiêu đề bài thi (title) trong response bắt buộc lấy từ tiêu đề bài học (lessons.title), không giả định bảng quizzes có cột title
+  And trả về danh sách quiz kèm: attemptedStudents, submittedStudents, attemptRate, averageScore (AVG best stored score), passRate (tính trên điểm thô trước làm tròn >= 60%)
+  And trả về hardestQuestion (câu hỏi có Question Success Rate thấp nhất tính trên toàn bộ các lượt nộp submitted; câu hỏi thiếu đáp án tính không đúng, không bị loại khỏi mẫu số)
   And response tuyệt đối không làm lộ đáp án đúng (isCorrect) hay bài làm cụ thể của học viên
+  And nếu gặp bài nộp trạng thái submitted nhưng score IS NULL trong phạm vi tính điểm, hệ thống coi đây là vi phạm bất thường dữ liệu và trả về HTTP 500 với mã lỗi "INTERNAL_ERROR" (không ép về 0, không tự sửa DB)
+
+Scenario: Kiểm soát phân quyền RBAC, Mã lỗi và Feature Flag
+  Given request gọi tới một trong 3 endpoint Analytics nâng cao
+  When người gọi chưa xác thực hoặc token hết hạn -> trả về HTTP 401 Unauthorized
+  When người gọi là sinh viên hoặc giảng viên không sở hữu khóa học -> trả về HTTP 403 Forbidden
+  When người gọi đã vượt qua xác thực và quyền sở hữu hợp lệ nhưng biến môi trường ADVANCED_ANALYTICS_ENABLED = false -> trả về HTTP 503 ADVANCED_ANALYTICS_DISABLED
+  When hệ thống phát sinh sự cố máy chủ -> trả về HTTP 500 với mã lỗi chuẩn "INTERNAL_ERROR" theo cấu trúc {code, message, requestId}
 
 Scenario: Kiểm soát phân quyền RBAC và Feature Flag
   Given request gọi tới một trong 3 endpoint Analytics nâng cao
@@ -1191,11 +1196,12 @@ Scenario: Phân trang và Tính toán Summary toàn cohort
 Scenario: Kiểm thử Kiểm soát Truy cập Đối tượng và Phân quyền chéo (SEC-02, SEC-03, SEC-04)
   Given các endpoint Analytics nâng cao và Cảnh báo học viên mới được bổ sung
   When thực thi các ca kiểm thử bảo mật tự động:
+    - Guest hoặc token JWT hết hạn/không hợp lệ -> nhận mã lỗi HTTP 401 Unauthorized
     - Sinh viên cố tình gọi các endpoint Analytics/Risk của giảng viên -> nhận mã lỗi HTTP 403 Forbidden
     - Giảng viên A cố tình truy vấn dữ liệu phân tích khóa học của Giảng viên B -> nhận mã lỗi HTTP 403 Forbidden
-    - Quản trị viên (Admin) gọi API -> truy cập thành công mọi khóa học
-    - Token JWT hết hạn hoặc không hợp lệ -> nhận mã lỗi HTTP 401 Unauthorized
-  Then toàn bộ các ca kiểm tra phân quyền đều bị chặn chính xác ở tầng Backend
+    - Giảng viên chủ sở hữu khóa học hoặc Quản trị viên (Admin) hợp lệ gọi API -> nhận mã phản hồi HTTP 200 OK
+  Then các request trái quyền bị chặn chính xác ở tầng Backend; owner/admin hợp lệ truy cập thành công
+  And khi ADVANCED_ANALYTICS_ENABLED = false, mã lỗi HTTP 503 ADVANCED_ANALYTICS_DISABLED chỉ được trả về sau khi đã xác thực danh tính và kiểm tra quyền sở hữu thành công (guest vẫn nhận 401, truy cập chéo vẫn nhận 403)
 
 Scenario: Kiểm thử An toàn Dữ liệu, Chống SQL Injection và Bảo vệ Bí mật (SEC-05, SEC-06, SEC-07, SEC-08)
   Given toàn bộ hệ thống API của LMS
@@ -1216,18 +1222,22 @@ Scenario: Kiểm thử An toàn Dữ liệu, Chống SQL Injection và Bảo v�
 
 ```gherkin
 Scenario: Thực thi Kiểm thử Tải Baseline 100 VUs và Load 1.000 VUs trên k6
-  Given môi trường thử nghiệm cô lập và bộ dữ liệu seed chuẩn (1.000 tài khoản, 100 khóa học có dữ liệu progress/quiz phân bố)
+  Given môi trường thử nghiệm cô lập và bộ dữ liệu seed cố định (1.000 tài khoản duy nhất, 100 khóa học có dữ liệu progress/quiz phân bố)
   When thực thi 3 cặp phép đo độc lập (mỗi run gồm: 60s warmup, 5 phút steady state, 30s cooldown):
     - Baseline: 100 VUs (90 student, 10 instructor) với think-time 3s
     - Load: 1.000 VUs (900 student, 100 instructor) với think-time 3s mô phỏng luồng đọc/ghi thực tế
-  Then ghi nhận giá trị trung vị (Median P95) của từng endpoint mục tiêu và toàn bộ workload
-  And tỷ lệ lỗi toàn bộ quá trình chạy tải (Request Failures) đạt < 1% và tỷ lệ phản hồi hợp lệ (Checks) đạt >= 99%
+  Then các tiêu chí kỹ thuật bắt buộc phải được đánh giá riêng trong cửa sổ steady state (5 phút) của từng run hợp lệ:
+    - Tỷ lệ lỗi yêu cầu (Request Failures) đạt < 1%
+    - Tỷ lệ kiểm tra phản hồi hợp lệ (Response Checks) đạt >= 99%
+    - Ghi nhận đầy đủ sampleCount và phân vị P95 cho từng endpoint mục tiêu và toàn bộ workload
+  And nếu máy phát tải (generator) thiếu tài nguyên hoặc không duy trì được số lượng VU yêu cầu thì run đó bị coi là INVALID, không được dùng để kết luận sản phẩm PASS hay FAIL
 
 Scenario: Đánh giá Tiêu chuẩn Suy giảm Hiệu năng theo NFR-05
-  Given kết quả đo lường P95 từ 3 cặp chạy tải hợp lệ
+  Given kết quả đo lường trung vị P95 (Median P95) từ 3 cặp run hợp lệ
   When tính toán tỷ lệ suy giảm hiệu năng theo công thức: ((P95_1000 / P95_100) - 1) * 100%
-  Then mức suy giảm hiệu năng của toàn workload và các endpoint mục tiêu đạt < 20% so với baseline 100 VUs
-  And lập báo cáo kiểm thử tải chi tiết tại "docs/sprint7-load-test-report.md" kèm raw JSON summary và thông số phần cứng kiểm thử
+  Then mức suy giảm hiệu năng của toàn bộ workload và từng endpoint mục tiêu phải đạt strictly < 20% so với baseline 100 VUs
+  And workload 1.000 VUs có think-time 3s không đồng nhất với 1.000 request đồng thời và không dùng để thay thế phép đo NFR-01 (NFR-01 thuộc phạm vi Sprint 8)
+  And lập báo cáo kiểm thử tải chi tiết tại "docs/sprint7-load-test-report.md" kèm raw JSON summary, thông số phần cứng và command đã che thông tin nhạy cảm
 ```
 
 #### [QA-AC-01] Test toàn bộ Acceptance Criteria (AC-01 -> AC-11) & Kiểm thử 3 kịch bản E2E toàn hệ thống
@@ -1247,11 +1257,15 @@ Scenario: Kiểm chứng 3 Kịch bản End-to-End (E2E) lớn toàn hệ thốn
     - Kịch bản 3: Hai instructor sở hữu 2 khóa học khác nhau kiểm tra phân quyền độc lập, admin giám sát toàn quyền và kiểm tra việc tắt/bật Feature Flag không phá vỡ luồng học tập lõi
   Then toàn bộ 3 kịch bản E2E đều pass thông suốt không phát sinh lỗi
 
-Scenario: Nghiệm thu Toàn diện Ma trận AC-01 đến AC-11 và Docker Compose (AC-11)
+Scenario: Nghiệm thu Toàn diện Ma trận AC-01 đến AC-11 và Bằng chứng Triển khai (AC-11)
   Given ma trận kiểm thử hệ thống tại "docs/sprint7-test-matrix.md"
   When đối chiếu bằng chứng kiểm thử thực tế với 11 Tiêu chí Chấp nhận (AC-01 đến AC-11)
   Then 100% tiêu chí từ AC-01 đến AC-10 đều có bằng chứng pass và liên kết PR/run CI xác thực
-  And tiêu chí AC-11 được chứng minh thông qua việc khởi chạy thành công toàn bộ hệ thống bằng một lệnh "docker-compose up" duy nhất trên môi trường test
+  And tiêu chí AC-11 được nghiệm thu khi chứng minh được luồng người dùng thực tế chạy thông suốt qua một trong hai lựa chọn:
+    - Chạy ứng dụng qua URL public hoạt động ổn định
+    - HOẶC chạy thành công toàn bộ hệ thống bằng một lệnh "docker-compose up" duy nhất trên môi trường test
+  And nếu chưa có môi trường hoặc chưa có bằng chứng luồng chạy thực tế, tiêu chí AC-11 bắt buộc giữ trạng thái Pending (không dùng CI build/unit tests để thay thế bằng chứng deployment)
+  And việc chuẩn bị rollout môi trường chung (#50) không phải là điều kiện tiên quyết để bắt đầu triển khai Backend Sprint 7
   And duy trì tỷ lệ bao phủ mã nguồn nghiệp vụ lõi (Code Coverage) đạt >= 60% và toàn bộ bài test hồi quy (Regression) pass trên CI
 ```
 
