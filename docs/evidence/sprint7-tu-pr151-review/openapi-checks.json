@@ -1,0 +1,50 @@
+{
+  "reviewedHead": "6bc3a483f6b7004f6e7b3436ada6fe028c098bfb",
+  "scope": "Static contract/OpenAPI/mock checks; not API implementation or official expected acceptance.",
+  "yamlDuplicateKeys": false,
+  "openapi": "3.1.0",
+  "localRefsResolved": 184,
+  "routes": [
+    {
+      "route": "/courses/{courseId}/analytics/overview",
+      "mockKey": "overview",
+      "schemaValid": true,
+      "bearerRequired": true,
+      "implementationStatus": "planned"
+    },
+    {
+      "route": "/courses/{courseId}/analytics/videos",
+      "mockKey": "videos",
+      "schemaValid": true,
+      "bearerRequired": true,
+      "implementationStatus": "planned"
+    },
+    {
+      "route": "/courses/{courseId}/analytics/quizzes",
+      "mockKey": "quizzes",
+      "schemaValid": true,
+      "bearerRequired": true,
+      "implementationStatus": "planned"
+    },
+    {
+      "route": "/courses/{courseId}/risk-students",
+      "mockKey": "riskStudents",
+      "schemaValid": true,
+      "bearerRequired": true,
+      "implementationStatus": "planned"
+    }
+  ],
+  "changedDocs": [
+    "docs/analytics-events.md",
+    "docs/analytics-metrics-spec.md",
+    "docs/at-risk-rules.md",
+    "docs/backlog.md",
+    "docs/examples/sprint7-responses.json",
+    "docs/openapi-spec.yaml",
+    "docs/sprint7-contract.md",
+    "docs/sprint7-execution-plan.md",
+    "docs/sprint7-team-assignment-and-issue-drafts.md",
+    "docs/sprint7-test-matrix.md"
+  ],
+  "businessMigrationsOrCodeChanged": false
+}

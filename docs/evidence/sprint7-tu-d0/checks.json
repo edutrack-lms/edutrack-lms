@@ -1,0 +1,122 @@
+{
+  "scope": "D0 harness checks only; not SEC acceptance, full load or shared rollout",
+  "productSha": "1fa32e5480174afbb6274cf430481dc2e242990b",
+  "contractSha": "6bc3a483f6b7004f6e7b3436ada6fe028c098bfb",
+  "harnessCommittedAtExecution": false,
+  "node": "24.19.0",
+  "postgres": "14.24",
+  "k6": "1.4.0",
+  "unitTests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "seedGuardsRejected": [
+    "remote URL",
+    "public schema",
+    "private input mode",
+    "existing schema"
+  ],
+  "datasetFingerprint": "7f64f7eef0ee39e40279b519d688f2b9083ca7383b7e513a1143a8f45a936590",
+  "coreSmoke": "single student/instructor PASS; fixture then mutated",
+  "k6Setup": {
+    "exit": 108,
+    "state": "BLOCKED_API_NOT_IMPLEMENTED",
+    "workloadIterations": 0
+  },
+  "fullLoad": "NOT_RUN",
+  "securityMatrix": "PREPARED_NOT_ACCEPTED",
+  "sharedRollout": "PENDING_TARGET",
+  "restoreScope": "local schema data only; 16 tables matched; owner/ACL/roles excluded",
+  "files": [
+    {
+      "branch": "chore/SEC-ALL-01-sprint7-review",
+      "path": "docs/evidence/sprint7-tu-d0/README.md",
+      "sha256": "5c649b7f4330d61cf13a115b4a47e7ba1e78927f7ffb81dcadb2ae4b72c5b062",
+      "bytes": 2942
+    },
+    {
+      "branch": "chore/SEC-ALL-01-sprint7-review",
+      "path": "docs/evidence/sprint7-tu-d0/local-restore-check.json",
+      "sha256": "f41cb9e0a9bcd9c6a42cb0a494a486ca4f9b4fbc3c54a87c4828e2fbbbc4b33e",
+      "bytes": 2682
+    },
+    {
+      "branch": "chore/SEC-ALL-01-sprint7-review",
+      "path": "docs/evidence/sprint7-tu-d0/s6-source-explain.json",
+      "sha256": "455e6daeca4efe0f75434db3e50b901edd81900ab5ebd14c3c7c13eeaea35ec0",
+      "bytes": 233331
+    },
+    {
+      "branch": "chore/SEC-ALL-01-sprint7-review",
+      "path": "docs/sprint7-rollout-preparation.md",
+      "sha256": "06074c8ffa5f6d8ecdb0692ca12993d50e3c8db7618b9a9cbc2023eca807b240",
+      "bytes": 5407
+    },
+    {
+      "branch": "chore/SEC-ALL-01-sprint7-review",
+      "path": "docs/sprint7-security-review.md",
+      "sha256": "05863acbbe11bec2912b65bbe29fa9b44c13de1618d487bef77030e6398e414a",
+      "bytes": 7991
+    },
+    {
+      "branch": "chore/SEC-ALL-01-sprint7-review",
+      "path": "scripts/sprint7-explain.cjs",
+      "sha256": "b0d443169a3e43fd8b99019f6f2d77f1960451a14762ef1cc2e68dbfafd36842",
+      "bytes": 3090
+    },
+    {
+      "branch": "chore/SEC-ALL-01-sprint7-review",
+      "path": "scripts/sprint7-verify-local-restore.cjs",
+      "sha256": "a6f811264a4d220745746fa1768f23b1fb8546cdd2d25dd6efec0fe010f21f5a",
+      "bytes": 2449
+    },
+    {
+      "branch": "chore/QA-LOAD-01-sprint7-load",
+      "path": "docs/sprint7-load-plan.md",
+      "sha256": "d0adc9977f24a1d5452825a5d9f602045677891d572b7b22f28aeede120d1cd5",
+      "bytes": 10491
+    },
+    {
+      "branch": "chore/QA-LOAD-01-sprint7-load",
+      "path": "tests/sprint7/load/check-core.cjs",
+      "sha256": "3b36bf75f8dc8c0b6c0cbab1b3eb7e9c3c1ea26b51eee54f8e1f605ec6eebd64",
+      "bytes": 3231
+    },
+    {
+      "branch": "chore/QA-LOAD-01-sprint7-load",
+      "path": "tests/sprint7/load/compare.cjs",
+      "sha256": "deaed900a4f4499a26d96febbd5453404f0c9e42a7af13df7aab688a99fb9f4f",
+      "bytes": 3622
+    },
+    {
+      "branch": "chore/QA-LOAD-01-sprint7-load",
+      "path": "tests/sprint7/load/compare.test.cjs",
+      "sha256": "7631de49aaa459b4f46641b0a06c2c215b25ab410c4fd6318c2fe46350828c82",
+      "bytes": 2875
+    },
+    {
+      "branch": "chore/QA-LOAD-01-sprint7-load",
+      "path": "tests/sprint7/load/dataset.cjs",
+      "sha256": "eb03a5775138152088cfba347c738427877f12326c6c1852d9610f1064c2cc7b",
+      "bytes": 6035
+    },
+    {
+      "branch": "chore/QA-LOAD-01-sprint7-load",
+      "path": "tests/sprint7/load/dataset.test.cjs",
+      "sha256": "ab1719736798c05bcf68205127cc8f094de3a380adbf3ea8686d10022ea0f069",
+      "bytes": 3151
+    },
+    {
+      "branch": "chore/QA-LOAD-01-sprint7-load",
+      "path": "tests/sprint7/load/seed-local.cjs",
+      "sha256": "19c89c0a40ce3452355dae6389e1ad055c514f1678cd56e79462eb74a52ea1a3",
+      "bytes": 6017
+    },
+    {
+      "branch": "chore/QA-LOAD-01-sprint7-load",
+      "path": "tests/sprint7/load/workload.js",
+      "sha256": "8be9f1ab6535ad9ca05ef2eb7bd394b21febcdf38a646a056448daa1499ac53a",
+      "bytes": 7244
+    }
+  ]
+}

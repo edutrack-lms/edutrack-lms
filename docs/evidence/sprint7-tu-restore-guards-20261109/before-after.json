@@ -1,0 +1,29 @@
+{
+  "scope": "Reproduction of original checker false positives on the same dedicated fixture; not a product/Neon finding.",
+  "cases": [
+    {
+      "case": "same_database",
+      "baselineHead": "adacf731a6e9a1c0638415d0905e7d710a761d1c",
+      "before": "FALSE_MATCH",
+      "after": "SAME_DATABASE"
+    },
+    {
+      "case": "both_missing",
+      "baselineHead": "adacf731a6e9a1c0638415d0905e7d710a761d1c",
+      "before": "FALSE_MATCH",
+      "after": "SCHEMA_MISMATCH"
+    },
+    {
+      "case": "missing_source",
+      "baselineHead": "adacf731a6e9a1c0638415d0905e7d710a761d1c",
+      "before": "FALSE_MATCH",
+      "after": "SCHEMA_MISMATCH"
+    },
+    {
+      "case": "missing_target",
+      "baselineHead": "adacf731a6e9a1c0638415d0905e7d710a761d1c",
+      "before": "FALSE_MATCH",
+      "after": "SCHEMA_MISMATCH"
+    }
+  ]
+}
