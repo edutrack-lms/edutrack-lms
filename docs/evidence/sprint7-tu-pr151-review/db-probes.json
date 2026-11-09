@@ -1,0 +1,111 @@
+{
+  "scope": "Read-only DB semantics/catalog probes, not S7 API execution or independent business expected.",
+  "reviewedHead": "6bc3a483f6b7004f6e7b3436ada6fe028c098bfb",
+  "scriptSha256": "65968e1d713e3913f6413a47b7d021924c93a2b3a4043c39078be5315d301812",
+  "scriptCommittedAtExecution": false,
+  "node": "v22.23.4",
+  "precision": {
+    "aggregate": "49.9950000000000000",
+    "low_score": true,
+    "displayed": "50.00",
+    "stored_single": "50.00",
+    "single_low_score": false
+  },
+  "timezone": [
+    {
+      "nodeTz": "UTC",
+      "sessionTz": "UTC",
+      "exact_cutoff": "2026-11-01T12:00:00.000Z",
+      "exact_seven_grace": true,
+      "exact_seven_inactive": false,
+      "older_inactive": true,
+      "future_inactive": false,
+      "future_days": "0"
+    },
+    {
+      "nodeTz": "UTC",
+      "sessionTz": "Asia/Ho_Chi_Minh",
+      "exact_cutoff": "2026-11-01T12:00:00.000Z",
+      "exact_seven_grace": true,
+      "exact_seven_inactive": false,
+      "older_inactive": true,
+      "future_inactive": false,
+      "future_days": "0"
+    },
+    {
+      "nodeTz": "Asia/Ho_Chi_Minh",
+      "sessionTz": "UTC",
+      "exact_cutoff": "2026-11-01T12:00:00.000Z",
+      "exact_seven_grace": true,
+      "exact_seven_inactive": false,
+      "older_inactive": true,
+      "future_inactive": false,
+      "future_days": "0"
+    },
+    {
+      "nodeTz": "Asia/Ho_Chi_Minh",
+      "sessionTz": "Asia/Ho_Chi_Minh",
+      "exact_cutoff": "2026-11-01T12:00:00.000Z",
+      "exact_seven_grace": true,
+      "exact_seven_inactive": false,
+      "older_inactive": true,
+      "future_inactive": false,
+      "future_days": "0"
+    }
+  ],
+  "submittedFixture": {
+    "total": 9000,
+    "null_scores": 0
+  },
+  "types": [
+    {
+      "table_name": "enrollments",
+      "column_name": "enrolled_at",
+      "data_type": "timestamp without time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "updated_at",
+      "data_type": "timestamp without time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "title",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "score",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "numeric_precision": 5,
+      "numeric_scale": 2
+    },
+    {
+      "table_name": "watch_sessions",
+      "column_name": "session_watch_seconds",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "numeric_precision": 12,
+      "numeric_scale": 2
+    },
+    {
+      "table_name": "watch_sessions",
+      "column_name": "tracking_started_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null
+    }
+  ],
+  "sourceModified": false
+}

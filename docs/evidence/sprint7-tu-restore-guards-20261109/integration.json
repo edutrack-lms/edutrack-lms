@@ -1,0 +1,72 @@
+{
+  "status": "RESTORE_CHECKER_REGRESSION_PASS",
+  "node": "v22.23.4",
+  "postgres": "14.24",
+  "checkerSha256": "fd4bca35402c5927d2fde4f062d10a45a341272418d377c16a7a2e18bc57ee4f",
+  "runnerSha256": "c1b24dbe142a6e245ba99ead5606e9a97962fe7a53cd42bc2f2cd6bb02a1c3cf",
+  "scope": "Dedicated local PostgreSQL fixture; checker guards, not full recovery or S7 feature acceptance.",
+  "passed": 8,
+  "failed": 0,
+  "cases": [
+    {
+      "case": "different_db_correct_schema_identical_data",
+      "result": "PASS"
+    },
+    {
+      "case": "same_database",
+      "result": "EXPECTED_REJECTION",
+      "code": "SAME_DATABASE"
+    },
+    {
+      "case": "same_database_encoded_path",
+      "result": "EXPECTED_REJECTION",
+      "code": "SAME_DATABASE"
+    },
+    {
+      "case": "missing_schema_both_sides_nonempty_identical_public",
+      "result": "EXPECTED_REJECTION",
+      "code": "SCHEMA_MISMATCH"
+    },
+    {
+      "case": "missing_source_schema_nonempty_identical_public",
+      "result": "EXPECTED_REJECTION",
+      "code": "SCHEMA_MISMATCH"
+    },
+    {
+      "case": "missing_target_schema_nonempty_identical_public",
+      "result": "EXPECTED_REJECTION",
+      "code": "SCHEMA_MISMATCH"
+    },
+    {
+      "case": "connection_query_redirect",
+      "result": "EXPECTED_REJECTION",
+      "code": "LOCAL_TEST_ONLY"
+    },
+    {
+      "case": "real_data_difference_after_guards",
+      "result": "EXPECTED_REJECTION",
+      "code": "RESTORE_DATA_MISMATCH"
+    }
+  ],
+  "positive": {
+    "status": "LOCAL_SCHEMA_DATA_RESTORE_MATCH",
+    "schema": "s7_tu_checker",
+    "tables": [
+      {
+        "table": "probe",
+        "count": 1,
+        "sha256": "e41956d32b61247a3cdcc577e065142a371d2da175af023e8d9f61fa22f1e15f"
+      }
+    ],
+    "sourceDatabase": "edutrack_s7_checker_test",
+    "targetDatabase": "edutrack_s7_restore_test",
+    "differentDatabasesVerified": true,
+    "schemaVerifiedOnBothConnections": true,
+    "tool": "pg_dump/pg_restore 14.24 custom format; --no-owner --no-acl",
+    "includesRolesOrGrants": false,
+    "sharedEnvironmentTested": false,
+    "scope": "Manual local schema-data drill only; not full issue #50 acceptance or proof of Neon recovery."
+  },
+  "publicFallbackFixture": "Nonempty identical public tables on both databases; also identical to one-sided schema tables.",
+  "sharedEnvironmentTested": false
+}
