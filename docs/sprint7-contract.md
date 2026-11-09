@@ -18,6 +18,7 @@ Ngày chốt thiết kế: 08/11/2026. Quân quyết định theo phạm vi đư
 - Analytics: enrollment active/completed của khóa học; loại dropped khỏi mọi tử số, mẫu số và telemetry liên quan.
 - Nội dung: module/lesson/quiz/video hiện còn thuộc khóa học, không phục dựng nội dung bị xóa. Video chỉ tính asset ready, duration >0.
 - Quiz Analytics: chỉ submission submitted, best stored score = MAX(submissions.score) mỗi cặp learner/quiz. Điểm chưa có không là 0. Không đổi My Courses latest hoặc raw pass >=60% đã chốt.
+- Invariant nguồn điểm: submission submitted trong cohort/phạm vi quiz đang đọc phải có score khác NULL. Schema vẫn cho NULL để hỗ trợ in_progress; không thêm migration/backfill. Nếu gặp submitted/NULL, các API dùng điểm (overview/quizzes/risk) dừng response với HTTP500 INTERNAL_ERROR trong cùng read transaction, không ép thành0, bỏ mẫu âm thầm hoặc dùng reason NO_QUIZ_SUBMISSION. Kiểm nguồn trước lượt QA/load và sửa dữ liệu qua quy trình riêng nếu phát hiện; API không tự ghi sửa. Video Analytics không phụ thuộc invariant điểm này. Đây là xử lý dữ liệu bất thường cho API Sprint7, không đổi hành vi API Sprint6.
 - Tỷ lệ/điểm JSON là number, làm tròn 2 chữ số ở đầu ra; aggregate và so ngưỡng bằng NUMERIC trước làm tròn đầu ra. Dùng cùng quy tắc làm tròn cho expected/API; 0 là dữ liệu thật, null là không có mẫu số/điểm.
 - Các count trả 0 khi rỗng; arrays vẫn chứa bins cố định; không trả NaN, Infinity hoặc chuỗi thay số. Keys histogram là 0_20, 20_40, 40_60, 60_80, 80_100; keys position là 0_10, 10_20, ... 90_100.
 - Mỗi response có generatedAt = một thời điểm UTC ISO-8601 do server xác định. Thời gian DB legacy TIMESTAMP được diễn giải theo quy ước UTC của ứng dụng. Không dùng đồng hồ client hoặc timezone phiên DB để quyết định risk.
@@ -80,7 +81,7 @@ Một row/quiz hiện tại: quizId, lessonId, title, eligibleStudents, attempte
 - averageScore: AVG(best stored score) của các eligible learners đã submitted quiz đó; rỗng → null.
 - passRate: phần trăm learner có ít nhất một submission raw-pass >=60% trong số submittedStudents; tái dùng quy tắc earned points/total points, không dùng score đã làm tròn.
 - Question Success Rate: mọi lượt submitted, không chỉ best attempt. Mỗi câu trong đề có một lượt quan sát cho mỗi submitted attempt; thiếu answer được tính không đúng, không bị loại mẫu số. Success khi awarded_points = questions.points và questions.points>0.
-- hardestQuestion là câu có successRate thấp nhất (tie orderIndex ASC, id ASC), gồm questionId, orderIndex, correctAttempts, submittedAttempts, successRate. Chưa có lượt submitted hoặc không có câu có points>0 → null. Row title lấy title của lesson quiz, không giả định bảng quizzes có cột title.
+- hardestQuestion là câu có successRate thấp nhất (tie orderIndex ASC, id ASC), gồm questionId, orderIndex, correctAttempts, submittedAttempts, successRate. Chưa có lượt submitted hoặc không có câu có points>0 → null. Row title lấy title của lesson quiz theo lựa chọn DTO; schema hiện có cả lessons.title và quizzes.title.
 - Analytics chỉ trả id/order/chỉ số; không đưa options.is_correct hay đáp án đúng/đáp án học viên vào DTO mới.
 
 ## 6. At-risk — toàn bộ quyết định đã chốt
@@ -126,7 +127,7 @@ Prefix /api/v1. Giữ nguyên GET /courses/{courseId}/analytics và DTO/KPI cũ;
 - page: integer>=1; limit: integer1–100. Reject malformed/repeated/array/object values. Chưa có search/date/bin-width/sort tùy ý.
 - Video/quiz rows sort module.orderIndex, lesson.orderIndex, lesson.id, asset/quiz.id ASC. Page ngoài phạm vi: items=[], giữ total.
 - JWT bắt buộc; student bị403. Instructor chỉ course của mình; admin được đọc mọi course. Guest/expired401. Thực hiện role/path/query validation, course lookup và ownership trước khi đọc aggregate.
-- Dùng mã hiện có: INVALID_UUID/INVALID_REQUEST400; FORBIDDEN403; NOT_FOUND404; lỗi server INTERNAL_SERVER_ERROR500 theo {code,message,requestId}. Không đưa SQL/stack/secrets vào error.
+- Dùng mã hiện có: INVALID_UUID/INVALID_REQUEST400; FORBIDDEN403; NOT_FOUND404; lỗi server INTERNAL_ERROR500 theo {code,message,requestId}. Không đưa SQL/stack/secrets vào error.
 - ADVANCED_ANALYTICS_ENABLED mặc định true; cấu hình false làm bốn endpoint mới trả503 ADVANCED_ANALYTICS_DISABLED sau auth/ownership; không ảnh hưởng endpoint cũ, watch/progress/quiz.
 - Query parameter hóa, aggregate theo tập; không gọi summary một lần mỗi learner. Dùng read snapshot nhất quán; không cache kết quả chứa dữ liệu learner giữa các course/user.
 
