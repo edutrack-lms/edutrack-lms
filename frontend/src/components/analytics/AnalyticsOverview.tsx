@@ -161,42 +161,7 @@ export function AnalyticsOverview({
           </>
         )}
       </section>
-      <section aria-labelledby="pending-series-title">
-        <h2
-          id="pending-series-title"
-          className="text-lg font-bold text-slate-900"
-        >
-          Biểu đồ chờ dữ liệu chuỗi
-        </h2>
-        <div className="mt-3 grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {[
-            [
-              'score-distribution',
-              'Phổ điểm quiz',
-              'Kết quả quiz toàn khóa phân bố như thế nào?',
-              'Chờ cấu hình dữ liệu chuỗi phổ điểm.'
-            ],
-            [
-              'module-progress',
-              'Tiến độ theo module',
-              'Module nào cần hỗ trợ thêm?',
-              'Chờ cấu hình dữ liệu chuỗi tiến độ theo module.'
-            ]
-          ].map(([id, title, question, note]) => (
-            <div
-              key={id}
-              data-testid={`analytics-${id}-pending`}
-              className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4"
-            >
-              <h3 className="font-semibold text-slate-800">{title}</h3>
-              <p className="mt-2 text-sm text-slate-600">{question}</p>
-              <div aria-hidden="true" className="my-4 h-24 rounded border-b border-l border-slate-300 bg-white" />
-              <p className="my-2 text-slate-600">Chưa có dữ liệu</p>
-              <p className="text-xs text-slate-600">{note}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+
     </div>
   )
 }

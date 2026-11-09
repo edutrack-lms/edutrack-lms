@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-09",
+  "timezone": "Asia/Bangkok",
+  "performedBy": "Codex in Le Nguyen Van An's working session",
+  "branch": "feature/FE-ANALYTICS-02-dashboard",
+  "uiBaseSha": "0c2184e82ea6cb0cfa4b6a7a2b68dd1ab5479185",
+  "uiChangesCommitted": false,
+  "sourceManifest": "source-hashes.json",
+  "backendSha": null,
+  "migrationRevision": null,
+  "fixtureSource": "frontend/src/tests/fixtures/sprint7.ts — synthetic DTOs from contract dated 2026-11-08, not official expected or a coherent DB seed",
+  "runtime": { "os": "Windows", "node": "v24.20.0", "npm": "11.19.0", "browser": "IAB", "devServer": "Vite loopback 127.0.0.1:5174, stopped after verification" },
+  "frontendTests": { "command": "npm run build (prebuild: npm test)", "pass": 74, "fail": 0, "skip": 0, "newSprint7Tests": 21, "status": "PASS", "log": "frontend-build.txt" },
+  "build": { "status": "PASS", "warning": "Vite main bundle exceeds 500 kB; no new chart library added", "log": "frontend-build.txt" },
+  "lint": { "status": "PASS_WITH_WARNINGS", "exitCode": 0, "log": "frontend-lint.txt" },
+  "diffCheck": { "status": "PASS" },
+  "browserMock": {
+    "pass": 7, "fail": 0, "skip": 0,
+    "cases": [
+      { "id": "MOCK-1440", "width": 1440, "documentScrollWidth": 1425, "status": "PASS", "evidence": "mock-desktop-1440.jpg" },
+      { "id": "MOCK-768", "width": 768, "documentScrollWidth": 753, "status": "PASS", "evidence": "mock-tablet-768.jpg" },
+      { "id": "MOCK-375", "width": 375, "documentScrollWidth": 360, "status": "PASS", "evidence": "mock-mobile-375.jpg" },
+      { "id": "MOCK-RISK-FILTER", "status": "PASS", "actual": "HIGH_RISK: one row A; full summary unchanged (3,1,1,1)" },
+      { "id": "MOCK-VIDEO-500", "status": "PASS", "actual": "error/retry shown; six KPI and risk panels remain" },
+      { "id": "MOCK-RISK-503", "status": "PASS", "actual": "disabled message; video table remains", "evidence": "mock-risk-disabled.jpg" },
+      { "id": "MOCK-EMPTY", "status": "PASS", "actual": "five histogram bins remain zero; no-submission/module/video/quiz/active-student states shown" }
+    ]
+  },
+  "pending": [
+    "A4: integrated backend #43/#44 and official S7-B/C/D fixtures on isolated DB",
+    "Real API ownership/RBAC with other instructor, student and admin",
+    "Responsive verification of authenticated application shell on integrated head",
+    "Peer Approve and CI on committed revision"
+  ],
+  "issue14Closed": false,
+  "issue15Closed": false,
+  "sprint7Accepted": false
+}

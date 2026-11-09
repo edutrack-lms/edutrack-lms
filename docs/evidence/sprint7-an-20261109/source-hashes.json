@@ -1,0 +1,25 @@
+{
+  "algorithm": "sha256",
+  "uiRevision": "uncommitted working tree on 0c2184e82ea6cb0cfa4b6a7a2b68dd1ab5479185",
+  "files": {
+    "frontend/sprint7-preview.html": "54a53dbcae308b89a67ccf45752b344139dc9bd7f517d586442a2df8f318ff68",
+    "frontend/src/components/analytics/AdvancedAnalytics.tsx": "6b2f5dcb2f16e0798f0bb3016fd51df780280eb0bdc6e26b3983878f3fd4a1a8",
+    "frontend/src/components/analytics/AdvancedBarChart.tsx": "5f51d07b067a23f4b19b0b940da60c0349bbdaea651050dbb56e1ad4d63c1e27",
+    "frontend/src/components/analytics/AdvancedOverviewPanel.tsx": "837807f0918cd521d010c34916321dea00ffb99a07ebda1fb54f593672dacede",
+    "frontend/src/components/analytics/AdvancedShared.tsx": "124935ebf45e40e6177a8d861ce30d99d63f7a1c1a594d7b5b9375d0ac6a4a06",
+    "frontend/src/components/analytics/AnalyticsOverview.tsx": "fd09beabde7d8ec4275e471bd93e0a322c5df2df6e1e774bc16b5ae0bd24388e",
+    "frontend/src/components/analytics/ProgressChart.tsx": "1df608d01f29771edada2375b2bd1614ea417746390f5c8e720d52a6f8459888",
+    "frontend/src/components/analytics/QuizAnalyticsPanel.tsx": "71070e06b0e11543f36c813f9142834b361fbaec571d2cceb5313a9b1110d229",
+    "frontend/src/components/analytics/RiskStudentsPanel.tsx": "bb01909247b1f626277fb5df8714a92b39262b3c35ac45ece737ba70eefba348",
+    "frontend/src/components/analytics/VideoAnalyticsPanel.tsx": "6a2234d753c1ea0d1db81bf274bb2cd7602b3b2b0f453b691ec7b7ebbee6c200",
+    "frontend/src/hooks/useAdvancedResource.ts": "90cb38aa2d7f02ae81c5554c6a3258dcbae20acbb4cccae5db76241d9754c525",
+    "frontend/src/lib/advancedAnalytics.ts": "6c017affd44cb7f94c3d29490df5ec42734d4ce7a6458d3de04526176cbf2b97",
+    "frontend/src/pages/instructor/InstructorDashboard.tsx": "3f6089ee680814ead728e547ae2578a850823170221530d197d0be544397dd06",
+    "frontend/src/tests/advanced-analytics.test.js": "ae4145a8194b026141ec033590c771846643cd97db65ea97202a4a3042c6f2b4",
+    "frontend/src/tests/fixtures/sprint7.ts": "28c7d9bd33e936c635f76e467b7453e8a726bf38df291757da5250e74bf25891",
+    "frontend/src/tests/instructor-analytics.test.js": "09d8497fedf502c36a521d1143853c0b5dc0745ad0a1a70b8cf67fa4b1cacdd8",
+    "frontend/src/tests/quiz-engine-ui.test.js": "c63813974ce5a7d8983285a210906b311fb905ee5f9526101e604320b1e5dceb",
+    "frontend/src/tests/sprint7-preview.tsx": "b083b4fb9984140368d6ae0d469162af3f5de6f97b48c68261a437c7693613c5",
+    "frontend/src/types/advancedAnalytics.ts": "ba3770aba4a8b8d4e972533e81e350ef47bbe50cbafc5a77d0ab71ab27b1f7ed"
+  }
+}
