@@ -4,6 +4,7 @@ const path = require('node:path');
 const { randomBytes } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const { buildDataset } = require('./dataset.cjs');
+const { localTestUrl } = require('../../../scripts/lib/local-test-url.cjs');
 const root = path.resolve(__dirname, '../../..');
 const q = value => '"' + value.replaceAll('"', '""') + '"';
 async function main() {
@@ -12,9 +13,9 @@ async function main() {
   const input = fs.realpathSync(file), parent = fs.realpathSync(path.dirname(output));
   for (const p of [input, parent]) if (p === root || p.startsWith(root + path.sep)) throw new Error('PRIVATE_PATH_OUTSIDE_REPO_REQUIRED');
   if (fs.statSync(input).mode & 0o077) throw new Error('PRIVATE_FILE_MODE_0600_REQUIRED');
-  const cfg = JSON.parse(fs.readFileSync(input, 'utf8')), url = new URL(cfg.databaseUrl);
-  if (!['postgres:','postgresql:'].includes(url.protocol) || !['127.0.0.1','localhost','[::1]'].includes(url.hostname) || !/(test|qa)/i.test(url.pathname) ||
-      !/^s7_tu_[a-z0-9_]{1,25}$/.test(cfg.schema || '') || typeof cfg.password !== 'string' || Buffer.byteLength(cfg.password) < 16 || Buffer.byteLength(cfg.password) > 72) throw new Error('ISOLATED_TEST_CONFIG_REQUIRED');
+  const cfg = JSON.parse(fs.readFileSync(input, 'utf8'));
+  localTestUrl(cfg.databaseUrl);
+  if (!/^s7_tu_[a-z0-9_]{1,25}$/.test(cfg.schema || '') || typeof cfg.password !== 'string' || Buffer.byteLength(cfg.password) < 16 || Buffer.byteLength(cfg.password) > 72) throw new Error('ISOLATED_TEST_CONFIG_REQUIRED');
   const dataset = buildDataset(cfg);
   const backend = process.env.S7_BACKEND_DIR || path.join(root, 'backend');
   const { Pool } = require(path.join(backend, 'node_modules/pg'));

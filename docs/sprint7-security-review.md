@@ -1,5 +1,7 @@
 # Sprint 7 — Tú: T0/T1, Refs #45 #43 #44 #50
 
+> Cập nhật11/11/2026: đã có Backend0304f48 và lượt QA riêng mới; xem [report tiếp tục](sprint7-tu-resume-20261111.md). Các dòng D0 bên dưới giữ provenance lịch sử, không còn mô tả toàn bộ trạng thái hiện tại. Chưa nhận local technical QA thành đóng#45.
+
 Trạng thái D0 ngày 09/11/2026 (giờ Việt Nam): đã chuẩn bị ma trận và rà schema; **chưa hoàn thành kiểm bảo mật Sprint 7**. Baseline code `1fa32e5480174afbb6274cf430481dc2e242990b`; contract/kế hoạch của Quân tại `6bc3a483f6b7004f6e7b3436ada6fe028c098bfb` trên nhánh `chore/sprint7-contract`. Hai tài liệu contract chưa có trong main baseline này. Hướng dẫn trong contract được dùng làm tiêu chí kiểm, không được tính là implementation/evidence đạt.
 
 Sprint 6 đã nghiệm thu, #139/#148 đã merge và #13/#40 đã đóng. Rollout chung chuyển sang #50/#51. Không mở lại các phép kiểm S6 đã được nhóm chấp nhận chỉ vì đổi nhánh.

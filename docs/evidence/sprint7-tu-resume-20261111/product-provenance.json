@@ -1,0 +1,26 @@
+{
+  "productSha": "0304f480429265034afaf2c07895f4eab33717dd",
+  "snapshotSha": "298620c1568baa685b02550ac8a794923be7d363",
+  "files": [
+    {
+      "path": "backend/index.js",
+      "sha256": "d474af0bfe58b24dfa05cc0deb5a59645e980b98f6b21e03540489087088e40c"
+    },
+    {
+      "path": "backend/routes/advanced-analytics.routes.js",
+      "sha256": "136287c19ba16c2a68ea34eb058e08a3826aef0f132da951ef6498ff03b2b9ab"
+    },
+    {
+      "path": "backend/services/analytics-read.service.js",
+      "sha256": "7c2c63c38b83c9cd0a1c24947f5e00a3d24db26844916cff4c1af1d3209af482"
+    },
+    {
+      "path": "backend/services/advanced-analytics.service.js",
+      "sha256": "9545669acdf91adc187e4e16ac8ff4e57c9e43cdbb9990ae06a8fc3b459de436"
+    },
+    {
+      "path": "backend/services/risk-students.service.js",
+      "sha256": "df43ab27f2a47157695abeeeb282db29a1ac49287b01cd9a5e57903a0887fa89"
+    }
+  ]
+}
