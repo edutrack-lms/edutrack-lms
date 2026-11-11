@@ -1,0 +1,46 @@
+Local regression output excerpt. Node24.19.0; dedicated loopback PostgreSQL. Not GitHub CI or Sprint7 official expected acceptance.
+ℹ tests 291
+ℹ suites 0
+ℹ pass 291
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19774.974625
+--------------------------------|---------|----------|---------|---------|--------------------------
+File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s        
+--------------------------------|---------|----------|---------|---------|--------------------------
+All files                       |   94.53 |    91.72 |    97.5 |   94.53 |                          
+ middleware                     |   89.41 |    90.32 |     100 |   89.41 |                          
+  auth.middleware.js            |   94.11 |    91.66 |     100 |   94.11 | 3-4                      
+  optional-auth.middleware.js   |   81.08 |    84.61 |     100 |   81.08 | 5-6,14-18                
+  rbac.middleware.js            |     100 |      100 |     100 |     100 |                          
+ routes                         |   90.98 |    90.27 |   95.83 |   90.98 |                          
+  advanced-analytics.routes.js  |     100 |      100 |     100 |     100 |                          
+  auth.routes.js                |   83.87 |     61.9 |   83.33 |   83.87 | ...-51,57-58,67-68,86-87 
+  course.routes.js              |   88.46 |    87.12 |     100 |   88.46 | ...62-63,100-106,131-134 
+  progress.routes.js            |     100 |      100 |     100 |     100 |                          
+  quiz.routes.js                |     100 |      100 |     100 |     100 |                          
+  watch-session.routes.js       |     100 |      100 |     100 |     100 |                          
+ services                       |   95.76 |    92.25 |    97.8 |   95.76 |                          
+  advanced-analytics.service.js |     100 |      100 |     100 |     100 |                          
+  analytics-read.service.js     |     100 |    96.87 |     100 |     100 | 31                       
+  analytics-snapshot.service.js |     100 |      100 |     100 |     100 |                          
+  analytics-source.service.js   |     100 |      100 |     100 |     100 |                          
+  audit.service.js              |     100 |       75 |     100 |     100 | 5                        
+  content-history.service.js    |     100 |    84.61 |     100 |     100 | 12-14                    
+  course-mutation.service.js    |     100 |       80 |     100 |     100 | 8-10                     
+  course-summary.service.js     |     100 |       85 |     100 |     100 | 24-38,46                 
+  course.service.js             |   87.06 |    88.57 |    87.5 |   87.06 | ...9-121,223-231,265-266 
+  lesson.service.js             |     100 |    98.57 |     100 |     100 | 48                       
+  password.service.js           |     100 |      100 |     100 |     100 |                          
+  progress.service.js           |     100 |    98.03 |     100 |     100 | 92                       
+  quiz-grading.service.js       |     100 |      100 |     100 |     100 |                          
+  quiz.service.js               |     100 |    88.46 |     100 |     100 | ...5,160,176,196,222,238 
+  risk-students.service.js      |     100 |      100 |     100 |     100 |                          
+  token.service.js              |     100 |      100 |     100 |     100 |                          
+  transaction.js                |    92.3 |    71.42 |     100 |    92.3 | 18-19                    
+  user.service.js               |   77.62 |       60 |     100 |   77.62 | ...94-98,104-105,117-121 
+  video-asset.service.js        |     100 |      100 |     100 |     100 |                          
+  watch-session.service.js      |     100 |    97.22 |     100 |     100 | 30                       
+--------------------------------|---------|----------|---------|---------|--------------------------
