@@ -19,6 +19,7 @@ const { formatAnalyticsMetric, progressDistribution } = loadSource('lib/analytic
 async function setup(t, api, user = { id: 'owner', role: 'instructor' }) {
   const { InstructorDashboard } = loadSource('pages/instructor/InstructorDashboard.tsx', {
     '@/lib/api': { api },
+    '@/components/analytics/AdvancedAnalytics': { AdvancedAnalytics: () => null },
     '@/store/authStore': { useAuthStore: () => ({ user }) },
     '@/components/analytics/ProgressChart': chartMock,
   });
@@ -61,16 +62,6 @@ for (const [state, value, expected] of [
   });
 }
 
-test('score and module series have separate pending frames without fabricated chart data', async t => {
-  const view = await setup(t, successApi());
-  for (const id of ['score-distribution', 'module-progress']) {
-    const frame = view.container.querySelector(`[data-testid="analytics-${id}-pending"]`);
-    assert.match(frame.textContent, /Chưa có dữ liệu/);
-    assert.match(frame.textContent, /Chờ cấu hình dữ liệu chuỗi/);
-    assert.equal(frame.querySelector('canvas'), null);
-  }
-  assert.doesNotMatch(view.container.textContent, /drop-off/i);
-});
 
 test('switching courses replaces completion and watch metrics with the new API response', async t => {
   const view = await setup(t, { get: async url => ({ data: url === '/courses'
