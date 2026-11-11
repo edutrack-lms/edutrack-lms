@@ -1,0 +1,50 @@
+# Test Matrix Sprint 7 — thiết kế, chưa chạy
+
+Ngày lập: 08/11/2026. Refs #14, #15, #43, #44, #45, #46, #47, #48. Nguồn quyết định: [contract](sprint7-contract.md). **Mọi case dưới đây là NOT_RUN**; không phải kết quả QA, không thay evidence Sprint 6. Quân điều phối; Linh cung cấp expected độc lập; người chạy ghi actual/head/môi trường/link evidence sau khi thực thi.
+
+## 1. Các case bắt buộc
+
+| ID | Input/điều kiện | Expected chính | Người thực hiện | Nguồn chính thức |
+|---|---|---|---|---|
+| S7-MOD-01 | 3 eligible learners, 2 bài required, 1 learner đủ 2 | completedStudents=1; completionRate=33.33; optional không vào mẫu | Quân API/DB; An UI | L1 / S7-B |
+| S7-MOD-To02 | module không required; class rỗng | Module 0 required luôn rate=null; class0 rate=null; count0 | Quân/An | L1 / S7-A |
+| S7-MOD-03 | đổi page student/search; dropped và completed | module series toàn eligible không đổi theo page/search; loại dropped | Quân/An | L1 / S7-B |
+| S7-HIST-01 | 10 best scores0,19.99,20,39.99,40,59.99,60,79.99,80,100 | counts=[2,2,2,2,2], sampleCount=10 | Quân/An | L1 / S7-B |
+| S7-HIST-02 | nhiều attempts một cặp; learner chưa nộp; dropped | chỉ1 best/cặp; không thêm0 cho chưa nộp; dropped loại | Quân | L1 / S7-B |
+| S7-HIST-03 | không submission | 5 bins count0; sampleCount0; UI chưa có bài nộp | Quân/An | L1 / S7-A |
+| S7-VID-01 | counter10→20→30, nhiều sessions, counter 0 và null | totalWatch theo MAX/session, SUM giữa sessions; null khác0 | Quân | L1 / S7-C |
+| S7-VID-02 | duration20000, maxpos17999 và18000 | raw dưới90%/đúng90% phân loại chính xác trước làm tròn | Quân/An | L1 / S7-C |
+| S7-VID-03 | legacy thiếu tracking/counter; startcounter 0; openpositive | legacy/start0 excludedPosition; openpositive được sample; denominator đúng | Quân | L1 / S7-C |
+| S7-VID-04 | bins dưới90% đồng hạng; bin90–100; không mẫu dưới90 | tie chọn sớm; terminal không là dropOffProxy; null nếu không có ứng viên | Quân/An | L1 / S7-C |
+| S7-VID-05 | seek làm maxpos tăng; pause/rewind | proxy mô tả vị trí tối đa; không nói exit thực; WatchTime không đổi semantics | An + Linh | L1 / S7-C + UI |
+| S7-QUIZ-01 | started/in_progress/submitted/retry và learner chưa bắt đầu | attempted distinct; submitted distinct; attempts đếm từng lượt; rate eligible | Quân | L1 / S7-C |
+| S7-QUIZ-02 | raw 59.995% lưu60.00; raw60%; best khác latest | average theo best stored; raw 59.995 không pass;60 pass; MyCourseslatest giữ nguyên | Quân | L1 / S7-C |
+| S7-QUIZ-03 | câu bỏ trống; nhiều attempts; hardest tie | denominator mọi submitted; missing không đúng; tie order/id; không lộ answer | Quân/Linh | L1 / S7-C |
+| S7-RISK-01 | enrolled>7d, lastActivity đúng 7d, score 40 | MODERATE_RISK vì low score; không có cờ inactive | Quân/An | L2 / S7-D |
+| S7-RISK-02 | enrolled>7d, lastActivity7d 1s, score 40 | HIGH_RISK và đủ 2 reasons | Quân/An | L2 / S7-D |
+| S7-RISK-03 | enrolled đúng 7d, score 40; learner mới chưaquiz | grace ON_TRACK; reasons grace + missing nếu có; không thêmviolation | Quân/An | L2 / S7-D |
+| S7-RISK-04 | best stored49.99 và50.00; inactive8d | aggregate49.995: HIGH, JSON score 50.00; quyết định không dựa JSON làm tròn | Quân/Linh | L2 / S7-D |
+| S7-RISK-05 | score 50.00; inactive8d; raw attempt49.995 đã lưu50 | chỉMODERATE doinactive; stored source không phục dựngraw | Quân | L2 / S7-D |
+| S7-RISK-06 | không progress/không quiz; futuretimestamp | fallbackenrolledAt; null không 0; futuredaysInactive0 | Quân/An | L2 / S7-D |
+| S7-RISK-07 | active/completed/dropped; lọcHIGH vàpage2 | cohortactive; summary trước filter/page; total sau filter; sort ổn định | Quân/An | L2 / S7-D |
+| S7-SEC-01 | guest/expired/student/teacherowner/teacherother/admin | 401/403/200 theo quyền, không đọc dữ liệu chéo khóa | Tú + Quân | Securitymatrix |
+| S7-SEC-02 | invalidUUID/page/limit/repeatedquery/injection | 400 đúngcode; parameterized; không SQL/stack/secret | Tú | Securitymatrix |
+| S7-SEC-03 | feature false; API lõi; DB read-only | API mới 503 đúngcode; corevẫnhoạtđộng; aggregate không ghiDB | Tú + Quân | Securitymatrix |
+| S7-SEC-04 | rows/errors/logs/cachedcourse/context | không answer/token; khônglẫncourse/user; SEC-01–08 map đủ | Tú + An | Securitymatrix |
+| S7-UI-01 | null/0/empty/loading/error/retry mỗi panel | trạng thái độc lập; error khôngempty; KPI cũ cònhoạtđộng | An | Browser |
+| S7-UI-02 | đổi course nhanh;375/768/1440px | stale response bỏqua; không trànngang toàntrang; testids/nhãn đọcđược | An | Browser |
+| S7-LOAD-01 | baseline 100 vàload 1000,3 cặp đúng config | per endpoint/overall median P95 degradation<20%; errors<1%,checks>=99% từngrun | Tú | Loadreport |
+| S7-LOAD-02 | generator tài nguyên thiếu hoặc data/head khác | INVALID; không kết luận sản phẩmPASS; reportnguyênnhân | Tú | Loadreport |
+| S7-E2E-01 | create/publish→enroll→video/resume/progress | flow core đúng, status/database/UI khớp | An/Quân | AC01–04,07 |
+| S7-E2E-02 | quiz→grade→progress→Analytics | raw pass/best/latest/DTO đúng, count không double | An/Quân | AC05–08 |
+| S7-E2E-03 | owner/other/admin→risk/Analytics/toggle | quyền/summary/feature isolation đúng; contract khớpAPI/DB/UI | An/Tú/Quân | AC08–09 |
+| S7-REG-01 | CIhead tích hợp, suiteshiệnhữu+S7 | test/buildpass; coverage>=60%; fail/skip ghiđúngnguồn | Quân | AC10 |
+| S7-DEPLOY-01 | isolated docker-composeup hoặcURLpublic | flow cốt lõi chạyđược theoAC11; không nhậnCIbuildthaydeployment | Quân + Tú | AC11 |
+
+## 2. Nguồn expected và report
+
+Linh bàn giao bốn bộ chính thức S7-A/B/C/D theo execution-plan; mock/demo contract không thay expected này. Các con số ví dụ trong matrix chỉ diễn giải rule, chưa là actual của implementation.
+
+Mỗi lượt thực thi thêm: head Backend, head UI nếu có, schema/migration, DB target không nhạy cảm, fixed asOf/fixture seed, runner, actual, status PASS/FAIL/SKIP và lý do/evidence. Không thay source cũ bằng SHA mới.
+
+Chốt #47 cần đủ AC-01–11 và3 E2E; #46 có report riêng. Phần pending thật phải được giữ lại trong report/issue, không được đổi NOT_RUN thành PASS theo suy luận đọc code.

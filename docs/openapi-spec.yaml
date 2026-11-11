@@ -820,7 +820,761 @@ components:
           type: integer
           minimum: 0
 
+    Sprint7Module:
+      type: object
+      additionalProperties: false
+      required:
+      - moduleId
+      - title
+      - orderIndex
+      - requiredLessons
+      - completedStudents
+      - eligibleStudents
+      - completionRate
+      properties:
+        moduleId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        orderIndex:
+          type: integer
+          minimum: 0
+        requiredLessons:
+          type: integer
+          minimum: 0
+        completedStudents:
+          type: integer
+          minimum: 0
+        eligibleStudents:
+          type: integer
+          minimum: 0
+        completionRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+    Sprint7ScoreHistogram:
+      type: object
+      additionalProperties: false
+      required:
+      - basis
+      - sampleCount
+      - bins
+      properties:
+        basis:
+          type: string
+          const: BEST_STORED_STUDENT_QUIZ_PAIR
+        sampleCount:
+          type: integer
+          minimum: 0
+        bins:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - key
+            - lower
+            - upper
+            - upperInclusive
+            - count
+            properties:
+              key:
+                type: string
+              lower:
+                type: number
+                minimum: 0
+              upper:
+                type: number
+                minimum: 0
+              upperInclusive:
+                type: boolean
+              count:
+                type: integer
+                minimum: 0
+          minItems: 5
+          maxItems: 5
+    Sprint7Overview:
+      type: object
+      additionalProperties: false
+      required:
+      - courseId
+      - generatedAt
+      - eligibleStudents
+      - modules
+      - scoreHistogram
+      properties:
+        courseId:
+          type: string
+          format: uuid
+        generatedAt:
+          type: string
+          format: date-time
+        eligibleStudents:
+          type: integer
+          minimum: 0
+        modules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sprint7Module'
+        scoreHistogram:
+          $ref: '#/components/schemas/Sprint7ScoreHistogram'
+    Sprint7Video:
+      type: object
+      additionalProperties: false
+      required:
+      - videoId
+      - lessonId
+      - title
+      - duration
+      - totalWatchTime
+      - positionSampleSessions
+      - excludedPositionSessions
+      - completionSessions
+      - videoCompletionRate
+      - positionBins
+      - dropOffProxy
+      properties:
+        videoId:
+          type: string
+          format: uuid
+        lessonId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        duration:
+          type: integer
+          minimum: 1
+        totalWatchTime:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        positionSampleSessions:
+          type: integer
+          minimum: 0
+        excludedPositionSessions:
+          type: integer
+          minimum: 0
+        completionSessions:
+          type: integer
+          minimum: 0
+        videoCompletionRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        positionBins:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - key
+            - lowerPercent
+            - upperPercent
+            - upperInclusive
+            - count
+            properties:
+              key:
+                type: string
+              lowerPercent:
+                type: number
+                minimum: 0
+              upperPercent:
+                type: number
+                minimum: 0
+              upperInclusive:
+                type: boolean
+              count:
+                type: integer
+                minimum: 0
+          minItems: 10
+          maxItems: 10
+        dropOffProxy:
+          oneOf:
+          - type: 'null'
+          - type: object
+            additionalProperties: false
+            required:
+            - method
+            - binKey
+            - count
+            - shareOfSample
+            properties:
+              method:
+                type: string
+                const: MAX_POSITION_SESSION_PROXY
+              binKey:
+                type: string
+              count:
+                type: integer
+                minimum: 1
+              shareOfSample:
+                type:
+                - number
+                - 'null'
+                minimum: 0
+                maximum: 100
+    Sprint7Quiz:
+      type: object
+      additionalProperties: false
+      required:
+      - quizId
+      - lessonId
+      - title
+      - eligibleStudents
+      - attemptedStudents
+      - submittedStudents
+      - submittedAttempts
+      - averageScore
+      - passRate
+      - attemptRate
+      - hardestQuestion
+      properties:
+        quizId:
+          type: string
+          format: uuid
+        lessonId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        eligibleStudents:
+          type: integer
+          minimum: 0
+        attemptedStudents:
+          type: integer
+          minimum: 0
+        submittedStudents:
+          type: integer
+          minimum: 0
+        submittedAttempts:
+          type: integer
+          minimum: 0
+        averageScore:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        passRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        attemptRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        hardestQuestion:
+          oneOf:
+          - type: 'null'
+          - type: object
+            additionalProperties: false
+            required:
+            - questionId
+            - orderIndex
+            - correctAttempts
+            - submittedAttempts
+            - successRate
+            properties:
+              questionId:
+                type: string
+                format: uuid
+              orderIndex:
+                type: integer
+                minimum: 0
+              correctAttempts:
+                type: integer
+                minimum: 0
+              submittedAttempts:
+                type: integer
+                minimum: 1
+              successRate:
+                type:
+                - number
+                - 'null'
+                minimum: 0
+                maximum: 100
+    Sprint7RiskStudent:
+      type: object
+      additionalProperties: false
+      required:
+      - studentId
+      - name
+      - enrolledAt
+      - riskLevel
+      - reasons
+      - metrics
+      properties:
+        studentId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        enrolledAt:
+          type: string
+          format: date-time
+        riskLevel:
+          type: string
+          enum:
+          - HIGH_RISK
+          - MODERATE_RISK
+          - ON_TRACK
+        reasons:
+          type: array
+          items:
+            type: string
+            enum:
+            - NO_VIDEO_PROGRESS_OVER_7_DAYS
+            - AVERAGE_QUIZ_SCORE_BELOW_50
+            - NEW_ENROLLMENT_GRACE_PERIOD
+            - NO_QUIZ_SUBMISSION
+        metrics:
+          type: object
+          additionalProperties: false
+          required:
+          - lastActivityAt
+          - daysInactive
+          - averageQuizScore
+          - submittedQuizCount
+          - courseProgress
+          properties:
+            lastActivityAt:
+              type: string
+              format: date-time
+            daysInactive:
+              type: number
+              minimum: 0
+            averageQuizScore:
+              type:
+              - number
+              - 'null'
+              minimum: 0
+              maximum: 100
+            submittedQuizCount:
+              type: integer
+              minimum: 0
+            courseProgress:
+              $ref: '#/components/schemas/CourseProgressSummary'
+    Sprint7VideoPage:
+      type: object
+      additionalProperties: false
+      required:
+      - courseId
+      - generatedAt
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        courseId:
+          type: string
+          format: uuid
+        generatedAt:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sprint7Video'
+        page:
+          type: integer
+          minimum: 1
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          minimum: 0
+    Sprint7QuizPage:
+      type: object
+      additionalProperties: false
+      required:
+      - courseId
+      - generatedAt
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        courseId:
+          type: string
+          format: uuid
+        generatedAt:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sprint7Quiz'
+        page:
+          type: integer
+          minimum: 1
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          minimum: 0
+    Sprint7RiskPage:
+      type: object
+      additionalProperties: false
+      required:
+      - courseId
+      - generatedAt
+      - summary
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        courseId:
+          type: string
+          format: uuid
+        generatedAt:
+          type: string
+          format: date-time
+        summary:
+          type: object
+          additionalProperties: false
+          required:
+          - activeStudents
+          - highRisk
+          - moderateRisk
+          - onTrack
+          properties:
+            activeStudents:
+              type: integer
+              minimum: 0
+            highRisk:
+              type: integer
+              minimum: 0
+            moderateRisk:
+              type: integer
+              minimum: 0
+            onTrack:
+              type: integer
+              minimum: 0
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sprint7RiskStudent'
+        page:
+          type: integer
+          minimum: 1
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          minimum: 0
+
 paths:
+  /courses/{courseId}/analytics/overview:
+    get:
+      summary: Planned Sprint 7 module series and best-score histogram
+      description: 'Design contract only: see docs/sprint7-contract.md. Not implemented by this documentation
+        change. Owner instructor/admin, current-state consistent read. No date range or arbitrary query/sort;
+        pagination never changes aggregates.'
+      x-implementation-status: planned
+      tags:
+      - Sprint 7 (contract)
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Contract response; implementation pending
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sprint7Overview'
+        '400':
+          description: INVALID_UUID or INVALID_REQUEST
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'FORBIDDEN: role or course ownership'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'NOT_FOUND: course does not exist'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error without SQL or secret details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: ADVANCED_ANALYTICS_DISABLED; basic LMS routes remain available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /courses/{courseId}/analytics/videos:
+    get:
+      summary: Planned Sprint 7 video position metrics and drop-off proxy
+      description: 'Design contract only: see docs/sprint7-contract.md. Not implemented by this documentation
+        change. Owner instructor/admin, current-state consistent read. No date range or arbitrary query/sort;
+        pagination never changes aggregates.'
+      x-implementation-status: planned
+      tags:
+      - Sprint 7 (contract)
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Contract response; implementation pending
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sprint7VideoPage'
+        '400':
+          description: INVALID_UUID or INVALID_REQUEST
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'FORBIDDEN: role or course ownership'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'NOT_FOUND: course does not exist'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error without SQL or secret details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: ADVANCED_ANALYTICS_DISABLED; basic LMS routes remain available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /courses/{courseId}/analytics/quizzes:
+    get:
+      summary: Planned Sprint 7 quiz attempts and question success metrics
+      description: 'Design contract only: see docs/sprint7-contract.md. Not implemented by this documentation
+        change. Owner instructor/admin, current-state consistent read. No date range or arbitrary query/sort;
+        pagination never changes aggregates.'
+      x-implementation-status: planned
+      tags:
+      - Sprint 7 (contract)
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Contract response; implementation pending
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sprint7QuizPage'
+        '400':
+          description: INVALID_UUID or INVALID_REQUEST
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'FORBIDDEN: role or course ownership'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'NOT_FOUND: course does not exist'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error without SQL or secret details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: ADVANCED_ANALYTICS_DISABLED; basic LMS routes remain available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /courses/{courseId}/risk-students:
+    get:
+      summary: Planned Sprint 7 explainable student risk flags
+      description: 'Design contract only: see docs/sprint7-contract.md. Not implemented by this documentation
+        change. Owner instructor/admin, current-state consistent read. No date range or arbitrary query/sort;
+        pagination never changes aggregates.'
+      x-implementation-status: planned
+      tags:
+      - Sprint 7 (contract)
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: riskLevel
+        in: query
+        schema:
+          type: string
+          enum:
+          - ALL
+          - HIGH_RISK
+          - MODERATE_RISK
+          - ON_TRACK
+          default: ALL
+      responses:
+        '200':
+          description: Contract response; implementation pending
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sprint7RiskPage'
+        '400':
+          description: INVALID_UUID or INVALID_REQUEST
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'FORBIDDEN: role or course ownership'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'NOT_FOUND: course does not exist'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error without SQL or secret details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: ADVANCED_ANALYTICS_DISABLED; basic LMS routes remain available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   "/lessons/{lessonId}/watch-sessions":
     post:
       summary: Start or retry an instrumented Watch Time session

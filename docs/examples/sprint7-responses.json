@@ -1,0 +1,243 @@
+{
+  "notice": "Synthetic DTO examples for UI preparation only; not official QA expected, seed or implementation evidence.",
+  "generatedFrom": "docs/sprint7-contract.md",
+  "overview": {
+    "courseId": "10000000-0000-4000-8000-000000000001",
+    "generatedAt": "2026-11-08T13:30:00.000Z",
+    "eligibleStudents": 3,
+    "modules": [
+      {
+        "moduleId": "20000000-0000-4000-8000-000000000001",
+        "title": "Module mẫu",
+        "orderIndex": 1,
+        "requiredLessons": 2,
+        "completedStudents": 1,
+        "eligibleStudents": 3,
+        "completionRate": 33.33
+      }
+    ],
+    "scoreHistogram": {
+      "basis": "BEST_STORED_STUDENT_QUIZ_PAIR",
+      "sampleCount": 3,
+      "bins": [
+        {
+          "key": "0_20",
+          "lower": 0,
+          "upper": 20,
+          "upperInclusive": false,
+          "count": 0
+        },
+        {
+          "key": "20_40",
+          "lower": 20,
+          "upper": 40,
+          "upperInclusive": false,
+          "count": 0
+        },
+        {
+          "key": "40_60",
+          "lower": 40,
+          "upper": 60,
+          "upperInclusive": false,
+          "count": 1
+        },
+        {
+          "key": "60_80",
+          "lower": 60,
+          "upper": 80,
+          "upperInclusive": false,
+          "count": 1
+        },
+        {
+          "key": "80_100",
+          "lower": 80,
+          "upper": 100,
+          "upperInclusive": true,
+          "count": 1
+        }
+      ]
+    }
+  },
+  "videos": {
+    "courseId": "10000000-0000-4000-8000-000000000001",
+    "generatedAt": "2026-11-08T13:30:00.000Z",
+    "items": [
+      {
+        "videoId": "20000000-0000-4000-8000-000000000002",
+        "lessonId": "20000000-0000-4000-8000-000000000003",
+        "title": "Video mẫu",
+        "duration": 100,
+        "totalWatchTime": 55,
+        "positionSampleSessions": 3,
+        "excludedPositionSessions": 0,
+        "completionSessions": 1,
+        "videoCompletionRate": 33.33,
+        "positionBins": [
+          {
+            "key": "0_10",
+            "lowerPercent": 0,
+            "upperPercent": 10,
+            "upperInclusive": false,
+            "count": 0
+          },
+          {
+            "key": "10_20",
+            "lowerPercent": 10,
+            "upperPercent": 20,
+            "upperInclusive": false,
+            "count": 0
+          },
+          {
+            "key": "20_30",
+            "lowerPercent": 20,
+            "upperPercent": 30,
+            "upperInclusive": false,
+            "count": 2
+          },
+          {
+            "key": "30_40",
+            "lowerPercent": 30,
+            "upperPercent": 40,
+            "upperInclusive": false,
+            "count": 0
+          },
+          {
+            "key": "40_50",
+            "lowerPercent": 40,
+            "upperPercent": 50,
+            "upperInclusive": false,
+            "count": 0
+          },
+          {
+            "key": "50_60",
+            "lowerPercent": 50,
+            "upperPercent": 60,
+            "upperInclusive": false,
+            "count": 0
+          },
+          {
+            "key": "60_70",
+            "lowerPercent": 60,
+            "upperPercent": 70,
+            "upperInclusive": false,
+            "count": 0
+          },
+          {
+            "key": "70_80",
+            "lowerPercent": 70,
+            "upperPercent": 80,
+            "upperInclusive": false,
+            "count": 0
+          },
+          {
+            "key": "80_90",
+            "lowerPercent": 80,
+            "upperPercent": 90,
+            "upperInclusive": false,
+            "count": 0
+          },
+          {
+            "key": "90_100",
+            "lowerPercent": 90,
+            "upperPercent": 100,
+            "upperInclusive": true,
+            "count": 1
+          }
+        ],
+        "dropOffProxy": {
+          "method": "MAX_POSITION_SESSION_PROXY",
+          "binKey": "20_30",
+          "count": 2,
+          "shareOfSample": 66.67
+        }
+      }
+    ],
+    "page": 1,
+    "limit": 20,
+    "total": 1
+  },
+  "quizzes": {
+    "courseId": "10000000-0000-4000-8000-000000000001",
+    "generatedAt": "2026-11-08T13:30:00.000Z",
+    "items": [
+      {
+        "quizId": "20000000-0000-4000-8000-000000000004",
+        "lessonId": "20000000-0000-4000-8000-000000000005",
+        "title": "Quiz mẫu",
+        "eligibleStudents": 3,
+        "attemptedStudents": 3,
+        "submittedStudents": 3,
+        "submittedAttempts": 3,
+        "averageScore": 66.67,
+        "passRate": 66.67,
+        "attemptRate": 100,
+        "hardestQuestion": {
+          "questionId": "20000000-0000-4000-8000-000000000006",
+          "orderIndex": 1,
+          "correctAttempts": 2,
+          "submittedAttempts": 3,
+          "successRate": 66.67
+        }
+      }
+    ],
+    "page": 1,
+    "limit": 20,
+    "total": 1
+  },
+  "riskStudents": {
+    "courseId": "10000000-0000-4000-8000-000000000001",
+    "generatedAt": "2026-11-08T13:30:00.000Z",
+    "summary": {
+      "activeStudents": 2,
+      "highRisk": 1,
+      "moderateRisk": 0,
+      "onTrack": 1
+    },
+    "items": [
+      {
+        "studentId": "20000000-0000-4000-8000-000000000007",
+        "name": "Học viên mẫu A",
+        "enrolledAt": "2026-10-01T00:00:00.000Z",
+        "riskLevel": "HIGH_RISK",
+        "reasons": [
+          "NO_VIDEO_PROGRESS_OVER_7_DAYS",
+          "AVERAGE_QUIZ_SCORE_BELOW_50"
+        ],
+        "metrics": {
+          "lastActivityAt": "2026-10-31T13:30:00.000Z",
+          "daysInactive": 8,
+          "averageQuizScore": 40,
+          "submittedQuizCount": 1,
+          "courseProgress": {
+            "requiredLessons": 2,
+            "completedLessons": 0,
+            "percent": 0,
+            "completed": false
+          }
+        }
+      },
+      {
+        "studentId": "20000000-0000-4000-8000-000000000008",
+        "name": "Học viên mẫu B",
+        "enrolledAt": "2026-10-01T00:00:00.000Z",
+        "riskLevel": "ON_TRACK",
+        "reasons": [],
+        "metrics": {
+          "lastActivityAt": "2026-11-06T13:30:00.000Z",
+          "daysInactive": 2,
+          "averageQuizScore": 60,
+          "submittedQuizCount": 1,
+          "courseProgress": {
+            "requiredLessons": 2,
+            "completedLessons": 1,
+            "percent": 50,
+            "completed": false
+          }
+        }
+      }
+    ],
+    "page": 1,
+    "limit": 20,
+    "total": 2
+  }
+}
