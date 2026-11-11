@@ -1116,6 +1116,17 @@ Scenario: Xử lý trạng thái khi phân hệ Nâng cao bị tắt qua cấu h
 - **Acceptance Criteria:**
 
 ```gherkin
+Scenario: Cung cấp API Tổng quan lớp học (GET /api/v1/courses/{courseId}/analytics/overview)
+  Given giảng viên sở hữu khóa học hoặc quản trị viên gửi yêu cầu hợp lệ
+  When Backend thực thi truy vấn trong transaction READ ONLY REPEATABLE READ với cùng một thời điểm instant
+  Then trả về mã HTTP 200 kèm danh sách "modules" được sắp xếp theo orderIndex ASC, id ASC
+  And mỗi module thể hiện: requiredLessons, completedStudents, eligibleStudents (active + completed) và completionRate
+  And nếu module có requiredLessons = 0 thì completedStudents = 0 và completionRate = null
+  And nếu module có requiredLessons > 0 nhưng eligibleStudents = 0 thì completionRate = null
+  And các trường hợp còn lại tính completionRate = (completedStudents / eligibleStudents) * 100
+  And trả về "scoreHistogram" với basis = BEST_STORED_STUDENT_QUIZ_PAIR gồm 5 bins cố định: [0,20), [20,40), [40,60), [60,80), [80,100] dựa trên điểm cao nhất đã lưu của từng cặp student-quiz đã nộp bài
+  And nếu khóa học chưa có bài nộp nào thì sampleCount = 0 và toàn bộ 5 bins đều có count = 0
+
 Scenario: Cung cấp API Phân tích Video (GET /api/v1/courses/{courseId}/analytics/videos)
   Given client gửi yêu cầu phân trang hợp lệ (page, limit)
   When Backend tổng hợp dữ liệu video của các học viên eligible (active + completed)
@@ -1129,24 +1140,18 @@ Scenario: Cung cấp API Phân tích Video (GET /api/v1/courses/{courseId}/analy
 Scenario: Cung cấp API Phân tích Quiz (GET /api/v1/courses/{courseId}/analytics/quizzes)
   Given client gửi yêu cầu phân trang hợp lệ
   When Backend tổng hợp dữ liệu bài kiểm tra của khóa học
-  Then tiêu đề bài thi (title) trong response bắt buộc lấy từ tiêu đề bài học (lessons.title), không giả định bảng quizzes có cột title
+  Then tiêu đề bài thi (title) trong response bắt buộc lấy từ tiêu đề bài học (lessons.title) theo đúng thiết kế contract (mặc dù bảng quizzes trong DB schema có cột title)
   And trả về danh sách quiz kèm: attemptedStudents, submittedStudents, attemptRate, averageScore (AVG best stored score), passRate (tính trên điểm thô trước làm tròn >= 60%)
   And trả về hardestQuestion (câu hỏi có Question Success Rate thấp nhất tính trên toàn bộ các lượt nộp submitted; câu hỏi thiếu đáp án tính không đúng, không bị loại khỏi mẫu số)
   And response tuyệt đối không làm lộ đáp án đúng (isCorrect) hay bài làm cụ thể của học viên
   And nếu gặp bài nộp trạng thái submitted nhưng score IS NULL trong phạm vi tính điểm, hệ thống coi đây là vi phạm bất thường dữ liệu và trả về HTTP 500 với mã lỗi "INTERNAL_ERROR" (không ép về 0, không tự sửa DB)
 
-Scenario: Kiểm soát phân quyền RBAC, Mã lỗi và Feature Flag
+Scenario: Kiểm soát phân quyền RBAC, Thứ tự kiểm tra và Feature Flag
   Given request gọi tới một trong 3 endpoint Analytics nâng cao
   When người gọi chưa xác thực hoặc token hết hạn -> trả về HTTP 401 Unauthorized
   When người gọi là sinh viên hoặc giảng viên không sở hữu khóa học -> trả về HTTP 403 Forbidden
   When người gọi đã vượt qua xác thực và quyền sở hữu hợp lệ nhưng biến môi trường ADVANCED_ANALYTICS_ENABLED = false -> trả về HTTP 503 ADVANCED_ANALYTICS_DISABLED
   When hệ thống phát sinh sự cố máy chủ -> trả về HTTP 500 với mã lỗi chuẩn "INTERNAL_ERROR" theo cấu trúc {code, message, requestId}
-
-Scenario: Kiểm soát phân quyền RBAC và Feature Flag
-  Given request gọi tới một trong 3 endpoint Analytics nâng cao
-  When người gọi là sinh viên hoặc giảng viên không sở hữu khóa học -> trả về HTTP 403 Forbidden
-  When người gọi chưa xác thực hoặc token hết hạn -> trả về HTTP 401 Unauthorized
-  When biến môi trường ADVANCED_ANALYTICS_ENABLED = false -> trả về HTTP 503 ADVANCED_ANALYTICS_DISABLED
 ```
 
 #### [BE-AI-01] Hỗ trợ M5 xử lý event thu thập & hỗ trợ xây API risk-students cho Advanced Scope
