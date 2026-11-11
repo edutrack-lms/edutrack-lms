@@ -4,6 +4,7 @@ const { requireRoles } = require('../middleware/rbac.middleware');
 const { findUserById } = require('../services/user.service');
 const { serviceError } = require('../services/course.service');
 const advanced = require('../services/advanced-analytics.service');
+const { riskStudents } = require('../services/risk-students.service');
 
 function parseQuery(query, { overview = false, risk = false } = {}) {
     const allowed = overview ? [] : ['page', 'limit', ...(risk ? ['riskLevel'] : [])];
@@ -37,6 +38,13 @@ function createAdvancedAnalyticsRouter({ db, tokenService, advancedAnalytics = {
             } catch (error) { next(error); }
         });
     }
+    router.get('/:courseId/risk-students', authenticate, requireRoles('instructor', 'admin'), async (req, res, next) => {
+        try {
+            const query = parseQuery(req.query, { risk: true });
+            res.set('Cache-Control', 'no-store');
+            res.json(await riskStudents(db, req.params.courseId, req.auth.user, { ...query, ...advancedAnalytics }));
+        } catch (error) { next(error); }
+    });
     return router;
 }
 
