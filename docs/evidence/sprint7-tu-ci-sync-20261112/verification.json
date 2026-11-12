@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-12T07:33:59.464Z",
+  "taskIds": [
+    "#157",
+    "#45",
+    "#46",
+    "#50",
+    "#47"
+  ],
+  "executor": "Codex assisting Tu",
+  "checkoutHead": "1a1b8b633d7f2f15d171cc854315f7032e70c129",
+  "branch": "chore/tu-s7-qa-resume-20261111",
+  "preparedMergeMain": "d5af764dcf32aa96a1b00d77876be1e41d956d12",
+  "uncommittedAtExecution": true,
+  "node": "v22.23.4",
+  "postgres": "14.24",
+  "backendDatabase": "edutrack_s7_tu_resume_test",
+  "browserDatabase": "edutrack_s7_ci_e2e_test",
+  "container": "edutrack-s7-tu-resume",
+  "dbHost": "127.0.0.1",
+  "dbPort": 5547,
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "results": {
+    "backend": {
+      "passed": 345,
+      "failed": 0,
+      "skipped": 0,
+      "lines": 94.53
+    },
+    "frontend": {
+      "passed": 76,
+      "failed": 0,
+      "lintErrors": 0,
+      "lintWarnings": 11,
+      "build": "PASS"
+    },
+    "targetedTools": {
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0
+    },
+    "e2e": {
+      "passed": 115,
+      "failed": 0
+    },
+    "officialS6Browser": {
+      "passed": 6,
+      "failed": 0
+    }
+  },
+  "retryValidation": {
+    "maxAttempts": 3,
+    "waitSeconds": 15,
+    "timeoutSeconds": 300,
+    "perAttemptLog": true,
+    "successStopsRetry": true,
+    "persistentFailureExit": 100,
+    "testsUseMocks": true,
+    "actualUbuntu24Install": "NOT_RUN locally; requires new GitHub CI"
+  },
+  "oldEvidenceRelabeled": false,
+  "supplementalProbeSources": {
+    "product": "0304f480429265034afaf2c07895f4eab33717dd",
+    "runner": "298620c1568baa685b02550ac8a794923be7d363",
+    "newHttpProbesRun": false,
+    "existingMapped": 126
+  },
+  "legacyOfficialHarnessNote": "Harness has a fixed executor label from older handoff. Actual execution here is Codex assisting Tu; raw private output is not republished as Quan manual execution.",
+  "fullLoad": "NOT_RUN",
+  "rawSixRuns": "NOT_FOUND_IN_CHECKED_LOCATIONS",
+  "rollout": "ROLLOUT_PENDING",
+  "neonTouched": false,
+  "applicationDatabaseTouched": false,
+  "ci": "PENDING new commit and push; local checks are not GitHub Actions success",
+  "changedSourceHashes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "294ee3e729749dbd5e5681350c65b9e136f84380d0431e14489bfa9ddae171d7"
+    },
+    {
+      "path": ".github/scripts/install-playwright-chromium.sh",
+      "sha256": "fb835b0ea234ec38b53b02217425848166d4b53fd7a85c7e4f01db3b87800ce0"
+    },
+    {
+      "path": "backend/tests/playwright-install-retry.test.js",
+      "sha256": "b5b990f8ed0d047504560f634907a2d5e2be8e7950d71d0ca1cfd095485bf03b"
+    },
+    {
+      "path": "scripts/sprint7-tu-api-probes.cjs",
+      "sha256": "a9f74f9f2c57e0b86d42cfbabbd6c00f09305610575a6461adcc5daacc9c8966"
+    },
+    {
+      "path": "scripts/lib/sprint7-probe-validation.cjs",
+      "sha256": "8b1e642f6f65a4ba2261ad350713fde1fd68cdb1bc7621ec2b503a45d8afd5ef"
+    },
+    {
+      "path": "scripts/fixtures/sprint7-product-manifest.json",
+      "sha256": "e108b621d25c4fd8b55f73ba4e96ac92e2a241ef7bee35043e4a3a57968d1578"
+    },
+    {
+      "path": "backend/tests/sprint7-tu-probe-validation.test.js",
+      "sha256": "27e1eebf3ecdc45f5e064b62e826db3707e3157ad5189d0f7f14f32955aeb1ea"
+    }
+  ]
+}

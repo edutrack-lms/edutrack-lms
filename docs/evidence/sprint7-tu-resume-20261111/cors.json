@@ -1,0 +1,18 @@
+{
+  "productSha": "0304f48",
+  "checks": [
+    {
+      "origin": "http://localhost:5173",
+      "status": 204,
+      "allowOrigin": "http://localhost:5173",
+      "browserReadable": true
+    },
+    {
+      "origin": "https://unapproved.invalid",
+      "status": 204,
+      "allowOrigin": "http://localhost:5173",
+      "browserReadable": false
+    }
+  ],
+  "scope": "Local origin only; target deployment domain pending"
+}

@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-11T14:32:47.697Z",
+  "taskIds": [
+    "T0",
+    "#45",
+    "#46",
+    "#50",
+    "#47"
+  ],
+  "branch": "work",
+  "checkoutSha": "0593f0cc1b183e3f4597069e292671967cfef7dc",
+  "productSha": "0304f480429265034afaf2c07895f4eab33717dd",
+  "runnerSnapshotSha": "298620c1568baa685b02550ac8a794923be7d363",
+  "uiSha": null,
+  "executor": "Codex assisting Tu; user did not manually execute these commands",
+  "node": "v22.23.4",
+  "postgres": "14.24",
+  "database": "edutrack_s7_tu_resume_test",
+  "schema": "s7_tu_resume",
+  "container": "edutrack-s7-tu-resume",
+  "containerLimits": {
+    "cpus": 1,
+    "memoryGiB": 2
+  },
+  "hostCgroupLimits": {
+    "cpuQuota": 2,
+    "memoryGiB": 8
+  },
+  "backend": {
+    "passed": 291,
+    "failed": 0,
+    "skipped": 0,
+    "lineCoverage": 94.53
+  },
+  "targeted": {
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0
+  },
+  "guardsAndHarness": {
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0
+  },
+  "httpProbes": {
+    "passed": 126
+  },
+  "unchangedGetInventoryTables": 16,
+  "queryPlans": 4,
+  "featureTestsUseSyntheticFixture": true,
+  "fixtureAfterQa": "MUTATED: added synthetic admin before GET inventory; core smoke wrote progress/watch; not reusable as clean full-load baseline",
+  "fullLoad": "NOT_RUN_PENDING_APPROVAL_AND_READINESS",
+  "nfr05": "NOT_ACCEPTED; prior reviewer-reported degradation remains unresolved",
+  "rollout": "ROLLOUT_PENDING",
+  "neonTouched": false,
+  "applicationDatabaseMutated": false,
+  "committed": false,
+  "pushed": false,
+  "setupCorrection": "First core prerequisite used wrong baseline port 3000 and failed login before business writes; discarded. Correct QA port3007 smoke passed.",
+  "changedFiles": [
+    {
+      "path": "scripts/lib/local-test-url.cjs",
+      "sha256": "79da1a215d1d2e824dd1c2d1495c7b7479c79b6380dc2fd53f566c4bae8b37e0"
+    },
+    {
+      "path": "scripts/sprint7-tu-api-probes.cjs",
+      "sha256": "9d84a2821ee44b72cf5722d5740dc8e645e75d0bab514345a808f3ce665b641f"
+    },
+    {
+      "path": "scripts/sprint7-explain.cjs",
+      "sha256": "38545191ba189165c8491a551e3d45135819058903c6bb13d85b45ba8471f74f"
+    },
+    {
+      "path": "tests/sprint7/load/seed-local.cjs",
+      "sha256": "d2fd4da959512f86fd739549f1e28f724459a8e909771b6b2e64fc5de6daa4dc"
+    },
+    {
+      "path": "backend/tests/local-test-url.test.js",
+      "sha256": "5f35d7a67d7c50f58834726f7250eeca433015449a9d15c1dac8a5721ce58854"
+    }
+  ]
+}

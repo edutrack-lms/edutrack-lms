@@ -3,11 +3,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
 const root = path.resolve(__dirname,'..');
+const { localTestUrl } = require('./lib/local-test-url.cjs');
 async function main() {
   const file = fs.realpathSync(process.argv[2]);
   if (file.startsWith(root+path.sep) || (fs.statSync(file).mode & 0o077)) throw new Error('PRIVATE_CONFIG_REQUIRED');
-  const cfg = JSON.parse(fs.readFileSync(file,'utf8')), url = new URL(cfg.connections.runtime);
-  if (!['localhost','127.0.0.1','[::1]'].includes(url.hostname) || !/(test|qa)/i.test(url.pathname) || !/^s7_tu_[a-z0-9_]{1,25}$/.test(cfg.schema)) throw new Error('ISOLATED_DB_REQUIRED');
+  const cfg = JSON.parse(fs.readFileSync(file,'utf8'));
+  localTestUrl(cfg.connections.runtime, 'ISOLATED_DB_REQUIRED');
+  if (!/^s7_tu_[a-z0-9_]{1,25}$/.test(cfg.schema)) throw new Error('ISOLATED_DB_REQUIRED');
   const {Pool} = require(path.join(process.env.S7_BACKEND_DIR || path.join(root,'backend'),'node_modules/pg'));
   const pool = new Pool({connectionString:cfg.connections.runtime,options:cfg.pgOptions,max:1});
   let client;

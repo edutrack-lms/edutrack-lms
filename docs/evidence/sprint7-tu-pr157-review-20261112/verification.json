@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-12T03:37:40.201Z",
+  "taskIds": [
+    "#157",
+    "#45",
+    "#47"
+  ],
+  "executor": "Codex assisting Tu",
+  "checkoutSha": "9cc27c7db3abdef04f9abe06ee6e7203363a2ebc",
+  "checkoutBranch": "chore/tu-s7-qa-resume-20261111",
+  "uncommittedAtExecution": true,
+  "reviewedCommit": "9cc27c7db3abdef04f9abe06ee6e7203363a2ebc",
+  "reviewer": "minhquan006",
+  "reviewFindings": [
+    "Nested isCorrect omitted by old DTO assertion",
+    "Source provenance was fixed labels without runtime verification"
+  ],
+  "productSha": "0304f480429265034afaf2c07895f4eab33717dd",
+  "snapshotSha": "298620c1568baa685b02550ac8a794923be7d363",
+  "manifestSha256": "004fdb991d51226004b47a7a8c373c2c739ca0b3c8f59d3aba51142fe1fe4205",
+  "verifiedSourceFiles": 50,
+  "node": "v22.23.4",
+  "postgres": "14.24",
+  "database": "edutrack_s7_tu_resume_test",
+  "schema": "s7_tu_reviewfinal",
+  "container": "edutrack-s7-tu-resume",
+  "port": 5547,
+  "fixtureSource": "PR149 deterministic synthetic dataset, not Linh official expected",
+  "fingerprint": "6ef087235d7cb36620a0f022872e2ac36eb3093716c92d23703f61d5c19b05fe",
+  "fixtureAddedAdminBeforeInventory": true,
+  "fixtureReusableForFullLoad": false,
+  "results": {
+    "offlineTests": {
+      "passed": 59,
+      "failed": 0,
+      "skipped": 0
+    },
+    "backendTargeted": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "httpProbes": {
+      "passed": 126,
+      "failed": 0
+    },
+    "unchangedTables": 16,
+    "explainPlans": 4
+  },
+  "historicalEvidenceModified": false,
+  "fullLoad": "NOT_RUN",
+  "neonTouched": false,
+  "applicationDatabaseTouched": false,
+  "ci": "NOT_RUN for uncommitted follow-up; prior job install DNS failure remains",
+  "changes": [
+    {
+      "path": "scripts/sprint7-tu-api-probes.cjs",
+      "sha256": "a9f74f9f2c57e0b86d42cfbabbd6c00f09305610575a6461adcc5daacc9c8966"
+    },
+    {
+      "path": "scripts/lib/sprint7-probe-validation.cjs",
+      "sha256": "8b1e642f6f65a4ba2261ad350713fde1fd68cdb1bc7621ec2b503a45d8afd5ef"
+    },
+    {
+      "path": "scripts/fixtures/sprint7-product-manifest.json",
+      "sha256": "e108b621d25c4fd8b55f73ba4e96ac92e2a241ef7bee35043e4a3a57968d1578"
+    },
+    {
+      "path": "backend/tests/sprint7-tu-probe-validation.test.js",
+      "sha256": "27e1eebf3ecdc45f5e064b62e826db3707e3157ad5189d0f7f14f32955aeb1ea"
+    }
+  ]
+}
