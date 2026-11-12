@@ -48,3 +48,9 @@ Linh bàn giao bốn bộ chính thức S7-A/B/C/D theo execution-plan; mock/dem
 Mỗi lượt thực thi thêm: head Backend, head UI nếu có, schema/migration, DB target không nhạy cảm, fixed asOf/fixture seed, runner, actual, status PASS/FAIL/SKIP và lý do/evidence. Không thay source cũ bằng SHA mới.
 
 Chốt #47 cần đủ AC-01–11 và3 E2E; #46 có report riêng. Phần pending thật phải được giữ lại trong report/issue, không được đổi NOT_RUN thành PASS theo suy luận đọc code.
+
+## 3. Backend technical verification — 09/11/2026
+
+Đã có [bàn giao Backend](sprint7-backend-handoff.md) và [kết quả local291/291,0fail/skip](evidence/sprint7-quan-backend-20261109/verification.json), product0304f48. Bao gồm các ca kỹ thuật cho module/histogram/video/quiz/risk/RBAC/read-only/concurrent snapshot; **không thay trạng thái kiểm chứng chính thức theo expected S7-A/B/C/D còn chờ Linh**, UI/SEC/load/AC11 và ba E2E còn cần người phụ trách bàn giao. Regression S6 trong lượt cuối đã chạy, không mở lại acceptance Sprint5/6.
+
+Thêm ca dữ liệu bất thường cần vào gói expected/QA: **S7-DQ-01** — submitted/scoreNULL trong cohort đọc; overview/quizzes/risk phải500 INTERNAL_ERROR, không ép0, không dùng NO_QUIZ_SUBMISSION và không ghi sửa nguồn; video không phụ thuộc điểm. Nguồn: contract§2 được Quân đính chính. Chưa nhận đây là dữ liệu lỗi đã có trên target thật.

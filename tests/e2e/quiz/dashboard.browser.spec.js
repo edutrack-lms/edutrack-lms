@@ -52,7 +52,7 @@ test('DASH-UI-02: giảng viên chọn được khóa của mình và thấy b�
   await loginUI(page, s.ownerEmail);
   await page.goto(`${FE}/instructor/dashboard`);
 
-  const select = page.locator('select');
+  const select = page.getByLabel('Khóa học đã xuất bản', { exact: true });
   await expect(select).toBeVisible();
   await expect(select.locator('option', { hasText: s.title })).toHaveCount(1);
   await select.selectOption({ label: s.title });

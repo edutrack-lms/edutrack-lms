@@ -760,6 +760,7 @@ test('Component Test (InstructorDashboard): Tải đủ các trang catalog để
 
   const requestedPages = [];
   const { InstructorDashboard } = loadSource('pages/instructor/InstructorDashboard.tsx', {
+    '@/components/analytics/AdvancedAnalytics': { AdvancedAnalytics: () => null },
     '@/lib/api': {
       api: {
         get: async (url, config) => {

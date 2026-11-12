@@ -1284,13 +1284,14 @@ components:
 paths:
   /courses/{courseId}/analytics/overview:
     get:
-      summary: Planned Sprint 7 module series and best-score histogram
-      description: 'Design contract only: see docs/sprint7-contract.md. Not implemented by this documentation
-        change. Owner instructor/admin, current-state consistent read. No date range or arbitrary query/sort;
-        pagination never changes aggregates.'
-      x-implementation-status: planned
+      summary: Sprint 7 module series and best-score histogram
+      description: 'See docs/sprint7-contract.md. Owner instructor/admin; current-state READ ONLY REPEATABLE READ.
+        No date range or arbitrary query/sort. Counts are independent of pagination.
+        Submitted attempts with NULL score in the eligible cohort fail score metrics with INTERNAL_ERROR;
+        no source data is repaired by this API.'
+      x-implementation-status: implemented
       tags:
-      - Sprint 7 (contract)
+      - Sprint 7 Analytics
       security:
       - bearerAuth: []
       parameters:
@@ -1302,7 +1303,7 @@ paths:
           format: uuid
       responses:
         '200':
-          description: Contract response; implementation pending
+          description: Current-state Analytics response
           content:
             application/json:
               schema:
@@ -1332,7 +1333,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '500':
-          description: Server error without SQL or secret details
+          description: INTERNAL_ERROR without SQL or secret details
           content:
             application/json:
               schema:
@@ -1345,13 +1346,13 @@ paths:
                 $ref: '#/components/schemas/Error'
   /courses/{courseId}/analytics/videos:
     get:
-      summary: Planned Sprint 7 video position metrics and drop-off proxy
-      description: 'Design contract only: see docs/sprint7-contract.md. Not implemented by this documentation
-        change. Owner instructor/admin, current-state consistent read. No date range or arbitrary query/sort;
-        pagination never changes aggregates.'
-      x-implementation-status: planned
+      summary: Sprint 7 video position metrics and drop-off proxy
+      description: 'See docs/sprint7-contract.md. Owner instructor/admin; current-state READ ONLY REPEATABLE READ.
+        Position samples require positive tracked counters. Total Watch Time includes valid zero counters.
+        Drop-off is a max-position session proxy, affected by seek/open sessions; never an actual exit time.'
+      x-implementation-status: implemented
       tags:
-      - Sprint 7 (contract)
+      - Sprint 7 Analytics
       security:
       - bearerAuth: []
       parameters:
@@ -1376,7 +1377,7 @@ paths:
           default: 20
       responses:
         '200':
-          description: Contract response; implementation pending
+          description: Current-state Analytics response
           content:
             application/json:
               schema:
@@ -1406,7 +1407,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '500':
-          description: Server error without SQL or secret details
+          description: INTERNAL_ERROR without SQL or secret details
           content:
             application/json:
               schema:
@@ -1419,13 +1420,14 @@ paths:
                 $ref: '#/components/schemas/Error'
   /courses/{courseId}/analytics/quizzes:
     get:
-      summary: Planned Sprint 7 quiz attempts and question success metrics
-      description: 'Design contract only: see docs/sprint7-contract.md. Not implemented by this documentation
-        change. Owner instructor/admin, current-state consistent read. No date range or arbitrary query/sort;
-        pagination never changes aggregates.'
-      x-implementation-status: planned
+      summary: Sprint 7 quiz attempts and question success metrics
+      description: 'See docs/sprint7-contract.md. Owner instructor/admin; current-state READ ONLY REPEATABLE READ.
+        No date range or arbitrary query/sort. Counts are independent of pagination.
+        Submitted attempts with NULL score in the eligible cohort fail score metrics with INTERNAL_ERROR;
+        no source data is repaired by this API.'
+      x-implementation-status: implemented
       tags:
-      - Sprint 7 (contract)
+      - Sprint 7 Analytics
       security:
       - bearerAuth: []
       parameters:
@@ -1450,7 +1452,7 @@ paths:
           default: 20
       responses:
         '200':
-          description: Contract response; implementation pending
+          description: Current-state Analytics response
           content:
             application/json:
               schema:
@@ -1480,7 +1482,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '500':
-          description: Server error without SQL or secret details
+          description: INTERNAL_ERROR without SQL or secret details
           content:
             application/json:
               schema:
@@ -1493,13 +1495,14 @@ paths:
                 $ref: '#/components/schemas/Error'
   /courses/{courseId}/risk-students:
     get:
-      summary: Planned Sprint 7 explainable student risk flags
-      description: 'Design contract only: see docs/sprint7-contract.md. Not implemented by this documentation
-        change. Owner instructor/admin, current-state consistent read. No date range or arbitrary query/sort;
-        pagination never changes aggregates.'
-      x-implementation-status: planned
+      summary: Sprint 7 explainable student risk flags
+      description: 'See docs/sprint7-contract.md. Active enrollment cohort, owner/admin, READ ONLY REPEATABLE READ.
+        Rules use server UTC instant and unrounded stored NUMERIC averages; summary precedes filter/page.
+        Submitted attempts with NULL score fail with INTERNAL_ERROR; absent submissions remain null.
+        No source data repair, client asOf or arbitrary query/sort.'
+      x-implementation-status: implemented
       tags:
-      - Sprint 7 (contract)
+      - Sprint 7 Analytics
       security:
       - bearerAuth: []
       parameters:
@@ -1534,7 +1537,7 @@ paths:
           default: ALL
       responses:
         '200':
-          description: Contract response; implementation pending
+          description: Current-state risk response
           content:
             application/json:
               schema:
@@ -1564,7 +1567,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '500':
-          description: Server error without SQL or secret details
+          description: INTERNAL_ERROR without SQL or secret details
           content:
             application/json:
               schema:
