@@ -4,10 +4,18 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { randomBytes, createHash } = require('node:crypto');
+const { execFileSync } = require('node:child_process');
 const { localTestUrl } = require('./lib/local-test-url.cjs');
+const { assertSafeDto, verifyProductSnapshot } = require('./lib/sprint7-probe-validation.cjs');
 async function main() {
   const [fixtureFile, productDirectory, outputFile] = process.argv.slice(2);
   const root = path.resolve(__dirname, '..');
+  // Verify trusted source bytes before reading private inputs, loading product
+  // modules, opening pools, or inserting the synthetic admin fixture.
+  const provenance = verifyProductSnapshot(productDirectory);
+  const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+  const checkout = { checkoutBranch: git(['branch', '--show-current']),
+    checkoutSha: git(['rev-parse', 'HEAD']), checkoutDirty: Boolean(git(['status', '--porcelain'])) };
   const file = fs.realpathSync(fixtureFile), product = fs.realpathSync(productDirectory);
   assert.ok(!file.startsWith(root + path.sep) && !(fs.statSync(file).mode & 0o077));
   const cfg = JSON.parse(fs.readFileSync(file));
@@ -62,7 +70,7 @@ async function main() {
       const body = await response.json();
       assert.equal(response.status, expected, `${actor} ${route}`);
       if (expectedCode) assert.equal(body.code, expectedCode);
-      assert.ok(!/password_hash|accessToken|refreshToken|is_correct|selectedOption|awarded_points|stack/.test(JSON.stringify(body)));
+      assertSafeDto(body);
       if (expected === 200 && route !== `/courses/${course}/analytics`) assert.equal(response.headers.get('cache-control'), 'no-store');
       checks.push({ route, actor, expected, actual: response.status, code: body.code || null, status: 'PASS' });
       return body;
@@ -109,7 +117,7 @@ async function main() {
       await fn(wrapper, course, actors.owner, { clock: () => new Date(cfg.asOf) });
       for (const plan of plans.slice(begin)) plan.endpoint = name;
     }
-    const report = { taskIds: ['T0','#45','#46'], productSha: '0304f480429265034afaf2c07895f4eab33717dd', snapshotSha: '298620c1568baa685b02550ac8a794923be7d363', checkoutBranch: 'work', uiSha: null,
+    const report = { taskIds: ['T0','#45','#46'], ...provenance, ...checkout, uiSha: null,
       executor: 'Codex assisting Tu; not manually executed by another team member', node: process.version, database: identity.database, postgres: identity.version,
       fixtureSource: 'PR149 deterministic synthetic dataset, not Linh official expected', fingerprint: cfg.fingerprint,
       status: 'PASS', checks, readOnlyInventory: { status: 'PASS', before, after }, indexes, plans,
@@ -118,4 +126,8 @@ async function main() {
     console.log(JSON.stringify({ status: 'PASS', probes: checks.length, unchangedTables: before.length, queryPlans: plans.length }));
   } finally { if (server) await new Promise(resolve => server.close(resolve)); await runtime.end(); await owner.end(); }
 }
-main().catch(() => { console.error('TU_QA_FAILED: inspect isolated fixture/configuration; secrets omitted.'); process.exitCode = 1; });
+main().catch(error => {
+  const code = ['SOURCE_MISMATCH', 'FORBIDDEN_RESPONSE_FIELD'].includes(error.code) ? error.code : 'CHECK_FAILED';
+  console.error(JSON.stringify({ status: 'TU_QA_FAILED', code, secretsOmitted: true }));
+  process.exitCode = 1;
+});
