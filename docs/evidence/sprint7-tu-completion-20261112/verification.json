@@ -1,0 +1,247 @@
+{
+  "compiledAt": "2026-11-12T17:13:28.202746+00:00",
+  "executor": "Codex assisting Tu",
+  "taskIds": [
+    "#45",
+    "#46",
+    "#47",
+    "#50"
+  ],
+  "checkoutSha": "eedaa0f726e22195c6b230f560152072a7040c44",
+  "branch": "chore/tu-s7-sec-acceptance-20261112",
+  "uncommittedAtExecution": true,
+  "productSourceBase": "59a203cc1a3a6df8747b2493b6a577bf0540bd15",
+  "productAndFrontendFilesCompared": 133,
+  "productAndFrontendBytesUnchanged": true,
+  "sourceFilesSha256": [
+    {
+      "path": "backend/tests/sprint7-tu-course-isolation.integration.test.js",
+      "sha256": "d84bba79bf3d9c93af8afdf1e5e456fa7734ff3aa965c2c2674ed317e7748f89"
+    },
+    {
+      "path": "backend/tests/sprint7-tu-cors-config.test.js",
+      "sha256": "b2bca56ac02bd345a993e59f6b0afba91471f141da06160ea736963014a365c4"
+    },
+    {
+      "path": "scripts/sprint7-tu-cors-browser.cjs",
+      "sha256": "95a4a74bc507432fe761f3e7ab6b0e0a2b6b4b3db04cce36b87aadf90da7ccda"
+    },
+    {
+      "path": "scripts/sprint7-load-evidence.cjs",
+      "sha256": "48d0602d306424b0a21996dd4e7f2876e02b673e7a43cb0c1d96421c819db3b2"
+    },
+    {
+      "path": "scripts/lib/sprint7-load-evidence.cjs",
+      "sha256": "40baeab31c14ffbf753c33b641d86c68db7e1a3cacf59a399d879bb96c04c96f"
+    },
+    {
+      "path": "tests/sprint7/load/evidence.test.cjs",
+      "sha256": "274016def1808ca5c3198f6f9de67d1f07f621bff9d644a40476ec9c484108b0"
+    },
+    {
+      "path": "tests/sprint7/load/smoke.js",
+      "sha256": "5017317e4816707c6774b7c28d9ff219814f0d1f657a60c84e56e4c8459321a4"
+    },
+    {
+      "path": "tests/sprint7/load/start-local.cjs",
+      "sha256": "d4fe7dc957ebf95bdf243c2c2ca14a3b4ab7d5d89836a8fd85cddfdaa869e1b6"
+    },
+    {
+      "path": "docs/sprint7-load-evidence-guide.md",
+      "sha256": "0e353204f2874957dd64bce568353bce193144d1c4cdb7402b4ca7a8105aecaf"
+    },
+    {
+      "path": "backend/tests/helpers/sprint7-environment.js",
+      "sha256": "038aab68a9afe36771484fe4cdb743336fbbdc5b9293a33069f224adf2baa08c"
+    },
+    {
+      "path": "scripts/lib/local-test-url.cjs",
+      "sha256": "79da1a215d1d2e824dd1c2d1495c7b7479c79b6380dc2fd53f566c4bae8b37e0"
+    }
+  ],
+  "results": {
+    "sec03": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "httpGets": 32,
+      "successful": 24,
+      "foreignDenied": 8,
+      "tcpConnections": 1,
+      "negativeBodyControls": 4
+    },
+    "cors": {
+      "browserChecks": 12,
+      "harnessControls": 1,
+      "status": "PASS",
+      "scope": "Real loopback HTTP/browser Authorization preflight/GET; deployment-domain acceptance pending"
+    },
+    "backend": {
+      "passed": 354,
+      "failed": 0,
+      "skipped": 0,
+      "lineCoveragePercent": 94.53
+    },
+    "targetedTools": {
+      "passed": 76,
+      "failed": 0,
+      "skipped": 0,
+      "overlapNote": "Includes guards also present in Backend; do not sum into unique total"
+    },
+    "loadEvidenceTests": {
+      "new": 11,
+      "harnessPlusEvidence": 19,
+      "includedInTargeted76": true
+    },
+    "boundedSmoke": {
+      "status": "PASS",
+      "configuredVus": 10,
+      "executor": "per-vu-iterations",
+      "iterationsPerVu": 1,
+      "completedIterations": 10,
+      "httpRequests": 69,
+      "checksPassed": 59,
+      "checksFailed": 0,
+      "httpFailureRate": 0,
+      "fullLoadResult": false,
+      "k6Version": "1.4.0",
+      "imageDigest": "sha256:6a3ee54ac0e9ff5527923f6295257453dd88012f32f40dadf0eb1b638cbb21c7",
+      "tokenExport": "Tokens stay in VU-local memory; final raw summary has no JWT; public allowlist omits setup_data"
+    }
+  },
+  "fixture": {
+    "schema": "s7_tu_finish_1c26a119",
+    "seed": "tu_finish_20261112",
+    "asOf": "2026-11-09T12:00:00.000Z",
+    "fingerprint": "e0cd0b5a15b74ce6c09d48f028e9f3289daff790eb379fca358ab44d7e671453",
+    "creationMethod": "Existing seed-local.cjs created a new schema/roles; refuses existing schema/output",
+    "creationOutcomeObserved": "CREATED_LOCAL_FIXTURE exit0 at checkout eedaa0f; no raw creation log file persisted",
+    "beforeSeededFieldsMatch": true,
+    "baselineCleanAutomatic": null,
+    "beforeInvariants": {
+      "progress_out_of_bounds": 0,
+      "watch_out_of_bounds": 0,
+      "watch_outside_enrollment": 0
+    },
+    "afterInvariants": {
+      "progress_out_of_bounds": 0,
+      "watch_out_of_bounds": 0,
+      "watch_outside_enrollment": 0
+    },
+    "changedTables": [
+      "lesson_progress",
+      "watch_sessions"
+    ],
+    "watchSessionsAdded": 9,
+    "reusableAsCleanFullLoadBaseline": false,
+    "cleanup": "Only temporary smoke SUT stopped; new and old fixtures retained; application database unchanged"
+  },
+  "monitoring": {
+    "samples": 10,
+    "omissions": [
+      "FRESH_VUS_NOT_OBSERVED",
+      "GENERATOR_NOT_OBSERVED"
+    ],
+    "requestedIntervalMs": 1000,
+    "sampleDurationMs": [
+      3100,
+      3069,
+      3086,
+      3084,
+      3096,
+      1104,
+      1092,
+      1129,
+      1149,
+      1103
+    ],
+    "sampleStartGapsMs": [
+      4101,
+      4070,
+      4087,
+      4084,
+      4098,
+      2105,
+      2094,
+      2130,
+      2162
+    ],
+    "roleObservedSamples": {
+      "generator": 5,
+      "sut": 10,
+      "db": 10
+    },
+    "freshVuSamples": 6,
+    "selectedPoolSamples": 32,
+    "maxObservedPoolWaitingDepth": 0,
+    "sutPid": 8907,
+    "sutInfoArtifact": "load-sut.json",
+    "samplerSourceSha256": "d4fe7dc957ebf95bdf243c2c2ca14a3b4ab7d5d89836a8fd85cddfdaa869e1b6",
+    "interpretation": "Generator finishes before30s collector window; trailing missing/stale data recorded. Per-VU iterations finish at different times; no sustained1000VU claim.",
+    "limitations": [
+      "Actual sample gaps exceed1s due Docker one-shot sampling",
+      "Pool depth is instantaneous, not latency; shorter bursts may be missed",
+      "Generator/SUT/DB colocated; no NFR conclusion"
+    ]
+  },
+  "publicationSafety": {
+    "rawPrivateConfigsOrFixturesPublished": false,
+    "privateValuesAndJwtScan": "PASS",
+    "firstSmoke": "Earlier smoke exported synthetic JWTs in private setup_data; publication filter rejected it; preserved privately, never staged. Smoke changed to VU-local login and rerun on another fresh schema."
+  },
+  "pending": {
+    "newCi": "NOT_RUN for uncommitted tests/tooling; prior CI separately sourced",
+    "full100And1000VuRuns": "NOT_RUN; coordinate isolated environment/revision/config with Quan",
+    "oldSixRunRaw": "NOT_FOUND_IN_PREVIOUSLY_CHECKED_LOCATIONS; new smoke does not substitute",
+    "deploymentDomain": "PENDING agreed target",
+    "independentS7Expected": "Owned by Linh; not substituted",
+    "peerAcceptance": "PENDING Quan",
+    "rollout": "ROLLOUT_PENDING"
+  },
+  "historicalRawModified": false,
+  "applicationDatabaseTouched": false,
+  "neonTouched": false,
+  "migration007Created": false,
+  "artifactsSha256": [
+    {
+      "path": "backend-summary.txt",
+      "sha256": "edf0f63698c600554538acb26c49939396ad2cca2d36c909d391f49aef96d7d6"
+    },
+    {
+      "path": "cors-browser.json",
+      "sha256": "fcd1ec2aff689609dff6bbdc573aad857a729a10360052446a3088ad4b27b3c1"
+    },
+    {
+      "path": "load-after.json",
+      "sha256": "6b73bc02a1df772895af532ad5f0c76a66b9d981248680892794572723fcbf56"
+    },
+    {
+      "path": "load-before.json",
+      "sha256": "23b9588b303bbde414ad36e94878afc5c34bcc34db36d9d23e00a070adc01193"
+    },
+    {
+      "path": "load-monitor.json",
+      "sha256": "e19d49cef651460c02d651014d39dafb8fc2be339c8bdbb75d877f52f3106926"
+    },
+    {
+      "path": "load-pool-window.json",
+      "sha256": "c46a770d38d105af7a2408cb744a1f441fd4a55296f59fd87b1b5ec44855dd23"
+    },
+    {
+      "path": "load-smoke-summary.json",
+      "sha256": "837461d22c332d0e64fd98135a95a21e5fd22887e256ce3502ffed5440961973"
+    },
+    {
+      "path": "load-sut.json",
+      "sha256": "ec15587847fe7944b6975570ac101e51ddc964a6770d7e368f0f19c6f00406dc"
+    },
+    {
+      "path": "sec03-tests.txt",
+      "sha256": "edd0126c147d80b095ca923bfe3a48571bf894a6d5bc8babb38eb85cd4cd51bf"
+    },
+    {
+      "path": "tools-summary.txt",
+      "sha256": "597b5173d7101fd13ce55262539bde5787f626fb99a238465ef6b41df99191c0"
+    }
+  ]
+}

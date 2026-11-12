@@ -4,6 +4,8 @@ Refs #45 #46 #50 #47 #157. Đây là danh mục bằng chứng để Quân đố
 
 > Sau merge #157: xem [report SEC expected/actual và trạng thái](sprint7-tu-sec-acceptance-20261112.md), [inventory raw tải chi tiết](sprint7-tu-load-raw-inventory-20261112.md). Hai kết luận SEC03/07 dưới đây được thu hẹp đúng assertion đã chạy; không thay raw evidence lịch sử.
 
+> Follow-up mới: [SEC03/body, CORS browser local và collector/smoke](sprint7-tu-independent-completion-20261112.md) đã có actual riêng. Các hàng bên dưới mô tả evidence lịch sử126probes/headerchecks, không thay nguồn thành lượt mới.
+
 ## Nguồn phải giữ nguyên
 
 - Lượt 126 HTTP probes/inventory/EXPLAIN trong `docs/evidence/sprint7-tu-pr157-review-20261112/api-probes.json` vẫn dùng Backend `0304f48`, runner snapshot `298620c`; không đổi nhãn sang main mới.

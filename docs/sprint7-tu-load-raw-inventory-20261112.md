@@ -4,6 +4,8 @@ Refs #46 #45 #50 #47. Ngày 12/11/2026; Codex hỗ trợ Tú rà chỉ đọc. G
 
 **Kết luận:** `NOT_FOUND_IN_CHECKED_LOCATIONS` cho raw sáu run cũ và monitoring/config/reset tương ứng. Không kết luận dữ liệu bị mất hoặc không tồn tại ở máy/phiên khác. Chưa thể tái tính độc lập finding hoặc nhận NFR-05 đạt.
 
+> Bổ sung mới: [collector, snapshot và bounded smoke10VU đã được kiểm](sprint7-tu-independent-completion-20261112.md). Bộ mới giúp thu evidence cho lượt sau; không thay sáu run cũ hoặc đổi trạng thái thiếu raw lịch sử bên dưới.
+
 ## Đã tìm thấy
 
 | Nhóm | Vị trí | Giá trị sử dụng và giới hạn |
