@@ -1,0 +1,1021 @@
+{
+  "uiSha": "59a203cc1a3a6df8747b2493b6a577bf0540bd15",
+  "backendSha": "0304f480429265034afaf2c07895f4eab33717dd",
+  "handoffSha": "298620c1568baa685b02550ac8a794923be7d363",
+  "migrations": "001–006",
+  "fixture": "AN technical UI fixture",
+  "checks": [
+    {
+      "id": "AN-01",
+      "input": "Giảng viên mở Dashboard; trình duyệt tự gọi API",
+      "expected": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "actual": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "AN-02",
+      "input": "22 học viên; 2 bài bắt buộc chưa hoàn thành; điểm tốt nhất 49.99/50/60",
+      "expected": {
+        "kpi": [
+          "22",
+          "3",
+          "53.33 / 100",
+          "33.33%",
+          "0%",
+          "30 giây"
+        ],
+        "module": [
+          "2",
+          "0 / 22",
+          "0%"
+        ],
+        "optional": [
+          "0",
+          "0 / 22",
+          "Module chưa có bài bắt buộc"
+        ],
+        "apiHistogram": [
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uiHistogram": [
+          "0",
+          "0",
+          "2",
+          "1",
+          "0"
+        ]
+      },
+      "actual": {
+        "kpi": [
+          "22",
+          "3",
+          "53.33 / 100",
+          "33.33%",
+          "0%",
+          "30 giây"
+        ],
+        "module": [
+          "2",
+          "0 / 22",
+          "0%"
+        ],
+        "optional": [
+          "0",
+          "0 / 22",
+          "Module chưa có bài bắt buộc"
+        ],
+        "apiHistogram": [
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uiHistogram": [
+          "0",
+          "0",
+          "2",
+          "1",
+          "0"
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-03",
+      "input": "Video 100 giây: 3 phiên tại 5/15/90%, 10 giây mỗi phiên; video 2 có phiên 0; video 3 không có phiên",
+      "expected": {
+        "api": [
+          30,
+          3,
+          1,
+          33.33,
+          "0_10",
+          0,
+          null
+        ],
+        "ui": [
+          "30 giây",
+          "3 / 0",
+          "1 phiên · 33.33%",
+          "[0, 10)% · 1 phiên · 33.33% mẫu",
+          "0 giây",
+          "Chưa có dữ liệu"
+        ],
+        "bins": [
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "actual": {
+        "api": [
+          30,
+          3,
+          1,
+          33.33,
+          "0_10",
+          0,
+          null
+        ],
+        "ui": [
+          "30 giây",
+          "3 / 0",
+          "1 phiên · 33.33%",
+          "[0, 10)% · 1 phiên · 33.33% mẫu",
+          "0 giây",
+          "Chưa có dữ liệu"
+        ],
+        "bins": [
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-04",
+      "input": "Quiz 1: điểm tốt nhất 49.99 và 60; lượt sau điểm 20; câu 2 không có lời giải đúng",
+      "expected": {
+        "api": [
+          2,
+          3,
+          55,
+          50,
+          9.09,
+          2
+        ],
+        "ui": [
+          "2 / 22",
+          "2 học viên / 3 lượt",
+          "55 / 100",
+          "50%",
+          "9.09%",
+          "Câu (thứ tự 2) · 0% đúng0 / 3 lượt"
+        ]
+      },
+      "actual": {
+        "api": [
+          2,
+          3,
+          55,
+          50,
+          9.09,
+          2
+        ],
+        "ui": [
+          "2 / 22",
+          "2 học viên / 3 lượt",
+          "55 / 100",
+          "50%",
+          "9.09%",
+          "Câu (thứ tự 2) · 0% đúng0 / 3 lượt"
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-05",
+      "input": "Học viên cũ có điểm TB 49.995 hoặc chưa nộp quiz; 20 học viên trong 7 ngày ân hạn",
+      "expected": {
+        "api": {
+          "activeStudents": 22,
+          "highRisk": 1,
+          "moderateRisk": 1,
+          "onTrack": 20
+        },
+        "ui": [
+          "22",
+          "1",
+          "1",
+          "20"
+        ],
+        "high": [
+          "Cảnh báo cao",
+          "Không cập nhật tiến độ video quá 7 ngàyĐiểm quiz trung bình dưới 50 trước làm tròn",
+          "50 / 1002 quiz đã nộp"
+        ],
+        "moderate": [
+          "Cảnh báo vừa",
+          "Chưa có bài nộp quiz0 quiz đã nộp"
+        ]
+      },
+      "actual": {
+        "api": {
+          "onTrack": 20,
+          "highRisk": 1,
+          "moderateRisk": 1,
+          "activeStudents": 22
+        },
+        "ui": [
+          "22",
+          "1",
+          "1",
+          "20"
+        ],
+        "high": [
+          "Cảnh báo cao",
+          "Không cập nhật tiến độ video quá 7 ngàyĐiểm quiz trung bình dưới 50 trước làm tròn",
+          "50 / 1002 quiz đã nộp"
+        ],
+        "moderate": [
+          "Cảnh báo vừa",
+          "Chưa có bài nộp quiz0 quiz đã nộp"
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-06-1",
+      "input": "Trang 2 của video",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS"
+    },
+    {
+      "id": "AN-06-2",
+      "input": "Trang 2 của quiz",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS"
+    },
+    {
+      "id": "AN-06-3",
+      "input": "Trang 2 của cảnh báo",
+      "expected": 2,
+      "actual": 2,
+      "result": "PASS"
+    },
+    {
+      "id": "AN-07",
+      "input": "Lọc HIGH_RISK từ trang 2; tổng hợp giữ nguyên",
+      "expected": {
+        "count": 1,
+        "totals": [
+          "22",
+          "1",
+          "1",
+          "20"
+        ],
+        "query": {
+          "page": "1",
+          "limit": "20",
+          "riskLevel": "HIGH_RISK"
+        }
+      },
+      "actual": {
+        "count": 1,
+        "totals": [
+          "22",
+          "1",
+          "1",
+          "20"
+        ],
+        "query": {
+          "page": "1",
+          "limit": "20",
+          "riskLevel": "HIGH_RISK"
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-07-MODERATE_RISK",
+      "input": "Lọc riskLevel=MODERATE_RISK",
+      "expected": {
+        "status": 200,
+        "count": 1,
+        "totals": [
+          "22",
+          "1",
+          "1",
+          "20"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "count": 1,
+        "totals": [
+          "22",
+          "1",
+          "1",
+          "20"
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-07-ON_TRACK",
+      "input": "Lọc riskLevel=ON_TRACK",
+      "expected": {
+        "status": 200,
+        "count": 20,
+        "totals": [
+          "22",
+          "1",
+          "1",
+          "20"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "count": 20,
+        "totals": [
+          "22",
+          "1",
+          "1",
+          "20"
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-07-ALL",
+      "input": "Lọc riskLevel=ALL",
+      "expected": {
+        "status": 200,
+        "count": 20,
+        "totals": [
+          "22",
+          "1",
+          "1",
+          "20"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "count": 20,
+        "totals": [
+          "22",
+          "1",
+          "1",
+          "20"
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-08",
+      "input": "Đổi sang khóa không có ghi danh/video/quiz",
+      "expected": {
+        "rows": [
+          0,
+          0,
+          0
+        ],
+        "summary": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "filter": "ALL"
+      },
+      "actual": {
+        "rows": [
+          0,
+          0,
+          0
+        ],
+        "summary": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "filter": "ALL"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-08-race",
+      "input": "Giữ response risk của khóa cũ đến khi khóa trống render rồi mới nhả",
+      "expected": {
+        "oldStatus": 200,
+        "selectedCourse": "3f27e054-0c21-4366-975b-6d4e6a495bdd",
+        "summary": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "oldRows": 0
+      },
+      "actual": {
+        "oldStatus": 200,
+        "selectedCourse": "3f27e054-0c21-4366-975b-6d4e6a495bdd",
+        "summary": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "oldRows": 0
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-09-375",
+      "input": "Dashboard ở 375px",
+      "expected": {
+        "pageOverflow": false,
+        "scrollableTables": true
+      },
+      "actual": {
+        "pageOverflow": false,
+        "scrollableTables": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-09-768",
+      "input": "Dashboard ở 768px",
+      "expected": {
+        "pageOverflow": false,
+        "scrollableTables": true
+      },
+      "actual": {
+        "pageOverflow": false,
+        "scrollableTables": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-09-1440",
+      "input": "Dashboard ở 1440px",
+      "expected": {
+        "pageOverflow": false,
+        "scrollableTables": true
+      },
+      "actual": {
+        "pageOverflow": false,
+        "scrollableTables": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-10-anonymous",
+      "input": "Cùng khóa học; kiểm tra quyền trên 4 GET",
+      "expected": [
+        401,
+        401,
+        401,
+        401
+      ],
+      "actual": [
+        401,
+        401,
+        401,
+        401
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "AN-10-student",
+      "input": "Cùng khóa học; kiểm tra quyền trên 4 GET",
+      "expected": [
+        403,
+        403,
+        403,
+        403
+      ],
+      "actual": [
+        403,
+        403,
+        403,
+        403
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "AN-10-non-owner",
+      "input": "Cùng khóa học; kiểm tra quyền trên 4 GET",
+      "expected": [
+        403,
+        403,
+        403,
+        403
+      ],
+      "actual": [
+        403,
+        403,
+        403,
+        403
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "AN-10-admin",
+      "input": "Cùng khóa học; kiểm tra quyền trên 4 GET",
+      "expected": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "actual": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "AN-10-UI-non-owner",
+      "input": "Truy cập /instructor/dashboard với role instructor",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "id": "AN-10-UI-student",
+      "input": "Truy cập /instructor/dashboard với role student",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "id": "AN-10-UI-admin",
+      "input": "Truy cập /admin/dashboard với role admin",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "AN-11",
+      "input": "Tắt advanced flag ở backend",
+      "expected": {
+        "api": [
+          [
+            503,
+            "ADVANCED_ANALYTICS_DISABLED"
+          ],
+          [
+            503,
+            "ADVANCED_ANALYTICS_DISABLED"
+          ],
+          [
+            503,
+            "ADVANCED_ANALYTICS_DISABLED"
+          ],
+          [
+            503,
+            "ADVANCED_ANALYTICS_DISABLED"
+          ],
+          [
+            200,
+            null
+          ]
+        ],
+        "ui": 4,
+        "basic": true
+      },
+      "actual": {
+        "api": [
+          [
+            503,
+            "ADVANCED_ANALYTICS_DISABLED"
+          ],
+          [
+            503,
+            "ADVANCED_ANALYTICS_DISABLED"
+          ],
+          [
+            503,
+            "ADVANCED_ANALYTICS_DISABLED"
+          ],
+          [
+            503,
+            "ADVANCED_ANALYTICS_DISABLED"
+          ],
+          [
+            200,
+            null
+          ]
+        ],
+        "ui": 4,
+        "basic": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-11-isolated",
+      "input": "Chỉ risk nhận 503 thật từ app tắt flag",
+      "expected": {
+        "errors": 1,
+        "kpi": true,
+        "otherPanels": true
+      },
+      "actual": {
+        "errors": 1,
+        "kpi": true,
+        "otherPanels": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-12",
+      "input": "Thêm một submission submitted/score=NULL vào schema thử nghiệm",
+      "expected": {
+        "api": [
+          [
+            500,
+            "INTERNAL_ERROR"
+          ],
+          [
+            200,
+            null
+          ],
+          [
+            500,
+            "INTERNAL_ERROR"
+          ],
+          [
+            500,
+            "INTERNAL_ERROR"
+          ]
+        ],
+        "ui": 3,
+        "video": true
+      },
+      "actual": {
+        "api": [
+          [
+            500,
+            "INTERNAL_ERROR"
+          ],
+          [
+            200,
+            null
+          ],
+          [
+            500,
+            "INTERNAL_ERROR"
+          ],
+          [
+            500,
+            "INTERNAL_ERROR"
+          ]
+        ],
+        "ui": 3,
+        "video": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "AN-13",
+      "input": "Xóa đúng bản ghi tổng hợp lỗi trong schema riêng rồi bấm Thử lại ở từng panel",
+      "expected": {
+        "errors": 0,
+        "pageErrors": []
+      },
+      "actual": {
+        "errors": 0,
+        "pageErrors": []
+      },
+      "result": "PASS"
+    }
+  ],
+  "postgresql": "14.24",
+  "clock": "2026-11-09T12:00:00.000Z",
+  "chromium": "157.0.8103.51",
+  "browserRequests": [
+    {
+      "path": "/analytics/videos",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/risk-students",
+      "query": {
+        "page": "1",
+        "limit": "20",
+        "riskLevel": "ALL"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics/overview",
+      "query": {},
+      "status": 200
+    },
+    {
+      "path": "/analytics/quizzes",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics/videos",
+      "query": {
+        "page": "2",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics/quizzes",
+      "query": {
+        "page": "2",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/risk-students",
+      "query": {
+        "page": "2",
+        "limit": "20",
+        "riskLevel": "ALL"
+      },
+      "status": 200
+    },
+    {
+      "path": "/risk-students",
+      "query": {
+        "page": "1",
+        "limit": "20",
+        "riskLevel": "HIGH_RISK"
+      },
+      "status": 200
+    },
+    {
+      "path": "/risk-students",
+      "query": {
+        "page": "1",
+        "limit": "20",
+        "riskLevel": "MODERATE_RISK"
+      },
+      "status": 200
+    },
+    {
+      "path": "/risk-students",
+      "query": {
+        "page": "1",
+        "limit": "20",
+        "riskLevel": "ON_TRACK"
+      },
+      "status": 200
+    },
+    {
+      "path": "/risk-students",
+      "query": {
+        "page": "1",
+        "limit": "20",
+        "riskLevel": "ALL"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics/overview",
+      "query": {},
+      "status": 200
+    },
+    {
+      "path": "/analytics/quizzes",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics/videos",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics/overview",
+      "query": {},
+      "status": 200
+    },
+    {
+      "path": "/analytics/quizzes",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/risk-students",
+      "query": {
+        "page": "1",
+        "limit": "20",
+        "riskLevel": "ALL"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics/videos",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics/overview",
+      "query": {},
+      "status": 503
+    },
+    {
+      "path": "/analytics/videos",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 503
+    },
+    {
+      "path": "/analytics/quizzes",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 503
+    },
+    {
+      "path": "/risk-students",
+      "query": {
+        "page": "1",
+        "limit": "20",
+        "riskLevel": "ALL"
+      },
+      "status": 503
+    },
+    {
+      "path": "/analytics",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/risk-students",
+      "query": {
+        "page": "1",
+        "limit": "20",
+        "riskLevel": "ALL"
+      },
+      "status": 503
+    },
+    {
+      "path": "/analytics/overview",
+      "query": {},
+      "status": 200
+    },
+    {
+      "path": "/analytics/quizzes",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics/videos",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics/overview",
+      "query": {},
+      "status": 500
+    },
+    {
+      "path": "/analytics/quizzes",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 500
+    },
+    {
+      "path": "/risk-students",
+      "query": {
+        "page": "1",
+        "limit": "20",
+        "riskLevel": "ALL"
+      },
+      "status": 500
+    },
+    {
+      "path": "/analytics/videos",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/analytics/overview",
+      "query": {},
+      "status": 200
+    },
+    {
+      "path": "/analytics/quizzes",
+      "query": {
+        "page": "1",
+        "limit": "20"
+      },
+      "status": 200
+    },
+    {
+      "path": "/risk-students",
+      "query": {
+        "page": "1",
+        "limit": "20",
+        "riskLevel": "ALL"
+      },
+      "status": 200
+    }
+  ],
+  "counts": {
+    "pass": 28,
+    "fail": 0,
+    "completed": true
+  }
+}

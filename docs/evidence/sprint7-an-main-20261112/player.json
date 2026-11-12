@@ -1,0 +1,87 @@
+{
+  "sha": "59a203cc1a3a6df8747b2493b6a577bf0540bd15",
+  "backendProductMatchesMain": true,
+  "archiveSha": "298620c1568baa685b02550ac8a794923be7d363",
+  "postgresql": "14.24",
+  "migrations": [
+    "001_init_schema.sql",
+    "002_auth_hardening.sql",
+    "003_course_content_fields.sql",
+    "004_video_progress_constraints.sql",
+    "005_quiz_engine.sql",
+    "006_analytics_foundation.sql"
+  ],
+  "suite": "tests/e2e/player/player.e2e.spec.js",
+  "media": "tests/fixtures/lesson-120s.mp4 via the suite range-response fixture",
+  "pass": 13,
+  "fail": 0,
+  "skip": 0,
+  "flaky": 0,
+  "cases": [
+    {
+      "title": "resume: mở lại đúng vị trí đã lưu",
+      "status": "expected",
+      "durationMs": 17361
+    },
+    {
+      "title": "chưa enroll: không có video, hiện thông báo Cần Enroll",
+      "status": "expected",
+      "durationMs": 4357
+    },
+    {
+      "title": "đã enroll, video ready: player tải được metadata",
+      "status": "expected",
+      "durationMs": 6067
+    },
+    {
+      "title": "video processing: hiện trạng thái đang xử lý, không có player",
+      "status": "expected",
+      "durationMs": 3381
+    },
+    {
+      "title": "đang phát: gửi progress với payload chỉ có watchedSeconds (số nguyên)",
+      "status": "expected",
+      "durationMs": 12103
+    },
+    {
+      "title": "PLAYER-PROG-02: lưu tiến độ thành công (200), DB và response khớp nhau",
+      "status": "expected",
+      "durationMs": 12627
+    },
+    {
+      "title": "PLAYER-RETRY-01: lỗi mạng khi lưu progress → gửi lại sau khoảng 5 giây và lưu vào DB",
+      "status": "expected",
+      "durationMs": 17826
+    },
+    {
+      "title": "PLAYER-PAUSE-01: bấm tạm dừng → lưu ngay đúng vị trí lúc dừng và ghi vào DB",
+      "status": "expected",
+      "durationMs": 6266
+    },
+    {
+      "title": "PLAYER-RESUME-02: sau khi người dùng tua tay, canplay không kéo video về lastPosition",
+      "status": "expected",
+      "durationMs": 3725
+    },
+    {
+      "title": "PLAYER-COMP-90-01: reaching 90 percent marks the lesson completed in DB",
+      "status": "expected",
+      "durationMs": 6140
+    },
+    {
+      "title": "PLAYER-COMP-90-02: 107 giây (dưới 90% của 120 giây) chưa hoàn thành",
+      "status": "expected",
+      "durationMs": 3134
+    },
+    {
+      "title": "PLAYER-COMP-90-03: 108 giây (đúng 90% của 120 giây) được đánh dấu hoàn thành",
+      "status": "expected",
+      "durationMs": 2438
+    },
+    {
+      "title": "PLAYER-STICKY-01: completed stays true after saving a position below 90 percent",
+      "status": "expected",
+      "durationMs": 6396
+    }
+  ]
+}
