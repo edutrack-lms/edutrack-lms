@@ -1,0 +1,413 @@
+{
+  "compiledAt": "2026-11-12T16:34:49.977Z",
+  "executor": "Codex assisting Tu",
+  "taskIds": [
+    "#45",
+    "#46",
+    "#47",
+    "#50"
+  ],
+  "activity": "Read-only evidence review and documentation; no application test, load, seed, reset, migration or DB changes in this compilation",
+  "pullRequest": {
+    "number": 157,
+    "url": "https://github.com/edutrack-lms/edutrack-lms/pull/157",
+    "state": "closed",
+    "merged": true,
+    "mergedAt": "2026-11-12T16:06:56Z",
+    "headSha": "536251cbad597f15a639fd0e2f3168964dbb933f",
+    "mergeCommitSha": "59a203cc1a3a6df8747b2493b6a577bf0540bd15"
+  },
+  "ci": {
+    "id": 43176683904,
+    "url": "https://github.com/edutrack-lms/edutrack-lms/actions/runs/43176683904",
+    "attempt": 1,
+    "eventHeadSha": "536251cbad597f15a639fd0e2f3168964dbb933f",
+    "status": "completed",
+    "conclusion": "success",
+    "actualCheckoutSha": "c60ae714b8c5bd330ae859b68a14814c2f1aa3c3",
+    "actualCheckoutSource": "Both checkout logs; GitHub git/commits API supplies tree",
+    "treeSha": "674375932a867e18aae9086539f59075fe641a2c",
+    "jobs": [
+      {
+        "id": 131042508374,
+        "name": "test-and-build",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Initialize containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Checkout Repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install backend dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Install frontend dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Wait for PostgreSQL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Apply database migrations",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Verify Database Constraints",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Run backend tests and coverage",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Lint frontend",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Build frontend",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Post Checkout Repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          },
+          {
+            "name": "Stop containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          }
+        ]
+      },
+      {
+        "id": 131042508823,
+        "name": "sprint4-api-tests",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Initialize containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Checkout Repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Ghi nhận commit đang test",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Install backend dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Install frontend dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Install test dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Install Playwright Chromium",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Upload Playwright installation logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Wait for PostgreSQL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Apply migrations to test database",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Run Sprint 4 and player E2E tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Build Dashboard for official Sprint 6 QA",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Verify official Sprint 6 datasets across API DB Snapshot and UI",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Upload official Sprint 6 QA evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Record commit under test",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Upload Playwright report",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 34
+          },
+          {
+            "name": "Post Checkout Repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 35
+          },
+          {
+            "name": "Stop containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 36
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 37
+          }
+        ]
+      }
+    ],
+    "results": {
+      "backend": {
+        "passed": 345,
+        "failed": 0,
+        "skipped": 0,
+        "lineCoveragePercent": 94.53
+      },
+      "frontend": {
+        "passed": 76,
+        "failed": 0,
+        "skipped": 0,
+        "lint": "SUCCESS",
+        "build": "SUCCESS"
+      },
+      "e2e": {
+        "passed": 115
+      },
+      "officialS6": {
+        "passed": 6
+      },
+      "chromiumInstall": {
+        "runner": "Ubuntu 24.04.5",
+        "successfulAttempt": 1,
+        "maxAttempts": 3
+      }
+    },
+    "newRunTriggered": false
+  },
+  "treeComparison": {
+    "treeSha": "674375932a867e18aae9086539f59075fe641a2c",
+    "commits": [
+      "c60ae714b8c5bd330ae859b68a14814c2f1aa3c3",
+      "536251cbad597f15a639fd0e2f3168964dbb933f",
+      "59a203cc1a3a6df8747b2493b6a577bf0540bd15"
+    ],
+    "basis": "Local git rev-parse/diff for head and origin/main; GitHub git/commits API for CI merge candidate",
+    "rerunOnMainMergeCommit": false
+  },
+  "personalIdentity": {
+    "commit": "536251cbad597f15a639fd0e2f3168964dbb933f",
+    "githubAuthor": "vantu242006-wq",
+    "githubCommitter": "vantu242006-wq"
+  },
+  "historicalSources": {
+    "httpProbes": {
+      "path": "docs/evidence/sprint7-tu-pr157-review-20261112/api-probes.json",
+      "productSha": "0304f480429265034afaf2c07895f4eab33717dd",
+      "snapshotSha": "298620c1568baa685b02550ac8a794923be7d363",
+      "count": 126,
+      "groups": {
+        "jwt": 24,
+        "roles": 43,
+        "validation": 59,
+        "isolationSubsetOfRoles": 9
+      },
+      "inventoryTables": 16,
+      "relabelled": false
+    },
+    "localIntegrated": {
+      "path": "docs/evidence/sprint7-tu-ci-sync-20261112/verification.json",
+      "checkoutHead": "1a1b8b633d7f2f15d171cc854315f7032e70c129",
+      "preparedMergeMain": "d5af764dcf32aa96a1b00d77876be1e41d956d12",
+      "uncommittedAtExecution": true,
+      "relabelled": false
+    },
+    "cors": {
+      "path": "docs/evidence/sprint7-tu-resume-20261111/cors.json",
+      "productSha": "0304f48",
+      "scope": "OPTIONS/header assertions; browserReadable derived from headers; no actual browser fetch evidence"
+    }
+  },
+  "limitations": [
+    "SEC03 advanced body course/learner isolation not asserted by nine alternating probes",
+    "SEC07 deployment domain not specified; browser fetch not executed in old CORS report",
+    "No claim of independent S7 expected from official S6 browser suite",
+    "Raw old six load runs/config/monitoring/reset not found in checked readable locations; inaccessible tmp directories and unlinked artifacts excluded"
+  ],
+  "rawSixRuns": "NOT_FOUND_IN_CHECKED_LOCATIONS",
+  "fullLoadNew": "NOT_RUN",
+  "issue45": "OPEN_PENDING_PEER_ACCEPTANCE_AND_LISTED_GAPS",
+  "issue46": "OPEN",
+  "issue50": "ROLLOUT_PENDING",
+  "historicalEvidenceModified": false,
+  "applicationDatabaseTouched": false,
+  "neonTouched": false,
+  "migration007Created": false,
+  "reviewedFilesSha256": [
+    {
+      "path": "docs/evidence/sprint7-tu-pr157-review-20261112/api-probes.json",
+      "sha256": "78479446bb8e95eefff8f5501cc8873bfc9be4fa93b4d26a03e97aab78e16aa1"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-ci-sync-20261112/sec-probe-map.json",
+      "sha256": "88a96038341288251ce146a1a5896bde4fcadb3992ae67bbedbe0d9dee363d84"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-ci-sync-20261112/verification.json",
+      "sha256": "d5d28861550f134353756b3fd6260780d168894744d401d63b295f523a325513"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-resume-20261111/cors.json",
+      "sha256": "cef361fe2d47d392e9532368939382a11592edb52029fa465ee1a6d04c1bb58c"
+    },
+    {
+      "path": "scripts/sprint7-tu-api-probes.cjs",
+      "sha256": "a9f74f9f2c57e0b86d42cfbabbd6c00f09305610575a6461adcc5daacc9c8966"
+    },
+    {
+      "path": "scripts/lib/sprint7-probe-validation.cjs",
+      "sha256": "8b1e642f6f65a4ba2261ad350713fde1fd68cdb1bc7621ec2b503a45d8afd5ef"
+    },
+    {
+      "path": "backend/tests/analytics-official-datasets.integration.test.js",
+      "sha256": "4aa9f81cec3ac464049bd1904fd4ac2e40f1ec07fe934ea2db75f10ca646450e"
+    },
+    {
+      "path": "backend/tests/analytics-foundation.integration.test.js",
+      "sha256": "c4a07809d2f07699b1cca16931eeecb29195c67cdb2b336f49f2bd3c63159d0b"
+    },
+    {
+      "path": "backend/tests/password.service.test.js",
+      "sha256": "7dd504c1e8a422fa303a27cb64c770b1982d2663de15932a69a34be361afedb0"
+    },
+    {
+      "path": "tests/e2e/quiz/quiz.security-dashboard.api.spec.js",
+      "sha256": "7123a4e3fd2625274d138ca6f93dba40dfb8be18f815bf1a4e70f8f717edd1e6"
+    },
+    {
+      "path": "tests/e2e/progress/progress.api.spec.js",
+      "sha256": "cd554207738645e15f26e271367287fd282dd9fa589413cffafa91fea0f34c64"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-sec-acceptance-20261112/ci-log-excerpts.txt",
+      "sha256": "f1df82b88a66220142d46d15a0384976672c88e838f465c53b246d64a67d3d01"
+    }
+  ],
+  "logExcerptFormatting": "Trailing whitespace and empty terminal lines removed; original CI log meaning unchanged"
+}
