@@ -1,0 +1,340 @@
+{
+  "uiSha": "cad4ac005e0df96b91d1818efdd761f0c0c62818",
+  "backendSha": "0304f480429265034afaf2c07895f4eab33717dd",
+  "handoffSha": "298620c1568baa685b02550ac8a794923be7d363",
+  "migrations": "001–006",
+  "fixture": "AN technical UI fixture",
+  "checks": [
+    {
+      "id": "PANEL-overview-EMPTY",
+      "input": "Khóa trống trên API thật",
+      "expected": [
+        "Khóa học chưa có module.",
+        "Chưa có bài nộp."
+      ],
+      "actual": [
+        "Khóa học chưa có module.",
+        "Chưa có bài nộp."
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "PANEL-video-EMPTY",
+      "input": "Khóa trống trên API thật",
+      "expected": [
+        "Chưa có video sẵn sàng với thời lượng hợp lệ."
+      ],
+      "actual": [
+        "Chưa có video sẵn sàng với thời lượng hợp lệ."
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "PANEL-quiz-EMPTY",
+      "input": "Khóa trống trên API thật",
+      "expected": [
+        "Khóa học chưa có quiz."
+      ],
+      "actual": [
+        "Khóa học chưa có quiz."
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "PANEL-risk-EMPTY",
+      "input": "Khóa trống trên API thật",
+      "expected": [
+        "Chưa có học viên đang học."
+      ],
+      "actual": [
+        "Chưa có học viên đang học."
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "PANEL-overview-RETRY",
+      "input": "Chỉ endpoint này tắt rồi bật. Giữ request khi bấm Thử lại.",
+      "expected": {
+        "errors": 1,
+        "message": true,
+        "othersBefore": [
+          true,
+          true,
+          true
+        ],
+        "busy": "true",
+        "stale": 0,
+        "othersWhileLoading": [
+          true,
+          true,
+          true
+        ],
+        "recovered": true,
+        "kpisPreserved": true
+      },
+      "actual": {
+        "errors": 1,
+        "message": true,
+        "othersBefore": [
+          true,
+          true,
+          true
+        ],
+        "busy": "true",
+        "stale": 0,
+        "othersWhileLoading": [
+          true,
+          true,
+          true
+        ],
+        "recovered": true,
+        "kpisPreserved": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "PANEL-video-RETRY",
+      "input": "Chỉ endpoint này tắt rồi bật. Giữ request khi bấm Thử lại.",
+      "expected": {
+        "errors": 1,
+        "message": true,
+        "othersBefore": [
+          true,
+          true,
+          true
+        ],
+        "busy": "true",
+        "stale": 0,
+        "othersWhileLoading": [
+          true,
+          true,
+          true
+        ],
+        "recovered": true,
+        "kpisPreserved": true
+      },
+      "actual": {
+        "errors": 1,
+        "message": true,
+        "othersBefore": [
+          true,
+          true,
+          true
+        ],
+        "busy": "true",
+        "stale": 0,
+        "othersWhileLoading": [
+          true,
+          true,
+          true
+        ],
+        "recovered": true,
+        "kpisPreserved": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "PANEL-quiz-RETRY",
+      "input": "Chỉ endpoint này tắt rồi bật. Giữ request khi bấm Thử lại.",
+      "expected": {
+        "errors": 1,
+        "message": true,
+        "othersBefore": [
+          true,
+          true,
+          true
+        ],
+        "busy": "true",
+        "stale": 0,
+        "othersWhileLoading": [
+          true,
+          true,
+          true
+        ],
+        "recovered": true,
+        "kpisPreserved": true
+      },
+      "actual": {
+        "errors": 1,
+        "message": true,
+        "othersBefore": [
+          true,
+          true,
+          true
+        ],
+        "busy": "true",
+        "stale": 0,
+        "othersWhileLoading": [
+          true,
+          true,
+          true
+        ],
+        "recovered": true,
+        "kpisPreserved": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "PANEL-risk-RETRY",
+      "input": "Chỉ endpoint này tắt rồi bật. Giữ request khi bấm Thử lại.",
+      "expected": {
+        "errors": 1,
+        "message": true,
+        "othersBefore": [
+          true,
+          true,
+          true
+        ],
+        "busy": "true",
+        "stale": 0,
+        "othersWhileLoading": [
+          true,
+          true,
+          true
+        ],
+        "recovered": true,
+        "kpisPreserved": true
+      },
+      "actual": {
+        "errors": 1,
+        "message": true,
+        "othersBefore": [
+          true,
+          true,
+          true
+        ],
+        "busy": "true",
+        "stale": 0,
+        "othersWhileLoading": [
+          true,
+          true,
+          true
+        ],
+        "recovered": true,
+        "kpisPreserved": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "E2E-01",
+      "input": "Tạo/publish bằng API; học viên enroll, phát, pause và mở lại qua UI",
+      "expected": {
+        "draft": "draft",
+        "unpublishedStatus": 404,
+        "published": "published",
+        "asset": "ready",
+        "enroll": 201,
+        "save": 200,
+        "resumed": true
+      },
+      "actual": {
+        "draft": "draft",
+        "unpublishedStatus": 404,
+        "published": "published",
+        "asset": "ready",
+        "enroll": 201,
+        "save": 200,
+        "resumed": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "E2E-02",
+      "input": "Học viên chọn đúng câu 3 điểm, sai câu 2 điểm. Quiz bắt buộc, video chưa hoàn thành.",
+      "expected": {
+        "result": "60",
+        "passed": "ĐẠT (PASSED)",
+        "quizProgress": 100,
+        "courseProgress": 50,
+        "histogram": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "dashboardScore": "60 / 100",
+        "dashboardPass": "100%"
+      },
+      "actual": {
+        "result": "60",
+        "passed": "ĐẠT (PASSED)",
+        "quizProgress": 100,
+        "courseProgress": 50,
+        "histogram": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "dashboardScore": "60 / 100",
+        "dashboardPass": "100%"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "E2E-03",
+      "input": "Hai instructor, admin và học viên trước/sau ADVANCED_ANALYTICS_ENABLED=false",
+      "expected": {
+        "ownership": true,
+        "adminBoth": true,
+        "on": [
+          403,
+          403,
+          403,
+          403,
+          200,
+          200
+        ],
+        "off": [
+          403,
+          503,
+          503,
+          200,
+          200
+        ],
+        "errors": 4,
+        "kpis": 6,
+        "enrolled": true
+      },
+      "actual": {
+        "ownership": true,
+        "adminBoth": true,
+        "on": [
+          403,
+          403,
+          403,
+          403,
+          200,
+          200
+        ],
+        "off": [
+          403,
+          503,
+          503,
+          200,
+          200
+        ],
+        "errors": 4,
+        "kpis": 6,
+        "enrolled": true
+      },
+      "result": "PASS"
+    }
+  ],
+  "integrationSha": "59a203cc1a3a6df8747b2493b6a577bf0540bd15",
+  "frontendMode": "production build, preview with same-origin API",
+  "runnerSha256": {
+    "ui-live.cjs": "2aeae16963b222a287972d80662b8e74787dc69fa794c052abe568ba3fe0950a",
+    "ui-supplemental.cjs": "e3eab914061eb97fbc9ad63e60324c847f3ae84ba752c2a9944a121833bd3052"
+  },
+  "postgresql": "14.24",
+  "clock": "2026-11-09T12:00:00.000Z",
+  "chromium": "157.0.8103.51",
+  "counts": {
+    "pass": 11,
+    "fail": 0,
+    "completed": true
+  }
+}
