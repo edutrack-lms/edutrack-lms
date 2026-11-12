@@ -1,0 +1,73 @@
+{
+  "source": "LOCAL_COMPOSE_BROWSER_TECHNICAL_CHECK",
+  "origin": "http://127.0.0.1:5178",
+  "checks": [
+    {
+      "id": "LOCAL-UI-01",
+      "action": "Login through deployed frontend and same-origin API",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL-UI-02",
+      "action": "Actual 120-second local video plays and pauses via native controls",
+      "status": "PASS",
+      "observedBeforePause": {
+        "currentTime": 28.303323,
+        "duration": 120,
+        "ended": false,
+        "paused": false,
+        "readyState": 4
+      }
+    },
+    {
+      "id": "LOCAL-UI-03",
+      "action": "Reload and reopen video resumes from persisted position",
+      "status": "PASS",
+      "observed": {
+        "currentTime": 28,
+        "duration": 120,
+        "paused": true
+      }
+    },
+    {
+      "id": "LOCAL-UI-04",
+      "action": "Submit quiz in deployed UI; result and course progress update",
+      "status": "PASS",
+      "observed": {
+        "progress": "Đã hoàn thành 1 / 2",
+        "score": "100",
+        "status": "ĐẠT (PASSED)"
+      }
+    },
+    {
+      "id": "LOCAL-UI-05",
+      "action": "Actual feature-off renders four errors while basic KPI remains available",
+      "status": "PASS",
+      "observed": {
+        "errors": 4,
+        "kpi": true,
+        "messages": [
+          "Chức năng Analytics nâng cao đang được tắt. Thống kê cơ bản vẫn hoạt động.Thử lại",
+          "Chức năng Analytics nâng cao đang được tắt. Thống kê cơ bản vẫn hoạt động.Thử lại",
+          "Chức năng Analytics nâng cao đang được tắt. Thống kê cơ bản vẫn hoạt động.Thử lại",
+          "Chức năng Analytics nâng cao đang được tắt. Thống kê cơ bản vẫn hoạt động.Thử lại"
+        ]
+      }
+    },
+    {
+      "id": "LOCAL-UI-06",
+      "status": "PASS",
+      "action": "Dashboard enabled after restart shows real playback watch counter in KPI and video row",
+      "observed": {
+        "watchSeconds": 28.27,
+        "progressPosition": 28,
+        "alerts": 0
+      },
+      "scope": "Synthetic local fixture, not official S7 expected"
+    }
+  ],
+  "limitations": [
+    "Executed against main 59a203c plus uncommitted local deployment tooling; source hashes recorded separately.",
+    "Not official S7-A/B/C/D, full 11 AC or final UI acceptance."
+  ]
+}

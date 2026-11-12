@@ -1,0 +1,61 @@
+name: Sprint 7 local Compose
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - docker-compose.yml
+      - .dockerignore
+      - deploy/local/**
+      - scripts/**
+      - backend/**
+      - frontend/**
+      - migrations/**
+      - tests/fixtures/lesson-120s.mp4
+      - .github/workflows/sprint7-local.yml
+
+permissions:
+  contents: read
+
+jobs:
+  local-compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check local guards and expected comparator without a DB
+        run: node --test backend/tests/sprint7-local-control.test.js backend/tests/sprint7-expected-comparison.test.js
+      - name: Start isolated Compose application
+        run: |
+          mkdir -p "$RUNNER_TEMP/s7-local-report"
+          node scripts/sprint7-local.cjs up "$RUNNER_TEMP/s7-local-private" --port=5178
+      - name: Verify technical API flows through the deployed gateway
+        run: node scripts/sprint7-local-smoke.cjs "$RUNNER_TEMP/s7-local-private" "$RUNNER_TEMP/s7-local-report/enabled.json"
+      - name: Verify role boundaries and record all table hashes
+        run: node scripts/sprint7-local-db-check.cjs "$RUNNER_TEMP/s7-local-private" "$RUNNER_TEMP/s7-local-report/before.json"
+      - name: Verify feature off preserves core and authorization
+        run: |
+          node scripts/sprint7-local.cjs up "$RUNNER_TEMP/s7-local-private" --advanced=false
+          node scripts/sprint7-local-smoke.cjs "$RUNNER_TEMP/s7-local-private" "$RUNNER_TEMP/s7-local-report/disabled.json" --disabled
+      - name: Restart with the same volume and credentials
+        run: |
+          node scripts/sprint7-local.cjs down "$RUNNER_TEMP/s7-local-private"
+          node scripts/sprint7-local.cjs up "$RUNNER_TEMP/s7-local-private" --advanced=true
+          node scripts/sprint7-local-db-check.cjs "$RUNNER_TEMP/s7-local-private" "$RUNNER_TEMP/s7-local-report/after.json"
+          node -e 'const fs=require("node:fs"),assert=require("node:assert/strict"),p=process.env.RUNNER_TEMP+"/s7-local-report/";assert.deepEqual(JSON.parse(fs.readFileSync(p+"before.json")).inventory,JSON.parse(fs.readFileSync(p+"after.json")).inventory);console.log("All 16 table inventories preserved")'
+      - name: Stop only this project's containers and preserve its volume
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/s7-local-private/state.json" ]; then
+            node scripts/sprint7-local.cjs down "$RUNNER_TEMP/s7-local-private"
+          fi
+      - name: Upload sanitized local smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint7-local-${{ github.sha }}
+          path: ${{ runner.temp }}/s7-local-report/
+          retention-days: 14

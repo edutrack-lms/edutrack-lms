@@ -1,22 +1,87 @@
-version: '3.8'
+name: edutrack-s7-local
 
 services:
   database:
     image: postgres:14-alpine
-    container_name: edutrack_db
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: edutrack_lms
-    ports:
-      - "5432:5432"
+      POSTGRES_DB: edutrack_s7_local_test
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+      TZ: UTC
+    secrets: [database_password]
+    volumes:
+      - local_database:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U postgres -d edutrack_s7_local_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  initialize:
+    user: "${S7_LOCAL_UID:-1000}:${S7_LOCAL_GID:-1000}"
+    build:
+      context: .
+      dockerfile: deploy/local/backend.Dockerfile
+    command: [node, scripts/local/initialize.cjs]
+    environment:
+      NODE_ENV: test
+      S7_LOCAL_ORIGIN: http://127.0.0.1:${S7_HTTP_PORT:-5173}
+    secrets: [database_password, runtime_password, snapshot_password, demo_password]
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: "no"
 
   backend:
-    image: node:18-alpine
-    container_name: edutrack_backend
-    command: echo "Backend container ready"
+    user: "${S7_LOCAL_UID:-1000}:${S7_LOCAL_GID:-1000}"
+    build:
+      context: .
+      dockerfile: deploy/local/backend.Dockerfile
+    command: [node, scripts/local/start-backend.cjs]
+    environment:
+      NODE_ENV: test
+      PORT: "3000"
+      DATABASE_TRANSPORT: tcp
+      ADVANCED_ANALYTICS_ENABLED: ${S7_ADVANCED_ANALYTICS_ENABLED:-true}
+    secrets: [runtime_password, jwt_access, jwt_refresh]
+    depends_on:
+      initialize:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
 
   frontend:
-    image: node:18-alpine
-    container_name: edutrack_frontend
-    command: echo "Frontend container ready"
+    build:
+      context: .
+      dockerfile: deploy/local/frontend.Dockerfile
+    ports:
+      - "127.0.0.1:${S7_HTTP_PORT:-5173}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/health]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+volumes:
+  local_database:
+
+secrets:
+  database_password:
+    file: ${S7_PRIVATE_DIR:?Use node scripts/sprint7-local.cjs up PRIVATE_DIR}/database_password
+  runtime_password:
+    file: ${S7_PRIVATE_DIR:?Use the local launcher}/runtime_password
+  snapshot_password:
+    file: ${S7_PRIVATE_DIR:?Use the local launcher}/snapshot_password
+  jwt_access:
+    file: ${S7_PRIVATE_DIR:?Use the local launcher}/jwt_access
+  jwt_refresh:
+    file: ${S7_PRIVATE_DIR:?Use the local launcher}/jwt_refresh
+  demo_password:
+    file: ${S7_PRIVATE_DIR:?Use the local launcher}/demo_password
