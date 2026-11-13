@@ -59,3 +59,88 @@ jobs:
           name: sprint7-local-${{ github.sha }}
           path: ${{ runner.temp }}/s7-local-report/
           retention-days: 14
+
+  restricted-checkout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify owner-only checkout, non-root source access and persistent data
+        shell: bash
+        run: |
+          umask 077
+          node <<'NODE'
+          const fs = require('node:fs'), path = require('node:path');
+          const assert = require('node:assert/strict');
+          const { execFileSync } = require('node:child_process');
+          const root = process.cwd(), temporary = process.env.RUNNER_TEMP;
+          assert.ok(temporary && path.isAbsolute(temporary));
+          const source = path.join(temporary, 's7-owner-only-source');
+          const privateDir = path.join(temporary, 's7-owner-only-private');
+          const reports = path.join(temporary, 's7-owner-only-report');
+          fs.mkdirSync(source, { mode: 0o700 });
+          fs.mkdirSync(reports, { mode: 0o700 });
+          const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+          for (const file of files) {
+            assert.ok(!path.isAbsolute(file) && !file.split('/').includes('..'));
+            assert.ok(fs.lstatSync(path.join(root, file)).isFile(), 'Tracked input must be a regular file');
+            const target = path.join(source, file);
+            fs.mkdirSync(path.dirname(target), { recursive: true, mode: 0o700 });
+            fs.copyFileSync(path.join(root, file), target);
+            fs.chmodSync(target, 0o600);
+          }
+          for (const directory of ['backend/services', 'scripts/local', 'migrations'])
+            assert.equal(fs.statSync(path.join(source, directory)).mode & 0o777, 0o700);
+          const gitDir = execFileSync('git', ['rev-parse', '--absolute-git-dir'], { encoding: 'utf8' }).trim();
+          const env = { ...process.env, GIT_DIR: gitDir, GIT_WORK_TREE: source };
+          const run = (script, ...args) => execFileSync(process.execPath,
+            [path.join(source, 'scripts', script), ...args], { cwd: source, env, stdio: 'inherit' });
+          const launcher = (...args) => run('sprint7-local.cjs', ...args);
+          let attempted = false;
+          try {
+            attempted = true;
+            launcher('up', privateDir);
+            const { readState, composeSettings, SECRET_NAMES } = require(path.join(source, 'scripts/local/control.cjs'));
+            const state = readState(privateDir, source), settings = composeSettings(privateDir, source, state);
+            const docker = (...args) => execFileSync('docker', [...settings.args, ...args],
+              { cwd: source, env: settings.env, encoding: 'utf8' }).trim();
+            const sqlFiles = docker('exec', '-T', '--user', 'postgres', 'database', '/bin/sh', '-c',
+              'for file in /docker-entrypoint-initdb.d/*.sql; do test -r "$file" || exit 1; basename "$file"; done').split('\n').sort();
+            assert.deepEqual(sqlFiles, fs.readdirSync(path.join(source, 'migrations')).filter(f => f.endsWith('.sql')).sort());
+            assert.equal(sqlFiles.length, 6);
+            const runtime = docker('exec', '-T', 'backend', 'node', '-e',
+              "const fs=require('node:fs');if(!process.getuid())process.exit(1);fs.accessSync('/app/backend/services/password.service.js',fs.constants.R_OK);require('/app/backend/services/password.service.js');console.log('NON_ROOT_SOURCE_READ_PASS')");
+            assert.equal(runtime, 'NON_ROOT_SOURCE_READ_PASS');
+            run('sprint7-local-smoke.cjs', privateDir, path.join(reports, 'enabled.json'));
+            run('sprint7-local-db-check.cjs', privateDir, path.join(reports, 'before.json'));
+            const credentials = SECRET_NAMES.map(name => fs.readFileSync(path.join(privateDir, name)));
+            for (const name of SECRET_NAMES) assert.equal(fs.statSync(path.join(privateDir, name)).mode & 0o777, 0o600);
+            assert.equal(fs.statSync(privateDir).mode & 0o777, 0o700);
+            launcher('down', privateDir);
+            launcher('up', privateDir);
+            run('sprint7-local-db-check.cjs', privateDir, path.join(reports, 'after.json'));
+            const before = JSON.parse(fs.readFileSync(path.join(reports, 'before.json')));
+            const after = JSON.parse(fs.readFileSync(path.join(reports, 'after.json')));
+            assert.deepEqual(before.inventory, after.inventory);
+            for (const [index, name] of SECRET_NAMES.entries())
+              assert.ok(credentials[index].equals(fs.readFileSync(path.join(privateDir, name))), 'PRIVATE_CREDENTIAL_CHANGED');
+            fs.writeFileSync(path.join(reports, 'permissions.json'), JSON.stringify({
+              status: 'PASS', sourceDirectoryMode: '0700', sourceFileMode: '0600',
+              postgresReadableMigrations: sqlFiles, nonRootSourceRead: true, mediaRangeAndHash: true,
+              tablesPreserved: after.inventory.length, credentialFilesPreserved: SECRET_NAMES.length,
+              secretDirectoryMode: '0700', secretFileMode: '0600', volumePolicy: 'PRESERVE'
+            }, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
+          } finally {
+            if (attempted && fs.existsSync(path.join(privateDir, 'state.json'))) launcher('down', privateDir);
+          }
+          NODE
+      - name: Upload owner-only checkout evidence without private inputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint7-owner-only-${{ github.sha }}
+          path: ${{ runner.temp }}/s7-owner-only-report/
+          retention-days: 14

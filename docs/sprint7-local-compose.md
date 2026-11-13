@@ -14,6 +14,8 @@ Launcher tạo credential ngẫu nhiên ở thư mục private (directory 0700, 
 
 Lệnh trên thực hiện `docker compose ... up --build --detach --wait`: PostgreSQL 14 tạo DB mới, official entrypoint áp nguyên trạng migrations 001–006 trên volume rỗng; initialize tạo quyền và seed kỹ thuật; Backend chờ initialize thành công; Nginx chờ Backend/DB healthy. Volume đã có dữ liệu không chạy lại migration và seed không reset activity/mật khẩu demo. Schema không đầy đủ thì dừng, không tự nâng cấp/sửa DB cũ.
 
+SQL công khai được copy vào image PostgreSQL, có quyền đọc/traverse cho user postgres; không bind mount thư mục migrations từ checkout. Public Backend source/dependencies và static assets cũng được normalize quyền **trong image** để chạy được khi checkout host là directory0700/file0600. Không chmod checkout hoặc thư mục private trên host. [Bản sửa và evidence permission](sprint7-compose-permissions-20261113.md).
+
 Backend và Frontend build bằng Node 22, dependencies theo lockfile. Frontend production build dùng `/api/v1`; Nginx proxy API/health và phục vụ video test cùng origin. Database/Backend không publish cổng ra host; frontend chỉ bind `127.0.0.1`. Credential dùng Compose secret files; Docker build context loại `.env`, node_modules, báo cáo và private data.
 
 ## Đăng nhập và thao tác
@@ -63,6 +65,8 @@ Runtime dùng role không sở hữu schema và chỉ INSERT audit, không UPDAT
 ## Evidence và CI
 
 Workflow `.github/workflows/sprint7-local.yml` chạy guard/comparator, build Compose, API smoke, role checks, feature-off và so inventory trước/sau restart. Chỉ upload report đã lược payload, không upload thư mục private. Đây là smoke nhỏ, không thay full load 1.000 VUs, expected độc lập hoặc UI acceptance của An.
+
+Job `restricted-checkout` bổ sung export source với directory0700/file0600 dưới umask077; kiểm đọc đủ sáu SQL bằng user postgres, require source bằng Backend non-root, media Range/hash, API smoke và bảo toàn inventory/credentials qua down/up. Job normal và job restricted dùng project/volume riêng, giữ volume khi dừng.
 
 Hồ sơ chạy local của Quân: [bàn giao](sprint7-quan-independent-20261113.md). AC-11 có bằng chứng local được review riêng; #47 vẫn cần đủ 11 AC và ba E2E, official expected và các kết luận liên quan.
 
