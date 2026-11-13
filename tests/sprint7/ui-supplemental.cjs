@@ -84,12 +84,9 @@ async function checkPanels({ page, f, routes, makeApp, setApp, verify, output })
   }
 }
 
-async function checkFlows({ env, contextFor, makeApp, setApp, baseURL, tokenFor, routes, output, verify, reviewVideoAsset }) {
+async function checkFlows({ env, contextFor, baseURL, tokenFor, routes, output, verify,
+  mediaUrl, prepareVideo, setAdvanced }) {
   const { instructor, other, student, admin } = env
-  const previousFlag = process.env.ADVANCED_ANALYTICS_ENABLED
-  process.env.ADVANCED_ANALYTICS_ENABLED = 'true'
-  const writableApp = makeApp(undefined, env.owner)
-  setApp(writableApp)
 
   async function request(actor, method, endpoint, body) {
     const response = await fetch(baseURL + endpoint, { method, redirect: 'error',
@@ -123,10 +120,9 @@ async function checkFlows({ env, contextFor, makeApp, setApp, baseURL, tokenFor,
     const lessons = `/api/v1/courses/modules/${module.id}/lessons`
     const videoLesson = await call(instructor, 'POST', lessons, 201, {
       title: 'Video mẫu E2E', type: 'video', orderIndex: 0,
-      videoAsset: { storageUrl: baseURL + '/__s7_test_media.mp4', duration: 120 },
+      videoAsset: { storageUrl: mediaUrl, duration: 120 },
     })
-    const version = (await env.owner.query('SELECT xmin::text AS version FROM video_assets WHERE lesson_id = $1', [videoLesson.id])).rows[0].version
-    const asset = await reviewVideoAsset(env.owner, videoLesson.id, version, 'ready')
+    const asset = await prepareVideo(videoLesson.id)
     const quizLesson = await call(instructor, 'POST', lessons, 201, { title: 'Quiz mẫu E2E', type: 'quiz', orderIndex: 1 })
     const options = [{ text: 'Có', isCorrect: true }, { text: 'Không', isCorrect: false }]
     const quiz = await call(instructor, 'POST', `/api/v1/lessons/${quizLesson.id}/quiz`, 201, {
@@ -204,7 +200,7 @@ async function checkFlows({ env, contextFor, makeApp, setApp, baseURL, tokenFor,
     ])
     const ownership = !(await optionsFor(otherPage)).includes(draft.id) && !(await optionsFor(ownerPage)).includes(otherCourse.id)
     const adminOptions = await optionsFor(adminPage)
-    process.env.ADVANCED_ANALYTICS_ENABLED = 'false'
+    await setAdvanced(false)
     await dashboard(adminPage, 'admin', draft.id)
     await adminPage.getByTestId('advanced-error').nth(3).waitFor()
     await shot(adminPage, 'e2e-admin-feature-off')
@@ -221,8 +217,6 @@ async function checkFlows({ env, contextFor, makeApp, setApp, baseURL, tokenFor,
         on: stateOn.map(r => r.status), off: stateOff.map(r => r.status), errors: await adminPage.getByTestId('advanced-error').count(),
         kpis: await kpis(adminPage).locator('h3').count(), enrolled: stateOff[4].body.isEnrolled })
   } finally {
-    if (previousFlag === undefined) delete process.env.ADVANCED_ANALYTICS_ENABLED
-    else process.env.ADVANCED_ANALYTICS_ENABLED = previousFlag
     for (const context of actors) await context.close()
   }
 }
@@ -234,5 +228,24 @@ module.exports = async args => {
     page.setDefaultTimeout(15000)
     await checkPanels({ ...args, page })
   } finally { await context.close() }
-  await checkFlows(args)
+  const previousFlag = process.env.ADVANCED_ANALYTICS_ENABLED
+  try {
+    process.env.ADVANCED_ANALYTICS_ENABLED = 'true'
+    args.setApp(args.makeApp(undefined, args.env.owner))
+    await checkFlows({
+      ...args,
+      mediaUrl: args.baseURL + '/__s7_test_media.mp4',
+      setAdvanced: enabled => { process.env.ADVANCED_ANALYTICS_ENABLED = String(enabled) },
+      async prepareVideo(lessonId) {
+        const { rows: [row] } = await args.env.owner.query(
+          'SELECT xmin::text AS version FROM video_assets WHERE lesson_id = $1', [lessonId])
+        return args.reviewVideoAsset(args.env.owner, lessonId, row.version, 'ready')
+      },
+    })
+  } finally {
+    if (previousFlag === undefined) delete process.env.ADVANCED_ANALYTICS_ENABLED
+    else process.env.ADVANCED_ANALYTICS_ENABLED = previousFlag
+  }
 }
+
+module.exports.checkFlows = checkFlows
