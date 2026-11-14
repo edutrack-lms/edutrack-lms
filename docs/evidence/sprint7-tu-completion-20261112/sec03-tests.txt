@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: SEC-03: four advanced GETs keep course content and cohorts isolated while actors alternate on one HTTP connection
+    # Subtest: analytics/overview: owner/admin switching, foreign denial and exact body membership
+    ok 1 - analytics/overview: owner/admin switching, foreign denial and exact body membership
+      ---
+      duration_ms: 86.492989
+      type: 'test'
+      ...
+    # Subtest: analytics/videos: owner/admin switching, foreign denial and exact body membership
+    ok 2 - analytics/videos: owner/admin switching, foreign denial and exact body membership
+      ---
+      duration_ms: 61.21916
+      type: 'test'
+      ...
+    # Subtest: analytics/quizzes: owner/admin switching, foreign denial and exact body membership
+    ok 3 - analytics/quizzes: owner/admin switching, foreign denial and exact body membership
+      ---
+      duration_ms: 56.703673
+      type: 'test'
+      ...
+    # Subtest: risk-students: owner/admin switching, foreign denial and exact body membership
+    ok 4 - risk-students: owner/admin switching, foreign denial and exact body membership
+      ---
+      duration_ms: 51.862097
+      type: 'test'
+      ...
+    # Subtest: negative controls reject foreign bodies even when the outer courseId is relabelled
+    ok 5 - negative controls reject foreign bodies even when the outer courseId is relabelled
+      ---
+      duration_ms: 1.584715
+      type: 'test'
+      ...
+    1..5
+ok 1 - SEC-03: four advanced GETs keep course content and cohorts isolated while actors alternate on one HTTP connection
+  ---
+  duration_ms: 613.925832
+  type: 'test'
+  ...
+1..1
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 817.753448

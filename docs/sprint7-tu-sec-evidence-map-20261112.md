@@ -2,6 +2,10 @@
 
 Refs #45 #46 #50 #47 #157. Đây là danh mục bằng chứng để Quân đối chiếu, không đóng issue hoặc nhận nghiệm thu toàn hệ thống.
 
+> Sau merge #157: xem [report SEC expected/actual và trạng thái](sprint7-tu-sec-acceptance-20261112.md), [inventory raw tải chi tiết](sprint7-tu-load-raw-inventory-20261112.md). Hai kết luận SEC03/07 dưới đây được thu hẹp đúng assertion đã chạy; không thay raw evidence lịch sử.
+
+> Follow-up mới: [SEC03/body, CORS browser local và collector/smoke](sprint7-tu-independent-completion-20261112.md) đã có actual riêng. Các hàng bên dưới mô tả evidence lịch sử126probes/headerchecks, không thay nguồn thành lượt mới.
+
 ## Nguồn phải giữ nguyên
 
 - Lượt 126 HTTP probes/inventory/EXPLAIN trong `docs/evidence/sprint7-tu-pr157-review-20261112/api-probes.json` vẫn dùng Backend `0304f48`, runner snapshot `298620c`; không đổi nhãn sang main mới.
@@ -15,12 +19,12 @@ Refs #45 #46 #50 #47 #157. Đây là danh mục bằng chứng để Quân đố
 |---|---|---|---|
 |01 JWT|24 ca guest/token hỏng/hết hạn trên cả 4 GET với flag on/off đều 401; token/auth regression đạt|map `groups.jwt`; Backend token/auth suites|Chưa nghiệm thu cấu hình/credential trên target triển khai|
 |02 RBAC|Owner/admin đúng quyền; student/instructor khác bị chặn; auth/ownership không bị flag503 che|map `groups.roles`; targeted Analytics/Risk|Cần peer review và kết luận trên revision phát hành cuối; không lấy việc ẩn nút UI làm bằng chứng quyền|
-|03 object-level|9 request luân phiên actor/course không lẫn dữ liệu; GET có no-store; regression progress/submission ownership|map `groups.isolation`; Backend và E2E hiện hữu|Chưa phải kiểm cache/CDN hoặc mọi môi trường deployment; official S7 data acceptance còn chờ Linh|
+|03 object-level|9 request luân phiên actor/course kiểm status, safe DTO và no-store; regression progress/submission ownership|map `groups.isolation`; Backend và E2E hiện hữu|Chưa assert body.courseId/learner membership nên chưa chứng minh advanced response không lẫn dữ liệu; cache/CDN chưa kiểm; official S7 data acceptance còn chờ Linh|
 |04 instructor ownership|Instructor chéo course bị403; course mutation/ownership regression và audit boundary được kiểm|map role cases; course routes/analytics foundation suites|Các capability/route mới ngoài contract không được suy thành đã hỗ trợ|
 |05 password/secrets|Bcrypt/auth regression; DTO không trả trường cấm; negative tests nested camelCase/snake_case; CLI che lỗi private|126 report; `sprint7-tu-probe-validation.test.js`, auth/password suites|Không nhận là audit mọi log/history hay secrets trên production; private fixtures/tokens không vào Git|
 |06 validation/SQL|59 ca UUID/query sai, lặp/nested/array/unknown và injection-like input trả400; SQL nguồn parameterized; guard CLI từ chối URI override|map `groups.validation`; local-test-url tests; source review|Không tuyên bố chứng minh chống mọi dạng injection; không sửa dữ liệu để qua test|
-|07 CORS/CSRF|Hai origin checks local đã lưu: localhost5173 được browser đọc, origin khác không khớp allow-origin; app dùng Bearer|`docs/evidence/sprint7-tu-resume-20261111/cors.json`, source không đổi|Domain target chưa được chỉ định; cookie-based session chưa phải cơ chế hiện tại, không nhận CSRF của cookie đã được kiểm|
-|08 audit|Regression actual publish/unpublish/delete, actor, denied/no-op và rollback khi audit lỗi đạt|`analytics-foundation.integration.test.js` case `audit only actual successful status transitions; failures roll back course and deletion`|Giữ giới hạn S6; chưa có route role-change/grading-policy thì không nhận đã audit các action đó; target smoke pending|
+|07 CORS/CSRF|Hai OPTIONS/header checks local: ACAO khớp localhost5173, không khớp origin khác; app dùng Bearer|`docs/evidence/sprint7-tu-resume-20261111/cors.json`, source không đổi|Chưa chạy browser fetch thực; browserReadable suy từ header. Domain target chưa được chỉ định; cookie-based session chưa phải cơ chế hiện tại, không nhận CSRF của cookie đã được kiểm|
+|08 audit|Regression actual publish/unpublish/delete, actor, denied/no-op và rollback khi audit lỗi đạt|`analytics-official-datasets.integration.test.js` case `successful publish/unpublish/delete have JWT audit; denied, no-op and forced failures roll back`; foundation suite bổ sung|Giữ giới hạn S6; chưa có route role-change/grading-policy thì không nhận đã audit các action đó; target smoke pending|
 
 Bốn GET còn có inventory toàn16bảng count/hash trước/sau khớp và actual READ ONLY REPEATABLE READ/SELECT-only role ở targeted suite. Đây là evidence kỹ thuật, không phải toàn bộ #45 đã PASS/đủ điều kiện đóng.
 
