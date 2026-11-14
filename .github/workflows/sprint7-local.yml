@@ -68,14 +68,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify owner-only checkout, non-root source access and persistent data
+      - name: Verify owner-only checkout, proxy-safe health and persistent data
         shell: bash
         run: |
           umask 077
           node <<'NODE'
           const fs = require('node:fs'), path = require('node:path');
           const assert = require('node:assert/strict');
-          const { execFileSync } = require('node:child_process');
+          const { execFileSync, spawnSync } = require('node:child_process');
           const root = process.cwd(), temporary = process.env.RUNNER_TEMP;
           assert.ok(temporary && path.isAbsolute(temporary));
           const source = path.join(temporary, 's7-owner-only-source');
@@ -94,6 +94,13 @@ jobs:
           }
           for (const directory of ['backend/services', 'scripts/local', 'migrations'])
             assert.equal(fs.statSync(path.join(source, directory)).mode & 0o777, 0o700);
+          // Configure only the exported test fixture; keep the checkout and real proxy policy intact.
+          // BusyBox wget ignores no_proxy, so the old healthcheck tries this closed loopback port.
+          const composeFile = path.join(source, 'docker-compose.yml');
+          const composeSource = fs.readFileSync(composeFile, 'utf8');
+          assert.equal(composeSource.split('\n  frontend:\n').length, 2);
+          fs.writeFileSync(composeFile, composeSource.replace('\n  frontend:\n',
+            '\n  frontend:\n    environment:\n      http_proxy: http://127.0.0.1:1\n      no_proxy: 127.0.0.1,localhost\n'));
           const gitDir = execFileSync('git', ['rev-parse', '--absolute-git-dir'], { encoding: 'utf8' }).trim();
           const env = { ...process.env, GIT_DIR: gitDir, GIT_WORK_TREE: source };
           const run = (script, ...args) => execFileSync(process.execPath,
@@ -107,6 +114,26 @@ jobs:
             const state = readState(privateDir, source), settings = composeSettings(privateDir, source, state);
             const docker = (...args) => execFileSync('docker', [...settings.args, ...args],
               { cwd: source, env: settings.env, encoding: 'utf8' }).trim();
+            const config = JSON.parse(docker('config', '--format', 'json'));
+            assert.equal(config.services.frontend.environment.http_proxy, 'http://127.0.0.1:1');
+            assert.equal(config.services.frontend.environment.no_proxy, '127.0.0.1,localhost');
+            docker('exec', '-T', 'frontend', '/bin/sh', '-c',
+              'test "$http_proxy" = "http://127.0.0.1:1" && test "$no_proxy" = "127.0.0.1,localhost"');
+            const proxyControl = spawnSync('docker', [...settings.args, 'exec', '-T', 'frontend',
+              'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/health'],
+              { cwd: source, env: settings.env, encoding: 'utf8' });
+            assert.equal(proxyControl.error, undefined);
+            assert.ok(Number.isInteger(proxyControl.status) && proxyControl.status > 0,
+              'Original wget must fail with the configured proxy despite no_proxy');
+            const healthcheck = config.services.frontend.healthcheck.test;
+            assert.equal(healthcheck[0], 'CMD');
+            docker('exec', '-T', 'frontend', ...healthcheck.slice(1));
+            fs.writeFileSync(path.join(reports, 'proxy.json'), JSON.stringify({
+              status: 'PASS', proxy: 'http://127.0.0.1:1', noProxy: '127.0.0.1,localhost',
+              originalWgetExitCode: proxyControl.status, configuredHealthcheck: healthcheck,
+              configuredProbeExitCode: 0, launcherUpWait: 'PASS',
+              scope: 'Exported test fixture only; no external proxy or global TLS/proxy changes'
+            }, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
             const sqlFiles = docker('exec', '-T', '--user', 'postgres', 'database', '/bin/sh', '-c',
               'for file in /docker-entrypoint-initdb.d/*.sql; do test -r "$file" || exit 1; basename "$file"; done').split('\n').sort();
             assert.deepEqual(sqlFiles, fs.readdirSync(path.join(source, 'migrations')).filter(f => f.endsWith('.sql')).sort());

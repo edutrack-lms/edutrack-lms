@@ -18,6 +18,8 @@ SQL công khai được copy vào image PostgreSQL, có quyền đọc/traverse 
 
 Backend và Frontend build bằng Node 22, dependencies theo lockfile. Frontend production build dùng `/api/v1`; Nginx proxy API/health và phục vụ video test cùng origin. Database/Backend không publish cổng ra host; frontend chỉ bind `127.0.0.1`. Credential dùng Compose secret files; Docker build context loại `.env`, node_modules, báo cáo và private data.
 
+Healthcheck frontend dùng `wget -Y off` tới `127.0.0.1:8080/health` để probe loopback không đi qua proxy được cấp cho container. Chỉ probe này bỏ qua proxy; cấu hình proxy/CA/TLS cho outbound giữ nguyên.
+
 ## Đăng nhập và thao tác
 
 Mật khẩu chung của các tài khoản synthetic nằm trong file `demo_password` ở thư mục private. Xem file trực tiếp trên máy; không đưa giá trị vào Git, issue, ảnh hoặc tin nhắn.
@@ -67,6 +69,8 @@ Runtime dùng role không sở hữu schema và chỉ INSERT audit, không UPDAT
 Workflow `.github/workflows/sprint7-local.yml` chạy guard/comparator, build Compose, API smoke, role checks, feature-off và so inventory trước/sau restart. Chỉ upload report đã lược payload, không upload thư mục private. Đây là smoke nhỏ, không thay full load 1.000 VUs, expected độc lập hoặc UI acceptance của An.
 
 Job `restricted-checkout` bổ sung export source với directory0700/file0600 dưới umask077; kiểm đọc đủ sáu SQL bằng user postgres, require source bằng Backend non-root, media Range/hash, API smoke và bảo toàn inventory/credentials qua down/up. Job normal và job restricted dùng project/volume riêng, giữ volume khi dừng.
+
+Job này cũng đặt `http_proxy=http://127.0.0.1:1` và `no_proxy=127.0.0.1,localhost` cho frontend trong bản export test. Proxy loopback không hoạt động giúp tái hiện lỗi của BusyBox wget mà không cần proxy bên ngoài: lệnh cũ phải thất bại, healthcheck thực trong Compose phải thành công và launcher `up --wait` hoàn tất. Các phép kiểm permission/API/persistence chạy với fixture proxy đó; `proxy.json` ghi riêng kết quả. Không sửa môi trường proxy của checkout hoặc Docker client.
 
 Hồ sơ chạy local của Quân: [bàn giao](sprint7-quan-independent-20261113.md). AC-11 có bằng chứng local được review riêng; #47 vẫn cần đủ 11 AC và ba E2E, official expected và các kết luận liên quan.
 
