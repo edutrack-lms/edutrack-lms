@@ -1,0 +1,212 @@
+{
+  "metrics": {
+    "http_reqs": {
+      "count": 69,
+      "rate": 3.508608905741861
+    },
+    "data_sent": {
+      "count": 37448,
+      "rate": 1904.2084971336408
+    },
+    "http_req_waiting": {
+      "p(95)": 1409.7559635999996,
+      "avg": 189.10076911594203,
+      "min": 6.106358,
+      "med": 11.843097,
+      "max": 1700.263583,
+      "p(90)": 879.4444162
+    },
+    "vus_max": {
+      "value": 10,
+      "min": 10,
+      "max": 10
+    },
+    "http_req_duration{expected_response:true}": {
+      "p(95)": 1409.8893261999997,
+      "avg": 189.2840855072463,
+      "min": 6.211117,
+      "med": 11.998783,
+      "max": 1701.20722,
+      "p(90)": 879.6731322
+    },
+    "data_received": {
+      "count": 104201,
+      "rate": 5298.558791118951
+    },
+    "http_req_failed": {
+      "passes": 0,
+      "fails": 69,
+      "thresholds": {
+        "rate==0": false
+      },
+      "value": 0
+    },
+    "http_req_sending": {
+      "avg": 0.0680964347826087,
+      "min": 0.009955,
+      "med": 0.034072,
+      "max": 0.852759,
+      "p(90)": 0.09955000000000004,
+      "p(95)": 0.1793053999999998
+    },
+    "http_req_duration": {
+      "avg": 189.2840855072463,
+      "min": 6.211117,
+      "med": 11.998783,
+      "max": 1701.20722,
+      "p(90)": 879.6731322,
+      "p(95)": 1409.8893261999997
+    },
+    "http_req_tls_handshaking": {
+      "avg": 0,
+      "min": 0,
+      "med": 0,
+      "max": 0,
+      "p(90)": 0,
+      "p(95)": 0
+    },
+    "vus": {
+      "value": 9,
+      "min": 9,
+      "max": 10
+    },
+    "http_req_connecting": {
+      "max": 4.042118,
+      "p(90)": 0.14218320000000007,
+      "p(95)": 0.2831421999999992,
+      "avg": 0.0879728115942029,
+      "min": 0,
+      "med": 0
+    },
+    "iteration_duration": {
+      "p(90)": 19664.3391951,
+      "p(95)": 19664.37497955,
+      "avg": 19016.1803687,
+      "min": 16794.234863,
+      "med": 19105.146781000003,
+      "max": 19664.410764
+    },
+    "http_req_blocked": {
+      "med": 0.006811,
+      "max": 8.134333,
+      "p(90)": 0.19530520000000007,
+      "p(95)": 0.34874319999999925,
+      "avg": 0.16509849275362326,
+      "min": 0.002554
+    },
+    "http_req_receiving": {
+      "avg": 0.11521995652173911,
+      "min": 0.025038,
+      "med": 0.093682,
+      "max": 0.613838,
+      "p(90)": 0.15487600000000007,
+      "p(95)": 0.21160599999999974
+    },
+    "checks": {
+      "passes": 59,
+      "fails": 0,
+      "thresholds": {
+        "rate==1": false
+      },
+      "value": 1
+    },
+    "iterations": {
+      "count": 10,
+      "rate": 0.5084940443104147
+    }
+  },
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": {},
+    "checks": {
+      "smoke_my_courses": {
+        "name": "smoke_my_courses",
+        "path": "::smoke_my_courses",
+        "id": "110bff876d08eea48ab3468c014d0a21",
+        "passes": 9,
+        "fails": 0
+      },
+      "smoke_analytics": {
+        "path": "::smoke_analytics",
+        "id": "fc19d98405d302e333480f6fef938b0b",
+        "passes": 1,
+        "fails": 0,
+        "name": "smoke_analytics"
+      },
+      "smoke_course_detail": {
+        "name": "smoke_course_detail",
+        "path": "::smoke_course_detail",
+        "id": "da89f41a12fc4e5d49b596b87f993477",
+        "passes": 9,
+        "fails": 0
+      },
+      "smoke_analytics_overview": {
+        "name": "smoke_analytics_overview",
+        "path": "::smoke_analytics_overview",
+        "id": "d7b2f8fa5ebf5a9808bc93db984f8a48",
+        "passes": 1,
+        "fails": 0
+      },
+      "smoke_watch_start": {
+        "name": "smoke_watch_start",
+        "path": "::smoke_watch_start",
+        "id": "15f556069cc75048e6942e66620ef3e0",
+        "passes": 9,
+        "fails": 0
+      },
+      "smoke_analytics_videos": {
+        "fails": 0,
+        "name": "smoke_analytics_videos",
+        "path": "::smoke_analytics_videos",
+        "id": "b8c8d410d657fe004f654bb5cd2bc271",
+        "passes": 1
+      },
+      "smoke_progress": {
+        "name": "smoke_progress",
+        "path": "::smoke_progress",
+        "id": "f4774a5076ca3d9d8e69a61ade0f96cc",
+        "passes": 9,
+        "fails": 0
+      },
+      "smoke_analytics_quizzes": {
+        "path": "::smoke_analytics_quizzes",
+        "id": "fb5521ac0e51b5660e971f33c83628c5",
+        "passes": 1,
+        "fails": 0,
+        "name": "smoke_analytics_quizzes"
+      },
+      "smoke_watch_update": {
+        "id": "f47125ee25cff62c9d2736c3638652ef",
+        "passes": 9,
+        "fails": 0,
+        "name": "smoke_watch_update",
+        "path": "::smoke_watch_update"
+      },
+      "smoke_risk-students": {
+        "name": "smoke_risk-students",
+        "path": "::smoke_risk-students",
+        "id": "65a0191d995305cdd3be598488b5cb97",
+        "passes": 1,
+        "fails": 0
+      },
+      "smoke_watch_retry": {
+        "id": "ac8e762f5ba819f35b9bfcad27953840",
+        "passes": 9,
+        "fails": 0,
+        "name": "smoke_watch_retry",
+        "path": "::smoke_watch_retry"
+      }
+    }
+  },
+  "publication": {
+    "allowlist": [
+      "metrics",
+      "root_group"
+    ],
+    "setup_dataOmitted": true,
+    "rawFinalExportContainsJwt": false,
+    "purpose": "bounded transport smoke only, not NFR05"
+  }
+}
