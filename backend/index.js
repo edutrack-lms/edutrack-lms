@@ -8,12 +8,13 @@ const { createAuthRouter } = require('./routes/auth.routes');
 const { createCourseRouter } = require('./routes/course.routes');
 const { createProgressRouter } = require('./routes/progress.routes');
 const { createWatchSessionRouter } = require('./routes/watch-session.routes');
+const { createAdvancedAnalyticsRouter } = require('./routes/advanced-analytics.routes');
 
 const { createQuizRouter } = require('./routes/quiz.routes');
 
 const port = process.env.PORT || 3000;
 
-function createApp({ db = pool, tokenService, progressLogger } = {}) {
+function createApp({ db = pool, tokenService, progressLogger, advancedAnalytics } = {}) {
   const app = express();
 
   app.use(cors({
@@ -29,6 +30,7 @@ function createApp({ db = pool, tokenService, progressLogger } = {}) {
   app.use(express.json({ limit: '32kb' }));
   app.use('/api/v1/auth', createAuthRouter({ db, tokenService }));
   app.use('/api/v1/courses', createCourseRouter({ db, tokenService }));
+  app.use('/api/v1/courses', createAdvancedAnalyticsRouter({ db, tokenService, advancedAnalytics }));
   app.use('/api/v1/lessons', createProgressRouter({ db, tokenService, logger: progressLogger }));
   app.use('/api/v1/lessons', createWatchSessionRouter({ db, tokenService }));
 

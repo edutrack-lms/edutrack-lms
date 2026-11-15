@@ -1,5 +1,7 @@
 # Tú — khung tải Sprint 7 D0, Refs #46 #45
 
+> Cập nhật11/11/2026: [report tiếp tục](sprint7-tu-resume-20261111.md) có guard fix, fixture mới, EXPLAIN và prerequisite smoke. Backend0304f48 đã tồn tại; full-load mới vẫn NOT_RUN. Finding hiệu năng do reviewer công bố còn mở. Các checkpoint D0 dưới đây là lịch sử, không nhận thành kết quả full-load mới.
+
 Trạng thái: **PREPARED / BLOCKED_API_NOT_IMPLEMENTED**. Không có kết quả baseline100/load1000 để kết luận NFR-05. Không dùng Closes #46. Baseline product main `1fa32e5480174afbb6274cf430481dc2e242990b`; nguồn contract/kế hoạch Quân `6bc3a483f6b7004f6e7b3436ada6fe028c098bfb`. Harness được viết local, chưa commit tại lượt D0.
 
 ## Đã kiểm thực tế

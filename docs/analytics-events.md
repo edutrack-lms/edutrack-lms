@@ -1,5 +1,7 @@
 # ĐẶC TẢ SỰ KIỆN PHÂN TÍCH VIDEO (VIDEO ANALYTICS EVENT TRACKING SCHEMA)
 
+> **Thiết kế Sprint 7 (Quân, 08/11/2026):** [contract §4](sprint7-contract.md) chốt position-session metrics và Drop-off **proxy** từ max_position; đây không phải thời điểm thoát thật và có thể chịu seek/phiên chưa kết thúc. Những câu diễn giải “dừng video/thoát” trong phần đề xuất cũ bên dưới phải được đọc với giới hạn này. Giữ nguyên Watch Session protocol Sprint 6; chưa triển khai full event transport, timeout lifecycle hoặc endpoint mới trong thay đổi tài liệu này.
+
 - Dự án: EduTrack LMS — Learning Management System & Video Course Analytics
 - Tác giả: Trần Nguyễn Nhật Linh (M5 — Video Analytics Lead)
 - Tài liệu tham chiếu: docs/SRS_Topic_16.md (Mục 14.1), docs/sprint3-contract-freeze.md, Sprint4_plan.md

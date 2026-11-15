@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "check": "existing_target_no_overwrite",
+      "rejected": true,
+      "stage": "config"
+    },
+    {
+      "check": "remote_source_rejected",
+      "rejected": true,
+      "stage": "config"
+    },
+    {
+      "check": "source_query_redirect_rejected",
+      "rejected": true,
+      "stage": "config"
+    }
+  ],
+  "newContainersCreated": 0,
+  "credentialsPrinted": false
+}

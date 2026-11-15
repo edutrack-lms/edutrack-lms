@@ -1,5 +1,7 @@
 # ĐẶC TẢ QUY TẮC PHÁT HIỆN SINH VIÊN CÓ NGUY CƠ BỎ CUỘC (AT-RISK DETECTION RULES)
 
+> **Quyết định triển khai Sprint 7 (Quân, 08/11/2026):** dùng [contract Sprint 7 §6–7](sprint7-contract.md), [OpenAPI thiết kế](openapi-spec.yaml) và [kế hoạch](sprint7-execution-plan.md). Chốt ba mức HIGH_RISK/MODERATE_RISK/ON_TRACK, grace 7 ngày, nguồn cập nhật tiến độ video, best **stored** score aggregate và missing-quiz như contract. Endpoint chưa được triển khai trong PR tài liệu. Phần bên dưới giữ nguồn spec/proposal Sprint 5; enum/query/reasons/DTO nào khác contract mới là tài liệu lịch sử, không dùng đồng thời làm hai contract. Ví dụ aggregate 49.995 có thể tạo từ best stored scores 49.99 và 50.00; không phục dựng raw của một submission đã bị làm tròn. Không đổi kết luận nghiệm thu #38/Sprint 5.
+
 - **Dự án:** EduTrack LMS — Learning Management System & Video Course Analytics
 - **Phân hệ:** Advanced Scope — Learning Analytics & Student Retention (Mục 7.2 SRS)
 - **Tác giả (PO/BA):** Trần Nguyễn Nhật Linh (M5 — Video Analytics Lead)

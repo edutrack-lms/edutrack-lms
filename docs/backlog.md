@@ -16,8 +16,8 @@
 | **Sprint 3** | Quản lý khóa học & Enrollment | 8 | **Đã hoàn thành** — Hoàn tất luồng API và UI cho Course/Enrollment (PR #78, #79, #80), chốt contract OpenAPI. Chi tiết tại `docs/sprint3-review.md`. |
 | **Sprint 4** | Video Streaming & Tiến độ học tập | 7 | **Đã hoàn thành** — Đã nghiệm thu đầy đủ luồng Video, Progress, Resume; phần kiểm thử chuyển tiếp đã được khép lại tại mốc kết luận Sprint 5. Xem `docs/sprint4-review.md`. |
 | **Sprint 5** | Quiz Engine & Chấm điểm tự động (Bao gồm FR-16, FR-17, FR-18 dời từ Sprint 4) | 8 | **Đã hoàn thành** — Đã nghiệm thu toàn bộ tính năng lõi (Quiz, Course Progress, Dashboards cơ bản), PR #136 đã merge; các issue #116, #33, #37 đã đóng tại mốc main `1fadaa9`. Xem `docs/sprint5-review.md`. |
-| **Sprint 6** | Nền tảng Analytics cơ bản, Khung biểu đồ Dashboard, AnalyticsSnapshot & Audit Log | 3 | **Đã nghiệm thu code/QA** — #139 đã merge tại main `1b1dcae`; CI đạt 255 Backend / 54 Frontend / 115 regression / 6 official browser cases. Hồ sơ này chốt #13/#40 theo AC đã đạt; #42 đã đóng qua #146. Rollout môi trường chung chuyển sang #50, phối hợp #51. Xem `docs/sprint6-review.md`. |
-| **Sprint 7** | Analytics nâng cao & Cảnh báo học viên (At-risk) | 8 | **Đã hoàn thiện Gherkin AC** — Khớp contract thiết kế D0 (PR #151); phân rã 8 issue: An (#14, #15), Quân (#43, #44, điều phối #47), Tú (#45, #46), Linh (#48). Baseline main `1fa32e5`. |
+| **Sprint 6** | Nền tảng Analytics cơ bản, Khung biểu đồ Dashboard, AnalyticsSnapshot & Audit Log | 3 | **Đã hoàn thành** — #148 đã merge tại main `1fa32e5`; #13/#40 đã đóng, #42 đã đóng qua #146. Evidence code/QA giữ đúng nguồn trong `docs/sprint6-review.md`; rollout theo #50/#51. |
+| **Sprint 7** | Video Analytics nâng cao & At-risk Flag | 8 | **Đã chuẩn bị contract và kế hoạch thực hiện** — công thức, proxy Drop-off, At-risk, DTO, phân công và QA tại `docs/sprint7-contract.md`, `docs/sprint7-execution-plan.md`. Chưa nhận là implementation/evidence đã đạt. |
 | **Sprint 8** | Testing, Deployment & Báo cáo bảo vệ | 5 | Tiêu đề + User Story tóm tắt |
 
 ---
@@ -1031,15 +1031,21 @@ Scenario: Kiểm thử tự động Pipeline Watch Time và Audit Log
 
 ### SPRINT 7: Video Analytics nâng cao & At-risk flag
 
-> **Mốc bắt đầu (Sprint 7 Baseline):** `main` @ `1fa32e5480174afbb6274cf430481dc2e242990b` (sau khi merge PR #148; Sprint 5 và Sprint 6 giữ nguyên trạng thái đóng).
-> **Nguồn Hợp đồng & Kế hoạch duy nhất:** `docs/sprint7-contract.md` và `docs/sprint7-execution-plan.md` (chốt ngày 08/11/2026, PR #151).
-> **Nguyên tắc kỹ thuật cốt lõi:**
-> - Toàn bộ dữ liệu Analytics và Cảnh báo học viên phản ánh trạng thái hiện tại (**Current-state**) tại thời điểm đọc, chỉ đọc (Read-only); không có date range, không dựng lịch sử quá khứ; không gọi tính toán trong transaction học tập.
-> - Sử dụng thư viện Chart.js có sẵn trong frontend cho các biểu đồ (Module completion bar chart, Score histogram 5 bins, Video position bins chart); không thêm thư viện biểu đồ thứ hai.
-> - Điểm rơi bài giảng video sử dụng cơ chế **Drop-off Proxy** dựa trên phân bố `max_position` của các phiên xem hợp lệ, ghi rõ cảnh báo ảnh hưởng bởi tua/seek.
-> - Phân hệ Cảnh báo học viên (At-risk) tuân thủ luật Heuristic tường minh, hỗ trợ 3 mức cảnh báo (`HIGH_RISK`, `MODERATE_RISK`, `ON_TRACK`) với cơ chế ân hạn 7 ngày đầu (Grace period).
-> - Tính năng nâng cao được bảo vệ bởi Feature Flag `ADVANCED_ANALYTICS_ENABLED` (khi tắt trả về 503 Service Unavailable, LMS lõi vẫn hoạt động bình thường 100%).
-  
+**Baseline:** main sau #148 `1fa32e5480174afbb6274cf430481dc2e242990b`. [Contract](sprint7-contract.md), [kế hoạch và phân công](sprint7-execution-plan.md), [matrix chưa chạy](sprint7-test-matrix.md). Đây là thiết kế Sprint 7 mới; giữ nguyên các nghiệm thu Sprint 5/6. Metadata issue/Project thực tế chỉ thay đổi khi người được giao cập nhật trên GitHub.
+
+| Issue | Người thực hiện được phân công | Phạm vi/đầu ra | Dependency |
+|---|---|---|---|
+| #43 | Quân | Overview module/histogram, video/quiz APIs; OpenAPI và tests theo contract | Contract; expected độc lập của Linh trước nghiệm thu |
+| #44 | Quân | Risk API theo luật, filter/summary/toggle và tests | Contract §6; risk expected |
+| #14 | An | UI-08 Analytics + UI-10 Responsive; mock rồi API thật | #43 cho tích hợp; mock làm ngay |
+| #15 | An | UI Cảnh báo học viên, reasons/filter/trạng thái | #44 cho tích hợp; mock làm ngay |
+| #45 | Tú | Ma trận SEC-01–08, probes, report/finding; Quân/An hỗ trợ phân hệ | APIs mới để kiểm actual; checklist làm ngay |
+| #46 | Tú | k6 baseline 100/tải 1000, report theo endpoint và invariants | Revision tích hợp để đo; harness/data làm ngay |
+| #47 | Quân điều phối | Linh expected, An browser/E2E, Tú DB/quyền; map đủ AC-01–11 | Actual implementation + regression/compose evidence |
+| #48 | Linh | Glossary/spec/AC + bốn bộ tính tay + đối chiếu actual | Expected làm ngay; nghiệm thu sau API/UI |
+
+Tài chưa thể tiếp tục, không được giao đầu vào chặn Sprint 7. Effort, mốc D0–D6, review, AC từng gói và quy tắc Closes/Refs xem kế hoạch; không hạ target NFR để ghi PASS. #50/#51 tiếp tục riêng cho môi trường triển khai.
+
 #### [FE-ANALYTICS-02] Hoàn thiện Instructor Analytics Dashboard & Responsive (UI-10)
 
 - **Assignee:** Lê Nguyễn Vạn An (M1)

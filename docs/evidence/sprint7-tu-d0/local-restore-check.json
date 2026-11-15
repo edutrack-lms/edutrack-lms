@@ -1,0 +1,90 @@
+{
+  "status": "LOCAL_SCHEMA_DATA_RESTORE_MATCH",
+  "schema": "s7_tu_d0_analyzed",
+  "tables": [
+    {
+      "table": "analytics_snapshots",
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "answer_options",
+      "count": 36000,
+      "sha256": "9a451bda64ceb3a9f644bb2c8032821c8538f52760dc37b158a7755816b69d95"
+    },
+    {
+      "table": "answers",
+      "count": 36000,
+      "sha256": "e71306940c4ee1f41a5bbb8d347ccbe16e25ea8fd2723d0cde9f8b2bf8ee5764"
+    },
+    {
+      "table": "audit_logs",
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "courses",
+      "count": 100,
+      "sha256": "8aee50815a46717f0127e98f83d3a982a949b8881e45af6ecd3b31f8492849da"
+    },
+    {
+      "table": "enrollments",
+      "count": 4500,
+      "sha256": "f4136cc18ed1b5fb2625afef36390a6a00eb1be80d30563e665dda39dcb60828"
+    },
+    {
+      "table": "lesson_progress",
+      "count": 24750,
+      "sha256": "6b9dc3e240dfce8a7d485eca4913a2030b894b7c3009c3d08474d3e767b58500"
+    },
+    {
+      "table": "lessons",
+      "count": 600,
+      "sha256": "be3d285ee369d891476b34c2d183d28bea795b61e3eaf74a66e5c0e5e9df724d"
+    },
+    {
+      "table": "modules",
+      "count": 100,
+      "sha256": "02ca9c49e14fc9e4b71bbb6400947a7744712f6c7e00fc80cb891e40708923c1"
+    },
+    {
+      "table": "options",
+      "count": 1600,
+      "sha256": "5873a64b7c925c3fe2797cb44a1a4a64bf4be1c2cb0b04c1b953ad8a7b9c4d10"
+    },
+    {
+      "table": "questions",
+      "count": 800,
+      "sha256": "e6b1adadc221a61b2b2006c50162092c7d3ef07c59dadc11721573d91b4ce1ae"
+    },
+    {
+      "table": "quizzes",
+      "count": 200,
+      "sha256": "c2b8d35d151eac3957005c70ef5139293275dde895f49e4d64bdcd1d80d91851"
+    },
+    {
+      "table": "submissions",
+      "count": 9000,
+      "sha256": "f310bcf22e1213d733673e7451537c58e76c55299633113f9c0d4af6b668fb3d"
+    },
+    {
+      "table": "users",
+      "count": 1000,
+      "sha256": "61c6cc6a6654fbdb496f460ac198e85ba43b8a43caa8bd3cb6656707383ec7a1"
+    },
+    {
+      "table": "video_assets",
+      "count": 400,
+      "sha256": "cae60b61c815e7c9a9e790f7d4e6f02111b567cd116ffba3bbe3635a7aec50cb"
+    },
+    {
+      "table": "watch_sessions",
+      "count": 18001,
+      "sha256": "6dd510d5e96ec06439fab27973b0da496d97a10804c96ee6c07ace7683527e24"
+    }
+  ],
+  "tool": "pg_dump/pg_restore 14.24 custom format; --no-owner --no-acl",
+  "includesRolesOrGrants": false,
+  "sharedEnvironmentTested": false,
+  "scope": "Manual local schema-data drill only; not full issue #50 acceptance or proof of Neon recovery."
+}
