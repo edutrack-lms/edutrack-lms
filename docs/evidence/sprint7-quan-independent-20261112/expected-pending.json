@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "status": "PENDING_EXPECTED",
+  "scope": "PROVIDED_ASSERTIONS_ONLY",
+  "sprint7Acceptance": "PENDING",
+  "missingDatasets": [
+    "S7-A",
+    "S7-B",
+    "S7-C",
+    "S7-D"
+  ],
+  "counts": {
+    "pass": 0,
+    "fail": 0
+  },
+  "cases": []
+}

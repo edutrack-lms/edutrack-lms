@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "executedAt": "2026-11-15T02:33:05.833764+07:00",
+  "scope": "Local regression for PR #159 proxy healthcheck; not official expected, full load or Sprint acceptance",
+  "checkoutSha": "a6119f43634fe9421226fb745f95a26c8e97ee31",
+  "trackedDirty": true,
+  "environment": {
+    "host": "macOS / local Docker Desktop",
+    "hostNode": "v24.19.0",
+    "runtimeNodeImage": "node:22-bookworm-slim",
+    "databaseImage": "postgres:14-alpine"
+  },
+  "runner": "Exact restricted-checkout Node block from .github/workflows/sprint7-local.yml",
+  "runnerSha256": "5c30c3df5144910179b9653dcbfbf038a9fd06c758e6495a63885eb4c09c4aa7",
+  "testFixture": {
+    "trackedInputsOnly": true,
+    "directoryMode": "0700",
+    "fileMode": "0600",
+    "frontendOnlyEnvironment": {
+      "http_proxy": "http://127.0.0.1:1",
+      "no_proxy": "127.0.0.1,localhost"
+    },
+    "exportedComposeSha256": "34ce9266429228705577ee750b6559f2fef1617bb906b6a7c7cfc85c575327df",
+    "checkoutProxyConfigUnchanged": true
+  },
+  "results": {
+    "launcherUpWaitWithProxy": "PASS",
+    "originalWgetExitCode": 1,
+    "configuredHealthcheckExitCode": 0,
+    "offlineTests": {
+      "pass": 14,
+      "fail": 0,
+      "skip": 0
+    },
+    "apiSmokeGroups": {
+      "pass": 6,
+      "fail": 0
+    },
+    "postgresReadableMigrations": 6,
+    "nonRootSourceReadable": true,
+    "mediaRangeAndHash": true,
+    "privilegeChecks": 9,
+    "tableInventoriesPreserved": 16,
+    "privateCredentialFilesPreserved": 6,
+    "originalUntrackedPreserved": 178,
+    "testProjectStopped": true,
+    "volumePolicy": "PRESERVE",
+    "existingContainersUnchanged": true
+  },
+  "sources": [
+    {
+      "path": "docker-compose.yml",
+      "sha256": "13ffdaf9c6aa1e27be0c907b125f922f423ea4d13c82496c645715ad2e8b305c"
+    },
+    {
+      "path": ".github/workflows/sprint7-local.yml",
+      "sha256": "40fa053e0540f3f436eee940cea4a8e1ba34cd92698a65297af8d5f9c43a3c61"
+    },
+    {
+      "path": "deploy/local/backend.Dockerfile",
+      "sha256": "c78106b2376adf660e8fc127b43a6cdc462db0a89dd1e9fe368e22e81559d751"
+    },
+    {
+      "path": "deploy/local/database.Dockerfile",
+      "sha256": "f3d67ed7899ebdaa1e11ce52ee0c853d0969795baaaf8b42a3ccb721ef7fc3c3"
+    },
+    {
+      "path": "deploy/local/frontend.Dockerfile",
+      "sha256": "1bc50254037f570d6764edd1cfa45898ab659ea04eabb6576cfcc3809b4430a3"
+    },
+    {
+      "path": "scripts/sprint7-local.cjs",
+      "sha256": "44d170e75cdced13251d2b894605c9f5752758da32c7e46c3c59e19e10316c37"
+    },
+    {
+      "path": "scripts/local/control.cjs",
+      "sha256": "c384cb91cc8e2113f4e1aa1998a7c56145f97475390cc3e487f5ddfdbfd2f0eb"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/evidence/sprint7-compose-proxy-20261115/proxy.json",
+      "sha256": "107b1320df7480ec4a31fda7a85ac07291f326636872ecc5a230e4d047d0c079"
+    },
+    {
+      "path": "docs/evidence/sprint7-compose-proxy-20261115/permissions.json",
+      "sha256": "a3890bf49bd4eef462b96d20f2087b3a10d2b089004c8771a87fadee79f265fb"
+    },
+    {
+      "path": "docs/evidence/sprint7-compose-proxy-20261115/enabled.json",
+      "sha256": "0b3e7b8716260c2aa781b2b2d4df1a17c42ec031984f9d8b82399c7658ddb80a"
+    },
+    {
+      "path": "docs/evidence/sprint7-compose-proxy-20261115/before.json",
+      "sha256": "d7b6fd13f52b1e7941245265cc58719f5932fe0e41ccb372a53018d826eeebdb"
+    },
+    {
+      "path": "docs/evidence/sprint7-compose-proxy-20261115/after.json",
+      "sha256": "d7b6fd13f52b1e7941245265cc58719f5932fe0e41ccb372a53018d826eeebdb"
+    }
+  ],
+  "limitations": [
+    "GitHub CI for this patch is separate and pending at report creation.",
+    "No fresh full Backend coverage, official S7-A/B/C/D comparison, browser E2E, NFR-05 load or Neon rollout.",
+    "The original wget negative control uses a closed loopback proxy, reproducing proxy routing failure rather than the reviewer cloud proxy HTTP403 response.",
+    "Earlier evidence retains its original source SHA."
+  ]
+}

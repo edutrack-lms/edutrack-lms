@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "source": "CONTRACT_TECHNICAL_SMOKE_NOT_OFFICIAL_EXPECTED",
+  "origin": "http://127.0.0.1:5173",
+  "checkoutSha": "a6119f43634fe9421226fb745f95a26c8e97ee31",
+  "trackedDirty": true,
+  "advancedEnabled": true,
+  "checks": [
+    {
+      "id": "LOCAL-01",
+      "action": "Frontend SPA and proxied Backend/DB health",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL-02",
+      "action": "Same-origin media has range support and matches committed fixture bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL-03",
+      "action": "Author/create/publish, register/enroll, video progress persists for resume",
+      "status": "PASS",
+      "courseId": "2e141880-6552-487b-b5e4-6419645d2fe5"
+    },
+    {
+      "id": "LOCAL-04",
+      "action": "Quiz start/submit/result and video completion through public APIs",
+      "status": "PASS",
+      "score": 100
+    },
+    {
+      "id": "LOCAL-05",
+      "action": "Progress/quiz activity is reflected by overview",
+      "status": "PASS",
+      "completionRate": 100,
+      "sampleCount": 1
+    },
+    {
+      "id": "LOCAL-06",
+      "action": "Owner/admin allowed; other instructor/student/guest rejected across four GETs",
+      "status": "PASS"
+    }
+  ],
+  "created": {
+    "courseId": "2e141880-6552-487b-b5e4-6419645d2fe5",
+    "videoLessonId": "45d4d83a-c542-446e-bf8f-b08f8f1bc328",
+    "quizId": "3efa6ace-a06c-40df-b969-a53f4d6e9dcb",
+    "studentEmail": "s7.ac11.0e9f4b875c@example.test"
+  },
+  "status": "PASS",
+  "counts": {
+    "pass": 6,
+    "fail": 0
+  },
+  "limitations": [
+    "Technical fixture/API flow; not Linh official S7-A/B/C/D or full QA #47 acceptance.",
+    "POST progress inputs are a synthetic API check, not real playback telemetry."
+  ]
+}

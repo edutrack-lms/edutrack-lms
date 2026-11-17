@@ -1,0 +1,65 @@
+{
+  "baseSha": "9181cff0ed278e1cdac7ad3af04d7c08e2997d09",
+  "sourceStateAtExecution": "UNCOMMITTED_PERMISSION_FIX_OVER_BASE",
+  "executor": "Quan",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "test": "Exact Node block from restricted-checkout workflow, umask077/source dirs0700/files0600",
+  "hostNode": "v24.19.0",
+  "status": "PASS_LOCAL",
+  "githubCiForPatch": "PENDING_PUSH",
+  "sourceHostModesPreserved": true,
+  "privateValueScan": "PASS_6_VALUES_ABSENT",
+  "oldUntrackedSizeAndHashesPreserved": 176,
+  "cleanup": "Only test project down; volume retained; existing application stack unchanged",
+  "firstSetupAttempt": "INVALID_SETUP_PORT_5178_IN_USE; excluded from PASS; separate log/volume retained",
+  "sourceFiles": [
+    {
+      "path": "deploy/local/backend.Dockerfile",
+      "sha256": "c78106b2376adf660e8fc127b43a6cdc462db0a89dd1e9fe368e22e81559d751"
+    },
+    {
+      "path": "deploy/local/frontend.Dockerfile",
+      "sha256": "1bc50254037f570d6764edd1cfa45898ab659ea04eabb6576cfcc3809b4430a3"
+    },
+    {
+      "path": "deploy/local/database.Dockerfile",
+      "sha256": "f3d67ed7899ebdaa1e11ce52ee0c853d0969795baaaf8b42a3ccb721ef7fc3c3"
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "783cee2b2b8f1b37dcd1192ca8ff186bed3709210764b6ae812c84bfb6ca3268"
+    },
+    {
+      "path": ".github/workflows/sprint7-local.yml",
+      "sha256": "627967c300edf84e394ba2ee433356c8ec640bf9a07fe8b4935c968bd4f09cf6"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "after.json",
+      "sha256": "f9e56dcaa325bae55d1f9b7a91561e5e6ed93764b773dd3c62d6720f1445bb28"
+    },
+    {
+      "path": "before.json",
+      "sha256": "f9e56dcaa325bae55d1f9b7a91561e5e6ed93764b773dd3c62d6720f1445bb28"
+    },
+    {
+      "path": "enabled.json",
+      "sha256": "d52df611f7fef8624a5aee8ed6a48be9628703473fb04a5e3556f24e0d1ba4f8"
+    },
+    {
+      "path": "permissions.json",
+      "sha256": "a3890bf49bd4eef462b96d20f2087b3a10d2b089004c8771a87fadee79f265fb"
+    }
+  ],
+  "limits": [
+    "Technical/API deployment integration; not official S7 expected, full browser acceptance or NFR05.",
+    "No new full Backend/coverage run or GitHub CI claimed.",
+    "No migration edits, shared Neon writes or volume reset.",
+    "Earlier manifest/evidence retained against original source bytes, not relabelled to this patch."
+  ],
+  "reviewStartedLocalDate": "2026-11-13",
+  "executionCompletedLocalDate": "2026-11-14",
+  "evidenceDirectoryDate": "2026-11-13",
+  "note": "Directory retains task start date; permission verification finished after midnight in Asia/Ho_Chi_Minh."
+}

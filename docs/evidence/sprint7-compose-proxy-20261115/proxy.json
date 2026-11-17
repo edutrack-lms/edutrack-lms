@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "proxy": "http://127.0.0.1:1",
+  "noProxy": "127.0.0.1,localhost",
+  "originalWgetExitCode": 1,
+  "configuredHealthcheck": [
+    "CMD",
+    "wget",
+    "-Y",
+    "off",
+    "-q",
+    "-O",
+    "/dev/null",
+    "http://127.0.0.1:8080/health"
+  ],
+  "configuredProbeExitCode": 0,
+  "launcherUpWait": "PASS",
+  "scope": "Exported test fixture only; no external proxy or global TLS/proxy changes"
+}

@@ -1,6 +1,6 @@
-# Test Matrix Sprint 7 — thiết kế, chưa chạy
+# Test Matrix Sprint 7 — thiết kế và nguồn kiểm chứng
 
-Ngày lập: 08/11/2026. Refs #14, #15, #43, #44, #45, #46, #47, #48. Nguồn quyết định: [contract](sprint7-contract.md). **Mọi case dưới đây là NOT_RUN**; không phải kết quả QA, không thay evidence Sprint 6. Quân điều phối; Linh cung cấp expected độc lập; người chạy ghi actual/head/môi trường/link evidence sau khi thực thi.
+Ngày lập: 08/11/2026. Refs #14, #15, #43, #44, #45, #46, #47, #48. Nguồn quyết định: [contract](sprint7-contract.md). **Các case chính thức ở §1 vẫn NOT_RUN theo expected độc lập**; kết quả kỹ thuật được ghi riêng ở §3–4, không thay evidence Sprint 6. Quân điều phối; Linh cung cấp expected độc lập; người chạy ghi actual/head/môi trường/link evidence sau khi thực thi.
 
 ## 1. Các case bắt buộc
 
@@ -54,3 +54,19 @@ Chốt #47 cần đủ AC-01–11 và3 E2E; #46 có report riêng. Phần pendin
 Đã có [bàn giao Backend](sprint7-backend-handoff.md) và [kết quả local291/291,0fail/skip](evidence/sprint7-quan-backend-20261109/verification.json), product0304f48. Bao gồm các ca kỹ thuật cho module/histogram/video/quiz/risk/RBAC/read-only/concurrent snapshot; **không thay trạng thái kiểm chứng chính thức theo expected S7-A/B/C/D còn chờ Linh**, UI/SEC/load/AC11 và ba E2E còn cần người phụ trách bàn giao. Regression S6 trong lượt cuối đã chạy, không mở lại acceptance Sprint5/6.
 
 Thêm ca dữ liệu bất thường cần vào gói expected/QA: **S7-DQ-01** — submitted/scoreNULL trong cohort đọc; overview/quizzes/risk phải500 INTERNAL_ERROR, không ép0, không dùng NO_QUIZ_SUBMISSION và không ghi sửa nguồn; video không phụ thuộc điểm. Nguồn: contract§2 được Quân đính chính. Chưa nhận đây là dữ liệu lỗi đã có trên target thật.
+
+## 4. Quân — kiểm phần độc lập, 12–13/11/2026
+
+Nguồn ứng dụng: main `59a203cc1a3a6df8747b2493b6a577bf0540bd15`; cộng tooling Compose/comparator chưa commit lúc chạy, có hash nguồn trong [hồ sơ](sprint7-quan-independent-20261113.md). Không đổi mã nghiệp vụ Backend/Frontend hoặc migrations 001–006.
+
+| Phạm vi | Actual | Kết luận trong lượt này |
+| --- | --- | --- |
+| S7-DEPLOY-01 / AC-11 | Frontend production, proxy, Backend runtime role và PostgreSQL riêng healthy; phát video local qua HTTP range | LOCAL_TECHNICAL_PASS; chờ peer/CI của PR mới |
+| Thành phần S7-E2E-01 | API tạo/publish/enroll/progress; UI phát/pause, reload resume 28 giây; DB Watch Time 28,27 giây | Đạt smoke kỹ thuật; không nhận là đủ toàn bộ E2E chính thức |
+| Thành phần S7-E2E-02 | UI nộp quiz 100 điểm, tiến độ 1/2; API course riêng hoàn thành 100%, overview cập nhật | Đạt fixture kỹ thuật; đối chiếu expected S7 chính thức còn PENDING |
+| Thành phần S7-E2E-03 / SEC | 4 GET: owner/admin hợp lệ, student/instructor khác/guest bị chặn; flag-off trả 503 đúng quyền, basic KPI còn hoạt động | Đạt kiểm on/off; không thay toàn bộ SEC-01–08 hoặc UI acceptance |
+| Persistence | Count/hash 16 bảng, quyền và playback giữ nguyên qua down/up cùng volume | PASS local |
+| Comparator expected | 8 unit tests; chưa có official expected → exit 2, PENDING_EXPECTED, 0 pass | Harness sẵn sàng; loader/actual adapter chờ gói dữ liệu thật |
+| S7-REG-01 / AC-10 | 76 offline guard/harness tests; frontend image build gồm 76 tests và TS/Vite đạt | Không chạy lại full Backend/coverage; GitHub CI mới PENDING |
+
+Không đổi trạng thái các case chính thức ở §1 thành PASS dựa trên smoke này. #45/#46/#47 và nghiệm thu cuối #43/#44/#14/#15/#48 vẫn giữ gate trong execution-plan. Chưa có căn cứ đóng Sprint 7.

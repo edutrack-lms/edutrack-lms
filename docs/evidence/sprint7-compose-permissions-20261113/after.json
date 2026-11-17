@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "database": "edutrack_s7_local_test",
+  "schema": "public",
+  "postgres": "PostgreSQL 14.24 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "tables": 16,
+  "privileges": {
+    "runtime_audit_insert": true,
+    "runtime_audit_update": false,
+    "runtime_audit_delete": false,
+    "runtime_snapshot_insert": false,
+    "operator_snapshot_insert": true,
+    "operator_snapshot_update": false,
+    "operator_snapshot_delete": false,
+    "operator_update_id": true,
+    "operator_update_title": false
+  },
+  "roles": [
+    {
+      "rolname": "edutrack_local_runtime",
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolinherit": false
+    },
+    {
+      "rolname": "edutrack_local_snapshot",
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolinherit": false
+    }
+  ],
+  "inventory": [
+    {
+      "table": "analytics_snapshots",
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "answer_options",
+      "count": 8,
+      "sha256": "6931dd5625cf36990bc86f537b0442b6d16fdf288b3610e4fc2f95bb484668d9"
+    },
+    {
+      "table": "answers",
+      "count": 9,
+      "sha256": "0daa7d6558ecc9318ef0e6fed6e0b5f65fbb330ae07a3336c15f72a47ef8124c"
+    },
+    {
+      "table": "audit_logs",
+      "count": 1,
+      "sha256": "e176806602e7ba90d89c57072883af36f4a77b01f39fb99ce4b1e5022f01fa58"
+    },
+    {
+      "table": "courses",
+      "count": 3,
+      "sha256": "6a5f9fb1c6df56f6503ce5b994db6e620478b5b6933801b0540261f099f78377"
+    },
+    {
+      "table": "enrollments",
+      "count": 6,
+      "sha256": "fda043b46a6e334a077b760efc011fa1936027ee6d1609513725cf3df4b37080"
+    },
+    {
+      "table": "lesson_progress",
+      "count": 9,
+      "sha256": "1f56cf66dab3b4389e37b400e84ca5946f72db152d8b7ad5cc67fd669f4e37cf"
+    },
+    {
+      "table": "lessons",
+      "count": 7,
+      "sha256": "1dd18f7f1c0e4591c2f6c35c6938fd24df7ce0cf3fc0695f7e776cd6904c9f60"
+    },
+    {
+      "table": "modules",
+      "count": 3,
+      "sha256": "b4f3f15b014280ff3551e123a403a7eefbbc58979813419b49f07142a3e6c6f4"
+    },
+    {
+      "table": "options",
+      "count": 7,
+      "sha256": "7989758fa641193412527e2b570243ed2ba1a1f9a16e049560d85c801cc34250"
+    },
+    {
+      "table": "questions",
+      "count": 3,
+      "sha256": "884f3710c2f948f573569d9e1964d71a3f4a7ec1ebc7c9f5c571a836da7585ad"
+    },
+    {
+      "table": "quizzes",
+      "count": 3,
+      "sha256": "87dee50214b20e00209c6c38768ea20034606ceb3598ee7fc8dff35a54d7e577"
+    },
+    {
+      "table": "submissions",
+      "count": 6,
+      "sha256": "5a9dd706f4515c56b79411624e43da5f4212185deb3917f93b434ddfda7634e5"
+    },
+    {
+      "table": "users",
+      "count": 10,
+      "sha256": "0f5fdc6360fdbbcd7e031f05c57ba1118ec27e76f873fe007f69830ae2f549e8"
+    },
+    {
+      "table": "video_assets",
+      "count": 3,
+      "sha256": "d04780060836732da519b43f0a62eb49a53ffdb69ed58c12e1069f38620f0fab"
+    },
+    {
+      "table": "watch_sessions",
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "technicalPlaybackObservation": {
+    "progress": null,
+    "sessions": 0,
+    "watchSeconds": null
+  }
+}

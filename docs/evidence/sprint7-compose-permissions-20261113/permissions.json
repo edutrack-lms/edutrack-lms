@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "sourceDirectoryMode": "0700",
+  "sourceFileMode": "0600",
+  "postgresReadableMigrations": [
+    "001_init_schema.sql",
+    "002_auth_hardening.sql",
+    "003_course_content_fields.sql",
+    "004_video_progress_constraints.sql",
+    "005_quiz_engine.sql",
+    "006_analytics_foundation.sql"
+  ],
+  "nonRootSourceRead": true,
+  "mediaRangeAndHash": true,
+  "tablesPreserved": 16,
+  "credentialFilesPreserved": 6,
+  "secretDirectoryMode": "0700",
+  "secretFileMode": "0600",
+  "volumePolicy": "PRESERVE"
+}

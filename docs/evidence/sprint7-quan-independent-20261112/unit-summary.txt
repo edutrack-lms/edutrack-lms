@@ -1,0 +1,18 @@
+Executor: Quân, local, 12–13/11/2026 (Asia/Ho_Chi_Minh)
+Source: main 59a203cc1a3a6df8747b2493b6a577bf0540bd15 + uncommitted local launcher/comparator tests and tooling.
+Command:
+node --test backend/tests/sprint7-local-control.test.js backend/tests/sprint7-expected-comparison.test.js backend/tests/playwright-install-retry.test.js backend/tests/sprint7-tu-probe-validation.test.js backend/tests/local-test-url.test.js tests/sprint7/load/*.test.cjs
+
+Observed runner summary:
+tests 76
+suites 0
+pass 76
+fail 0
+cancelled 0
+skipped 0
+todo 0
+duration_ms 1916.146917
+
+14 new tests: local-control 6, expected-comparison 8.
+62 existing offline guard/provenance/retry/load-harness tests retained.
+No database opened. This is a summary of observed output, not the full raw TAP log, full Backend suite or coverage measurement.
