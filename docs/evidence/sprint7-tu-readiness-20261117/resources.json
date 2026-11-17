@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-11-17T16:12:34.012Z",
+  "scope": "Readiness snapshot only; not time-series monitoring or campaign validity",
+  "platform": "linux",
+  "architecture": "x64",
+  "node": "v22.23.4",
+  "hostReportedLogicalCpus": 3,
+  "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+  "hostReportedMemoryBytes": 10452459520,
+  "cgroupCpuMax": "200000 100000",
+  "cgroupMemoryMax": "8589934592",
+  "cgroupMemoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+  "databaseContainer": {
+    "name": "edutrack-s7-tu-resume",
+    "image": "sha256:6319d40f2b62c19d6f1ebb862d447b891a2f34ebb05a100d8cfcd7fadf805699",
+    "nanoCpusLimit": 1000000000,
+    "memoryBytesLimit": 2147483648
+  },
+  "k6Image": {
+    "id": "sha256:7a0c76cd3a511b445f32d8b22b9fd735c2b38d43fbf7e7a4247face3662b9636",
+    "repoDigests": [
+      "grafana/k6@sha256:6a3ee54ac0e9ff5527923f6295257453dd88012f32f40dadf0eb1b638cbb21c7"
+    ]
+  },
+  "topology": "Generator, SUT and database would share this Cloud host; no separately designated generator/SUT/DB machines have been provided",
+  "machineApproval": "NOT_PROVIDED_USER_CONFIRMED",
+  "inferenceLimit": "Limits do not prove that 1000 VUs are impossible. Capacity, sustained VUs and comparability remain unverified; no official campaign is run."
+}
