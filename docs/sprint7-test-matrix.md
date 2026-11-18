@@ -7,7 +7,7 @@ Ngày lập: 08/11/2026. Refs #14, #15, #43, #44, #45, #46, #47, #48. Nguồn qu
 | ID | Input/điều kiện | Expected chính | Người thực hiện | Nguồn chính thức |
 |---|---|---|---|---|
 | S7-MOD-01 | 3 eligible learners, 2 bài required, 1 learner đủ 2 | completedStudents=1; completionRate=33.33; optional không vào mẫu | Quân API/DB; An UI | L1 / S7-B |
-| S7-MOD-To02 | module không required; class rỗng | Module 0 required luôn rate=null; class0 rate=null; count0 | Quân/An | L1 / S7-A |
+| S7-MOD-02 | module không required; class rỗng | Module 0 required luôn rate=null; class0 rate=null; count0 | Quân/An | L1 / S7-A |
 | S7-MOD-03 | đổi page student/search; dropped và completed | module series toàn eligible không đổi theo page/search; loại dropped | Quân/An | L1 / S7-B |
 | S7-HIST-01 | 10 best scores0,19.99,20,39.99,40,59.99,60,79.99,80,100 | counts=[2,2,2,2,2], sampleCount=10 | Quân/An | L1 / S7-B |
 | S7-HIST-02 | nhiều attempts một cặp; learner chưa nộp; dropped | chỉ1 best/cặp; không thêm0 cho chưa nộp; dropped loại | Quân | L1 / S7-B |
@@ -70,3 +70,19 @@ Nguồn ứng dụng: main `59a203cc1a3a6df8747b2493b6a577bf0540bd15`; cộng to
 | S7-REG-01 / AC-10 | 76 offline guard/harness tests; frontend image build gồm 76 tests và TS/Vite đạt | Không chạy lại full Backend/coverage; GitHub CI mới PENDING |
 
 Không đổi trạng thái các case chính thức ở §1 thành PASS dựa trên smoke này. #45/#46/#47 và nghiệm thu cuối #43/#44/#14/#15/#48 vẫn giữ gate trong execution-plan. Chưa có căn cứ đóng Sprint 7.
+
+## 5. Quân — phần độc lập trên main sau #152/#160/#161, 18/11/2026
+
+Nguồn checkout `530ae6e23e70eafa4f2706423790d6c890f0657d` cộng tooling QA chưa commit tại lúc chạy. [Hồ sơ AC/target/campaign](sprint7-quan-final-qa-20261118.md), [evidence](evidence/sprint7-quan-final-20261118/README.md), [intake official](sprint7-official-intake.md).
+
+| Nhóm | Actual mới | Trạng thái đúng phạm vi |
+| --- | --- | --- |
+| S7-REG-01 | Backend375/375,0fail/skip,line94,53%; guards21/21 là subset | LOCAL_PASS; CI/peer PR QA mới còn chờ |
+| S7-DEPLOY-01 | Fresh Compose production/gateway/PG riêng chạy; APIon6nhóm,off3nhóm;restart16bảng/6credentialfiles giữ nguyên | TECHNICAL_VERIFIED; chọn targetlocal cho peerAC11, không chờ Neon |
+| S7-SEC-01/03, SEC08 |24gatewayGET quyền;16bảng bất biến quaGET;3actionauditactorJWT,denied/no-op không thêm | SmokePASS; reuseSEC03/browser/forcedrollback theo nguồn riêng |
+| Official harness |10kiểmsoát infrastructure đạt;loader schema mới,clock,readonlyview,rollback,negativeoracle | READY;0officialS7passes,UIassertions giữpending |
+| S7-MOD/HIST/VID/QUIZ/RISK/DQ và UI numeric |Chưa nhận raw/expected độc lập Linh | **PENDING_EXPECTED / NOT_RUN** chính thức; không đổi theo regression |
+| S7-E2E-01–03 |ReuseAn3/3nguồn9181cff,productbytes đã đối chiếu;không phải lượt browser mới | Technicalflowđãcó;officialnumericcòn chờ |
+| S7-LOAD-01/02 |Đãchốt release/seed/asOf/harnessinputs;chưaqualification/sáufullrun | PREPARED;NFR05chưađạt |
+
+Sửa lỗi gõ ID `S7-MOD-To02` thành `S7-MOD-02`; nội dung AC giữ nguyên, chưa có lượt official nào bị đổi nhãn. #47 tiếp tục mở tới khi đủ hồ sơ/peer; không mở lại nghiệm thu Sprint5/6.

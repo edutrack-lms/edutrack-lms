@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "tables": 16,
+  "credentialsPreserved": 6,
+  "volumePolicy": "PRESERVE",
+  "advancedRestored": true
+}

@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "counts": {
+    "tests": 375,
+    "pass": 375,
+    "fail": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "lines": {
+      "total": 2215,
+      "covered": 2094,
+      "skipped": 0,
+      "pct": 94.53
+    },
+    "statements": {
+      "total": 2215,
+      "covered": 2094,
+      "skipped": 0,
+      "pct": 94.53
+    },
+    "functions": {
+      "total": 120,
+      "covered": 117,
+      "skipped": 0,
+      "pct": 97.5
+    },
+    "branches": {
+      "total": 920,
+      "covered": 843,
+      "skipped": 0,
+      "pct": 91.63
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "concurrency": 1,
+  "scope": "Fresh isolated local PostgreSQL regression; not official S7 expected"
+}

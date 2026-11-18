@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "source": "CONTRACT_TECHNICAL_SMOKE_NOT_OFFICIAL_EXPECTED",
+  "origin": "http://127.0.0.1:5173",
+  "checkoutSha": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+  "trackedDirty": true,
+  "advancedEnabled": false,
+  "checks": [
+    {
+      "id": "LOCAL-01",
+      "action": "Frontend SPA and proxied Backend/DB health",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL-02",
+      "action": "Same-origin media has range support and matches committed fixture bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL-09",
+      "action": "Feature off preserves basic Analytics; auth/ownership precede 503",
+      "status": "PASS",
+      "endpoints": 4
+    }
+  ],
+  "status": "PASS",
+  "counts": {
+    "pass": 3,
+    "fail": 0
+  },
+  "limitations": [
+    "Technical fixture/API flow; not Linh official S7-A/B/C/D or full QA #47 acceptance.",
+    "POST progress inputs are a synthetic API check, not real playback telemetry."
+  ]
+}

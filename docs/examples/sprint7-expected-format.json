@@ -10,7 +10,7 @@
       "id": "S7-MOD-01-API-RATE",
       "dataset": "S7-B",
       "channel": "api",
-      "pointer": "/overview/modules/0/completionRate",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/0/completionRate",
       "expected": "REPLACE_WITH_INDEPENDENTLY_CALCULATED_NUMBER_OR_NULL"
     }
   ]

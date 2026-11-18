@@ -27,13 +27,15 @@ jobs:
         with:
           node-version: '22'
       - name: Check local guards and expected comparator without a DB
-        run: node --test backend/tests/sprint7-local-control.test.js backend/tests/sprint7-expected-comparison.test.js
+        run: node --test backend/tests/sprint7-local-control.test.js backend/tests/sprint7-expected-comparison.test.js backend/tests/sprint7-official-input.test.js
       - name: Start isolated Compose application
         run: |
           mkdir -p "$RUNNER_TEMP/s7-local-report"
           node scripts/sprint7-local.cjs up "$RUNNER_TEMP/s7-local-private" --port=5178
       - name: Verify technical API flows through the deployed gateway
         run: node scripts/sprint7-local-smoke.cjs "$RUNNER_TEMP/s7-local-private" "$RUNNER_TEMP/s7-local-report/enabled.json"
+      - name: Verify integrated gateway security and JWT audit on a new technical course
+        run: node scripts/sprint7-release-check.cjs "$RUNNER_TEMP/s7-local-private" "$RUNNER_TEMP/s7-local-report/release.json"
       - name: Verify role boundaries and record all table hashes
         run: node scripts/sprint7-local-db-check.cjs "$RUNNER_TEMP/s7-local-private" "$RUNNER_TEMP/s7-local-report/before.json"
       - name: Verify feature off preserves core and authorization

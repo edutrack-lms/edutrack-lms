@@ -1,0 +1,376 @@
+{
+  "version": 1,
+  "status": "INDEPENDENT_WORK_COMPLETED_ACCEPTANCE_PENDING",
+  "date": "2026-11-18",
+  "checkoutSha": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+  "branch": "chore/QA-AC-01-sprint7-final-qa",
+  "trackedWorkingTreeDirtyAtExecution": true,
+  "newQaToolingUncommittedAtExecution": true,
+  "runtimeSources": {
+    "files": [
+      {
+        "path": "backend/.env.example",
+        "sha256": "7fe47f3231b97dc0f487f59a06ac162b079985b043e56d7e1f2dd679c6886093"
+      },
+      {
+        "path": "backend/COURSE_PROGRESS.md",
+        "sha256": "ae3c9e785fb24fabdd8975c0d006150102c0af14cd9785b1922cd21e7a2124f3"
+      },
+      {
+        "path": "backend/LESSON_PROGRESS.md",
+        "sha256": "5f7f72de3348257dcd8ecebe4175c15f5c37f154737e30ca5399bd52759067f7"
+      },
+      {
+        "path": "backend/SPRINT5_HANDOFF.md",
+        "sha256": "75e5bab4eef86c9e8bd0901ec7d4b43be9dacdde63083fae6b1e727c4d26a210"
+      },
+      {
+        "path": "backend/VIDEO_ASSET.md",
+        "sha256": "52c8807ec9c77a22e0ba1f635b9cd0982453b7be37329210bcf241fe1e8bae2b"
+      },
+      {
+        "path": "backend/VIDEO_METADATA.md",
+        "sha256": "efb3966856dd9a483446a23be46ce652ccc8a8439338e4b2660d1840130a8eee"
+      },
+      {
+        "path": "backend/config/create-pool.js",
+        "sha256": "7635fc711910335e391420cc10a3a983be2df5040b63113f302d3ba4ba0d0730"
+      },
+      {
+        "path": "backend/config/db.js",
+        "sha256": "2a677a56c531a5f071e23396b945dc1e81936a496d40c594cb6a46fe91f81be9"
+      },
+      {
+        "path": "backend/config/load-env.js",
+        "sha256": "51e304812e0de059fad67cc6cf0cb6a896a5591f0b525c2145ac564376d1c3b1"
+      },
+      {
+        "path": "backend/index.js",
+        "sha256": "d474af0bfe58b24dfa05cc0deb5a59645e980b98f6b21e03540489087088e40c"
+      },
+      {
+        "path": "backend/middleware/auth.middleware.js",
+        "sha256": "e7bfe3b2e9123bbd6b9ea27a602771d1bcbe025f88a5b6d64fd7fa46f004c5ff"
+      },
+      {
+        "path": "backend/middleware/optional-auth.middleware.js",
+        "sha256": "f4b44bacc70321dc57e6a06eeece9acfac7cd8c7f3dd25d65f8c18cff09e93e7"
+      },
+      {
+        "path": "backend/middleware/rbac.middleware.js",
+        "sha256": "9dd6fd535a845d6baebcac32e658c306254a938b35a032dfec8e807ef733888d"
+      },
+      {
+        "path": "backend/package-lock.json",
+        "sha256": "70b5e41374693a1b6edf2cc78d4fcfa3f3144f476e2f7e251646c22dc8144c5d"
+      },
+      {
+        "path": "backend/package.json",
+        "sha256": "cb0fc670345f6f1e54260029224204652ca8207d3c46224cbfd98c23077a69a2"
+      },
+      {
+        "path": "backend/routes/advanced-analytics.routes.js",
+        "sha256": "136287c19ba16c2a68ea34eb058e08a3826aef0f132da951ef6498ff03b2b9ab"
+      },
+      {
+        "path": "backend/routes/auth.routes.js",
+        "sha256": "96626e584189fe429e3a9f280ff97b17b2d8f9a41e998b290d82aaea4f0b1319"
+      },
+      {
+        "path": "backend/routes/course.routes.js",
+        "sha256": "8e8f5fc07d606a3cc1d7c75f36be970f81ad98d56a20c1131b9b806da0318e34"
+      },
+      {
+        "path": "backend/routes/progress.routes.js",
+        "sha256": "b9cf019108fd58f18fbd7c91ea524d7171cbcbe35cb39fd3f69fda87b4d094fa"
+      },
+      {
+        "path": "backend/routes/quiz.routes.js",
+        "sha256": "89902757a97d3b913cd03faafb94cd5fdac87446057d84283137b40c703be1bc"
+      },
+      {
+        "path": "backend/routes/watch-session.routes.js",
+        "sha256": "20e5a5f0ce8995d5825aea128471a22b53c4b94d8f7e0046cda6824186532a71"
+      },
+      {
+        "path": "backend/scripts/capture-analytics.js",
+        "sha256": "64e3df9e6502a992da56950a220f3f52c1e29e51ee7679f6f4b01dc688ca1699"
+      },
+      {
+        "path": "backend/scripts/check-db.js",
+        "sha256": "e01401428619d9a4759c3cba3a2f44d539bf14f63862f781babf230e4375f1bc"
+      },
+      {
+        "path": "backend/scripts/create-analytics-fixture.js",
+        "sha256": "8748261083fc28df6fd51fb6f083c932bbef008851936ec5c51427b83fa5a210"
+      },
+      {
+        "path": "backend/scripts/lib/analytics-db-preflight.js",
+        "sha256": "73b3dcc7b6c077f5bb5e7757b2ef7cdecf0f7cc444b0842b8edf655aa06445fa"
+      },
+      {
+        "path": "backend/scripts/lib/sprint6-db-fixture.js",
+        "sha256": "4584868fd55437f3837bfeb17e8dd82d3a61cea758d3e59690a91c863ac5c26a"
+      },
+      {
+        "path": "backend/scripts/preflight-analytics-db.js",
+        "sha256": "969a325d28011f7829c8d7ea825ad848986aee795cab83b08de3b9b21ead44b5"
+      },
+      {
+        "path": "backend/scripts/review-video-asset.js",
+        "sha256": "7f98c18e9f06a27836b5681f16ab8f0f3e8866e24afa35b092e5e0e79622a568"
+      },
+      {
+        "path": "backend/services/advanced-analytics.service.js",
+        "sha256": "9545669acdf91adc187e4e16ac8ff4e57c9e43cdbb9990ae06a8fc3b459de436"
+      },
+      {
+        "path": "backend/services/analytics-read.service.js",
+        "sha256": "7c2c63c38b83c9cd0a1c24947f5e00a3d24db26844916cff4c1af1d3209af482"
+      },
+      {
+        "path": "backend/services/analytics-snapshot.service.js",
+        "sha256": "71a301cda9d2c886359cfebc220ace9fbff8873174cbec9245932873405ea16b"
+      },
+      {
+        "path": "backend/services/analytics-source.service.js",
+        "sha256": "7cc3b011d5c0e9a070369b090297ef1263b14f6a6724975fb966f406c32f5df9"
+      },
+      {
+        "path": "backend/services/audit.service.js",
+        "sha256": "64f68dd759ccdf9b35f46c6c8cb7ee86e00aaec943dfcc1b700b7ded700be866"
+      },
+      {
+        "path": "backend/services/content-history.service.js",
+        "sha256": "d1f6244a525535729129afa9c52dabe1905fae9be9892a93dad8df9a2ab32f4b"
+      },
+      {
+        "path": "backend/services/course-mutation.service.js",
+        "sha256": "988a636408fce33474d4334acac0b8e2fa13ffa584fd1ea3bca2464392113253"
+      },
+      {
+        "path": "backend/services/course-summary.service.js",
+        "sha256": "a5e4d248742ca2c38440f0146ffd308cd13bf340acb316fd2bca1d3d8fe7a9c5"
+      },
+      {
+        "path": "backend/services/course.service.js",
+        "sha256": "461321b1d0505fe5f487539f05bb7772f717374a6407841fc11ff406f99e7387"
+      },
+      {
+        "path": "backend/services/lesson.service.js",
+        "sha256": "e7d0cf0eaf457640caa24889fafee32888d55d1b12abace5ba88ef6465840382"
+      },
+      {
+        "path": "backend/services/password.service.js",
+        "sha256": "04ed94befcab91226a6f596db99620e4f968b9e3b9fa3b4fd2e5f57ab81980ff"
+      },
+      {
+        "path": "backend/services/progress.service.js",
+        "sha256": "3a8d0af11b5481ca73f3786ef056792d4880820a3b003274ba073652f78e6184"
+      },
+      {
+        "path": "backend/services/quiz-grading.service.js",
+        "sha256": "71cc44931f30bbd1de2cedfbb1fba7afee578e3cfbb30741c2813bcf5c604a4a"
+      },
+      {
+        "path": "backend/services/quiz.service.js",
+        "sha256": "63fd8b5fa22d1ed662ce2e069b3f79b4effcb5712f46f483bdd8b1b192c0dca0"
+      },
+      {
+        "path": "backend/services/risk-students.service.js",
+        "sha256": "df43ab27f2a47157695abeeeb282db29a1ac49287b01cd9a5e57903a0887fa89"
+      },
+      {
+        "path": "backend/services/token.service.js",
+        "sha256": "88ee5e63b62d8b0db8af5d794d4b40b7bcb1367af2501efc6f2e38d1a2c85371"
+      },
+      {
+        "path": "backend/services/transaction.js",
+        "sha256": "5af1bf8a6d2663eace42ab2ff5a608dfbe248f098f15c716c6e11ee8cfb7e436"
+      },
+      {
+        "path": "backend/services/user.service.js",
+        "sha256": "f6972d0baefec50d39aa03f205b8b877815e6acdd708841450070fa708979bbd"
+      },
+      {
+        "path": "backend/services/video-asset.service.js",
+        "sha256": "cb6499f386d19fb437ff7e5b1a658d26572962ad81801b790ffb5dc37a05b544"
+      },
+      {
+        "path": "backend/services/watch-session.service.js",
+        "sha256": "df5fec367758504b10211887beb9341c6c6b775308710d88b65cb0249deda4d7"
+      },
+      {
+        "path": "migrations/001_init_schema.sql",
+        "sha256": "e2653eb99f18d0f23ad8c70d07bce7b681ed9476dc138d8ec36093f2515cc32d"
+      },
+      {
+        "path": "migrations/002_auth_hardening.sql",
+        "sha256": "eec65c98db3ba98d718bf2d8c9e94cb1d8a04b425e97b5b312c8f8b583fc4943"
+      },
+      {
+        "path": "migrations/003_course_content_fields.sql",
+        "sha256": "e3a00c70dc38911d3adb7e6b3a82b285391bcb2fd62b4ec11350b4b653af7f54"
+      },
+      {
+        "path": "migrations/004_video_progress_constraints.sql",
+        "sha256": "556f04586d265b43d43efff92f1cbe10098314a2603127d95a31906e46394ae5"
+      },
+      {
+        "path": "migrations/005_quiz_engine.sql",
+        "sha256": "b406a97eb9e37fe3d4b8ee5a9f1e434b9f3e1ce1a6c6c37fd9d48d19889abc72"
+      },
+      {
+        "path": "migrations/006_analytics_foundation.sql",
+        "sha256": "9028e7d13692c3dff1cf7f5b21e2f85169fbb8d3855254a7e566ba69f1cf1bf4"
+      }
+    ],
+    "sha256": "f9db96e3eb64b625b72262ab2351ff058fdff88e4f1c65224c43f4ff55af4340",
+    "dirty": false
+  },
+  "toolingSources": [
+    {
+      "path": "scripts/lib/sprint7-official-input.cjs",
+      "sha256": "53d5d20f6c64ee45a43d4f8ea2f1e76e60709ad1b5339e871fbba65a2f396f88"
+    },
+    {
+      "path": "scripts/sprint7-official-qa.cjs",
+      "sha256": "32568cd3f14c0222cc8ba86c25e8677b41f0fad3ed1f95d0af0fb49c522309ef"
+    },
+    {
+      "path": "scripts/sprint7-official-serve.cjs",
+      "sha256": "a2d11544a7d1362cbab488a9badb3bff25504f41260cd686e9b52c340e9707a1"
+    },
+    {
+      "path": "scripts/local/check-course-audit.cjs",
+      "sha256": "6b3628e7aa47a5dcde77a812829a0c4df74d4c2f9028dc9770333fb1e8d64cb7"
+    },
+    {
+      "path": "scripts/sprint7-release-check.cjs",
+      "sha256": "757a5f47030f2f452fc856ff71a850da91d80c1bc7b050a43cdee11518b0b965"
+    },
+    {
+      "path": "tests/sprint7/official/runner.integration.cjs",
+      "sha256": "0ac84a4e3807ad7efd62170c08dd667a98212152669c24d0fff2511006bd8ba4"
+    },
+    {
+      "path": "backend/tests/sprint7-official-input.test.js",
+      "sha256": "a4817efff69eac83116786babf2036ed503dc3ac59c527fb11ebd9b20ac5aa52"
+    },
+    {
+      "path": ".github/workflows/sprint7-local.yml",
+      "sha256": "52b49bd78036d095924ac03e75349a31feb4fb7d9b793b2f8d7a383e8e3cea10"
+    },
+    {
+      "path": "scripts/sprint7-local.cjs",
+      "sha256": "44d170e75cdced13251d2b894605c9f5752758da32c7e46c3c59e19e10316c37"
+    },
+    {
+      "path": "scripts/sprint7-local-smoke.cjs",
+      "sha256": "0ae2484453dcb300f4598b6bab711bf6a2dbcaf20a6ab0fa67be923c16431449"
+    },
+    {
+      "path": "scripts/sprint7-local-db-check.cjs",
+      "sha256": "3bafd25d58f5b84ebdc07fb6e0c9f010011be5cebea86c8a29e2f5a710277bad"
+    },
+    {
+      "path": "scripts/sprint7-backend-check.cjs",
+      "sha256": "79e5840f678c98a1544482892266aa11950fd281f93d1b4865f53022de2793f2"
+    }
+  ],
+  "artifactHashes": [
+    {
+      "file": "README.md",
+      "sha256": "dd4a5f6e4144f236257a4eac26362093270bc4a7bb10a18351926498980cbd81"
+    },
+    {
+      "file": "after.json",
+      "sha256": "2791a8ff6adab5c3e0f58c7d80fed4d791d1c0167900a5d3898c453456f4a936"
+    },
+    {
+      "file": "backend-regression.json",
+      "sha256": "d060cdf1ad9b7267dc761146a5153f928fb940c33c8506c293876113820d3c4f"
+    },
+    {
+      "file": "before.json",
+      "sha256": "2791a8ff6adab5c3e0f58c7d80fed4d791d1c0167900a5d3898c453456f4a936"
+    },
+    {
+      "file": "campaign-inputs.json",
+      "sha256": "b64e645fc2c1207c631a805f80bf1aacc23f37bcf67a515c74d81c2b7d417f7b"
+    },
+    {
+      "file": "disabled.json",
+      "sha256": "b650dc462cd5c4459119ff71475e4ac568832f39bce393628e72c1e5fee9cc9a"
+    },
+    {
+      "file": "enabled.json",
+      "sha256": "d0934e9f66fd42d033bb1ae317deda65cdb4a563f3823a55b890182bd5594dac"
+    },
+    {
+      "file": "persistence.json",
+      "sha256": "8e491841b2ecf3a851b15db89ce32ebfcac84b8ea21c95e0dfd206d7f33df87f"
+    },
+    {
+      "file": "release.json",
+      "sha256": "dc2d78cc5482c1668412762f99ea571203da4b146e5ab1661d68f6019fa4f424"
+    },
+    {
+      "file": "runner-infrastructure.json",
+      "sha256": "56620a661e8e9154686d3f339f5898832ce8a8458fa13b5c03700614a86f7ece"
+    },
+    {
+      "file": "unit-guards.json",
+      "sha256": "de331f83748371198c59a3f02a64a153d9f54c476a6a93377e1227ea788c792a"
+    }
+  ],
+  "equivalence": {
+    "anComposeSource": "9181cff0ed278e1cdac7ad3af04d7c08e2997d09",
+    "frontendBackendMigrationsMatch": true,
+    "tuProductSource": "0304f480429265034afaf2c07895f4eab33717dd",
+    "backendMigrationsMatch": true,
+    "backendTestsExcludedFromRuntimeComparison": true
+  },
+  "environment": {
+    "hostNode": "v24.19.0",
+    "postgres": "14.24",
+    "dockerComposeNodeImage": "22",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "preservation": {
+    "preexistingUntrackedFiles": 179,
+    "allByteIdentical": true,
+    "coverageReportsWrittenOutsideRepository": true,
+    "oldBranchesPreserved": true,
+    "onlyNewTestContainersStopped": true,
+    "volumesPreserved": true,
+    "sharedNeonTouched": false
+  },
+  "officialSprint7CasesPassed": 0,
+  "sprint7Acceptance": "PENDING",
+  "pending": [
+    "independent S7-A/B/C/D and UI numeric checks",
+    "peer QA/SEC acceptance",
+    "NFR05 qualification and six valid full runs",
+    "new PR CI and formal peer approval"
+  ],
+  "privateHarnessHashes": [
+    {
+      "name": "regression-final.cjs",
+      "sha256": "72509168fc4a7377409f7a04bcaa2314757a44f04eaad65203043686e29921ef"
+    },
+    {
+      "name": "compose-final.cjs",
+      "sha256": "16c9e853ba56a2ee8515f3b408a5ea13edc9ab39522232ee3823b931245a80c6"
+    }
+  ],
+  "deliveryChecks": {
+    "deliveryFiles": 29,
+    "preexistingUntrackedByteIdentical": 179,
+    "sourceAndArtifactHashesVerified": true,
+    "actualPrivateCredentialsAndJwtScan": "PASS",
+    "publicReportConnectionUriScan": "PASS",
+    "syntheticUriLiteralsInGuardTestsOnly": true
+  }
+}
