@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "capturedAt": "2026-11-17T16:12:35.068Z",
+  "workloadSha256": "8be9f1ab6535ad9ca05ef2eb7bd394b21febcdf38a646a056448daa1499ac53a",
+  "fullLoadExecuted": false,
+  "inspections": [
+    {
+      "vus": 100,
+      "exitCode": 0,
+      "scenarios": {
+        "users": {
+          "executor": "constant-vus",
+          "startTime": null,
+          "gracefulStop": "30s",
+          "env": null,
+          "exec": null,
+          "tags": null,
+          "vus": 100,
+          "duration": "6m30s"
+        }
+      },
+      "maxVUs": 100,
+      "totalDuration": "7m0s",
+      "insecureSkipTLSVerify": null,
+      "scope": "Init/options inspection only; setup/default functions not executed, no API workload or full run"
+    },
+    {
+      "vus": 1000,
+      "exitCode": 0,
+      "scenarios": {
+        "users": {
+          "executor": "constant-vus",
+          "startTime": null,
+          "gracefulStop": "30s",
+          "env": null,
+          "exec": null,
+          "tags": null,
+          "vus": 1000,
+          "duration": "6m30s"
+        }
+      },
+      "maxVUs": 1000,
+      "totalDuration": "7m0s",
+      "insecureSkipTLSVerify": null,
+      "scope": "Init/options inspection only; setup/default functions not executed, no API workload or full run"
+    }
+  ]
+}

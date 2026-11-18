@@ -1,0 +1,14 @@
+1..253
+# tests 368
+# suites 0
+# pass 368
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44949.32952
+
+Line coverage: 94.53%
+Branch coverage: 91.63%
+Functions: 97.5%
+Test concurrency: 1; new isolated local test database; full raw log kept private.
