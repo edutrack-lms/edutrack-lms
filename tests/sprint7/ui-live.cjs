@@ -54,8 +54,10 @@ async function seed(env) {
 }
 
 async function main() {
-  const [handoffArg, outputArg] = process.argv.slice(2)
-  assert.ok(handoffArg && outputArg, 'Usage: node tests/sprint7/ui-live.cjs <handoff export> <evidence output>')
+  const [handoffArg, outputArg, mode] = process.argv.slice(2)
+  const supplemental = mode === '--supplemental'
+  assert.ok(handoffArg && outputArg && (!mode || supplemental),
+    'Usage: node tests/sprint7/ui-live.cjs <handoff export> <evidence output> [--supplemental]')
   const handoff = path.resolve(handoffArg), output = path.resolve(outputArg)
   const url = new URL(process.env.S7_TEST_DATABASE_URL)
   assert.ok(['postgres:', 'postgresql:'].includes(url.protocol) && url.hostname === '127.0.0.1' &&
@@ -79,8 +81,17 @@ async function main() {
   const { openEnvironment } = requireHandoff('./backend/tests/helpers/sprint7-environment.js')
   const { createApp, pool } = requireHandoff('./backend/index.js')
   process.chdir(frontend) // Tailwind resolves its configuration from the process working directory.
-  const { createServer } = await import(pathToFileURL(require.resolve('vite', { paths: [frontend] })).href)
+  const { createServer, preview } = await import(pathToFileURL(require.resolve('vite', { paths: [frontend] })).href)
   const report = { uiSha: git('rev-parse', 'HEAD'), backendSha, handoffSha, migrations: '001–006', fixture: 'AN technical UI fixture', checks: [] }
+  if (supplemental) {
+    const integrationSha = '59a203cc1a3a6df8747b2493b6a577bf0540bd15'
+    assert.equal(git('diff', integrationSha, 'HEAD', '--', 'frontend'), '', 'Checkout frontend differs from main under review')
+    assert.equal(git('diff', backendSha, integrationSha, '--', 'backend', 'migrations', ':(exclude)backend/tests'), '')
+    report.integrationSha = integrationSha
+    report.frontendMode = 'production build, preview with same-origin API'
+    report.runnerSha256 = Object.fromEntries(['ui-live.cjs', 'ui-supplemental.cjs'].map(file =>
+      [file, createHash('sha256').update(readFileSync(path.join(__dirname, file))).digest('hex')]))
+  }
   const record = (id, input, expected, actual) => {
     report.checks.push({ id, input, expected, actual, result: 'PASS' })
     console.log('PASS', id)
@@ -102,13 +113,24 @@ async function main() {
     assert.match(report.postgresql, /^14\./)
     report.clock = env.clock().toISOString()
     const f = await seed(env)
-    const makeApp = enabled => createApp({ db: env.reader, tokenService: env.tokenService, advancedAnalytics: { enabled, clock: env.clock } })
+    const makeApp = (enabled, db = env.reader) => createApp({ db, tokenService: env.tokenService, advancedAnalytics: { enabled, clock: env.clock } })
     let app = makeApp(true)
-    api = http.createServer((req, res) => app(req, res))
+    if (supplemental) {
+      const backendRequire = createRequire(path.join(handoff, 'backend/index.js'))
+      const transport = backendRequire('express')()
+      transport.get('/__s7_test_media.mp4', (req, res) => res.sendFile(path.join(root, 'tests/fixtures/lesson-120s.mp4')))
+      transport.use((req, res) => app(req, res))
+      api = http.createServer(transport)
+    } else api = http.createServer((req, res) => app(req, res))
     await new Promise((resolve, reject) => { api.once('error', reject); api.listen(0, '127.0.0.1', resolve) })
     const target = `http://127.0.0.1:${api.address().port}`
-    vite = await createServer({ root: frontend, server: { host: '127.0.0.1', port: 0, proxy: { '/api/v1': { target } } } })
-    await vite.listen()
+    if (supplemental) {
+      vite = await preview({ root: frontend, preview: { host: '127.0.0.1', port: 0, strictPort: true,
+        proxy: { '/api/v1': { target }, '/__s7_test_media.mp4': { target } } } })
+    } else {
+      vite = await createServer({ root: frontend, server: { host: '127.0.0.1', port: 0, proxy: { '/api/v1': { target } } } })
+      await vite.listen()
+    }
     const baseURL = `http://127.0.0.1:${vite.httpServer.address().port}`
     browser = await chromium.launch({ executablePath: process.env.S7_CHROMIUM_PATH || undefined })
     report.chromium = browser.version()
@@ -123,10 +145,19 @@ async function main() {
     }))
     const contextFor = async actor => {
       const ctx = await browser.newContext({ baseURL, viewport: { width: 1440, height: 920 } })
+      if (supplemental) await ctx.route(url => url.origin !== baseURL, route => route.abort())
       await ctx.addInitScript(token => localStorage.setItem('auth-storage', JSON.stringify({
         state: { token, refreshToken: null }, version: 0
       })), tokenFor(actor))
       return ctx
+    }
+    if (supplemental) {
+      const { reviewVideoAsset } = requireHandoff('./backend/services/video-asset.service.js')
+      await require('./ui-supplemental.cjs')({
+        env, f, contextFor, makeApp, setApp: next => { app = next },
+        baseURL, tokenFor, routes, output, verify, reviewVideoAsset,
+      })
+      return
     }
     const context = await contextFor(env.instructor)
     const page = await context.newPage()

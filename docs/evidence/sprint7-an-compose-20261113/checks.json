@@ -1,0 +1,135 @@
+{
+  "environment": "Docker Compose on WSL 2, isolated PostgreSQL volume and same-origin Nginx",
+  "uiSha": "9181cff0ed278e1cdac7ad3af04d7c08e2997d09",
+  "backendCheckoutSha": "9181cff0ed278e1cdac7ad3af04d7c08e2997d09",
+  "backendProductSha": "0304f480429265034afaf2c07895f4eab33717dd",
+  "runnerBaseSha": "e12e695762336b344ebdff63d664a011220587e0",
+  "runnerSha256": {
+    "ui-compose.cjs": "fd1793a253bf1a2a98947dc835102ee3a01d6a17ceafafbbaea957ef623468b5",
+    "ui-supplemental.cjs": "70753cc1e080b69ec709316bdb169f432fdb54c690be26017da6777ef1e025e1"
+  },
+  "fixture": "S5 technical accounts with newly created course, MP4 and quiz. Official S7 expected pending.",
+  "checks": [
+    {
+      "id": "E2E-01",
+      "input": "Tạo/publish bằng API; học viên enroll, phát, pause và mở lại qua UI",
+      "expected": {
+        "draft": "draft",
+        "unpublishedStatus": 404,
+        "published": "published",
+        "asset": "ready",
+        "enroll": 201,
+        "save": 200,
+        "resumed": true
+      },
+      "actual": {
+        "draft": "draft",
+        "unpublishedStatus": 404,
+        "published": "published",
+        "asset": "ready",
+        "enroll": 201,
+        "save": 200,
+        "resumed": true
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "E2E-02",
+      "input": "Học viên chọn đúng câu 3 điểm, sai câu 2 điểm. Quiz bắt buộc, video chưa hoàn thành.",
+      "expected": {
+        "result": "60",
+        "passed": "ĐẠT (PASSED)",
+        "quizProgress": 100,
+        "courseProgress": 50,
+        "histogram": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "dashboardScore": "60 / 100",
+        "dashboardPass": "100%"
+      },
+      "actual": {
+        "result": "60",
+        "passed": "ĐẠT (PASSED)",
+        "quizProgress": 100,
+        "courseProgress": 50,
+        "histogram": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "dashboardScore": "60 / 100",
+        "dashboardPass": "100%"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "E2E-03",
+      "input": "Hai instructor, admin và học viên trước/sau ADVANCED_ANALYTICS_ENABLED=false",
+      "expected": {
+        "ownership": true,
+        "adminBoth": true,
+        "on": [
+          403,
+          403,
+          403,
+          403,
+          200,
+          200
+        ],
+        "off": [
+          403,
+          503,
+          503,
+          200,
+          200
+        ],
+        "errors": 4,
+        "kpis": 6,
+        "enrolled": true
+      },
+      "actual": {
+        "ownership": true,
+        "adminBoth": true,
+        "on": [
+          403,
+          403,
+          403,
+          403,
+          200,
+          200
+        ],
+        "off": [
+          403,
+          503,
+          503,
+          200,
+          200
+        ],
+        "errors": 4,
+        "kpis": 6,
+        "enrolled": true
+      },
+      "result": "PASS"
+    }
+  ],
+  "node": "v24.20.0",
+  "wslKernel": "6.18.58.1-microsoft-standard-WSL2",
+  "docker": "29.9.3",
+  "compose": "5.6.1",
+  "postgresql": "postgres (PostgreSQL) 14.25",
+  "origin": "http://127.0.0.1:5173",
+  "mediaSha256": "a51b47f05497500a4511db05f9d8b9b5986f41ecc2a9d821dcea66445a8f2ab6",
+  "chromium": "157.0.8103.51",
+  "counts": {
+    "pass": 3,
+    "fail": 0,
+    "skip": 0
+  },
+  "notCompleted": []
+}
