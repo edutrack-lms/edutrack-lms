@@ -1,0 +1,17 @@
+{
+  "status": "SOURCE_BINDING_MISMATCH_REPRODUCED",
+  "reviewedHead": "d2f6c07044a028cfc45de6f34e372770212aed85",
+  "runnerExitCode": 0,
+  "reportedStatus": "COMPARISON_PASS",
+  "counts": {
+    "pass": 8,
+    "fail": 0
+  },
+  "hashClaimsSourceB": true,
+  "databaseLoadedSourceA": true,
+  "sourceATitle": "Synthetic empty class",
+  "sourceBTitle": "Different source B course title",
+  "rawAHash": "2e7d8cd994de7d8efbaa6d483c27a7fb7660c2474ee08750fc52ec365c9fc298",
+  "rawBHash": "cf2a1b3c8e5e47f2f91b4d5d4f39207910bb206874365c53f523cc29e1ed7477",
+  "scope": "Controlled raw-file replacement between two reads in a new private fixture; no Backend source edits or shared data writes; not official expected acceptance"
+}

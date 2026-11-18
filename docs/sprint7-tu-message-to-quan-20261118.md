@@ -1,0 +1,9 @@
+Quân ơi, mình đã review #162 tại `d2f6c07`: 77 source/artifact hashes khớp, chạy lại 21/21 guard tests và 10 kiểm soát runner integration đạt. CI 4/4 xanh. Mapping SEC-01–08 có thể chốt theo Compose local riêng, tái sử dụng đúng nguồn evidence đã có; rollout #50/#51 vẫn tách riêng.
+
+Mình còn một finding P2 của runner cần bạn sửa trước Approve: raw đang được parse và hash qua hai lần đọc. Negative control đổi file giữa hai lần đọc cho thấy DB nạp A nhưng report ghi hash B, vẫn COMPARISON_PASS 8/8 synthetic. Nhờ đọc raw/expected một lần qua private guard, parse và hash cùng bytes, thêm regression cho file thay đổi. Đây là lỗi provenance công cụ QA, chưa phải lỗi Backend.
+
+Mình đã chạy qualification trên release `530ae6e`, đúng seed/asOf/fingerprint bạn chọn: 10 VU/30s, 138 requests, 118 checks, 0 lỗi HTTP; 8 mẫu monitor đều quan sát10VU. Tuy nhiên Docker hiện `CgroupDriver=none` và báo rootless không cgroups: DB khai báo2GiB nhưng stats báo8GiB của host. Vì vậy HTTP đạt nhưng resource envelope chưa qualified; mình chưa chạy sáu full runs hoặc tự ghi monitoringValid=true. Nhờ cùng chốt máy có limits hiệu lực, hoặc envelope/topology và cách đo thực tế rồi qualification lại. Chưa tăng pool, thêm007 hoặc cấu hình lại daemon chung.
+
+#163 đã nhận đủ bốn phần tính tay và5JSON payload. Nhờ bạn/Linh chốt raw adapter, mapping row/UUID/timestamp còn thiếu, vị trí/required của Quiz3 S7-B và binding clock14:00Z cho A/B/C so với12:00Z của D; giữ nguyên expected độc lập. Mình chưa nhận tài liệu thành actual API/DB/UI PASS.
+
+Bản chi tiết/evidence: `docs/sprint7-tu-peer-qualification-20261118.md`. Mình đã gửi Request changes chính thức tại head `d2f6c07` bằng tài khoản cá nhân: https://github.com/edutrack-lms/edutrack-lms/pull/162#pullrequestreview-5960443229 . Gói evidence mới đang local, chưa commit/push; mình sẽ bổ sung head/link sau các bước duyệt riêng.

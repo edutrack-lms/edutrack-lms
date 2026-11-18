@@ -1,0 +1,75 @@
+{
+  "status": "DOCUMENT_RECEIVED_ADAPTER_INPUT_PENDING",
+  "sourcePr": 163,
+  "sourceSha": "7ff15d18e57330a5bd243fad537845dd5027a583",
+  "sourceFileSha256": "f8744b21ce52dc64f9186c7c56209f81f949c455c984efb6a7b2cf6180654e51",
+  "expectedJsonBlocks": 5,
+  "allJsonBlocksParse": true,
+  "documentedDatasets": [
+    "S7-A",
+    "S7-B",
+    "S7-C",
+    "S7-D"
+  ],
+  "aliasMappingRows": 23,
+  "jsonReferencedIdsMissingFromAliasTable": [
+    {
+      "pointer": "0/modules/0/moduleId",
+      "id": "a1000000-0000-4000-8000-000000000001"
+    },
+    {
+      "pointer": "0/modules/1/moduleId",
+      "id": "a2000000-0000-4000-8000-000000000002"
+    },
+    {
+      "pointer": "1/modules/0/moduleId",
+      "id": "b1000000-0000-4000-8000-000000000001"
+    },
+    {
+      "pointer": "1/modules/1/moduleId",
+      "id": "b2000000-0000-4000-8000-000000000002"
+    },
+    {
+      "pointer": "1/modules/2/moduleId",
+      "id": "b3000000-0000-4000-8000-000000000003"
+    },
+    {
+      "pointer": "2/items/0/lessonId",
+      "id": "c1000000-0000-4000-8000-000000000001"
+    },
+    {
+      "pointer": "3/items/0/lessonId",
+      "id": "c1000000-0000-4000-8000-000000000002"
+    },
+    {
+      "pointer": "3/items/0/hardestQuestion/questionId",
+      "id": "c2000000-0000-4000-8000-000000000002"
+    }
+  ],
+  "fixedClocks": [
+    "2026-11-18T12:00:00.000Z",
+    "2026-11-18T14:00:00.000Z"
+  ],
+  "requiresSeparateClockPackages": true,
+  "arithmeticReview": {
+    "B_histogramSampleCount": 10,
+    "C_totalWatchSeconds": 940,
+    "C_positionSampleSessions": 5,
+    "C_videoCompletionPercent": 20,
+    "C_dropOffSharePercent": 40,
+    "C_quizAverageScore": 50,
+    "C_quizPassRateRounded": "33.33",
+    "C_hardestQuestionPercent": 25,
+    "D_rawAverage": "49.995",
+    "D_rawAverageBelow50": true,
+    "D_summaryCount": 5
+  },
+  "intakeGaps": [
+    "No machine-readable SPRINT7_RAW_ROWS tables/requests plus rawInputSha256-bound comparator assertions supplied in this markdown-only PR.",
+    "Module/lesson/quiz/question/option and per-row IDs/timestamps need a complete alias mapping and peer-confirmed raw rows; do not guess them from expected values.",
+    "S7-B mentions Quiz3 but content structure lists only Quiz1/Quiz2; placement and required flag must be confirmed without changing module denominators.",
+    "Watch tracking_started_at and complete progress/submission/answer raw rows need explicit mapping before collection; no default NOW as an assumed oracle input.",
+    "A/B/C expected generatedAt14:00Z versus D12:00Z require separate raw/expected clock bindings or an author-approved common clock."
+  ],
+  "scope": "Independent document arithmetic/intake review only, not a Backend/API/DB/UI comparison or official S7 acceptance. Quan owns adapter; Linh must confirm rows/mapping before treating converted input as independent."
+}
