@@ -50,6 +50,7 @@ Thư mục chứa report phải tồn tại; mỗi lần dùng tên file output 
 
 ```sh
 node scripts/sprint7-local-smoke.cjs /absolute/path/edutrack-s7-private /absolute/path/reports/enabled.json
+node scripts/sprint7-release-check.cjs /absolute/path/edutrack-s7-private /absolute/path/reports/security-audit.json
 node scripts/sprint7-local-db-check.cjs /absolute/path/edutrack-s7-private /absolute/path/reports/db.json
 node scripts/sprint7-local.cjs up /absolute/path/edutrack-s7-private --advanced=false
 node scripts/sprint7-local-smoke.cjs /absolute/path/edutrack-s7-private /absolute/path/reports/disabled.json --disabled
@@ -61,6 +62,8 @@ node scripts/sprint7-local.cjs down /absolute/path/edutrack-s7-private
 `down` chỉ dừng/xóa container và network của project này; **giữ volume**. Launcher không có lệnh reset hoặc xóa volume. Giữ thư mục private đi cùng volume; không tự sửa credential files. Launcher từ chối repo path, private file symlink/quyền rộng, project sai namespace, checkout khác và Docker daemon remote. Chỉ dùng daemon local qua Unix socket/named pipe.
 
 `local-smoke` tạo tài nguyên mới trong DB này qua API: register, create/publish, enroll, video review/progress/resume, quiz, overview và ownership; không xóa dữ liệu cũ. `local-db-check` đọc trong transaction READ ONLY REPEATABLE READ, ghi count/hash 16 bảng và kiểm quyền hiệu dụng; không xuất raw rows/password hash.
+
+`release-check` dùng đúng project test này để tạo một course synthetic mới, kiểm JWT/ownership của bốn GET, so inventory qua GET, rồi publish/unpublish/delete course vừa tạo và kiểm đúng ba audit event theo actor JWT. Denied/no-op không được thêm event. Inspector audit chỉ đọc bằng owner trong service initialize; không cấp SELECT audit cho Backend runtime. Cần flag bật. Report là smoke kỹ thuật nhỏ, không thay browser CORS/forced rollback/official expected hoặc phép đo tải.
 
 Runtime dùng role không sở hữu schema và chỉ INSERT audit, không UPDATE/DELETE audit hoặc ghi snapshot. Snapshot operator tách riêng, INSERT snapshot và `UPDATE(id)` course theo policy đã chốt; **UPDATE(id) là quyền sửa ID thực**. Backend không được mount credential operator/owner. Đây là grants cho DB local mới, không phải lệnh cấp quyền môi trường chung.
 

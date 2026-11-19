@@ -1,0 +1,75 @@
+{
+  "status": "INPUTS_DECIDED_QUALIFICATION_PENDING",
+  "productSha": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+  "seed": "s7-final-20261118",
+  "asOf": "2026-11-18T00:00:00.000Z",
+  "datasetFingerprint": "eb0ca86f2df9522b70384810150012db6df8bd234c46b391a78c2b7dec214834",
+  "counts": {
+    "users": 1000,
+    "courses": 100,
+    "modules": 100,
+    "lessons": 600,
+    "video_assets": 400,
+    "quizzes": 200,
+    "questions": 800,
+    "options": 1600,
+    "enrollments": 4500,
+    "submissions": 9000,
+    "answers": 36000,
+    "answer_options": 36000,
+    "lesson_progress": 24750,
+    "watch_sessions": 18000
+  },
+  "kind": "synthetic_load_inputs_not_official_expected_or_playback",
+  "datasetBuiltOfflineOnly": true,
+  "application": {
+    "launcher": "tests/sprint7/load/start-local.cjs",
+    "poolMax": 5,
+    "connectionTimeoutMillis": 5000,
+    "statementTimeoutMillis": 30000,
+    "databaseTransport": "tcp",
+    "advancedAnalyticsEnabled": true
+  },
+  "defaultApplicationDifference": "backend/config/create-pool.js has connectionTimeoutMillis=20000; campaign uses the explicitly declared existing synthetic SUT launcher configuration",
+  "candidate": {
+    "qualificationOnly": true,
+    "topology": "generator/SUT/DB same host; confirm actual limits before campaign",
+    "hostCpu": 2,
+    "hostMemoryGiB": 8,
+    "dbCpu": 1,
+    "dbMemoryGiB": 2,
+    "source": "Tu snapshot 2026-11-17; not current capacity proof"
+  },
+  "runsExecuted": 0,
+  "sprint7Acceptance": "PENDING",
+  "sources": [
+    {
+      "path": "tests/sprint7/load/dataset.cjs",
+      "sha256": "eb03a5775138152088cfba347c738427877f12326c6c1852d9610f1064c2cc7b"
+    },
+    {
+      "path": "tests/sprint7/load/seed-local.cjs",
+      "sha256": "d2fd4da959512f86fd739549f1e28f724459a8e909771b6b2e64fc5de6daa4dc"
+    },
+    {
+      "path": "tests/sprint7/load/start-local.cjs",
+      "sha256": "d4fe7dc957ebf95bdf243c2c2ca14a3b4ab7d5d89836a8fd85cddfdaa869e1b6"
+    },
+    {
+      "path": "tests/sprint7/load/workload.js",
+      "sha256": "8be9f1ab6535ad9ca05ef2eb7bd394b21febcdf38a646a056448daa1499ac53a"
+    },
+    {
+      "path": "tests/sprint7/load/compare.cjs",
+      "sha256": "deaed900a4f4499a26d96febbd5453404f0c9e42a7af13df7aab688a99fb9f4f"
+    },
+    {
+      "path": "scripts/sprint7-load-evidence.cjs",
+      "sha256": "48d0602d306424b0a21996dd4e7f2876e02b673e7a43cb0c1d96421c819db3b2"
+    },
+    {
+      "path": "scripts/lib/sprint7-load-evidence.cjs",
+      "sha256": "40baeab31c14ffbf753c33b641d86c68db7e1a3cacf59a399d879bb96c04c96f"
+    }
+  ]
+}

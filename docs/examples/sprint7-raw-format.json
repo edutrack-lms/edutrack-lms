@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "FORMAT_EXAMPLE_NOT_OFFICIAL",
+  "author": "FORMAT_ONLY",
+  "independentFromImplementation": false,
+  "asOf": "2026-11-18T00:00:00.000Z",
+  "datasets": ["S7-A"],
+  "tables": {},
+  "requests": [
+    {
+      "id": "S7-A-OVERVIEW",
+      "dataset": "S7-A",
+      "endpoint": "overview",
+      "courseId": "REPLACE_WITH_PEER_MAPPED_UUID",
+      "actorId": "REPLACE_WITH_ACTOR_UUID_FROM_USERS",
+      "query": []
+    }
+  ]
+}

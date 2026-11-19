@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "scope": "INTEGRATED_COMPOSE_SECURITY_SMOKE_NOT_OFFICIAL_EXPECTED",
+  "checkoutSha": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+  "trackedDirty": true,
+  "target": "Dedicated local Compose project",
+  "origin": "http://127.0.0.1:5173",
+  "checks": [
+    {
+      "id": "RELEASE-SEC-01",
+      "action": "24 gateway GETs enforce JWT, student/foreign ownership and owner/admin access",
+      "status": "PASS"
+    },
+    {
+      "id": "RELEASE-SEC-07",
+      "action": "Gateway preserves approved local CORS policy; header smoke complements Tu browser evidence",
+      "status": "PASS"
+    },
+    {
+      "id": "RELEASE-SEC-08",
+      "action": "Publish/unpublish/delete have exactly three JWT actor audit events; denied/noop add none",
+      "status": "PASS"
+    }
+  ],
+  "readOnlyInventory": {
+    "status": "PASS",
+    "before": [
+      {
+        "table": "analytics_snapshots",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "answer_options",
+        "count": 7,
+        "sha256": "dc7ae5653116555a83ae15e555d7973635ae4cafea2338931f00bd136d89a220"
+      },
+      {
+        "table": "answers",
+        "count": 8,
+        "sha256": "5cf0c2c4c7d0135a105e023bb065223ed5bc1b334ff89505e5a9a80e8bc89896"
+      },
+      {
+        "table": "audit_logs",
+        "count": 3,
+        "sha256": "823c7fbaea07c4d9636123ad526a8794362ec9a2e9aae24610d36d69955178fb"
+      },
+      {
+        "table": "courses",
+        "count": 3,
+        "sha256": "14c50f7af777f940f8d3a8daae0c34e244031bd5ab7458636c718a91b3aedfeb"
+      },
+      {
+        "table": "enrollments",
+        "count": 5,
+        "sha256": "d8a03e06020800766b61a856b9af42393b6527c86bf66bb52749be78a92b3998"
+      },
+      {
+        "table": "lesson_progress",
+        "count": 7,
+        "sha256": "e448c9e30904ea42cc59a10b4738a293d97660211307dd9ad3f5a030ca22c217"
+      },
+      {
+        "table": "lessons",
+        "count": 5,
+        "sha256": "68f36c0254fded011d699fefcdbb9f602ff2f3bf5878edad9fd7b50305b4d550"
+      },
+      {
+        "table": "modules",
+        "count": 2,
+        "sha256": "f819c2a10b64dbb7447d29c9556a736483f51be5593475fdbd63e2f08dac4075"
+      },
+      {
+        "table": "options",
+        "count": 5,
+        "sha256": "b437f0d5aba34bd72bd23bbfa8f0abd132e00ae71b60f9e944a1c608403ded44"
+      },
+      {
+        "table": "questions",
+        "count": 2,
+        "sha256": "3eff9e2475ae887cc59bc74ed484533555992604b7209fc88961288cd58d269a"
+      },
+      {
+        "table": "quizzes",
+        "count": 2,
+        "sha256": "4ba1173c6b1a07d9ea4cd08c2972c843e547f171724855ce8ce86f7f1478b67d"
+      },
+      {
+        "table": "submissions",
+        "count": 5,
+        "sha256": "aab7819e45219c4dcb052c74312d826f06821b5bd8e72edfec2c2b3fa9322f23"
+      },
+      {
+        "table": "users",
+        "count": 9,
+        "sha256": "961db65fd2067713721920b576c655e1e4ef94a7ac64b8c7c19c643991b196ac"
+      },
+      {
+        "table": "video_assets",
+        "count": 2,
+        "sha256": "b107a28a72ed6305f62ce21e0a42efa8c22c113869606e05868f35ac8e0cec2a"
+      },
+      {
+        "table": "watch_sessions",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "after": [
+      {
+        "table": "analytics_snapshots",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "answer_options",
+        "count": 7,
+        "sha256": "dc7ae5653116555a83ae15e555d7973635ae4cafea2338931f00bd136d89a220"
+      },
+      {
+        "table": "answers",
+        "count": 8,
+        "sha256": "5cf0c2c4c7d0135a105e023bb065223ed5bc1b334ff89505e5a9a80e8bc89896"
+      },
+      {
+        "table": "audit_logs",
+        "count": 3,
+        "sha256": "823c7fbaea07c4d9636123ad526a8794362ec9a2e9aae24610d36d69955178fb"
+      },
+      {
+        "table": "courses",
+        "count": 3,
+        "sha256": "14c50f7af777f940f8d3a8daae0c34e244031bd5ab7458636c718a91b3aedfeb"
+      },
+      {
+        "table": "enrollments",
+        "count": 5,
+        "sha256": "d8a03e06020800766b61a856b9af42393b6527c86bf66bb52749be78a92b3998"
+      },
+      {
+        "table": "lesson_progress",
+        "count": 7,
+        "sha256": "e448c9e30904ea42cc59a10b4738a293d97660211307dd9ad3f5a030ca22c217"
+      },
+      {
+        "table": "lessons",
+        "count": 5,
+        "sha256": "68f36c0254fded011d699fefcdbb9f602ff2f3bf5878edad9fd7b50305b4d550"
+      },
+      {
+        "table": "modules",
+        "count": 2,
+        "sha256": "f819c2a10b64dbb7447d29c9556a736483f51be5593475fdbd63e2f08dac4075"
+      },
+      {
+        "table": "options",
+        "count": 5,
+        "sha256": "b437f0d5aba34bd72bd23bbfa8f0abd132e00ae71b60f9e944a1c608403ded44"
+      },
+      {
+        "table": "questions",
+        "count": 2,
+        "sha256": "3eff9e2475ae887cc59bc74ed484533555992604b7209fc88961288cd58d269a"
+      },
+      {
+        "table": "quizzes",
+        "count": 2,
+        "sha256": "4ba1173c6b1a07d9ea4cd08c2972c843e547f171724855ce8ce86f7f1478b67d"
+      },
+      {
+        "table": "submissions",
+        "count": 5,
+        "sha256": "aab7819e45219c4dcb052c74312d826f06821b5bd8e72edfec2c2b3fa9322f23"
+      },
+      {
+        "table": "users",
+        "count": 9,
+        "sha256": "961db65fd2067713721920b576c655e1e4ef94a7ac64b8c7c19c643991b196ac"
+      },
+      {
+        "table": "video_assets",
+        "count": 2,
+        "sha256": "b107a28a72ed6305f62ce21e0a42efa8c22c113869606e05868f35ac8e0cec2a"
+      },
+      {
+        "table": "watch_sessions",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ]
+  },
+  "audit": {
+    "status": "PASS",
+    "events": 3,
+    "actorMatches": true,
+    "deniedAndNoopAddedNoEvent": true,
+    "deletedResourceAbsent": true,
+    "transaction": "READ ONLY"
+  },
+  "status": "PASS",
+  "counts": {
+    "pass": 3,
+    "fail": 0
+  },
+  "limitations": [
+    "Small technical smoke on an isolated Compose target, not NFR-05 or official S7-A/B/C/D.",
+    "Browser enforcement and forced audit rollback use separately identified regression evidence; this smoke does not rerun them."
+  ]
+}

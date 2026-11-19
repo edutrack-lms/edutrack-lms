@@ -4,12 +4,12 @@ Refs #47, #48, #43, #44. Comparator đã chuẩn bị; dữ liệu chính thức
 
 ## Adapter và dữ liệu vào
 
-Linh tiếp tục bàn giao raw JSON/CSV, alias mapping, phép tính tay và fixed `asOf` theo contract. Đây là định dạng **adapter cho bộ so sánh**, không thay định dạng nghiệp vụ của Linh hoặc DTO sản phẩm. Khi có raw chính thức, Quân viết/chốt adapter nạp fixture, thu actual API/DB và ánh xạ alias theo chính dữ liệu đó; phần loader còn chờ định dạng thực tế, không tự seed dữ liệu được gắn nhãn official.
+Linh tiếp tục bàn giao raw JSON/CSV, alias mapping, phép tính tay và fixed `asOf` theo contract. Đây là định dạng **adapter cho bộ so sánh**, không thay DTO sản phẩm. Từ 18/11 đã có [loader và hướng dẫn tiếp nhận](sprint7-official-intake.md): nạp các hàng đã bàn giao vào schema test mới, thu bốn GET bằng role chỉ đọc và clock cố định. Nếu nguồn là CSV/alias, Quân ánh xạ sang raw rows có peer đối chiếu; không suy ngược dữ liệu hay expected từ actual Backend. Dữ liệu chính thức vẫn PENDING.
 
 Expected JSON version 1 có:
 
 - `kind`: `INDEPENDENT_SPRINT7_EXPECTED`; `author`; `independentFromImplementation: true` sau khi peer xác nhận nguồn.
-- `rawInputSha256`: hash SHA256 bộ raw canonical đã thống nhất; `asOf`: UTC ISO-8601 hợp lệ, dùng cùng clock cho fixture/API test nội bộ.
+- `rawInputSha256`: SHA256 **đúng byte của file raw rows được nạp**, sau khi thống nhất ánh xạ; không tự format lại sau khi hash. Giữ thêm hash raw nguồn/CSV trong bàn giao nếu có chuyển đổi. `asOf`: UTC ISO-8601 hợp lệ, dùng cùng clock cho fixture/API test nội bộ.
 - `cases`: từng assertion có `id` duy nhất (`S7-...`), `dataset` S7-A/B/C/D, `channel` api/db/ui, `pointer` JSON Pointer vào `actual.data`, `expected` là giá trị JSON literal đã tính độc lập. Có thể thêm suffix vào case ID cho từng assertion/API/DB; giữ mapping về matrix gốc trong report nghiệm thu.
 
 Actual version 1 có `productSha` đủ 40 ký tự hex, cùng `rawInputSha256` và `asOf`, cùng object `data`. Chỉ điền `asOf` khi lượt API đã thật sự dùng clock injection nội bộ theo contract; không gắn timestamp kỳ vọng lên response lấy bằng đồng hồ hiện tại. Không thêm query clock vào API sản phẩm. Ghi provenance UI/fixture/runner và trạng thái dirty/source hashes trong report thu actual đi kèm.
@@ -30,6 +30,6 @@ Report chỉ lưu ID/pointer/status/reason và metadata, không chép expected/a
 
 ## Việc đã hoàn thành và việc chờ
 
-Đã có core comparator, CLI, negative tests và ca không có expected. Đã kiểm null/0/type, source/asOf mismatch, calendar invalid, thiếu pointer/oracle, ID trùng và chống ghi dữ liệu vào report.
+Đã có core comparator, CLI, negative tests, loader 001–006, thu API/DB và view UI chỉ đọc. [Lượt kiểm hạ tầng](evidence/sprint7-quan-final-20261118/runner-infrastructure.json) dùng fixture synthetic, không là expected của Linh. Đã kiểm null/0/type, source/asOf mismatch, calendar invalid, thiếu pointer/oracle, ID trùng, rollback fixture lỗi và chống ghi private input vào report.
 
-Chờ Linh: raw/alias/công thức/expected S7-A/B trước, sau C/D. Sau đó Quân hoàn tất adapter/loader và thu actual có provenance; An đối chiếu UI, Tú tiếp nhận phần DB/security. Kết quả kỹ thuật Compose không thay bộ dữ liệu độc lập này.
+Chờ Linh: raw/alias/công thức/expected S7-A/B trước, sau C/D. Sau đó Quân xác minh ánh xạ, chạy loader và thu actual có provenance; An đối chiếu UI, Tú peer kiểm phần DB/security. Kết quả kỹ thuật Compose không thay bộ dữ liệu độc lập này.

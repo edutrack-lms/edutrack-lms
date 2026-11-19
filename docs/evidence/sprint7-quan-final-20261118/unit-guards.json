@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "tests": 21,
+  "pass": 21,
+  "fail": 0,
+  "skipped": 0,
+  "command": "node --test backend/tests/sprint7-local-control.test.js backend/tests/sprint7-expected-comparison.test.js backend/tests/sprint7-official-input.test.js",
+  "relation": "Subset of Backend regression, not additional business acceptance cases"
+}
