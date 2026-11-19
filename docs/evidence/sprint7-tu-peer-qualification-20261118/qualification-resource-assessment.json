@@ -1,0 +1,58 @@
+{
+  "status": "BLOCKED_RESOURCE_ENVELOPE_MISMATCH",
+  "driver": "none",
+  "cgroupVersion": "2",
+  "warnings": [
+    "WARNING: Running in rootless-mode without cgroups. Systemd is required to enable cgroups in rootless-mode."
+  ],
+  "declaredDatabaseMemoryBytes": 2147483648,
+  "statsReportedDatabaseMemoryLimitBytes": [
+    8589934592,
+    8589934592,
+    8589934592,
+    8589934592,
+    8589934592,
+    8589934592,
+    8589934592,
+    8589934592
+  ],
+  "declaredGeneratorMemoryBytes": 536870912,
+  "sampledGeneratorCgroupMemoryMaxBytes": 8589934592,
+  "hostCpuMax": "200000 100000",
+  "hostMemoryMaxBytes": 8589934592,
+  "hostThrottleDelta": {
+    "nr_throttled": 8,
+    "throttled_usec": 377032
+  },
+  "transportMetrics": {
+    "requests": 138,
+    "checksPassed": 118,
+    "checksFailed": 0,
+    "httpFailureRate": 0,
+    "iterations": 20
+  },
+  "collectorOmissions": [],
+  "resourceIsolationVerified": false,
+  "fullCampaignAllowed": false,
+  "fullRunsExecuted": 0,
+  "interpretation": [
+    "HostConfig numbers are declarations; Docker explicitly reports rootless mode without cgroups.",
+    "Container stats do not substantiate the selected per-container1CPU/2GiB resource envelope; candidate qualification cannot be accepted as full-campaign readiness.",
+    "Empty omissions proves sample availability only; it does not prove role isolation, limit enforcement or measurement validity.",
+    "This is a current Cloud qualification finding, not proof about the validity or cause of historical six-run performance results."
+  ],
+  "safeNextSteps": [
+    "Quan/Tu choose a test environment with effective resource controls and verify them before campaign.",
+    "Alternatively explicitly revise the resource/topology envelope and monitoring method for this shared host, then rerun qualification after peer agreement.",
+    "Do not restart/reconfigure the shared Docker daemon, buy resources, increase pool or add index007 automatically."
+  ],
+  "cleanup": {
+    "qaContainerStopped": true,
+    "qaExitCode": 0,
+    "volumePreserved": true,
+    "newFixtureAndReviewSchemasPreserved": true,
+    "generatorStopped": true,
+    "generatorContainerPreserved": true,
+    "sutStoppedByOwnHarness": true
+  }
+}

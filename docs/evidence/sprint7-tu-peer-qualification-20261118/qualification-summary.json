@@ -1,0 +1,203 @@
+{
+  "metrics": {
+    "data_sent": {
+      "count": 75204,
+      "rate": 1988.7061780742722
+    },
+    "http_req_connecting": {
+      "max": 1.064388,
+      "p(90)": 0,
+      "p(95)": 0.13273780000000013,
+      "avg": 0.03118588405797101,
+      "min": 0,
+      "med": 0
+    },
+    "iteration_duration": {
+      "p(90)": 19288.28923,
+      "p(95)": 19452.055993899998,
+      "avg": 18387.85701095,
+      "min": 15370.801393,
+      "med": 18445.655682,
+      "max": 19453.224283
+    },
+    "http_req_failed": {
+      "passes": 0,
+      "fails": 138,
+      "thresholds": {
+        "rate==0": false
+      },
+      "value": 0
+    },
+    "iterations": {
+      "count": 20,
+      "rate": 0.5288830854939292
+    },
+    "data_received": {
+      "count": 208337,
+      "rate": 5509.295769127436
+    },
+    "http_reqs": {
+      "count": 138,
+      "rate": 3.649293289908111
+    },
+    "http_req_duration{expected_response:true}": {
+      "p(95)": 698.60806015,
+      "avg": 98.2293631304348,
+      "min": 4.729411,
+      "med": 12.287439,
+      "max": 1332.038821,
+      "p(90)": 291.776036
+    },
+    "http_req_sending": {
+      "max": 0.31088,
+      "p(90)": 0.0646326,
+      "p(95)": 0.11469535000000006,
+      "avg": 0.042411384057971006,
+      "min": 0.007471,
+      "med": 0.027826999999999998
+    },
+    "vus_max": {
+      "max": 10,
+      "value": 10,
+      "min": 10
+    },
+    "http_req_receiving": {
+      "med": 0.07331599999999999,
+      "max": 0.385512,
+      "p(90)": 0.1277093,
+      "p(95)": 0.16729945000000002,
+      "avg": 0.08424071739130438,
+      "min": 0.02668
+    },
+    "http_req_duration": {
+      "p(95)": 698.60806015,
+      "avg": 98.2293631304348,
+      "min": 4.729411,
+      "med": 12.287439,
+      "max": 1332.038821,
+      "p(90)": 291.776036
+    },
+    "vus": {
+      "value": 2,
+      "min": 2,
+      "max": 10
+    },
+    "checks": {
+      "passes": 118,
+      "fails": 0,
+      "thresholds": {
+        "rate==1": false
+      },
+      "value": 1
+    },
+    "http_req_waiting": {
+      "avg": 98.10271102898551,
+      "min": 4.670773,
+      "med": 12.2095615,
+      "max": 1331.89312,
+      "p(90)": 291.60502419999995,
+      "p(95)": 698.33574625
+    },
+    "http_req_tls_handshaking": {
+      "avg": 0,
+      "min": 0,
+      "med": 0,
+      "max": 0,
+      "p(90)": 0,
+      "p(95)": 0
+    },
+    "http_req_blocked": {
+      "avg": 0.04351755797101449,
+      "min": 0.001482,
+      "med": 0.0065745000000000005,
+      "max": 1.105511,
+      "p(90)": 0.06389009999999994,
+      "p(95)": 0.1766824000000002
+    }
+  },
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": {},
+    "checks": {
+      "smoke_my_courses": {
+        "name": "smoke_my_courses",
+        "path": "::smoke_my_courses",
+        "id": "110bff876d08eea48ab3468c014d0a21",
+        "passes": 18,
+        "fails": 0
+      },
+      "smoke_analytics": {
+        "name": "smoke_analytics",
+        "path": "::smoke_analytics",
+        "id": "fc19d98405d302e333480f6fef938b0b",
+        "passes": 2,
+        "fails": 0
+      },
+      "smoke_course_detail": {
+        "id": "da89f41a12fc4e5d49b596b87f993477",
+        "passes": 18,
+        "fails": 0,
+        "name": "smoke_course_detail",
+        "path": "::smoke_course_detail"
+      },
+      "smoke_analytics_overview": {
+        "name": "smoke_analytics_overview",
+        "path": "::smoke_analytics_overview",
+        "id": "d7b2f8fa5ebf5a9808bc93db984f8a48",
+        "passes": 2,
+        "fails": 0
+      },
+      "smoke_watch_start": {
+        "name": "smoke_watch_start",
+        "path": "::smoke_watch_start",
+        "id": "15f556069cc75048e6942e66620ef3e0",
+        "passes": 18,
+        "fails": 0
+      },
+      "smoke_analytics_videos": {
+        "id": "b8c8d410d657fe004f654bb5cd2bc271",
+        "passes": 2,
+        "fails": 0,
+        "name": "smoke_analytics_videos",
+        "path": "::smoke_analytics_videos"
+      },
+      "smoke_progress": {
+        "id": "f4774a5076ca3d9d8e69a61ade0f96cc",
+        "passes": 18,
+        "fails": 0,
+        "name": "smoke_progress",
+        "path": "::smoke_progress"
+      },
+      "smoke_analytics_quizzes": {
+        "name": "smoke_analytics_quizzes",
+        "path": "::smoke_analytics_quizzes",
+        "id": "fb5521ac0e51b5660e971f33c83628c5",
+        "passes": 2,
+        "fails": 0
+      },
+      "smoke_watch_update": {
+        "path": "::smoke_watch_update",
+        "id": "f47125ee25cff62c9d2736c3638652ef",
+        "passes": 18,
+        "fails": 0,
+        "name": "smoke_watch_update"
+      },
+      "smoke_risk-students": {
+        "name": "smoke_risk-students",
+        "path": "::smoke_risk-students",
+        "id": "65a0191d995305cdd3be598488b5cb97",
+        "passes": 2,
+        "fails": 0
+      },
+      "smoke_watch_retry": {
+        "path": "::smoke_watch_retry",
+        "id": "ac8e762f5ba819f35b9bfcad27953840",
+        "passes": 18,
+        "fails": 0,
+        "name": "smoke_watch_retry"
+      }
+    }
+  }
+}

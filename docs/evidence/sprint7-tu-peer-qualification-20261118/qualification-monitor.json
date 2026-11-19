@@ -1,0 +1,1796 @@
+{
+  "formatVersion": 1,
+  "runId": "tu-qualification-20261118",
+  "pair": null,
+  "vus": null,
+  "purpose": "plumbing",
+  "source": {
+    "head": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+    "manifestSha256": "643f477131a0020d49b3b600a7a56d74ac3da64362d014eaebbad889ebe46f5b",
+    "files": [
+      {
+        "file": "backend/.env.example",
+        "sha256": "7fe47f3231b97dc0f487f59a06ac162b079985b043e56d7e1f2dd679c6886093"
+      },
+      {
+        "file": "backend/COURSE_PROGRESS.md",
+        "sha256": "ae3c9e785fb24fabdd8975c0d006150102c0af14cd9785b1922cd21e7a2124f3"
+      },
+      {
+        "file": "backend/LESSON_PROGRESS.md",
+        "sha256": "5f7f72de3348257dcd8ecebe4175c15f5c37f154737e30ca5399bd52759067f7"
+      },
+      {
+        "file": "backend/SPRINT5_HANDOFF.md",
+        "sha256": "75e5bab4eef86c9e8bd0901ec7d4b43be9dacdde63083fae6b1e727c4d26a210"
+      },
+      {
+        "file": "backend/VIDEO_ASSET.md",
+        "sha256": "52c8807ec9c77a22e0ba1f635b9cd0982453b7be37329210bcf241fe1e8bae2b"
+      },
+      {
+        "file": "backend/VIDEO_METADATA.md",
+        "sha256": "efb3966856dd9a483446a23be46ce652ccc8a8439338e4b2660d1840130a8eee"
+      },
+      {
+        "file": "backend/config/create-pool.js",
+        "sha256": "7635fc711910335e391420cc10a3a983be2df5040b63113f302d3ba4ba0d0730"
+      },
+      {
+        "file": "backend/config/db.js",
+        "sha256": "2a677a56c531a5f071e23396b945dc1e81936a496d40c594cb6a46fe91f81be9"
+      },
+      {
+        "file": "backend/config/load-env.js",
+        "sha256": "51e304812e0de059fad67cc6cf0cb6a896a5591f0b525c2145ac564376d1c3b1"
+      },
+      {
+        "file": "backend/index.js",
+        "sha256": "d474af0bfe58b24dfa05cc0deb5a59645e980b98f6b21e03540489087088e40c"
+      },
+      {
+        "file": "backend/middleware/auth.middleware.js",
+        "sha256": "e7bfe3b2e9123bbd6b9ea27a602771d1bcbe025f88a5b6d64fd7fa46f004c5ff"
+      },
+      {
+        "file": "backend/middleware/optional-auth.middleware.js",
+        "sha256": "f4b44bacc70321dc57e6a06eeece9acfac7cd8c7f3dd25d65f8c18cff09e93e7"
+      },
+      {
+        "file": "backend/middleware/rbac.middleware.js",
+        "sha256": "9dd6fd535a845d6baebcac32e658c306254a938b35a032dfec8e807ef733888d"
+      },
+      {
+        "file": "backend/package-lock.json",
+        "sha256": "70b5e41374693a1b6edf2cc78d4fcfa3f3144f476e2f7e251646c22dc8144c5d"
+      },
+      {
+        "file": "backend/package.json",
+        "sha256": "cb0fc670345f6f1e54260029224204652ca8207d3c46224cbfd98c23077a69a2"
+      },
+      {
+        "file": "backend/routes/advanced-analytics.routes.js",
+        "sha256": "136287c19ba16c2a68ea34eb058e08a3826aef0f132da951ef6498ff03b2b9ab"
+      },
+      {
+        "file": "backend/routes/auth.routes.js",
+        "sha256": "96626e584189fe429e3a9f280ff97b17b2d8f9a41e998b290d82aaea4f0b1319"
+      },
+      {
+        "file": "backend/routes/course.routes.js",
+        "sha256": "8e8f5fc07d606a3cc1d7c75f36be970f81ad98d56a20c1131b9b806da0318e34"
+      },
+      {
+        "file": "backend/routes/progress.routes.js",
+        "sha256": "b9cf019108fd58f18fbd7c91ea524d7171cbcbe35cb39fd3f69fda87b4d094fa"
+      },
+      {
+        "file": "backend/routes/quiz.routes.js",
+        "sha256": "89902757a97d3b913cd03faafb94cd5fdac87446057d84283137b40c703be1bc"
+      },
+      {
+        "file": "backend/routes/watch-session.routes.js",
+        "sha256": "20e5a5f0ce8995d5825aea128471a22b53c4b94d8f7e0046cda6824186532a71"
+      },
+      {
+        "file": "backend/scripts/capture-analytics.js",
+        "sha256": "64e3df9e6502a992da56950a220f3f52c1e29e51ee7679f6f4b01dc688ca1699"
+      },
+      {
+        "file": "backend/scripts/check-db.js",
+        "sha256": "e01401428619d9a4759c3cba3a2f44d539bf14f63862f781babf230e4375f1bc"
+      },
+      {
+        "file": "backend/scripts/create-analytics-fixture.js",
+        "sha256": "8748261083fc28df6fd51fb6f083c932bbef008851936ec5c51427b83fa5a210"
+      },
+      {
+        "file": "backend/scripts/lib/analytics-db-preflight.js",
+        "sha256": "73b3dcc7b6c077f5bb5e7757b2ef7cdecf0f7cc444b0842b8edf655aa06445fa"
+      },
+      {
+        "file": "backend/scripts/lib/sprint6-db-fixture.js",
+        "sha256": "4584868fd55437f3837bfeb17e8dd82d3a61cea758d3e59690a91c863ac5c26a"
+      },
+      {
+        "file": "backend/scripts/preflight-analytics-db.js",
+        "sha256": "969a325d28011f7829c8d7ea825ad848986aee795cab83b08de3b9b21ead44b5"
+      },
+      {
+        "file": "backend/scripts/review-video-asset.js",
+        "sha256": "7f98c18e9f06a27836b5681f16ab8f0f3e8866e24afa35b092e5e0e79622a568"
+      },
+      {
+        "file": "backend/services/advanced-analytics.service.js",
+        "sha256": "9545669acdf91adc187e4e16ac8ff4e57c9e43cdbb9990ae06a8fc3b459de436"
+      },
+      {
+        "file": "backend/services/analytics-read.service.js",
+        "sha256": "7c2c63c38b83c9cd0a1c24947f5e00a3d24db26844916cff4c1af1d3209af482"
+      },
+      {
+        "file": "backend/services/analytics-snapshot.service.js",
+        "sha256": "71a301cda9d2c886359cfebc220ace9fbff8873174cbec9245932873405ea16b"
+      },
+      {
+        "file": "backend/services/analytics-source.service.js",
+        "sha256": "7cc3b011d5c0e9a070369b090297ef1263b14f6a6724975fb966f406c32f5df9"
+      },
+      {
+        "file": "backend/services/audit.service.js",
+        "sha256": "64f68dd759ccdf9b35f46c6c8cb7ee86e00aaec943dfcc1b700b7ded700be866"
+      },
+      {
+        "file": "backend/services/content-history.service.js",
+        "sha256": "d1f6244a525535729129afa9c52dabe1905fae9be9892a93dad8df9a2ab32f4b"
+      },
+      {
+        "file": "backend/services/course-mutation.service.js",
+        "sha256": "988a636408fce33474d4334acac0b8e2fa13ffa584fd1ea3bca2464392113253"
+      },
+      {
+        "file": "backend/services/course-summary.service.js",
+        "sha256": "a5e4d248742ca2c38440f0146ffd308cd13bf340acb316fd2bca1d3d8fe7a9c5"
+      },
+      {
+        "file": "backend/services/course.service.js",
+        "sha256": "461321b1d0505fe5f487539f05bb7772f717374a6407841fc11ff406f99e7387"
+      },
+      {
+        "file": "backend/services/lesson.service.js",
+        "sha256": "e7d0cf0eaf457640caa24889fafee32888d55d1b12abace5ba88ef6465840382"
+      },
+      {
+        "file": "backend/services/password.service.js",
+        "sha256": "04ed94befcab91226a6f596db99620e4f968b9e3b9fa3b4fd2e5f57ab81980ff"
+      },
+      {
+        "file": "backend/services/progress.service.js",
+        "sha256": "3a8d0af11b5481ca73f3786ef056792d4880820a3b003274ba073652f78e6184"
+      },
+      {
+        "file": "backend/services/quiz-grading.service.js",
+        "sha256": "71cc44931f30bbd1de2cedfbb1fba7afee578e3cfbb30741c2813bcf5c604a4a"
+      },
+      {
+        "file": "backend/services/quiz.service.js",
+        "sha256": "63fd8b5fa22d1ed662ce2e069b3f79b4effcb5712f46f483bdd8b1b192c0dca0"
+      },
+      {
+        "file": "backend/services/risk-students.service.js",
+        "sha256": "df43ab27f2a47157695abeeeb282db29a1ac49287b01cd9a5e57903a0887fa89"
+      },
+      {
+        "file": "backend/services/token.service.js",
+        "sha256": "88ee5e63b62d8b0db8af5d794d4b40b7bcb1367af2501efc6f2e38d1a2c85371"
+      },
+      {
+        "file": "backend/services/transaction.js",
+        "sha256": "5af1bf8a6d2663eace42ab2ff5a608dfbe248f098f15c716c6e11ee8cfb7e436"
+      },
+      {
+        "file": "backend/services/user.service.js",
+        "sha256": "f6972d0baefec50d39aa03f205b8b877815e6acdd708841450070fa708979bbd"
+      },
+      {
+        "file": "backend/services/video-asset.service.js",
+        "sha256": "cb6499f386d19fb437ff7e5b1a658d26572962ad81801b790ffb5dc37a05b544"
+      },
+      {
+        "file": "backend/services/watch-session.service.js",
+        "sha256": "df5fec367758504b10211887beb9341c6c6b775308710d88b65cb0249deda4d7"
+      },
+      {
+        "file": "backend/tests/advanced-analytics.integration.test.js",
+        "sha256": "2d419996507d55786be14d975d92701517a4fbc40311db3415c3d0f0bb66c600"
+      },
+      {
+        "file": "backend/tests/analytics-db-migration.integration.test.js",
+        "sha256": "61edf7125b147851f5e8bf6e752db0e0ae70faa8d6d3328348dfd24d8152147c"
+      },
+      {
+        "file": "backend/tests/analytics-foundation.integration.test.js",
+        "sha256": "c4a07809d2f07699b1cca16931eeecb29195c67cdb2b336f49f2bd3c63159d0b"
+      },
+      {
+        "file": "backend/tests/analytics-official-datasets.integration.test.js",
+        "sha256": "4aa9f81cec3ac464049bd1904fd4ac2e40f1ec07fe934ea2db75f10ca646450e"
+      },
+      {
+        "file": "backend/tests/analytics-operator.integration.test.js",
+        "sha256": "e96a30d49419b04c40e11d22cc2f6657d0c6cbbbe3ab5a473ea8ce1b97e6676b"
+      },
+      {
+        "file": "backend/tests/analytics-read.test.js",
+        "sha256": "45abd64ea9b762717b302cfebecff0d2af03074566463ce0291e245f9d8c4ea7"
+      },
+      {
+        "file": "backend/tests/auth.routes.test.js",
+        "sha256": "38a40f4075cd6fb49ba27ef6d91dfec7099d1b35c2abde82fc1e1a66453bbd50"
+      },
+      {
+        "file": "backend/tests/course-progress.integration.test.js",
+        "sha256": "85131b49b660ef8bb06c64e9bb71e5b647cb93e10fb0a83d1bbfe415e2be2b84"
+      },
+      {
+        "file": "backend/tests/course-progress.test.js",
+        "sha256": "a52541f2e9d7fb2c7a4da88311c73e24dc58c564d93d461a19142ec7455dc2bb"
+      },
+      {
+        "file": "backend/tests/course-video.integration.test.js",
+        "sha256": "cbe6912c30666b194eaf1624b74ba77ef88502a2e0983ad6b3d94c8978d041c2"
+      },
+      {
+        "file": "backend/tests/course-video.test.js",
+        "sha256": "5c8bc3b4aff1315a50153c1f0de20a1ad0cc48d0172687e6229ee34813b60c72"
+      },
+      {
+        "file": "backend/tests/course.enrollment.test.js",
+        "sha256": "d5a354dc72540eff77fa67f5ad2c15b861213ab768661d81fc5442e579f6761c"
+      },
+      {
+        "file": "backend/tests/course.routes.test.js",
+        "sha256": "e5c2843fc6d584cafcb1589cfd391f76a30b722994c9b253d081cff7272cddc7"
+      },
+      {
+        "file": "backend/tests/dashboard-latest-best.integration.test.js",
+        "sha256": "316d1c661f598d606ea85791b1c009d4b5cb60be8c78972b7ab79cdb9674975d"
+      },
+      {
+        "file": "backend/tests/dashboard-multi-pair.integration.test.js",
+        "sha256": "0af245f21f8236e38c63ead076a55f5024ad80ffaff80e6a0eb5bbe7055761f8"
+      },
+      {
+        "file": "backend/tests/dashboard-multi-quiz.integration.test.js",
+        "sha256": "cc8ed912a921f15eb489b3e83c68b2712474c3c180035c999588a5383ec11f1b"
+      },
+      {
+        "file": "backend/tests/database-config.test.js",
+        "sha256": "99b9e19862651e85d4f2f34d46e046de14c5b521d8cc848a99a1e193e4cefa79"
+      },
+      {
+        "file": "backend/tests/db.pool.test.js",
+        "sha256": "fd0f71bbb0181433089b46181a26e3f9763392735571316d88d019486bc54300"
+      },
+      {
+        "file": "backend/tests/helpers/official-analytics.js",
+        "sha256": "e5ce8a680632380dd376c709e10f27e4e90cc6b9ce576c0a2ae8a182bed540a2"
+      },
+      {
+        "file": "backend/tests/helpers/sprint7-environment.js",
+        "sha256": "038aab68a9afe36771484fe4cdb743336fbbdc5b9293a33069f224adf2baa08c"
+      },
+      {
+        "file": "backend/tests/lesson-video.test.js",
+        "sha256": "5ad2656254a95d9a91385ee1069e289462fcb52db5d4aac0993805f73a84e91b"
+      },
+      {
+        "file": "backend/tests/local-restore-checker.test.js",
+        "sha256": "4dda44be7187e4d5a6eb8bcb455a140800b82a006dcc7135a80226b826e503c3"
+      },
+      {
+        "file": "backend/tests/local-test-url.test.js",
+        "sha256": "5f35d7a67d7c50f58834726f7250eeca433015449a9d15c1dac8a5721ce58854"
+      },
+      {
+        "file": "backend/tests/middleware.test.js",
+        "sha256": "7a2c558b6761ab6f3aea8def084ef8954dc83aa010d5da9a3bea4cb950cc3875"
+      },
+      {
+        "file": "backend/tests/password.service.test.js",
+        "sha256": "7dd504c1e8a422fa303a27cb64c770b1982d2663de15932a69a34be361afedb0"
+      },
+      {
+        "file": "backend/tests/playwright-install-retry.test.js",
+        "sha256": "b5b990f8ed0d047504560f634907a2d5e2be8e7950d71d0ca1cfd095485bf03b"
+      },
+      {
+        "file": "backend/tests/progress-edge-cases.integration.test.js",
+        "sha256": "30391e4c03c09de317ec119690e0f07f792523738f52fa7a8d5de8d98b3090f8"
+      },
+      {
+        "file": "backend/tests/progress.integration.test.js",
+        "sha256": "5638987d35f6d57d51ea1f3296913b30ad57524dcaa9c146a45dfede32a9af89"
+      },
+      {
+        "file": "backend/tests/progress.test.js",
+        "sha256": "1cda55840093edb200f14667a502aece8aa3f0e15fb75dfaf3364b01384450c1"
+      },
+      {
+        "file": "backend/tests/quiz-acid-rollback.integration.test.js",
+        "sha256": "604b8268535e931cd2e6796b79e97beb75604e1d0586bec04ed0ca0f7b9ab74b"
+      },
+      {
+        "file": "backend/tests/quiz-migration.integration.test.js",
+        "sha256": "b01e35394633d79e4ac67c04867173b068400d4500a0d4133278abc3df7316d7"
+      },
+      {
+        "file": "backend/tests/quiz-threshold.integration.test.js",
+        "sha256": "8f763377a12be9310309e6350bc67fa7b0920fa4430ac3984cec45b04322106a"
+      },
+      {
+        "file": "backend/tests/risk-students.integration.test.js",
+        "sha256": "b61f5c09343d27193b15aa4ace051f2a3feb05b4586772778212c74d8af0bd71"
+      },
+      {
+        "file": "backend/tests/sprint5-demo-seed.integration.test.js",
+        "sha256": "536665a63f7ae477045e2a68d33cc128167586524eafb50c5b9e38ab44eac701"
+      },
+      {
+        "file": "backend/tests/sprint5-demo-seed.test.js",
+        "sha256": "658e1d2b5ca07ff3e30ed3b7ab62f3295fa32d31a55b33bc59b4ac717deb8f86"
+      },
+      {
+        "file": "backend/tests/sprint5.integration.test.js",
+        "sha256": "04eebc70ddca60e805350649fcfd6e61b043804ccf98eef16af636be6bd3e728"
+      },
+      {
+        "file": "backend/tests/sprint7-expected-comparison.test.js",
+        "sha256": "955da404a4ec9da26ae569f49f8ed318d34e7e5d4609cc724d648cb8878644e6"
+      },
+      {
+        "file": "backend/tests/sprint7-local-control.test.js",
+        "sha256": "8a19a3896dbe74a69e5a07ee1e33eca9c4a3d75ae43d5a3788e63d60c9b07601"
+      },
+      {
+        "file": "backend/tests/sprint7-runner-guards.test.js",
+        "sha256": "b645a57a7a58e67b734039cf42a27477245c1bb4524889aada55d28e45c64f19"
+      },
+      {
+        "file": "backend/tests/sprint7-tu-cors-config.test.js",
+        "sha256": "b2bca56ac02bd345a993e59f6b0afba91471f141da06160ea736963014a365c4"
+      },
+      {
+        "file": "backend/tests/sprint7-tu-course-isolation.integration.test.js",
+        "sha256": "d84bba79bf3d9c93af8afdf1e5e456fa7734ff3aa965c2c2674ed317e7748f89"
+      },
+      {
+        "file": "backend/tests/sprint7-tu-probe-validation.test.js",
+        "sha256": "27e1eebf3ecdc45f5e064b62e826db3707e3157ad5189d0f7f14f32955aeb1ea"
+      },
+      {
+        "file": "backend/tests/token.service.test.js",
+        "sha256": "e6c711b386f375e7ec4973a9faf4c3b2bd6432ba0ed3a94ae292fc072def6331"
+      },
+      {
+        "file": "backend/tests/user.service.integration.test.js",
+        "sha256": "f9e6e1dc34c0eb106f40217cebbf02dc5384fe301d7faebac6b8c2690de30ba7"
+      },
+      {
+        "file": "backend/tests/video-asset.integration.test.js",
+        "sha256": "81c554f4c22770788ef66f3e3409625c469f321e58aa8afd8c6ab553e773a330"
+      },
+      {
+        "file": "migrations/001_init_schema.sql",
+        "sha256": "e2653eb99f18d0f23ad8c70d07bce7b681ed9476dc138d8ec36093f2515cc32d"
+      },
+      {
+        "file": "migrations/002_auth_hardening.sql",
+        "sha256": "eec65c98db3ba98d718bf2d8c9e94cb1d8a04b425e97b5b312c8f8b583fc4943"
+      },
+      {
+        "file": "migrations/003_course_content_fields.sql",
+        "sha256": "e3a00c70dc38911d3adb7e6b3a82b285391bcb2fd62b4ec11350b4b653af7f54"
+      },
+      {
+        "file": "migrations/004_video_progress_constraints.sql",
+        "sha256": "556f04586d265b43d43efff92f1cbe10098314a2603127d95a31906e46394ae5"
+      },
+      {
+        "file": "migrations/005_quiz_engine.sql",
+        "sha256": "b406a97eb9e37fe3d4b8ee5a9f1e434b9f3e1ce1a6c6c37fd9d48d19889abc72"
+      },
+      {
+        "file": "migrations/006_analytics_foundation.sql",
+        "sha256": "9028e7d13692c3dff1cf7f5b21e2f85169fbb8d3855254a7e566ba69f1cf1bf4"
+      },
+      {
+        "file": "scripts/lib/local-test-url.cjs",
+        "sha256": "79da1a215d1d2e824dd1c2d1495c7b7479c79b6380dc2fd53f566c4bae8b37e0"
+      },
+      {
+        "file": "scripts/lib/sprint7-load-evidence.cjs",
+        "sha256": "40baeab31c14ffbf753c33b641d86c68db7e1a3cacf59a399d879bb96c04c96f"
+      },
+      {
+        "file": "scripts/sprint7-load-evidence.cjs",
+        "sha256": "48d0602d306424b0a21996dd4e7f2876e02b673e7a43cb0c1d96421c819db3b2"
+      },
+      {
+        "file": "tests/sprint7/load/check-core.cjs",
+        "sha256": "3b36bf75f8dc8c0b6c0cbab1b3eb7e9c3c1ea26b51eee54f8e1f605ec6eebd64"
+      },
+      {
+        "file": "tests/sprint7/load/compare.cjs",
+        "sha256": "deaed900a4f4499a26d96febbd5453404f0c9e42a7af13df7aab688a99fb9f4f"
+      },
+      {
+        "file": "tests/sprint7/load/dataset.cjs",
+        "sha256": "eb03a5775138152088cfba347c738427877f12326c6c1852d9610f1064c2cc7b"
+      },
+      {
+        "file": "tests/sprint7/load/seed-local.cjs",
+        "sha256": "d2fd4da959512f86fd739549f1e28f724459a8e909771b6b2e64fc5de6daa4dc"
+      },
+      {
+        "file": "tests/sprint7/load/smoke.js",
+        "sha256": "5017317e4816707c6774b7c28d9ff219814f0d1f657a60c84e56e4c8459321a4"
+      },
+      {
+        "file": "tests/sprint7/load/workload.js",
+        "sha256": "8be9f1ab6535ad9ca05ef2eb7bd394b21febcdf38a646a056448daa1499ac53a"
+      }
+    ],
+    "dirty": false,
+    "workloadSha256": "8be9f1ab6535ad9ca05ef2eb7bd394b21febcdf38a646a056448daa1499ac53a",
+    "declaredExecutedWorkload": {
+      "file": "tests/sprint7/load/smoke.js",
+      "sha256": "5017317e4816707c6774b7c28d9ff219814f0d1f657a60c84e56e4c8459321a4"
+    },
+    "collectorSha256": "40baeab31c14ffbf753c33b641d86c68db7e1a3cacf59a399d879bb96c04c96f",
+    "nodeCollectorVersion": "v22.23.4",
+    "limitation": "Filesystem bytes and Git HEAD, not proof of the already-running SUT process or node_modules; app settings are declared separately."
+  },
+  "declaredApplication": {
+    "poolMax": 5,
+    "advancedAnalyticsEnabled": true,
+    "databaseTransport": "tcp"
+  },
+  "declaredConfigSha256": "fab3fa526d69d581a1f72ac3960b6323b54c7501a121c7e23f57d8b7ff4a200f",
+  "configObservation": "Caller declaration only; compare with the SUT launch config/revision separately; no environment/secrets copied.",
+  "kind": "BOUNDED_READ_ONLY_MONITORING",
+  "startedAt": "2026-11-18T15:49:59.072Z",
+  "endedAt": "2026-11-18T15:50:20.590Z",
+  "intervalMs": 2000,
+  "durationRequestedSeconds": 20,
+  "samples": [
+    {
+      "at": "2026-11-18T15:49:59.072Z",
+      "elapsedMs": 0,
+      "sampleDurationMs": 1066,
+      "host": {
+        "cpuTicks": [
+          1703,
+          0,
+          863,
+          220520,
+          91,
+          0,
+          57,
+          263,
+          0,
+          0
+        ],
+        "memoryTotalBytes": 10452459520,
+        "memoryAvailableBytes": 9171202048,
+        "cgroup": {
+          "memoryCurrentBytes": 949334016,
+          "memoryMaxBytes": 8589934592,
+          "cpuMax": "200000 100000",
+          "cpuStat": {
+            "usage_usec": 26962316,
+            "user_usec": 18417806,
+            "system_usec": 8544510,
+            "nice_usec": 0,
+            "nr_periods": 2320,
+            "nr_throttled": 18,
+            "throttled_usec": 1378387,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        "cpus": 3,
+        "limitation": "Host and collector cgroup only; role samples below determine generator/SUT/DB coverage."
+      },
+      "roles": {
+        "generator": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1401,
+          "startTimeTicks": 74230,
+          "cpuUserTicks": 40,
+          "cpuSystemTicks": 8,
+          "rssBytes": 120938496,
+          "cgroup": {
+            "memoryCurrentBytes": 947699712,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 26891891,
+              "user_usec": 18386738,
+              "system_usec": 8505153,
+              "nice_usec": 0,
+              "nr_periods": 2311,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "sut": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1343,
+          "startTimeTicks": 74186,
+          "cpuUserTicks": 248,
+          "cpuSystemTicks": 8,
+          "rssBytes": 55824384,
+          "cgroup": {
+            "memoryCurrentBytes": 947699712,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 26891891,
+              "user_usec": 18386738,
+              "system_usec": 8505153,
+              "nice_usec": 0,
+              "nr_periods": 2311,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "db": {
+          "status": "OBSERVED",
+          "kind": "docker",
+          "cpuPercent": 0.92,
+          "memoryUsageBytes": 670983782.4,
+          "memoryLimitBytes": 8589934592,
+          "pids": 149,
+          "containerId": "55cf21d398d3cbdbc843c25f233d51db230fc813824de1c40350ab5b36b36404",
+          "startedAt": "2026-11-18T15:43:43.349683192Z",
+          "imageId": "sha256:6319d40f2b62c19d6f1ebb862d447b891a2f34ebb05a100d8cfcd7fadf805699",
+          "limits": {
+            "memoryBytes": 2147483648,
+            "nanoCpus": 1000000000,
+            "cpuQuota": 0,
+            "cpuPeriod": 0,
+            "cpusetCpus": ""
+          },
+          "limitation": "Docker one-shot sample; CPU percent is Docker multicore convention, not host-normalized."
+        }
+      },
+      "pg": {
+        "status": "OBSERVED",
+        "databaseIdentity": {
+          "database": "edutrack_s7_tu_final_c899038c05_test",
+          "schema": "s7_tu_qual_044fba68",
+          "pg_version": "14.24",
+          "read_only": "on",
+          "timezone": "UTC",
+          "schema_exists": true
+        },
+        "stats": {
+          "numbackends": 6,
+          "xact_commit": "309",
+          "xact_rollback": "10",
+          "blks_read": "4354",
+          "blks_hit": "2661914",
+          "tup_returned": "765431",
+          "tup_fetched": "397706",
+          "tup_inserted": "140958",
+          "tup_updated": "874",
+          "tup_deleted": "2",
+          "conflicts": "0",
+          "deadlocks": "0",
+          "temp_files": "1",
+          "temp_bytes": "2799000"
+        },
+        "activity": {
+          "connections": 5,
+          "active": 0,
+          "waiting": 5
+        },
+        "limitation": "Database-wide cumulative counters include collector transactions and any other schemas/users. Waiting is server-side wait, not node-pg pool queue time."
+      },
+      "vus": {
+        "status": "OBSERVED",
+        "value": 10,
+        "time": "2026-11-18T15:49:59.17815321Z",
+        "ageMs": 958
+      },
+      "sutPool": {
+        "status": "OBSERVED",
+        "capturedAt": "2026-11-18T15:49:59.830Z",
+        "ageMs": 307,
+        "totalCount": 5,
+        "idleCount": 5,
+        "waitingCount": 0,
+        "limitation": "Caller-provided in-process node-pg pool counters; queue depth is not queue wait latency. Verify sampler/SUT PID/source linkage separately."
+      }
+    },
+    {
+      "at": "2026-11-18T15:50:02.140Z",
+      "elapsedMs": 3068,
+      "sampleDurationMs": 1063,
+      "host": {
+        "cpuTicks": [
+          1712,
+          0,
+          869,
+          221419,
+          91,
+          0,
+          59,
+          265,
+          0,
+          0
+        ],
+        "memoryTotalBytes": 10452459520,
+        "memoryAvailableBytes": 9158881280,
+        "cgroup": {
+          "memoryCurrentBytes": 950173696,
+          "memoryMaxBytes": 8589934592,
+          "cpuMax": "200000 100000",
+          "cpuStat": {
+            "usage_usec": 27152874,
+            "user_usec": 18519184,
+            "system_usec": 8633690,
+            "nice_usec": 0,
+            "nr_periods": 2346,
+            "nr_throttled": 18,
+            "throttled_usec": 1378387,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        "cpus": 3,
+        "limitation": "Host and collector cgroup only; role samples below determine generator/SUT/DB coverage."
+      },
+      "roles": {
+        "generator": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1401,
+          "startTimeTicks": 74230,
+          "cpuUserTicks": 41,
+          "cpuSystemTicks": 9,
+          "rssBytes": 121020416,
+          "cgroup": {
+            "memoryCurrentBytes": 950026240,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 27080362,
+              "user_usec": 18483206,
+              "system_usec": 8597156,
+              "nice_usec": 0,
+              "nr_periods": 2337,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "sut": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1343,
+          "startTimeTicks": 74186,
+          "cpuUserTicks": 252,
+          "cpuSystemTicks": 9,
+          "rssBytes": 56233984,
+          "cgroup": {
+            "memoryCurrentBytes": 950026240,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 27080362,
+              "user_usec": 18483206,
+              "system_usec": 8597156,
+              "nice_usec": 0,
+              "nr_periods": 2337,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "db": {
+          "status": "OBSERVED",
+          "kind": "docker",
+          "cpuPercent": 0.92,
+          "memoryUsageBytes": 673185792,
+          "memoryLimitBytes": 8589934592,
+          "pids": 149,
+          "containerId": "55cf21d398d3cbdbc843c25f233d51db230fc813824de1c40350ab5b36b36404",
+          "startedAt": "2026-11-18T15:43:43.349683192Z",
+          "imageId": "sha256:6319d40f2b62c19d6f1ebb862d447b891a2f34ebb05a100d8cfcd7fadf805699",
+          "limits": {
+            "memoryBytes": 2147483648,
+            "nanoCpus": 1000000000,
+            "cpuQuota": 0,
+            "cpuPeriod": 0,
+            "cpusetCpus": ""
+          },
+          "limitation": "Docker one-shot sample; CPU percent is Docker multicore convention, not host-normalized."
+        }
+      },
+      "pg": {
+        "status": "OBSERVED",
+        "databaseIdentity": {
+          "database": "edutrack_s7_tu_final_c899038c05_test",
+          "schema": "s7_tu_qual_044fba68",
+          "pg_version": "14.24",
+          "read_only": "on",
+          "timezone": "UTC",
+          "schema_exists": true
+        },
+        "stats": {
+          "numbackends": 6,
+          "xact_commit": "400",
+          "xact_rollback": "11",
+          "blks_read": "4362",
+          "blks_hit": "2665389",
+          "tup_returned": "776639",
+          "tup_fetched": "399804",
+          "tup_inserted": "140958",
+          "tup_updated": "874",
+          "tup_deleted": "2",
+          "conflicts": "0",
+          "deadlocks": "0",
+          "temp_files": "1",
+          "temp_bytes": "2799000"
+        },
+        "activity": {
+          "connections": 5,
+          "active": 0,
+          "waiting": 5
+        },
+        "limitation": "Database-wide cumulative counters include collector transactions and any other schemas/users. Waiting is server-side wait, not node-pg pool queue time."
+      },
+      "vus": {
+        "status": "OBSERVED",
+        "value": 10,
+        "time": "2026-11-18T15:50:02.178180535Z",
+        "ageMs": 1024
+      },
+      "sutPool": {
+        "status": "OBSERVED",
+        "capturedAt": "2026-11-18T15:50:02.833Z",
+        "ageMs": 369,
+        "totalCount": 5,
+        "idleCount": 5,
+        "waitingCount": 0,
+        "limitation": "Caller-provided in-process node-pg pool counters; queue depth is not queue wait latency. Verify sampler/SUT PID/source linkage separately."
+      }
+    },
+    {
+      "at": "2026-11-18T15:50:05.205Z",
+      "elapsedMs": 6133,
+      "sampleDurationMs": 1077,
+      "host": {
+        "cpuTicks": [
+          1728,
+          0,
+          880,
+          222310,
+          91,
+          0,
+          60,
+          268,
+          0,
+          0
+        ],
+        "memoryTotalBytes": 10452459520,
+        "memoryAvailableBytes": 9231319040,
+        "cgroup": {
+          "memoryCurrentBytes": 885760000,
+          "memoryMaxBytes": 8589934592,
+          "cpuMax": "200000 100000",
+          "cpuStat": {
+            "usage_usec": 27453112,
+            "user_usec": 18703321,
+            "system_usec": 8749791,
+            "nice_usec": 0,
+            "nr_periods": 2373,
+            "nr_throttled": 18,
+            "throttled_usec": 1378387,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        "cpus": 3,
+        "limitation": "Host and collector cgroup only; role samples below determine generator/SUT/DB coverage."
+      },
+      "roles": {
+        "generator": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1401,
+          "startTimeTicks": 74230,
+          "cpuUserTicks": 42,
+          "cpuSystemTicks": 10,
+          "rssBytes": 121065472,
+          "cgroup": {
+            "memoryCurrentBytes": 889954304,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 27310010,
+              "user_usec": 18620664,
+              "system_usec": 8689345,
+              "nice_usec": 0,
+              "nr_periods": 2363,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "sut": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1343,
+          "startTimeTicks": 74186,
+          "cpuUserTicks": 255,
+          "cpuSystemTicks": 9,
+          "rssBytes": 56360960,
+          "cgroup": {
+            "memoryCurrentBytes": 889954304,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 27310010,
+              "user_usec": 18620664,
+              "system_usec": 8689345,
+              "nice_usec": 0,
+              "nr_periods": 2363,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "db": {
+          "status": "OBSERVED",
+          "kind": "docker",
+          "cpuPercent": 7.3,
+          "memoryUsageBytes": 608383795.2,
+          "memoryLimitBytes": 8589934592,
+          "pids": 149,
+          "containerId": "55cf21d398d3cbdbc843c25f233d51db230fc813824de1c40350ab5b36b36404",
+          "startedAt": "2026-11-18T15:43:43.349683192Z",
+          "imageId": "sha256:6319d40f2b62c19d6f1ebb862d447b891a2f34ebb05a100d8cfcd7fadf805699",
+          "limits": {
+            "memoryBytes": 2147483648,
+            "nanoCpus": 1000000000,
+            "cpuQuota": 0,
+            "cpuPeriod": 0,
+            "cpusetCpus": ""
+          },
+          "limitation": "Docker one-shot sample; CPU percent is Docker multicore convention, not host-normalized."
+        }
+      },
+      "pg": {
+        "status": "OBSERVED",
+        "databaseIdentity": {
+          "database": "edutrack_s7_tu_final_c899038c05_test",
+          "schema": "s7_tu_qual_044fba68",
+          "pg_version": "14.24",
+          "read_only": "on",
+          "timezone": "UTC",
+          "schema_exists": true
+        },
+        "stats": {
+          "numbackends": 6,
+          "xact_commit": "452",
+          "xact_rollback": "12",
+          "blks_read": "4362",
+          "blks_hit": "2667270",
+          "tup_returned": "782251",
+          "tup_fetched": "400706",
+          "tup_inserted": "140963",
+          "tup_updated": "874",
+          "tup_deleted": "2",
+          "conflicts": "0",
+          "deadlocks": "0",
+          "temp_files": "1",
+          "temp_bytes": "2799000"
+        },
+        "activity": {
+          "connections": 5,
+          "active": 0,
+          "waiting": 5
+        },
+        "limitation": "Database-wide cumulative counters include collector transactions and any other schemas/users. Waiting is server-side wait, not node-pg pool queue time."
+      },
+      "vus": {
+        "status": "OBSERVED",
+        "value": 10,
+        "time": "2026-11-18T15:50:05.1783657Z",
+        "ageMs": 1103
+      },
+      "sutPool": {
+        "status": "OBSERVED",
+        "capturedAt": "2026-11-18T15:50:05.835Z",
+        "ageMs": 447,
+        "totalCount": 5,
+        "idleCount": 5,
+        "waitingCount": 0,
+        "limitation": "Caller-provided in-process node-pg pool counters; queue depth is not queue wait latency. Verify sampler/SUT PID/source linkage separately."
+      }
+    },
+    {
+      "at": "2026-11-18T15:50:08.283Z",
+      "elapsedMs": 9211,
+      "sampleDurationMs": 1073,
+      "host": {
+        "cpuTicks": [
+          1743,
+          0,
+          887,
+          223205,
+          92,
+          0,
+          62,
+          271,
+          0,
+          0
+        ],
+        "memoryTotalBytes": 10452459520,
+        "memoryAvailableBytes": 9268744192,
+        "cgroup": {
+          "memoryCurrentBytes": 852262912,
+          "memoryMaxBytes": 8589934592,
+          "cpuMax": "200000 100000",
+          "cpuStat": {
+            "usage_usec": 27691556,
+            "user_usec": 18861164,
+            "system_usec": 8830392,
+            "nice_usec": 0,
+            "nr_periods": 2401,
+            "nr_throttled": 18,
+            "throttled_usec": 1378387,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        "cpus": 3,
+        "limitation": "Host and collector cgroup only; role samples below determine generator/SUT/DB coverage."
+      },
+      "roles": {
+        "generator": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1401,
+          "startTimeTicks": 74230,
+          "cpuUserTicks": 44,
+          "cpuSystemTicks": 12,
+          "rssBytes": 121315328,
+          "cgroup": {
+            "memoryCurrentBytes": 878895104,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 27608164,
+              "user_usec": 18805099,
+              "system_usec": 8803065,
+              "nice_usec": 0,
+              "nr_periods": 2391,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "sut": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1343,
+          "startTimeTicks": 74186,
+          "cpuUserTicks": 260,
+          "cpuSystemTicks": 9,
+          "rssBytes": 57782272,
+          "cgroup": {
+            "memoryCurrentBytes": 878895104,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 27608164,
+              "user_usec": 18805099,
+              "system_usec": 8803065,
+              "nice_usec": 0,
+              "nr_periods": 2391,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "db": {
+          "status": "OBSERVED",
+          "kind": "docker",
+          "cpuPercent": 1.08,
+          "memoryUsageBytes": 601568051.2,
+          "memoryLimitBytes": 8589934592,
+          "pids": 146,
+          "containerId": "55cf21d398d3cbdbc843c25f233d51db230fc813824de1c40350ab5b36b36404",
+          "startedAt": "2026-11-18T15:43:43.349683192Z",
+          "imageId": "sha256:6319d40f2b62c19d6f1ebb862d447b891a2f34ebb05a100d8cfcd7fadf805699",
+          "limits": {
+            "memoryBytes": 2147483648,
+            "nanoCpus": 1000000000,
+            "cpuQuota": 0,
+            "cpuPeriod": 0,
+            "cpusetCpus": ""
+          },
+          "limitation": "Docker one-shot sample; CPU percent is Docker multicore convention, not host-normalized."
+        }
+      },
+      "pg": {
+        "status": "OBSERVED",
+        "databaseIdentity": {
+          "database": "edutrack_s7_tu_final_c899038c05_test",
+          "schema": "s7_tu_qual_044fba68",
+          "pg_version": "14.24",
+          "read_only": "on",
+          "timezone": "UTC",
+          "schema_exists": true
+        },
+        "stats": {
+          "numbackends": 3,
+          "xact_commit": "499",
+          "xact_rollback": "13",
+          "blks_read": "4362",
+          "blks_hit": "2678233",
+          "tup_returned": "797093",
+          "tup_fetched": "410933",
+          "tup_inserted": "140967",
+          "tup_updated": "879",
+          "tup_deleted": "2",
+          "conflicts": "0",
+          "deadlocks": "0",
+          "temp_files": "1",
+          "temp_bytes": "2799000"
+        },
+        "activity": {
+          "connections": 2,
+          "active": 0,
+          "waiting": 2
+        },
+        "limitation": "Database-wide cumulative counters include collector transactions and any other schemas/users. Waiting is server-side wait, not node-pg pool queue time."
+      },
+      "vus": {
+        "status": "OBSERVED",
+        "value": 10,
+        "time": "2026-11-18T15:50:08.178790471Z",
+        "ageMs": 1172
+      },
+      "sutPool": {
+        "status": "OBSERVED",
+        "capturedAt": "2026-11-18T15:50:08.837Z",
+        "ageMs": 518,
+        "totalCount": 2,
+        "idleCount": 2,
+        "waitingCount": 0,
+        "limitation": "Caller-provided in-process node-pg pool counters; queue depth is not queue wait latency. Verify sampler/SUT PID/source linkage separately."
+      }
+    },
+    {
+      "at": "2026-11-18T15:50:11.359Z",
+      "elapsedMs": 12287,
+      "sampleDurationMs": 1076,
+      "host": {
+        "cpuTicks": [
+          1753,
+          0,
+          895,
+          224104,
+          92,
+          0,
+          64,
+          275,
+          0,
+          0
+        ],
+        "memoryTotalBytes": 10452459520,
+        "memoryAvailableBytes": 9293815808,
+        "cgroup": {
+          "memoryCurrentBytes": 855089152,
+          "memoryMaxBytes": 8589934592,
+          "cpuMax": "200000 100000",
+          "cpuStat": {
+            "usage_usec": 27904961,
+            "user_usec": 18988334,
+            "system_usec": 8916626,
+            "nice_usec": 0,
+            "nr_periods": 2431,
+            "nr_throttled": 18,
+            "throttled_usec": 1378387,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        "cpus": 3,
+        "limitation": "Host and collector cgroup only; role samples below determine generator/SUT/DB coverage."
+      },
+      "roles": {
+        "generator": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1401,
+          "startTimeTicks": 74230,
+          "cpuUserTicks": 46,
+          "cpuSystemTicks": 13,
+          "rssBytes": 121643008,
+          "cgroup": {
+            "memoryCurrentBytes": 853852160,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 27807899,
+              "user_usec": 18938144,
+              "system_usec": 8869755,
+              "nice_usec": 0,
+              "nr_periods": 2420,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "sut": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1343,
+          "startTimeTicks": 74186,
+          "cpuUserTicks": 263,
+          "cpuSystemTicks": 10,
+          "rssBytes": 59060224,
+          "cgroup": {
+            "memoryCurrentBytes": 853852160,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 27808943,
+              "user_usec": 18939188,
+              "system_usec": 8869755,
+              "nice_usec": 0,
+              "nr_periods": 2420,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "db": {
+          "status": "OBSERVED",
+          "kind": "docker",
+          "cpuPercent": 2.01,
+          "memoryUsageBytes": 577450803.2,
+          "memoryLimitBytes": 8589934592,
+          "pids": 146,
+          "containerId": "55cf21d398d3cbdbc843c25f233d51db230fc813824de1c40350ab5b36b36404",
+          "startedAt": "2026-11-18T15:43:43.349683192Z",
+          "imageId": "sha256:6319d40f2b62c19d6f1ebb862d447b891a2f34ebb05a100d8cfcd7fadf805699",
+          "limits": {
+            "memoryBytes": 2147483648,
+            "nanoCpus": 1000000000,
+            "cpuQuota": 0,
+            "cpuPeriod": 0,
+            "cpusetCpus": ""
+          },
+          "limitation": "Docker one-shot sample; CPU percent is Docker multicore convention, not host-normalized."
+        }
+      },
+      "pg": {
+        "status": "OBSERVED",
+        "databaseIdentity": {
+          "database": "edutrack_s7_tu_final_c899038c05_test",
+          "schema": "s7_tu_qual_044fba68",
+          "pg_version": "14.24",
+          "read_only": "on",
+          "timezone": "UTC",
+          "schema_exists": true
+        },
+        "stats": {
+          "numbackends": 3,
+          "xact_commit": "519",
+          "xact_rollback": "14",
+          "blks_read": "4362",
+          "blks_hit": "2679795",
+          "tup_returned": "801254",
+          "tup_fetched": "411883",
+          "tup_inserted": "140967",
+          "tup_updated": "888",
+          "tup_deleted": "2",
+          "conflicts": "0",
+          "deadlocks": "0",
+          "temp_files": "1",
+          "temp_bytes": "2799000"
+        },
+        "activity": {
+          "connections": 2,
+          "active": 0,
+          "waiting": 2
+        },
+        "limitation": "Database-wide cumulative counters include collector transactions and any other schemas/users. Waiting is server-side wait, not node-pg pool queue time."
+      },
+      "vus": {
+        "status": "OBSERVED",
+        "value": 10,
+        "time": "2026-11-18T15:50:12.178248716Z",
+        "ageMs": 255
+      },
+      "sutPool": {
+        "status": "OBSERVED",
+        "capturedAt": "2026-11-18T15:50:11.841Z",
+        "ageMs": 594,
+        "totalCount": 2,
+        "idleCount": 2,
+        "waitingCount": 0,
+        "limitation": "Caller-provided in-process node-pg pool counters; queue depth is not queue wait latency. Verify sampler/SUT PID/source linkage separately."
+      }
+    },
+    {
+      "at": "2026-11-18T15:50:14.438Z",
+      "elapsedMs": 15366,
+      "sampleDurationMs": 1075,
+      "host": {
+        "cpuTicks": [
+          1797,
+          0,
+          904,
+          224966,
+          93,
+          0,
+          65,
+          281,
+          0,
+          0
+        ],
+        "memoryTotalBytes": 10452459520,
+        "memoryAvailableBytes": 9322622976,
+        "cgroup": {
+          "memoryCurrentBytes": 843571200,
+          "memoryMaxBytes": 8589934592,
+          "cpuMax": "200000 100000",
+          "cpuStat": {
+            "usage_usec": 28481234,
+            "user_usec": 19473930,
+            "system_usec": 9007304,
+            "nice_usec": 0,
+            "nr_periods": 2460,
+            "nr_throttled": 18,
+            "throttled_usec": 1378387,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        "cpus": 3,
+        "limitation": "Host and collector cgroup only; role samples below determine generator/SUT/DB coverage."
+      },
+      "roles": {
+        "generator": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1401,
+          "startTimeTicks": 74230,
+          "cpuUserTicks": 48,
+          "cpuSystemTicks": 15,
+          "rssBytes": 121950208,
+          "cgroup": {
+            "memoryCurrentBytes": 842371072,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 28395031,
+              "user_usec": 19425367,
+              "system_usec": 8969664,
+              "nice_usec": 0,
+              "nr_periods": 2450,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "sut": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1343,
+          "startTimeTicks": 74186,
+          "cpuUserTicks": 297,
+          "cpuSystemTicks": 10,
+          "rssBytes": 47853568,
+          "cgroup": {
+            "memoryCurrentBytes": 842371072,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 28395031,
+              "user_usec": 19425367,
+              "system_usec": 8969664,
+              "nice_usec": 0,
+              "nr_periods": 2450,
+              "nr_throttled": 18,
+              "throttled_usec": 1378387,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "db": {
+          "status": "OBSERVED",
+          "kind": "docker",
+          "cpuPercent": 1.07,
+          "memoryUsageBytes": 565392179.2,
+          "memoryLimitBytes": 8589934592,
+          "pids": 146,
+          "containerId": "55cf21d398d3cbdbc843c25f233d51db230fc813824de1c40350ab5b36b36404",
+          "startedAt": "2026-11-18T15:43:43.349683192Z",
+          "imageId": "sha256:6319d40f2b62c19d6f1ebb862d447b891a2f34ebb05a100d8cfcd7fadf805699",
+          "limits": {
+            "memoryBytes": 2147483648,
+            "nanoCpus": 1000000000,
+            "cpuQuota": 0,
+            "cpuPeriod": 0,
+            "cpusetCpus": ""
+          },
+          "limitation": "Docker one-shot sample; CPU percent is Docker multicore convention, not host-normalized."
+        }
+      },
+      "pg": {
+        "status": "OBSERVED",
+        "databaseIdentity": {
+          "database": "edutrack_s7_tu_final_c899038c05_test",
+          "schema": "s7_tu_qual_044fba68",
+          "pg_version": "14.24",
+          "read_only": "on",
+          "timezone": "UTC",
+          "schema_exists": true
+        },
+        "stats": {
+          "numbackends": 3,
+          "xact_commit": "556",
+          "xact_rollback": "15",
+          "blks_read": "4376",
+          "blks_hit": "2685285",
+          "tup_returned": "806560",
+          "tup_fetched": "413390",
+          "tup_inserted": "140968",
+          "tup_updated": "930",
+          "tup_deleted": "3",
+          "conflicts": "0",
+          "deadlocks": "0",
+          "temp_files": "1",
+          "temp_bytes": "2799000"
+        },
+        "activity": {
+          "connections": 2,
+          "active": 0,
+          "waiting": 2
+        },
+        "limitation": "Database-wide cumulative counters include collector transactions and any other schemas/users. Waiting is server-side wait, not node-pg pool queue time."
+      },
+      "vus": {
+        "status": "OBSERVED",
+        "value": 10,
+        "time": "2026-11-18T15:50:15.178926367Z",
+        "ageMs": 331
+      },
+      "sutPool": {
+        "status": "OBSERVED",
+        "capturedAt": "2026-11-18T15:50:14.843Z",
+        "ageMs": 668,
+        "totalCount": 2,
+        "idleCount": 2,
+        "waitingCount": 0,
+        "limitation": "Caller-provided in-process node-pg pool counters; queue depth is not queue wait latency. Verify sampler/SUT PID/source linkage separately."
+      }
+    },
+    {
+      "at": "2026-11-18T15:50:17.515Z",
+      "elapsedMs": 18443,
+      "sampleDurationMs": 1074,
+      "host": {
+        "cpuTicks": [
+          2017,
+          0,
+          915,
+          225640,
+          93,
+          0,
+          68,
+          298,
+          0,
+          0
+        ],
+        "memoryTotalBytes": 10452459520,
+        "memoryAvailableBytes": 9326469120,
+        "cgroup": {
+          "memoryCurrentBytes": 849436672,
+          "memoryMaxBytes": 8589934592,
+          "cpuMax": "200000 100000",
+          "cpuStat": {
+            "usage_usec": 30957636,
+            "user_usec": 21836323,
+            "system_usec": 9121312,
+            "nice_usec": 0,
+            "nr_periods": 2490,
+            "nr_throttled": 26,
+            "throttled_usec": 1755419,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        "cpus": 3,
+        "limitation": "Host and collector cgroup only; role samples below determine generator/SUT/DB coverage."
+      },
+      "roles": {
+        "generator": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1401,
+          "startTimeTicks": 74230,
+          "cpuUserTicks": 51,
+          "cpuSystemTicks": 16,
+          "rssBytes": 122253312,
+          "cgroup": {
+            "memoryCurrentBytes": 849203200,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 30870402,
+              "user_usec": 21790309,
+              "system_usec": 9080093,
+              "nice_usec": 0,
+              "nr_periods": 2479,
+              "nr_throttled": 26,
+              "throttled_usec": 1755419,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "sut": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1343,
+          "startTimeTicks": 74186,
+          "cpuUserTicks": 515,
+          "cpuSystemTicks": 13,
+          "rssBytes": 51433472,
+          "cgroup": {
+            "memoryCurrentBytes": 849203200,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 30870402,
+              "user_usec": 21790309,
+              "system_usec": 9080093,
+              "nice_usec": 0,
+              "nr_periods": 2479,
+              "nr_throttled": 26,
+              "throttled_usec": 1755419,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "db": {
+          "status": "OBSERVED",
+          "kind": "docker",
+          "cpuPercent": 1.57,
+          "memoryUsageBytes": 571683635.2,
+          "memoryLimitBytes": 8589934592,
+          "pids": 146,
+          "containerId": "55cf21d398d3cbdbc843c25f233d51db230fc813824de1c40350ab5b36b36404",
+          "startedAt": "2026-11-18T15:43:43.349683192Z",
+          "imageId": "sha256:6319d40f2b62c19d6f1ebb862d447b891a2f34ebb05a100d8cfcd7fadf805699",
+          "limits": {
+            "memoryBytes": 2147483648,
+            "nanoCpus": 1000000000,
+            "cpuQuota": 0,
+            "cpuPeriod": 0,
+            "cpusetCpus": ""
+          },
+          "limitation": "Docker one-shot sample; CPU percent is Docker multicore convention, not host-normalized."
+        }
+      },
+      "pg": {
+        "status": "OBSERVED",
+        "databaseIdentity": {
+          "database": "edutrack_s7_tu_final_c899038c05_test",
+          "schema": "s7_tu_qual_044fba68",
+          "pg_version": "14.24",
+          "read_only": "on",
+          "timezone": "UTC",
+          "schema_exists": true
+        },
+        "stats": {
+          "numbackends": 4,
+          "xact_commit": "663",
+          "xact_rollback": "16",
+          "blks_read": "4376",
+          "blks_hit": "2694089",
+          "tup_returned": "821703",
+          "tup_fetched": "418585",
+          "tup_inserted": "140968",
+          "tup_updated": "934",
+          "tup_deleted": "3",
+          "conflicts": "0",
+          "deadlocks": "0",
+          "temp_files": "1",
+          "temp_bytes": "2799000"
+        },
+        "activity": {
+          "connections": 3,
+          "active": 0,
+          "waiting": 3
+        },
+        "limitation": "Database-wide cumulative counters include collector transactions and any other schemas/users. Waiting is server-side wait, not node-pg pool queue time."
+      },
+      "vus": {
+        "status": "OBSERVED",
+        "value": 10,
+        "time": "2026-11-18T15:50:18.178287208Z",
+        "ageMs": 408
+      },
+      "sutPool": {
+        "status": "OBSERVED",
+        "capturedAt": "2026-11-18T15:50:17.850Z",
+        "ageMs": 738,
+        "totalCount": 3,
+        "idleCount": 3,
+        "waitingCount": 0,
+        "limitation": "Caller-provided in-process node-pg pool counters; queue depth is not queue wait latency. Verify sampler/SUT PID/source linkage separately."
+      }
+    },
+    {
+      "at": "2026-11-18T15:50:19.073Z",
+      "elapsedMs": 20001,
+      "sampleDurationMs": 1516,
+      "host": {
+        "cpuTicks": [
+          2031,
+          0,
+          920,
+          226219,
+          93,
+          0,
+          69,
+          300,
+          0,
+          0
+        ],
+        "memoryTotalBytes": 10452459520,
+        "memoryAvailableBytes": 9327939584,
+        "cgroup": {
+          "memoryCurrentBytes": 851877888,
+          "memoryMaxBytes": 8589934592,
+          "cpuMax": "200000 100000",
+          "cpuStat": {
+            "usage_usec": 31149211,
+            "user_usec": 21977681,
+            "system_usec": 9171530,
+            "nice_usec": 0,
+            "nr_periods": 2510,
+            "nr_throttled": 26,
+            "throttled_usec": 1755419,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        "cpus": 3,
+        "limitation": "Host and collector cgroup only; role samples below determine generator/SUT/DB coverage."
+      },
+      "roles": {
+        "generator": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1401,
+          "startTimeTicks": 74230,
+          "cpuUserTicks": 51,
+          "cpuSystemTicks": 16,
+          "rssBytes": 122380288,
+          "cgroup": {
+            "memoryCurrentBytes": 849436672,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 30962444,
+              "user_usec": 21839715,
+              "system_usec": 9122729,
+              "nice_usec": 0,
+              "nr_periods": 2495,
+              "nr_throttled": 26,
+              "throttled_usec": 1755419,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "sut": {
+          "status": "OBSERVED",
+          "kind": "pid",
+          "pid": 1343,
+          "startTimeTicks": 74186,
+          "cpuUserTicks": 515,
+          "cpuSystemTicks": 13,
+          "rssBytes": 51433472,
+          "cgroup": {
+            "memoryCurrentBytes": 849436672,
+            "memoryMaxBytes": 8589934592,
+            "cpuMax": "200000 100000",
+            "cpuStat": {
+              "usage_usec": 30962444,
+              "user_usec": 21839715,
+              "system_usec": 9122729,
+              "nice_usec": 0,
+              "nr_periods": 2495,
+              "nr_throttled": 26,
+              "throttled_usec": 1755419,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "limitation": "One process, not all descendants/container/remote resources; CPU ticks are cumulative USER_HZ counters."
+        },
+        "db": {
+          "status": "OBSERVED",
+          "kind": "docker",
+          "cpuPercent": 10.23,
+          "memoryUsageBytes": 573361356.8,
+          "memoryLimitBytes": 8589934592,
+          "pids": 146,
+          "containerId": "55cf21d398d3cbdbc843c25f233d51db230fc813824de1c40350ab5b36b36404",
+          "startedAt": "2026-11-18T15:43:43.349683192Z",
+          "imageId": "sha256:6319d40f2b62c19d6f1ebb862d447b891a2f34ebb05a100d8cfcd7fadf805699",
+          "limits": {
+            "memoryBytes": 2147483648,
+            "nanoCpus": 1000000000,
+            "cpuQuota": 0,
+            "cpuPeriod": 0,
+            "cpusetCpus": ""
+          },
+          "limitation": "Docker one-shot sample; CPU percent is Docker multicore convention, not host-normalized."
+        }
+      },
+      "pg": {
+        "status": "OBSERVED",
+        "databaseIdentity": {
+          "database": "edutrack_s7_tu_final_c899038c05_test",
+          "schema": "s7_tu_qual_044fba68",
+          "pg_version": "14.24",
+          "read_only": "on",
+          "timezone": "UTC",
+          "schema_exists": true
+        },
+        "stats": {
+          "numbackends": 4,
+          "xact_commit": "758",
+          "xact_rollback": "17",
+          "blks_read": "4376",
+          "blks_hit": "2697984",
+          "tup_returned": "832754",
+          "tup_fetched": "420514",
+          "tup_inserted": "140968",
+          "tup_updated": "934",
+          "tup_deleted": "3",
+          "conflicts": "0",
+          "deadlocks": "0",
+          "temp_files": "1",
+          "temp_bytes": "2799000"
+        },
+        "activity": {
+          "connections": 3,
+          "active": 0,
+          "waiting": 3
+        },
+        "limitation": "Database-wide cumulative counters include collector transactions and any other schemas/users. Waiting is server-side wait, not node-pg pool queue time."
+      },
+      "vus": {
+        "status": "OBSERVED",
+        "value": 10,
+        "time": "2026-11-18T15:50:20.178363178Z",
+        "ageMs": 408
+      },
+      "sutPool": {
+        "status": "OBSERVED",
+        "capturedAt": "2026-11-18T15:50:19.853Z",
+        "ageMs": 736,
+        "totalCount": 3,
+        "idleCount": 3,
+        "waitingCount": 0,
+        "limitation": "Caller-provided in-process node-pg pool counters; queue depth is not queue wait latency. Verify sampler/SUT PID/source linkage separately."
+      }
+    }
+  ],
+  "omissions": [],
+  "observedHardware": {
+    "host": {
+      "cpus": 3,
+      "memoryTotalBytes": 10452459520,
+      "cgroupMemoryMax": 8589934592,
+      "cgroupCpuMax": "200000 100000"
+    },
+    "roles": {
+      "generator": {
+        "status": "OBSERVED",
+        "kind": "pid",
+        "limits": {
+          "memoryMaxBytes": 8589934592,
+          "cpuMax": "200000 100000"
+        }
+      },
+      "sut": {
+        "status": "OBSERVED",
+        "kind": "pid",
+        "limits": {
+          "memoryMaxBytes": 8589934592,
+          "cpuMax": "200000 100000"
+        }
+      },
+      "db": {
+        "status": "OBSERVED",
+        "kind": "docker",
+        "limits": {
+          "memoryBytes": 2147483648,
+          "nanoCpus": 1000000000,
+          "cpuQuota": 0,
+          "cpuPeriod": 0,
+          "cpusetCpus": ""
+        },
+        "imageId": "sha256:6319d40f2b62c19d6f1ebb862d447b891a2f34ebb05a100d8cfcd7fadf805699"
+      }
+    }
+  },
+  "observedHardwareSha256": "a94d311fd63680859a87ca5a5b2fe4cfb267efecdadf48897e156087b6f2c56d",
+  "status": "CAPTURED_REVIEW_REQUIRED",
+  "fullLoadResult": false,
+  "limitations": [
+    "No workload was started by this collector. Plumbing capture never establishes 100/1000-VU readiness or NFR-05.",
+    "Review sample gaps, role placement/capacity, k6 VU coverage during steady, and clean before/after snapshots; no bare validity flags are emitted.",
+    "Node-pg application pool queue time and per-request errors/throughput require application/k6 evidence; PG wait counts cannot substitute.",
+    "k6 JSON is tailed to last 1 MiB; missing/stale points remain unavailable, never inferred from identity counts or configured VUs."
+  ]
+}

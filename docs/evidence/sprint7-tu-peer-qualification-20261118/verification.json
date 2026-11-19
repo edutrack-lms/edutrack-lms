@@ -1,0 +1,160 @@
+{
+  "recordedAt": "2026-11-18T15:58:23.100510+00:00",
+  "executor": "Codex assisting Pham Van Tu",
+  "workBranch": "chore/tu-s7-target-qualification-20261118",
+  "applicationRelease": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+  "reviewedQaHead": "d2f6c07044a028cfc45de6f34e372770212aed85",
+  "expectedDocumentHead": "7ff15d18e57330a5bd243fad537845dd5027a583",
+  "outcomes": {
+    "qaReview": "REQUEST_CHANGES_SUBMITTED",
+    "secLocalTarget": "MAPPING_CONFIRMED_FOR_COMPOSE_SCOPE_PEER_SUBMISSION_PENDING",
+    "qualificationTransport": "PASS_10VU_30S",
+    "qualificationResources": "BLOCKED_RESOURCE_ENVELOPE_MISMATCH",
+    "officialExpected": "DOCUMENT_RECEIVED_RAW_ADAPTER_PEER_MAPPING_PENDING",
+    "fullCampaign": "NOT_RUN",
+    "sharedRollout": "ROLLOUT_PENDING"
+  },
+  "reusedEvidence": {
+    "backendFrontendMigrationsUnchanged": [
+      {
+        "from": "bffaef7f8bf2e3ea71b96916a9239f95610cb876",
+        "to": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+        "scopes": [
+          "backend/index.js",
+          "backend/config",
+          "backend/services",
+          "backend/routes",
+          "backend/middleware",
+          "frontend/src",
+          "migrations"
+        ],
+        "unchanged": true
+      },
+      {
+        "from": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+        "to": "d2f6c07044a028cfc45de6f34e372770212aed85",
+        "scopes": [
+          "backend/index.js",
+          "backend/config",
+          "backend/services",
+          "backend/routes",
+          "backend/middleware",
+          "frontend/src",
+          "migrations"
+        ],
+        "unchanged": true
+      }
+    ],
+    "qaSourceAndArtifactHashCount": 77,
+    "ciRuns": [
+      44306333538,
+      44306333445
+    ],
+    "ciJobsAllSuccess": 4,
+    "ciTestMergeShortSha": "b90743e",
+    "oldCorsSource": "bffaef7; existing12+1browser checks, not rerun here",
+    "oldBodyIsolationSource": "bffaef7; existing32GET/4negativecontrols, not rerun here",
+    "newLocalControls": "21guard tests plus10runner infrastructure controls; zero official S7 expected passes"
+  },
+  "artifacts": [
+    {
+      "path": "docs/evidence/sprint7-tu-peer-qualification-20261118/qa-source-integrity.json",
+      "sha256": "464aabf073d19bc6a61bcc9d884e8251cbf9563a04aa8706f7d7dc07c2ec59f4",
+      "bytes": 16880
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-peer-qualification-20261118/qa-raw-binding-proof.json",
+      "sha256": "475c1143fc2c2bdea7570668d98805435d8f5ce6c668f468b04414ad5cf6757d",
+      "bytes": 717
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-peer-qualification-20261118/expected-intake.json",
+      "sha256": "94a96a876a4dd01502af11cfe332eeb15285421b1bdcaf5fc75dfe5be2cdef32",
+      "bytes": 2825
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-peer-qualification-20261118/qualification-resource-assessment.json",
+      "sha256": "c77fa46875a016f31a8a185ae242380256abc20f18475204a27d79c6c385b603",
+      "bytes": 2205
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-peer-qualification-20261118/qualification-transport.json",
+      "sha256": "152515cefb04f5e581304615e686e3160a9e0fd22b3b8f902fa8a9b0f84ed6e8",
+      "bytes": 6384
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-peer-qualification-20261118/qualification-monitor.json",
+      "sha256": "7b6a997ef9d4759d5ea3b6349e0f05b5a976b71927f87c2bbc89796c2d964bc5",
+      "bytes": 61782
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-peer-qualification-20261118/qualification-before.json",
+      "sha256": "f371176483dd0da0b95bd976421a210e7df21dcf453115cee3fd03da84472abb",
+      "bytes": 37027
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-peer-qualification-20261118/qualification-after.json",
+      "sha256": "b3b97dc2bf751cfb2a24c10857e037f4070ab7aece90d560532a1a06f806d669",
+      "bytes": 37018
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-peer-qualification-20261118/qualification-summary.json",
+      "sha256": "ae6902aad5bb74160f7b9ed2060ceccb0a3d931661db38d16b9d0f4f51fb180a",
+      "bytes": 4984
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-peer-qualification-20261118/qualification-entrypoint.js",
+      "sha256": "c4d831429fa4888572b12ecd4f277edd1c1552b0019d4a68a3a7c667729ad860",
+      "bytes": 366
+    }
+  ],
+  "privateControls": [
+    {
+      "name": "swap-raw-preload.cjs",
+      "sha256": "289e0609b80f2547202415ce2a3d241a060e09819460e7aed342961356052ab6"
+    },
+    {
+      "name": "check-raw-binding.cjs",
+      "sha256": "335036928434f5c566457ab589e49582f602026f2881fbab3582c011d230a7e1"
+    }
+  ],
+  "qualificationOrchestratorSha256": "cfa221493bf7edf870f4e50751bacd276e92ee3e992f274fa441b2bdabf7c044",
+  "safety": {
+    "knownPrivateValuesScanned": true,
+    "jwtAndDatabaseUriScanPassed": true,
+    "existingApplicationDataNotReset": true,
+    "newSchemasAndTestVolumePreserved": true,
+    "cleanup": {
+      "qaContainerStopped": true,
+      "qaExitCode": 0,
+      "volumePreserved": true,
+      "newFixtureAndReviewSchemasPreserved": true,
+      "generatorStopped": true,
+      "generatorContainerPreserved": true,
+      "sutStoppedByOwnHarness": true
+    },
+    "daemonReconfigured": false,
+    "productPoolOrIndexChanged": false,
+    "migration007Added": false,
+    "neonTouched": false
+  },
+  "limitations": [
+    "Empty collector omissions is not proof of resource isolation or accepted monitoring validity.",
+    "Docker rootless without cgroups does not validate HostConfig CPU/memory declarations.",
+    "Raw/expected source-binding negative control is a QA tooling finding, not a product Backend vulnerability.",
+    "Linh document arithmetic review is not an API/DB/UI comparison or official expected acceptance.",
+    "No fresh Compose build/up,375-test local regression,or browser rerun is claimed; source-identified CI/earlier evidence is reused."
+  ],
+  "reviewDelivery": {
+    "reviewId": 5960443229,
+    "reviewUrl": "https://github.com/edutrack-lms/edutrack-lms/pull/162#pullrequestreview-5960443229",
+    "inlineCommentId": 4617072481,
+    "author": "vantu242006-wq",
+    "authorId": 259241025,
+    "state": "CHANGES_REQUESTED",
+    "commitId": "d2f6c07044a028cfc45de6f34e372770212aed85",
+    "submittedAt": "2026-11-18T16:08:39Z",
+    "separatelyApprovedByUser": true,
+    "verifiedOnGitHub": true
+  }
+}
