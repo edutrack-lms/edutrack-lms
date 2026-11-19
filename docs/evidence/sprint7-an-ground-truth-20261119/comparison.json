@@ -1,0 +1,2881 @@
+{
+  "comparisonKind": "PR163_DOCUMENT_EXPECTATIONS_WITH_CANDIDATE_RAW_MAPPING",
+  "officialAcceptance": "PENDING_RAW_MAPPING_PEER_REVIEW",
+  "officialPass": 0,
+  "uiSha": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+  "backendCheckoutSha": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+  "source": {
+    "sha": "7ff15d18e57330a5bd243fad537845dd5027a583",
+    "path": "docs/sprint7-ground-truth.md",
+    "documentSha256": "f8744b21ce52dc64f9186c7c56209f81f949c455c984efb6a7b2cf6180654e51",
+    "conversion": "CANDIDATE_REQUIRES_LINH_REVIEW"
+  },
+  "checks": [
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/courseId",
+      "expected": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "actual": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/generatedAt",
+      "expected": "2026-11-18T14:00:00.000Z",
+      "actual": "2026-11-18T14:00:00.000Z",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/eligibleStudents",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/length",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/0/moduleId",
+      "expected": "a1000000-0000-4000-8000-000000000001",
+      "actual": "a1000000-0000-4000-8000-000000000001",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/0/title",
+      "expected": "Module A1 - Co ban",
+      "actual": "Module A1 - Co ban",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/0/orderIndex",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/0/requiredLessons",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/0/completedStudents",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/0/eligibleStudents",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/0/completionRate",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/1/moduleId",
+      "expected": "a2000000-0000-4000-8000-000000000002",
+      "actual": "a2000000-0000-4000-8000-000000000002",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/1/title",
+      "expected": "Module A2 - Tu chon",
+      "actual": "Module A2 - Tu chon",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/1/orderIndex",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/1/requiredLessons",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/1/completedStudents",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/1/eligibleStudents",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/modules/1/completionRate",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/basis",
+      "expected": "BEST_STORED_STUDENT_QUIZ_PAIR",
+      "actual": "BEST_STORED_STUDENT_QUIZ_PAIR",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/sampleCount",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/length",
+      "expected": 5,
+      "actual": 5,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/0/key",
+      "expected": "0_20",
+      "actual": "0_20",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/0/lower",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/0/upper",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/0/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/0/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/1/key",
+      "expected": "20_40",
+      "actual": "20_40",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/1/lower",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/1/upper",
+      "expected": 40,
+      "actual": 40,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/1/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/1/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/2/key",
+      "expected": "40_60",
+      "actual": "40_60",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/2/lower",
+      "expected": 40,
+      "actual": 40,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/2/upper",
+      "expected": 60,
+      "actual": 60,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/2/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/2/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/3/key",
+      "expected": "60_80",
+      "actual": "60_80",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/3/lower",
+      "expected": 60,
+      "actual": 60,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/3/upper",
+      "expected": 80,
+      "actual": 80,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/3/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/3/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/4/key",
+      "expected": "80_100",
+      "actual": "80_100",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/4/lower",
+      "expected": 80,
+      "actual": 80,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/4/upper",
+      "expected": 100,
+      "actual": 100,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/4/upperInclusive",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-A",
+      "id": "S7-A-OVERVIEW/scoreHistogram/bins/4/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/courseId",
+      "expected": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "actual": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/generatedAt",
+      "expected": "2026-11-18T14:00:00.000Z",
+      "actual": "2026-11-18T14:00:00.000Z",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/eligibleStudents",
+      "expected": 4,
+      "actual": 4,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/length",
+      "expected": 3,
+      "actual": 3,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/0/moduleId",
+      "expected": "b1000000-0000-4000-8000-000000000001",
+      "actual": "b1000000-0000-4000-8000-000000000001",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/0/title",
+      "expected": "Module B1 - Co ban",
+      "actual": "Module B1 - Co ban",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/0/orderIndex",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/0/requiredLessons",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/0/completedStudents",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/0/eligibleStudents",
+      "expected": 4,
+      "actual": 4,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/0/completionRate",
+      "expected": 50,
+      "actual": 50,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/1/moduleId",
+      "expected": "b2000000-0000-4000-8000-000000000002",
+      "actual": "b2000000-0000-4000-8000-000000000002",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/1/title",
+      "expected": "Module B2 - Bo tro",
+      "actual": "Module B2 - Bo tro",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/1/orderIndex",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/1/requiredLessons",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/1/completedStudents",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/1/eligibleStudents",
+      "expected": 4,
+      "actual": 4,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/1/completionRate",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/2/moduleId",
+      "expected": "b3000000-0000-4000-8000-000000000003",
+      "actual": "b3000000-0000-4000-8000-000000000003",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/2/title",
+      "expected": "Module B3 - Nang cao",
+      "actual": "Module B3 - Nang cao",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/2/orderIndex",
+      "expected": 3,
+      "actual": 3,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/2/requiredLessons",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/2/completedStudents",
+      "expected": 4,
+      "actual": 4,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/2/eligibleStudents",
+      "expected": 4,
+      "actual": 4,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/modules/2/completionRate",
+      "expected": 100,
+      "actual": 100,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/basis",
+      "expected": "BEST_STORED_STUDENT_QUIZ_PAIR",
+      "actual": "BEST_STORED_STUDENT_QUIZ_PAIR",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/sampleCount",
+      "expected": 10,
+      "actual": 10,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/length",
+      "expected": 5,
+      "actual": 5,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/0/key",
+      "expected": "0_20",
+      "actual": "0_20",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/0/lower",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/0/upper",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/0/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/0/count",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/1/key",
+      "expected": "20_40",
+      "actual": "20_40",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/1/lower",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/1/upper",
+      "expected": 40,
+      "actual": 40,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/1/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/1/count",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/2/key",
+      "expected": "40_60",
+      "actual": "40_60",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/2/lower",
+      "expected": 40,
+      "actual": 40,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/2/upper",
+      "expected": 60,
+      "actual": 60,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/2/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/2/count",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/3/key",
+      "expected": "60_80",
+      "actual": "60_80",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/3/lower",
+      "expected": 60,
+      "actual": 60,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/3/upper",
+      "expected": 80,
+      "actual": 80,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/3/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/3/count",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/4/key",
+      "expected": "80_100",
+      "actual": "80_100",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/4/lower",
+      "expected": 80,
+      "actual": 80,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/4/upper",
+      "expected": 100,
+      "actual": 100,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/4/upperInclusive",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-B",
+      "id": "S7-B-OVERVIEW/scoreHistogram/bins/4/count",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-A",
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "expected": [
+        "2",
+        "0 / 0",
+        "Chưa có dữ liệu"
+      ],
+      "actual": [
+        "2",
+        "0 / 0",
+        "Chưa có dữ liệu"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-A",
+      "id": "a2000000-0000-4000-8000-000000000002",
+      "expected": [
+        "0",
+        "0 / 0",
+        "Module chưa có bài bắt buộc"
+      ],
+      "actual": [
+        "0",
+        "0 / 0",
+        "Module chưa có bài bắt buộc"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-A",
+      "id": "histogram",
+      "expected": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "actual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-B",
+      "id": "b1000000-0000-4000-8000-000000000001",
+      "expected": [
+        "2",
+        "2 / 4",
+        "50%"
+      ],
+      "actual": [
+        "2",
+        "2 / 4",
+        "50%"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-B",
+      "id": "b2000000-0000-4000-8000-000000000002",
+      "expected": [
+        "0",
+        "0 / 4",
+        "Module chưa có bài bắt buộc"
+      ],
+      "actual": [
+        "0",
+        "0 / 4",
+        "Module chưa có bài bắt buộc"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-B",
+      "id": "b3000000-0000-4000-8000-000000000003",
+      "expected": [
+        "1",
+        "4 / 4",
+        "100%"
+      ],
+      "actual": [
+        "1",
+        "4 / 4",
+        "100%"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-B",
+      "id": "histogram",
+      "expected": [
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "actual": [
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/courseId",
+      "expected": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+      "actual": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/generatedAt",
+      "expected": "2026-11-18T14:00:00.000Z",
+      "actual": "2026-11-18T14:00:00.000Z",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/length",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/videoId",
+      "expected": "c0000000-0000-4000-8000-000000000001",
+      "actual": "c0000000-0000-4000-8000-000000000001",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/lessonId",
+      "expected": "c1000000-0000-4000-8000-000000000001",
+      "actual": "c1000000-0000-4000-8000-000000000001",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/title",
+      "expected": "Bai 1 - Video huong dan",
+      "actual": "Bai 1 - Video huong dan",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/duration",
+      "expected": 600,
+      "actual": 600,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/totalWatchTime",
+      "expected": 940,
+      "actual": 940,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionSampleSessions",
+      "expected": 5,
+      "actual": 5,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/excludedPositionSessions",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/completionSessions",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/videoCompletionRate",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/length",
+      "expected": 10,
+      "actual": 10,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/0/key",
+      "expected": "0_10",
+      "actual": "0_10",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/0/lowerPercent",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/0/upperPercent",
+      "expected": 10,
+      "actual": 10,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/0/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/0/count",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/1/key",
+      "expected": "10_20",
+      "actual": "10_20",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/1/lowerPercent",
+      "expected": 10,
+      "actual": 10,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/1/upperPercent",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/1/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/1/count",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/2/key",
+      "expected": "20_30",
+      "actual": "20_30",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/2/lowerPercent",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/2/upperPercent",
+      "expected": 30,
+      "actual": 30,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/2/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/2/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/3/key",
+      "expected": "30_40",
+      "actual": "30_40",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/3/lowerPercent",
+      "expected": 30,
+      "actual": 30,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/3/upperPercent",
+      "expected": 40,
+      "actual": 40,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/3/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/3/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/4/key",
+      "expected": "40_50",
+      "actual": "40_50",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/4/lowerPercent",
+      "expected": 40,
+      "actual": 40,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/4/upperPercent",
+      "expected": 50,
+      "actual": 50,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/4/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/4/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/5/key",
+      "expected": "50_60",
+      "actual": "50_60",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/5/lowerPercent",
+      "expected": 50,
+      "actual": 50,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/5/upperPercent",
+      "expected": 60,
+      "actual": 60,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/5/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/5/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/6/key",
+      "expected": "60_70",
+      "actual": "60_70",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/6/lowerPercent",
+      "expected": 60,
+      "actual": 60,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/6/upperPercent",
+      "expected": 70,
+      "actual": 70,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/6/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/6/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/7/key",
+      "expected": "70_80",
+      "actual": "70_80",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/7/lowerPercent",
+      "expected": 70,
+      "actual": 70,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/7/upperPercent",
+      "expected": 80,
+      "actual": 80,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/7/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/7/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/8/key",
+      "expected": "80_90",
+      "actual": "80_90",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/8/lowerPercent",
+      "expected": 80,
+      "actual": 80,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/8/upperPercent",
+      "expected": 90,
+      "actual": 90,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/8/upperInclusive",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/8/count",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/9/key",
+      "expected": "90_100",
+      "actual": "90_100",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/9/lowerPercent",
+      "expected": 90,
+      "actual": 90,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/9/upperPercent",
+      "expected": 100,
+      "actual": 100,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/9/upperInclusive",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/positionBins/9/count",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/dropOffProxy/method",
+      "expected": "MAX_POSITION_SESSION_PROXY",
+      "actual": "MAX_POSITION_SESSION_PROXY",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/dropOffProxy/binKey",
+      "expected": "0_10",
+      "actual": "0_10",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/dropOffProxy/count",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/items/0/dropOffProxy/shareOfSample",
+      "expected": 40,
+      "actual": 40,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/page",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/limit",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-VIDEOS/total",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/courseId",
+      "expected": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+      "actual": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/generatedAt",
+      "expected": "2026-11-18T14:00:00.000Z",
+      "actual": "2026-11-18T14:00:00.000Z",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/length",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/quizId",
+      "expected": "c0000000-0000-4000-8000-000000000002",
+      "actual": "c0000000-0000-4000-8000-000000000002",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/lessonId",
+      "expected": "c1000000-0000-4000-8000-000000000002",
+      "actual": "c1000000-0000-4000-8000-000000000002",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/title",
+      "expected": "Bài 2 - Kiểm tra kiến thức C1",
+      "actual": "Bài 2 - Kiểm tra kiến thức C1",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/eligibleStudents",
+      "expected": 4,
+      "actual": 4,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/attemptedStudents",
+      "expected": 3,
+      "actual": 3,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/submittedStudents",
+      "expected": 3,
+      "actual": 3,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/submittedAttempts",
+      "expected": 4,
+      "actual": 4,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/averageScore",
+      "expected": 50,
+      "actual": 50,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/passRate",
+      "expected": 33.33,
+      "actual": 33.33,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/attemptRate",
+      "expected": 75,
+      "actual": 75,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/hardestQuestion/questionId",
+      "expected": "c2000000-0000-4000-8000-000000000002",
+      "actual": "c2000000-0000-4000-8000-000000000002",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/hardestQuestion/orderIndex",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/hardestQuestion/correctAttempts",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/hardestQuestion/submittedAttempts",
+      "expected": 4,
+      "actual": 4,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/items/0/hardestQuestion/successRate",
+      "expected": 25,
+      "actual": 25,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/page",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/limit",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-C",
+      "id": "S7-C-QUIZZES/total",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-C",
+      "id": "video-row",
+      "expected": [
+        "940 giây",
+        "5 / 1",
+        "1 phiên · 20%",
+        "[0, 10)% · 2 phiên · 40% mẫu"
+      ],
+      "actual": [
+        "940 giây",
+        "5 / 1",
+        "1 phiên · 20%",
+        "[0, 10)% · 2 phiên · 40% mẫu"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-C",
+      "id": "position-bins",
+      "expected": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      "actual": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-C",
+      "id": "quiz-row",
+      "expected": [
+        "3 / 4",
+        "3 học viên / 4 lượt",
+        "50 / 100",
+        "33.33%",
+        "75%",
+        "Câu (thứ tự 2) · 25% đúng1 / 4 lượt"
+      ],
+      "actual": [
+        "3 / 4",
+        "3 học viên / 4 lượt",
+        "50 / 100",
+        "33.33%",
+        "75%",
+        "Câu (thứ tự 2) · 25% đúng1 / 4 lượt"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/courseId",
+      "expected": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+      "actual": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/generatedAt",
+      "expected": "2026-11-18T12:00:00.000Z",
+      "actual": "2026-11-18T12:00:00.000Z",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/summary/activeStudents",
+      "expected": 5,
+      "actual": 5,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/summary/highRisk",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/summary/moderateRisk",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/summary/onTrack",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/length",
+      "expected": 5,
+      "actual": 5,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/studentId",
+      "expected": "d0100000-0000-4000-8000-000000000001",
+      "actual": "d0100000-0000-4000-8000-000000000001",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/name",
+      "expected": "Nguyen Van D1",
+      "actual": "Nguyen Van D1",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/enrolledAt",
+      "expected": "2026-10-01T00:00:00.000Z",
+      "actual": "2026-10-01T00:00:00.000000Z",
+      "status": "FAIL"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/riskLevel",
+      "expected": "HIGH_RISK",
+      "actual": "HIGH_RISK",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/reasons/length",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/reasons/0",
+      "expected": "NO_VIDEO_PROGRESS_OVER_7_DAYS",
+      "actual": "NO_VIDEO_PROGRESS_OVER_7_DAYS",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/reasons/1",
+      "expected": "AVERAGE_QUIZ_SCORE_BELOW_50",
+      "actual": "AVERAGE_QUIZ_SCORE_BELOW_50",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/metrics/lastActivityAt",
+      "expected": "2026-11-01T00:00:00.000Z",
+      "actual": "2026-11-01T00:00:00.000000Z",
+      "status": "FAIL"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/metrics/daysInactive",
+      "expected": 17.5,
+      "actual": 17.5,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/metrics/averageQuizScore",
+      "expected": 35,
+      "actual": 35,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/metrics/submittedQuizCount",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/metrics/courseProgress/requiredLessons",
+      "expected": 2,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/metrics/courseProgress/completedLessons",
+      "expected": 0,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/metrics/courseProgress/percent",
+      "expected": 0,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/0/metrics/courseProgress/completed",
+      "expected": false,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/studentId",
+      "expected": "d0200000-0000-4000-8000-000000000002",
+      "actual": "d0200000-0000-4000-8000-000000000002",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/name",
+      "expected": "Tran Thi D2",
+      "actual": "Tran Thi D2",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/enrolledAt",
+      "expected": "2026-10-01T00:00:00.000Z",
+      "actual": "2026-10-01T00:00:00.000000Z",
+      "status": "FAIL"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/riskLevel",
+      "expected": "MODERATE_RISK",
+      "actual": "MODERATE_RISK",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/reasons/length",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/reasons/0",
+      "expected": "NO_VIDEO_PROGRESS_OVER_7_DAYS",
+      "actual": "NO_VIDEO_PROGRESS_OVER_7_DAYS",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/metrics/lastActivityAt",
+      "expected": "2026-11-05T12:00:00.000Z",
+      "actual": "2026-11-05T12:00:00.000000Z",
+      "status": "FAIL"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/metrics/daysInactive",
+      "expected": 13,
+      "actual": 13,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/metrics/averageQuizScore",
+      "expected": 85,
+      "actual": 85,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/metrics/submittedQuizCount",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/metrics/courseProgress/requiredLessons",
+      "expected": 2,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/metrics/courseProgress/completedLessons",
+      "expected": 1,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/metrics/courseProgress/percent",
+      "expected": 50,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/1/metrics/courseProgress/completed",
+      "expected": false,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/studentId",
+      "expected": "d0300000-0000-4000-8000-000000000003",
+      "actual": "d0300000-0000-4000-8000-000000000003",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/name",
+      "expected": "Le Van D3",
+      "actual": "Le Van D3",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/enrolledAt",
+      "expected": "2026-10-01T00:00:00.000Z",
+      "actual": "2026-10-01T00:00:00.000000Z",
+      "status": "FAIL"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/riskLevel",
+      "expected": "MODERATE_RISK",
+      "actual": "MODERATE_RISK",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/reasons/length",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/reasons/0",
+      "expected": "AVERAGE_QUIZ_SCORE_BELOW_50",
+      "actual": "AVERAGE_QUIZ_SCORE_BELOW_50",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/metrics/lastActivityAt",
+      "expected": "2026-11-16T12:00:00.000Z",
+      "actual": "2026-11-16T12:00:00.000000Z",
+      "status": "FAIL"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/metrics/daysInactive",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/metrics/averageQuizScore",
+      "expected": 50,
+      "actual": 50,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/metrics/submittedQuizCount",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/metrics/courseProgress/requiredLessons",
+      "expected": 2,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/metrics/courseProgress/completedLessons",
+      "expected": 1,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/metrics/courseProgress/percent",
+      "expected": 50,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/2/metrics/courseProgress/completed",
+      "expected": false,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/studentId",
+      "expected": "d0400000-0000-4000-8000-000000000004",
+      "actual": "d0400000-0000-4000-8000-000000000004",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/name",
+      "expected": "Pham Thi D4",
+      "actual": "Pham Thi D4",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/enrolledAt",
+      "expected": "2026-11-11T12:00:00.000Z",
+      "actual": "2026-11-11T12:00:00.000000Z",
+      "status": "FAIL"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/riskLevel",
+      "expected": "ON_TRACK",
+      "actual": "ON_TRACK",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/reasons/length",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/reasons/0",
+      "expected": "NEW_ENROLLMENT_GRACE_PERIOD",
+      "actual": "NEW_ENROLLMENT_GRACE_PERIOD",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/metrics/lastActivityAt",
+      "expected": "2026-11-11T12:00:00.000Z",
+      "actual": "2026-11-11T12:00:00.000000Z",
+      "status": "FAIL"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/metrics/daysInactive",
+      "expected": 7,
+      "actual": 7,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/metrics/averageQuizScore",
+      "expected": 40,
+      "actual": 40,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/metrics/submittedQuizCount",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/metrics/courseProgress/requiredLessons",
+      "expected": 2,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/metrics/courseProgress/completedLessons",
+      "expected": 0,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/metrics/courseProgress/percent",
+      "expected": 0,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/3/metrics/courseProgress/completed",
+      "expected": false,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/studentId",
+      "expected": "d0500000-0000-4000-8000-000000000005",
+      "actual": "d0500000-0000-4000-8000-000000000005",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/name",
+      "expected": "Hoang Van D5",
+      "actual": "Hoang Van D5",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/enrolledAt",
+      "expected": "2026-10-01T00:00:00.000Z",
+      "actual": "2026-10-01T00:00:00.000000Z",
+      "status": "FAIL"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/riskLevel",
+      "expected": "ON_TRACK",
+      "actual": "ON_TRACK",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/reasons/length",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/reasons/0",
+      "expected": "NO_QUIZ_SUBMISSION",
+      "actual": "NO_QUIZ_SUBMISSION",
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/metrics/lastActivityAt",
+      "expected": "2026-11-17T12:00:00.000Z",
+      "actual": "2026-11-17T12:00:00.000000Z",
+      "status": "FAIL"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/metrics/daysInactive",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/metrics/averageQuizScore",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/metrics/submittedQuizCount",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/metrics/courseProgress/requiredLessons",
+      "expected": 2,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/metrics/courseProgress/completedLessons",
+      "expected": 1,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/metrics/courseProgress/percent",
+      "expected": 50,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/items/4/metrics/courseProgress/completed",
+      "expected": false,
+      "actualMissing": true,
+      "status": "SKIP"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/page",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/limit",
+      "expected": 20,
+      "actual": 20,
+      "status": "PASS"
+    },
+    {
+      "channel": "api",
+      "dataset": "S7-D",
+      "id": "S7-D-RISK/total",
+      "expected": 5,
+      "actual": 5,
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "summary",
+      "expected": [
+        "5",
+        "1",
+        "2",
+        "2"
+      ],
+      "actual": [
+        "5",
+        "1",
+        "2",
+        "2"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "student-order",
+      "expected": [
+        "d0100000-0000-4000-8000-000000000001",
+        "d0200000-0000-4000-8000-000000000002",
+        "d0300000-0000-4000-8000-000000000003",
+        "d0400000-0000-4000-8000-000000000004",
+        "d0500000-0000-4000-8000-000000000005"
+      ],
+      "actual": [
+        "d0100000-0000-4000-8000-000000000001",
+        "d0200000-0000-4000-8000-000000000002",
+        "d0300000-0000-4000-8000-000000000003",
+        "d0400000-0000-4000-8000-000000000004",
+        "d0500000-0000-4000-8000-000000000005"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "d0100000-0000-4000-8000-000000000001-flag-and-score",
+      "expected": [
+        "Cảnh báo cao",
+        "35 / 1002 quiz đã nộp"
+      ],
+      "actual": [
+        "Cảnh báo cao",
+        "35 / 1002 quiz đã nộp"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "d0100000-0000-4000-8000-000000000001-timestamp",
+      "expected": [
+        "2026-10-01T00:00:00.000Z",
+        "2026-11-01T00:00:00.000Z"
+      ],
+      "actual": [
+        "2026-10-01T00:00:00.000000Z",
+        "2026-11-01T00:00:00.000000Z"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "d0200000-0000-4000-8000-000000000002-flag-and-score",
+      "expected": [
+        "Cảnh báo vừa",
+        "85 / 1002 quiz đã nộp"
+      ],
+      "actual": [
+        "Cảnh báo vừa",
+        "85 / 1002 quiz đã nộp"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "d0200000-0000-4000-8000-000000000002-timestamp",
+      "expected": [
+        "2026-10-01T00:00:00.000Z",
+        "2026-11-05T12:00:00.000Z"
+      ],
+      "actual": [
+        "2026-10-01T00:00:00.000000Z",
+        "2026-11-05T12:00:00.000000Z"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "d0300000-0000-4000-8000-000000000003-flag-and-score",
+      "expected": [
+        "Cảnh báo vừa",
+        "50 / 1002 quiz đã nộp"
+      ],
+      "actual": [
+        "Cảnh báo vừa",
+        "50 / 1002 quiz đã nộp"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "d0300000-0000-4000-8000-000000000003-timestamp",
+      "expected": [
+        "2026-10-01T00:00:00.000Z",
+        "2026-11-16T12:00:00.000Z"
+      ],
+      "actual": [
+        "2026-10-01T00:00:00.000000Z",
+        "2026-11-16T12:00:00.000000Z"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "d0400000-0000-4000-8000-000000000004-flag-and-score",
+      "expected": [
+        "Chưa có cảnh báo",
+        "40 / 1001 quiz đã nộp"
+      ],
+      "actual": [
+        "Chưa có cảnh báo",
+        "40 / 1001 quiz đã nộp"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "d0400000-0000-4000-8000-000000000004-timestamp",
+      "expected": [
+        "2026-11-11T12:00:00.000Z",
+        "2026-11-11T12:00:00.000Z"
+      ],
+      "actual": [
+        "2026-11-11T12:00:00.000000Z",
+        "2026-11-11T12:00:00.000000Z"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "d0500000-0000-4000-8000-000000000005-flag-and-score",
+      "expected": [
+        "Chưa có cảnh báo",
+        "Chưa có bài nộp quiz0 quiz đã nộp"
+      ],
+      "actual": [
+        "Chưa có cảnh báo",
+        "Chưa có bài nộp quiz0 quiz đã nộp"
+      ],
+      "status": "PASS"
+    },
+    {
+      "channel": "ui",
+      "dataset": "S7-D",
+      "id": "d0500000-0000-4000-8000-000000000005-timestamp",
+      "expected": [
+        "2026-10-01T00:00:00.000Z",
+        "2026-11-17T12:00:00.000Z"
+      ],
+      "actual": [
+        "2026-10-01T00:00:00.000000Z",
+        "2026-11-17T12:00:00.000000Z"
+      ],
+      "status": "FAIL"
+    }
+  ],
+  "readOnlyChecks": [
+    {
+      "pack": "AB",
+      "mutationStatuses": [
+        405,
+        405,
+        405
+      ],
+      "inventoryUnchanged": true
+    },
+    {
+      "pack": "C",
+      "mutationStatuses": [
+        405,
+        405,
+        405
+      ],
+      "inventoryUnchanged": true
+    },
+    {
+      "pack": "D",
+      "mutationStatuses": [
+        405,
+        405,
+        405
+      ],
+      "inventoryUnchanged": true
+    }
+  ],
+  "packs": [
+    {
+      "pack": "AB",
+      "rawInputSha256": "7d72ae6581f099b82ec622ec60c343dd5b0f7d3b8375931506bce0e7e3392442",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "assumptions": [
+        "Unspecified UUIDs are deterministic candidate aliases, not UUIDs supplied by Linh.",
+        "Non-business timestamps and synthetic identity metadata are explicit adapter defaults.",
+        "Quiz 3 placement is missing. Candidate uses an optional lesson in Module B3 to preserve declared required counts.",
+        "std_b02 completed only the video in Module B1. The source does not identify which of the two lessons was completed.",
+        "The 59.995 raw-grade scenario is prose only and has no concrete raw answers. It remains untested by this pack."
+      ],
+      "inventory": [
+        {
+          "table": "analytics_snapshots",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answer_options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answers",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "audit_logs",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "courses",
+          "count": 2,
+          "sha256": "f1a2ddf82d66633ea6c5ec20f0d0cdaa6b6962bff93f34210347d19b43135197"
+        },
+        {
+          "table": "enrollments",
+          "count": 5,
+          "sha256": "bee8504e42e1804c247556b370a172e790f251233c7094150579019a05e92793"
+        },
+        {
+          "table": "lesson_progress",
+          "count": 15,
+          "sha256": "9aa35fd35b52fd53e80315b9da62f88c8a820b265698e2ad91fec22b398f3923"
+        },
+        {
+          "table": "lessons",
+          "count": 8,
+          "sha256": "ce368070ea9791464e650512bd714c3bfcb825abcbd6355a0e2c36b754d13c04"
+        },
+        {
+          "table": "modules",
+          "count": 5,
+          "sha256": "aa7732018c2c1c36775c5a74f8e4542a085c384b749c17c3b268271df93b494d"
+        },
+        {
+          "table": "options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "questions",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "quizzes",
+          "count": 4,
+          "sha256": "be864667cb02a1cb586b228e353a68721a13e9eca2e2d2134f0632e26b185c53"
+        },
+        {
+          "table": "submissions",
+          "count": 12,
+          "sha256": "2fac333e10d7c7571d7cb69896e0b965e074b291a669abfaf67071e2344d4b64"
+        },
+        {
+          "table": "users",
+          "count": 6,
+          "sha256": "9b23e324890b002139839d45367df0cb5d985bf0070b47230118a725cf1d2d22"
+        },
+        {
+          "table": "video_assets",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "watch_sessions",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ]
+    },
+    {
+      "pack": "C",
+      "rawInputSha256": "7b128a58f53c6f5ff413e470b246d2cbb37690d303a37cf32d65983ecc7c813a",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "assumptions": [
+        "Unspecified UUIDs are deterministic candidate aliases, not UUIDs supplied by Linh.",
+        "Non-business timestamps and synthetic identity metadata are explicit adapter defaults.",
+        "The source gives no tracking_started_at values. All seven sessions are explicitly marked tracked for this candidate.",
+        "Selected option UUIDs are absent. Awarded points are transcribed from the raw prose. This does not exercise grading."
+      ],
+      "inventory": [
+        {
+          "table": "analytics_snapshots",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answer_options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answers",
+          "count": 7,
+          "sha256": "8518f5f74ad07d456199b755480755fd90172e0debeddb424c01125fcfa7d19c"
+        },
+        {
+          "table": "audit_logs",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "courses",
+          "count": 1,
+          "sha256": "e630ea50a41ef38d9ee26f410c376b9a9dcf21eb3937a3624892002bba7791c7"
+        },
+        {
+          "table": "enrollments",
+          "count": 5,
+          "sha256": "6f25e3ac706b983fc2015fa923f722d79be178afe764c48208b851c194fa6def"
+        },
+        {
+          "table": "lesson_progress",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "lessons",
+          "count": 2,
+          "sha256": "785fba783e70ec36848376f3386986c0860a2c2027009f16491f252655be7706"
+        },
+        {
+          "table": "modules",
+          "count": 1,
+          "sha256": "7fbd2239fb05235b168d3a56fddfb30312f34e2d0bd40df99afc58ddf3f9785a"
+        },
+        {
+          "table": "options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "questions",
+          "count": 2,
+          "sha256": "43b171e0e6e90e333b829c97baa7317a7596b4923be80a7242228d563803a21f"
+        },
+        {
+          "table": "quizzes",
+          "count": 1,
+          "sha256": "908096f3d95dc2b59a53f34a4b66b524d804358d90d369b6ff653141258b7607"
+        },
+        {
+          "table": "submissions",
+          "count": 4,
+          "sha256": "a8ba2c087fc4a847e180fb1c14078ed29e5a5684325f95e2c58f13d2864d57fc"
+        },
+        {
+          "table": "users",
+          "count": 6,
+          "sha256": "872cfa941eb37d11a768dd739120844a0883235a15b5acf8d2f964fb59214c33"
+        },
+        {
+          "table": "video_assets",
+          "count": 1,
+          "sha256": "b6470f92aef9fe2aa0add36724d59ee272e555ad73aa8690507bb445e14b6255"
+        },
+        {
+          "table": "watch_sessions",
+          "count": 7,
+          "sha256": "cd5ba87d7038fc578c147ca71f4f19c3d080d4aedc2e0a8f5fc48d4f3aae7593"
+        }
+      ]
+    },
+    {
+      "pack": "D",
+      "rawInputSha256": "c18773604cecc7c6d863d8fdb3e86c9dc9a4fe57c3fc9f34cb24dbf59b1bccb6",
+      "asOf": "2026-11-18T12:00:00.000Z",
+      "assumptions": [
+        "Unspecified UUIDs are deterministic candidate aliases, not UUIDs supplied by Linh.",
+        "Non-business timestamps and synthetic identity metadata are explicit adapter defaults.",
+        "D required-lesson structure and completed progress rows are missing. Candidate stores only stated video activity and scores.",
+        "All courseProgress assertions for S7-D are excluded pending raw rows from Linh. No values are copied from expected to seed progress."
+      ],
+      "inventory": [
+        {
+          "table": "analytics_snapshots",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answer_options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answers",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "audit_logs",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "courses",
+          "count": 1,
+          "sha256": "7aa2637e84ed1099ad6748e2323cb4d8056dd4846aae82cda19433857a07c0e6"
+        },
+        {
+          "table": "enrollments",
+          "count": 6,
+          "sha256": "3b59f000785021e045fd0a0ccd800a3735619b1150a35992f9bedb8c690385aa"
+        },
+        {
+          "table": "lesson_progress",
+          "count": 5,
+          "sha256": "54ff1f54ea6bad21f2981326bc59b794e3d746f18f7f90551c5ca408a9c5ff93"
+        },
+        {
+          "table": "lessons",
+          "count": 3,
+          "sha256": "b6c53168db0af224754db8325aa9fb458b0dcd8b0a5de73b9bb8987f3ea97c5e"
+        },
+        {
+          "table": "modules",
+          "count": 1,
+          "sha256": "98605191d8b18a745f500d4f0ff255acd2f8dbbd8a63253263d6c4de442757e6"
+        },
+        {
+          "table": "options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "questions",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "quizzes",
+          "count": 2,
+          "sha256": "c0dd383f2ca84ceb28ae68a4913939d49c5c56eb3ae9486cce36224f71aca008"
+        },
+        {
+          "table": "submissions",
+          "count": 8,
+          "sha256": "b029df13940a5a17e54074bb0bdcd2e26a938c78b996f58ae210d2d5d982016b"
+        },
+        {
+          "table": "users",
+          "count": 7,
+          "sha256": "4b9da1d813ce683879a5cc76773c1ce39cde96e393292ce65a737b69e65c299d"
+        },
+        {
+          "table": "video_assets",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "watch_sessions",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ]
+    }
+  ],
+  "runnerSha256": {
+    "linh-document-adapter.cjs": "e2d74a24c9fbe0952798cba8ebef12fa4df3615ba97c8a29c92c9ef9d0bb045a",
+    "document-ui.cjs": "01dad1c0c814866ffb9afd2c0b3d06632c486df36cbf4ea587d68196730ef73c",
+    "view-inventory.cjs": "4a11e150df4740df4b724857d830cab30b8531d761f586496e51b489cbf410ce"
+  },
+  "chromium": "157.0.8103.79",
+  "counts": {
+    "api": {
+      "pass": 241,
+      "fail": 10,
+      "skip": 20
+    },
+    "ui": {
+      "pass": 17,
+      "fail": 5,
+      "skip": 0
+    }
+  },
+  "collectionComplete": true
+}
