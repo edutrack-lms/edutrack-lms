@@ -25,22 +25,34 @@ function privateParent(file, root = ROOT) {
         fail('PRIVATE_DIRECTORY_MODE_0700_REQUIRED');
     return path.join(parent, path.basename(file));
 }
-function readPrivateText(file, root = ROOT, tailBytes = null) {
+function readPrivateBytes(file, root = ROOT, tailBytes = null) {
     const target = privateParent(file, root);
     const fd = fs.openSync(target, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW);
     try {
         const stat = fs.fstatSync(fd);
         if (!stat.isFile() || (stat.mode & 0o777) !== 0o600 || stat.uid !== process.getuid() || (!tailBytes && stat.size > 16 * 1024 * 1024))
             fail('PRIVATE_FILE_MODE_0600_REQUIRED');
-        if (!tailBytes)
-            return fs.readFileSync(fd, 'utf8');
+        if (!tailBytes) {
+            const bytes = fs.readFileSync(fd);
+            if (bytes.length > 16 * 1024 * 1024)
+                fail('PRIVATE_FILE_MODE_0600_REQUIRED');
+            return bytes;
+        }
         const size = Math.min(stat.size, tailBytes), buffer = Buffer.alloc(size);
         fs.readSync(fd, buffer, 0, size, stat.size - size);
-        return buffer.toString('utf8');
+        return buffer;
     }
     finally {
         fs.closeSync(fd);
     }
+}
+function readPrivateText(file, root = ROOT, tailBytes = null) {
+    return readPrivateBytes(file, root, tailBytes).toString('utf8');
+}
+function readPrivateJsonSource(file, root = ROOT) {
+    const bytes = readPrivateBytes(file, root);
+    const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+    return { value: JSON.parse(text), bytes, sha256: sha256(bytes) };
 }
 function readPrivate(file, root = ROOT) {
     return JSON.parse(readPrivateText(file, root));
@@ -397,5 +409,5 @@ function makePool(context) {
     return new Pool({ connectionString: context.url, max: 1, connectionTimeoutMillis: 5000, idleTimeoutMillis: 5000,
         options: `-c search_path=${context.schema} -c timezone=UTC -c statement_timeout=10000 -c default_transaction_read_only=on -c application_name=s7_load_evidence` });
 }
-module.exports = { ROOT, TABLES, sha256, readPrivate, reservePrivate, validateConfig, sourceMetadata, readView, compareSeedRows, captureSnapshot,
+module.exports = { ROOT, TABLES, sha256, readPrivate, readPrivateJsonSource, reservePrivate, validateConfig, sourceMetadata, readView, compareSeedRows, captureSnapshot,
     hostSample, pidSample, participantSample, readK6Vus, readPoolSample, pgSample, collectMonitoring, makePool };

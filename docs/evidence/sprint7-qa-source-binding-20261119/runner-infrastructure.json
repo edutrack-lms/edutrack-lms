@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "AUTOMATED_RUNNER_INFRASTRUCTURE_ONLY",
+  "officialSprint7CasesPassed": 0,
+  "checks": [
+    "new-schema loader and four real HTTP endpoints",
+    "fixed injected clock and null/zero exact comparison",
+    "guest/student authorization",
+    "16-table READ ONLY before/after inventory",
+    "UI assertions kept pending",
+    "technical mode reports zero official passes",
+    "numeric-string oracle mismatch fails",
+    "unknown column rolls fixture transaction back",
+    "read-only UI view keeps fixed clock and denies POST",
+    "changed fixture inventory cannot start UI view",
+    "raw path replacement keeps loaded A and hash A consistent",
+    "raw A with expected hash B is rejected before DB/output creation",
+    "expected path replacement retains captured oracle and captured sourceExpectedSha256"
+  ],
+  "sourceSha256": "b35667c2a838d276a086e1abf94a4f1e7ac9d81f6e380e080d856cfb53c5fe19",
+  "sprint7Acceptance": "PENDING"
+}

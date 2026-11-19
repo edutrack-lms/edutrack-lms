@@ -2,6 +2,7 @@ const test=require('node:test'), assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {spawnSync}=require('node:child_process');
 const {validateInput,validateDatabase,requestPath,sha256}=require('../../scripts/lib/sprint7-official-input.cjs');
+const {readPrivateJsonSource}=require('../../scripts/lib/sprint7-load-evidence.cjs');
 const id='11111111-1111-4111-8111-111111111111',course='22222222-2222-4222-8222-222222222222';
 function fixture() {
   const raw={version:1,kind:'SPRINT7_RAW_ROWS',author:'synthetic test author',independentFromImplementation:true,
@@ -64,4 +65,50 @@ test('CLI missing expected produces zero-pass PENDING without reading raw or ope
     const second=spawnSync(process.execPath,[path.resolve(__dirname,'../../scripts/sprint7-official-qa.cjs'),cfg,out],{encoding:'utf8'});
     assert.equal(second.status,1);assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out,'comparison.json'))),report);
   } finally {fs.rmSync(temp,{recursive:true,force:true});}
+});
+test('private source captures Unicode and exact bytes once even when the path is replaced after read',()=>{
+  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'s7-source-swap-'));fs.chmodSync(temp,0o700);
+  const file=path.join(temp,'raw.json'),replacement=path.join(temp,'replacement.json'),f=fixture();
+  f.raw.tables.courses[0].title='Khóa A';
+  const bytes=Buffer.from(JSON.stringify(f.raw,null,2)+'\r\n'),other=structuredClone(f.raw);
+  other.tables.courses[0].title='Khóa B';
+  fs.writeFileSync(file,bytes,{mode:0o600});fs.writeFileSync(replacement,JSON.stringify(other),{mode:0o600});
+  const identity=fs.statSync(file),originalRead=fs.readFileSync;let reads=0;
+  try{
+    fs.readFileSync=function(target,...args){
+      const result=originalRead.call(fs,target,...args);
+      if(typeof target==='number'){
+        const stat=fs.fstatSync(target);
+        if(stat.dev===identity.dev&&stat.ino===identity.ino){reads++;fs.renameSync(replacement,file);}
+      }
+      return result;
+    };
+    const source=readPrivateJsonSource(file);assert.equal(reads,1);
+    assert.deepEqual(source.bytes,bytes);assert.deepEqual(source.value,f.raw);assert.equal(source.sha256,sha256(bytes));
+    f.expected.rawInputSha256=sha256(bytes);
+    assert.equal(validateInput(source.value,source.bytes,f.expected,f.options).rawInputSha256,sha256(bytes));
+    assert.equal(JSON.parse(originalRead(file,'utf8')).tables.courses[0].title,'Khóa B');
+    f.expected.rawInputSha256=sha256(originalRead(file));
+    assert.throws(()=>validateInput(source.value,source.bytes,f.expected,f.options));
+  }finally{fs.readFileSync=originalRead;fs.rmSync(temp,{recursive:true,force:true});}
+});
+test('private JSON source retains no-follow, owner-only and bounded-size guards',()=>{
+  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'s7-source-guards-'));fs.chmodSync(temp,0o700);
+  const file=path.join(temp,'input.json'),link=path.join(temp,'link.json');
+  try{
+    fs.writeFileSync(file,'{}',{mode:0o600});fs.symlinkSync(file,link);
+    assert.throws(()=>readPrivateJsonSource(link));
+    fs.chmodSync(file,0o644);assert.throws(()=>readPrivateJsonSource(file));
+    fs.chmodSync(file,0o600);fs.truncateSync(file,16*1024*1024+1);assert.throws(()=>readPrivateJsonSource(file));
+    fs.truncateSync(file,0);fs.writeFileSync(file,'{}');fs.chmodSync(temp,0o755);
+    assert.throws(()=>readPrivateJsonSource(file));
+  }finally{fs.chmodSync(temp,0o700);fs.rmSync(temp,{recursive:true,force:true});}
+});
+test('invalid UTF-8 source is rejected rather than parsing replacement characters under a different byte identity',()=>{
+  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'s7-source-utf8-'));fs.chmodSync(temp,0o700);
+  try{
+    const file=path.join(temp,'invalid.json');
+    fs.writeFileSync(file,Buffer.concat([Buffer.from('{"title":"'),Buffer.from([0xc3,0x28]),Buffer.from('"}')]),{mode:0o600});
+    assert.throws(()=>readPrivateJsonSource(file));
+  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });

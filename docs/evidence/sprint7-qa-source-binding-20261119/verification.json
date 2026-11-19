@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "status": "SOURCE_BINDING_DELTA_VERIFIED",
+  "checkoutSha": "d2f6c07044a028cfc45de6f34e372770212aed85",
+  "workingTreeToolingUncommittedAtExecution": true,
+  "tests": {
+    "unitGuardsAndLoadEvidence": {
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "skipped": 0
+    },
+    "runnerIntegrationControls": 13,
+    "officialS7Passes": 0
+  },
+  "sourceHashes": [
+    {
+      "path": "scripts/lib/sprint7-load-evidence.cjs",
+      "sha256": "3a6daa21134bc49d28b98614c515bf6b126e8e666d2819c7c2cabd137dafb305"
+    },
+    {
+      "path": "scripts/sprint7-official-qa.cjs",
+      "sha256": "b35667c2a838d276a086e1abf94a4f1e7ac9d81f6e380e080d856cfb53c5fe19"
+    },
+    {
+      "path": "backend/tests/sprint7-official-input.test.js",
+      "sha256": "5d35316f1795b97112c0b1310430484c7dd506df79b9d4e200e8bce14dd6ed5f"
+    },
+    {
+      "path": "tests/sprint7/official/runner.integration.cjs",
+      "sha256": "8dcaa51781cde23023eafeeda5a5614f907b9e5288fde6f87b2d8594c6e5b4f8"
+    }
+  ],
+  "guardedSourceChangeControls": [
+    "loaded rawA/titleA has hashA after path replacement",
+    "expected hashB rejects capturedA before DB/output",
+    "expected object and sourceExpectedSha256 use capturedA after path replacement"
+  ],
+  "preexistingUntrackedFiles": 179,
+  "preexistingFilesByteIdentical": true,
+  "databaseScope": "New database in dedicated local QA container; old DB/schema preserved",
+  "sprint7Acceptance": "PENDING"
+}

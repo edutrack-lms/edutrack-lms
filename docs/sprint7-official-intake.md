@@ -43,6 +43,8 @@ node scripts/sprint7-official-qa.cjs /ABS/PRIVATE/config.json /ABS/PRIVATE/new-a
 
 Runner tạo schema `s7_quan_official_<random>` và reader riêng, áp nguyên 001–006 rồi INSERT các hàng cùng transaction. Migration hiện hữu có transaction riêng; lỗi nạp không ghi một phần raw. Schema mới bị lỗi vẫn giữ để điều tra, không reset schema cũ. Bốn GET chạy bằng reader SELECT-only, transaction mặc định READ ONLY/UTC và clock injection qua app factory. Inventory 16 bảng trước/sau phải khớp. Không thêm query clock vào API sản phẩm.
 
+Từ bản sửa [source binding19/11](sprint7-qa-source-binding-20261119.md), raw và expected mỗi nguồn được capture một lần qua guard private/no-follow/size/mode; parse và hash đúng cùng bytes trong bộ nhớ. `sourceExpectedSha256` không đọc lại file cuối lượt. File đổi sau capture không đổi nguồn đã nạp/so sánh; nếu oracle bind bytes khác thì từ chối trước tạo schema/mở DB. Không suy rằng đường dẫn file còn giữ cùng nội dung sau lượt kiểm.
+
 Output private: `actual.private.json` (payload), `access.private.json` (reader credential), `comparison.json` (summary/provenance). Không gửi cả thư mục lên Git/nhóm. Chỉ công bố report đã kiểm dữ liệu nhạy cảm; đối chiếu phạm vi assertion trước khi kết luận. Thiếu expected → `PENDING_EXPECTED`, exit 2, zero pass, **không mở DB**. Sai input → lỗi trước nạp. Assertion lệch → exit 1. Mọi assertion đã cung cấp khớp → `COMPARISON_PASS`; acceptance Sprint 7 vẫn PENDING tới khi đủ UI/matrix/peer/NFR.
 
 `--technical` là chế độ thu fixture thử, luôn zero official passes. Lượt chính thức yêu cầu runtime Backend/migrations đã commit và ghi manifest bytes thực tế; không gắn kết quả working tree vào SHA tương lai.

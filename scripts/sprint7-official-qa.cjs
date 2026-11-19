@@ -4,7 +4,7 @@ const fs = require('node:fs'), path = require('node:path');
 const assert = require('node:assert/strict');
 const { randomBytes } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
-const { readPrivate, reservePrivate } = require('./lib/sprint7-load-evidence.cjs');
+const { readPrivate, readPrivateJsonSource, reservePrivate } = require('./lib/sprint7-load-evidence.cjs');
 const { TABLES, validateInput, validateDatabase, requestPath, sha256, runtimeSources } = require('./lib/sprint7-official-input.cjs');
 const { compareExpected } = require('./lib/sprint7-expected-comparison.cjs');
 const { assertSafeDto } = require('./lib/sprint7-probe-validation.cjs');
@@ -25,9 +25,11 @@ async function main() {
     fs.writeFileSync(fd, JSON.stringify(compareExpected(null,null),null,2)+'\n'); fs.closeSync(fd);
     console.log('PENDING_EXPECTED; zero assertions passed; no database opened'); process.exitCode=2; return;
   }
-  const expected = technical ? null : readPrivate(cfg.expectedFile);
-  const raw = readPrivate(cfg.rawFile);
-  const rawBytes = fs.readFileSync(cfg.rawFile);
+  // Parse, validate and hash the same guarded byte snapshot; never reopen sources mid-run.
+  const expectedSource = technical ? null : readPrivateJsonSource(cfg.expectedFile);
+  const expected = expectedSource?.value ?? null;
+  const rawSource = readPrivateJsonSource(cfg.rawFile);
+  const raw = rawSource.value, rawBytes = rawSource.bytes;
   const productSha = execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
   const input = validateInput(raw,rawBytes,expected,{technical,productSha});
   const target = validateDatabase(cfg.databaseUrl);
@@ -118,7 +120,7 @@ async function main() {
     assert.ok(technical || apiExpected.cases.length, 'API_OR_DB_EXPECTED_REQUIRED');
     const comparison=technical?{version:1,status:'TECHNICAL_FIXTURE_COLLECTED',sprint7Acceptance:'PENDING',counts:{pass:0,fail:0}}:compareExpected(apiExpected,actual);
     Object.assign(comparison,{technical,checkoutSha:productSha,rawInputSha256:input.rawInputSha256,
-      sourceExpectedSha256:technical?null:sha256(fs.readFileSync(cfg.expectedFile)),
+      sourceExpectedSha256:expectedSource?.sha256 ?? null,
       pendingUiCases:input.pendingUiCases,independenceRequiresPeerReview:true,runtimeSource:runtime,
       trackedDirty:!!execFileSync('git',['-c','core.fsmonitor=false','status','--porcelain','--untracked-files=no'],{cwd:root,encoding:'utf8'}).trim(),
       fixedClock:'createApp dependency injection only; no public clock query',
