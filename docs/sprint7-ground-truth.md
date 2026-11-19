@@ -9,24 +9,52 @@
 
 ---
 
-## 1. BẢNG ÁNH XẠ ĐỊNH DANH (ALIAS → UUID MAPPING)
+## 1. BẢNG ÁNH XẠ ĐỊNH DANH ĐẦY ĐỦ (ALIAS → UUIDv4 MAPPING)
 
-Tất cả các định danh alias trong tài liệu này được ánh xạ cố định sang UUIDv4 chuẩn để dùng chung cho script seed kiểm thử:
-
-| Thực thể | Tên Alias đại diện | Chuỗi UUIDv4 cố định | Ghi chú |
-|:---|:---|:---|:---|
-| **Giảng viên** | `usr_instructor_01` | `11111111-1111-4111-8111-111111111111` | Owner của các khóa học S7 |
-| **Khóa học S7-A** | `crs_s7_empty` | `aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa` | Khóa học rỗng (Cold-start) |
-| **Khóa học S7-B** | `crs_s7_boundary` | `bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb` | Khóa học kiểm tra biên phổ điểm/module |
-| **Học viên S7-B** | `std_b01` | `b0100000-0000-4000-8000-000000000001` | Active, hoàn thành Mod 1 & Mod 3 |
-| **Học viên S7-B** | `std_b02` | `b0200000-0000-4000-8000-000000000002` | Active, hoàn thành Mod 3, dở dang Mod 1 |
-| **Học viên S7-B** | `std_b03` | `b0300000-0000-4000-8000-000000000003` | Active, chưa hoàn thành Mod 1, xong Mod 3 |
-| **Học viên S7-B** | `std_b04` | `b0400000-0000-4000-8000-000000000004` | Completed toàn khóa |
-| **Học viên S7-B** | `std_b05` | `b0500000-0000-4000-8000-000000000005` | **Dropped** (bị loại khỏi mẫu số) |
+| Thực thể | Tên Alias đại diện | Chuỗi UUIDv4 cố định | Thuộc bộ | Ghi chú |
+|:---|:---|:---|:---:|:---|
+| **Giảng viên** | `usr_instructor_01` | `11111111-1111-4111-8111-111111111111` | Chung | Owner của các khóa học S7 |
+| **Khóa học S7-A** | `crs_s7_empty` | `aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa` | S7-A | Khóa học rỗng (Cold-start) |
+| Module A1 | `mod_a1` | `a1000000-0000-4000-8000-000000000001` | S7-A | orderIndex: 1, requiredLessons: 2 |
+| Module A2 | `mod_a2` | `a2000000-0000-4000-8000-000000000002` | S7-A | orderIndex: 2, requiredLessons: 0 |
+| Bài học A1.1 (Video) | `les_a1_v1` | `a1100000-0000-4000-8000-000000000001` | S7-A | type: video, required: true |
+| Bài học A1.2 (Quiz) | `les_a1_q1` | `a1200000-0000-4000-8000-000000000002` | S7-A | type: quiz, required: true |
+| Bài học A2.1 (Video) | `les_a2_v2` | `a2100000-0000-4000-8000-000000000001` | S7-A | type: video, required: false |
+| **Khóa học S7-B** | `crs_s7_boundary` | `bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb` | S7-B | Khóa học kiểm tra biên phổ điểm/module |
+| Module B1 | `mod_b1` | `b1000000-0000-4000-8000-000000000001` | S7-B | orderIndex: 1, requiredLessons: 2 |
+| Module B2 | `mod_b2` | `b2000000-0000-4000-8000-000000000002` | S7-B | orderIndex: 2, requiredLessons: 0 (chứa Quiz 3 optional) |
+| Module B3 | `mod_b3` | `b3000000-0000-4000-8000-000000000003` | S7-B | orderIndex: 3, requiredLessons: 1 |
+| Bài học B1.1 (Video 1) | `les_b1_v1` | `b1100000-0000-4000-8000-000000000001` | S7-B | type: video, required: true |
+| Bài học B1.2 (Quiz 1) | `les_b1_q1` | `b1200000-0000-4000-8000-000000000002` | S7-B | type: quiz, required: true |
+| Bài học B2.1 (Video 2) | `les_b2_v2` | `b2100000-0000-4000-8000-000000000001` | S7-B | type: video, required: false |
+| Bài học B2.2 (Quiz 3) | `les_b2_q3` | `b2200000-0000-4000-8000-000000000002` | S7-B | type: quiz, **required: false (Optional)** |
+| Bài học B3.1 (Quiz 2) | `les_b3_q2` | `b3100000-0000-4000-8000-000000000001` | S7-B | type: quiz, required: true |
+| Quiz B1, B2, B3 | `quiz_b1`, `quiz_b2`, `quiz_b3` | `qb100000-...`, `qb200000-...`, `qb300000-...` | S7-B | Gắn 1-1 với les_b1_q1, les_b3_q2, les_b2_q3 |
+| Học viên S7-B | `std_b01` .. `std_b05` | `b0100000-...` .. `b0500000-...` | S7-B | std_b01..b04 eligible, std_b05 dropped |
+| **Khóa học S7-C** | `crs_s7_videoquiz` | `cccccccc-cccc-4ccc-8ccc-cccccccccccc` | S7-C | Khóa học phân tích Video, Drop-off & Quiz |
+| Module C1 | `mod_c1` | `c1000000-0000-4000-8000-000000000000` | S7-C | orderIndex: 1 |
+| Bài học C1.1 (Video 1) | `les_c_v1` | `c1000000-0000-4000-8000-000000000001` | S7-C | type: video, required: true |
+| Bài học C1.2 (Quiz 1) | `les_c_q1` | `c1000000-0000-4000-8000-000000000002` | S7-C | type: quiz, required: true |
+| Video Asset C1 | `vid_c1` | `c0000000-0000-4000-8000-000000000001` | S7-C | duration: 600s, status: ready |
+| Quiz C1 | `quiz_c1` | `c0000000-0000-4000-8000-000000000002` | S7-C | 100đ, gắn với les_c_q1 |
+| Câu hỏi C1.1 (Single) | `ques_c1` | `c2000000-0000-4000-8000-000000000001` | S7-C | orderIndex: 1, points: 50 |
+| Câu hỏi C1.2 (Multiple) | `ques_c2` | `c2000000-0000-4000-8000-000000000002` | S7-C | orderIndex: 2, points: 50 (hardestQuestion) |
+| Học viên S7-C | `std_c1` .. `std_c5` | `c0100000-...` .. `c0500000-...` | S7-C | std_c1..c4 eligible, std_c5 dropped |
+| **Khóa học S7-D** | `crs_s7_risk` | `dddddddd-dddd-4ddd-8ddd-dddddddddddd` | S7-D | Khóa học đánh giá At-risk |
+| Module D1 | `mod_d1` | `d1000000-0000-4000-8000-000000000000` | S7-D | orderIndex: 1 |
+| Bài học D1.1 (Video 1) | `les_d_v1` | `d1000000-0000-4000-8000-000000000001` | S7-D | type: video, required: true |
+| Bài học D1.2 (Quiz 1) | `les_d_q1` | `d1000000-0000-4000-8000-000000000002` | S7-D | type: quiz, required: true |
+| Quiz D1, Quiz D2 | `quiz_d1`, `quiz_d2` | `qd100000-...`, `qd200000-...` | S7-D | Thuộc khóa D |
+| Học viên S7-D | `std_d1` .. `std_d6` | `d0100000-...` .. `d0600000-...` | S7-D | std_d1..d5 active, std_d6 completed |
 
 ---
 
 ## 2. BỘ DỮ LIỆU S7-A: KHỞI ĐẦU LẠNH (COLD-START / EMPTY COURSE)
+
+> **Quy chuẩn Môi trường & Hai Clock Test Riêng biệt:**
+> - **Gói ABC-14Z (Bộ S7-A, S7-B, S7-C):** Cố định thời điểm server phát sinh báo cáo là `generatedAt = 2026-11-18T14:00:00.000Z`.
+> - **Gói D-12Z (Bộ S7-D At-Risk):** Cố định thời điểm đánh giá đồng hồ nội bộ server là `asOf = 2026-11-18T12:00:00.000Z`.
+> - Hai gói dữ liệu chạy trên hai schema/môi trường test độc lập, không ép buộc gộp chung mốc giờ để đảm bảo tính toàn vẹn của các phép so sánh thời gian.
 
 ### 2.1 Kịch bản & Dữ liệu nguồn thô (Raw Seed Data)
 - **Khóa học:** `crs_s7_empty` (`aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa`), trạng thái `published`.
@@ -95,10 +123,14 @@ Tất cả các định danh alias trong tài liệu này được ánh xạ c�
 ### 3.1 Kịch bản & Dữ liệu nguồn thô (Raw Seed Data)
 
 - **Khóa học:** `crs_s7_boundary` (`bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb`), trạng thái `published`.
-- **Cấu trúc nội dung:**
-  - **Module 1 (`mod_b1`, orderIndex: 1):** 2 bài bắt buộc (Video 1 + Quiz 1). $\implies \text{requiredLessons} = 2$.
-  - **Module 2 (`mod_b2`, orderIndex: 2):** 0 bài bắt buộc (chỉ có 1 video tùy chọn). $\implies \text{requiredLessons} = 0$.
-  - **Module 3 (`mod_b3`, orderIndex: 3):** 1 bài bắt buộc (Quiz 2). $\implies \text{requiredLessons} = 1$.
+- **Cấu trúc nội dung khóa học S7-B:**
+  - **Module 1 (`mod_b1`, orderIndex: 1):** 2 bài bắt buộc gồm Video 1 (`les_b1_v1`) và Quiz 1 (`les_b1_q1`). $\implies \text{requiredLessons} = 2$.
+  - **Module 2 (`mod_b2`, orderIndex: 2):** 0 bài bắt buộc. Gồm Video 2 (`les_b2_v2`, required = false) và **Quiz 3 (`les_b2_q3`, required = false — bài thi tùy chọn)**. $\implies \text{requiredLessons} = 0$.
+  - **Module 3 (`mod_b3`, orderIndex: 3):** 1 bài bắt buộc gồm Quiz 2 (`les_b3_q2`, required = true). $\implies \text{requiredLessons} = 1$.
+- **Tính nhất quán của việc đặt Quiz 3 vào Module B2:**
+  - Giữ nguyên số bài bắt buộc của 3 module: `2 / 0 / 1`.
+  - Module B2 có `requiredLessons = 0 \implies completedStudents = 0` và `completionRate = null`.
+  - Đồng thời, toàn bộ các bài nộp của Quiz 3 vẫn là bài nộp hợp lệ của khóa học $\implies$ Được tính trọn vẹn vào `sampleCount = 10` của biểu đồ phổ điểm (`scoreHistogram`), bảo toàn tính đúng đắn của 5 bins.
 - **Danh sách 5 học viên ghi danh:**
   - `std_b01`, `std_b02`, `std_b03`, `std_b04`: Trạng thái `active` hoặc `completed` $\implies \mathbf{eligibleStudents} = \mathbf{4}$.
   - `std_b05`: Trạng thái **`dropped`** $\implies$ **Bị loại bỏ hoàn toàn** khỏi mẫu số và phân tích.
@@ -126,7 +158,19 @@ Tất cả các định danh alias trong tài liệu này được ánh xạ c�
 | `(std_b02, Quiz 3)` | 100.00 | - | **100.00** | `[80,100]` | Điểm tối đa tuyệt đối (Cận trên gồm) |
 | *(std_b05, Quiz 1)* | 100.00 | - | *100.00* | *(Bị loại)* | *Học viên dropped không được tính vào mẫu* |
 
-*(Đặc biệt ca kiểm chứng điểm biên: Nếu có cặp đạt điểm thô 59.995% lưu thành 60.00 thì điểm lưu 60.00 sẽ rơi vào bin `[60,80)`, vì cơ sở histogram quy định chặt chẽ là `BEST_STORED_STUDENT_QUIZ_PAIR`).*
+#### 3.1.1 Ca Kiểm chứng Biên Điểm thô 59.995% vs 60.000% (Supplementary Invariant Test)
+Để chứng minh logic phân biệt giữa điểm lưu làm tròn (`submissions.score`) và cờ đạt thực tế (`QuizResult.passed`):
+- **Cấu hình bài thi kiểm chứng:** Bài quiz có tổng điểm câu hỏi = 20,000 điểm. Ngưỡng đạt theo quy định SRS/Contract là đạt $\ge 60\%$ điểm thô:
+  $$\text{earnedPoints} \times 100 \ge \text{totalPoints} \times 60 \iff \text{earnedPoints} \ge 12,000\ \text{điểm}.$$
+- **Trường hợp A (59.995% — Trượt):**
+  - Học viên đạt $\text{earnedPoints} = 11,999$ điểm $\implies$ Tỷ lệ thô = $11,999 / 20,000 \times 100 = 59.995\%$.
+  - Điểm lưu hiển thị trong DB (`DECIMAL(5,2)`): **`60.00`** (làm tròn).
+  - Trạng thái kiểm chứng: **`passed = false`** (do $11,999 < 12,000$), bài học quiz **không** được đánh dấu hoàn thành.
+  - Phổ điểm Histogram: Do cơ sở là `BEST_STORED_STUDENT_QUIZ_PAIR`, bài nộp này được xếp vào bin **`[60, 80)`** theo giá trị lưu `60.00`.
+- **Trường hợp B (60.000% — Đạt):**
+  - Học viên đạt $\text{earnedPoints} = 12,000$ điểm $\implies$ Tỷ lệ thô = $12,000 / 20,000 \times 100 = 60.000\%$.
+  - Điểm lưu: **`60.00`**.
+  - Trạng thái kiểm chứng: **`passed = true`**, bài học quiz chuyển sang `completed = true`. Xếp vào bin **`[60, 80)`**.
 
 ### 3.2 Các bước tính toán số học độc lập (Hand Calculations)
 1. **Số lượng học viên hợp lệ (`eligibleStudents`):**
@@ -548,3 +592,21 @@ Theo đúng hợp đồng thiết kế, danh sách được sắp xếp theo:
   "total": 5
 }
 ```
+
+## 7. MA TRẬN BAO PHỦ KIỂM THỬ (TEST COVERAGE & BOUNDARY MATRIX)
+
+| Mã Case | Yêu cầu / Biên kiểm thử | Bộ dữ liệu chính | Trạng thái bao phủ | Ghi chú kỹ thuật |
+|:---|---|:---:|:---:|:---|
+| **COV-01** | Cold-start 0 enrollment | S7-A | **Đã bao phủ** | 0 student, counts = 0, rates = null |
+| **COV-02** | Module rỗng, dở dang, hoàn thành | S7-B | **Đã bao phủ** | Mod B1 (50%), Mod B2 (null), Mod B3 (100%) |
+| **COV-03** | 5 Bins phổ điểm biên [0,20)..[80,100] | S7-B | **Đã bao phủ** | Đủ 10 cặp, mỗi bin đúng 2 mẫu |
+| **COV-04** | Điểm thô biên 59.995% vs 60.000% | S7-B (3.1.1) | **Đã bao phủ** | 11999/20000 passed=false vs 12000/20000 passed=true |
+| **COV-05** | Watch Time tách riêng Position samples | S7-C | **Đã bao phủ** | Watch Time 940s (6 sessions gồm counter=0), Sample 5 sessions |
+| **COV-06** | Drop-off Proxy & Tie-breaker | S7-C | **Đã bao phủ** | Đồng hạng bin `0_10` và `10_20` $\implies$ chọn `0_10` |
+| **COV-07** | Hardest Question & All-or-nothing | S7-C | **Đã bao phủ** | Câu 2 multiple-choice tỷ lệ đúng 25.00% |
+| **COV-08** | At-risk Grace period đúng 7 ngày | S7-D (`std_d4`) | **Đã bao phủ** | `enrolledAt = asOf - 7*24h` $\implies$ ON_TRACK |
+| **COV-09** | At-risk Điểm aggregate biên 49.995 | S7-D (`std_d3`) | **Đã bao phủ** | (49.99 + 50.00)/2 = 49.995 < 50 $\implies$ lowScore = true |
+| **COV-10** | Học viên completed bị loại khỏi At-risk | S7-D (`std_d6`) | **Đã bao phủ** | Không nằm trong activeStudents hay danh sách items |
+| **COV-11** | Inactive boundary (Đúng 7d vs >7d 1s) | Bổ trợ S7-D | *Ca bổ trợ* | Học viên ghi danh từ trước: `lastActivity = asOf - 7d` (inactive=false) vs `asOf - 7d - 1s` (inactive=true) |
+| **COV-12** | Timestamp nguồn ở tương lai | Bổ trợ S7-D | *Ca bổ trợ* | `lastActivity > asOf` $\implies$ inactive=false, daysInactive=0.00 |
+| **COV-13** | Phân trang (Page / Limit) & Filter riskLevel | API Test | *Theo dõi QA* | Đã có kịch bản test API trong bộ kiểm thử của Quân |
