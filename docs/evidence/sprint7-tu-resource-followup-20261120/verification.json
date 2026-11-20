@@ -1,0 +1,59 @@
+{
+  "baseHead": "640cb76f1c677379838b7bdbb9c8644de87d737f",
+  "sourceImport": {
+    "verifiedBlobCount": 149,
+    "newCommitCreated": false
+  },
+  "scope": "Read-only resource companion, tests and blocked prerequisite evidence; not a qualification or campaign result",
+  "files": [
+    {
+      "file": "scripts/lib/sprint7-resource-tree.cjs",
+      "bytes": 18244,
+      "sha256": "b97c4ce85ce95fc2205b2357d116d836b1fbf357ee8ebbc99ad9d814ef0cd2df"
+    },
+    {
+      "file": "scripts/sprint7-resource-tree.cjs",
+      "bytes": 1875,
+      "sha256": "09e53e8ca81fdeb9369f3bdd7b05ac5edb0d928b90b865a876aece9aa8186a84"
+    },
+    {
+      "file": "tests/sprint7/load/resource-tree.test.cjs",
+      "bytes": 9424,
+      "sha256": "190daa4e41fc6d5ae9f2d0db4fee6d15fdfe44f99d518c25bc19d27e8e958b6a"
+    },
+    {
+      "file": "docs/sprint7-tu-resource-followup-20261120.md",
+      "bytes": 8730,
+      "sha256": "e664053b320a005a4111c0dcf53537e28915d2095427c3264bf5ca2b3f7ecd45"
+    },
+    {
+      "file": "docs/evidence/sprint7-tu-resource-followup-20261120/README.md",
+      "bytes": 866,
+      "sha256": "d331215aa95ae7d8cf6ff9952ede2318b5a4fcd08b016d34dbb5e9887a5a6cda"
+    },
+    {
+      "file": "docs/evidence/sprint7-tu-resource-followup-20261120/prerequisites.json",
+      "bytes": 2373,
+      "sha256": "09ca90fae399af33bbe90b19a943e7eb122a044f947c9054675902f463b5acba"
+    },
+    {
+      "file": "docs/evidence/sprint7-tu-resource-followup-20261120/tests.txt",
+      "bytes": 3481,
+      "sha256": "0062cdd455c83f605af743567ef0a8a95715823fb814751615a8aa3c72495526"
+    }
+  ],
+  "checks": {
+    "unitTests": 30,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "newResourceTests": 11,
+    "actualProcessTreeSmoke": true,
+    "diffCheck": "PASS"
+  },
+  "fullCampaign": "NOT_RUN",
+  "officialExpected": "PENDING",
+  "rollout": "PENDING",
+  "commit": "AWAITING_USER_APPROVAL",
+  "push": "NOT_ATTEMPTED"
+}

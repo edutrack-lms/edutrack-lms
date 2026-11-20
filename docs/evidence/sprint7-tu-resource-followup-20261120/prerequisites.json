@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "kind": "RESOURCE_PROCESS_TREE_COMPANION",
+  "runId": "tu-resource-prerequisites-20261120",
+  "startedAt": "2026-11-20T03:42:44.694Z",
+  "endedAt": "2026-11-20T03:42:46.698Z",
+  "expectedEnvelope": {
+    "cpuCores": 2,
+    "memoryBytes": 8589934592
+  },
+  "requestedIntervalMs": 1000,
+  "maxObservedGapMs": 1011,
+  "status": "BLOCKED_RESOURCE_EVIDENCE_INCOMPLETE",
+  "omissions": [
+    "DB_NOT_OBSERVED",
+    "DECLARED_EFFECTIVE_ENVELOPE_MISMATCH",
+    "GENERATOR_NOT_OBSERVED",
+    "SHARED_ENVELOPE_UNVERIFIED",
+    "SUT_NOT_OBSERVED"
+  ],
+  "fullLoadResult": false,
+  "source": {
+    "configSha256": "6e4f3ac030d2693b08ce8d7a6df3649c8573bbf67e508dc65a61afd20302941f",
+    "cliSha256": "09e53e8ca81fdeb9369f3bdd7b05ac5edb0d928b90b865a876aece9aa8186a84",
+    "helperSha256": "b97c4ce85ce95fc2205b2357d116d836b1fbf357ee8ebbc99ad9d814ef0cd2df",
+    "privateIoHelperSha256": "3a6daa21134bc49d28b98614c515bf6b126e8e666d2819c7c2cabd137dafb305",
+    "checkout": {
+      "head": "640cb76f1c677379838b7bdbb9c8644de87d737f",
+      "dirty": true
+    },
+    "node": "v24.22.3"
+  },
+  "captureScope": "New-session prerequisite capture only; original qualification host not available; no workload/DB request.",
+  "samples": [
+    {
+      "at": "2026-11-20T03:42:44.694Z",
+      "elapsedMs": 0,
+      "sampleDurationMs": 3,
+      "omissions": [
+        "DB_NOT_OBSERVED",
+        "DECLARED_EFFECTIVE_ENVELOPE_MISMATCH",
+        "GENERATOR_NOT_OBSERVED",
+        "SHARED_ENVELOPE_UNVERIFIED",
+        "SUT_NOT_OBSERVED"
+      ]
+    },
+    {
+      "at": "2026-11-20T03:42:45.705Z",
+      "elapsedMs": 1011,
+      "sampleDurationMs": 1,
+      "omissions": [
+        "DB_NOT_OBSERVED",
+        "DECLARED_EFFECTIVE_ENVELOPE_MISMATCH",
+        "GENERATOR_NOT_OBSERVED",
+        "SHARED_ENVELOPE_UNVERIFIED",
+        "SUT_NOT_OBSERVED"
+      ]
+    },
+    {
+      "at": "2026-11-20T03:42:46.696Z",
+      "elapsedMs": 2002,
+      "sampleDurationMs": 1,
+      "omissions": [
+        "DB_NOT_OBSERVED",
+        "DECLARED_EFFECTIVE_ENVELOPE_MISMATCH",
+        "GENERATOR_NOT_OBSERVED",
+        "SHARED_ENVELOPE_UNVERIFIED",
+        "SUT_NOT_OBSERVED"
+      ]
+    }
+  ],
+  "prerequisites": {
+    "dockerCli": false,
+    "dockerSocket": false,
+    "postgresqlCli": false,
+    "k6Cli": false,
+    "cgroupMountAtDefaultPath": false,
+    "generatorSutDbConfigured": false
+  }
+}
