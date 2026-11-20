@@ -11,41 +11,52 @@
 
 ## 1. BẢNG ÁNH XẠ ĐỊNH DANH ĐẦY ĐỦ (ALIAS → UUIDv4 MAPPING)
 
-| Thực thể | Tên Alias đại diện | Chuỗi UUIDv4 cố định | Thuộc bộ | Ghi chú |
+Tất cả các định danh alias được ánh xạ sang UUIDv4 chuẩn theo cấu trúc nạp của adapter (`linh-peer-intake.json`):
+
+| Thực thể | Tên Alias đại diện | Chuỗi UUIDv4 cố định | Gói | Ghi chú quan hệ / Schema |
 |:---|:---|:---|:---:|:---|
 | **Giảng viên** | `usr_instructor_01` | `11111111-1111-4111-8111-111111111111` | Chung | Owner của các khóa học S7 |
-| **Khóa học S7-A** | `crs_s7_empty` | `aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa` | S7-A | Khóa học rỗng (Cold-start) |
+| **Khóa học A** | `crs_s7_empty` | `aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa` | S7-A | Khóa học rỗng (Cold-start) |
 | Module A1 | `mod_a1` | `a1000000-0000-4000-8000-000000000001` | S7-A | orderIndex: 1, requiredLessons: 2 |
 | Module A2 | `mod_a2` | `a2000000-0000-4000-8000-000000000002` | S7-A | orderIndex: 2, requiredLessons: 0 |
-| Bài học A1.1 (Video) | `les_a1_v1` | `a1100000-0000-4000-8000-000000000001` | S7-A | type: video, required: true |
-| Bài học A1.2 (Quiz) | `les_a1_q1` | `a1200000-0000-4000-8000-000000000002` | S7-A | type: quiz, required: true |
-| Bài học A2.1 (Video) | `les_a2_v2` | `a2100000-0000-4000-8000-000000000001` | S7-A | type: video, required: false |
-| **Khóa học S7-B** | `crs_s7_boundary` | `bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb` | S7-B | Khóa học kiểm tra biên phổ điểm/module |
+| Bài học A1.1 | `les_a1_v1` | `a1100000-0000-4000-8000-000000000001` | S7-A | type: video, required: true |
+| Bài học A1.2 | `les_a1_q1` | `a1200000-0000-4000-8000-000000000002` | S7-A | type: quiz, required: true |
+| Quiz A1 | `quiz_a1` | `40a0b8b6-8f42-463f-852e-a3be8085190e` | S7-A | Gắn 1-1 với `les_a1_q1` |
+| Bài học A2.1 | `les_a2_v2` | `a2100000-0000-4000-8000-000000000001` | S7-A | type: video, required: false |
+| **Khóa học B** | `crs_s7_boundary` | `bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb` | S7-B | Khóa học kiểm tra biên phổ điểm/module |
 | Module B1 | `mod_b1` | `b1000000-0000-4000-8000-000000000001` | S7-B | orderIndex: 1, requiredLessons: 2 |
-| Module B2 | `mod_b2` | `b2000000-0000-4000-8000-000000000002` | S7-B | orderIndex: 2, requiredLessons: 0 (chứa Quiz 3 optional) |
+| Module B2 | `mod_b2` | `b2000000-0000-4000-8000-000000000002` | S7-B | orderIndex: 2, requiredLessons: 0 (chứa Quiz B3 optional) |
 | Module B3 | `mod_b3` | `b3000000-0000-4000-8000-000000000003` | S7-B | orderIndex: 3, requiredLessons: 1 |
-| Bài học B1.1 (Video 1) | `les_b1_v1` | `b1100000-0000-4000-8000-000000000001` | S7-B | type: video, required: true |
-| Bài học B1.2 (Quiz 1) | `les_b1_q1` | `b1200000-0000-4000-8000-000000000002` | S7-B | type: quiz, required: true |
-| Bài học B2.1 (Video 2) | `les_b2_v2` | `b2100000-0000-4000-8000-000000000001` | S7-B | type: video, required: false |
-| Bài học B2.2 (Quiz 3) | `les_b2_q3` | `b2200000-0000-4000-8000-000000000002` | S7-B | type: quiz, **required: false (Optional)** |
-| Bài học B3.1 (Quiz 2) | `les_b3_q2` | `b3100000-0000-4000-8000-000000000001` | S7-B | type: quiz, required: true |
-| Quiz B1, B2, B3 | `quiz_b1`, `quiz_b2`, `quiz_b3` | `qb100000-...`, `qb200000-...`, `qb300000-...` | S7-B | Gắn 1-1 với les_b1_q1, les_b3_q2, les_b2_q3 |
-| Học viên S7-B | `std_b01` .. `std_b05` | `b0100000-...` .. `b0500000-...` | S7-B | std_b01..b04 eligible, std_b05 dropped |
-| **Khóa học S7-C** | `crs_s7_videoquiz` | `cccccccc-cccc-4ccc-8ccc-cccccccccccc` | S7-C | Khóa học phân tích Video, Drop-off & Quiz |
-| Module C1 | `mod_c1` | `c1000000-0000-4000-8000-000000000000` | S7-C | orderIndex: 1 |
-| Bài học C1.1 (Video 1) | `les_c_v1` | `c1000000-0000-4000-8000-000000000001` | S7-C | type: video, required: true |
-| Bài học C1.2 (Quiz 1) | `les_c_q1` | `c1000000-0000-4000-8000-000000000002` | S7-C | type: quiz, required: true |
+| Bài học B1.1 | `les_b1_v1` | `b1100000-0000-4000-8000-000000000001` | S7-B | type: video, required: true |
+| Bài học B1.2 | `les_b1_q1` | `b1200000-0000-4000-8000-000000000002` | S7-B | type: quiz, required: true |
+| Bài học B2.1 | `les_b2_v2` | `b2100000-0000-4000-8000-000000000001` | S7-B | type: video, required: false |
+| Bài học B2.2 | `les_b2_q3` | `b2200000-0000-4000-8000-000000000002` | S7-B | type: quiz, required: false (Quiz B3 optional) |
+| Bài học B3.1 | `les_b3_q2` | `b3100000-0000-4000-8000-000000000001` | S7-B | type: quiz, required: true |
+| Quiz B1 | `quiz_b1` | `3bdb6add-f1af-43bc-819f-b85e08f87ce0` | S7-B | Gắn với `les_b1_q1` |
+| Quiz B2 | `quiz_b2` | `72b3f40a-f159-4b2c-849e-ef0af439e5bb` | S7-B | Gắn với `les_b3_q2` |
+| Quiz B3 | `quiz_b3` | `5fd6e164-1ba3-47d0-83d9-81fc6059e53c` | S7-B | Gắn với `les_b2_q3` (optional) |
+| Học viên B1 | `std_b01` | `b0100000-0000-4000-8000-000000000001` | S7-B | Enrollment: `cd75f677-0cfa-4ac6-8a56-dfd9cca8c6a0` (active) |
+| Học viên B2 | `std_b02` | `b0200000-0000-4000-8000-000000000002` | S7-B | Enrollment: `39488da8-99ae-4dce-865d-c7b998913f25` (active) |
+| Học viên B3 | `std_b03` | `b0300000-0000-4000-8000-000000000003` | S7-B | Enrollment: `7c421921-069a-414d-81e5-ab2237208d20` (active) |
+| Học viên B4 | `std_b04` | `b0400000-0000-4000-8000-000000000004` | S7-B | Enrollment: `97fbee2d-61f8-4177-8766-d3c542000f9d` (active) |
+| Học viên B5 | `std_b05` | `b0500000-0000-4000-8000-000000000005` | S7-B | Enrollment: `391fd940-9253-4cfc-8c3d-48cce31e74a2` (dropped) |
+| **Khóa học C** | `crs_s7_videoquiz` | `cccccccc-cccc-4ccc-8ccc-cccccccccccc` | S7-C | Khóa học phân tích Video, Drop-off & Quiz |
+| Module C1 | `mod_c1` | `c1000000-0000-4000-8000-000000000000` | S7-C | orderIndex: 1 (đồng bộ f81fb53) |
+| Bài học C1.1 | `les_c_v1` | `c1000000-0000-4000-8000-000000000001` | S7-C | type: video, required: true |
+| Bài học C1.2 | `les_c_q1` | `c1000000-0000-4000-8000-000000000002` | S7-C | type: quiz, required: true |
 | Video Asset C1 | `vid_c1` | `c0000000-0000-4000-8000-000000000001` | S7-C | duration: 600s, status: ready |
-| Quiz C1 | `quiz_c1` | `c0000000-0000-4000-8000-000000000002` | S7-C | 100đ, gắn với les_c_q1 |
-| Câu hỏi C1.1 (Single) | `ques_c1` | `c2000000-0000-4000-8000-000000000001` | S7-C | orderIndex: 1, points: 50 |
-| Câu hỏi C1.2 (Multiple) | `ques_c2` | `c2000000-0000-4000-8000-000000000002` | S7-C | orderIndex: 2, points: 50 (hardestQuestion) |
-| Học viên S7-C | `std_c1` .. `std_c5` | `c0100000-...` .. `c0500000-...` | S7-C | std_c1..c4 eligible, std_c5 dropped |
-| **Khóa học S7-D** | `crs_s7_risk` | `dddddddd-dddd-4ddd-8ddd-dddddddddddd` | S7-D | Khóa học đánh giá At-risk |
-| Module D1 | `mod_d1` | `d1000000-0000-4000-8000-000000000000` | S7-D | orderIndex: 1 |
-| Bài học D1.1 (Video 1) | `les_d_v1` | `d1000000-0000-4000-8000-000000000001` | S7-D | type: video, required: true |
-| Bài học D1.2 (Quiz 1) | `les_d_q1` | `d1000000-0000-4000-8000-000000000002` | S7-D | type: quiz, required: true |
-| Quiz D1, Quiz D2 | `quiz_d1`, `quiz_d2` | `qd100000-...`, `qd200000-...` | S7-D | Thuộc khóa D |
-| Học viên S7-D | `std_d1` .. `std_d6` | `d0100000-...` .. `d0600000-...` | S7-D | std_d1..d5 active, std_d6 completed |
+| Quiz C1 | `quiz_c1` | `c0000000-0000-4000-8000-000000000002` | S7-C | Gắn với `les_c_q1` |
+| Câu hỏi C1.1 | `ques_c1` | `cbd91926-dc90-42fb-8d3a-89e1f580e1a6` | S7-C | Single choice, 50 điểm |
+| Câu hỏi C1.2 | `ques_c2` | `c2000000-0000-4000-8000-000000000002` | S7-C | Multiple choice, 50 điểm (hardestQuestion) |
+| Học viên C1..C5 | `std_c1` .. `std_c5` | `c0100000-0000-4000-8000-000000000001` .. `c0500000-0000-4000-8000-000000000005` | S7-C | std_c1..c4 active, std_c5 dropped |
+| **Khóa học D** | `crs_s7_risk` | `dddddddd-dddd-4ddd-8ddd-dddddddddddd` | S7-D | Khóa học đánh giá At-risk |
+| Module D1 | `mod_d1` | `9a59f6e9-ff45-4141-8af1-5f50f65261fd` | S7-D | orderIndex: 1 |
+| Bài học D1.1 (Video) | `les_d_v1` | `75fe9cfc-7929-4363-8106-243e60bf8d9c` | S7-D | type: video, required: true |
+| Bài học D1.2 (Quiz 1) | `les_d_q1` | `68efc747-ba13-4b07-8582-d9c346788bc2` | S7-D | type: quiz, required: true |
+| Quiz D1 | `quiz_d1` | `2665300e-cbd8-4920-84e1-81029d960994` | S7-D | Gắn với `les_d_q1` |
+| Bài học D1.3 (Quiz 2) | `les_d_q2` | `1fa1eb4c-e871-4045-87ac-ca1d0cabd88e` | S7-D | type: quiz, required: false (Optional) |
+| Quiz D2 | `quiz_d2` | `02de8fb9-2e36-4227-8dd7-f1123e39aa60` | S7-D | Gắn với `les_d_q2` (Optional) |
+| Học viên D1..D6 | `std_d1` .. `std_d6` | `d0100000-0000-4000-8000-000000000001` .. `d0600000-0000-4000-8000-000000000006` | S7-D | std_d1..d5 active, std_d6 completed |
 
 ---
 
@@ -140,6 +151,10 @@
   - `std_b03`: Hoàn thành 0/2 bài của Mod 1; hoàn thành 1/1 bài của Mod 3.
   - `std_b04`: Hoàn thành cả 2 bài Mod 1 và 1 bài Mod 3.
   - `std_b05` (dropped): Đã hoàn thành hết nhưng bị loại do status dropped.
+- **Xác nhận hoàn thành bài học của học viên std_b02 trong Module B1:**
+  - `std_b02` hoàn thành **Bài học Video 1 (`les_b1_v1`, `completed = true`)**.
+  - `std_b02` **chưa hoàn thành Bài học Quiz 1 (`les_b1_q1`, `completed = false`)** vì điểm thi Quiz 1 của học viên này là 20.00đ (< 60đ chuẩn đạt).
+  - Điều này xác nhận Module B1 của `std_b02` đạt tiến độ 1/2 bài bắt buộc, bảo toàn hoàn toàn giả định của adapter.
 
 - **Dữ liệu điểm thi các cặp (Student, Quiz) đã nộp:**
   Khóa học có 3 bài Quiz (Quiz 1, Quiz 2, Quiz 3). Bảng dưới đây thể hiện điểm số các attempt và giá trị **Best Stored Score** tương ứng của 4 học viên hợp lệ:
@@ -302,6 +317,22 @@
     - $\implies$ `bestStoredScore = 50.00`, `passed = false`.
   - `std_c4`: Chưa nộp bài nào.
 
+#### 5.1.1 Bảng hàng dữ liệu thô phiên xem video (`watch_sessions`)
+- **Khóa học:** `crs_s7_videoquiz`, Video Asset: `vid_c1` (duration = 600s).
+
+| Session ID | Học viên | `tracking_started_at` | `session_watch_seconds` | `max_position` | Phân loại mẫu | Ghi chú |
+|:---|:---:|:---:|:---:|:---:|:---:|:---|
+| `watch_c0` | `std_c1` | `2026-11-18T13:00:00.000Z` | 100 | 30 | `positionSample` | Rơi vào bin `0_10` |
+| `watch_c1` | `std_c1` | `2026-11-18T13:10:00.000Z` | 100 | 50 | `positionSample` | Rơi vào bin `0_10` |
+| `watch_c2` | `std_c2` | `2026-11-18T13:20:00.000Z` | 100 | 90 | `positionSample` | Rơi vào bin `10_20` |
+| `watch_c3` | `std_c3` | `2026-11-18T13:30:00.000Z` | 100 | 100 | `positionSample` | Rơi vào bin `10_20` |
+| `watch_c4` | `std_c4` | `2026-11-18T13:40:00.000Z` | 540 | 540 | `positionSample` | Rơi vào bin `90_100` (đạt 90%) |
+| `watch_c5` | `std_c4` | `2026-11-18T13:55:00.000Z` | 0 | 0 | `excludedPosition` | Counter = 0 (tính vào watch time = 0s) |
+| `watch_c6` | `std_c5` | `2026-11-18T13:00:00.000Z` | 500 | 550 | Bị loại | Học viên dropped |
+
+*Xác nhận:* Cả 7 phiên đều có giá trị `tracking_started_at` cụ thể.
+*Giới hạn kiểm thử Quiz:* Bộ S7-C đối chiếu các chỉ số tổng hợp (`averageScore`, `passRate`, `hardestQuestion`) từ trường `awarded_points` đã ghi nhận trong bảng `answers`; **chưa bao gồm kiểm thử thuật toán chấm điểm all-or-nothing cấp options** do chưa có các mã selected options UUID cụ thể trong lượt này.
+
 ### 5.2 Các bước tính toán số học độc lập (Hand Calculations)
 
 #### A. Chỉ số Video Analytics (`vid_c1`):
@@ -442,6 +473,25 @@
 | **`std_d5`** | `2026-10-01T00:00:00Z` | `2026-11-17T12:00:00Z` | Chưa nộp bài nào | `false` | `false` (1.0 ngày) | `false` (chưa làm bài) | **`ON_TRACK`** | `NO_QUIZ_SUBMISSION` |
 | *`std_d6`* | *2026-09-01T00:00:00Z* | *2026-10-20T00:00:00Z* | *Q1: 100.00đ* | *-* | *-* | *-* | *(Bị loại)* | *Học viên completed không thuộc cohort* |
 
+#### 6.2.1 Bảng hàng dữ liệu thô tiến độ bài học (`lesson_progress`)
+- Khóa học có 2 bài học bắt buộc: `les_d_v1` (Video) và `les_d_q1` (Quiz 1). Bài học `les_d_q2` (Quiz 2) là tùy chọn (`required = false`).
+- Dưới đây là 12 hàng tiến độ độc lập để nạp vào Database:
+
+| Học viên | Bài học (`lesson_id`) | Có hàng? | `completed` | `percent` | `last_position` | `updated_at` | Đóng góp vào Course Progress |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---|:---:|
+| `std_d1` | `les_d_v1` (Video) | Có | `false` | 40.00 | 240 | `2026-11-01T00:00:00.000000Z` | 0 / 2 bài |
+| `std_d1` | `les_d_q1` (Quiz 1) | Có | `false` | 0.00 | 0 | `2026-11-01T00:00:00.000000Z` | (0.00%, completed: false) |
+| `std_d2` | `les_d_v1` (Video) | Có | `true` | 95.00 | 570 | `2026-11-05T12:00:00.000000Z` | 1 / 2 bài |
+| `std_d2` | `les_d_q1` (Quiz 1) | Có | `false` | 0.00 | 0 | `2026-11-05T12:00:00.000000Z` | (50.00%, completed: false) |
+| `std_d3` | `les_d_v1` (Video) | Có | `true` | 92.00 | 552 | `2026-11-16T12:00:00.000000Z` | 1 / 2 bài |
+| `std_d3` | `les_d_q1` (Quiz 1) | Có | `false` | 0.00 | 0 | `2026-11-16T12:00:00.000000Z` | (50.00%, completed: false) |
+| `std_d4` | `les_d_v1` (Video) | **Không** | - | - | - | `NULL` (chưa học bài nào) | 0 / 2 bài |
+| `std_d4` | `les_d_q1` (Quiz 1) | Có | `false` | 0.00 | 0 | `2026-11-11T12:00:00.000000Z` | (0.00%, completed: false) |
+| `std_d5` | `les_d_v1` (Video) | Có | `true` | 90.00 | 540 | `2026-11-17T12:00:00.000000Z` | 1 / 2 bài |
+| `std_d5` | `les_d_q1` (Quiz 1) | **Không** | - | - | - | `NULL` (chưa từng làm quiz) | (50.00%, completed: false) |
+| `std_d6` | `les_d_v1` (Video) | Có | `true` | 100.00 | 600 | `2026-10-20T00:00:00.000000Z` | 2 / 2 bài |
+| `std_d6` | `les_d_q1` (Quiz 1) | Có | `true` | 100.00 | 0 | `2026-10-20T00:00:00.000000Z` | (100.00%, completed: true) |
+
 #### Giải thích chi tiết các ca kiểm chứng biên đặc thù:
 1. **Ca điểm biên 49.995 (`std_d3`):**
    - Hai bài quiz có điểm lưu tốt nhất là 49.99 và 50.00. Điểm trung bình thô: $(49.99 + 50.00) / 2 = \mathbf{49.995}$.
@@ -483,14 +533,14 @@ Theo đúng hợp đồng thiết kế, danh sách được sắp xếp theo:
     {
       "studentId": "d0100000-0000-4000-8000-000000000001",
       "name": "Nguyen Van D1",
-      "enrolledAt": "2026-10-01T00:00:00.000Z",
+      "enrolledAt": "2026-10-01T00:00:00.000000Z",
       "riskLevel": "HIGH_RISK",
       "reasons": [
         "NO_VIDEO_PROGRESS_OVER_7_DAYS",
         "AVERAGE_QUIZ_SCORE_BELOW_50"
       ],
       "metrics": {
-        "lastActivityAt": "2026-11-01T00:00:00.000Z",
+        "lastActivityAt": "2026-11-01T00:00:00.000000Z",
         "daysInactive": 17.50,
         "averageQuizScore": 35.00,
         "submittedQuizCount": 2,
@@ -505,13 +555,13 @@ Theo đúng hợp đồng thiết kế, danh sách được sắp xếp theo:
     {
       "studentId": "d0200000-0000-4000-8000-000000000002",
       "name": "Tran Thi D2",
-      "enrolledAt": "2026-10-01T00:00:00.000Z",
+      "enrolledAt": "2026-10-01T00:00:00.000000Z",
       "riskLevel": "MODERATE_RISK",
       "reasons": [
         "NO_VIDEO_PROGRESS_OVER_7_DAYS"
       ],
       "metrics": {
-        "lastActivityAt": "2026-11-05T12:00:00.000Z",
+        "lastActivityAt": "2026-11-05T12:00:00.000000Z",
         "daysInactive": 13.00,
         "averageQuizScore": 85.00,
         "submittedQuizCount": 2,
@@ -526,13 +576,13 @@ Theo đúng hợp đồng thiết kế, danh sách được sắp xếp theo:
     {
       "studentId": "d0300000-0000-4000-8000-000000000003",
       "name": "Le Van D3",
-      "enrolledAt": "2026-10-01T00:00:00.000Z",
+      "enrolledAt": "2026-10-01T00:00:00.000000Z",
       "riskLevel": "MODERATE_RISK",
       "reasons": [
         "AVERAGE_QUIZ_SCORE_BELOW_50"
       ],
       "metrics": {
-        "lastActivityAt": "2026-11-16T12:00:00.000Z",
+        "lastActivityAt": "2026-11-16T12:00:00.000000Z",
         "daysInactive": 2.00,
         "averageQuizScore": 50.00,
         "submittedQuizCount": 2,
@@ -547,13 +597,13 @@ Theo đúng hợp đồng thiết kế, danh sách được sắp xếp theo:
     {
       "studentId": "d0400000-0000-4000-8000-000000000004",
       "name": "Pham Thi D4",
-      "enrolledAt": "2026-11-11T12:00:00.000Z",
+      "enrolledAt": "2026-11-11T12:00:00.000000Z",
       "riskLevel": "ON_TRACK",
       "reasons": [
         "NEW_ENROLLMENT_GRACE_PERIOD"
       ],
       "metrics": {
-        "lastActivityAt": "2026-11-11T12:00:00.000Z",
+        "lastActivityAt": "2026-11-11T12:00:00.000000Z",
         "daysInactive": 7.00,
         "averageQuizScore": 40.00,
         "submittedQuizCount": 1,
@@ -568,13 +618,13 @@ Theo đúng hợp đồng thiết kế, danh sách được sắp xếp theo:
     {
       "studentId": "d0500000-0000-4000-8000-000000000005",
       "name": "Hoang Van D5",
-      "enrolledAt": "2026-10-01T00:00:00.000Z",
+      "enrolledAt": "2026-10-01T00:00:00.000000Z",
       "riskLevel": "ON_TRACK",
       "reasons": [
         "NO_QUIZ_SUBMISSION"
       ],
       "metrics": {
-        "lastActivityAt": "2026-11-17T12:00:00.000Z",
+        "lastActivityAt": "2026-11-17T12:00:00.000000Z",
         "daysInactive": 1.00,
         "averageQuizScore": null,
         "submittedQuizCount": 0,
@@ -595,18 +645,18 @@ Theo đúng hợp đồng thiết kế, danh sách được sắp xếp theo:
 
 ## 7. MA TRẬN BAO PHỦ KIỂM THỬ (TEST COVERAGE & BOUNDARY MATRIX)
 
-| Mã Case | Yêu cầu / Biên kiểm thử | Bộ dữ liệu chính | Trạng thái bao phủ | Ghi chú kỹ thuật |
-|:---|---|:---:|:---:|:---|
-| **COV-01** | Cold-start 0 enrollment | S7-A | **Đã bao phủ** | 0 student, counts = 0, rates = null |
-| **COV-02** | Module rỗng, dở dang, hoàn thành | S7-B | **Đã bao phủ** | Mod B1 (50%), Mod B2 (null), Mod B3 (100%) |
-| **COV-03** | 5 Bins phổ điểm biên [0,20)..[80,100] | S7-B | **Đã bao phủ** | Đủ 10 cặp, mỗi bin đúng 2 mẫu |
-| **COV-04** | Điểm thô biên 59.995% vs 60.000% | S7-B (3.1.1) | **Đã bao phủ** | 11999/20000 passed=false vs 12000/20000 passed=true |
-| **COV-05** | Watch Time tách riêng Position samples | S7-C | **Đã bao phủ** | Watch Time 940s (6 sessions gồm counter=0), Sample 5 sessions |
-| **COV-06** | Drop-off Proxy & Tie-breaker | S7-C | **Đã bao phủ** | Đồng hạng bin `0_10` và `10_20` $\implies$ chọn `0_10` |
-| **COV-07** | Hardest Question & All-or-nothing | S7-C | **Đã bao phủ** | Câu 2 multiple-choice tỷ lệ đúng 25.00% |
-| **COV-08** | At-risk Grace period đúng 7 ngày | S7-D (`std_d4`) | **Đã bao phủ** | `enrolledAt = asOf - 7*24h` $\implies$ ON_TRACK |
-| **COV-09** | At-risk Điểm aggregate biên 49.995 | S7-D (`std_d3`) | **Đã bao phủ** | (49.99 + 50.00)/2 = 49.995 < 50 $\implies$ lowScore = true |
-| **COV-10** | Học viên completed bị loại khỏi At-risk | S7-D (`std_d6`) | **Đã bao phủ** | Không nằm trong activeStudents hay danh sách items |
-| **COV-11** | Inactive boundary (Đúng 7d vs >7d 1s) | Bổ trợ S7-D | *Ca bổ trợ* | Học viên ghi danh từ trước: `lastActivity = asOf - 7d` (inactive=false) vs `asOf - 7d - 1s` (inactive=true) |
-| **COV-12** | Timestamp nguồn ở tương lai | Bổ trợ S7-D | *Ca bổ trợ* | `lastActivity > asOf` $\implies$ inactive=false, daysInactive=0.00 |
-| **COV-13** | Phân trang (Page / Limit) & Filter riskLevel | API Test | *Theo dõi QA* | Đã có kịch bản test API trong bộ kiểm thử của Quân |
+| Mã Case | Yêu cầu / Biên kiểm thử | Phép tính / Expected | Raw rows nạp được | Trạng thái xác nhận | Ghi chú kỹ thuật |
+|:---|---|:---:|:---:|:---:|:---|
+| **COV-01** | Cold-start 0 enrollment | Có (S7-A) | Đã duyệt | **Sẵn sàng test** | 0 student, counts = 0, rates = null |
+| **COV-02** | Module rỗng, dở dang, hoàn thành | Có (S7-B) | Đã duyệt | **Sẵn sàng test** | Xác nhận `std_b02` hoàn thành Video 1, chưa hoàn thành Quiz 1 |
+| **COV-03** | 5 Bins phổ điểm biên [0,20)..[80,100] | Có (S7-B) | Đã duyệt | **Sẵn sàng test** | 10 cặp bài nộp, Quiz 3 là optional trong Module B2 |
+| **COV-04** | Điểm thô biên 59.995% vs 60.000% | Có (S7-B) | *Chưa có rows* | **PENDING RAW** | Đã chứng minh số học 11999/20000; chưa có câu hỏi/option để test grading engine |
+| **COV-05** | Watch Time tách riêng Position samples | Có (S7-C) | Đã duyệt | **Sẵn sàng test** | Xác nhận đủ `tracking_started_at` cho cả 7 phiên; kiểm aggregate awarded_points |
+| **COV-06** | Drop-off Proxy & Tie-breaker | Có (S7-C) | Đã duyệt | **Sẵn sàng test** | Đồng hạng bin `0_10` và `10_20` $\implies$ chọn `0_10` (share 40.00%) |
+| **COV-07** | Hardest Question & All-or-nothing | Có (S7-C) | Đã duyệt | **Sẵn sàng test** | Câu 2 multiple-choice tỷ lệ đúng 25.00% |
+| **COV-08** | At-risk Grace period đúng 7 ngày | Có (S7-D) | Đã duyệt | **Sẵn sàng test** | `std_d4` kiểm tra biên ân hạn (`enrolledAt = asOf - 7d`) |
+| **COV-09** | At-risk Điểm aggregate biên 49.995 | Có (S7-D) | Đã duyệt | **Sẵn sàng test** | `std_d3` lowScore = true dù hiển thị 50.00đ |
+| **COV-10** | Học viên completed bị loại khỏi At-risk | Có (S7-D) | Đã duyệt | **Sẵn sàng test** | `std_d6` bị loại khỏi cohort active |
+| **COV-11** | Inactive boundary học viên cũ (Đúng 7d vs >7d 1s) | Chưa có | Chưa có | **PENDING RAW** | Khác ca ân hạn `std_d4`; cần bổ sung test case riêng ngoài 4 bộ chính |
+| **COV-12** | Timestamp nguồn ở tương lai | Chưa có | Chưa có | **PENDING RAW** | Cần ca test riêng: `lastActivity > asOf` $\implies$ inactive=false, daysInactive=0 |
+| **COV-13** | Phân trang (Page / Limit) & Filter riskLevel | API Test | Đã có | **Theo dõi QA** | Thuộc phạm vi kiểm thử tự động của Backend |
