@@ -1,0 +1,2830 @@
+openapi: 3.1.0
+
+info:
+  title: EduTrack LMS API
+  version: 1.0.0
+  description: |
+    Hệ thống Quản lý Học tập & Phân tích Khóa học Video.
+    Sprint 4 (D1): video source chính thức là video_assets, không dùng lessons.content_url.
+
+servers:
+  - url: http://localhost:3000/api/v1
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Error:
+      type: object
+      required:
+        - code
+        - message
+        - requestId
+      properties:
+        code:
+          type: string
+          examples:
+            - AUTH_INVALID_CREDENTIALS
+            - INVALID_JSON
+            - PAYLOAD_TOO_LARGE
+            - INVALID_PROGRESS
+        message:
+          type: string
+          examples:
+            - Email hoặc mật khẩu không chính xác
+        requestId:
+          type: string
+          examples:
+            - req_123456
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          minimum: 1
+          examples:
+            - 1
+        limit:
+          type: integer
+          minimum: 1
+          examples:
+            - 10
+        total:
+          type: integer
+          minimum: 0
+          examples:
+            - 100
+
+    User:
+      type: object
+      required:
+        - id
+        - email
+        - name
+        - role
+      properties:
+        id:
+          type: string
+          examples:
+            - usr_001
+        email:
+          type: string
+          format: email
+          examples:
+            - student@example.com
+        name:
+          type: string
+          examples:
+            - Nguyễn Minh Quân
+        role:
+          type: string
+          enum:
+            - student
+            - instructor
+            - admin
+          examples:
+            - student
+
+    RegisterResponse:
+      type: object
+      required:
+        - user
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+
+    AuthResponse:
+      type: object
+      required:
+        - accessToken
+        - refreshToken
+        - user
+      properties:
+        accessToken:
+          type: string
+          description: JWT access token, thời hạn tối đa 15 phút.
+          examples:
+            - eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.access-token
+        refreshToken:
+          type: string
+          description: JWT refresh token, thời hạn tối đa 7 ngày.
+          examples:
+            - eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.refresh-token
+        user:
+          $ref: '#/components/schemas/User'
+
+    RegisterRequest:
+      type: object
+      required:
+        - email
+        - password
+        - name
+      properties:
+        email:
+          type: string
+          format: email
+          examples:
+            - student@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          examples:
+            - password123
+        name:
+          type: string
+          examples:
+            - Nguyễn Văn A
+
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          examples:
+            - student@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          examples:
+            - password123
+
+    Course:
+      type: object
+      required: [id, instructorId, title, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        instructorId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: [string, 'null']
+        category:
+          type: [string, 'null']
+        status:
+          type: string
+          enum: [draft, published]
+        courseProgress:
+          anyOf:
+            - {$ref: '#/components/schemas/CourseProgressSummary'}
+            - {type: 'null'}
+        modules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Module'
+
+    Module:
+      type: object
+      required: [id, courseId, title, orderIndex]
+      properties:
+        id: {type: string, format: uuid}
+        courseId: {type: string, format: uuid}
+        title: {type: string}
+        orderIndex: {type: integer, minimum: 0}
+        lessons:
+          type: array
+          items:
+            $ref: '#/components/schemas/Lesson'
+
+    Lesson:
+      type: object
+      required: [id, moduleId, title, type, orderIndex, required]
+      properties:
+        id:
+          type: string
+          format: uuid
+        moduleId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        type:
+          type: string
+          enum:
+            - video
+            - quiz
+        orderIndex:
+          type: integer
+          minimum: 0
+        required:
+          type: boolean
+        quizId: {type: [string, 'null'], format: uuid}
+        quizStatus: {type: [string, 'null'], enum: [draft, published, null]}
+        videoAsset:
+          description: |
+            Video của lesson (chỉ có khi type = video). Thay thế lessons.contentUrl.
+            Chỉ trả video metadata khi status=ready.
+            Nếu chưa ready (processing/failed) thì videoAsset=null
+            và FE dựa vào videoStatus để hiển thị trạng thái xử lý.
+          anyOf:
+            - $ref: '#/components/schemas/VideoAsset'
+            - type: 'null'
+        videoStatus:
+          description: |
+            Trạng thái video của lesson. null nếu lesson không phải video
+            hoặc chưa có video asset.
+            Ready: videoAsset có dữ liệu, videoStatus="ready".
+            Processing: videoAsset=null, videoStatus="processing".
+          type: [string, 'null']
+          enum:
+            - processing
+            - ready
+            - failed
+            - null
+        progress:
+          description: Chỉ trả cho student đã enroll. Dùng cho resume và sticky completed.
+          anyOf:
+            - $ref: '#/components/schemas/LessonProgress'
+            - type: 'null'
+
+    VideoAsset:
+      type: object
+      required:
+        - id
+        - lessonId
+        - storageUrl
+        - duration
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        lessonId:
+          type: string
+          format: uuid
+        storageUrl:
+          type: string
+          format: uri
+        duration:
+          type: integer
+          minimum: 1
+          description: Thời lượng video tính bằng giây. Là nguồn duy nhất để tính percent tiến độ.
+        status:
+          type: string
+          enum:
+            - processing
+            - ready
+            - failed
+          default: processing
+          description: |
+            Backend managed field.
+            Client không được cập nhật status trực tiếp.
+            Backend tạo với status=processing, sau khi validate/storage sẵn sàng
+            thì chuyển sang ready (hoặc failed nếu xử lý lỗi).
+
+    LessonProgress:
+      type: object
+      description: |
+        Tiến độ xem video của student hiện tại.
+
+        Backend lấy videoDuration từ video_assets.duration.
+        Client chỉ gửi watchedSeconds, là vị trí xem hiện tại tính bằng giây.
+
+        currentPercent = watchedSeconds / videoDuration * 100.
+        currentPercent được làm tròn đến hai chữ số thập phân khi lưu/trả percent.
+        percent lưu mức cao nhất giữa percent đã lưu và currentPercent,
+        không giảm khi student tua ngược hoặc xem lại.
+
+        completed là trạng thái sticky:
+        completed đã lưu = true thì tiếp tục giữ true.
+        Nếu chưa completed, chỉ chuyển thành true khi
+        watchedSeconds / videoDuration >= 0.9, trước khi làm tròn.
+
+        lastPosition lưu watchedSeconds của lần cập nhật được xử lý,
+        có thể giảm khi student tua ngược.
+
+        Ví dụ với video dài 600 giây:
+        - 100 giây: percent=16.67, chưa hoàn thành (khi chưa có tiến độ cao hơn).
+        - 539 giây: percent=89.83, chưa hoàn thành (khi chưa có tiến độ cao hơn).
+        - 540 giây: percent=90, hoàn thành.
+        - Xem tới 552 giây rồi tua về 60 giây:
+          percent=92, completed=true, lastPosition=60.
+        Với video dài 100000 giây, vị trí 89999 giây có thể trả
+        percent=90 nhưng completed=false nếu chưa từng hoàn thành;
+        client phải đọc completed, không suy ra từ percent đã làm tròn.
+      required:
+        - percent
+        - completed
+        - lastPosition
+      properties:
+        percent:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: |
+            Tiến độ cao nhất đã lưu, làm tròn đến hai chữ số thập phân.
+            Là JSON number, không phải chuỗi định dạng cố định hai chữ số;
+            ví dụ 90 hoặc 16.67 đều hợp lệ.
+        completed:
+          type: boolean
+        lastPosition:
+          type: integer
+          minimum: 0
+          description: Vị trí xem gần nhất tính theo giây.
+
+    CoursePage:
+      type: object
+      required: [items, page, limit, total]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Course'}}
+        page: {type: integer, minimum: 1}
+        limit: {type: integer, minimum: 1, maximum: 100}
+        total: {type: integer, minimum: 0}
+
+    Enrollment:
+      type: object
+      required: [id, studentId, courseId, status, enrolledAt]
+      properties:
+        id: {type: string, format: uuid}
+        studentId: {type: string, format: uuid}
+        courseId: {type: string, format: uuid}
+        status: {type: string, enum: [active, completed, dropped]}
+        enrolledAt: {type: string, format: date-time}
+
+    QuizOptionInput:
+      type: object
+      required:
+      - text
+      - isCorrect
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 500
+        isCorrect:
+          type: boolean
+    QuizQuestionInput:
+      type: object
+      required:
+      - text
+      - type
+      - points
+      - options
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        type:
+          type: string
+          enum:
+          - single
+          - multiple
+        points:
+          type: integer
+          minimum: 1
+          maximum: 999
+        options:
+          type: array
+          minItems: 2
+          maxItems: 20
+          items:
+            "$ref": "#/components/schemas/QuizOptionInput"
+    QuizDefinitionInput:
+      type: object
+      required:
+      - title
+      - maxAttempts
+      - questions
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 255
+        maxAttempts:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        questions:
+          type: array
+          maxItems: 100
+          items:
+            "$ref": "#/components/schemas/QuizQuestionInput"
+    QuizOption:
+      type: object
+      required:
+      - id
+      - text
+      properties:
+        id:
+          type: string
+          format: uuid
+        text:
+          type: string
+        isCorrect:
+          type: boolean
+    QuizQuestion:
+      type: object
+      required:
+      - id
+      - text
+      - type
+      - points
+      - orderIndex
+      - options
+      properties:
+        id:
+          type: string
+          format: uuid
+        text:
+          type: string
+        type:
+          type: string
+          enum:
+          - single
+          - multiple
+        points:
+          type: integer
+        orderIndex:
+          type: integer
+        options:
+          type: array
+          items:
+            "$ref": "#/components/schemas/QuizOption"
+    QuizDefinition:
+      type: object
+      required:
+      - id
+      - lessonId
+      - title
+      - maxAttempts
+      - status
+      - questions
+      properties:
+        id:
+          type: string
+          format: uuid
+        lessonId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        maxAttempts:
+          type: integer
+        status:
+          type: string
+          enum:
+          - draft
+          - published
+        questions:
+          type: array
+          items:
+            "$ref": "#/components/schemas/QuizQuestion"
+      description: Student responses never contain isCorrect; author/admin responses do.
+        Replacement PUT resets draft and regenerates question/option IDs. Content is locked
+        after first attempt.
+    QuizAnswerInput:
+      type: object
+      required:
+      - questionId
+      - selectedOptionIds
+      properties:
+        questionId:
+          type: string
+          format: uuid
+        selectedOptionIds:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+    QuizSubmitInput:
+      type: object
+      required:
+      - answers
+      properties:
+        answers:
+          type: array
+          items:
+            "$ref": "#/components/schemas/QuizAnswerInput"
+    QuizAttempt:
+      type: object
+      required:
+      - id
+      - quizId
+      - attemptNo
+      - status
+      - score
+      - submittedAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        quizId:
+          type: string
+          format: uuid
+        attemptNo:
+          type: integer
+        status:
+          type: string
+          enum:
+          - in_progress
+          - submitted
+        score:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+          description: Rounded display score. Do not infer passing from this value;
+            a raw 59.995 percent displays 60 but is not a pass. Read QuizResult.passed.
+        submittedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+    QuizAnswerResult:
+      type: object
+      required:
+      - questionId
+      - selectedOptionIds
+      properties:
+        questionId:
+          type: string
+          format: uuid
+        selectedOptionIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        awardedPoints:
+          type: number
+    CourseProgressSummary:
+      type: object
+      required:
+      - requiredLessons
+      - completedLessons
+      - percent
+      - completed
+      properties:
+        requiredLessons:
+          type: integer
+        completedLessons:
+          type: integer
+        percent:
+          type: number
+          minimum: 0
+          maximum: 100
+        completed:
+          type: boolean
+    LatestQuizResult:
+      type: object
+      required:
+      - submissionId
+      - quizId
+      - score
+      - submittedAt
+      properties:
+        submissionId:
+          type: string
+          format: uuid
+        quizId:
+          type: string
+          format: uuid
+        score:
+          type: number
+        submittedAt:
+          type: string
+          format: date-time
+    MyCourse:
+      type: object
+      required:
+      - id
+      - title
+      - enrollmentStatus
+      - courseProgress
+      - latestQuizResult
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        enrollmentStatus:
+          type: string
+          enum:
+          - active
+          - completed
+        courseProgress:
+          "$ref": "#/components/schemas/CourseProgressSummary"
+        latestQuizResult:
+          anyOf:
+          - "$ref": "#/components/schemas/LatestQuizResult"
+          - type: 'null'
+    StudentAnalytics:
+      type: object
+      required:
+      - studentId
+      - name
+      - courseProgress
+      - submittedStudentQuizPairs
+      - averageScore
+      - passRate
+      properties:
+        studentId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        courseProgress:
+          "$ref": "#/components/schemas/CourseProgressSummary"
+        submittedStudentQuizPairs:
+          type: integer
+        averageScore:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        passRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+    QuizResult:
+      allOf:
+      - "$ref": "#/components/schemas/QuizAttempt"
+      - type: object
+        required:
+        - passed
+        - answersRevealed
+        - questions
+        - answers
+        properties:
+          passed:
+            type:
+            - boolean
+            - 'null'
+            description: For submitted attempts, earnedPoints * 100 >= totalPoints * 60
+              before score rounding; null while in progress. Derived from immutable
+              awarded points and locked question weights, including for retries.
+          answersRevealed:
+            type: boolean
+          questions:
+            type: array
+            items:
+              "$ref": "#/components/schemas/QuizQuestion"
+          answers:
+            type: array
+            items:
+              "$ref": "#/components/schemas/QuizAnswerResult"
+      description: Correct answers and awardedPoints are only exposed to authorized instructor/admin,
+        or the owner after any pass, or exhaustion with no active attempt. Failed students
+        with remaining attempts receive only total score and their selections.
+    QuizAttemptPage:
+      type: object
+      required:
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        items:
+          type: array
+          items:
+            "$ref": "#/components/schemas/QuizAttempt"
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+    MyCoursePage:
+      type: object
+      required:
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        items:
+          type: array
+          items:
+            "$ref": "#/components/schemas/MyCourse"
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+    CourseAnalytics:
+      type: object
+      required:
+      - courseId
+      - totalStudents
+      - submittedStudentQuizPairs
+      - averageScore
+      - passRate
+      - completionRate
+      - totalWatchTime
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        courseId:
+          type: string
+          format: uuid
+        totalStudents:
+          type: integer
+        submittedStudentQuizPairs:
+          type: integer
+        averageScore:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        passRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        completionRate:
+          type: [number, 'null']
+          minimum: 0
+          maximum: 100
+          description: Percent of active/completed enrollees who currently completed all required lessons. Null with no eligible students; zero if students exist but no required lessons. Uses sticky lesson completion, not historical enrollment status alone. Rounded to two decimals across all pages.
+        totalWatchTime:
+          type: [number, 'null']
+          minimum: 0
+          description: Seconds of recorded wall-clock playing time across instrumented sessions of eligible active/completed enrollees. Sum of each session's maximum accepted cumulative counter, rounded down to hundredths per sample. Null when no instrumented sessions exist; zero is a known zero counter. Legacy sessions without counters are excluded; this does not reconstruct historical/unreported watch time. Independent of resume, media position and playback speed.
+        items:
+          type: array
+          items:
+            "$ref": "#/components/schemas/StudentAnalytics"
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+      description: Best submitted score per enrolled student/quiz pair; average and passRate
+        use those pairs, exclude unsubmitted pairs. A pair passes only if a submitted
+        attempt meets the unrounded 60 percent threshold; a rounded score of 60 alone
+        does not establish a pass. Averages use rounded stored best scores. No submitted
+        pairs => null. Metrics span all pages; items are paginated.
+
+    WatchSessionStart:
+      type: object
+      required: [sessionId]
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+          description: Stable client-generated session ID; reuse on start retry. Bound to authenticated student and the lesson's server-resolved video asset.
+    WatchSessionSample:
+      type: object
+      required: [sessionWatchSeconds, currentTime]
+      properties:
+        sessionWatchSeconds:
+          type: number
+          minimum: 0
+          maximum: 1000000000
+          description: Cumulative wall-clock playing seconds since the acknowledged start, excluding pause/buffering/seeking. Server rejects values beyond elapsed server time plus 2 seconds tolerance. Duplicate/out-of-order samples merge by MAX, not SUM.
+        currentTime:
+          type: number
+          minimum: 0
+          description: Media position in seconds, validated against DB duration; contributes only to maxPosition, never to watch time/completion.
+        ended:
+          type: boolean
+          default: false
+          description: Best-effort end marker. Later delayed samples may still increase the cumulative maximum; no end marker is required for counting received time.
+    WatchSession:
+      type: object
+      required: [sessionId, sessionWatchSeconds, maxPosition]
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+        sessionWatchSeconds:
+          type: number
+          minimum: 0
+        maxPosition:
+          type: integer
+          minimum: 0
+
+    Sprint7Module:
+      type: object
+      additionalProperties: false
+      required:
+      - moduleId
+      - title
+      - orderIndex
+      - requiredLessons
+      - completedStudents
+      - eligibleStudents
+      - completionRate
+      properties:
+        moduleId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        orderIndex:
+          type: integer
+          minimum: 0
+        requiredLessons:
+          type: integer
+          minimum: 0
+        completedStudents:
+          type: integer
+          minimum: 0
+        eligibleStudents:
+          type: integer
+          minimum: 0
+        completionRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+    Sprint7ScoreHistogram:
+      type: object
+      additionalProperties: false
+      required:
+      - basis
+      - sampleCount
+      - bins
+      properties:
+        basis:
+          type: string
+          const: BEST_STORED_STUDENT_QUIZ_PAIR
+        sampleCount:
+          type: integer
+          minimum: 0
+        bins:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - key
+            - lower
+            - upper
+            - upperInclusive
+            - count
+            properties:
+              key:
+                type: string
+              lower:
+                type: number
+                minimum: 0
+              upper:
+                type: number
+                minimum: 0
+              upperInclusive:
+                type: boolean
+              count:
+                type: integer
+                minimum: 0
+          minItems: 5
+          maxItems: 5
+    Sprint7Overview:
+      type: object
+      additionalProperties: false
+      required:
+      - courseId
+      - generatedAt
+      - eligibleStudents
+      - modules
+      - scoreHistogram
+      properties:
+        courseId:
+          type: string
+          format: uuid
+        generatedAt:
+          type: string
+          format: date-time
+          description: Server UTC ISO-8601 timestamp with exactly three fractional-second digits.
+        eligibleStudents:
+          type: integer
+          minimum: 0
+        modules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sprint7Module'
+        scoreHistogram:
+          $ref: '#/components/schemas/Sprint7ScoreHistogram'
+    Sprint7Video:
+      type: object
+      additionalProperties: false
+      required:
+      - videoId
+      - lessonId
+      - title
+      - duration
+      - totalWatchTime
+      - positionSampleSessions
+      - excludedPositionSessions
+      - completionSessions
+      - videoCompletionRate
+      - positionBins
+      - dropOffProxy
+      properties:
+        videoId:
+          type: string
+          format: uuid
+        lessonId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        duration:
+          type: integer
+          minimum: 1
+        totalWatchTime:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        positionSampleSessions:
+          type: integer
+          minimum: 0
+        excludedPositionSessions:
+          type: integer
+          minimum: 0
+        completionSessions:
+          type: integer
+          minimum: 0
+        videoCompletionRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        positionBins:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - key
+            - lowerPercent
+            - upperPercent
+            - upperInclusive
+            - count
+            properties:
+              key:
+                type: string
+              lowerPercent:
+                type: number
+                minimum: 0
+              upperPercent:
+                type: number
+                minimum: 0
+              upperInclusive:
+                type: boolean
+              count:
+                type: integer
+                minimum: 0
+          minItems: 10
+          maxItems: 10
+        dropOffProxy:
+          oneOf:
+          - type: 'null'
+          - type: object
+            additionalProperties: false
+            required:
+            - method
+            - binKey
+            - count
+            - shareOfSample
+            properties:
+              method:
+                type: string
+                const: MAX_POSITION_SESSION_PROXY
+              binKey:
+                type: string
+              count:
+                type: integer
+                minimum: 1
+              shareOfSample:
+                type:
+                - number
+                - 'null'
+                minimum: 0
+                maximum: 100
+    Sprint7Quiz:
+      type: object
+      additionalProperties: false
+      required:
+      - quizId
+      - lessonId
+      - title
+      - eligibleStudents
+      - attemptedStudents
+      - submittedStudents
+      - submittedAttempts
+      - averageScore
+      - passRate
+      - attemptRate
+      - hardestQuestion
+      properties:
+        quizId:
+          type: string
+          format: uuid
+        lessonId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        eligibleStudents:
+          type: integer
+          minimum: 0
+        attemptedStudents:
+          type: integer
+          minimum: 0
+        submittedStudents:
+          type: integer
+          minimum: 0
+        submittedAttempts:
+          type: integer
+          minimum: 0
+        averageScore:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        passRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        attemptRate:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 100
+        hardestQuestion:
+          oneOf:
+          - type: 'null'
+          - type: object
+            additionalProperties: false
+            required:
+            - questionId
+            - orderIndex
+            - correctAttempts
+            - submittedAttempts
+            - successRate
+            properties:
+              questionId:
+                type: string
+                format: uuid
+              orderIndex:
+                type: integer
+                minimum: 0
+              correctAttempts:
+                type: integer
+                minimum: 0
+              submittedAttempts:
+                type: integer
+                minimum: 1
+              successRate:
+                type:
+                - number
+                - 'null'
+                minimum: 0
+                maximum: 100
+    Sprint7RiskStudent:
+      type: object
+      additionalProperties: false
+      required:
+      - studentId
+      - name
+      - enrolledAt
+      - riskLevel
+      - reasons
+      - metrics
+      properties:
+        studentId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        enrolledAt:
+          type: string
+          format: date-time
+          description: UTC ISO-8601 with exactly six fractional-second digits; preserves database microseconds.
+        riskLevel:
+          type: string
+          enum:
+          - HIGH_RISK
+          - MODERATE_RISK
+          - ON_TRACK
+        reasons:
+          type: array
+          items:
+            type: string
+            enum:
+            - NO_VIDEO_PROGRESS_OVER_7_DAYS
+            - AVERAGE_QUIZ_SCORE_BELOW_50
+            - NEW_ENROLLMENT_GRACE_PERIOD
+            - NO_QUIZ_SUBMISSION
+        metrics:
+          type: object
+          additionalProperties: false
+          required:
+          - lastActivityAt
+          - daysInactive
+          - averageQuizScore
+          - submittedQuizCount
+          - courseProgress
+          properties:
+            lastActivityAt:
+              type: string
+              format: date-time
+              description: UTC ISO-8601 with exactly six fractional-second digits; preserves database microseconds.
+            daysInactive:
+              type: number
+              minimum: 0
+            averageQuizScore:
+              type:
+              - number
+              - 'null'
+              minimum: 0
+              maximum: 100
+            submittedQuizCount:
+              type: integer
+              minimum: 0
+            courseProgress:
+              $ref: '#/components/schemas/CourseProgressSummary'
+    Sprint7VideoPage:
+      type: object
+      additionalProperties: false
+      required:
+      - courseId
+      - generatedAt
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        courseId:
+          type: string
+          format: uuid
+        generatedAt:
+          type: string
+          format: date-time
+          description: Server UTC ISO-8601 timestamp with exactly three fractional-second digits.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sprint7Video'
+        page:
+          type: integer
+          minimum: 1
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          minimum: 0
+    Sprint7QuizPage:
+      type: object
+      additionalProperties: false
+      required:
+      - courseId
+      - generatedAt
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        courseId:
+          type: string
+          format: uuid
+        generatedAt:
+          type: string
+          format: date-time
+          description: Server UTC ISO-8601 timestamp with exactly three fractional-second digits.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sprint7Quiz'
+        page:
+          type: integer
+          minimum: 1
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          minimum: 0
+    Sprint7RiskPage:
+      type: object
+      additionalProperties: false
+      required:
+      - courseId
+      - generatedAt
+      - summary
+      - items
+      - page
+      - limit
+      - total
+      properties:
+        courseId:
+          type: string
+          format: uuid
+        generatedAt:
+          type: string
+          format: date-time
+          description: Server UTC ISO-8601 timestamp with exactly three fractional-second digits.
+        summary:
+          type: object
+          additionalProperties: false
+          required:
+          - activeStudents
+          - highRisk
+          - moderateRisk
+          - onTrack
+          properties:
+            activeStudents:
+              type: integer
+              minimum: 0
+            highRisk:
+              type: integer
+              minimum: 0
+            moderateRisk:
+              type: integer
+              minimum: 0
+            onTrack:
+              type: integer
+              minimum: 0
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sprint7RiskStudent'
+        page:
+          type: integer
+          minimum: 1
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          minimum: 0
+
+paths:
+  /courses/{courseId}/analytics/overview:
+    get:
+      summary: Sprint 7 module series and best-score histogram
+      description: 'See docs/sprint7-contract.md. Owner instructor/admin; current-state READ ONLY REPEATABLE READ.
+        No date range or arbitrary query/sort. Counts are independent of pagination.
+        Submitted attempts with NULL score in the eligible cohort fail score metrics with INTERNAL_ERROR;
+        no source data is repaired by this API.'
+      x-implementation-status: implemented
+      tags:
+      - Sprint 7 Analytics
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Current-state Analytics response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sprint7Overview'
+        '400':
+          description: INVALID_UUID or INVALID_REQUEST
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'FORBIDDEN: role or course ownership'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'NOT_FOUND: course does not exist'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: INTERNAL_ERROR without SQL or secret details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: ADVANCED_ANALYTICS_DISABLED; basic LMS routes remain available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /courses/{courseId}/analytics/videos:
+    get:
+      summary: Sprint 7 video position metrics and drop-off proxy
+      description: 'See docs/sprint7-contract.md. Owner instructor/admin; current-state READ ONLY REPEATABLE READ.
+        Position samples require positive tracked counters. Total Watch Time includes valid zero counters.
+        Drop-off is a max-position session proxy, affected by seek/open sessions; never an actual exit time.'
+      x-implementation-status: implemented
+      tags:
+      - Sprint 7 Analytics
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Current-state Analytics response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sprint7VideoPage'
+        '400':
+          description: INVALID_UUID or INVALID_REQUEST
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'FORBIDDEN: role or course ownership'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'NOT_FOUND: course does not exist'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: INTERNAL_ERROR without SQL or secret details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: ADVANCED_ANALYTICS_DISABLED; basic LMS routes remain available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /courses/{courseId}/analytics/quizzes:
+    get:
+      summary: Sprint 7 quiz attempts and question success metrics
+      description: 'See docs/sprint7-contract.md. Owner instructor/admin; current-state READ ONLY REPEATABLE READ.
+        No date range or arbitrary query/sort. Counts are independent of pagination.
+        Submitted attempts with NULL score in the eligible cohort fail score metrics with INTERNAL_ERROR;
+        no source data is repaired by this API.'
+      x-implementation-status: implemented
+      tags:
+      - Sprint 7 Analytics
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Current-state Analytics response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sprint7QuizPage'
+        '400':
+          description: INVALID_UUID or INVALID_REQUEST
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'FORBIDDEN: role or course ownership'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'NOT_FOUND: course does not exist'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: INTERNAL_ERROR without SQL or secret details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: ADVANCED_ANALYTICS_DISABLED; basic LMS routes remain available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /courses/{courseId}/risk-students:
+    get:
+      summary: Sprint 7 explainable student risk flags
+      description: 'See docs/sprint7-contract.md. Active enrollment cohort, owner/admin, READ ONLY REPEATABLE READ.
+        Rules use server UTC instant and unrounded stored NUMERIC averages; summary precedes filter/page.
+        Submitted attempts with NULL score fail with INTERNAL_ERROR; absent submissions remain null.
+        No source data repair, client asOf or arbitrary query/sort.'
+      x-implementation-status: implemented
+      tags:
+      - Sprint 7 Analytics
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: riskLevel
+        in: query
+        schema:
+          type: string
+          enum:
+          - ALL
+          - HIGH_RISK
+          - MODERATE_RISK
+          - ON_TRACK
+          default: ALL
+      responses:
+        '200':
+          description: Current-state risk response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sprint7RiskPage'
+        '400':
+          description: INVALID_UUID or INVALID_REQUEST
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'FORBIDDEN: role or course ownership'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'NOT_FOUND: course does not exist'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: INTERNAL_ERROR without SQL or secret details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: ADVANCED_ANALYTICS_DISABLED; basic LMS routes remain available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  "/lessons/{lessonId}/watch-sessions":
+    post:
+      summary: Start or retry an instrumented Watch Time session
+      description: Student only, active account and active/completed enrollment in a published course with a ready video. Student identity comes from authentication; course/video/duration are resolved by the server. Start is idempotent for the same student/video/session ID. This endpoint never writes progress or completion.
+      tags: [Sprint 6]
+      security: [{bearerAuth: []}]
+      parameters:
+      - name: lessonId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"$ref": "#/components/schemas/WatchSessionStart"}
+      responses:
+        '200':
+          description: Session started or original session returned
+          content:
+            application/json:
+              schema: {"$ref": "#/components/schemas/WatchSession"}
+        '400': {description: Invalid UUID or video not ready}
+        '401': {description: Authentication required}
+        '403': {description: Student role or eligible enrollment required}
+        '404': {description: Lesson not found or course unpublished}
+        '409': {description: WATCH_SESSION_CONFLICT; ID already belongs to a different student/video or legacy uninstrumented session}
+        '500': {description: Transaction failed; no partial write}
+  "/lessons/{lessonId}/watch-sessions/{sessionId}":
+    put:
+      summary: Record a cumulative Watch Time sample
+      description: Uses the same student/enrollment/ready-video checks as start. Session must have been acknowledged by start. Merge cumulative time and max position monotonically, preserving retry/out-of-order safety. Telemetry is client reported and is not an attendance or assessment guarantee. Existing Progress API remains the sole video-completion authority.
+      tags: [Sprint 6]
+      security: [{bearerAuth: []}]
+      parameters:
+      - name: lessonId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      - name: sessionId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"$ref": "#/components/schemas/WatchSessionSample"}
+      responses:
+        '200':
+          description: Persisted session maxima
+          content:
+            application/json:
+              schema: {"$ref": "#/components/schemas/WatchSession"}
+        '400': {description: INVALID_WATCH_SESSION or INVALID_UUID; invalid counters, position or elapsed-time bound}
+        '401': {description: Authentication required}
+        '403': {description: Student role or eligible enrollment required}
+        '404': {description: Lesson/session not found or course unpublished}
+        '409': {description: WATCH_SESSION_CONFLICT; mismatched authenticated student/video}
+        '500': {description: Transaction failed; no partial write}
+  /auth/register:
+    post:
+      summary: Đăng ký tài khoản bằng email
+      description: Tạo tài khoản người dùng mới bằng email và mật khẩu.
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Đăng ký tài khoản thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResponse'
+        '400':
+          description: Dữ liệu đăng ký không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Email đã tồn tại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Payload vượt quá 32 KiB
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/login:
+    post:
+      summary: Đăng nhập bằng email và mật khẩu
+      description: Trả về access token, refresh token và thông tin người dùng.
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Đăng nhập thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Dữ liệu đăng nhập không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sai email hoặc mật khẩu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Tài khoản bị tạm ngưng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Payload vượt quá 32 KiB
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/me:
+    get:
+      summary: Lấy thông tin tài khoản hiện tại
+      description: Trả về thông tin người dùng dựa trên JWT access token.
+      tags:
+        - Auth
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lấy thông tin tài khoản thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: Token không hợp lệ hoặc đã hết hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /courses:
+    get:
+      summary: Lấy danh mục khóa học đã xuất bản
+      tags:
+        - Course
+      parameters:
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 10}}
+        - {name: category, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Chỉ status published
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CoursePage'}
+        '400':
+          description: Tham số phân trang không hợp lệ
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+
+    post:
+      summary: Tạo khóa học mới
+      tags:
+        - Course
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title: {type: string, maxLength: 255}
+                description: {type: string}
+                category: {type: string, maxLength: 100}
+                status: {type: string, enum: [draft, published], default: draft}
+      responses:
+        '201':
+          description: Tạo khóa học thành công
+          content: {application/json: {schema: {$ref: '#/components/schemas/Course'}}}
+        '401': {description: Thiếu hoặc sai token, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '403': {description: Không đủ role, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+
+  /courses/{courseId}:
+    get:
+      summary: Lấy chi tiết khóa học
+      description: |
+        - Khách / chưa enroll: chỉ khóa học published, metadata công khai.
+        - Student đã enroll: trả modules, lessons kèm `videoAsset` và `progress`
+          (`percent`, `completed`, `lastPosition`) để resume và hiển thị sticky completed.
+        - Owner/Admin: xem đầy đủ khóa học (kể cả draft) và `videoAsset` của mọi lesson;
+          `progress` là null.
+
+        - Response luôn có `isEnrolled` ở cấp khóa học: true khi người gọi là
+          student có enrollment active/completed của khóa; false cho khách,
+          student chưa enroll/dropped, instructor và admin.
+        - `isEnrolled` không đại diện cho toàn bộ quyền xem nội dung:
+          owner/admin vẫn được xem theo quyền riêng.
+
+        Ví dụ lesson trả cho student đã enroll:
+        ```json
+        {
+          "id": "...",
+          "title": "Bài 1",
+          "type": "video",
+          "videoAsset": {
+            "id": "...", "lessonId": "...",
+            "storageUrl": "https://...", "duration": 600, "status": "ready"
+          },
+          "progress": {"percent": 90, "completed": true, "lastPosition": 540}
+        }
+        ```
+      tags:
+        - Course
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lấy khóa học thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Course'
+                  - type: object
+                    required:
+                      - isEnrolled
+                    properties:
+                      isEnrolled:
+                        type: boolean
+                        description: >
+                          True only for the authenticated student with an
+                          active or completed enrollment in this course.
+                          False for all other callers.
+                        example: true
+        '401': {description: Token sai hoặc hết hạn, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '404':
+          description: Không tìm thấy khóa học
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    patch:
+      summary: Cập nhật khóa học
+      tags: [Course]
+      security: [{bearerAuth: []}]
+      parameters: [{name: courseId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: {type: string}
+                description: {type: string}
+                category: {type: string}
+                status: {type: string, enum: [draft, published]}
+      responses:
+        '200': {description: Cập nhật thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Course'}}}}
+        '400': {description: UUID hoặc dữ liệu không hợp lệ, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '401': {description: Chưa xác thực, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '403': {description: Không phải owner/admin, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '404': {description: Không tìm thấy, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    delete:
+      summary: Xóa khóa học
+      tags: [Course]
+      security: [{bearerAuth: []}]
+      parameters: [{name: courseId, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses:
+        '204': {description: Xóa thành công}
+        '401': {description: Chưa xác thực, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '403': {description: Không phải owner/admin, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+
+  /courses/{courseId}/modules:
+    post:
+      summary: Tạo module
+      tags: [Module]
+      security: [{bearerAuth: []}]
+      parameters: [{name: courseId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [title, orderIndex], properties: {title: {type: string}, orderIndex: {type: integer, minimum: 0}}}
+      responses:
+        '201': {description: Tạo thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Module'}}}}
+        '401': {description: Chưa xác thực, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '403': {description: Không phải owner/admin, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+
+  /courses/modules/{moduleId}:
+    patch:
+      summary: Cập nhật module
+      tags: [Module]
+      security: [{bearerAuth: []}]
+      parameters: [{name: moduleId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody: {required: true, content: {application/json: {schema: {type: object, properties: {title: {type: string}, orderIndex: {type: integer, minimum: 0}}}}}}
+      responses:
+        '200': {description: Cập nhật thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Module'}}}}
+    delete:
+      summary: Xóa module
+      tags: [Module]
+      security: [{bearerAuth: []}]
+      parameters: [{name: moduleId, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses:
+        '204': {description: Xóa thành công}
+
+  /courses/modules/{moduleId}/lessons:
+    post:
+      summary: Tạo lesson
+      description: Nếu type = video, có thể gửi `videoAsset` để tạo VideoAsset cho lesson (BE-VIDEO-01).
+      tags: [Lesson]
+      security: [{bearerAuth: []}]
+      parameters: [{name: moduleId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, type, orderIndex]
+              properties:
+                title: {type: string}
+                type: {type: string, enum: [video, quiz]}
+                orderIndex: {type: integer, minimum: 0}
+                required: {type: boolean}
+                videoAsset:
+                  type: object
+                  description: |
+                    Chỉ áp dụng cho lesson có type=video.
+                    Khi gửi videoAsset, phải cung cấp đủ storageUrl và duration.
+                    Nếu không gửi videoAsset, chỉ tạo lesson, chưa tạo video asset.
+                    status do backend quản lý; client không được gửi trường này.
+                  additionalProperties: false
+                  required:
+                    - storageUrl
+                    - duration
+                  properties:
+                    storageUrl:
+                      type: string
+                      format: uri
+                      maxLength: 500
+                    duration:
+                      type: integer
+                      minimum: 1
+      responses:
+        '201': {description: Tạo thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Lesson'}}}}
+
+  /courses/lessons/{lessonId}:
+    patch:
+      summary: Cập nhật lesson
+      description: Nếu gửi `videoAsset`, hệ thống tạo mới hoặc cập nhật VideoAsset của lesson (BE-VIDEO-01).
+      tags: [Lesson]
+      security: [{bearerAuth: []}]
+      parameters: [{name: lessonId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: {type: string}
+                type: {type: string, enum: [video, quiz]}
+                orderIndex: {type: integer, minimum: 0}
+                required: {type: boolean}
+                videoAsset:
+                  type: object
+                  description: |
+                    Chỉ áp dụng cho lesson có type=video.
+                    Khi gửi videoAsset, phải cung cấp đủ storageUrl và duration.
+                    Nếu không gửi videoAsset, giữ nguyên asset hiện có.
+                    status do backend quản lý; client không được gửi trường này.
+                  additionalProperties: false
+                  required:
+                    - storageUrl
+                    - duration
+                  properties:
+                    storageUrl:
+                      type: string
+                      format: uri
+                      maxLength: 500
+                    duration:
+                      type: integer
+                      minimum: 1
+      responses:
+        '200': {description: Cập nhật thành công, content: {application/json: {schema: {$ref: '#/components/schemas/Lesson'}}}}
+    delete:
+      summary: Xóa lesson
+      tags: [Lesson]
+      security: [{bearerAuth: []}]
+      parameters: [{name: lessonId, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses:
+        '204': {description: Xóa thành công}
+
+  /courses/{courseId}/enroll:
+    post:
+      summary: Đăng ký khóa học
+      tags:
+        - Enrollment
+      security: [{bearerAuth: []}]
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '201':
+          description: Đăng ký khóa học thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enrollment'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Chỉ student được đăng ký khóa học
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Khóa học không tồn tại hoặc chưa được xuất bản
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Student đã đăng ký khóa học
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /lessons/{lessonId}/progress:
+    post:
+      summary: Cập nhật tiến độ xem video
+      description: |
+        Student gửi tiến độ xem định kỳ (mỗi 10 giây).
+
+        Client chỉ gửi `watchedSeconds`. Backend tự lấy duration từ
+        lesson → video_assets.duration để tính percent (không tin dữ liệu từ client).
+
+        Sticky completed: khi watchedSeconds / duration >= 0.9 (tỉ lệ thô, chưa làm tròn)
+        thì `completed` được set true và không bao giờ bị reset về false
+        khi student tua ngược xem lại.
+
+        percent giữ mức cao nhất đã ghi nhận, không giảm khi xem lại.
+        lastPosition lưu watchedSeconds của lần cập nhật được xử lý.
+        Các quy tắc tính tiến độ tuân theo schema LessonProgress.
+      tags:
+        - Progress
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - watchedSeconds
+              properties:
+                watchedSeconds:
+                  type: integer
+                  minimum: 0
+                  description: Số giây đã xem (vị trí xem hiện tại). Không được vượt quá duration của video.
+      responses:
+        '200':
+          description: Cập nhật tiến độ thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonProgress'
+        '400':
+          description: INVALID_PROGRESS - watchedSeconds vượt quá duration của video hoặc dữ liệu không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Người dùng không phải student hoặc student chưa enroll hợp lệ vào khóa học chứa lesson
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Không tìm thấy lesson
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  "/lessons/{lessonId}/quiz":
+    post:
+      summary: Create draft quiz for owned quiz lesson
+      description: ''
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: lessonId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizDefinition"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/QuizDefinitionInput"
+  "/quizzes/{quizId}":
+    get:
+      summary: Read quiz definition
+      description: Owner instructor/admin may read drafts and answer keys. Students
+        must be enrolled in published course and quiz; no answer keys.
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizDefinition"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+    put:
+      summary: Replace quiz definition before first attempt
+      description: Author/admin only. Replaces questions/options, resets status to draft.
+        Any attempt locks changes (409 QUIZ_LOCKED).
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizDefinition"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/QuizDefinitionInput"
+    delete:
+      summary: Delete quiz before first attempt
+      description: Author/admin only; attempted quizzes and parent deletion are protected
+        (409 QUIZ_LOCKED).
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '204':
+          description: Success
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+  "/quizzes/{quizId}/publish":
+    post:
+      summary: Publish valid nonempty quiz
+      description: Author/admin only; every question must have correct options, single
+        requires exactly one.
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizDefinition"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+  "/quizzes/{quizId}/attempts":
+    post:
+      summary: Start or resume one active attempt
+      description: Student only. Serializes quota checks. Existing active attempt returns
+        200 with same ID; quota exhausted => 403 ATTEMPTS_EXHAUSTED. No timer.
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizAttempt"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '200':
+          description: Existing active attempt
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizAttempt"
+    get:
+      summary: Own attempt history, newest attempt first
+      description: ''
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 20
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizAttemptPage"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+  "/submissions/{submissionId}/submit":
+    post:
+      summary: Submit answers atomically
+      description: Owner student only. Empty/omitted questions score zero; foreign/duplicate
+        IDs and multiple selections on single choice => 400. Multiple choice is exact-set
+        all-or-nothing. Weighted score rounded to two decimals for display; passing
+        compares earnedPoints * 100 >= totalPoints * 60 before rounding. A raw 59.995
+        percent displays 60 but passed=false and does not complete the lesson. Retry same
+        normalized selections returns saved score; different valid selections after
+        submission =>409 SUBMISSION_LOCKED. Writes answers, result, sticky completion
+        and course completion in one transaction.
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: submissionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizResult"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/QuizSubmitInput"
+  "/submissions/{submissionId}":
+    get:
+      summary: Read own result or authorized instructor/admin result
+      description: ''
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: submissionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/QuizResult"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+  "/me/courses":
+    get:
+      summary: Student My Courses with progress and latest submitted quiz result
+      description: Only published courses with active/completed enrollment. Latest result
+        by submittedAt, independent of best score used by analytics.
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 20
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/MyCoursePage"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+  "/courses/{courseId}/analytics":
+    get:
+      summary: Basic class dashboard for owner instructor/admin
+      description: Includes Sprint 6 completionRate and recorded totalWatchTime. All headline metrics cover the complete eligible class, regardless of item pagination. Module distribution and score histogram are not yet part of this DTO.
+      tags:
+      - Sprint 5
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 20
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/CourseAnalytics"
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: Forbidden or ATTEMPTS_EXHAUSTED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: Resource not found or unpublished
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '500':
+          description: Transaction failed; no partial writes
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"

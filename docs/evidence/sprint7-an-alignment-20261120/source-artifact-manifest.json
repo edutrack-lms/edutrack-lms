@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "kind": "SPRINT7_SOURCE_ARTIFACT_EOL_BINDING",
+  "historicalEvidenceCommit": "06c3fe3403db353b1df64e26e39ebeee3f6ee71f",
+  "scope": "METADATA_ONLY_OFFLINE_NO_NEW_API_UI_DB_RUN",
+  "historicalSourceFields": "All existing documentSha256 and documents[].afterSha256 fields describe CRLF bytes used during the recorded run; they are retained unchanged.",
+  "conversion": {
+    "id": "CRLF_TO_LF_BYTES_V1",
+    "operation": "Replace each byte pair 0D 0A with 0A; preserve every other byte, UTF-8 encoding, BOM absence and terminal-newline state.",
+    "reverse": "For these sources, replace each 0A with 0D 0A to recover the exact run bytes. Reject bare CR or mixed EOL.",
+    "acceptanceComparison": "No JSON/DTO timestamp normalization. Only documentation artifact line endings are converted."
+  },
+  "patch": {
+    "path": "docs/evidence/sprint7-an-alignment-20261120/timestamp-alignment.patch",
+    "sha256": "034c19b64d8b728dcada6bbb469158ab0f50ccfe841dded1b49cca185fc5f169",
+    "eolPolicy": "BINARY_BYTE_PRESERVED_NO_CONVERSION"
+  },
+  "documents": [
+    {
+      "sourcePath": "docs/sprint7-contract.md",
+      "base": {
+        "commit": "436f8ba89affc68e9e632ee5103d035c1aac71a8",
+        "path": "docs/sprint7-contract.md",
+        "sha256": "ac43508b6b9cab1589e93884fb4f094901060b1f94ed6eeb42cb7029b5f1a635",
+        "byteLength": 17348,
+        "eol": "LF",
+        "crlfCount": 0,
+        "lfCount": 148,
+        "bareCrCount": 0
+      },
+      "runSourceBytes": {
+        "sha256": "f859c0ee73b541a73729876cd7c4a292f710213f70f33f37444e29b6e14c57cf",
+        "byteLength": 18420,
+        "eol": "CRLF",
+        "crlfCount": 150,
+        "lfCount": 0,
+        "bareCrCount": 0,
+        "recordedAt": "docs/evidence/sprint7-an-alignment-20261120/intake-manifest.json#/source/documents/0/afterSha256"
+      },
+      "publishedArtifactBytes": {
+        "path": "docs/evidence/sprint7-an-alignment-20261120/source-artifacts/sprint7-contract.md",
+        "status": "NEW_LF_ARTIFACT_FOR_THIS_METADATA_ADDENDUM",
+        "sha256": "9db42162b163e20674077895b065ff2126dff0de0a64cfcf565f854ed859393c",
+        "byteLength": 18270,
+        "eol": "LF",
+        "crlfCount": 0,
+        "lfCount": 150,
+        "bareCrCount": 0
+      },
+      "conversionChecks": {
+        "onlyCrlfToLf": true,
+        "reverseLfToCrlfReproducesRunBytes": true
+      }
+    },
+    {
+      "sourcePath": "docs/openapi-spec.yaml",
+      "base": {
+        "commit": "436f8ba89affc68e9e632ee5103d035c1aac71a8",
+        "path": "docs/openapi-spec.yaml",
+        "sha256": "7b554fc5b771661542a254b4af7e183963e003cff82e798cf53cbf97495b4ca0",
+        "byteLength": 85408,
+        "eol": "LF",
+        "crlfCount": 0,
+        "lfCount": 2824,
+        "bareCrCount": 0
+      },
+      "runSourceBytes": {
+        "sha256": "ac5b204c67d997ecc071133c538c82717a77f98bb0d6411d9be76ec5bc0e09f4",
+        "byteLength": 88858,
+        "eol": "CRLF",
+        "crlfCount": 2830,
+        "lfCount": 0,
+        "bareCrCount": 0,
+        "recordedAt": "docs/evidence/sprint7-an-alignment-20261120/intake-manifest.json#/source/documents/1/afterSha256"
+      },
+      "publishedArtifactBytes": {
+        "path": "docs/evidence/sprint7-an-alignment-20261120/source-artifacts/openapi-spec.yaml",
+        "status": "NEW_LF_ARTIFACT_FOR_THIS_METADATA_ADDENDUM",
+        "sha256": "ca76f5e44d5ef8e44e77dc97e11dcb5053e8503f4805c29eee6e8645d3e60ee5",
+        "byteLength": 86028,
+        "eol": "LF",
+        "crlfCount": 0,
+        "lfCount": 2830,
+        "bareCrCount": 0
+      },
+      "conversionChecks": {
+        "onlyCrlfToLf": true,
+        "reverseLfToCrlfReproducesRunBytes": true
+      }
+    },
+    {
+      "sourcePath": "docs/sprint7-ground-truth.md",
+      "base": {
+        "commit": "f81fb53a6a8fcaa39a0f3e89d96c312f9d4c244b",
+        "path": "docs/sprint7-ground-truth.md",
+        "sha256": "ca4d36c1eb864247ce5e88c99745092a78d5e62cb2fec28367a7a706043174ab",
+        "byteLength": 38594,
+        "eol": "LF",
+        "crlfCount": 0,
+        "lfCount": 611,
+        "bareCrCount": 0
+      },
+      "runSourceBytes": {
+        "sha256": "630e5ec13f7cb007f2bfd73c72b71ba42ec09e65adda1fb96faccda6a4428856",
+        "byteLength": 39235,
+        "eol": "CRLF",
+        "crlfCount": 611,
+        "lfCount": 0,
+        "bareCrCount": 0,
+        "recordedAt": "docs/evidence/sprint7-an-alignment-20261120/intake-manifest.json#/source/documents/2/afterSha256"
+      },
+      "publishedArtifactBytes": {
+        "path": "docs/evidence/sprint7-an-alignment-20261120/expected-source.md",
+        "existingCommit": "06c3fe3403db353b1df64e26e39ebeee3f6ee71f",
+        "sha256": "16d40a57495da1b0c7bb90d1b5e153d4cc05af62ce1e0391675373f0f1fefce8",
+        "byteLength": 38624,
+        "eol": "LF",
+        "crlfCount": 0,
+        "lfCount": 611,
+        "bareCrCount": 0
+      },
+      "conversionChecks": {
+        "onlyCrlfToLf": true,
+        "reverseLfToCrlfReproducesRunBytes": true
+      }
+    }
+  ],
+  "protectedHistoricalArtifacts": [
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/.gitattributes",
+      "gitBlobSha256": "954ea22415dfbc2c89ee43a0e1468fb25e9780b27f20e1e8202c54cfea0b9594"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/AB/S7-A-OVERVIEW.jpg",
+      "gitBlobSha256": "6c20713caca21f5ef285d57b2cf2982618e9723b4c687e5fe8799d29392e6331"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/AB/S7-B-OVERVIEW.jpg",
+      "gitBlobSha256": "28f3457a5b1507af69921d46119f6a026ed8c971951812c770b05140a14198b4"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/AB/api.json",
+      "gitBlobSha256": "9b47d57b7fdf556cee0408349b61887d469674f39c52a0d79cb09a9985d905cd"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/AB/projection.json",
+      "gitBlobSha256": "76f8352bd97fdb1055efd2649de6e5d2bdfe72c7d29062d34d3496cd9c76aaa9"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/AB/raw.json",
+      "gitBlobSha256": "8a59640f1dc42fa8bd3af8f76d1105d4b0be59743a63255ee9de12d51ab13af5"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/D/S7-D-RISK.jpg",
+      "gitBlobSha256": "d75b38318cc26390ab07027ebaa8cf60419471a8cfb232cc12255866f7353ba1"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/D/api.json",
+      "gitBlobSha256": "923a82d46e0086ea36aac206d4d14b745ca225a89ec393260e04cc3f20427ecb"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/D/projection.json",
+      "gitBlobSha256": "d0de14619113bea089c27ff89e6c9371a155e6564c3e7bdd323576706eae47db"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/D/raw.json",
+      "gitBlobSha256": "c18773604cecc7c6d863d8fdb3e86c9dc9a4fe57c3fc9f34cb24dbf59b1bccb6"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/README.md",
+      "gitBlobSha256": "f2eae022ceb8edadcf7ca54351e1f2f5c4d2cad7d653e7cd22422920db2887d9"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/comparison.json",
+      "gitBlobSha256": "5a455d5dd3660d45e02506f9d56877f8e3dcb137d8abb6bb16f737aa4da77ff9"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/expected-source.md",
+      "gitBlobSha256": "16d40a57495da1b0c7bb90d1b5e153d4cc05af62ce1e0391675373f0f1fefce8"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/handoff.md",
+      "gitBlobSha256": "72a7f8292bfc8f679c6f3cb313a3f352444a412e8fbb8875136573b7260ab5d6"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/intake-manifest.json",
+      "gitBlobSha256": "8d8d714ea2b28a4705bd7fc6b38ea3d33fdaba54fd77436aab9cb80dadba19f5"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/negative-control.json",
+      "gitBlobSha256": "7d546aee7659a147fe168a9830928e85f2d0042217c22d66836a8bfd791d5935"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/timestamp-alignment.patch",
+      "gitBlobSha256": "034c19b64d8b728dcada6bbb469158ab0f50ccfe841dded1b49cca185fc5f169"
+    },
+    {
+      "path": "docs/evidence/sprint7-an-alignment-20261120/verification.json",
+      "gitBlobSha256": "9f50b87452808cd80eafd468e09811f23eb5ffa25f3802791acc74907e3e6833"
+    }
+  ],
+  "acceptanceUnchanged": {
+    "officialPass": 0,
+    "api": {
+      "pass": 160,
+      "fail": 0,
+      "skip": 20
+    },
+    "ui": {
+      "pass": 19,
+      "fail": 0,
+      "skip": 5
+    },
+    "reusedC": "Historical candidate only; no grading acceptance.",
+    "pending": "Linh peer raw/mapping, timestamp patch and D completion rows."
+  },
+  "offlineVerifier": "tests/sprint7/official/verify-source-artifacts.cjs",
+  "futureRuns": "Fix LF in source snapshots before parsing/hashing; record run and published artifact hash separately. Keep this historical CRLF source and its hashes unchanged."
+}

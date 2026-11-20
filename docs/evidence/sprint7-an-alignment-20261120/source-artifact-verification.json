@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "scope": "METADATA_ONLY_OFFLINE_NO_NEW_API_UI_DB_RUN",
+  "historicalEvidenceCommit": "06c3fe3403db353b1df64e26e39ebeee3f6ee71f",
+  "documentsVerified": 3,
+  "reversibleByteConversions": 3,
+  "expectedPayloadsUnchanged": 5,
+  "historicalArtifactsUnchanged": 18,
+  "historicalRunnerHashesUnchanged": true,
+  "rawClockAssertionsUnchanged": true,
+  "publishedArtifactsPinnedLf": true,
+  "newApiUiDbRuns": 0,
+  "officialPass": 0,
+  "historicalCounts": {
+    "api": {
+      "pass": 160,
+      "fail": 0,
+      "skip": 20
+    },
+    "ui": {
+      "pass": 19,
+      "fail": 0,
+      "skip": 5
+    }
+  },
+  "verifierSha256": "d8bd118a62794d3ab1b132cf8355fe7dc644a6c6d8e0a4a76d100ae92c1eb785",
+  "negativeMetadataControls": {
+    "runSourceHashTampering": "REJECTED",
+    "publishedArtifactHashTampering": "REJECTED"
+  }
+}
