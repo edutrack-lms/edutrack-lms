@@ -1,0 +1,250 @@
+{
+  "source": {
+    "sha": "f81fb53a6a8fcaa39a0f3e89d96c312f9d4c244b",
+    "path": "docs/sprint7-ground-truth.md",
+    "documentSha256": "630e5ec13f7cb007f2bfd73c72b71ba42ec09e65adda1fb96faccda6a4428856",
+    "patchSha256": "034c19b64d8b728dcada6bbb469158ab0f50ccfe841dded1b49cca185fc5f169",
+    "patchStatus": "QUAN_PROPOSED_PENDING_LINH_REVIEW",
+    "documents": [
+      {
+        "path": "docs/sprint7-contract.md",
+        "baseSha": "436f8ba89affc68e9e632ee5103d035c1aac71a8",
+        "beforeSha256": "ac43508b6b9cab1589e93884fb4f094901060b1f94ed6eeb42cb7029b5f1a635",
+        "afterSha256": "f859c0ee73b541a73729876cd7c4a292f710213f70f33f37444e29b6e14c57cf"
+      },
+      {
+        "path": "docs/openapi-spec.yaml",
+        "baseSha": "436f8ba89affc68e9e632ee5103d035c1aac71a8",
+        "beforeSha256": "7b554fc5b771661542a254b4af7e183963e003cff82e798cf53cbf97495b4ca0",
+        "afterSha256": "ac5b204c67d997ecc071133c538c82717a77f98bb0d6411d9be76ec5bc0e09f4"
+      },
+      {
+        "path": "docs/sprint7-ground-truth.md",
+        "baseSha": "f81fb53a6a8fcaa39a0f3e89d96c312f9d4c244b",
+        "beforeSha256": "ca4d36c1eb864247ce5e88c99745092a78d5e62cb2fec28367a7a706043174ab",
+        "afterSha256": "630e5ec13f7cb007f2bfd73c72b71ba42ec09e65adda1fb96faccda6a4428856"
+      }
+    ],
+    "conversion": "CANDIDATE_REQUIRES_LINH_RAW_REVIEW"
+  },
+  "rawInputSha256": "8a59640f1dc42fa8bd3af8f76d1105d4b0be59743a63255ee9de12d51ab13af5",
+  "asOf": "2026-11-18T14:00:00.000Z",
+  "aliases": {
+    "usr_instructor_01": "11111111-1111-4111-8111-111111111111",
+    "crs_s7_empty": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "mod_a1": "a1000000-0000-4000-8000-000000000001",
+    "quiz_a1": "40a0b8b6-8f42-463f-852e-a3be8085190e",
+    "mod_a2": "a2000000-0000-4000-8000-000000000002",
+    "crs_s7_boundary": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+    "mod_b1": "b1000000-0000-4000-8000-000000000001",
+    "mod_b2": "b2000000-0000-4000-8000-000000000002",
+    "mod_b3": "b3000000-0000-4000-8000-000000000003",
+    "quiz_b1": "3bdb6add-f1af-43bc-819f-b85e08f87ce0",
+    "quiz_b2": "72b3f40a-f159-4b2c-849e-ef0af439e5bb",
+    "quiz_b3": "5fd6e164-1ba3-47d0-83d9-81fc6059e53c",
+    "std_b01": "b0100000-0000-4000-8000-000000000001",
+    "std_b02": "b0200000-0000-4000-8000-000000000002",
+    "std_b03": "b0300000-0000-4000-8000-000000000003",
+    "std_b04": "b0400000-0000-4000-8000-000000000004",
+    "std_b05": "b0500000-0000-4000-8000-000000000005",
+    "enroll_b0": "cd75f677-0cfa-4ac6-8a56-dfd9cca8c6a0",
+    "prog_b0_2cccb68d-5113-44e7-89a3-64cd61b174d8": "7bbd70a0-5641-4700-8e22-7e5c4c3a5b52",
+    "prog_b0_3eb128c0-a9bf-4d89-85ee-2ca0dcfa2e70": "ef462771-1d68-45a0-85aa-fa2cba746495",
+    "prog_b0_ede71421-9bb6-4ee7-8d63-bb0c0e207051": "b5fc110a-ab6f-4938-8f26-29c8817d816c",
+    "enroll_b1": "39488da8-99ae-4dce-865d-c7b998913f25",
+    "prog_b1_2cccb68d-5113-44e7-89a3-64cd61b174d8": "f453aff3-4053-4bf6-8269-ee8ab98b44e5",
+    "prog_b1_3eb128c0-a9bf-4d89-85ee-2ca0dcfa2e70": "c2c1f5b0-7013-4c63-8dff-0f36f4ae3981",
+    "prog_b1_ede71421-9bb6-4ee7-8d63-bb0c0e207051": "35ce33fc-afa4-4828-8892-78a6d5d80dcd",
+    "enroll_b2": "7c421921-069a-414d-81e5-ab2237208d20",
+    "prog_b2_2cccb68d-5113-44e7-89a3-64cd61b174d8": "691cf518-0c99-4810-8328-a8387344ff5c",
+    "prog_b2_3eb128c0-a9bf-4d89-85ee-2ca0dcfa2e70": "84c1fea2-d9d4-4e80-80df-9197140dce32",
+    "prog_b2_ede71421-9bb6-4ee7-8d63-bb0c0e207051": "f722fd8c-0e86-42d1-8fef-a7cfa236a83c",
+    "enroll_b3": "97fbee2d-61f8-4177-8766-d3c542000f9d",
+    "prog_b3_2cccb68d-5113-44e7-89a3-64cd61b174d8": "0cb35ea0-307b-4851-82db-a6f18ed0558f",
+    "prog_b3_3eb128c0-a9bf-4d89-85ee-2ca0dcfa2e70": "36c9e073-f462-4a75-8778-204f4e453db3",
+    "prog_b3_ede71421-9bb6-4ee7-8d63-bb0c0e207051": "74da86af-8113-4cef-86b0-4b765358d6ca",
+    "enroll_b4": "391fd940-9253-4cfc-8c3d-48cce31e74a2",
+    "prog_b4_2cccb68d-5113-44e7-89a3-64cd61b174d8": "6d9c76c0-e12b-4009-8528-44ef0df7a629",
+    "prog_b4_3eb128c0-a9bf-4d89-85ee-2ca0dcfa2e70": "c55195dd-2919-4cfe-8e17-2280768bfaf8",
+    "prog_b4_ede71421-9bb6-4ee7-8d63-bb0c0e207051": "175d2ff2-2f24-40c9-80e7-b9477588135f",
+    "sub_b0": "a8e646fd-66b3-417e-8e62-f6a97e942fcb",
+    "sub_b1": "6c845031-c1f2-4243-8227-a71e1fb8a68a",
+    "sub_b2": "bcb55c85-0fc1-4ebf-8e43-3bfa3b0839f8",
+    "sub_b3": "8b79c4a8-057d-43f1-81bb-88b0e7e5257e",
+    "sub_b4": "18c77537-ab02-417c-81e5-bfe307f7c496",
+    "sub_b5": "b53f910a-a825-47a7-84b4-97cbc778dece",
+    "sub_b6": "347cde72-eb8c-4503-80ca-44bbf8da6a6d",
+    "sub_b7": "b904b868-e1a6-4a46-83ce-2516226a7e20",
+    "sub_b8": "65b0a74d-054d-4060-8db7-25e453c6e2b8",
+    "sub_b9": "105b67d0-ff2c-408b-8fcf-36527b5ac9ed",
+    "sub_b10": "94070f7b-761e-4c87-8bc9-ae64bdbf08f0",
+    "sub_b11": "59865621-396c-4056-8b1b-4be8771ccb20",
+    "les_a1_v1": "a1100000-0000-4000-8000-000000000001",
+    "les_a1_q1": "a1200000-0000-4000-8000-000000000002",
+    "les_a2_v2": "a2100000-0000-4000-8000-000000000001",
+    "les_b1_v1": "b1100000-0000-4000-8000-000000000001",
+    "les_b1_q1": "b1200000-0000-4000-8000-000000000002",
+    "les_b2_v2": "b2100000-0000-4000-8000-000000000001",
+    "les_b3_q2": "b3100000-0000-4000-8000-000000000001",
+    "les_b2_q3": "b2200000-0000-4000-8000-000000000002"
+  },
+  "assumptions": [
+    "Unspecified UUIDs are deterministic candidate aliases, not UUIDs supplied by Linh.",
+    "Non-business timestamps and synthetic identity metadata are explicit adapter defaults.",
+    "std_b02 completed only the video in Module B1. The source does not identify which of the two lessons was completed.",
+    "Linh now supplies the 11999/20000 versus 12000/20000 calculation. Concrete questions, selected options and grading attempts are still absent; this run checks the ten histogram pairs only.",
+    "Quiz 3 is optional in Module B2, using the lesson UUID and structure published by Linh at f81fb53.",
+    "Remaining abbreviated quiz/student identifiers retain the historical candidate UUIDs; no new independent raw approval is assumed."
+  ],
+  "projections": [
+    {
+      "request": "S7-A-OVERVIEW",
+      "dataset": "S7-A",
+      "expected": {
+        "courseId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "generatedAt": "2026-11-18T14:00:00.000Z",
+        "eligibleStudents": 0,
+        "modules": [
+          {
+            "moduleId": "a1000000-0000-4000-8000-000000000001",
+            "title": "Module A1 - Co ban",
+            "orderIndex": 1,
+            "requiredLessons": 2,
+            "completedStudents": 0,
+            "eligibleStudents": 0,
+            "completionRate": null
+          },
+          {
+            "moduleId": "a2000000-0000-4000-8000-000000000002",
+            "title": "Module A2 - Tu chon",
+            "orderIndex": 2,
+            "requiredLessons": 0,
+            "completedStudents": 0,
+            "eligibleStudents": 0,
+            "completionRate": null
+          }
+        ],
+        "scoreHistogram": {
+          "basis": "BEST_STORED_STUDENT_QUIZ_PAIR",
+          "sampleCount": 0,
+          "bins": [
+            {
+              "key": "0_20",
+              "lower": 0,
+              "upper": 20,
+              "upperInclusive": false,
+              "count": 0
+            },
+            {
+              "key": "20_40",
+              "lower": 20,
+              "upper": 40,
+              "upperInclusive": false,
+              "count": 0
+            },
+            {
+              "key": "40_60",
+              "lower": 40,
+              "upper": 60,
+              "upperInclusive": false,
+              "count": 0
+            },
+            {
+              "key": "60_80",
+              "lower": 60,
+              "upper": 80,
+              "upperInclusive": false,
+              "count": 0
+            },
+            {
+              "key": "80_100",
+              "lower": 80,
+              "upper": 100,
+              "upperInclusive": true,
+              "count": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": "S7-B-OVERVIEW",
+      "dataset": "S7-B",
+      "expected": {
+        "courseId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "generatedAt": "2026-11-18T14:00:00.000Z",
+        "eligibleStudents": 4,
+        "modules": [
+          {
+            "moduleId": "b1000000-0000-4000-8000-000000000001",
+            "title": "Module B1 - Co ban",
+            "orderIndex": 1,
+            "requiredLessons": 2,
+            "completedStudents": 2,
+            "eligibleStudents": 4,
+            "completionRate": 50
+          },
+          {
+            "moduleId": "b2000000-0000-4000-8000-000000000002",
+            "title": "Module B2 - Bo tro",
+            "orderIndex": 2,
+            "requiredLessons": 0,
+            "completedStudents": 0,
+            "eligibleStudents": 4,
+            "completionRate": null
+          },
+          {
+            "moduleId": "b3000000-0000-4000-8000-000000000003",
+            "title": "Module B3 - Nang cao",
+            "orderIndex": 3,
+            "requiredLessons": 1,
+            "completedStudents": 4,
+            "eligibleStudents": 4,
+            "completionRate": 100
+          }
+        ],
+        "scoreHistogram": {
+          "basis": "BEST_STORED_STUDENT_QUIZ_PAIR",
+          "sampleCount": 10,
+          "bins": [
+            {
+              "key": "0_20",
+              "lower": 0,
+              "upper": 20,
+              "upperInclusive": false,
+              "count": 2
+            },
+            {
+              "key": "20_40",
+              "lower": 20,
+              "upper": 40,
+              "upperInclusive": false,
+              "count": 2
+            },
+            {
+              "key": "40_60",
+              "lower": 40,
+              "upper": 60,
+              "upperInclusive": false,
+              "count": 2
+            },
+            {
+              "key": "60_80",
+              "lower": 60,
+              "upper": 80,
+              "upperInclusive": false,
+              "count": 2
+            },
+            {
+              "key": "80_100",
+              "lower": 80,
+              "upper": 100,
+              "upperInclusive": true,
+              "count": 2
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

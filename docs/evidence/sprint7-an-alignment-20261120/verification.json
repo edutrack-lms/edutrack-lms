@@ -1,0 +1,75 @@
+{
+  "runDate": "2026-11-20",
+  "officialPass": 0,
+  "historicalAdapterFilesIdentical": 6,
+  "tamperedPatchRejectedBeforeOutput": true,
+  "historicalEvidenceDiffEmpty": true,
+  "runnerHashesMatchReport": true,
+  "mainCompared": "640cb76f1c677379838b7bdbb9c8644de87d737f",
+  "uiProductDiffAgainstMainEmpty": true,
+  "backendAndMigrationsDiffAgainstMainEmpty": true,
+  "frontendPrebuild": {
+    "tests": 76,
+    "pass": 76,
+    "fail": 0,
+    "skip": 0,
+    "productionBuild": "PASS",
+    "warning": "Vite bundle above 500 kB"
+  },
+  "comparison": {
+    "api": {
+      "pass": 160,
+      "fail": 0,
+      "skip": 20
+    },
+    "ui": {
+      "pass": 19,
+      "fail": 0,
+      "skip": 5
+    }
+  },
+  "negativeControl": {
+    "api": {
+      "pass": 60,
+      "fail": 21,
+      "skip": 0
+    },
+    "ui": {
+      "pass": 7,
+      "fail": 10,
+      "skip": 0
+    },
+    "strictTimestampApiFailures": 10,
+    "strictTimestampUiFailures": 5,
+    "courseProgressUiFailures": 5
+  },
+  "readOnlyChecks": [
+    {
+      "pack": "AB",
+      "mutationStatuses": [
+        405,
+        405,
+        405
+      ],
+      "inventoryUnchanged": true
+    },
+    {
+      "pack": "D",
+      "mutationStatuses": [
+        405,
+        405,
+        405
+      ],
+      "inventoryUnchanged": true
+    }
+  ],
+  "remaining": "Peer raw/mapping confirmation, complete D required/progress rows, official intake; patch pending Linh review",
+  "historicalSchemaInventoriesUnchanged": [
+    "AB",
+    "C",
+    "D"
+  ],
+  "newSchemasSeparateFromHistorical": true,
+  "environmentStoppedAfterRun": true,
+  "privateDatabaseVolumePreserved": true
+}
