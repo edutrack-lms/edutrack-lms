@@ -1,0 +1,144 @@
+--- a/docs/sprint7-contract.md
++++ b/docs/sprint7-contract.md
+@@ -22,6 +22,8 @@
+ - Tỷ lệ/điểm JSON là number, làm tròn 2 chữ số ở đầu ra; aggregate và so ngưỡng bằng NUMERIC trước làm tròn đầu ra. Dùng cùng quy tắc làm tròn cho expected/API; 0 là dữ liệu thật, null là không có mẫu số/điểm.
+ - Các count trả 0 khi rỗng; arrays vẫn chứa bins cố định; không trả NaN, Infinity hoặc chuỗi thay số. Keys histogram là 0_20, 20_40, 40_60, 60_80, 80_100; keys position là 0_10, 10_20, ... 90_100.
+ - Mỗi response có generatedAt = một thời điểm UTC ISO-8601 do server xác định. Thời gian DB legacy TIMESTAMP được diễn giải theo quy ước UTC của ứng dụng. Không dùng đồng hồ client hoặc timezone phiên DB để quyết định risk.
++- Quy ước wire format timestamp Sprint 7, chốt bổ sung ngày 19/11/2026: `generatedAt` dùng UTC ISO-8601 với đúng 3 chữ số phần giây (millisecond); `enrolledAt` và `metrics.lastActivityAt` trong row Risk dùng UTC ISO-8601 với đúng 6 chữ số phần giây (microsecond), giữ nguyên độ chính xác nguồn DB. Không ép các mốc DB qua JavaScript Date/millisecond hoặc cắt phần microsecond để khớp expected. Quy ước này không sửa timestamp hay API Sprint 5/6.
++- Expected phải ghi đúng wire format đã chốt; giữ nguyên thời điểm và phép tính nghiệp vụ. Fixture A/B/C giữ clock `2026-11-18T14:00:00.000Z`, D giữ `2026-11-18T12:00:00.000Z`; giữ nguyên literal `asOf` và raw/hash binding đã bàn giao, không thêm query clock hay đổi guard đầu vào. Comparator tiếp tục so strict; không normalize/drop các trường thời gian.
+ - Nếu response dùng nhiều query, đọc trong transaction READ ONLY REPEATABLE READ với cùng instant, bảo đảm count/rows/aggregate đồng nhất trong response. Không hứa hai request riêng có cùng snapshot dữ liệu.
+ 
+ ## 3. Module completion và phổ điểm
+--- a/docs/openapi-spec.yaml
++++ b/docs/openapi-spec.yaml
+@@ -912,6 +912,7 @@
+         generatedAt:
+           type: string
+           format: date-time
++          description: Server UTC ISO-8601 timestamp with exactly three fractional-second digits.
+         eligibleStudents:
+           type: integer
+           minimum: 0
+@@ -1123,6 +1124,7 @@
+         enrolledAt:
+           type: string
+           format: date-time
++          description: UTC ISO-8601 with exactly six fractional-second digits; preserves database microseconds.
+         riskLevel:
+           type: string
+           enum:
+@@ -1151,6 +1153,7 @@
+             lastActivityAt:
+               type: string
+               format: date-time
++              description: UTC ISO-8601 with exactly six fractional-second digits; preserves database microseconds.
+             daysInactive:
+               type: number
+               minimum: 0
+@@ -1182,6 +1185,7 @@
+         generatedAt:
+           type: string
+           format: date-time
++          description: Server UTC ISO-8601 timestamp with exactly three fractional-second digits.
+         items:
+           type: array
+           items:
+@@ -1213,6 +1217,7 @@
+         generatedAt:
+           type: string
+           format: date-time
++          description: Server UTC ISO-8601 timestamp with exactly three fractional-second digits.
+         items:
+           type: array
+           items:
+@@ -1245,6 +1250,7 @@
+         generatedAt:
+           type: string
+           format: date-time
++          description: Server UTC ISO-8601 timestamp with exactly three fractional-second digits.
+         summary:
+           type: object
+           additionalProperties: false
+--- a/docs/sprint7-ground-truth.md
++++ b/docs/sprint7-ground-truth.md
+@@ -439,14 +439,14 @@
+     {
+       "studentId": "d0100000-0000-4000-8000-000000000001",
+       "name": "Nguyen Van D1",
+-      "enrolledAt": "2026-10-01T00:00:00.000Z",
++      "enrolledAt": "2026-10-01T00:00:00.000000Z",
+       "riskLevel": "HIGH_RISK",
+       "reasons": [
+         "NO_VIDEO_PROGRESS_OVER_7_DAYS",
+         "AVERAGE_QUIZ_SCORE_BELOW_50"
+       ],
+       "metrics": {
+-        "lastActivityAt": "2026-11-01T00:00:00.000Z",
++        "lastActivityAt": "2026-11-01T00:00:00.000000Z",
+         "daysInactive": 17.50,
+         "averageQuizScore": 35.00,
+         "submittedQuizCount": 2,
+@@ -461,13 +461,13 @@
+     {
+       "studentId": "d0200000-0000-4000-8000-000000000002",
+       "name": "Tran Thi D2",
+-      "enrolledAt": "2026-10-01T00:00:00.000Z",
++      "enrolledAt": "2026-10-01T00:00:00.000000Z",
+       "riskLevel": "MODERATE_RISK",
+       "reasons": [
+         "NO_VIDEO_PROGRESS_OVER_7_DAYS"
+       ],
+       "metrics": {
+-        "lastActivityAt": "2026-11-05T12:00:00.000Z",
++        "lastActivityAt": "2026-11-05T12:00:00.000000Z",
+         "daysInactive": 13.00,
+         "averageQuizScore": 85.00,
+         "submittedQuizCount": 2,
+@@ -482,13 +482,13 @@
+     {
+       "studentId": "d0300000-0000-4000-8000-000000000003",
+       "name": "Le Van D3",
+-      "enrolledAt": "2026-10-01T00:00:00.000Z",
++      "enrolledAt": "2026-10-01T00:00:00.000000Z",
+       "riskLevel": "MODERATE_RISK",
+       "reasons": [
+         "AVERAGE_QUIZ_SCORE_BELOW_50"
+       ],
+       "metrics": {
+-        "lastActivityAt": "2026-11-16T12:00:00.000Z",
++        "lastActivityAt": "2026-11-16T12:00:00.000000Z",
+         "daysInactive": 2.00,
+         "averageQuizScore": 50.00,
+         "submittedQuizCount": 2,
+@@ -503,13 +503,13 @@
+     {
+       "studentId": "d0400000-0000-4000-8000-000000000004",
+       "name": "Pham Thi D4",
+-      "enrolledAt": "2026-11-11T12:00:00.000Z",
++      "enrolledAt": "2026-11-11T12:00:00.000000Z",
+       "riskLevel": "ON_TRACK",
+       "reasons": [
+         "NEW_ENROLLMENT_GRACE_PERIOD"
+       ],
+       "metrics": {
+-        "lastActivityAt": "2026-11-11T12:00:00.000Z",
++        "lastActivityAt": "2026-11-11T12:00:00.000000Z",
+         "daysInactive": 7.00,
+         "averageQuizScore": 40.00,
+         "submittedQuizCount": 1,
+@@ -524,13 +524,13 @@
+     {
+       "studentId": "d0500000-0000-4000-8000-000000000005",
+       "name": "Hoang Van D5",
+-      "enrolledAt": "2026-10-01T00:00:00.000Z",
++      "enrolledAt": "2026-10-01T00:00:00.000000Z",
+       "riskLevel": "ON_TRACK",
+       "reasons": [
+         "NO_QUIZ_SUBMISSION"
+       ],
+       "metrics": {
+-        "lastActivityAt": "2026-11-17T12:00:00.000Z",
++        "lastActivityAt": "2026-11-17T12:00:00.000000Z",
+         "daysInactive": 1.00,
+         "averageQuizScore": null,
+         "submittedQuizCount": 0,

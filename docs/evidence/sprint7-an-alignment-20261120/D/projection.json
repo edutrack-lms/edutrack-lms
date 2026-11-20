@@ -1,0 +1,204 @@
+{
+  "source": {
+    "sha": "f81fb53a6a8fcaa39a0f3e89d96c312f9d4c244b",
+    "path": "docs/sprint7-ground-truth.md",
+    "documentSha256": "630e5ec13f7cb007f2bfd73c72b71ba42ec09e65adda1fb96faccda6a4428856",
+    "patchSha256": "034c19b64d8b728dcada6bbb469158ab0f50ccfe841dded1b49cca185fc5f169",
+    "patchStatus": "QUAN_PROPOSED_PENDING_LINH_REVIEW",
+    "documents": [
+      {
+        "path": "docs/sprint7-contract.md",
+        "baseSha": "436f8ba89affc68e9e632ee5103d035c1aac71a8",
+        "beforeSha256": "ac43508b6b9cab1589e93884fb4f094901060b1f94ed6eeb42cb7029b5f1a635",
+        "afterSha256": "f859c0ee73b541a73729876cd7c4a292f710213f70f33f37444e29b6e14c57cf"
+      },
+      {
+        "path": "docs/openapi-spec.yaml",
+        "baseSha": "436f8ba89affc68e9e632ee5103d035c1aac71a8",
+        "beforeSha256": "7b554fc5b771661542a254b4af7e183963e003cff82e798cf53cbf97495b4ca0",
+        "afterSha256": "ac5b204c67d997ecc071133c538c82717a77f98bb0d6411d9be76ec5bc0e09f4"
+      },
+      {
+        "path": "docs/sprint7-ground-truth.md",
+        "baseSha": "f81fb53a6a8fcaa39a0f3e89d96c312f9d4c244b",
+        "beforeSha256": "ca4d36c1eb864247ce5e88c99745092a78d5e62cb2fec28367a7a706043174ab",
+        "afterSha256": "630e5ec13f7cb007f2bfd73c72b71ba42ec09e65adda1fb96faccda6a4428856"
+      }
+    ],
+    "conversion": "CANDIDATE_REQUIRES_LINH_RAW_REVIEW"
+  },
+  "rawInputSha256": "c18773604cecc7c6d863d8fdb3e86c9dc9a4fe57c3fc9f34cb24dbf59b1bccb6",
+  "asOf": "2026-11-18T12:00:00.000Z",
+  "aliases": {
+    "usr_instructor_01": "11111111-1111-4111-8111-111111111111",
+    "crs_s7_risk": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    "mod_d1": "9a59f6e9-ff45-4141-8af1-5f50f65261fd",
+    "les_d_video": "75fe9cfc-7929-4363-8106-243e60bf8d9c",
+    "les_d_quiz1": "68efc747-ba13-4b07-8582-d9c346788bc2",
+    "quiz_d1": "2665300e-cbd8-4920-84e1-81029d960994",
+    "les_d_quiz2": "1fa1eb4c-e871-4045-87ac-ca1d0cabd88e",
+    "quiz_d2": "02de8fb9-2e36-4227-8dd7-f1123e39aa60",
+    "std_d1": "d0100000-0000-4000-8000-000000000001",
+    "enroll_d0": "f1218f4a-44c7-437b-8f64-f18bfcc7ac7e",
+    "progress_d0": "e7ba2ee0-1af1-4e9b-8b2c-62b086a4126b",
+    "sub_d0_0": "40625f0d-b97b-46b6-8752-a40a32361695",
+    "sub_d0_1": "c0097651-7319-4672-83a1-346020621d19",
+    "std_d2": "d0200000-0000-4000-8000-000000000002",
+    "enroll_d1": "698e8393-5130-4825-899c-93f018b53379",
+    "progress_d1": "8ff4568f-8375-4a1e-8949-7cb4351c63f4",
+    "sub_d1_0": "bc0b858c-780f-4a63-8d74-2cd237420ee2",
+    "sub_d1_1": "4e488971-5216-490e-8d77-648f6e9d9309",
+    "std_d3": "d0300000-0000-4000-8000-000000000003",
+    "enroll_d2": "8c2174a0-fb09-4324-8d85-fdf2a04d9f8a",
+    "progress_d2": "472324b7-bc32-46c2-8344-76c0b9056bf4",
+    "sub_d2_0": "b133b6e1-307c-4340-8d89-6c2943009652",
+    "sub_d2_1": "6916d3d1-7571-45b8-86fc-7239b362d100",
+    "std_d4": "d0400000-0000-4000-8000-000000000004",
+    "enroll_d3": "6d51702a-abc6-4dce-81af-26ade32ffab6",
+    "sub_d3_0": "dc03caef-7ff9-40be-8760-0987c62d05ff",
+    "std_d5": "d0500000-0000-4000-8000-000000000005",
+    "enroll_d4": "d97c6cc5-ce29-4fa8-8a11-6532a60d2f62",
+    "progress_d4": "a3716fd3-db70-4944-8934-2f49ed0096b7",
+    "std_d6": "d0600000-0000-4000-8000-000000000006",
+    "enroll_d5": "47d09ae6-96a4-4853-8b69-5710ca65fac8",
+    "progress_d5": "e48ce803-4334-4aa8-8867-8f1e4fbfe1da",
+    "sub_d5_0": "7872cf88-7699-49d0-8506-6e0282b9d71b"
+  },
+  "assumptions": [
+    "Unspecified UUIDs are deterministic candidate aliases, not UUIDs supplied by Linh.",
+    "Non-business timestamps and synthetic identity metadata are explicit adapter defaults.",
+    "All courseProgress assertions for S7-D are excluded pending raw rows from Linh. No values are copied from expected to seed progress.",
+    "Raw is unchanged from the historical candidate. Linh now lists two required lessons, but completion rows and full Quiz D2 mapping remain absent; courseProgress stays pending."
+  ],
+  "projections": [
+    {
+      "request": "S7-D-RISK",
+      "dataset": "S7-D",
+      "expected": {
+        "courseId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "generatedAt": "2026-11-18T12:00:00.000Z",
+        "summary": {
+          "activeStudents": 5,
+          "highRisk": 1,
+          "moderateRisk": 2,
+          "onTrack": 2
+        },
+        "items": [
+          {
+            "studentId": "d0100000-0000-4000-8000-000000000001",
+            "name": "Nguyen Van D1",
+            "enrolledAt": "2026-10-01T00:00:00.000000Z",
+            "riskLevel": "HIGH_RISK",
+            "reasons": [
+              "NO_VIDEO_PROGRESS_OVER_7_DAYS",
+              "AVERAGE_QUIZ_SCORE_BELOW_50"
+            ],
+            "metrics": {
+              "lastActivityAt": "2026-11-01T00:00:00.000000Z",
+              "daysInactive": 17.5,
+              "averageQuizScore": 35,
+              "submittedQuizCount": 2,
+              "courseProgress": {
+                "requiredLessons": 2,
+                "completedLessons": 0,
+                "percent": 0,
+                "completed": false
+              }
+            }
+          },
+          {
+            "studentId": "d0200000-0000-4000-8000-000000000002",
+            "name": "Tran Thi D2",
+            "enrolledAt": "2026-10-01T00:00:00.000000Z",
+            "riskLevel": "MODERATE_RISK",
+            "reasons": [
+              "NO_VIDEO_PROGRESS_OVER_7_DAYS"
+            ],
+            "metrics": {
+              "lastActivityAt": "2026-11-05T12:00:00.000000Z",
+              "daysInactive": 13,
+              "averageQuizScore": 85,
+              "submittedQuizCount": 2,
+              "courseProgress": {
+                "requiredLessons": 2,
+                "completedLessons": 1,
+                "percent": 50,
+                "completed": false
+              }
+            }
+          },
+          {
+            "studentId": "d0300000-0000-4000-8000-000000000003",
+            "name": "Le Van D3",
+            "enrolledAt": "2026-10-01T00:00:00.000000Z",
+            "riskLevel": "MODERATE_RISK",
+            "reasons": [
+              "AVERAGE_QUIZ_SCORE_BELOW_50"
+            ],
+            "metrics": {
+              "lastActivityAt": "2026-11-16T12:00:00.000000Z",
+              "daysInactive": 2,
+              "averageQuizScore": 50,
+              "submittedQuizCount": 2,
+              "courseProgress": {
+                "requiredLessons": 2,
+                "completedLessons": 1,
+                "percent": 50,
+                "completed": false
+              }
+            }
+          },
+          {
+            "studentId": "d0400000-0000-4000-8000-000000000004",
+            "name": "Pham Thi D4",
+            "enrolledAt": "2026-11-11T12:00:00.000000Z",
+            "riskLevel": "ON_TRACK",
+            "reasons": [
+              "NEW_ENROLLMENT_GRACE_PERIOD"
+            ],
+            "metrics": {
+              "lastActivityAt": "2026-11-11T12:00:00.000000Z",
+              "daysInactive": 7,
+              "averageQuizScore": 40,
+              "submittedQuizCount": 1,
+              "courseProgress": {
+                "requiredLessons": 2,
+                "completedLessons": 0,
+                "percent": 0,
+                "completed": false
+              }
+            }
+          },
+          {
+            "studentId": "d0500000-0000-4000-8000-000000000005",
+            "name": "Hoang Van D5",
+            "enrolledAt": "2026-10-01T00:00:00.000000Z",
+            "riskLevel": "ON_TRACK",
+            "reasons": [
+              "NO_QUIZ_SUBMISSION"
+            ],
+            "metrics": {
+              "lastActivityAt": "2026-11-17T12:00:00.000000Z",
+              "daysInactive": 1,
+              "averageQuizScore": null,
+              "submittedQuizCount": 0,
+              "courseProgress": {
+                "requiredLessons": 2,
+                "completedLessons": 1,
+                "percent": 50,
+                "completed": false
+              }
+            }
+          }
+        ],
+        "page": 1,
+        "limit": 20,
+        "total": 5
+      },
+      "omitted": [
+        "/items/*/metrics/courseProgress"
+      ],
+      "omissionReason": "Required lesson structure and completion rows are absent from raw prose."
+    }
+  ]
+}

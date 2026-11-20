@@ -27,15 +27,24 @@ function at(value,pointer) {
   }
   return value
 }
+function omitted(projection, pointer) {
+  const parts = pointer.split('/')
+  return (projection.omitted || []).some(pattern => pattern.split('/').every((part, i) => part === '*' || part === parts[i]))
+}
 
 async function main() {
-  const [inputArg, outputArg] = process.argv.slice(2)
+  const [inputArg, outputArg, ...options] = process.argv.slice(2)
   assert.ok(inputArg && outputArg,'Usage: node tests/sprint7/official/document-ui.cjs CANDIDATE_INPUT OUTPUT')
+  assert.ok(options.every(option=>/^--(?:packs|private-root)=/.test(option)), 'Unknown option')
+  const selectedPacks=(options.find(option=>option.startsWith('--packs='))?.slice(8)||'AB,C,D').split(',')
+  assert.ok(selectedPacks.length && new Set(selectedPacks).size===selectedPacks.length && selectedPacks.every(pack=>['AB','C','D'].includes(pack)))
   const input=path.resolve(inputArg),output=path.resolve(outputArg)
   assert.ok(!fs.existsSync(output),'Choose a new output directory')
   assert.equal(git('diff','HEAD','--','frontend'),'')
   fs.mkdirSync(output,{recursive:true})
-  const linuxRoot='/home/s7an/official-qa',privateRoot='/home/s7an/s7-official-20261119'
+  const linuxRoot='/home/s7an/official-qa'
+  const privateRoot=options.find(option=>option.startsWith('--private-root='))?.slice(15)||'/home/s7an/s7-official-20261119'
+  assert.match(privateRoot,/^\/home\/s7an\/s7-[a-z0-9-]+$/)
   const linux=(...args)=>execFileSync('wsl.exe',['-d','EduTrack-S7-An-QA','-u','s7an','--cd',linuxRoot,'--exec',...args],
     {encoding:'utf8',windowsHide:true,stdio:['ignore','pipe','pipe'],timeout:30000}).trim()
   assert.equal(linux('git','rev-parse','HEAD'),qaSha)
@@ -43,10 +52,11 @@ async function main() {
   const report={comparisonKind:'PR163_DOCUMENT_EXPECTATIONS_WITH_CANDIDATE_RAW_MAPPING',
     officialAcceptance:'PENDING_RAW_MAPPING_PEER_REVIEW',officialPass:0,uiSha:git('rev-parse','HEAD'),
     backendCheckoutSha:qaSha,source:JSON.parse(fs.readFileSync(path.join(input,'manifest.json'))).source,
-    checks:[],readOnlyChecks:[],packs:[]}
-  report.runnerSha256=Object.fromEntries(['linh-document-adapter.cjs','document-ui.cjs','view-inventory.cjs'].map(file=>[file,sha256(fs.readFileSync(path.join(__dirname,file)))]))
-  const record=(channel,dataset,id,expected,actual,status) => report.checks.push({
+    selectedPacks,checks:[],readOnlyChecks:[],packs:[]}
+  report.runnerSha256=Object.fromEntries(['linh-document-adapter.cjs','aligned-intake.cjs','document-ui.cjs','view-inventory.cjs'].map(file=>[file,sha256(fs.readFileSync(path.join(__dirname,file)))]))
+  const record=(channel,dataset,id,expected,actual,status,reason) => report.checks.push({
     channel,dataset,id,expected,...(actual===undefined?{actualMissing:true}:{actual}),status:status||(isDeepStrictEqual(expected,actual)?'PASS':'FAIL'),
+    ...(reason?{reason}:{})
   })
   const requireTest=createRequire(path.join(root,'tests/package.json'))
   const {chromium}=requireTest('playwright')
@@ -56,7 +66,7 @@ async function main() {
   try {
     browser=await chromium.launch({executablePath:process.env.S7_CHROMIUM_PATH||undefined})
     report.chromium=browser.version()
-    for(const pack of ['AB','C','D']) {
+    for(const pack of selectedPacks) {
       const rawBytes=fs.readFileSync(path.join(input,pack,'raw.json'))
       const projection=JSON.parse(fs.readFileSync(path.join(input,pack,'projection.json')))
       const access=JSON.parse(linux('cat',privateRoot+'/'+pack+'-ui.private.json'))
@@ -67,7 +77,7 @@ async function main() {
       assert.equal(comparison.status,'TECHNICAL_FIXTURE_COLLECTED');assert.equal(comparison.counts.pass,0)
       const raw=JSON.parse(rawBytes)
       report.packs.push({pack,rawInputSha256:access.rawInputSha256,asOf:access.asOf,
-        assumptions:projection.assumptions,inventory:comparison.inventory})
+        source:projection.source,assumptions:projection.assumptions,inventory:comparison.inventory})
       // Candidate rows and projections contain synthetic data. Credentials stay in WSL.
       fs.mkdirSync(path.join(output,pack))
       for(const file of ['raw.json','projection.json'])fs.copyFileSync(path.join(input,pack,file),path.join(output,pack,file))
@@ -76,8 +86,8 @@ async function main() {
       for(const p of projection.projections) {
         assert.equal(collected[p.request].status,200)
         for(const [pointer,expected] of leaves(p.expected)) {
-          const omitted=pack==='D' && /^\/items\/\d+\/metrics\/courseProgress\//.test(pointer)
-          record('api',p.dataset,p.request+pointer,expected,omitted?undefined:at(collected[p.request].body,pointer),omitted?'SKIP':undefined)
+          const pending=omitted(p,pointer)
+          record('api',p.dataset,p.request+pointer,expected,pending?undefined:at(collected[p.request].body,pointer),pending?'SKIP':undefined,pending?p.omissionReason:undefined)
         }
       }
       const view=new URL(access.origin)
@@ -141,7 +151,7 @@ async function main() {
             record('ui',p.dataset,'student-order',expected.items.map(item=>item.studentId),
               await test('risk-students-table').locator('tbody tr').evaluateAll(rows=>rows.map(row=>row.dataset.studentId)))
             const labels={HIGH_RISK:'Cảnh báo cao',MODERATE_RISK:'Cảnh báo vừa',ON_TRACK:'Chưa có cảnh báo'}
-            for(const student of expected.items) {
+            for(const [studentIndex,student] of expected.items.entries()) {
               const row=page.locator(`[data-student-id="${student.studentId}"]`)
               await row.waitFor()
               const cells=await row.locator('td').allTextContents()
@@ -151,6 +161,11 @@ async function main() {
               record('ui',p.dataset,student.studentId+'-timestamp',
                 [student.enrolledAt,student.metrics.lastActivityAt],
                 await row.locator('time').evaluateAll(times=>times.map(time=>time.getAttribute('datetime'))))
+              const progress=student.metrics.courseProgress
+              const pending=omitted(p,'/items/'+studentIndex+'/metrics/courseProgress')
+              record('ui',p.dataset,student.studentId+'-course-progress',
+                progress.percent+'% · '+progress.completedLessons+' / '+progress.requiredLessons+' bài bắt buộc',
+                cells[4],pending?'SKIP':undefined,pending?p.omissionReason:undefined)
             }
           }
           await page.locator('canvas').first().waitFor()
@@ -172,7 +187,7 @@ async function main() {
     await browser?.close()
     report.counts=Object.fromEntries(['api','ui'].map(channel=>[channel,Object.fromEntries(['PASS','FAIL','SKIP'].map(status=>
       [status.toLowerCase(),report.checks.filter(check=>check.channel===channel&&check.status===status).length]))]))
-    report.collectionComplete=!report.error && report.readOnlyChecks.length===3
+    report.collectionComplete=!report.error && report.readOnlyChecks.length===selectedPacks.length
     if(report.counts.api.fail || report.counts.ui.fail)process.exitCode=1
     fs.writeFileSync(path.join(output,'comparison.json'),JSON.stringify(report,null,2)+'\n')
     console.log(JSON.stringify(report.counts))
