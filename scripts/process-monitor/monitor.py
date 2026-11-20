@@ -1,0 +1,358 @@
+"""Bounded, read-only qualification telemetry for a shared local Linux host.
+
+Per-role trees are captured in their own PID namespaces. Host census identity
+joins use PID/start ticks/comm/NSpid, never a Docker PID as an unverified host PID.
+No database, application environment, command arguments, or process memory is read.
+"""
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+import time
+
+
+def utc():
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def private_path(value):
+    p = Path(value)
+    if not p.is_absolute():
+        raise ValueError("PRIVATE_ABSOLUTE_PATH_REQUIRED")
+    parent = p.parent.resolve(strict=True)
+    s = parent.stat()
+    if s.st_uid != os.getuid() or stat.S_IMODE(s.st_mode) != 0o700:
+        raise ValueError("PRIVATE_DIRECTORY_REQUIRED")
+    repo = Path(__file__).resolve().parents[2]
+    if parent == repo or parent.is_relative_to(repo):
+        raise ValueError("PRIVATE_OUTSIDE_REPOSITORY_REQUIRED")
+    return parent / p.name
+
+
+def read_private(value, tail=None):
+    p = private_path(value)
+    fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        s = os.fstat(fd)
+        if not stat.S_ISREG(s.st_mode) or stat.S_IMODE(s.st_mode) != 0o600 or s.st_uid != os.getuid():
+            raise ValueError("PRIVATE_FILE_REQUIRED")
+        if not tail and s.st_size > 4 * 1024 * 1024:
+            raise ValueError("PRIVATE_FILE_TOO_LARGE")
+        if tail:
+            os.lseek(fd, max(0, s.st_size - tail), os.SEEK_SET)
+        data = bytearray()
+        limit = tail or 4 * 1024 * 1024
+        while len(data) <= limit:
+            part = os.read(fd, min(65536, limit + 1 - len(data)))
+            if not part:
+                break
+            data.extend(part)
+        if len(data) > limit:
+            raise ValueError("PRIVATE_FILE_TOO_LARGE")
+        return bytes(data)
+    finally:
+        os.close(fd)
+
+
+def upper_bounds(ancestors):
+    cpu, memory, errors = [], [], []
+    for a in ancestors:
+        c, m = a.get("cpuMax"), a.get("memoryMax")
+        if isinstance(c, str) and re.fullmatch(r"(?:max|[1-9][0-9]*) [1-9][0-9]*", c):
+            q, period = c.split()
+            if q != "max":
+                cpu.append(int(q) / int(period))
+        else:
+            errors.append("CPU_MAX_NOT_OBSERVED")
+        if m == "max":
+            pass
+        elif isinstance(m, str) and re.fullmatch(r"[1-9][0-9]*", m):
+            memory.append(int(m))
+        else:
+            errors.append("MEMORY_MAX_NOT_OBSERVED")
+    return {"cpuQuotaUpperBoundCores": min(cpu) if cpu else None,
+            "memoryUpperBoundBytes": min(memory) if memory else None,
+            "completeForVisibleAncestors": bool(ancestors) and not errors,
+            "errors": sorted(set(errors)),
+            "scope": "Current cgroup through visible cgroup2 mount root; external ancestors are not observable."}
+
+
+def cgroup_host():
+    membership = Path("/proc/self/cgroup").read_text().strip()
+    group = next(x[3:] for x in membership.splitlines() if x.startswith("0::"))
+    line = next(x for x in Path("/proc/self/mountinfo").read_text().splitlines() if " - cgroup2 " in x)
+    fields = line.split(" - ")[0].split()
+    fsroot, mount = fields[3], Path(fields[4]).resolve()
+    relative = group[len(fsroot):] if fsroot != "/" and group.startswith(fsroot + "/") else group
+    current = (mount / relative.lstrip("/")).resolve()
+    if not current.is_relative_to(mount):
+        raise ValueError("CGROUP_PATH_MISMATCH")
+    ancestors = []
+    for _ in range(64):
+        def read(name):
+            try:
+                return (current / name).read_text().strip()
+            except OSError:
+                return None
+        ancestors.append({"path": str(current), "cpuMax": read("cpu.max"), "memoryMax": read("memory.max"),
+                          "memoryCurrent": read("memory.current"), "cpuStat": read("cpu.stat"),
+                          "memoryEvents": read("memory.events"), "cpuSetEffective": read("cpuset.cpus.effective"),
+                          "cpuPressure": read("cpu.pressure"), "memoryPressure": read("memory.pressure")})
+        if current == mount:
+            break
+        current = current.parent
+    else:
+        raise ValueError("CGROUP_DEPTH_LIMIT")
+    mem = {}
+    for l in Path("/proc/meminfo").read_text().splitlines():
+        f = l.split()
+        if f[0] in ["MemTotal:", "MemAvailable:"]:
+            mem[f[0][:-1] + "Bytes"] = int(f[1]) * 1024
+    return {"membership": membership, "mountRoot": fsroot, "mountPoint": str(mount),
+            "ancestors": ancestors, "effectiveVisibleUpperBounds": upper_bounds(ancestors),
+            "outsideNamespaceAncestorsUnobservable": True, "physicalProcMeminfo": mem,
+            "physicalProcCpuTicks": Path("/proc/stat").read_text().splitlines()[0],
+            "clockTicksPerSecond": os.sysconf("SC_CLK_TCK"), "pageBytes": os.sysconf("SC_PAGESIZE"),
+            "memoryScope": "Host/cgroup totals include roles, background, kernel/cache; never assigned to a single role."}
+
+
+def descendants(items, root):
+    by_id = {p["pid"]: p for p in items}
+    selected, todo = set(), [root]
+    while todo:
+        pid = todo.pop()
+        if pid in selected or pid not in by_id:
+            continue
+        selected.add(pid)
+        todo.extend(p["pid"] for p in items if p["ppid"] == pid and p["pid"] != pid)
+    return selected
+
+
+def bind_roles(host, roles):
+    items = host["processes"]
+    sets, binding, errors = {}, {}, []
+    for role, snapshot in roles.items():
+        root = next((p for p in snapshot["processes"] if p["pid"] == snapshot["rootPid"]), None)
+        if not root or not snapshot["rootInstanceStable"]:
+            errors.append(role + ":ROOT_NOT_STABLE")
+            continue
+        matches = [p for p in items if p["name"] == root["name"] and p["startTicks"] == root["startTicks"]
+                   and p["namespacePids"] and root["namespacePids"]
+                   and p["namespacePids"][-1] == root["namespacePids"][-1]]
+        if len(matches) != 1:
+            errors.append(role + ":HOST_ROOT_MAPPING_UNAVAILABLE_OR_AMBIGUOUS")
+            continue
+        root_pid = matches[0]["pid"]
+        tree = descendants(items, root_pid)
+        sets[role] = tree
+        missing = []
+        for p in snapshot["processes"]:
+            candidates = [h for h in items if h["pid"] in tree and h["name"] == p["name"]
+                          and h["startTicks"] == p["startTicks"] and h["namespacePids"] and p["namespacePids"]
+                          and h["namespacePids"][-1] == p["namespacePids"][-1]]
+            if len(candidates) != 1:
+                missing.append({"pid": p["pid"], "startTicks": p["startTicks"]})
+        binding[role] = {"hostRootPid": root_pid, "namespaceRootPid": root["pid"], "startTicks": root["startTicks"],
+                         "hostTreePids": sorted(tree), "roleProcessCount": len(snapshot["processes"]),
+                         "hostProcessCount": len(tree), "unmappedNamespaceProcesses": missing,
+                         "sameObservedProcessSet": not missing and len(tree) == len(snapshot["processes"])}
+        if not binding[role]["sameObservedProcessSet"]:
+            errors.append(role + ":PROCESS_SET_CHANGED_BETWEEN_SOURCES")
+    used = set()
+    for role, group in sets.items():
+        if used & group:
+            errors.append(role + ":ROLE_TREES_OVERLAP")
+        used |= group
+    background = [p for p in items if p["pid"] not in used]
+    pss = [p["pssBytes"] for p in background if p["pssBytes"] is not None]
+    return {"bindings": binding, "errors": errors, "background": {
+        "processCount": len(background), "pids": [p["pid"] for p in background],
+        "rssSumBytes": sum(p["rssBytes"] for p in background), "pssKnownSumBytes": sum(pss),
+        "pssObservedProcesses": len(pss), "pssComplete": len(pss) == len(background),
+        "selfTicks": sum(p["userTicks"] + p["systemTicks"] for p in background),
+        "memoryNote": "RSS can double-count shared pages; partial PSS is not total background RAM. No host-minus-role memory residual is computed."}}
+
+
+def role_delta(before, after, hz):
+    b = next(p for p in before["processes"] if p["pid"] == before["rootPid"])
+    a = next(p for p in after["processes"] if p["pid"] == after["rootPid"])
+    if (b["pid"], b["startTicks"]) != (a["pid"], a["startTicks"]):
+        return {"status": "ROOT_INSTANCE_CHANGED", "cpuTicksDelta": None}
+    delta = after["summary"]["lifetimeTicksWithWaitedChildren"] - before["summary"]["lifetimeTicksWithWaitedChildren"]
+    seconds = (dt.datetime.fromisoformat(after["finishedAt"]) - dt.datetime.fromisoformat(before["finishedAt"])).total_seconds()
+    if delta < 0 or seconds <= 0:
+        return {"status": "NON_ATOMIC_COUNTER_OR_CLOCK", "cpuTicksDelta": None}
+    return {"status": "OBSERVED", "cpuTicksDelta": delta, "elapsedSeconds": seconds,
+            "cpuCoreEquivalent": delta / hz / seconds,
+            "scope": "Whole observed process tree self+waited-child lifetime CPU; review reaping races and transient/unseen processes."}
+
+
+def jsonl_point(path, kind, now):
+    try:
+        lines = read_private(path, 1024 * 1024).decode("utf8").splitlines()
+        best = None
+        for line in lines:
+            try:
+                p = json.loads(line)
+                if kind == "vus":
+                    if p.get("type") != "Point" or p.get("metric") != "vus":
+                        continue
+                    stamp, value = p["data"]["time"], p["data"]["value"]
+                    if not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+                        continue
+                    candidate = {"time": stamp, "value": value}
+                else:
+                    stamp = p["capturedAt"]
+                    if any(type(p.get(k)) is not int or p[k] < 0 for k in ["totalCount", "idleCount", "waitingCount", "poolMax"]):
+                        continue
+                    candidate = {k: p[k] for k in ["totalCount", "idleCount", "waitingCount", "poolMax"]}
+                    candidate["time"] = stamp
+                if not isinstance(stamp, str) or not stamp.endswith("Z"):
+                    continue
+                millis = dt.datetime.fromisoformat(stamp).timestamp() * 1000
+                if best is None or millis > best[0]:
+                    best = (millis, candidate)
+            except (KeyError, TypeError, ValueError):
+                continue
+        if best is None:
+            return {"status": "UNAVAILABLE", "reason": "NO_POINT_IN_TAIL"}
+        age = now - best[0]
+        return {"status": "OBSERVED" if 0 <= age <= 5000 else "STALE_OR_FUTURE", "ageMs": age, **best[1]}
+    except (OSError, ValueError, UnicodeError):
+        return {"status": "UNAVAILABLE", "reason": "PRIVATE_POINT_NOT_READABLE"}
+
+
+DOCKER_FORMAT = ('{"id":{{json .Id}},"image":{{json .Image}},"pid":{{json .State.Pid}},'
+                 '"startedAt":{{json .State.StartedAt}},"running":{{json .State.Running}},'
+                 '"oomKilled":{{json .State.OOMKilled}},"declaredMemoryBytes":{{json .HostConfig.Memory}},'
+                 '"declaredNanoCpus":{{json .HostConfig.NanoCpus}}}')
+
+
+def main(config_file, output_file):
+    config_bytes = read_private(config_file)
+    c = json.loads(config_bytes)
+    if c.get("version") != 1 or c.get("purpose") != "qualification" or type(c.get("durationSeconds")) is not int or not 1 <= c["durationSeconds"] <= 30:
+        raise ValueError("QUALIFICATION_MAX_30S_REQUIRED")
+    if type(c.get("intervalMs")) is not int or not 1000 <= c["intervalMs"] <= 10000:
+        raise ValueError("BOUNDED_INTERVAL_REQUIRED")
+    if type(c.get("sutPid")) is not int or c["sutPid"] < 2 or type(c.get("sutStartTicks")) is not int:
+        raise ValueError("SUT_INSTANCE_REQUIRED")
+    for role in ["db", "generator"]:
+        if not re.fullmatch(r"edutrack-s7-[a-z0-9-]{1,80}", c[role]["container"]):
+            raise ValueError("ISOLATED_TEST_CONTAINER_REQUIRED")
+    if not re.fullmatch(r"/tmp/tu-proc-probe-[a-z0-9-]{1,80}", c["db"]["probePath"]) or c["generator"]["probePath"] != "/tu-proc-probe":
+        raise ValueError("FIXED_METADATA_PROBE_PATH_REQUIRED")
+    if not Path(c["binaryPath"]).is_absolute():
+        raise ValueError("ABSOLUTE_PROBE_PATH_REQUIRED")
+    binary = Path(c["binaryPath"]).resolve(strict=True)
+    if hashlib.sha256(binary.read_bytes()).hexdigest() != c["binarySha256"]:
+        raise ValueError("PROBE_BINARY_MISMATCH")
+    env = os.environ.copy()
+    for name in ["DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_TLS", "DOCKER_TLS_VERIFY", "DOCKER_CERT_PATH"]:
+        env.pop(name, None)
+
+    def run(argv):
+        return json.loads(subprocess.check_output(argv, env=env, timeout=5, stderr=subprocess.DEVNULL))
+
+    def docker(*args):
+        return run(["docker", "--host=unix:///var/run/docker.sock", *args])
+
+    identities = {role: docker("inspect", "--format", DOCKER_FORMAT, c[role]["container"]) for role in ["db", "generator"]}
+    for role, value in identities.items():
+        if not value["running"] or value["id"] != c[role]["containerId"] or value["startedAt"] != c[role]["startedAt"]:
+            raise ValueError("CONTAINER_INSTANCE_MISMATCH")
+    info = docker("info", "--format", '{"driver":{{json .CgroupDriver}},"version":{{json .CgroupVersion}},"warnings":{{json .Warnings}}}')
+    output = private_path(output_file)
+    fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    samples, omissions = [], set()
+    started = time.monotonic()
+    def write_report(value):
+        data = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+        with os.fdopen(os.dup(fd), "wb") as stream:
+            stream.write(data)
+            stream.flush()
+    try:
+        while True:
+            sample_start = time.monotonic()
+            record = {"startedAt": utc(), "elapsedMs": (sample_start - started) * 1000}
+            roles = {}
+            for role in ["db", "generator"]:
+                current = docker("inspect", "--format", DOCKER_FORMAT, c[role]["container"])
+                if not current["running"] or any(current[k] != identities[role][k] for k in ["id", "startedAt", "image"]):
+                    raise ValueError("CONTAINER_RESTARTED_OR_REPLACED")
+                user = ["--user", "postgres"] if role == "db" else []
+                roles[role] = docker("exec", *user, c[role]["container"], c[role]["probePath"], "--root", "1", "--expected-name", "postgres" if role == "db" else "k6")
+            roles["sut"] = run([str(binary), "--root", str(c["sutPid"]), "--expected-name", "node"])
+            root = next(p for p in roles["sut"]["processes"] if p["pid"] == c["sutPid"])
+            if root["startTicks"] != c["sutStartTicks"]:
+                raise ValueError("SUT_PID_REUSED")
+            host = run([str(binary), "--all"])
+            binding = bind_roles(host, roles)
+            record.update(roles=roles, hostProcesses=host, partition=binding, host=cgroup_host())
+            if host["censusErrors"]:
+                omissions.add("HOST_PROCESS_CENSUS_INCOMPLETE")
+            for role, bound in binding["bindings"].items():
+                for p in host["processes"]:
+                    if p["pid"] in bound["hostTreePids"] and p.get("cgroupMembership") != record["host"]["membership"]:
+                        omissions.add(role + ":SHARED_HOST_CGROUP_MEMBERSHIP_NOT_CONFIRMED")
+            now = time.time() * 1000
+            record["vus"] = jsonl_point(c["k6JsonFile"], "vus", now)
+            record["pool"] = jsonl_point(c["poolSampleFile"], "pool", now)
+            for e in binding["errors"]:
+                omissions.add(e)
+            for role, snap in roles.items():
+                if snap["censusErrors"]:
+                    omissions.add(role + ":CENSUS_INCOMPLETE")
+                if not snap["summary"]["pssComplete"]:
+                    omissions.add(role + ":PSS_INCOMPLETE_RSS_SUM_ONLY")
+            if not record["host"]["effectiveVisibleUpperBounds"]["completeForVisibleAncestors"]:
+                omissions.add("HOST_VISIBLE_CGROUP_ANCESTORS_INCOMPLETE")
+            for field in ["vus", "pool"]:
+                if record[field]["status"] != "OBSERVED":
+                    omissions.add(field.upper() + ":NOT_FRESH")
+            if samples:
+                record["roleCpuDelta"] = {role: role_delta(samples[-1]["roles"][role], roles[role], os.sysconf("SC_CLK_TCK")) for role in roles}
+                for role, delta in record["roleCpuDelta"].items():
+                    if delta["status"] != "OBSERVED":
+                        omissions.add(role + ":CPU_DELTA_UNAVAILABLE")
+            record["finishedAt"] = utc()
+            record["sampleDurationMs"] = (time.monotonic() - sample_start) * 1000
+            samples.append(record)
+            elapsed = time.monotonic() - started
+            if elapsed >= c["durationSeconds"]:
+                break
+            time.sleep(min(c["intervalMs"] / 1000, c["durationSeconds"] - elapsed))
+        report = {"version": 1, "kind": "SHARED_HOST_PROCESS_TREE_QUALIFICATION", "status": "CAPTURED_PEER_REVIEW_REQUIRED", "recordedAt": utc(),
+                  "durationRequestedSeconds": c["durationSeconds"], "intervalRequestedMs": c["intervalMs"], "configSha256": hashlib.sha256(config_bytes).hexdigest(),
+                  "probeBinarySha256": c["binarySha256"], "docker": info, "containerIdentities": identities,
+                  "declaredPerRoleLimitsAreNotEffective": info["driver"] == "none", "samples": samples, "omissions": sorted(omissions), "fullCampaignAllowed": False,
+                  "limitations": ["Bounded qualification only; no official300s steady or 100/1000-VU acceptance.",
+                                  "All visible cgroup ancestors are read; ancestors outside the cgroup namespace cannot be observed. Limits are upper bounds, not dedicated CPU/free RAM.",
+                                  "Non-atomic namespace and host process snapshots have explicit time spans; process-set changes and missing/ambiguous mappings remain omissions.",
+                                  "RSS sums double-count shared pages. PSS is proportional attribution. Unknown PSS is not zero; no host memory is assigned to DB.",
+                                  "Host/background includes measurement overhead. No exact memory residual or CPU host-minus-role subtraction is claimed.",
+                                  "No sampling can see every transient process between samples; review departures, reaping races and actual timing/gaps.",
+                                  "Pool queue depth is not connection wait latency. No daemon, grants, pool, index or workload is changed."]}
+        write_report(report)
+        print(json.dumps({"status": report["status"], "samples": len(samples), "omissions": report["omissions"], "fullCampaignAllowed": False}))
+    except Exception:
+        write_report({"status": "CAPTURE_FAILED", "fullCampaignAllowed": False, "samplesCollected": len(samples), "samples": samples, "omissions": sorted(omissions), "detailsPrivate": True})
+        raise
+    finally:
+        os.close(fd)
+
+
+if __name__ == "__main__":
+    try:
+        if len(sys.argv) != 3:
+            raise ValueError("PRIVATE_CONFIG_AND_NEW_OUTPUT_REQUIRED")
+        main(*sys.argv[1:])
+    except Exception:
+        print("PROCESS_QUALIFICATION_FAILED; private input/diagnostics omitted", file=sys.stderr)
+        sys.exit(1)

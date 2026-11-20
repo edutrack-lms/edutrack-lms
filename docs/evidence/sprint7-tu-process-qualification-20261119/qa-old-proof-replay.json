@@ -1,0 +1,10 @@
+{
+  "status": "OLD_PROOF_NOW_REJECTED",
+  "reviewedHead": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+  "originalHead": "d2f6c07044a028cfc45de6f34e372770212aed85",
+  "sameOriginalSwapPreloadSha256": "289e0609b80f2547202415ce2a3d241a060e09819460e7aed342961356052ab6",
+  "exitCode": 1,
+  "outputDirectoryCreated": false,
+  "rawPathNowContainsB": true,
+  "scope": "Exact original A/hashB negative control replayed on new head; rejected before DB/output; not official expected acceptance"
+}

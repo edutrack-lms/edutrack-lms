@@ -1,0 +1,165 @@
+{
+  "status": "SHARED_HOST_PROCESS_QUALIFICATION_PEER_REVIEW_PENDING",
+  "recordedAt": "2026-11-19T11:17:15.016Z",
+  "releaseSha": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+  "historicalInputSourceQaHead": "d2f6c07044a028cfc45de6f34e372770212aed85",
+  "deltaReviewQaHead": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+  "seed": "s7-final-20261118",
+  "asOf": "2026-11-18T00:00:00.000Z",
+  "datasetFingerprint": "eb0ca86f2df9522b70384810150012db6df8bd234c46b391a78c2b7dec214834",
+  "application": {
+    "poolMax": 5,
+    "advancedAnalyticsEnabled": true,
+    "databaseTransport": "tcp"
+  },
+  "configurationDifference": "Synthetic launcher connection timeout5s versus product default20s; unchanged and explicitly selected by Quan",
+  "execution": {
+    "vus": 10,
+    "durationSeconds": 30,
+    "gracefulStopSeconds": 10,
+    "generatorSeparateLimitsDeclared": false,
+    "actualSharedEnvelope": "Visible ancestor cgroup upper bounds; measured with process trees, not Docker HostConfig",
+    "entrypoint": "private qualification.js importing repository smoke.js",
+    "entrypointSha256": "c4d831429fa4888572b12ecd4f277edd1c1552b0019d4a68a3a7c667729ad860",
+    "smokeComponentSha256": "5017317e4816707c6774b7c28d9ff219814f0d1f657a60c84e56e4c8459321a4",
+    "officialWorkloadSha256": "8be9f1ab6535ad9ca05ef2eb7bd394b21febcdf38a646a056448daa1499ac53a",
+    "officialWorkloadChanged": false,
+    "collectorDeclaredWorkloadIsImportedComponent": true
+  },
+  "sources": [
+    {
+      "path": "tests/sprint7/load/dataset.cjs",
+      "sha256": "eb03a5775138152088cfba347c738427877f12326c6c1852d9610f1064c2cc7b"
+    },
+    {
+      "path": "tests/sprint7/load/seed-local.cjs",
+      "sha256": "d2fd4da959512f86fd739549f1e28f724459a8e909771b6b2e64fc5de6daa4dc"
+    },
+    {
+      "path": "tests/sprint7/load/start-local.cjs",
+      "sha256": "d4fe7dc957ebf95bdf243c2c2ca14a3b4ab7d5d89836a8fd85cddfdaa869e1b6"
+    },
+    {
+      "path": "tests/sprint7/load/workload.js",
+      "sha256": "8be9f1ab6535ad9ca05ef2eb7bd394b21febcdf38a646a056448daa1499ac53a"
+    },
+    {
+      "path": "tests/sprint7/load/compare.cjs",
+      "sha256": "deaed900a4f4499a26d96febbd5453404f0c9e42a7af13df7aab688a99fb9f4f"
+    },
+    {
+      "path": "scripts/sprint7-load-evidence.cjs",
+      "sha256": "48d0602d306424b0a21996dd4e7f2876e02b673e7a43cb0c1d96421c819db3b2"
+    },
+    {
+      "path": "scripts/lib/sprint7-load-evidence.cjs",
+      "sha256": "40baeab31c14ffbf753c33b641d86c68db7e1a3cacf59a399d879bb96c04c96f"
+    }
+  ],
+  "topology": "Generator/SUT/DB share candidate Cloud host; no resource purchase or Neon; Docker rootless cgroup driver none; DB HostConfig limits are declared only",
+  "participants": {
+    "generator": {
+      "id": "c32481c092c6f3ff04caeac82fc6e2973d4c8e7422796309a1993a730fffcab8",
+      "name": "edutrack-s7-tu-qualproc-ec516626",
+      "image": "sha256:7a0c76cd3a511b445f32d8b22b9fd735c2b38d43fbf7e7a4247face3662b9636",
+      "pid": 0,
+      "startedAt": "2026-11-19T11:16:33.019843347Z",
+      "finishedAt": "2026-11-19T11:17:11.263331546Z",
+      "running": false,
+      "exitCode": 0,
+      "oomKilled": false,
+      "nanoCpus": 0,
+      "memoryBytes": 0,
+      "networkMode": "host"
+    },
+    "sut": {
+      "pid": 3598,
+      "infoSha256": "790737203002cddffb5849a576bdb9ae8acfe464432b277ae62cbe82a78bedc8",
+      "poolSampleSha256": "d6a965c63222c8fbf2e7982ab7419ab32be88d6b7e2227a44f309a3fd1058c7e"
+    },
+    "db": {
+      "id": "55cf21d398d3cbdbc843c25f233d51db230fc813824de1c40350ab5b36b36404",
+      "name": "edutrack-s7-tu-resume",
+      "image": "sha256:6319d40f2b62c19d6f1ebb862d447b891a2f34ebb05a100d8cfcd7fadf805699",
+      "pid": 732,
+      "startedAt": "2026-11-19T10:56:41.757456017Z",
+      "finishedAt": "2026-11-18T15:54:19.629085686Z",
+      "running": true,
+      "exitCode": 0,
+      "oomKilled": false,
+      "nanoCpus": 1000000000,
+      "memoryBytes": 2147483648,
+      "networkMode": "bridge"
+    }
+  },
+  "metrics": {
+    "requests": 138,
+    "checksPassed": 118,
+    "checksFailed": 0,
+    "httpFailureRate": 0,
+    "iterations": 20
+  },
+  "monitoring": {
+    "samples": 10,
+    "omissions": [],
+    "observedVus": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "minObservedVus": 10,
+    "maxObservedVus": 10,
+    "maxSampleStartGapMs": 2328,
+    "sampleDurationMs": [
+      206.79312900006153,
+      172.0651989999169,
+      200.0504259999616,
+      185.38896899985957,
+      302.6711150000665,
+      195.77349499991215,
+      204.01392400003715,
+      183.54899399992064,
+      501.2623050001821,
+      179.26413500003946
+    ],
+    "visibleUpperBounds": {
+      "cpuQuotaUpperBoundCores": 2,
+      "memoryUpperBoundBytes": 8589934592,
+      "completeForVisibleAncestors": true,
+      "errors": [],
+      "scope": "Current cgroup through visible cgroup2 mount root; external ancestors are not observable."
+    },
+    "processTreeProbeSha256": "2854fe086eff97429bc3201aed638986ab012f7734740e48a0d85bd23ba10ebd",
+    "fullCampaignAllowed": false
+  },
+  "dataset": {
+    "beforeSeededFieldsMatch": true,
+    "beforeBaselineClean": null,
+    "afterSeededFieldsMatch": false,
+    "changedTables": [
+      "lesson_progress",
+      "watch_sessions"
+    ],
+    "invariants": {
+      "progress_out_of_bounds": 0,
+      "watch_out_of_bounds": 0,
+      "watch_outside_enrollment": 0
+    },
+    "fixturePreservedNotReusableAsFullRunBaseline": true
+  },
+  "limits": [
+    "30s/10VU is qualification only, not official390s/100/1000 campaign or NFR-05 PASS.",
+    "Collector source records imported smoke component; actual private entrypoint and its distinct options are explicitly hashed here.",
+    "Monitoring is bounded20s inside generator lifetime; not claimed to cover the entire smoke, setup, or future300s steady.",
+    "DB/generator/SUT whole process trees are observed and joined to host PID/start identities; RSS/PSS and CPU limitations remain in monitor report.",
+    "Pool queue depth is not wait latency.",
+    "Resource/monitoring and envelope require Quan/Tu review before any full campaign; no monitoringValid or fixtureResetVerified flag is synthesized."
+  ]
+}
