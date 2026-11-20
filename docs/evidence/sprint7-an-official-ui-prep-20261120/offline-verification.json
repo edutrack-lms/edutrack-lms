@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "OFFLINE_CANDIDATE_PREPARATION_ONLY",
+  "checkoutSha": "d054b482a350ab62948d2d0b7a5cb96d3a243b5e",
+  "officialPass": 0,
+  "technicalIntakeValidation": "PASS",
+  "officialInputRejectedUntilPeerConfirmation": true,
+  "changedUuidReferenceFields": 8,
+  "reverseUuidMappingRestoresEveryOriginalRow": true,
+  "expectedPayloadsUnchanged": 2,
+  "clockUnchanged": "2026-11-18T14:00:00.000Z",
+  "candidateRawSha256": "927d4328f716aba25f3f9c171703575c08380b71ab0aec97ee6f7eb4e775b71d",
+  "candidateRunnerHashMatches": true,
+  "deterministicOutputFiles": 3,
+  "existingOutputRejected": true,
+  "historicalEvidenceDiffEmpty": true,
+  "uiBackendProductDiffEmpty": true,
+  "processMonitoringPatchAppliedToMain": false,
+  "newApiDbUiRuns": 0,
+  "newLoadRuns": 0
+}

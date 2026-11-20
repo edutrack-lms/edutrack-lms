@@ -1,0 +1,100 @@
+{
+  "kind": "CANDIDATE_C_MAPPING_PREPARATION",
+  "status": "PREPARED_NOT_EXECUTED",
+  "officialPass": 0,
+  "checkoutSha": "d054b482a350ab62948d2d0b7a5cb96d3a243b5e",
+  "source": {
+    "sha": "f81fb53a6a8fcaa39a0f3e89d96c312f9d4c244b",
+    "path": "docs/sprint7-ground-truth.md",
+    "originalDocumentSha256": "ca4d36c1eb864247ce5e88c99745092a78d5e62cb2fec28367a7a706043174ab",
+    "documentSha256": "ca4d36c1eb864247ce5e88c99745092a78d5e62cb2fec28367a7a706043174ab",
+    "eolBeforeParseAndHash": "LF",
+    "conversion": "CANDIDATE_MAPPING_PREPARATION_PENDING_LINH_RAW_REVIEW"
+  },
+  "previous": {
+    "commit": "a9d3dfaaad0588205924465f37d9d81bca031b26",
+    "rawPath": "docs/evidence/sprint7-an-ground-truth-20261119/C/raw.json",
+    "rawInputSha256": "7b128a58f53c6f5ff413e470b246d2cbb37690d303a37cf32d65983ecc7c813a"
+  },
+  "packs": [
+    {
+      "pack": "C",
+      "rawInputSha256": "927d4328f716aba25f3f9c171703575c08380b71ab0aec97ee6f7eb4e775b71d",
+      "asOf": "2026-11-18T14:00:00.000Z"
+    }
+  ],
+  "mapping": [
+    {
+      "candidateAlias": "mod_c1",
+      "sourceAlias": "mod_c1",
+      "previousUuid": "c95ebad4-ef17-4f36-833b-608865f49138",
+      "uuid": "c1000000-0000-4000-8000-000000000000"
+    },
+    {
+      "candidateAlias": "question_c1",
+      "sourceAlias": "ques_c1",
+      "previousUuid": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6",
+      "uuid": "c2000000-0000-4000-8000-000000000001"
+    },
+    {
+      "candidateAlias": "question_c2",
+      "sourceAlias": "ques_c2",
+      "previousUuid": "c2000000-0000-4000-8000-000000000002",
+      "uuid": "c2000000-0000-4000-8000-000000000002"
+    }
+  ],
+  "changedFields": [
+    {
+      "pointer": "/tables/modules/0/id",
+      "before": "c95ebad4-ef17-4f36-833b-608865f49138",
+      "after": "c1000000-0000-4000-8000-000000000000"
+    },
+    {
+      "pointer": "/tables/lessons/0/module_id",
+      "before": "c95ebad4-ef17-4f36-833b-608865f49138",
+      "after": "c1000000-0000-4000-8000-000000000000"
+    },
+    {
+      "pointer": "/tables/lessons/1/module_id",
+      "before": "c95ebad4-ef17-4f36-833b-608865f49138",
+      "after": "c1000000-0000-4000-8000-000000000000"
+    },
+    {
+      "pointer": "/tables/questions/0/id",
+      "before": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6",
+      "after": "c2000000-0000-4000-8000-000000000001"
+    },
+    {
+      "pointer": "/tables/answers/0/question_id",
+      "before": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6",
+      "after": "c2000000-0000-4000-8000-000000000001"
+    },
+    {
+      "pointer": "/tables/answers/2/question_id",
+      "before": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6",
+      "after": "c2000000-0000-4000-8000-000000000001"
+    },
+    {
+      "pointer": "/tables/answers/4/question_id",
+      "before": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6",
+      "after": "c2000000-0000-4000-8000-000000000001"
+    },
+    {
+      "pointer": "/tables/answers/5/question_id",
+      "before": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6",
+      "after": "c2000000-0000-4000-8000-000000000001"
+    }
+  ],
+  "unchanged": {
+    "expectedPayloads": 2,
+    "watchRows": 7,
+    "submissionRows": 4,
+    "allBusinessValuesAndClock": true
+  },
+  "pending": [
+    "Linh confirms raw/hash/UUID mapping and each tracking_started_at.",
+    "Quan hands over official API/DB results and read-only view bound to the same hash/clock.",
+    "Selected options are absent; no grading all-or-nothing acceptance."
+  ],
+  "runnerSha256": "5758b440f2bde83ce1f98f491ffb700d8ea35ebb9f1c4426c77bbe6b15a58890"
+}
