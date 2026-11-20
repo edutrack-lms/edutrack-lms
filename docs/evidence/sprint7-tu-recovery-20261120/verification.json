@@ -1,0 +1,267 @@
+{
+  "commit": "b26efdc05247072fa789f7c0021269e1a73853ff",
+  "tree": "92ad5e1cb81d216c0e2f0b638966efa66f11ae08",
+  "restoredNewFiles": [
+    "docs/evidence/sprint7-tu-process-qualification-20261119/after.json",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/before.json",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/go-controls.txt",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/process-monitor.json",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/python-controls.txt",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/qa-ci-verification.json",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/qa-old-proof-replay.json",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/qa-personal-approval.json",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/qa-source-verification.json",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/qualification-entrypoint.js",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/qualification-result.json",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/resource-assessment.json",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/sut-metadata.json",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/transport-summary.json",
+    "docs/evidence/sprint7-tu-process-qualification-20261119/verification.json",
+    "docs/sprint7-tu-message-to-quan-20261119.md",
+    "docs/sprint7-tu-process-qualification-20261119.md",
+    "docs/sprint7-tu-review162-approve-20261119.md",
+    "scripts/process-monitor/README.md",
+    "scripts/process-monitor/monitor.py",
+    "scripts/process-monitor/probe.go",
+    "scripts/process-monitor/probe_test.go",
+    "scripts/process-monitor/test_monitor.py"
+  ],
+  "verifiedArtifacts": [
+    "resource-assessment.json",
+    "qa-ci-verification.json",
+    "go-controls.txt",
+    "qa-source-verification.json",
+    "transport-summary.json",
+    "qa-old-proof-replay.json",
+    "sut-metadata.json",
+    "qualification-entrypoint.js",
+    "before.json",
+    "python-controls.txt",
+    "qualification-result.json",
+    "process-monitor.json",
+    "after.json",
+    "qa-personal-approval.json"
+  ],
+  "verifiedSources": [
+    "scripts/process-monitor/probe.go",
+    "scripts/process-monitor/probe_test.go",
+    "scripts/process-monitor/monitor.py",
+    "scripts/process-monitor/test_monitor.py",
+    "scripts/process-monitor/README.md",
+    "scripts/lib/sprint7-load-evidence.cjs",
+    "scripts/sprint7-load-evidence.cjs",
+    "tests/sprint7/load/start-local.cjs",
+    "tests/sprint7/load/seed-local.cjs",
+    "tests/sprint7/load/dataset.cjs",
+    "tests/sprint7/load/smoke.js",
+    "tests/sprint7/load/workload.js",
+    "tests/sprint7/load/compare.cjs"
+  ],
+  "verifiedBaseBlobCount": 640,
+  "unavailableUnchangedBaseBlobs": [
+    {
+      "path": "docs/wireframes/UI-01_Student_Dashboard.png",
+      "sha": "e2c5ae27ebe250d4edbd8e3040602324adc07ae5",
+      "bytes": 1063872
+    },
+    {
+      "path": "docs/wireframes/UI-02_Course_Catalog.png",
+      "sha": "21adc7d7f2fa6ab5a895d4a71231af3af2523807",
+      "bytes": 1005168
+    },
+    {
+      "path": "docs/wireframes/UI-03_Course_Detail.png",
+      "sha": "dba3b8d07adf4c97ac8269e85f004398821870d8",
+      "bytes": 1034947
+    },
+    {
+      "path": "docs/wireframes/UI-04_Video_Player.png",
+      "sha": "5aae881f39b3a10c4d6a49c5f6a87f419e98f7df",
+      "bytes": 1202245
+    },
+    {
+      "path": "docs/wireframes/UI-06_Quiz_Result.png",
+      "sha": "01c90505ba4ecd7dfb1966b50d45e60d29d1e3d5",
+      "bytes": 1040687
+    },
+    {
+      "path": "docs/wireframes/UI-08_Instructor_Analytics.png",
+      "sha": "e126b02e944269743c21f74366b1a31db91f9b87",
+      "bytes": 1055893
+    },
+    {
+      "path": "docs/wireframes/UI-09_Admin_Console.png",
+      "sha": "329815f15142fe7ae4c1e821ba8112aded5a0d0f",
+      "bytes": 1025220
+    },
+    {
+      "path": "docs/wireframes/UI-10_Mobile_View.png",
+      "sha": "28578f467a4bf759fe09995b7ecb15ec0b9cce15",
+      "bytes": 1132840
+    }
+  ],
+  "limitations": "Eight unchanged historical wireframe PNGs >1MB are not materialized by Contents API; recovered commit/tree and all23 added files verified. No claim of full repository fsck.",
+  "rawEvidenceRecalculation": {
+    "samples": 10,
+    "roleHostMappingsMatched": 10,
+    "visibleAncestorBoundsMatched": 10,
+    "roleCpuIntervalsMatched": 27,
+    "httpRequests": 138,
+    "checksPassed": 118,
+    "checksFailed": 0,
+    "httpFailureRate": 0,
+    "iterations": 20,
+    "changedTables": [
+      "lesson_progress",
+      "watch_sessions"
+    ],
+    "beforeAfterInvariantsZero": true,
+    "indexHashUnchanged": true,
+    "beforeBaselineClean": null,
+    "fullCampaignAllowed": false
+  },
+  "currentSessionTests": {
+    "python": {
+      "passed": 9,
+      "failed": 0,
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/process-monitor -p 'test_*.py' -v"
+    },
+    "go": {
+      "status": "NOT_RERUN_NO_GO_COMPILER",
+      "historicalVerifiedLogPassed": 10
+    },
+    "httpQualification": "HISTORICAL_CAPTURE_VERIFIED_NOT_RERUN",
+    "fullCampaign": "NOT_RUN"
+  },
+  "verifiedE2SourceCount": 4,
+  "remoteBundle": {
+    "blobSha": "5eb60072e1f422600c3b73814548572310690971",
+    "bytes": 84335,
+    "sha256": "a68b58e2bcbd2d24cd14d07dd75fc7a0132b47a5e7d4ecdb0d51a781d58f9aa1",
+    "readTree": "56297266b748f5bd03134760b5ed26041a648c35",
+    "unreferencedReadCommit": "b1332d089b9fb582e7c2d177ca32f3e9c5a73dea",
+    "readCommitCreatedWithUserApproval": true,
+    "branchOrRefUpdated": false,
+    "remoteBytesVerified": true
+  },
+  "recordedAt": "2026-11-20T09:08:11.070336+00:00",
+  "scope": "Recovery and offline verification only; no new HTTP qualification, load campaign, DB access, migration or PR change.",
+  "historicalPackageBytesPreserved": true,
+  "restoredNewFileManifest": [
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/after.json",
+      "bytes": 37027,
+      "sha256": "9bb30e2a42adceb551a7003896a4c875cd99ed47e4c867d5343a96020dc4cf5f"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/before.json",
+      "bytes": 37036,
+      "sha256": "dc5a29ec4bfb5ed7d50c5126362d0019d66c183b027859da9e6b00045afdf4c9"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/go-controls.txt",
+      "bytes": 1267,
+      "sha256": "147a35aab22316f07444c61ffa81045d63e9871062e0ffd8e132e255f5bad771"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/process-monitor.json",
+      "bytes": 393935,
+      "sha256": "fc7b1d0bf3ccb0423687c54231a5f7c7a193248be763d692d29b7900413a1b10"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/python-controls.txt",
+      "bytes": 1413,
+      "sha256": "71cb18d51323f73ac3bd9c26881f8035ec696ac2eca8e297818a85088480d7f8"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/qa-ci-verification.json",
+      "bytes": 7741,
+      "sha256": "86c86ed4054fb3081ccf6bb6161832ae1eb96972a6383f98e66616da9185fb3c"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/qa-old-proof-replay.json",
+      "bytes": 487,
+      "sha256": "ccafc5ed1ca87ef2fe5e52f25500b0774cf1365784acb66796fdc4d639d235a3"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/qa-personal-approval.json",
+      "bytes": 469,
+      "sha256": "7162542d6aace55ce65332d66110c5782320b1a8fdffe4f8c86bd64ae90629c4"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/qa-source-verification.json",
+      "bytes": 1386,
+      "sha256": "3f5a8bb979a55089662629455d2c2035bb1e19649d103ffb9f8af55b6f4b130f"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/qualification-entrypoint.js",
+      "bytes": 366,
+      "sha256": "c4d831429fa4888572b12ecd4f277edd1c1552b0019d4a68a3a7c667729ad860"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/qualification-result.json",
+      "bytes": 6163,
+      "sha256": "b410c5e92d682ffbb50e8a13c8530debe3cddc4c52df351da970b990e190c1e8"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/resource-assessment.json",
+      "bytes": 7209,
+      "sha256": "ea95ea9a135e593f6859969a42a9388f6b38cdaa4c1eeec3847b12782e771e8b"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/sut-metadata.json",
+      "bytes": 547,
+      "sha256": "3aa51cf98a51083657e3cfe20c79e291bda1de8ea352d87db6b7ea6bb96c325a"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/transport-summary.json",
+      "bytes": 4997,
+      "sha256": "93a5e98c1868b354a0d46b9db7e027257d61610562331c46ce6c818798d2b2ef"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-process-qualification-20261119/verification.json",
+      "bytes": 8688,
+      "sha256": "e81bc7763dc5fefa54588e72a7ea834f42db7cf6f7fe4a11fc26c5af23cf9d40"
+    },
+    {
+      "path": "docs/sprint7-tu-message-to-quan-20261119.md",
+      "bytes": 1542,
+      "sha256": "50d9eaa18ab994adf2a1fe78f43811dba5d2f9442a3727c53b1e268d1af04182"
+    },
+    {
+      "path": "docs/sprint7-tu-process-qualification-20261119.md",
+      "bytes": 7181,
+      "sha256": "f523f2b9d616a7e633411b6be26c93e3dbb3102439a0c4f50f2ca6e22134b857"
+    },
+    {
+      "path": "docs/sprint7-tu-review162-approve-20261119.md",
+      "bytes": 1290,
+      "sha256": "98dbbcd5b3d4cbad3a6cdde96a6f3f6edcd6860524250e51647a146ef1176d3d"
+    },
+    {
+      "path": "scripts/process-monitor/README.md",
+      "bytes": 5789,
+      "sha256": "8923cbec4259b7089bb9ec57ff86efb184ec01d2389d61d96c84ec2da65a93ad"
+    },
+    {
+      "path": "scripts/process-monitor/monitor.py",
+      "bytes": 19488,
+      "sha256": "3598d07dbddc65fc94ff67de3f7ab11cedc1eb0e28a9592b8310621bfe917149"
+    },
+    {
+      "path": "scripts/process-monitor/probe.go",
+      "bytes": 10460,
+      "sha256": "a4d8fb84d5bb31df7893d78d143c0380de8e09d22bbca8bd4ec59203c5ad4507"
+    },
+    {
+      "path": "scripts/process-monitor/probe_test.go",
+      "bytes": 4269,
+      "sha256": "3a39ee438157e3ae775d9acc760fe42c48f9124377e221bdde1faa77d28c8aea"
+    },
+    {
+      "path": "scripts/process-monitor/test_monitor.py",
+      "bytes": 4720,
+      "sha256": "451475533e60aabf7acba4b66d3dc2af8132d2bd287717a68a9864bf8be0b225"
+    }
+  ]
+}

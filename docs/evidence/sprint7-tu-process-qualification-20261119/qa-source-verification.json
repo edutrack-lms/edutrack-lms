@@ -1,0 +1,31 @@
+{
+  "reviewedHead": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+  "recordedExecutionBase": "d2f6c07044a028cfc45de6f34e372770212aed85",
+  "explanation": "Quan recorded uncommitted tooling at D2 base; exact four source hashes match the final E2 commit. Tu repeated tests after checkout of E2.",
+  "verifiedSources": [
+    {
+      "path": "scripts/lib/sprint7-load-evidence.cjs",
+      "sha256": "3a6daa21134bc49d28b98614c515bf6b126e8e666d2819c7c2cabd137dafb305",
+      "actualSha256": "3a6daa21134bc49d28b98614c515bf6b126e8e666d2819c7c2cabd137dafb305",
+      "matches": true
+    },
+    {
+      "path": "scripts/sprint7-official-qa.cjs",
+      "sha256": "b35667c2a838d276a086e1abf94a4f1e7ac9d81f6e380e080d856cfb53c5fe19",
+      "actualSha256": "b35667c2a838d276a086e1abf94a4f1e7ac9d81f6e380e080d856cfb53c5fe19",
+      "matches": true
+    },
+    {
+      "path": "backend/tests/sprint7-official-input.test.js",
+      "sha256": "5d35316f1795b97112c0b1310430484c7dd506df79b9d4e200e8bce14dd6ed5f",
+      "actualSha256": "5d35316f1795b97112c0b1310430484c7dd506df79b9d4e200e8bce14dd6ed5f",
+      "matches": true
+    },
+    {
+      "path": "tests/sprint7/official/runner.integration.cjs",
+      "sha256": "8dcaa51781cde23023eafeeda5a5614f907b9e5288fde6f87b2d8594c6e5b4f8",
+      "actualSha256": "8dcaa51781cde23023eafeeda5a5614f907b9e5288fde6f87b2d8594c6e5b4f8",
+      "matches": true
+    }
+  ]
+}

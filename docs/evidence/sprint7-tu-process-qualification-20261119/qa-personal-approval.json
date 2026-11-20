@@ -1,0 +1,12 @@
+{
+  "pr": 162,
+  "headSha": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+  "reviewId": 5974690757,
+  "state": "APPROVED",
+  "login": "vantu242006-wq",
+  "userId": 259241025,
+  "url": "https://github.com/edutrack-lms/edutrack-lms/pull/162#pullrequestreview-5974690757",
+  "submittedAt": "2026-11-19T12:07:54Z",
+  "bodyVerifiedAgainstApprovedDraft": true,
+  "scope": "Raw/expected source binding delta; no official S7 acceptance, NFR approval or rollout authorization."
+}

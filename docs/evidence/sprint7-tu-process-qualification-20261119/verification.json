@@ -1,0 +1,221 @@
+{
+  "recordedAt": "2026-11-19T11:20:31.362604+00:00",
+  "applicationReleaseSha": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+  "toolingUncommittedAtExecution": true,
+  "scope": "New process-monitor tooling and dated docs only; existing backend/frontend/migrations/load workload/collector remain byte-identical to selected release.",
+  "tests": {
+    "qaHead": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+    "qaUnitGuardsPassed": 35,
+    "qaIntegrationControlsPassed": 13,
+    "officialSprint7Passes": 0,
+    "goControlsPassed": 10,
+    "pythonControlsPassed": 9
+  },
+  "newQaHeadSources": {
+    "reviewedHead": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+    "recordedExecutionBase": "d2f6c07044a028cfc45de6f34e372770212aed85",
+    "explanation": "Quan recorded uncommitted tooling at D2 base; exact four source hashes match the final E2 commit. Tu repeated tests after checkout of E2.",
+    "verifiedSources": [
+      {
+        "path": "scripts/lib/sprint7-load-evidence.cjs",
+        "sha256": "3a6daa21134bc49d28b98614c515bf6b126e8e666d2819c7c2cabd137dafb305",
+        "actualSha256": "3a6daa21134bc49d28b98614c515bf6b126e8e666d2819c7c2cabd137dafb305",
+        "matches": true
+      },
+      {
+        "path": "scripts/sprint7-official-qa.cjs",
+        "sha256": "b35667c2a838d276a086e1abf94a4f1e7ac9d81f6e380e080d856cfb53c5fe19",
+        "actualSha256": "b35667c2a838d276a086e1abf94a4f1e7ac9d81f6e380e080d856cfb53c5fe19",
+        "matches": true
+      },
+      {
+        "path": "backend/tests/sprint7-official-input.test.js",
+        "sha256": "5d35316f1795b97112c0b1310430484c7dd506df79b9d4e200e8bce14dd6ed5f",
+        "actualSha256": "5d35316f1795b97112c0b1310430484c7dd506df79b9d4e200e8bce14dd6ed5f",
+        "matches": true
+      },
+      {
+        "path": "tests/sprint7/official/runner.integration.cjs",
+        "sha256": "8dcaa51781cde23023eafeeda5a5614f907b9e5288fde6f87b2d8594c6e5b4f8",
+        "actualSha256": "8dcaa51781cde23023eafeeda5a5614f907b9e5288fde6f87b2d8594c6e5b4f8",
+        "matches": true
+      }
+    ]
+  },
+  "binary": {
+    "sha256": "2854fe086eff97429bc3201aed638986ab012f7734740e48a0d85bd23ba10ebd",
+    "dbCopySha256VerifiedAsPostgres": true,
+    "static": true,
+    "goVersion": "go1.27.4 linux/amd64",
+    "archive": "go1.27.4.linux-amd64.tar.gz",
+    "archiveSha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
+  },
+  "sourceHashes": [
+    {
+      "path": "scripts/process-monitor/probe.go",
+      "sha256": "a4d8fb84d5bb31df7893d78d143c0380de8e09d22bbca8bd4ec59203c5ad4507"
+    },
+    {
+      "path": "scripts/process-monitor/probe_test.go",
+      "sha256": "3a39ee438157e3ae775d9acc760fe42c48f9124377e221bdde1faa77d28c8aea"
+    },
+    {
+      "path": "scripts/process-monitor/monitor.py",
+      "sha256": "3598d07dbddc65fc94ff67de3f7ab11cedc1eb0e28a9592b8310621bfe917149"
+    },
+    {
+      "path": "scripts/process-monitor/test_monitor.py",
+      "sha256": "451475533e60aabf7acba4b66d3dc2af8132d2bd287717a68a9864bf8be0b225"
+    },
+    {
+      "path": "scripts/process-monitor/README.md",
+      "sha256": "8923cbec4259b7089bb9ec57ff86efb184ec01d2389d61d96c84ec2da65a93ad"
+    },
+    {
+      "path": "scripts/lib/sprint7-load-evidence.cjs",
+      "sha256": "40baeab31c14ffbf753c33b641d86c68db7e1a3cacf59a399d879bb96c04c96f"
+    },
+    {
+      "path": "scripts/sprint7-load-evidence.cjs",
+      "sha256": "48d0602d306424b0a21996dd4e7f2876e02b673e7a43cb0c1d96421c819db3b2"
+    },
+    {
+      "path": "tests/sprint7/load/start-local.cjs",
+      "sha256": "d4fe7dc957ebf95bdf243c2c2ca14a3b4ab7d5d89836a8fd85cddfdaa869e1b6"
+    },
+    {
+      "path": "tests/sprint7/load/seed-local.cjs",
+      "sha256": "d2fd4da959512f86fd739549f1e28f724459a8e909771b6b2e64fc5de6daa4dc"
+    },
+    {
+      "path": "tests/sprint7/load/dataset.cjs",
+      "sha256": "eb03a5775138152088cfba347c738427877f12326c6c1852d9610f1064c2cc7b"
+    },
+    {
+      "path": "tests/sprint7/load/smoke.js",
+      "sha256": "5017317e4816707c6774b7c28d9ff219814f0d1f657a60c84e56e4c8459321a4"
+    },
+    {
+      "path": "tests/sprint7/load/workload.js",
+      "sha256": "8be9f1ab6535ad9ca05ef2eb7bd394b21febcdf38a646a056448daa1499ac53a"
+    },
+    {
+      "path": "tests/sprint7/load/compare.cjs",
+      "sha256": "deaed900a4f4499a26d96febbd5453404f0c9e42a7af13df7aab688a99fb9f4f"
+    }
+  ],
+  "privateRawDigests": {
+    "k6.jsonl": "37540971ca831c561ad880d49af2fe77c2ed5e7609c1a7efe6cb0577177a2a10",
+    "summary.json": "5c03b6c5a32831040566ab7c7fdf082bb2708295538e82e4d7af155226f880d7",
+    "sut.json": "790737203002cddffb5849a576bdb9ae8acfe464432b277ae62cbe82a78bedc8",
+    "pool.jsonl": "d6a965c63222c8fbf2e7982ab7419ab32be88d6b7e2227a44f309a3fd1058c7e",
+    "monitor-config.json": "b6f2a16f65f5e1a3a2e23672c5ecec8ad98b3f35a143e374fce2655c6b0b927e",
+    "fixture.json": "d01f6e925f1846c4bd4cc7918cdb488f23e7be770d44b4e87981922b0a5cb5c7",
+    "qualify.cjs": "13b5a66bcf9d8324b7ddbf3bdbacd87a82be2cada5b0e60abba5328cf624e933"
+  },
+  "publication": "process-monitor.json/before.json/after.json are byte-for-byte raw captures. transport-summary is metrics/root_group allowlist; private exports/config/fixture/binary are excluded.",
+  "dataset": {
+    "beforeSeededFieldsMatch": true,
+    "beforeBaselineClean": null,
+    "afterSeededFieldsMatch": false,
+    "changedTables": [
+      "lesson_progress",
+      "watch_sessions"
+    ],
+    "invariants": {
+      "progress_out_of_bounds": 0,
+      "watch_out_of_bounds": 0,
+      "watch_outside_enrollment": 0
+    },
+    "fixturePreservedNotReusableAsFullRunBaseline": true
+  },
+  "freshSchema": "s7_tu_qproc_89cc2eef",
+  "seed": "s7-final-20261118",
+  "asOf": "2026-11-18T00:00:00.000Z",
+  "fingerprint": "eb0ca86f2df9522b70384810150012db6df8bd234c46b391a78c2b7dec214834",
+  "preservation": "Fresh synthetic schema on new isolated QA DB; mutated fixture retained, not reset/reused as baseline. Scoped SUT/generator and task-started QA DB stopped; volumes retained. Original app DB, Neon, production untouched.",
+  "statuses": {
+    "secCompose": "PR164 peer Approved; no merge performed",
+    "qa162Delta": "PERSONAL_APPROVE_SUBMITTED_AND_VERIFIED",
+    "nfr05": "PENDING_PEER_ENVELOPE_REVIEW_AND_SIX_VALID_RUNS",
+    "expectedSprint7": "CANDIDATE_PENDING_RAW_MAPPING_AND_ACCEPTANCE",
+    "rollout50_51": "PENDING"
+  },
+  "artifacts": [
+    {
+      "file": "resource-assessment.json",
+      "bytes": 7209,
+      "sha256": "ea95ea9a135e593f6859969a42a9388f6b38cdaa4c1eeec3847b12782e771e8b"
+    },
+    {
+      "file": "qa-ci-verification.json",
+      "bytes": 7741,
+      "sha256": "86c86ed4054fb3081ccf6bb6161832ae1eb96972a6383f98e66616da9185fb3c"
+    },
+    {
+      "file": "go-controls.txt",
+      "bytes": 1267,
+      "sha256": "147a35aab22316f07444c61ffa81045d63e9871062e0ffd8e132e255f5bad771"
+    },
+    {
+      "file": "qa-source-verification.json",
+      "bytes": 1386,
+      "sha256": "3f5a8bb979a55089662629455d2c2035bb1e19649d103ffb9f8af55b6f4b130f"
+    },
+    {
+      "file": "transport-summary.json",
+      "bytes": 4997,
+      "sha256": "93a5e98c1868b354a0d46b9db7e027257d61610562331c46ce6c818798d2b2ef"
+    },
+    {
+      "file": "qa-old-proof-replay.json",
+      "bytes": 487,
+      "sha256": "ccafc5ed1ca87ef2fe5e52f25500b0774cf1365784acb66796fdc4d639d235a3"
+    },
+    {
+      "file": "sut-metadata.json",
+      "bytes": 547,
+      "sha256": "3aa51cf98a51083657e3cfe20c79e291bda1de8ea352d87db6b7ea6bb96c325a"
+    },
+    {
+      "file": "qualification-entrypoint.js",
+      "bytes": 366,
+      "sha256": "c4d831429fa4888572b12ecd4f277edd1c1552b0019d4a68a3a7c667729ad860"
+    },
+    {
+      "file": "before.json",
+      "bytes": 37036,
+      "sha256": "dc5a29ec4bfb5ed7d50c5126362d0019d66c183b027859da9e6b00045afdf4c9"
+    },
+    {
+      "file": "python-controls.txt",
+      "bytes": 1413,
+      "sha256": "71cb18d51323f73ac3bd9c26881f8035ec696ac2eca8e297818a85088480d7f8"
+    },
+    {
+      "file": "qualification-result.json",
+      "bytes": 6163,
+      "sha256": "b410c5e92d682ffbb50e8a13c8530debe3cddc4c52df351da970b990e190c1e8"
+    },
+    {
+      "file": "process-monitor.json",
+      "bytes": 393935,
+      "sha256": "fc7b1d0bf3ccb0423687c54231a5f7c7a193248be763d692d29b7900413a1b10"
+    },
+    {
+      "file": "after.json",
+      "bytes": 37027,
+      "sha256": "9bb30e2a42adceb551a7003896a4c875cd99ed47e4c867d5343a96020dc4cf5f"
+    },
+    {
+      "file": "qa-personal-approval.json",
+      "bytes": 469,
+      "sha256": "7162542d6aace55ce65332d66110c5782320b1a8fdffe4f8c86bd64ae90629c4"
+    }
+  ],
+  "personalReviewReceipt": {
+    "file": "qa-personal-approval.json",
+    "url": "https://github.com/edutrack-lms/edutrack-lms/pull/162#pullrequestreview-5974690757",
+    "user": "vantu242006-wq"
+  }
+}

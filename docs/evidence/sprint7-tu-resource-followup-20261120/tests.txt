@@ -1,0 +1,40 @@
+Command: node --test tests/sprint7/load/resource-tree.test.cjs tests/sprint7/load/evidence.test.cjs tests/sprint7/load/compare.test.cjs tests/sprint7/load/dataset.test.cjs
+Exit: 0
+✔ requires six comparable pairs, complete endpoint metrics and monitored maintained VUs (3.771968ms)
+✔ accepts actual k6 --summary-export flat layout, including Rate.value (2.245842ms)
+✔ one slow endpoint cannot be concealed by the whole-workload statistic (0.708822ms)
+✔ each run enforces strict failure <1% and checks >=99%; comparison uses medians (1.282744ms)
+✔ identities stay unique and baseline is exactly 90 students / 10 instructors (5.920806ms)
+✔ reset fixture is reproducible; changed time/seed cannot masquerade as same state (1122.704896ms)
+✔ stored grades agree with selected options and include lower latest attempts (7.83055ms)
+✔ watch inputs distinguish legacy unknown, observed zero and positive elapsed time (0.956709ms)
+✔ private paths reject checkout files, symlinks, broad modes and overwrite before opening DB (3.554765ms)
+✔ remote URI/query overrides, unsafe schema, false fingerprint and unbounded monitor are rejected (1860.609831ms)
+✔ CLI rejects remote secret-bearing config without producing output or revealing private values (73.354727ms)
+✔ READ ONLY view rejects database/schema fallback/timezone/writable mismatch before inventory, always rolls back (2099.300913ms)
+✔ snapshot proves seed equivalence through actual rows, catches smoke/admin changes and hashes full inventory (4119.262761ms)
+✔ same row counts or claimed fingerprint do not conceal changed content; failed invariant cannot pass (2038.866333ms)
+✔ actual k6 Point VU values must be private and fresh; request secrets are never copied (1.963704ms)
+✔ bounded monitoring cannot manufacture missing SUT/DB/VU coverage or promote plumbing to full-load PASS (348.349823ms)
+✔ pool sampler accepts last complete private JSONL point and rejects stale/broad/invalid counts without copying extras (1.166541ms)
+✔ full inventory preserves PostgreSQL microseconds including non-seeded columns without claiming a clean baseline (325.461921ms)
+✔ monitoring flags Docker restart or replacement under the same configured name (316.558151ms)
+✔ proc parsing preserves PID identity with parentheses without exposing comm (3.377081ms)
+✔ descendants include postmaster, nested workers and no unrelated processes (0.66705ms)
+✔ effective ceilings include restrictive ancestors and cpuset, not declared Docker limits (1.675697ms)
+✔ process tree measures every worker, labels RSS sharing and records PSS availability (10.07435ms)
+✔ Docker reads allowlisted identity/limits only, never Env or wholesale HostConfig (0.547242ms)
+✔ overlapping role trees, mismatched shared envelope and missing roles remain blockers (2.724733ms)
+✔ container PID namespace mismatch and restart during a sample cannot produce observed coverage (1.798348ms)
+✔ bounded collection keeps root changes and actual sample gaps, never emits validity flags (7.570614ms)
+✔ unsafe config and remote Docker role names are rejected before collection (0.702993ms)
+✔ live process-tree smoke includes a real child without treating it as a workload qualification (75.582508ms)
+✔ CLI captures missing prerequisites safely, preserves 0600 and refuses overwrite or broad config (1318.046221ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11913.078725

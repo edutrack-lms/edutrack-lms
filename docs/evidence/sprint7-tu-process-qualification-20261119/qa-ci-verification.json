@@ -1,0 +1,286 @@
+{
+  "reviewedHead": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+  "reviewedCiMerge": "ba588c989305dde2f5047f3d40c08af4ce28010a",
+  "jobs": [
+    {
+      "id": 135268321153,
+      "name": "test-and-build",
+      "headSha": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+      "conclusion": "success",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/actions/runs/44437019390/job/135268321153",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout Repository",
+          "conclusion": "success"
+        },
+        {
+          "name": "Setup Node.js",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install backend dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install frontend dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Wait for PostgreSQL",
+          "conclusion": "success"
+        },
+        {
+          "name": "Apply database migrations",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify Database Constraints",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run backend tests and coverage",
+          "conclusion": "success"
+        },
+        {
+          "name": "Lint frontend",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build frontend",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Setup Node.js",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout Repository",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 135268321432,
+      "name": "sprint4-api-tests",
+      "headSha": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+      "conclusion": "success",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/actions/runs/44437019390/job/135268321432",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout Repository",
+          "conclusion": "success"
+        },
+        {
+          "name": "Setup Node.js",
+          "conclusion": "success"
+        },
+        {
+          "name": "Ghi nhận commit đang test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install backend dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install frontend dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install test dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Playwright Chromium",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload Playwright installation logs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Wait for PostgreSQL",
+          "conclusion": "success"
+        },
+        {
+          "name": "Apply migrations to test database",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Sprint 4 and player E2E tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build Dashboard for official Sprint 6 QA",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify official Sprint 6 datasets across API DB Snapshot and UI",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload official Sprint 6 QA evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record commit under test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload Playwright report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Setup Node.js",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout Repository",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 135268321196,
+      "name": "local-compose",
+      "headSha": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+      "conclusion": "success",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/actions/runs/44437019391/job/135268321196",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check local guards and expected comparator without a DB",
+          "conclusion": "success"
+        },
+        {
+          "name": "Start isolated Compose application",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify technical API flows through the deployed gateway",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify integrated gateway security and JWT audit on a new technical course",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify role boundaries and record all table hashes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify feature off preserves core and authorization",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restart with the same volume and credentials",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop only this project's containers and preserve its volume",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload sanitized local smoke evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 135268321584,
+      "name": "restricted-checkout",
+      "headSha": "e2e483f63d26ba4fb8c92b6317c7f8d3f04fc26b",
+      "conclusion": "success",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/actions/runs/44437019391/job/135268321584",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify owner-only checkout, proxy-safe health and persistent data",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload owner-only checkout evidence without private inputs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

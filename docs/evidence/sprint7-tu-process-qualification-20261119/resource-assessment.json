@@ -1,0 +1,214 @@
+{
+  "status": "PROCESS_CAPTURE_COMPLETE_PEER_ENVELOPE_REVIEW_PENDING",
+  "fullCampaignAllowed": false,
+  "httpQualificationPassed": true,
+  "effectiveVisibleUpperBounds": {
+    "cpuQuotaUpperBoundCores": 2.0,
+    "memoryUpperBoundBytes": 8589934592,
+    "completeForVisibleAncestors": true,
+    "errors": [],
+    "scope": "Current cgroup through visible cgroup2 mount root; external ancestors are not observable."
+  },
+  "outsideNamespaceAncestorsUnobservable": true,
+  "visibleMembership": "0::/",
+  "perRoleLimitsEnforced": false,
+  "dockerDriver": "none",
+  "dbDeclaredMemoryBytes": 2147483648,
+  "generatorDeclaredMemoryBytes": 0,
+  "roles": {
+    "generator": {
+      "observedProcessCounts": [
+        1
+      ],
+      "allRolePssComplete": true,
+      "maxRssSumBytes": 129056768,
+      "maxPssSumBytes": 129048576,
+      "maxIntervalCpuCoreEquivalent": 0.043552320854786886,
+      "everyNamespaceProcessJoinedToHost": true,
+      "hostRoots": [
+        3656
+      ],
+      "sharedVisibleCgroupMembership": [
+        "0::/"
+      ]
+    },
+    "sut": {
+      "observedProcessCounts": [
+        1
+      ],
+      "allRolePssComplete": true,
+      "maxRssSumBytes": 59555840,
+      "maxPssSumBytes": 48135168,
+      "maxIntervalCpuCoreEquivalent": 0.5656540516385584,
+      "everyNamespaceProcessJoinedToHost": true,
+      "hostRoots": [
+        3598
+      ],
+      "sharedVisibleCgroupMembership": [
+        "0::/"
+      ]
+    },
+    "db": {
+      "observedProcessCounts": [
+        9,
+        10,
+        12
+      ],
+      "allRolePssComplete": true,
+      "maxRssSumBytes": 194850816,
+      "maxPssSumBytes": 61138944,
+      "maxIntervalCpuCoreEquivalent": 0.03262166833736211,
+      "everyNamespaceProcessJoinedToHost": true,
+      "hostRoots": [
+        732
+      ],
+      "sharedVisibleCgroupMembership": [
+        "0::/"
+      ]
+    }
+  },
+  "timing": {
+    "samples": 10,
+    "firstCapture": "2026-11-19T11:16:34.613844+00:00",
+    "lastCapture": "2026-11-19T11:16:54.793214+00:00",
+    "windowSeconds": 20.17937,
+    "requestedIntervalMs": 2000,
+    "actualSampleStartGapsMs": [
+      2206.855,
+      2172.2610000000004,
+      2200.148,
+      2185.578,
+      2302.796,
+      2196.4429999999998,
+      2203.769,
+      2203.786,
+      2328.489
+    ],
+    "maxSampleStartGapMs": 2328.489,
+    "sampleDurationMs": [
+      206.79312900006153,
+      172.0651989999169,
+      200.0504259999616,
+      185.38896899985957,
+      302.6711150000665,
+      195.77349499991215,
+      204.01392400003715,
+      183.54899399992064,
+      501.2623050001821,
+      179.26413500003946
+    ]
+  },
+  "vus": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "pool": {
+    "max": 5,
+    "maxObservedTotal": 5,
+    "maxObservedWaiting": 0,
+    "limitation": "Instantaneous queue depth; not wait latency and can miss short bursts."
+  },
+  "host": {
+    "maxObservedCgroupMemoryBytes": 1092718592,
+    "cgroupCpuUsageDeltaUsec": 5931706,
+    "cgroupThrottleEventsDelta": 10,
+    "cgroupThrottledUsecDelta": 801104,
+    "scope": "Shared roles/background/kernel/cache, not DB or dedicated resources; no cause attribution."
+  },
+  "background": {
+    "processCounts": [
+      25,
+      30
+    ],
+    "maxRssSumBytes": 420155392,
+    "pssComplete": false,
+    "pssObservedProcessCounts": [
+      4
+    ],
+    "intervals": [
+      {
+        "commonProcessSelfCpuTicksDelta": 3,
+        "commonProcessCount": 25,
+        "newInstances": 0,
+        "departedInstances": 0,
+        "scope": "Only matching PID/start instances; excludes departed, new and unseen process CPU. Not a total background interval."
+      },
+      {
+        "commonProcessSelfCpuTicksDelta": 6,
+        "commonProcessCount": 25,
+        "newInstances": 0,
+        "departedInstances": 0,
+        "scope": "Only matching PID/start instances; excludes departed, new and unseen process CPU. Not a total background interval."
+      },
+      {
+        "commonProcessSelfCpuTicksDelta": 5,
+        "commonProcessCount": 25,
+        "newInstances": 0,
+        "departedInstances": 0,
+        "scope": "Only matching PID/start instances; excludes departed, new and unseen process CPU. Not a total background interval."
+      },
+      {
+        "commonProcessSelfCpuTicksDelta": 6,
+        "commonProcessCount": 25,
+        "newInstances": 5,
+        "departedInstances": 0,
+        "scope": "Only matching PID/start instances; excludes departed, new and unseen process CPU. Not a total background interval."
+      },
+      {
+        "commonProcessSelfCpuTicksDelta": 5,
+        "commonProcessCount": 25,
+        "newInstances": 0,
+        "departedInstances": 5,
+        "scope": "Only matching PID/start instances; excludes departed, new and unseen process CPU. Not a total background interval."
+      },
+      {
+        "commonProcessSelfCpuTicksDelta": 5,
+        "commonProcessCount": 25,
+        "newInstances": 0,
+        "departedInstances": 0,
+        "scope": "Only matching PID/start instances; excludes departed, new and unseen process CPU. Not a total background interval."
+      },
+      {
+        "commonProcessSelfCpuTicksDelta": 17,
+        "commonProcessCount": 25,
+        "newInstances": 0,
+        "departedInstances": 0,
+        "scope": "Only matching PID/start instances; excludes departed, new and unseen process CPU. Not a total background interval."
+      },
+      {
+        "commonProcessSelfCpuTicksDelta": 9,
+        "commonProcessCount": 25,
+        "newInstances": 0,
+        "departedInstances": 0,
+        "scope": "Only matching PID/start instances; excludes departed, new and unseen process CPU. Not a total background interval."
+      },
+      {
+        "commonProcessSelfCpuTicksDelta": 3,
+        "commonProcessCount": 25,
+        "newInstances": 0,
+        "departedInstances": 0,
+        "scope": "Only matching PID/start instances; excludes departed, new and unseen process CPU. Not a total background interval."
+      }
+    ],
+    "limitation": "Other-UID PSS is partially unreadable; RSS includes shared pages. Monitoring overhead included; no residual CPU/RAM subtraction."
+  },
+  "omissions": [],
+  "limitations": [
+    "Bounded qualification only; no official300s steady or 100/1000-VU acceptance.",
+    "All visible cgroup ancestors are read; ancestors outside the cgroup namespace cannot be observed. Limits are upper bounds, not dedicated CPU/free RAM.",
+    "Non-atomic namespace and host process snapshots have explicit time spans; process-set changes and missing/ambiguous mappings remain omissions.",
+    "RSS sums double-count shared pages. PSS is proportional attribution. Unknown PSS is not zero; no host memory is assigned to DB.",
+    "Host/background includes measurement overhead. No exact memory residual or CPU host-minus-role subtraction is claimed.",
+    "No sampling can see every transient process between samples; review departures, reaping races and actual timing/gaps.",
+    "Pool queue depth is not connection wait latency. No daemon, grants, pool, index or workload is changed."
+  ],
+  "nextGate": "Quan/Tu peer review of this exact visible-ancestor shared-host profile, sampling limits and declared seed/asOf/release before any 100/1000-VU campaign."
+}

@@ -1,0 +1,17 @@
+{
+  "pid": 3598,
+  "database": "edutrack_s7_tu_final_1c01beef56_test",
+  "schema": "s7_tu_qproc_89cc2eef",
+  "role": "s7_tu_qproc_89cc2eef_runtime",
+  "startedAt": "2026-11-19T11:16:32.804Z",
+  "fixedAsOf": "2026-11-18T00:00:00.000Z",
+  "application": {
+    "poolMax": 5,
+    "advancedAnalyticsEnabled": true,
+    "databaseTransport": "tcp"
+  },
+  "checkoutSha": "530ae6e23e70eafa4f2706423790d6c890f0657d",
+  "dirty": true,
+  "poolSamplingIntervalMs": 1000,
+  "poolSamplingLimitation": "Instantaneous samples can miss shorter pool queue bursts"
+}
