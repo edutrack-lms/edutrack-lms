@@ -653,7 +653,7 @@ Theo đúng hợp đồng thiết kế, danh sách được sắp xếp theo:
 | **COV-04** | Điểm thô biên 59.995% vs 60.000% | Có (S7-B) | *Chưa có rows* | **PENDING RAW** | Đã chứng minh số học 11999/20000; chưa có câu hỏi/option để test grading engine |
 | **COV-05** | Watch Time tách riêng Position samples | Có (S7-C) | Đã duyệt | **Sẵn sàng test** | Xác nhận đủ `tracking_started_at` cho cả 7 phiên; kiểm aggregate awarded_points |
 | **COV-06** | Drop-off Proxy & Tie-breaker | Có (S7-C) | Đã duyệt | **Sẵn sàng test** | Đồng hạng bin `0_10` và `10_20` $\implies$ chọn `0_10` (share 40.00%) |
-| **COV-07** | Hardest Question & All-or-nothing | Có (S7-C) | Đã duyệt | **Sẵn sàng test** | Câu 2 multiple-choice tỷ lệ đúng 25.00% |
+| **COV-07** | Hardest Question từ awarded_points | Có (S7-C) | Đã duyệt | **Sẵn sàng test** | Câu 2 multiple-choice tỷ lệ đúng 25.00% |
 | **COV-08** | At-risk Grace period đúng 7 ngày | Có (S7-D) | Đã duyệt | **Sẵn sàng test** | `std_d4` kiểm tra biên ân hạn (`enrolledAt = asOf - 7d`) |
 | **COV-09** | At-risk Điểm aggregate biên 49.995 | Có (S7-D) | Đã duyệt | **Sẵn sàng test** | `std_d3` lowScore = true dù hiển thị 50.00đ |
 | **COV-10** | Học viên completed bị loại khỏi At-risk | Có (S7-D) | Đã duyệt | **Sẵn sàng test** | `std_d6` bị loại khỏi cohort active |
