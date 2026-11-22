@@ -234,11 +234,22 @@ DOCKER_FORMAT = ('{"id":{{json .Id}},"image":{{json .Image}},"pid":{{json .State
                  '"declaredNanoCpus":{{json .HostConfig.NanoCpus}}}')
 
 
+def capture_profile(config):
+    purpose = config.get("purpose")
+    maximum = {"qualification": 30, "campaign": 600}.get(purpose) if isinstance(purpose, str) else None
+    duration = config.get("durationSeconds")
+    if (type(config.get("version")) is not int or config["version"] != 1
+            or maximum is None or type(duration) is not int or not 1 <= duration <= maximum):
+        raise ValueError("BOUNDED_CAPTURE_PROFILE_REQUIRED")
+    return {"purpose": purpose, "maximumDurationSeconds": maximum,
+            "kind": "SHARED_HOST_PROCESS_TREE_QUALIFICATION" if purpose == "qualification"
+                    else "SHARED_HOST_PROCESS_TREE_CAMPAIGN_CAPTURE"}
+
+
 def main(config_file, output_file):
     config_bytes = read_private(config_file)
     c = json.loads(config_bytes)
-    if c.get("version") != 1 or c.get("purpose") != "qualification" or type(c.get("durationSeconds")) is not int or not 1 <= c["durationSeconds"] <= 30:
-        raise ValueError("QUALIFICATION_MAX_30S_REQUIRED")
+    profile = capture_profile(c)
     if type(c.get("intervalMs")) is not int or not 1000 <= c["intervalMs"] <= 10000:
         raise ValueError("BOUNDED_INTERVAL_REQUIRED")
     if type(c.get("sutPid")) is not int or c["sutPid"] < 2 or type(c.get("sutStartTicks")) is not int:
@@ -328,11 +339,11 @@ def main(config_file, output_file):
             if elapsed >= c["durationSeconds"]:
                 break
             time.sleep(min(c["intervalMs"] / 1000, c["durationSeconds"] - elapsed))
-        report = {"version": 1, "kind": "SHARED_HOST_PROCESS_TREE_QUALIFICATION", "status": "CAPTURED_PEER_REVIEW_REQUIRED", "recordedAt": utc(),
+        report = {"version": 1, "kind": profile["kind"], "measurementPurpose": profile["purpose"], "status": "CAPTURED_PEER_REVIEW_REQUIRED", "recordedAt": utc(),
                   "durationRequestedSeconds": c["durationSeconds"], "intervalRequestedMs": c["intervalMs"], "configSha256": hashlib.sha256(config_bytes).hexdigest(),
                   "probeBinarySha256": c["binarySha256"], "docker": info, "containerIdentities": identities,
                   "declaredPerRoleLimitsAreNotEffective": info["driver"] == "none", "samples": samples, "omissions": sorted(omissions), "fullCampaignAllowed": False,
-                  "limitations": ["Bounded qualification only; no official300s steady or 100/1000-VU acceptance.",
+                  "limitations": ["Bounded telemetry only; no automatic resource validity, reset verification or NFR-05 acceptance.",
                                   "All visible cgroup ancestors are read; ancestors outside the cgroup namespace cannot be observed. Limits are upper bounds, not dedicated CPU/free RAM.",
                                   "Non-atomic namespace and host process snapshots have explicit time spans; process-set changes and missing/ambiguous mappings remain omissions.",
                                   "RSS sums double-count shared pages. PSS is proportional attribution. Unknown PSS is not zero; no host memory is assigned to DB.",
