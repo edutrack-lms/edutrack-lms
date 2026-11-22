@@ -86,3 +86,20 @@ Nguồn checkout `530ae6e23e70eafa4f2706423790d6c890f0657d` cộng tooling QA ch
 | S7-LOAD-01/02 |Đãchốt release/seed/asOf/harnessinputs;chưaqualification/sáufullrun | PREPARED;NFR05chưađạt |
 
 Sửa lỗi gõ ID `S7-MOD-To02` thành `S7-MOD-02`; nội dung AC giữ nguyên, chưa có lượt official nào bị đổi nhãn. #47 tiếp tục mở tới khi đủ hồ sơ/peer; không mở lại nghiệm thu Sprint5/6.
+
+## 6. Quân — đối chiếu nguồn #163 đã merge, 22/11/2026
+
+Checkout `b3173bb`; [report có hash nguồn/tooling](evidence/sprint7-quan-source-comparison-20261122/report.json), [bàn giao peer và việc còn chờ](evidence/sprint7-quan-source-comparison-20261122/handoff.json). Không sửa mã sản phẩm hoặc migrations 001–006.
+
+| Phạm vi | Actual | Trạng thái |
+| --- | --- | --- |
+| A/B/C/D API và DB | 298/298 supplied assertions khớp; 28 SQL checks đạt; 5 GET, 3 schema mới, 16 bảng/schema bất biến | SOURCE_COMPARISON_PASS; peer chuyển đổi và UI còn Pending, officialPass=0 |
+| Progress D | 10 hàng thực, hai absence giữ đúng; đủ 20 trường API courseProgress | Không còn bỏ qua progress trong lượt mới; An/Tài kiểm UI/peer cùng hash |
+| C Watch/position/Quiz | Theo 7 tracking timestamps nguồn merged; whole-payload strict | Khớp aggregate; không nhận là kiểm grading engine options |
+| Regression Backend / AC-10 | 378/378, 0 fail/skip; line coverage 94,53%, Node24.19.0/PG14 test riêng | LOCAL_PASS mới; không gán thành CI hoặc rerun browser |
+| COV-04 / S7-QUIZ-02 | `quiz-threshold.integration.test.js` tạo questions/options và thực submit 11999/20000 so với12000/20000; suite đạt | Có kiểm thực thi kỹ thuật; independent raw bổ sung của Linh vẫn Pending |
+| COV-11/12 / S7-RISK-01/02/06 | `risk-students.integration.test.js`: exact7d,7d+1s,7d+1µs, grace/future; suite đạt | Có kiểm thực thi kỹ thuật; chưa đổi thành pass theo raw độc lập mới |
+| COV-13 / S7-RISK-07 | Filter/page, summary toàn cohort, best/latest và active-only trong suite Risk đạt | LOCAL_PASS theo nguồn test, không bịa nguồn S7-D độc lập |
+| #167 | Review delta head186becb, Python15/15; GitHub4/4 checks xanh, không conflict | Công cụ có thể Approve/merge; chưa đăng review, chưa qualification/campaign mới |
+
+Các con số API/DB/SQL/adapter là nhóm kiểm khác nhau, không cộng thành một tổng test chung. Ba E2E/Compose cũ giữ đúng provenance; không chạy lại phần sản phẩm không đổi. Quân đã chuẩn bị đầu vào và actual để Linh/An/Tài peer, không cần chờ Tú chạy tải mới bắt đầu đối chiếu chức năng. #46 vẫn cần qualification và sáu full runs hợp lệ. #47 tiếp tục mở tới khi đủ toàn bộ matrix/peer.

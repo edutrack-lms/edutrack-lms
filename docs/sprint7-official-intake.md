@@ -2,6 +2,8 @@
 
 Refs #43, #44, #47, #48, #14, #15. Chủ trì: Quân; nguồn expected: Linh; UI: An; DB/peer: Tú. Tooling đã thực thi trên PostgreSQL riêng; chưa có bộ official S7-A/B/C/D trong lượt này.
 
+> Cập nhật 22/11/2026: #163 đã merge. Quân đã đối chiếu đầy đủ payload A/B/C/D với nguồn merged, gồm progress D. Kết quả và giới hạn mới tại §5; các mô tả Pending của lượt cũ giữ nguyên nguồn lịch sử.
+
 ## 1. Gói Linh bàn giao
 
 Bàn giao A/B trước, C/D sau để kiểm song song. Mỗi gói gồm raw nguồn, bảng alias → UUID, công thức/tính tay, fixed `asOf`, JSON raw rows để nạp và expected assertions. Hai gói có thể dùng hai schema độc lập. Không lấy output Backend hoặc fixture của Quân để điền expected. Quân có thể chuyển CSV/alias sang JSON; Linh đối chiếu lại từng hàng, FK, timestamp và phép tính trước khi nhận là nguồn độc lập.
@@ -67,3 +69,27 @@ node tests/sprint7/official/runner.integration.cjs /ABS/PRIVATE/database.json /A
 ```
 
 `database.json` chỉ có `databaseUrl` của DB test riêng như trên. Lượt integration dùng dữ liệu synthetic và mock oracle để kiểm loader/comparator/view; **không chứng minh các công thức S7 đúng theo Linh**. POSIX Mac/Linux, Node 22+ và backend dependencies đã cài. Giữ output và schema test để peer đối chiếu; không xóa dữ liệu lịch sử.
+
+## 5. Đối chiếu nguồn merged — Quân, 22/11/2026
+
+Nguồn Linh: main `b3173bbb8a45d72801d581851742b26e8f87049e`, ground-truth SHA256 `07ef924240f8f5edc7b47341c8bf553e5e293e84feab2623d163cfc828b90bc6`. Không còn áp patch timestamp riêng vào oracle. Backend runtime/migrations có bytes không đổi từ product `0304f48`; checkout thực thi là `b3173bb` cộng tooling mới có hash trong report, không gán lượt chạy cho commit tương lai.
+
+Đã chạy 5 GET trên 3 schema mới trong PostgreSQL 14 test riêng, Node 24.19.0. [Report](evidence/sprint7-quan-source-comparison-20261122/report.json) ghi **298/298 assertion khớp**: 268 assertion API (gồm 5 HTTP status, 5 whole-payload và 258 leaf assertions) và 30 assertion DB về số hàng/inventory. Ngoài ra **28 kiểm tra SQL** đối chiếu các cột raw với dữ liệu thực nạp, gồm completed counts D. Inventory count/hash của 16 bảng/schema giữ nguyên qua GET. Các nhóm không phải tổng số test duy nhất và không được cộng vào regression.
+
+- A/B giữ nguyên các hàng nghiệp vụ từ candidate đã bàn giao; metadata nguồn được ghi lại nên có hash raw mới.
+- C dùng module `c1000000-0000-4000-8000-000000000000`, Question 1 `cbd91926-dc90-42fb-8d3a-89e1f580e1a6` và bảy tracking timestamps từ nguồn merged. `started_at` được đặt bằng tracking timestamp cho fixture mới; đây là lựa chọn chuyển đổi cần peer kiểm, không sửa evidence cũ. Không kiểm grading cấp options bằng aggregate awarded_points.
+- D có đúng 10 hàng progress thực; không tạo hàng cho `std_d4/les_d_v1` và `std_d5/les_d_q1`. Video/Quiz 1 required; Quiz 2 optional. Đã so đủ 20 trường courseProgress, không bỏ qua timestamp hoặc UUID.
+- Raw mới vẫn `independentFromImplementation=false`, transcription peer review Pending; expected chỉ được chép từ JSON độc lập của Linh, không lấy từ actual Backend. **officialPass=0** cho tới khi peer nhận gói chuyển đổi và hoàn tất quy trình chính thức. `SOURCE_COMPARISON_PASS` không đồng nghĩa toàn bộ Sprint 7 PASS.
+
+Các file raw/expected/actual công bố đều synthetic, không chứa access file hoặc credential. Gói [manifest](evidence/sprint7-quan-source-comparison-20261122/manifest.json) liên kết đúng bytes, source và clock. An/Tài có thể tái tạo từng gói trên DB local riêng; không thể dùng connection reader loopback của máy Quân từ máy khác.
+
+Tái tạo:
+
+```sh
+node --test tests/sprint7/official/merged-source-intake.test.cjs
+node tests/sprint7/official/merged-source-intake.cjs /ABS/PRIVATE/new-intake
+# Tạo config.private.json mode 0600 cho từng AB/C/D theo §2, bằng DB test riêng.
+node tests/sprint7/official/merged-source-check.cjs /ABS/PRIVATE/new-intake /ABS/PRIVATE/new-report
+```
+
+Runner mới luôn dùng collection technical và báo trạng thái peer Pending. Sau khi Linh/Tài review từng raw/expected cùng hash/clock, lưu xác nhận theo [peer handoff](evidence/sprint7-quan-source-comparison-20261122/handoff.json), rồi chạy quy trình official §2 trên input đã duyệt; mọi thay đổi bytes/metadata phải cập nhật binding hash, không sửa artifact lịch sử tại chỗ. An kiểm UI với đúng gói được nhận. Chưa dùng kết quả mới để đóng #14/#15/#43/#44/#47/#48 hoặc nhận NFR-05 PASS.
