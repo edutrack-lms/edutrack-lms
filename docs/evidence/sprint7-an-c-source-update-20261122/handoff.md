@@ -1,0 +1,6 @@
+@Quân @Linh, mình đã cập nhật candidate C theo source `d476741123bb0ab548bdf5bde10a83cbdd96a517`, tiếp tục Refs #14 #15 #47 #48.
+
+- **Đã có:** giữ Module C đã đồng bộ; Câu 1 dùng UUID `cbd91926-dc90-42fb-8d3a-89e1f580e1a6`, cập nhật cả 4 answer FKs; lấy đúng tracking timestamps của 7 phiên từ bảng 5.1.1. Chỉ 12 trường raw thay đổi, clock `2026-11-18T14:00:00.000Z`, các counter/điểm và 2 payload expected C giữ nguyên. Kiểm offline **7/7 tests**, 0 fail/skip.
+- **Raw hash mới:** `fe0447ff52fb74009f878d6dfeb5b5bbe495fc988e9fafa697593ec4af85b9ef`. Candidate `927d4328…` và toàn bộ evidence cũ giữ nguyên; không chuyển PASS cũ sang hash mới.
+- **Evidence:** `docs/evidence/sprint7-an-c-source-update-20261122/README.md`, có raw/projection, source LF, manifest 12 thay đổi và kết quả offline. SHA/hash nguồn đã dùng được ghi đúng, `officialPass=0`, chưa có lượt API/DB/UI mới cho raw này.
+- **Bước tiếp theo:** nhờ Quân nhận hash C mới để phối hợp official API/DB. D đã có raw progress; mình chờ Quân bàn giao actual/view cùng hash/clock để kiểm UI C/D và hoàn tất progress D. **20 API + 5 UI pending cũ vẫn giữ nguyên** đến khi có report lượt mới. C tiếp tục giới hạn aggregate từ awarded_points, chưa nhận kiểm grading all-or-nothing.

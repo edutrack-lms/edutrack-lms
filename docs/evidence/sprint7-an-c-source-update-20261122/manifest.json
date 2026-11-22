@@ -1,0 +1,165 @@
+{
+  "kind": "CANDIDATE_C_SOURCE_UPDATE",
+  "status": "PREPARED_NOT_EXECUTED",
+  "officialPass": 0,
+  "checkoutSha": "756eea67d3c0bc901512b33a92a84771cf26baa5",
+  "source": {
+    "sha": "d476741123bb0ab548bdf5bde10a83cbdd96a517",
+    "path": "docs/sprint7-ground-truth.md",
+    "originalDocumentSha256": "9bee784a3575c37d28964f7f95f9b18232b770c31db3d83228adc9b2ec252706",
+    "documentSha256": "9bee784a3575c37d28964f7f95f9b18232b770c31db3d83228adc9b2ec252706",
+    "publishedArtifactPath": "source.md",
+    "publishedArtifactSha256": "9bee784a3575c37d28964f7f95f9b18232b770c31db3d83228adc9b2ec252706",
+    "eolBeforeParseAndHash": "LF",
+    "conversion": "CANDIDATE_SOURCE_ALIGNED_PENDING_OFFICIAL_INTAKE"
+  },
+  "previous": {
+    "commit": "756eea67d3c0bc901512b33a92a84771cf26baa5",
+    "rawPath": "docs/evidence/sprint7-an-official-ui-prep-20261120/C/raw.json",
+    "rawInputSha256": "927d4328f716aba25f3f9c171703575c08380b71ab0aec97ee6f7eb4e775b71d"
+  },
+  "packs": [
+    {
+      "pack": "C",
+      "rawInputSha256": "fe0447ff52fb74009f878d6dfeb5b5bbe495fc988e9fafa697593ec4af85b9ef",
+      "asOf": "2026-11-18T14:00:00.000Z"
+    }
+  ],
+  "changedFields": [
+    {
+      "pointer": "/tables/questions/0/id",
+      "before": "c2000000-0000-4000-8000-000000000001",
+      "after": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6"
+    },
+    {
+      "pointer": "/tables/answers/0/question_id",
+      "before": "c2000000-0000-4000-8000-000000000001",
+      "after": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6"
+    },
+    {
+      "pointer": "/tables/answers/2/question_id",
+      "before": "c2000000-0000-4000-8000-000000000001",
+      "after": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6"
+    },
+    {
+      "pointer": "/tables/answers/4/question_id",
+      "before": "c2000000-0000-4000-8000-000000000001",
+      "after": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6"
+    },
+    {
+      "pointer": "/tables/answers/5/question_id",
+      "before": "c2000000-0000-4000-8000-000000000001",
+      "after": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6"
+    },
+    {
+      "pointer": "/tables/watch_sessions/0/tracking_started_at",
+      "before": "2026-10-01T00:00:00.000Z",
+      "after": "2026-11-18T13:00:00.000Z",
+      "sourceAlias": "watch_c0"
+    },
+    {
+      "pointer": "/tables/watch_sessions/1/tracking_started_at",
+      "before": "2026-10-01T00:00:00.000Z",
+      "after": "2026-11-18T13:10:00.000Z",
+      "sourceAlias": "watch_c1"
+    },
+    {
+      "pointer": "/tables/watch_sessions/2/tracking_started_at",
+      "before": "2026-10-01T00:00:00.000Z",
+      "after": "2026-11-18T13:20:00.000Z",
+      "sourceAlias": "watch_c2"
+    },
+    {
+      "pointer": "/tables/watch_sessions/3/tracking_started_at",
+      "before": "2026-10-01T00:00:00.000Z",
+      "after": "2026-11-18T13:30:00.000Z",
+      "sourceAlias": "watch_c3"
+    },
+    {
+      "pointer": "/tables/watch_sessions/4/tracking_started_at",
+      "before": "2026-10-01T00:00:00.000Z",
+      "after": "2026-11-18T13:40:00.000Z",
+      "sourceAlias": "watch_c4"
+    },
+    {
+      "pointer": "/tables/watch_sessions/5/tracking_started_at",
+      "before": "2026-10-01T00:00:00.000Z",
+      "after": "2026-11-18T13:55:00.000Z",
+      "sourceAlias": "watch_c5"
+    },
+    {
+      "pointer": "/tables/watch_sessions/6/tracking_started_at",
+      "before": "2026-10-01T00:00:00.000Z",
+      "after": "2026-11-18T13:00:00.000Z",
+      "sourceAlias": "watch_c6"
+    }
+  ],
+  "trackingRows": [
+    {
+      "alias": "watch_c0",
+      "studentAlias": "std_c1",
+      "trackingStartedAt": "2026-11-18T13:00:00.000Z",
+      "watchSeconds": 100,
+      "maxPosition": 30
+    },
+    {
+      "alias": "watch_c1",
+      "studentAlias": "std_c1",
+      "trackingStartedAt": "2026-11-18T13:10:00.000Z",
+      "watchSeconds": 100,
+      "maxPosition": 50
+    },
+    {
+      "alias": "watch_c2",
+      "studentAlias": "std_c2",
+      "trackingStartedAt": "2026-11-18T13:20:00.000Z",
+      "watchSeconds": 100,
+      "maxPosition": 90
+    },
+    {
+      "alias": "watch_c3",
+      "studentAlias": "std_c3",
+      "trackingStartedAt": "2026-11-18T13:30:00.000Z",
+      "watchSeconds": 100,
+      "maxPosition": 100
+    },
+    {
+      "alias": "watch_c4",
+      "studentAlias": "std_c4",
+      "trackingStartedAt": "2026-11-18T13:40:00.000Z",
+      "watchSeconds": 540,
+      "maxPosition": 540
+    },
+    {
+      "alias": "watch_c5",
+      "studentAlias": "std_c4",
+      "trackingStartedAt": "2026-11-18T13:55:00.000Z",
+      "watchSeconds": 0,
+      "maxPosition": 0
+    },
+    {
+      "alias": "watch_c6",
+      "studentAlias": "std_c5",
+      "trackingStartedAt": "2026-11-18T13:00:00.000Z",
+      "watchSeconds": 500,
+      "maxPosition": 550
+    }
+  ],
+  "unchanged": {
+    "moduleC": "c1000000-0000-4000-8000-000000000000",
+    "expectedPayloads": 2,
+    "allOtherRawFields": true,
+    "clock": "2026-11-18T14:00:00.000Z"
+  },
+  "resolvedSourceInputs": [
+    "Question 1 UUID and four answer FKs",
+    "Seven explicit tracking_started_at values"
+  ],
+  "pending": [
+    "Quan official API/DB handoff and UI comparison bound to the same raw hash/clock.",
+    "D source progress is now available, but the historical 20 API/5 UI pending checks need a new official run.",
+    "Selected options are absent; grading all-or-nothing is not covered."
+  ],
+  "newApiDbUiRuns": 0,
+  "runnerSha256": "a8b6c36b373e0b1cb43f311ac54cc3082b68f6b5224916cdf0472cc03d6defa6"
+}

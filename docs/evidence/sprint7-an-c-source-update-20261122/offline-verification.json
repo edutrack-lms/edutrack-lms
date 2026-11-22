@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "scope": "OFFLINE_SOURCE_ALIGNMENT_ONLY",
+  "sourceSha": "d476741123bb0ab548bdf5bde10a83cbdd96a517",
+  "checkoutSha": "756eea67d3c0bc901512b33a92a84771cf26baa5",
+  "candidateRawSha256": "fe0447ff52fb74009f878d6dfeb5b5bbe495fc988e9fafa697593ec4af85b9ef",
+  "sourceArtifactSha256": "9bee784a3575c37d28964f7f95f9b18232b770c31db3d83228adc9b2ec252706",
+  "tests": {
+    "command": "node --test tests/sprint7/official/prepare-c-source-update.test.cjs",
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "skip": 0,
+    "runnerSha256": "a8b6c36b373e0b1cb43f311ac54cc3082b68f6b5224916cdf0472cc03d6defa6",
+    "testFileSha256": "e362ec204cd732fa4427133d7dc5e0b11609e93022737c65451165bf2a484d55"
+  },
+  "updatedQuestionAndAnswerFks": 5,
+  "updatedTrackingTimestamps": 7,
+  "unchangedModuleC": "c1000000-0000-4000-8000-000000000000",
+  "expectedPayloadsUnchanged": 2,
+  "allOtherRawFieldsUnchanged": true,
+  "clock": "2026-11-18T14:00:00.000Z",
+  "technicalIntakeValid": true,
+  "officialIntakeRejectsUnconfirmedCandidate": true,
+  "deterministicFiles": 4,
+  "existingOutputRejected": true,
+  "historicalEvidenceUnchanged": true,
+  "newApiDbUiRuns": 0,
+  "officialPass": 0,
+  "dProgress": "Source rows now available; historical 20 API/5 UI pending checks await Quan official handoff and new UI comparison"
+}
