@@ -152,7 +152,7 @@ export function StudentDashboard() {
 
       {/* 3. Bảng My Courses */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-        <div className="p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div className="p-5 border-b border-slate-200 bg-slate-50 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <GraduationCap className="h-5 w-5 text-blue-600" />
             <h2 className="font-bold text-gray-900 text-lg uppercase tracking-tight">

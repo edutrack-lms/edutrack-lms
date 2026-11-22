@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "kind": "SPRINT7_RAW_ROWS",
+  "author": "Linh PR163 prose, candidate transcription by An",
+  "independentFromImplementation": false,
+  "asOf": "2026-11-18T12:00:00.000Z",
+  "datasets": [
+    "S7-D"
+  ],
+  "tables": {
+    "users": [
+      {
+        "id": "11111111-1111-4111-8111-111111111111",
+        "name": "Linh fixture instructor",
+        "role": "instructor",
+        "status": "active",
+        "email": "usr_instructor_01@intake.example.test",
+        "password_hash": "synthetic-unused",
+        "created_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "d0100000-0000-4000-8000-000000000001",
+        "name": "Nguyen Van D1",
+        "role": "student",
+        "status": "active",
+        "email": "std_d1@intake.example.test",
+        "password_hash": "synthetic-unused",
+        "created_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "d0200000-0000-4000-8000-000000000002",
+        "name": "Tran Thi D2",
+        "role": "student",
+        "status": "active",
+        "email": "std_d2@intake.example.test",
+        "password_hash": "synthetic-unused",
+        "created_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "d0300000-0000-4000-8000-000000000003",
+        "name": "Le Van D3",
+        "role": "student",
+        "status": "active",
+        "email": "std_d3@intake.example.test",
+        "password_hash": "synthetic-unused",
+        "created_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "d0400000-0000-4000-8000-000000000004",
+        "name": "Pham Thi D4",
+        "role": "student",
+        "status": "active",
+        "email": "std_d4@intake.example.test",
+        "password_hash": "synthetic-unused",
+        "created_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "d0500000-0000-4000-8000-000000000005",
+        "name": "Hoang Van D5",
+        "role": "student",
+        "status": "active",
+        "email": "std_d5@intake.example.test",
+        "password_hash": "synthetic-unused",
+        "created_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "d0600000-0000-4000-8000-000000000006",
+        "name": "Completed D6",
+        "role": "student",
+        "status": "active",
+        "email": "std_d6@intake.example.test",
+        "password_hash": "synthetic-unused",
+        "created_at": "2026-10-01T00:00:00.000Z"
+      }
+    ],
+    "courses": [
+      {
+        "id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "instructor_id": "11111111-1111-4111-8111-111111111111",
+        "title": "crs_s7_risk",
+        "status": "published",
+        "created_at": "2026-10-01T00:00:00.000Z"
+      }
+    ],
+    "modules": [
+      {
+        "id": "9a59f6e9-ff45-4141-8af1-5f50f65261fd",
+        "course_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "title": "Module D",
+        "order_index": 1
+      }
+    ],
+    "lessons": [
+      {
+        "id": "75fe9cfc-7929-4363-8106-243e60bf8d9c",
+        "module_id": "9a59f6e9-ff45-4141-8af1-5f50f65261fd",
+        "title": "les_d_video",
+        "type": "video",
+        "required": true,
+        "order_index": 0
+      },
+      {
+        "id": "68efc747-ba13-4b07-8582-d9c346788bc2",
+        "module_id": "9a59f6e9-ff45-4141-8af1-5f50f65261fd",
+        "title": "les_d_quiz1",
+        "type": "quiz",
+        "required": true,
+        "order_index": 1
+      },
+      {
+        "id": "1fa1eb4c-e871-4045-87ac-ca1d0cabd88e",
+        "module_id": "9a59f6e9-ff45-4141-8af1-5f50f65261fd",
+        "title": "les_d_quiz2",
+        "type": "quiz",
+        "required": false,
+        "order_index": 2
+      }
+    ],
+    "quizzes": [
+      {
+        "id": "2665300e-cbd8-4920-84e1-81029d960994",
+        "lesson_id": "68efc747-ba13-4b07-8582-d9c346788bc2",
+        "title": "quiz_d1",
+        "max_attempts": 20,
+        "status": "published"
+      },
+      {
+        "id": "02de8fb9-2e36-4227-8dd7-f1123e39aa60",
+        "lesson_id": "1fa1eb4c-e871-4045-87ac-ca1d0cabd88e",
+        "title": "quiz_d2",
+        "max_attempts": 20,
+        "status": "published"
+      }
+    ],
+    "enrollments": [
+      {
+        "id": "f1218f4a-44c7-437b-8f64-f18bfcc7ac7e",
+        "course_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "student_id": "d0100000-0000-4000-8000-000000000001",
+        "status": "active",
+        "enrolled_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "698e8393-5130-4825-899c-93f018b53379",
+        "course_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "student_id": "d0200000-0000-4000-8000-000000000002",
+        "status": "active",
+        "enrolled_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "8c2174a0-fb09-4324-8d85-fdf2a04d9f8a",
+        "course_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "student_id": "d0300000-0000-4000-8000-000000000003",
+        "status": "active",
+        "enrolled_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "6d51702a-abc6-4dce-81af-26ade32ffab6",
+        "course_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "student_id": "d0400000-0000-4000-8000-000000000004",
+        "status": "active",
+        "enrolled_at": "2026-11-11T12:00:00.000Z"
+      },
+      {
+        "id": "d97c6cc5-ce29-4fa8-8a11-6532a60d2f62",
+        "course_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "student_id": "d0500000-0000-4000-8000-000000000005",
+        "status": "active",
+        "enrolled_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "47d09ae6-96a4-4853-8b69-5710ca65fac8",
+        "course_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "student_id": "d0600000-0000-4000-8000-000000000006",
+        "status": "completed",
+        "enrolled_at": "2026-09-01T00:00:00.000Z"
+      }
+    ],
+    "lesson_progress": [
+      {
+        "id": "e7ba2ee0-1af1-4e9b-8b2c-62b086a4126b",
+        "student_id": "d0100000-0000-4000-8000-000000000001",
+        "lesson_id": "75fe9cfc-7929-4363-8106-243e60bf8d9c",
+        "percent": 40,
+        "completed": false,
+        "updated_at": "2026-11-01T00:00:00.000000Z",
+        "last_position": 240
+      },
+      {
+        "id": "6849a0cf-3d23-44e5-8d72-bcd88c9365ba",
+        "student_id": "d0100000-0000-4000-8000-000000000001",
+        "lesson_id": "68efc747-ba13-4b07-8582-d9c346788bc2",
+        "percent": 0,
+        "completed": false,
+        "updated_at": "2026-11-01T00:00:00.000000Z",
+        "last_position": 0
+      },
+      {
+        "id": "8ff4568f-8375-4a1e-8949-7cb4351c63f4",
+        "student_id": "d0200000-0000-4000-8000-000000000002",
+        "lesson_id": "75fe9cfc-7929-4363-8106-243e60bf8d9c",
+        "percent": 95,
+        "completed": true,
+        "updated_at": "2026-11-05T12:00:00.000000Z",
+        "last_position": 570
+      },
+      {
+        "id": "d7599b8b-ddd0-4fb8-8bba-2d8aae317d0d",
+        "student_id": "d0200000-0000-4000-8000-000000000002",
+        "lesson_id": "68efc747-ba13-4b07-8582-d9c346788bc2",
+        "percent": 0,
+        "completed": false,
+        "updated_at": "2026-11-05T12:00:00.000000Z",
+        "last_position": 0
+      },
+      {
+        "id": "472324b7-bc32-46c2-8344-76c0b9056bf4",
+        "student_id": "d0300000-0000-4000-8000-000000000003",
+        "lesson_id": "75fe9cfc-7929-4363-8106-243e60bf8d9c",
+        "percent": 92,
+        "completed": true,
+        "updated_at": "2026-11-16T12:00:00.000000Z",
+        "last_position": 552
+      },
+      {
+        "id": "883b16e3-2235-4a75-832c-95dc22e69a6a",
+        "student_id": "d0300000-0000-4000-8000-000000000003",
+        "lesson_id": "68efc747-ba13-4b07-8582-d9c346788bc2",
+        "percent": 0,
+        "completed": false,
+        "updated_at": "2026-11-16T12:00:00.000000Z",
+        "last_position": 0
+      },
+      {
+        "id": "c4556473-f2de-4b6e-8529-49ffbb0d1965",
+        "student_id": "d0400000-0000-4000-8000-000000000004",
+        "lesson_id": "68efc747-ba13-4b07-8582-d9c346788bc2",
+        "percent": 0,
+        "completed": false,
+        "updated_at": "2026-11-11T12:00:00.000000Z",
+        "last_position": 0
+      },
+      {
+        "id": "a3716fd3-db70-4944-8934-2f49ed0096b7",
+        "student_id": "d0500000-0000-4000-8000-000000000005",
+        "lesson_id": "75fe9cfc-7929-4363-8106-243e60bf8d9c",
+        "percent": 90,
+        "completed": true,
+        "updated_at": "2026-11-17T12:00:00.000000Z",
+        "last_position": 540
+      },
+      {
+        "id": "e48ce803-4334-4aa8-8867-8f1e4fbfe1da",
+        "student_id": "d0600000-0000-4000-8000-000000000006",
+        "lesson_id": "75fe9cfc-7929-4363-8106-243e60bf8d9c",
+        "percent": 100,
+        "completed": true,
+        "updated_at": "2026-10-20T00:00:00.000000Z",
+        "last_position": 600
+      },
+      {
+        "id": "d2c7778d-517f-4a58-8da5-fbee1da5850e",
+        "student_id": "d0600000-0000-4000-8000-000000000006",
+        "lesson_id": "68efc747-ba13-4b07-8582-d9c346788bc2",
+        "percent": 100,
+        "completed": true,
+        "updated_at": "2026-10-20T00:00:00.000000Z",
+        "last_position": 0
+      }
+    ],
+    "submissions": [
+      {
+        "id": "40625f0d-b97b-46b6-8752-a40a32361695",
+        "quiz_id": "2665300e-cbd8-4920-84e1-81029d960994",
+        "student_id": "d0100000-0000-4000-8000-000000000001",
+        "attempt_no": 1,
+        "score": 30,
+        "status": "submitted",
+        "submitted_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "c0097651-7319-4672-83a1-346020621d19",
+        "quiz_id": "02de8fb9-2e36-4227-8dd7-f1123e39aa60",
+        "student_id": "d0100000-0000-4000-8000-000000000001",
+        "attempt_no": 1,
+        "score": 40,
+        "status": "submitted",
+        "submitted_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "bc0b858c-780f-4a63-8d74-2cd237420ee2",
+        "quiz_id": "2665300e-cbd8-4920-84e1-81029d960994",
+        "student_id": "d0200000-0000-4000-8000-000000000002",
+        "attempt_no": 1,
+        "score": 80,
+        "status": "submitted",
+        "submitted_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "4e488971-5216-490e-8d77-648f6e9d9309",
+        "quiz_id": "02de8fb9-2e36-4227-8dd7-f1123e39aa60",
+        "student_id": "d0200000-0000-4000-8000-000000000002",
+        "attempt_no": 1,
+        "score": 90,
+        "status": "submitted",
+        "submitted_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "b133b6e1-307c-4340-8d89-6c2943009652",
+        "quiz_id": "2665300e-cbd8-4920-84e1-81029d960994",
+        "student_id": "d0300000-0000-4000-8000-000000000003",
+        "attempt_no": 1,
+        "score": 49.99,
+        "status": "submitted",
+        "submitted_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "6916d3d1-7571-45b8-86fc-7239b362d100",
+        "quiz_id": "02de8fb9-2e36-4227-8dd7-f1123e39aa60",
+        "student_id": "d0300000-0000-4000-8000-000000000003",
+        "attempt_no": 1,
+        "score": 50,
+        "status": "submitted",
+        "submitted_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "dc03caef-7ff9-40be-8760-0987c62d05ff",
+        "quiz_id": "2665300e-cbd8-4920-84e1-81029d960994",
+        "student_id": "d0400000-0000-4000-8000-000000000004",
+        "attempt_no": 1,
+        "score": 40,
+        "status": "submitted",
+        "submitted_at": "2026-10-01T00:00:00.000Z"
+      },
+      {
+        "id": "7872cf88-7699-49d0-8506-6e0282b9d71b",
+        "quiz_id": "2665300e-cbd8-4920-84e1-81029d960994",
+        "student_id": "d0600000-0000-4000-8000-000000000006",
+        "attempt_no": 1,
+        "score": 100,
+        "status": "submitted",
+        "submitted_at": "2026-10-01T00:00:00.000Z"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "id": "S7-D-RISK",
+      "dataset": "S7-D",
+      "endpoint": "risk",
+      "courseId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+      "actorId": "11111111-1111-4111-8111-111111111111",
+      "query": []
+    }
+  ]
+}

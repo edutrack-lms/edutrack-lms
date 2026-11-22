@@ -1,0 +1,424 @@
+{
+  "scope": "PRODUCTION_UI_WITH_SYNTHETIC_INTERCEPTED_API",
+  "officialPass": 0,
+  "fixtureSource": "b3173bbb8a45d72801d581851742b26e8f87049e",
+  "uiCheckoutSha": "b3173bbb8a45d72801d581851742b26e8f87049e",
+  "runnerSha256": "d41b7e17102bf1ffa33bea7a43222a2ce42ada50ad66c6065fb9d479b1c95a1e",
+  "checks": [
+    {
+      "id": "student-dashboard-360",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "catalog-360",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "catalog-keeps-editor-and-chart-deferred-360",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "enrollment-from-dashboard-360",
+      "expected": {
+        "clicks": 3,
+        "postCount": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "postCount": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "course-detail-360",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "keyboard-lesson-360",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "instructor-360",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "mock-D-progress-display-360",
+      "expected": [
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc"
+      ],
+      "actual": [
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "admin-360",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "student-dashboard-375",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "catalog-375",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "catalog-keeps-editor-and-chart-deferred-375",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "enrollment-from-dashboard-375",
+      "expected": {
+        "clicks": 3,
+        "postCount": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "postCount": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "course-detail-375",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "keyboard-lesson-375",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "instructor-375",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "mock-D-progress-display-375",
+      "expected": [
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc"
+      ],
+      "actual": [
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "admin-375",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "student-dashboard-768",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "catalog-768",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "catalog-keeps-editor-and-chart-deferred-768",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "enrollment-from-dashboard-768",
+      "expected": {
+        "clicks": 3,
+        "postCount": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "postCount": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "course-detail-768",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "keyboard-lesson-768",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "instructor-768",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "mock-D-progress-display-768",
+      "expected": [
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc"
+      ],
+      "actual": [
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "admin-768",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "student-dashboard-1440",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "catalog-1440",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "catalog-keeps-editor-and-chart-deferred-1440",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "enrollment-from-dashboard-1440",
+      "expected": {
+        "clicks": 3,
+        "postCount": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "postCount": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "course-detail-1440",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "keyboard-lesson-1440",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "instructor-1440",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "mock-D-progress-display-1440",
+      "expected": [
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc"
+      ],
+      "actual": [
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "admin-1440",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "student-dashboard-1920",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "catalog-1920",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "catalog-keeps-editor-and-chart-deferred-1920",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "enrollment-from-dashboard-1920",
+      "expected": {
+        "clicks": 3,
+        "postCount": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "postCount": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "course-detail-1920",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "keyboard-lesson-1920",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "instructor-1920",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "mock-D-progress-display-1920",
+      "expected": [
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc"
+      ],
+      "actual": [
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc",
+        "0% · 0 / 2 bài bắt buộc",
+        "50% · 1 / 2 bài bắt buộc"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "admin-1920",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "enroll-error-does-not-expose-backend-details",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "refresh-retry-does-not-repeat-successful-enroll",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "login-375",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "login-returns-to-requested-course-without-auto-enrolling",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "guest-return-375",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "login-refuses-external-return-target",
+      "expected": "/student/dashboard",
+      "actual": "/student/dashboard",
+      "status": "PASS"
+    },
+    {
+      "id": "route-chunk-failure-has-working-reload",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "no-unexpected-page-errors",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "chromium": "157.0.8103.80",
+  "counts": {
+    "pass": 53,
+    "fail": 0,
+    "officialPass": 0
+  }
+}
