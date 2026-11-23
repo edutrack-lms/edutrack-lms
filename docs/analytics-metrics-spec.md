@@ -94,7 +94,7 @@
 ### 3.5. Điểm rơi bài giảng video (Drop-off Point sơ khởi)
 - **Ý nghĩa:** Mốc thời gian trong video có tỷ lệ học viên dừng xem cao nhất.
 - **Công thức:** Xác định mốc vị trí $T_{\text{drop}}$ có tần suất kết thúc phiên cao nhất dựa trên phân bố `max_position` trong bảng `watch_sessions` của từng video bài giảng.
-- **Ranh giới kỹ thuật:** Sprint 6 chỉ dừng ở mức nghiên cứu đề xuất cho Sprint 7. Lưu ý: trường `max_position` trong `watch_sessions` chỉ ghi nhận mốc vị trí cao nhất đầu phát đạt tới (có thể tăng do người dùng tua/seek), không đại diện cho điểm kết thúc thực tế của phiên xem. Không coi đây là contract Sprint 6 đã chốt và Backend không triển khai thêm trong #139.
+- **Ranh giới kỹ thuật:** Sprint 7 triển khai chỉ số này dưới dạng **Drop-off Proxy** dựa trên 10 khoảng phân bố vị trí tối đa (`positionBins` từ `[0,10)` đến `[90,100]`) theo đúng Hợp đồng thiết kế `docs/sprint7-contract.md`. Chi tiết giải nghĩa nghiệp vụ và tuyên bố miễn trừ trách nhiệm được công bố chính thức tại `docs/analytics-glossary.md`.
 
 ---
 

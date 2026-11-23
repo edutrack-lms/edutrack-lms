@@ -6,8 +6,8 @@
 - **Phân hệ:** Advanced Scope — Learning Analytics & Student Retention (Mục 7.2 SRS)
 - **Tác giả (PO/BA):** Trần Nguyễn Nhật Linh (M5 — Video Analytics Lead)
 - **Mã nhiệm vụ:** `PM-AI-01`
-- **Phiên bản:** 1.0 (Sprint 5 Baseline)
-- **Tình trạng:** Bản đặc tả quy tắc nghiệp vụ (Chờ phản hồi để thiết kế API)
+- **Phiên bản:** 2.0 (Đồng bộ chính thức Hợp đồng Sprint 7 — 08/11/2026)
+- **Tình trạng:** Bản đặc tả quy tắc nghiệp vụ đã chốt theo `docs/sprint7-contract.md`
 
 ---
 
@@ -99,6 +99,7 @@ Hệ thống đánh giá hành vi sinh viên trên từng khóa học cụ thể
   - `admin`: Được phép xem bất kỳ khóa học nào.
   - `instructor`: Bắt buộc phải là chủ sở hữu của khóa học (`courses.instructor_id == currentUser.id`). Nếu không sở hữu $\rightarrow$ Phản hồi `403 Forbidden`.
   - `student` / `guest`: Từ chối truy cập $\rightarrow$ Phản hồi `403 Forbidden` hoặc `401 Unauthorized`.
+- **Cơ chế Feature Flag:** Nếu biến môi trường `ADVANCED_ANALYTICS_ENABLED = false`, API trả về mã lỗi HTTP 503 `ADVANCED_ANALYTICS_DISABLED` **chỉ sau khi** đã hoàn tất xác thực danh tính (JWT) và kiểm tra quyền sở hữu (Ownership).
 
 ### 5.2 Tham số yêu cầu (Request Parameters)
 
@@ -126,7 +127,7 @@ Dữ liệu phản hồi kế thừa cấu trúc phân trang chuẩn của hệ 
       "studentId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "name": "Nguyễn Văn B",
       "email": "student_b@example.com",
-      "enrolledAt": "2026-09-15T08:30:00.000Z",
+      "enrolledAt": "2026-09-15T08:30:00.000000Z",
       "riskLevel": "HIGH_RISK",
       "reasons": [
         "NO_VIDEO_ACTIVITY_OVER_7_DAYS",
@@ -134,7 +135,7 @@ Dữ liệu phản hồi kế thừa cấu trúc phân trang chuẩn của hệ 
       ],
       "metrics": {
         "daysInactive": 9,
-        "lastActivityAt": "2026-10-08T14:20:00.000Z",
+        "lastActivityAt": "2026-10-08T14:20:00.000000Z",
         "averageQuizScore": 42.50,
         "completedQuizCount": 2,
         "totalQuizCount": 3,
@@ -150,14 +151,14 @@ Dữ liệu phản hồi kế thừa cấu trúc phân trang chuẩn của hệ 
       "studentId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
       "name": "Trần Thị C",
       "email": "student_c@example.com",
-      "enrolledAt": "2026-09-20T10:00:00.000Z",
+      "enrolledAt": "2026-09-20T10:00:00.000000Z",
       "riskLevel": "MODERATE_RISK",
       "reasons": [
         "NO_VIDEO_ACTIVITY_OVER_7_DAYS"
       ],
       "metrics": {
         "daysInactive": 8,
-        "lastActivityAt": "2026-10-09T09:15:00.000Z",
+        "lastActivityAt": "2026-10-09T09:15:00.000000Z",
         "averageQuizScore": 75.00,
         "completedQuizCount": 1,
         "totalQuizCount": 3,
@@ -196,7 +197,7 @@ Tuân thủ 100% quy chuẩn `{ code, message, requestId }`:
 - **`401 Unauthorized`:** Chưa truyền JWT token hoặc token hết hạn (`AUTH_REQUIRED`).
 - **`403 Forbidden`:** Giảng viên không phải chủ sở hữu của khóa học (`FORBIDDEN_COURSE_ACCESS`).
 - **`404 Not Found`:** `courseId` không tồn tại trong hệ thống (`COURSE_NOT_FOUND`).
-- **`500 Internal Server Error`:** Lỗi truy vấn tổng hợp dữ liệu tại Backend (`INTERNAL_SERVER_ERROR`).
+- **`500 Internal Server Error`:** Lỗi xử lý dữ liệu bất thường hoặc sự cố máy chủ (`INTERNAL_ERROR`).
 
 ---
 
