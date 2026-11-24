@@ -93,7 +93,7 @@
 
 ### 3.5. Điểm rơi bài giảng video ước tính (Drop-off Proxy)
 - **Ý nghĩa:** Điểm rơi ước tính theo vị trí tối đa (Drop-off Proxy) dựa trên phân bố `max_position` của các phiên có mẫu vị trí hợp lệ (`positionSampleSessions`).
-- **Công thức:** 
+- **Công thức:**
   - Chia tỷ lệ `max_position / duration` thành 10 khoảng (bins) đều nhau: `[0,10)`, `[10,20)`, ... `[80,90)`, `[90,100]`.
   - Xét **9 bins dưới 90%** (`[0,10)` đến `[80,90)`): chọn bin có số lượng phiên mẫu (`count`) lớn nhất $> 0$.
   - **Quy tắc giải quyết đồng hạng (Tie-breaker):** Nếu có nhiều bins có cùng số lượng mẫu lớn nhất, hệ thống ưu tiên chọn bin xuất hiện sớm hơn.

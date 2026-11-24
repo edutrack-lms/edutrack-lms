@@ -85,6 +85,8 @@ Hệ thống đánh giá hành vi sinh viên trên từng khóa học cụ thể
    - Nếu học viên chưa có bản ghi `submission` nào $\rightarrow$ Không đánh giá tiêu chí $C_2$ là 0 điểm; chỉ theo dõi tiêu chí thời gian $C_1$ (tối đa xếp loại `MODERATE_RISK`, không bao giờ gán `HIGH_RISK` nếu chưa có bài kiểm tra).
 3. **Sinh viên đã hoàn thành khóa học (`status = completed`):**
    - Loại bỏ khỏi danh sách quét At-risk, vì học viên đã học xong toàn bộ chương trình.
+4. **Timestamp hoạt động ở tương lai:**
+   - Nếu `last_activity_at > asOf` (do lệch đồng hồ máy khách hoặc dữ liệu kiểm thử), hệ thống không đánh dấu vi phạm inactive và tự động gán `daysInactive = 0.00` (giữ nguyên timestamp nguồn, không làm sai lệch dữ liệu gốc).
 
 ---
 
@@ -178,8 +180,8 @@ Dữ liệu phản hồi kế thừa cấu trúc phân trang chuẩn của hệ 
     }
   ],
   "page": 1,
-  "limit": 20,
-  "total": 2
+  "limit": 2,
+  "total": 5
 }
 ```
 
@@ -210,8 +212,8 @@ Tuân thủ 100% cấu trúc `{ code, message, requestId }` và các mã lỗi q
 - **`400 Bad Request`:** Tham số truy vấn hoặc path parameter không hợp lệ (`INVALID_REQUEST` hoặc `INVALID_UUID`).
 - **`401 Unauthorized`:** Chưa truyền JWT token hoặc token hết hạn/sai chữ ký.
 - **`403 Forbidden`:** Người gọi là sinh viên hoặc giảng viên không sở hữu khóa học (`FORBIDDEN`).
-- **`404 Not Found`:** Khóa học không tồn tại hoặc chưa publish (`NOT_FOUND`).
-- **`503 Service Unavailable`:** Tính năng Analytics nâng cao bị tắt bởi cấu hình (`ADVANCED_ANALYTICS_DISABLED`), chỉ trả về sau khi đã vượt qua bước xác thực và quyền sở hữu.
+- **`404 Not Found`:** Khóa học không tồn tại trong hệ thống (`NOT_FOUND`).
+- - **`503 Service Unavailable`:** Tính năng Analytics nâng cao bị tắt bởi cấu hình (`ADVANCED_ANALYTICS_DISABLED`), chỉ trả về sau khi đã vượt qua bước xác thực và quyền sở hữu.
 - **`500 Internal Server Error`:** Lỗi xử lý dữ liệu bất thường hoặc sự cố máy chủ (`INTERNAL_ERROR`).
 
 ---
@@ -241,7 +243,7 @@ video_inactivity AS (
         al.student_id,
         COALESCE(MAX(lp.updated_at), al.enrolled_at) AS last_activity_at,
         (COALESCE(MAX(lp.updated_at), al.enrolled_at) < (:asOf - INTERVAL '7 days')) AS is_inactive_over_7_days,
-        ROUND(EXTRACT(EPOCH FROM (:asOf - COALESCE(MAX(lp.updated_at), al.enrolled_at))) / 86400.0, 2) AS days_inactive
+        ROUND(GREATEST(0, EXTRACT(EPOCH FROM (:asOf - COALESCE(MAX(lp.updated_at), al.enrolled_at)))) / 86400.0, 2) AS days_inactive
     FROM active_learners al
     LEFT JOIN lessons l ON l.module_id IN (SELECT id FROM modules WHERE course_id = :courseId) AND l.type = 'video'
     LEFT JOIN lesson_progress lp ON lp.lesson_id = l.id AND lp.student_id = al.student_id

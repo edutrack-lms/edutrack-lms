@@ -43,7 +43,7 @@
 >   1. Đây **KHÔNG PHẢI** là mốc thời gian thoát thực tế (actual exit time) và **KHÔNG PHẢI** là đường cong duy trì người học liên tục (viewer retention curve).
 >   2. Vị trí `max_position` có thể tăng lên do học viên chủ động **tua video (seeking)** mà không nhất thiết phản ánh thời lượng người học đã ngồi xem liên tục từ đầu đến điểm đó.
 >   3. Mẫu dữ liệu bao gồm cả các **phiên xem chưa đóng hoàn chỉnh (open sessions)** do học viên tắt trình duyệt đột ngột hoặc chưa kết thúc phiên học tập.
-> - **Nguyên tắc chọn điểm rơi:** Hệ thống xét 9 khoảng vị trí dưới 90% (`[0,10%)` đến `[80,90%)`) và chọn khoảng có số lượng phiên dừng lại nhiều nhất. Nếu có nhiều khoảng đồng hạng số lượng lớn nhất, hệ thống ưu tiên chọn khoảng thời gian xuất hiện sớm hơn.
+- **Nguyên tắc chọn điểm rơi:** Hệ thống xét 9 khoảng vị trí dưới 90% (`[0,10)` đến `[80,90)`) và chọn khoảng có số lượng mẫu vị trí (`count` của `positionSampleSessions` có `max_position` rơi vào bin, bao gồm cả phiên đang mở hoặc có thao tác tua) lớn nhất $> 0$. Nếu có nhiều khoảng đồng hạng số lượng lớn nhất, hệ thống ưu tiên chọn khoảng thời gian xuất hiện sớm hơn. Tỷ lệ `shareOfSample` được tính trên mẫu số toàn bộ `positionSampleSessions` (trả về `null` nếu không có phiên mẫu nào dưới 90%).
 
 ---
 
