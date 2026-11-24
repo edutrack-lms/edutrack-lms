@@ -34,8 +34,9 @@ Hệ thống đánh giá hành vi sinh viên trên từng khóa học cụ thể
 ```
 
 ### 2.1 Tiêu chí 1: Mức độ tương tác Video (Video Inactivity Indicator)
-- **Định nghĩa:** Khoảng thời gian từ lần tương tác học tập gần nhất đến thời điểm hiện tại.
-- **Nguồn dữ liệu:** Trường `updated_at` mới nhất trong bảng `lesson_progress` (hoặc `enrolled_at` nếu chưa từng học bài nào).
+
+- **Định nghĩa:** Khoảng thời gian từ lần cập nhật tiến độ video gần nhất đến thời điểm hiện tại.
+- **Nguồn dữ liệu:** Trường `updated_at` mới nhất trong bảng `lesson_progress` trên các bài học có `lessons.type = 'video'` thuộc khóa học (hoặc `enrolled_at` nếu chưa từng có tiến độ video nào). Hoạt động làm quiz hoặc xem phiên không cập nhật progress không làm thay đổi mốc này.
 - **Điều kiện vi phạm ($C_1$):**
   $$\text{last\_activity\_at} < (\text{CURRENT\_TIMESTAMP} - \text{INTERVAL '7 days'})$$
   *(Sinh viên không có hoạt động học tập nào trong hơn 7 ngày thực tế).*
@@ -108,10 +109,11 @@ Hệ thống đánh giá hành vi sinh viên trên từng khóa học cụ thể
 - **Query Parameters (Hỗ trợ phân trang & lọc):**
   - `page` (integer, optional, default: `1`, min: `1`): Trang hiện tại.
   - `limit` (integer, optional, default: `20`, min: `1`, max: `100`): Số lượng sinh viên trên mỗi trang (đồng bộ chuẩn `openapi-spec.yaml`).
-  - `riskLevel` (string, optional, enum: `[HIGH_RISK, MODERATE_RISK, ALL]`, default: `ALL`):
-    - `HIGH_RISK`: Chỉ lọc sinh viên có nguy cơ cao.
-    - `MODERATE_RISK`: Chỉ lọc sinh viên có nguy cơ trung bình.
-    - `ALL`: Trả về toàn bộ danh sách học viên active (gồm cả `ON_TRACK`), sắp xếp ưu tiên nguy cơ từ cao xuống thấp.
+  - `riskLevel` (string, optional, enum: `[ALL, HIGH_RISK, MODERATE_RISK, ON_TRACK]`, default: `ALL`):
+      - `ALL`: Trả về toàn bộ danh sách học viên active (gồm cả `ON_TRACK`), sắp xếp ưu tiên nguy cơ từ cao xuống thấp.
+      - `HIGH_RISK`: Chỉ lọc sinh viên có nguy cơ cao.
+      - `MODERATE_RISK`: Chỉ lọc sinh viên có nguy cơ trung bình.
+      - `ON_TRACK`: Chỉ lọc sinh viên chưa có cảnh báo (hoặc đang trong thời gian ân hạn).
 
 ---
 
@@ -122,50 +124,54 @@ Dữ liệu phản hồi kế thừa cấu trúc phân trang chuẩn của hệ 
 
 ```json
 {
+  "courseId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+  "generatedAt": "2026-11-18T12:00:00.000Z",
+  "summary": {
+    "activeStudents": 5,
+    "highRisk": 1,
+    "moderateRisk": 2,
+    "onTrack": 2
+  },
   "items": [
     {
-      "studentId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "name": "Nguyễn Văn B",
-      "email": "student_b@example.com",
-      "enrolledAt": "2026-09-15T08:30:00.000000Z",
+      "studentId": "d0100000-0000-4000-8000-000000000001",
+      "name": "Nguyen Van D1",
+      "enrolledAt": "2026-10-01T00:00:00.000000Z",
       "riskLevel": "HIGH_RISK",
       "reasons": [
-        "NO_VIDEO_ACTIVITY_OVER_7_DAYS",
+        "NO_VIDEO_PROGRESS_OVER_7_DAYS",
         "AVERAGE_QUIZ_SCORE_BELOW_50"
       ],
       "metrics": {
-        "daysInactive": 9,
-        "lastActivityAt": "2026-10-08T14:20:00.000000Z",
-        "averageQuizScore": 42.50,
-        "completedQuizCount": 2,
-        "totalQuizCount": 3,
+        "lastActivityAt": "2026-11-01T00:00:00.000000Z",
+        "daysInactive": 17.50,
+        "averageQuizScore": 35.00,
+        "submittedQuizCount": 2,
         "courseProgress": {
-          "requiredLessons": 10,
-          "completedLessons": 3,
-          "percent": 30.00,
+          "requiredLessons": 2,
+          "completedLessons": 0,
+          "percent": 0.00,
           "completed": false
         }
       }
     },
     {
-      "studentId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
-      "name": "Trần Thị C",
-      "email": "student_c@example.com",
-      "enrolledAt": "2026-09-20T10:00:00.000000Z",
+      "studentId": "d0200000-0000-4000-8000-000000000002",
+      "name": "Tran Thi D2",
+      "enrolledAt": "2026-10-01T00:00:00.000000Z",
       "riskLevel": "MODERATE_RISK",
       "reasons": [
-        "NO_VIDEO_ACTIVITY_OVER_7_DAYS"
+        "NO_VIDEO_PROGRESS_OVER_7_DAYS"
       ],
       "metrics": {
-        "daysInactive": 8,
-        "lastActivityAt": "2026-10-09T09:15:00.000000Z",
-        "averageQuizScore": 75.00,
-        "completedQuizCount": 1,
-        "totalQuizCount": 3,
+        "lastActivityAt": "2026-11-05T12:00:00.000000Z",
+        "daysInactive": 13.00,
+        "averageQuizScore": 85.00,
+        "submittedQuizCount": 2,
         "courseProgress": {
-          "requiredLessons": 10,
-          "completedLessons": 4,
-          "percent": 40.00,
+          "requiredLessons": 2,
+          "completedLessons": 1,
+          "percent": 50.00,
           "completed": false
         }
       }
@@ -178,25 +184,34 @@ Dữ liệu phản hồi kế thừa cấu trúc phân trang chuẩn của hệ 
 ```
 
 ### 6.2 Mô tả chi tiết các trường trong DTO
-1. `riskLevel`: Giá trị phân loại (`HIGH_RISK`, `MODERATE_RISK`, `ON_TRACK`).
-2. `reasons`: Mảng chứa mã nguyên nhân vi phạm:
-   - `NO_VIDEO_ACTIVITY_OVER_7_DAYS`: Không có hoạt động học tập quá 7 ngày.
-   - `AVERAGE_QUIZ_SCORE_BELOW_50`: Điểm trung bình (best score) các bài kiểm tra < 50.0.
-   - `NEW_ENROLLMENT_GRACE_PERIOD`: Đang trong thời gian ân hạn 7 ngày đầu kể từ lúc đăng ký.
-3. `metrics`: Các chỉ số chi tiết minh chứng:
-   - `daysInactive`: Số ngày không học (dạng số nguyên/thập phân để tham khảo hiển thị).
-   - `lastActivityAt`: Mốc thời gian tương tác gần nhất (hoặc `enrolledAt` nếu chưa từng học).
-   - `averageQuizScore`: Điểm trung bình tốt nhất (best score) các quiz đã nộp (làm tròn 2 chữ số thập phân khi hiển thị; trả về `null` nếu chưa nộp quiz nào).
-   - `completedQuizCount`: **Số lượng bài Quiz bắt buộc sinh viên đã ĐẠT** (từng đạt điểm thực $\ge 60\%$, tức bài học quiz bắt buộc có `completed = true`).
-   - `totalQuizCount`: **Tổng số bài Quiz BẮT BUỘC** (`required = true`) hiện có trong khóa học.
-   - `courseProgress`: Object tiến độ tổng thể kế thừa từ DTO `CourseProgressSummary` của Sprint 5.
+1. `summary`: Khối thống kê tổng quan toàn bộ cohort active trước khi phân trang hoặc lọc:
+   - `activeStudents`: Tổng số học viên active của khóa học.
+   - `highRisk`: Số học viên ở mức nguy cơ cao.
+   - `moderateRisk`: Số học viên ở mức nguy cơ trung bình.
+   - `onTrack`: Số học viên chưa có cảnh báo (hoặc đang trong thời gian ân hạn).
+   - *Ràng buộc bất biến:* `highRisk + moderateRisk + onTrack = activeStudents`.
+2. `items`: Danh sách học viên (không chứa trường `email` nếu UI không yêu cầu để bảo vệ quyền riêng tư):
+   - `studentId`, `name`, `enrolledAt` (wire format 6 chữ số `.000000Z`), `riskLevel`.
+   - `reasons`: Mảng chứa mã nguyên nhân chuẩn:
+     - `NO_VIDEO_PROGRESS_OVER_7_DAYS`: Quá 7 ngày không cập nhật tiến độ video.
+     - `AVERAGE_QUIZ_SCORE_BELOW_50`: Điểm trung bình best stored score < 50.0.
+     - `NEW_ENROLLMENT_GRACE_PERIOD`: Đang trong thời gian ân hạn 7 ngày đầu kể từ lúc ghi danh.
+     - `NO_QUIZ_SUBMISSION`: Chưa nộp bài quiz nào (không tự coi là 0đ).
+   - `metrics`:
+     - `lastActivityAt`: Mốc cập nhật tiến độ video gần nhất (hoặc `enrolledAt`).
+     - `daysInactive`: Số ngày không học video (làm tròn 2 chữ số để hiển thị).
+     - `averageQuizScore`: Điểm trung bình các best stored score đã nộp (nullable).
+     - `submittedQuizCount`: **Số lượng bài quiz học viên đã nộp bài (submitted)**.
+     - `courseProgress`: Kế thừa nguyên vẹn DTO `CourseProgressSummary` của Sprint 5.
 
 ### 6.3 Phản hồi lỗi chuẩn hóa (Error Responses)
-Tuân thủ 100% quy chuẩn `{ code, message, requestId }`:
-- **`400 Bad Request`:** Tham số truy vấn `page`, `limit` hoặc `riskLevel` không hợp lệ (`INVALID_QUERY_PARAMS`).
-- **`401 Unauthorized`:** Chưa truyền JWT token hoặc token hết hạn (`AUTH_REQUIRED`).
-- **`403 Forbidden`:** Giảng viên không phải chủ sở hữu của khóa học (`FORBIDDEN_COURSE_ACCESS`).
-- **`404 Not Found`:** `courseId` không tồn tại trong hệ thống (`COURSE_NOT_FOUND`).
+
+Tuân thủ 100% cấu trúc `{ code, message, requestId }` và các mã lỗi quy định tại Hợp đồng Sprint 7 §7:
+- **`400 Bad Request`:** Tham số truy vấn hoặc path parameter không hợp lệ (`INVALID_REQUEST` hoặc `INVALID_UUID`).
+- **`401 Unauthorized`:** Chưa truyền JWT token hoặc token hết hạn/sai chữ ký.
+- **`403 Forbidden`:** Người gọi là sinh viên hoặc giảng viên không sở hữu khóa học (`FORBIDDEN`).
+- **`404 Not Found`:** Khóa học không tồn tại hoặc chưa publish (`NOT_FOUND`).
+- **`503 Service Unavailable`:** Tính năng Analytics nâng cao bị tắt bởi cấu hình (`ADVANCED_ANALYTICS_DISABLED`), chỉ trả về sau khi đã vượt qua bước xác thực và quyền sở hữu.
 - **`500 Internal Server Error`:** Lỗi xử lý dữ liệu bất thường hoặc sự cố máy chủ (`INTERNAL_ERROR`).
 
 ---
@@ -206,46 +221,41 @@ Tuân thủ 100% quy chuẩn `{ code, message, requestId }`:
 Để đảm bảo hiệu năng và không gây nghẽn cho Database, câu truy vấn At-risk được thiết kế chạy dạng **Read-only Aggregation** sử dụng Common Table Expressions (CTE), liên kết trực tiếp trên các bảng sẵn có mà không cần tạo thêm bảng mới:
 
 ```sql
--- Tham số đầu vào: :courseId, :now = CURRENT_TIMESTAMP
+-- Tham số đầu vào: :courseId, :asOf = CURRENT_TIMESTAMP
 WITH active_learners AS (
-    -- 1. Lấy toàn bộ sinh viên đang học (active), không loại trừ người dưới 7 ngày
+    -- 1. Lấy toàn bộ sinh viên đang học (active), loại trừ completed và dropped
     SELECT 
         e.student_id,
         u.name AS student_name,
-        u.email AS student_email,
         e.enrolled_at,
-        -- Kiểm tra xem có đang trong thời gian ân hạn 7 ngày đầu không
-        (e.enrolled_at >= (:now - INTERVAL '7 days')) AS is_fresh_enrollment
+        -- Kiểm tra ân hạn 7 ngày đầu
+        (e.enrolled_at >= (:asOf - INTERVAL '7 days')) AS is_fresh_enrollment
     FROM enrollments e
     JOIN users u ON e.student_id = u.id
     WHERE e.course_id = :courseId
       AND e.status = 'active'
 ),
 video_inactivity AS (
-    -- 2. Tính thời điểm học gần nhất và so sánh chính xác theo interval
+    -- 2. Tính mốc cập nhật tiến độ video gần nhất (chỉ lấy lesson type = 'video')
     SELECT 
         al.student_id,
         COALESCE(MAX(lp.updated_at), al.enrolled_at) AS last_activity_at,
-        -- So sánh chính xác theo interval (không dùng EXTRACT(DAY) để tránh làm tròn xuống)
-        (COALESCE(MAX(lp.updated_at), al.enrolled_at) < (:now - INTERVAL '7 days')) AS is_inactive_over_7_days,
-        ROUND(EXTRACT(EPOCH FROM (:now - COALESCE(MAX(lp.updated_at), al.enrolled_at))) / 86400.0, 1) AS days_inactive
+        (COALESCE(MAX(lp.updated_at), al.enrolled_at) < (:asOf - INTERVAL '7 days')) AS is_inactive_over_7_days,
+        ROUND(EXTRACT(EPOCH FROM (:asOf - COALESCE(MAX(lp.updated_at), al.enrolled_at))) / 86400.0, 2) AS days_inactive
     FROM active_learners al
     LEFT JOIN lessons l ON l.module_id IN (SELECT id FROM modules WHERE course_id = :courseId) AND l.type = 'video'
     LEFT JOIN lesson_progress lp ON lp.lesson_id = l.id AND lp.student_id = al.student_id
     GROUP BY al.student_id, al.enrolled_at
 ),
 quiz_performance AS (
-    -- 3. Tính điểm trung bình tốt nhất (Best Score) theo từng quiz đã nộp
+    -- 3. Tính điểm trung bình tốt nhất (best stored score) của các quiz đã nộp
     SELECT 
         al.student_id,
         COUNT(sub.quiz_id) AS submitted_quiz_count,
-        -- Điểm trung bình thô (chưa làm tròn) dùng để so ngưỡng < 50.0
         AVG(sub.best_score) AS avg_quiz_score_raw,
-        -- Điểm hiển thị làm tròn 2 chữ số thập phân
         ROUND(AVG(sub.best_score), 2) AS avg_quiz_score_display
     FROM active_learners al
     LEFT JOIN (
-        -- Lấy best score của từng sinh viên trên mỗi quiz thuộc khóa học
         SELECT s.student_id, qz.id AS quiz_id, MAX(s.score) AS best_score
         FROM submissions s
         JOIN quizzes qz ON s.quiz_id = qz.id
@@ -255,53 +265,33 @@ quiz_performance AS (
         GROUP BY s.student_id, qz.id
     ) sub ON al.student_id = sub.student_id
     GROUP BY al.student_id
-),
-quiz_progress_summary AS (
-    -- 4. Đếm số quiz bắt buộc đã hoàn thành (từng đạt >= 60%)
-    SELECT 
-        al.student_id,
-        COUNT(lp.lesson_id) FILTER (WHERE lp.completed = true) AS completed_quiz_count,
-        (SELECT COUNT(ls.id) 
-         FROM lessons ls 
-         JOIN modules md ON ls.module_id = md.id 
-         WHERE md.course_id = :courseId AND ls.type = 'quiz' AND ls.required = true) AS total_required_quizzes
-    FROM active_learners al
-    LEFT JOIN lessons l ON l.module_id IN (SELECT id FROM modules WHERE course_id = :courseId) AND l.type = 'quiz' AND l.required = true
-    LEFT JOIN lesson_progress lp ON lp.lesson_id = l.id AND lp.student_id = al.student_id
-    GROUP BY al.student_id
 )
--- 5. Đánh giá phân loại nguy cơ và sắp xếp
+-- 4. Phân loại mức độ nguy cơ theo Rule-based Heuristics
 SELECT 
     al.student_id,
     al.student_name,
-    al.student_email,
     al.enrolled_at,
     vi.last_activity_at,
     vi.days_inactive,
     qp.avg_quiz_score_display AS average_quiz_score,
-    qps.completed_quiz_count,
-    qps.total_required_quizzes,
+    qp.submitted_quiz_count,
     CASE 
-        -- Học viên mới đăng ký <= 7 ngày: Mặc định ON_TRACK (Ân hạn)
         WHEN al.is_fresh_enrollment THEN 'ON_TRACK'
-        -- HIGH_RISK: Đồng thời không học > 7 ngày VÀ điểm TB thực < 50.0
         WHEN vi.is_inactive_over_7_days AND qp.avg_quiz_score_raw IS NOT NULL AND qp.avg_quiz_score_raw < 50.0 THEN 'HIGH_RISK'
-        -- MODERATE_RISK: Vi phạm một trong hai điều kiện
         WHEN vi.is_inactive_over_7_days OR (qp.avg_quiz_score_raw IS NOT NULL AND qp.avg_quiz_score_raw < 50.0) THEN 'MODERATE_RISK'
-        -- ON_TRACK: Không vi phạm
         ELSE 'ON_TRACK'
     END AS risk_level
 FROM active_learners al
 JOIN video_inactivity vi ON al.student_id = vi.student_id
 LEFT JOIN quiz_performance qp ON al.student_id = qp.student_id
-LEFT JOIN quiz_progress_summary qps ON al.student_id = qps.student_id
 ORDER BY 
     CASE 
         WHEN vi.is_inactive_over_7_days AND qp.avg_quiz_score_raw < 50.0 AND NOT al.is_fresh_enrollment THEN 1
         WHEN (vi.is_inactive_over_7_days OR qp.avg_quiz_score_raw < 50.0) AND NOT al.is_fresh_enrollment THEN 2
         ELSE 3
     END ASC,
-    vi.days_inactive DESC;
+    vi.last_activity_at ASC,
+    al.student_id ASC;
 ```
 
 ---
