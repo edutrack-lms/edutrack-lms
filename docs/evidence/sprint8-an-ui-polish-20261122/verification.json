@@ -1,0 +1,42 @@
+{
+  "scope": "FRONTEND_POLISH_WITH_MOCK_API_ONLY",
+  "checkoutSha": "b3173bbb8a45d72801d581851742b26e8f87049e",
+  "workingTreeDirty": true,
+  "node": "v24.20.0",
+  "platform": "win32",
+  "frontendTests": {
+    "tests": 82,
+    "pass": 82,
+    "fail": 0,
+    "skip": 0
+  },
+  "productionBuild": "PASS",
+  "lint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 11
+  },
+  "browser": {
+    "checks": 53,
+    "pass": 53,
+    "fail": 0,
+    "officialPass": 0,
+    "chromium": "157.0.8103.80",
+    "source": "Production frontend build with synthetic intercepted API"
+  },
+  "browserReportSha256": "ac1bde3c731207deb20da1d54e8ce93fe0c488b5287b090c24d049f271b4222e",
+  "bundleReportSha256": "022d25950e7fcb3990065ad1fbb17d1f7f167a034a5284d6c0ac1c09dfe0907c",
+  "frontendSourceManifestSha256": "910d4060e5ae08d2ba897330e70e7208a39b3aec320b60b4e11a5581c41c9980",
+  "frontendFilesStillMatchBuildAudit": true,
+  "entryJsBeforeBytes": 746603,
+  "entryJsAfterBytes": 346787,
+  "entryReductionPercent": 53.55,
+  "catalogInitialJavascriptGzipBytes": 119030,
+  "maximumJavascriptChunkBytes": 346787,
+  "networkCompressionOrApiLoadMeasured": false,
+  "enrollmentClickScope": "Authenticated student Dashboard -> Catalog -> Detail -> Enroll; three trusted clicks, one POST, five viewport widths",
+  "newSprint7OfficialPasses": 0,
+  "remaining": "Quan official S7 API/DB/UI handoff; Tai integrated QA/demo/deployment review; lint warnings remain.",
+  "sourceArtifactBindingSha256": "8ec294c9f3476588b2b85824ee223941e50fa2865d609270ca2fe2a04d232b12",
+  "publishedSourceEolBindingVerified": true
+}

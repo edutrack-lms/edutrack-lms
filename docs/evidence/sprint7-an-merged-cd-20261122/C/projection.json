@@ -1,0 +1,206 @@
+{
+  "source": {
+    "sha": "b3173bbb8a45d72801d581851742b26e8f87049e",
+    "path": "docs/sprint7-ground-truth.md",
+    "originalDocumentSha256": "07ef924240f8f5edc7b47341c8bf553e5e293e84feab2623d163cfc828b90bc6",
+    "documentSha256": "07ef924240f8f5edc7b47341c8bf553e5e293e84feab2623d163cfc828b90bc6",
+    "publishedArtifactPath": "source.md",
+    "publishedArtifactSha256": "07ef924240f8f5edc7b47341c8bf553e5e293e84feab2623d163cfc828b90bc6",
+    "eol": "LF"
+  },
+  "rawInputSha256": "fe0447ff52fb74009f878d6dfeb5b5bbe495fc988e9fafa697593ec4af85b9ef",
+  "asOf": "2026-11-18T14:00:00.000Z",
+  "aliases": {
+    "usr_instructor_01": "11111111-1111-4111-8111-111111111111",
+    "crs_s7_videoquiz": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+    "mod_c1": "c1000000-0000-4000-8000-000000000000",
+    "les_c_v1": "c1000000-0000-4000-8000-000000000001",
+    "les_c_q1": "c1000000-0000-4000-8000-000000000002",
+    "vid_c1": "c0000000-0000-4000-8000-000000000001",
+    "quiz_c1": "c0000000-0000-4000-8000-000000000002",
+    "std_c1": "c0100000-0000-4000-8000-000000000001",
+    "std_c2": "c0200000-0000-4000-8000-000000000002",
+    "std_c3": "c0300000-0000-4000-8000-000000000003",
+    "std_c4": "c0400000-0000-4000-8000-000000000004",
+    "std_c5": "c0500000-0000-4000-8000-000000000005",
+    "enroll_c0": "316ce4d4-46c2-4128-86c6-bbc41e12f83c",
+    "enroll_c1": "7d33c138-e55f-4a97-853d-946d680666b5",
+    "enroll_c2": "3160314a-e759-48d0-8260-5a2cbae61b66",
+    "enroll_c3": "4fa25cd2-9321-48c6-8be5-5cba86b25e60",
+    "enroll_c4": "8ffaabe9-3a95-4243-8ace-70902c1f469f",
+    "watch_c0": "a7469b98-c18e-4144-8c74-135567d366c6",
+    "watch_c1": "9263dddb-7930-4561-8c9b-f9904c4e5a7f",
+    "watch_c2": "16b09480-54f9-4371-85d9-1bfa6999d502",
+    "watch_c3": "0205e4c7-d483-4fbd-8c8d-d36287013712",
+    "watch_c4": "44db2b07-3c92-41de-8749-13fd3169116d",
+    "watch_c5": "7fa90ff9-2902-4968-8aed-0217fc860131",
+    "watch_c6": "a2094633-47d6-4c5a-8218-3e4dd9c5cd7d",
+    "question_c1": "cbd91926-dc90-42fb-8d3a-89e1f580e1a6",
+    "question_c2": "c2000000-0000-4000-8000-000000000002",
+    "sub_c0": "b18555ff-a5d0-4183-88ec-3422e98b1725",
+    "answer_c0_0": "c0dde1cc-037e-4eda-82d7-a3528706bc62",
+    "answer_c0_1": "88c83ea5-71cf-4378-847a-1d393744e8a8",
+    "sub_c1": "ad8c269b-a50e-4874-8dbd-f30edb5decb8",
+    "answer_c1_0": "a7bd5a94-a26b-4d43-855a-04debab0557f",
+    "answer_c1_1": "1f6ed1a1-1c11-4d17-8d5d-599f2eb0c47f",
+    "sub_c2": "85394861-f337-4ee5-8ba3-68163a789baf",
+    "answer_c2_0": "14242d6d-87b2-4286-8525-e5bf895c8249",
+    "sub_c3": "47c95403-f358-48bf-8f31-06e7ec68f064",
+    "answer_c3_0": "a950055d-5ecc-4bc2-8f28-0910cf284102",
+    "answer_c3_1": "59256f0c-5378-4891-8f6e-a65fee067fc4"
+  },
+  "assumptions": [
+    "Unspecified UUIDs are deterministic candidate aliases, not UUIDs supplied by Linh.",
+    "Non-business timestamps and synthetic identity metadata are explicit adapter defaults.",
+    "Selected option UUIDs are absent. Awarded points are transcribed from the raw prose. This does not exercise grading.",
+    "This is a new candidate input for peer review, not a new API/DB/UI result or an official acceptance input.",
+    "Module C stays aligned; Question 1 UUID/FKs and seven tracking_started_at literals come from d476741.",
+    "Other synthetic/default fields, including started_at, are unchanged; no start timestamp was inferred from tracking_started_at."
+  ],
+  "projections": [
+    {
+      "request": "S7-C-VIDEOS",
+      "dataset": "S7-C",
+      "expected": {
+        "courseId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "generatedAt": "2026-11-18T14:00:00.000Z",
+        "items": [
+          {
+            "videoId": "c0000000-0000-4000-8000-000000000001",
+            "lessonId": "c1000000-0000-4000-8000-000000000001",
+            "title": "Bai 1 - Video huong dan",
+            "duration": 600,
+            "totalWatchTime": 940,
+            "positionSampleSessions": 5,
+            "excludedPositionSessions": 1,
+            "completionSessions": 1,
+            "videoCompletionRate": 20,
+            "positionBins": [
+              {
+                "key": "0_10",
+                "lowerPercent": 0,
+                "upperPercent": 10,
+                "upperInclusive": false,
+                "count": 2
+              },
+              {
+                "key": "10_20",
+                "lowerPercent": 10,
+                "upperPercent": 20,
+                "upperInclusive": false,
+                "count": 2
+              },
+              {
+                "key": "20_30",
+                "lowerPercent": 20,
+                "upperPercent": 30,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "30_40",
+                "lowerPercent": 30,
+                "upperPercent": 40,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "40_50",
+                "lowerPercent": 40,
+                "upperPercent": 50,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "50_60",
+                "lowerPercent": 50,
+                "upperPercent": 60,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "60_70",
+                "lowerPercent": 60,
+                "upperPercent": 70,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "70_80",
+                "lowerPercent": 70,
+                "upperPercent": 80,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "80_90",
+                "lowerPercent": 80,
+                "upperPercent": 90,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "90_100",
+                "lowerPercent": 90,
+                "upperPercent": 100,
+                "upperInclusive": true,
+                "count": 1
+              }
+            ],
+            "dropOffProxy": {
+              "method": "MAX_POSITION_SESSION_PROXY",
+              "binKey": "0_10",
+              "count": 2,
+              "shareOfSample": 40
+            }
+          }
+        ],
+        "page": 1,
+        "limit": 20,
+        "total": 1
+      }
+    },
+    {
+      "request": "S7-C-QUIZZES",
+      "dataset": "S7-C",
+      "expected": {
+        "courseId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "generatedAt": "2026-11-18T14:00:00.000Z",
+        "items": [
+          {
+            "quizId": "c0000000-0000-4000-8000-000000000002",
+            "lessonId": "c1000000-0000-4000-8000-000000000002",
+            "title": "Bài 2 - Kiểm tra kiến thức C1",
+            "eligibleStudents": 4,
+            "attemptedStudents": 3,
+            "submittedStudents": 3,
+            "submittedAttempts": 4,
+            "averageScore": 50,
+            "passRate": 33.33,
+            "attemptRate": 75,
+            "hardestQuestion": {
+              "questionId": "c2000000-0000-4000-8000-000000000002",
+              "orderIndex": 2,
+              "correctAttempts": 1,
+              "submittedAttempts": 4,
+              "successRate": 25
+            }
+          }
+        ],
+        "page": 1,
+        "limit": 20,
+        "total": 1
+      }
+    }
+  ],
+  "previousSource": {
+    "sha": "d476741123bb0ab548bdf5bde10a83cbdd96a517",
+    "path": "docs/sprint7-ground-truth.md",
+    "originalDocumentSha256": "9bee784a3575c37d28964f7f95f9b18232b770c31db3d83228adc9b2ec252706",
+    "documentSha256": "9bee784a3575c37d28964f7f95f9b18232b770c31db3d83228adc9b2ec252706",
+    "publishedArtifactPath": "source.md",
+    "publishedArtifactSha256": "9bee784a3575c37d28964f7f95f9b18232b770c31db3d83228adc9b2ec252706",
+    "eolBeforeParseAndHash": "LF",
+    "conversion": "CANDIDATE_SOURCE_ALIGNED_PENDING_OFFICIAL_INTAKE"
+  }
+}

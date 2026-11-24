@@ -1,0 +1,1225 @@
+{
+  "scope": "POST_RUN_PUBLICATION_HASH_BINDING_NO_SOURCE_CHANGE",
+  "publicationState": "EXPECTED_GIT_CLEAN_BLOBS_BEFORE_USER_COMMIT",
+  "checkoutSha": "b3173bbb8a45d72801d581851742b26e8f87049e",
+  "runSourceManifestSha256": "910d4060e5ae08d2ba897330e70e7208a39b3aec320b60b4e11a5581c41c9980",
+  "coreAutocrlf": "true",
+  "operation": "Verify each Git clean result against either identical bytes or CRLF-to-LF-only bytes; preserve binary and historically non-normalized sources when Git retains them. No staging, Git object writes or source edits.",
+  "documents": [
+    {
+      "path": "frontend/.env.example",
+      "runSourceBytes": {
+        "sha256": "21c5f0aaa320e99f467faf43e6691f95ab6202bb99ea6e71bff4f6e745b34868",
+        "byteLength": 200,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "29e1a5e8196068355370bb6ce9a2eeb006599b7d949a87a23f2b098b7cf3ad19",
+        "byteLength": 197,
+        "gitBlobId": "f9d5811046886cad6b26276549f1afd234ad4158",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "runSourceBytes": {
+        "sha256": "d50ab07e11fa4bf3b1c7c3312e1d7baeab56cca756832ccf40476823ad2a38b7",
+        "byteLength": 277,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+        "byteLength": 253,
+        "gitBlobId": "a547bf36d8d11a4f89c59c144f24795749086dd1",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/.oxlintrc.json",
+      "runSourceBytes": {
+        "sha256": "3f46d4038fd69c0011da897b887d747e3d66f0bbda8b523a54891fbd473d67ef",
+        "byteLength": 253,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4",
+        "byteLength": 245,
+        "gitBlobId": "6fa991dad24b57eb19c9cefba8ea12fd1870ed07",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/README.md",
+      "runSourceBytes": {
+        "sha256": "65f69f5db6b503d24978f4d7c97c35b3883240a4eb67ce25a483ce356df0e87d",
+        "byteLength": 1310,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "fa8aac78b8be1993010b57f41000a243ecba006f6731513fe4ec91e788bf2517",
+        "byteLength": 1278,
+        "gitBlobId": "d6af7e39ffac6183b891838d6ab1d6eb7ac70dda",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/components.json",
+      "runSourceBytes": {
+        "sha256": "f875e76003de446d06f53a62f89cea68468260d962e48e9d9f492a15c3a4be51",
+        "byteLength": 417,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "628f52ef0a3115637d0b358827d4239e4c00adfe77ab171815221e8219e94a8e",
+        "byteLength": 398,
+        "gitBlobId": "55850560a1f71446d66730a8ea8396637611acb4",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/index.html",
+      "runSourceBytes": {
+        "sha256": "683ebac5b8db612871bb365c4cda9d94566b66d4f758326e9899be56e6543c2e",
+        "byteLength": 380,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "8bfdeef3b6f4821c12713c4684f53c00ff2284c33194206b858903dd79417578",
+        "byteLength": 367,
+        "gitBlobId": "4028ba94e603d1818b198f193c679a205c7bd780",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "runSourceBytes": {
+        "sha256": "e4f377405e885ace0f4e75383365016f55436e4bd06a18ef87f1f87f16de539c",
+        "byteLength": 138077,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "07b8eaeaab0d68bd59ef283ca31a8f6c47cf7dac1062946ac4e3b33b0b5326ed",
+        "byteLength": 134108,
+        "gitBlobId": "e7deb3b766d3f891babf6b962900ee293ea53f96",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/package.json",
+      "runSourceBytes": {
+        "sha256": "627a3e7a7256e8922f61edf38bd3010d48ad78cf4b59706f0a10ecf7492a4cc4",
+        "byteLength": 1297,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "39df4e3395702840e0df0e08ee8d803a149e13805540d8615c376a90bbafdcf2",
+        "byteLength": 1250,
+        "gitBlobId": "5cf0d0d3ffbd867b47836c7fac6db81886aeb6ae",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/postcss.config.js",
+      "runSourceBytes": {
+        "sha256": "374f669f08b18e67d0a7264fa45b71228017e604fe7f6db8a5c1bd5ba27e5c98",
+        "byteLength": 86,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27",
+        "byteLength": 80,
+        "gitBlobId": "2e7af2b7f1a6f391da1631d93968a9d487ba977d",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/public/favicon.svg",
+      "runSourceBytes": {
+        "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+        "byteLength": 9522,
+        "eol": "LF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+        "byteLength": 9522,
+        "gitBlobId": "6893eb13237060adc0c968a690149a49faa2d7d3",
+        "eol": "LF"
+      },
+      "conversion": "IDENTITY"
+    },
+    {
+      "path": "frontend/public/icons.svg",
+      "runSourceBytes": {
+        "sha256": "7ca2d67c9c3aebf50cdc8709ee8aacf8cdb8cc7ea6325ea94939caef5da1c53d",
+        "byteLength": 5055,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+        "byteLength": 5031,
+        "gitBlobId": "e9522193d9f796a9748e9ad8c952a5df73c87db9",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/sprint7-preview.html",
+      "runSourceBytes": {
+        "sha256": "2a5fd21dc4bee965b00eb72b392fb0479c5f24f2eefabfd23732c55175b741fa",
+        "byteLength": 311,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "54a53dbcae308b89a67ccf45752b344139dc9bd7f517d586442a2df8f318ff68",
+        "byteLength": 306,
+        "gitBlobId": "bbe3ad8198b53e4c285475bbc65271710ef0c314",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/App.css",
+      "runSourceBytes": {
+        "sha256": "c2571ce7245629994b8adc84f6c48e1920f047a4e7e29c89a4aeb51eeb1b5433",
+        "byteLength": 3075,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "6e25a776d3e8102da5bacb3cb99f4a5fc662a2e01e6143140671a556d28c3d5c",
+        "byteLength": 2891,
+        "gitBlobId": "f90339d8f765fa2c69d9a341959a8ddb9fff5720",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "runSourceBytes": {
+        "sha256": "3d62c62c5f077196bc3aa7f2abbcb8e556d49904bf361aa76ce95ba1e5fa88e5",
+        "byteLength": 3739,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "faac13fa39e68bfacfe94629d82ff3333bf039317bfc0dfde57cf645b6ebc297",
+        "byteLength": 3667,
+        "gitBlobId": "da2414c0d649f0f4848182902414066a278e824c",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/assets/hero.png",
+      "runSourceBytes": {
+        "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+        "byteLength": 13057,
+        "eol": "BINARY"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+        "byteLength": 13057,
+        "gitBlobId": "02251f4b956c55af2d76fd0788124d7eee2b45eb",
+        "eol": "BINARY"
+      },
+      "conversion": "IDENTITY"
+    },
+    {
+      "path": "frontend/src/assets/react.svg",
+      "runSourceBytes": {
+        "sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+        "byteLength": 4126,
+        "eol": "LF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+        "byteLength": 4126,
+        "gitBlobId": "6c87de9bb3358469122cc991d5cf578927246184",
+        "eol": "LF"
+      },
+      "conversion": "IDENTITY"
+    },
+    {
+      "path": "frontend/src/assets/vite.svg",
+      "runSourceBytes": {
+        "sha256": "2f1f6c6f90a0ef7422cbb4cfafcd8ad329c507a18afdc34cc21fa72179b9c54a",
+        "byteLength": 8710,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+        "byteLength": 8709,
+        "gitBlobId": "5101b674df391399da71c767aa5c976426c9dc7a",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/AuthInitializer.tsx",
+      "runSourceBytes": {
+        "sha256": "8712752b53ac2f0ccb0fdeb4e8a696406f826e0d855556dcde5ad5e67e520334",
+        "byteLength": 1682,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "0a6706e5dfc1d134d87bd12ea421d325fffbcd4277ba441caec7e1c8b46e236d",
+        "byteLength": 1633,
+        "gitBlobId": "425c1c9f848960e8ba7e14d60c783666150060d9",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/PageBoundary.tsx",
+      "runSourceBytes": {
+        "sha256": "807866f789cd7f4e92220f6fbfef9bb3460583c888d445be863260fbaa47a98a",
+        "byteLength": 648,
+        "eol": "LF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "807866f789cd7f4e92220f6fbfef9bb3460583c888d445be863260fbaa47a98a",
+        "byteLength": 648,
+        "gitBlobId": "9fb4058d81c16aa4828e5f163345e7ddabc722b8",
+        "eol": "LF"
+      },
+      "conversion": "IDENTITY"
+    },
+    {
+      "path": "frontend/src/components/ProtectedRoute.tsx",
+      "runSourceBytes": {
+        "sha256": "740ba38c8e59a7cb46d642d0dd0227c3b945cdb127e5d704833a522c59e6a767",
+        "byteLength": 875,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "da841a644122f23101703d75486f95bd6612b3096f05460254c0fe822ebb6a56",
+        "byteLength": 848,
+        "gitBlobId": "cdf966b2c8f02979919c423cc065b85f36a44028",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/VideoPlayer.tsx",
+      "runSourceBytes": {
+        "sha256": "9690a2eb15c7943add544d07845082dbb12d3919966f9c6afcdfc738706f3c1b",
+        "byteLength": 12003,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "073f4c3309e60fb22151cc8df49c8196d00aa2bcd32072583bddce6454ff2955",
+        "byteLength": 11693,
+        "gitBlobId": "06688b7e6716162fac7423f323c83ae4b9f481de",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/analytics/AdvancedAnalytics.tsx",
+      "runSourceBytes": {
+        "sha256": "1725e5bf8408d41cd7fcc88b79f4a164763afc7a6fc1aa0206b7173da9a4f850",
+        "byteLength": 1064,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "6b2f5dcb2f16e0798f0bb3016fd51df780280eb0bdc6e26b3983878f3fd4a1a8",
+        "byteLength": 1050,
+        "gitBlobId": "8224dc2e188b51b29b9220e50ac6d9ebe92928f0",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/analytics/AdvancedBarChart.tsx",
+      "runSourceBytes": {
+        "sha256": "2ac2d33ef032dbc400802493b5343d7a80889223313e61ce53d6d09661ff3082",
+        "byteLength": 1106,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "5f51d07b067a23f4b19b0b940da60c0349bbdaea651050dbb56e1ad4d63c1e27",
+        "byteLength": 1083,
+        "gitBlobId": "51159ca2331b35f8ef703852d1e02a363bc293e2",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/analytics/AdvancedOverviewPanel.tsx",
+      "runSourceBytes": {
+        "sha256": "5f86417b33a05f7491ef57ba90f17b85a77929cebea3e6e044c8b926e53ce086",
+        "byteLength": 3785,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "837807f0918cd521d010c34916321dea00ffb99a07ebda1fb54f593672dacede",
+        "byteLength": 3744,
+        "gitBlobId": "5565129653ce34a29b5bfbae1104a50d30dbca71",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/analytics/AdvancedShared.tsx",
+      "runSourceBytes": {
+        "sha256": "38ad23aa32449096d6617ce9306f9c173ca74a4f9c7663d9d766020ca05405e8",
+        "byteLength": 3222,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "124935ebf45e40e6177a8d861ce30d99d63f7a1c1a594d7b5b9375d0ac6a4a06",
+        "byteLength": 3177,
+        "gitBlobId": "88eb19f8c77ff04d000a9dbe23fbcc3971b63cc7",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/analytics/AnalyticsOverview.tsx",
+      "runSourceBytes": {
+        "sha256": "fd09beabde7d8ec4275e471bd93e0a322c5df2df6e1e774bc16b5ae0bd24388e",
+        "byteLength": 6620,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "335724f68c585e06130a1d1b74c06ea3e55a60b8e89355d7f619c6f38e496435",
+        "byteLength": 6434,
+        "gitBlobId": "d11077d9ff316522e8fac50c0927381b8e2cf844",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/analytics/ProgressChart.tsx",
+      "runSourceBytes": {
+        "sha256": "1df608d01f29771edada2375b2bd1614ea417746390f5c8e720d52a6f8459888",
+        "byteLength": 1628,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "89094543c1614b5c740807741fa155e2aa0e731c805de2c43182dfe923be1dc8",
+        "byteLength": 1564,
+        "gitBlobId": "5a83983024710a0197ab4c2e992146f932d2de6f",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/analytics/QuizAnalyticsPanel.tsx",
+      "runSourceBytes": {
+        "sha256": "f97ca645ea372df02aeae50e533c4c31da492011699de24c23d4230bf0ceab6a",
+        "byteLength": 2628,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "71070e06b0e11543f36c813f9142834b361fbaec571d2cceb5313a9b1110d229",
+        "byteLength": 2600,
+        "gitBlobId": "1b72ae507ae22118f776b7b38e2a8111419817ff",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/analytics/RiskStudentsPanel.tsx",
+      "runSourceBytes": {
+        "sha256": "2d9d1d12352a30defc4e65a8bb550ffce9e267a8fa56be097c83d0a67913a9b3",
+        "byteLength": 5162,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "bb01909247b1f626277fb5df8714a92b39262b3c35ac45ece737ba70eefba348",
+        "byteLength": 5111,
+        "gitBlobId": "1e8c610ed5de4d1063f86edb0fbc04902c025031",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/analytics/VideoAnalyticsPanel.tsx",
+      "runSourceBytes": {
+        "sha256": "74826ec0a456ffb39b6b14631759b0111567b362b7358c92db2f9041af73c7fd",
+        "byteLength": 5139,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "6a2234d753c1ea0d1db81bf274bb2cd7602b3b2b0f453b691ec7b7ebbee6c200",
+        "byteLength": 5086,
+        "gitBlobId": "9c4442feef710867d783692e6d1ceec1d1140eac",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/quiz/QuizEditor.tsx",
+      "runSourceBytes": {
+        "sha256": "80771b7984b8e33911aedf15afc01ca8e7d6fb2acd9fee599d5cec3e7752f14e",
+        "byteLength": 21274,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "72f1b1f2da060ce929c2134a6bb14eb554b260f36851a205580b5dea4e1dd2d7",
+        "byteLength": 20694,
+        "gitBlobId": "92e7f9f0c067559eaf7701c02431f7fe0eba1f6a",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/quiz/QuizPlayer.tsx",
+      "runSourceBytes": {
+        "sha256": "e649b00998e16ad5c0fc9c1db2342b6cc6831c944209193c84ed6e357e61f918",
+        "byteLength": 32370,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "eb3cbc9e7d73601bf14bce79e341f9bc455ca4ebadf67d92fad34356a3dbee4a",
+        "byteLength": 31649,
+        "gitBlobId": "2daa39dcdb4c11dbe52915e1bdeca0606d31b6cf",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/ui/button.tsx",
+      "runSourceBytes": {
+        "sha256": "5f06bd981938bcbc23ef34331a932b4f7bf2786551e1f5b53c60e465037f5a51",
+        "byteLength": 1959,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "c2b999a96781e6c932632bd089095368e973bf5602e1b1a62156b7d2b43f1e84",
+        "byteLength": 1902,
+        "gitBlobId": "65d4fcd9ca74240125c5f72cf84c873781141fea",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/ui/card.tsx",
+      "runSourceBytes": {
+        "sha256": "c58a39198aab485b7bec9dde033dca0b25be3fce06c00a101c2561dceff775a1",
+        "byteLength": 1904,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "525c4bb2c051987be64df0e92e1d90174912b219bf541e24ffbc4a3406de49e8",
+        "byteLength": 1828,
+        "gitBlobId": "cabfbfc59d955db9efc2049783cad4a71db55442",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/ui/dialog.tsx",
+      "runSourceBytes": {
+        "sha256": "8a4215777ab3e381c840c0708818dbf4799d6fe3ba44f39cbae0da0b3e0bcab1",
+        "byteLength": 3955,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "f9c982ed8114c253c6ca738043d3f455e89c6d65569e90c9415776d6b4d6be14",
+        "byteLength": 3835,
+        "gitBlobId": "9dbeaa096eef7b54a3272898770c4c32e00630af",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/ui/form.tsx",
+      "runSourceBytes": {
+        "sha256": "377975a4e6a9da67a52d097d59a03a398e9023a45cd5a5cc79de25b6bb6a4a92",
+        "byteLength": 4351,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "d50adf86568f76246f0f319c9e1e858627475563f6c1e38f5df7d4ee23958559",
+        "byteLength": 4175,
+        "gitBlobId": "1fe22e6f0be2750d1b5ec3efc7346fef4612b2e3",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/ui/input.tsx",
+      "runSourceBytes": {
+        "sha256": "cacc180f0367350b3fe134949e04a562e027878131faadabeb300148c6cd84fb",
+        "byteLength": 790,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "6299a6a387dc55e528aec4342deaea0b83f1ea3a365c135a31a18ee55334f441",
+        "byteLength": 768,
+        "gitBlobId": "69b64fb2455114c3eeda2d18741af0027b3c5e89",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/components/ui/label.tsx",
+      "runSourceBytes": {
+        "sha256": "ece819598d95360af8aedf36d90be41a93af49797240a6d6a69181180b095a76",
+        "byteLength": 734,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "e69cfc27d78c9ef31b248ab8ea4fa54327c1038843f70efb5cd85d54c0bf1e0e",
+        "byteLength": 710,
+        "gitBlobId": "683faa793819982d64e21cb2939666fd6d4a7b13",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/hooks/useAdvancedResource.ts",
+      "runSourceBytes": {
+        "sha256": "ecb1c064519dc798165c1110027cceab4cbd975fe56d4da910ac084507315f56",
+        "byteLength": 1192,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "90cb38aa2d7f02ae81c5554c6a3258dcbae20acbb4cccae5db76241d9754c525",
+        "byteLength": 1172,
+        "gitBlobId": "93d5361754538385f35ce11023dc34bf6785c858",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/hooks/useAuthActions.ts",
+      "runSourceBytes": {
+        "sha256": "644e45a831ca22e600fff577d3b60197e62782f68a566ccff95c7b2cd72fb1fc",
+        "byteLength": 520,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "0bd1742df6cfe3c930346f3f21c1b6ed355323ed2750ff55bfccedca11047cf4",
+        "byteLength": 504,
+        "gitBlobId": "7a13d9a4411abcf1f8e7c6213ad1e615b715c971",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "runSourceBytes": {
+        "sha256": "922faa44bb95f5f4533e26b5e9a453d0ba643852e27d741b9830a07ffc91ab42",
+        "byteLength": 1671,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "209436ae7a8665ffb845c1d8166ed4d6a0fa8b0467d6828590a684789c23bbaa",
+        "byteLength": 1595,
+        "gitBlobId": "db8e1942b54666559ec1fdf4d3655e139c3f5eba",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/layouts/AdminLayout.tsx",
+      "runSourceBytes": {
+        "sha256": "b66324fe5dbb605362b63225f03d0ec85dcd17103353f19ddf20c94fee12e541",
+        "byteLength": 989,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "d6b7c52f8b770d183d36279c0a9683e1986fbf8c07c836e0f23608d85f1a7017",
+        "byteLength": 965,
+        "gitBlobId": "45319da1b65e05a653202cbeba5585417c82486e",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/layouts/InstructorLayout.tsx",
+      "runSourceBytes": {
+        "sha256": "0d2b021f75d65ce2fd968d8af2bd8140a5cc3f434ff4cd7ac55561ffecc49926",
+        "byteLength": 2595,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "aff54c672b0b6416c5230bdd60ff58008f1451309b1c2f798fc62be781cf9bf4",
+        "byteLength": 2533,
+        "gitBlobId": "d889d16da68a95650a16ff09ce08cfc375ad3dfb",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/layouts/MainLayout.tsx",
+      "runSourceBytes": {
+        "sha256": "eb9b21700612346669f04689b7c6944626c4fc5fb62b12b0d9e3ffe3358fc0c2",
+        "byteLength": 518,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "9db19934bf5cfc23d631fe2129aeb9e7fabf21b7b6956166e145590212bf1926",
+        "byteLength": 501,
+        "gitBlobId": "445e37c7477c8acc05f6165a69e80358b2b42033",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/layouts/PublicLayout.tsx",
+      "runSourceBytes": {
+        "sha256": "75ee1597cb213560075d2597b0e5714ad0652d712e34415ee760ba6dbdbd8826",
+        "byteLength": 3274,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "565fc4d842e3839a29f92a7fd1a60b32e8f0fd80a86ef31b977cb50f56aec8f0",
+        "byteLength": 3191,
+        "gitBlobId": "67e9b84557c75e9a049664466c115181fb5f885d",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/layouts/StudentLayout.tsx",
+      "runSourceBytes": {
+        "sha256": "89f6991197b1368365c448779ae711091aee29d0f9a7561dfdfacdb6c02ad794",
+        "byteLength": 1275,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "07c5bc1278f74670bcb87a07f731c383c2b89936b26c649dc7af87bc5019c2cc",
+        "byteLength": 1248,
+        "gitBlobId": "4c4bb0582c8397be3a8a52af01451d05a2c0bdb4",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/lib/advancedAnalytics.ts",
+      "runSourceBytes": {
+        "sha256": "b102ad854c138f574b747b019e1375d8789b74165ec06dd1729773051be3ff77",
+        "byteLength": 2754,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "6c017affd44cb7f94c3d29490df5ec42734d4ce7a6458d3de04526176cbf2b97",
+        "byteLength": 2716,
+        "gitBlobId": "7e74077087d13738508b4e00726a32c38a201f6a",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/lib/analytics.ts",
+      "runSourceBytes": {
+        "sha256": "bceb42284208aa70153940f5bd517a27d1934e008482af4d3841534226715063",
+        "byteLength": 1129,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "22feea543c8bb0edccd9bc0cb6638cae9ec8d3593d8b7a936edcd320c75145b6",
+        "byteLength": 1089,
+        "gitBlobId": "2dfb8fb7c4f4e4d4938ab1480faf28292ab91092",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/lib/api.ts",
+      "runSourceBytes": {
+        "sha256": "57406fa71d557e56e449fa2bf793b0e26f94325b81a8a8ae6197471e11df85ed",
+        "byteLength": 998,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "5c5c516e7a38351bd41b5eb1219b7cd24b320db02b6364eb08376edc5499e8eb",
+        "byteLength": 963,
+        "gitBlobId": "a0466730e3f2555d3495a490ded5b209e39570f6",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/lib/errorHandler.ts",
+      "runSourceBytes": {
+        "sha256": "a6dbcd08aa91c134aebe2bca2ee8d21aeea5ef4dd67940e1a674bd79945bebce",
+        "byteLength": 703,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "37ea63cf94d4063cc1682f3b3d03f2ba2a34af69e435a5d04168850e99282189",
+        "byteLength": 675,
+        "gitBlobId": "6f2cb30a320000257dd333a93682910e6488c30b",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/lib/utils.ts",
+      "runSourceBytes": {
+        "sha256": "74a147991a119f1c4cdc25a4d9b22713632fa32eb136e55ab6939b006d71b9d6",
+        "byteLength": 172,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d",
+        "byteLength": 166,
+        "gitBlobId": "bd0c391ddd1088e9067844c48835bf4abcd61783",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/lib/watch-session.ts",
+      "runSourceBytes": {
+        "sha256": "27b2e604e300a35487c485493d2c6ea32474669f7a69889771217cf69947a9fc",
+        "byteLength": 3442,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "1f9cb633986d6409b2bb1fbb71f513e97170dd248e62e51a9a347f8bb36787e8",
+        "byteLength": 3356,
+        "gitBlobId": "96583d47556f6afb1336c328b3cd76db8d930bcb",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "runSourceBytes": {
+        "sha256": "484f93f3048565a86a47e308f5a12ee27aa12f5291f3b52a4bb5dc03d887dbc7",
+        "byteLength": 240,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2",
+        "byteLength": 230,
+        "gitBlobId": "bef5202a32cbd0632c43de40f6e908532903fd42",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/pages/Home.tsx",
+      "runSourceBytes": {
+        "sha256": "6c3c79d7e9b48a23ff0a3b80a8b48334670afb67e2a02b1001857d2b750b9f26",
+        "byteLength": 483,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "61b2855a21c550f1adc723a4886ae13144d386290593a4db86df54a9bc3ddfe2",
+        "byteLength": 467,
+        "gitBlobId": "397a4e63f2e4162631e55a96b539883ff237e5c3",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/pages/auth/Login.tsx",
+      "runSourceBytes": {
+        "sha256": "dd340aad04e216d1ace77459ce4ae86ae2667ee2e4cf4a83e5a05dc15d8b8751",
+        "byteLength": 10787,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "c1c105b49232f044c4283b6d251f43d5546ed977c3d3275e446715db2ba1662e",
+        "byteLength": 10562,
+        "gitBlobId": "1dbd43981b057ebe0a78741773faf344d92fd1d5",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/pages/auth/Register.tsx",
+      "runSourceBytes": {
+        "sha256": "252a7839fa33a243c6225b73474a036bcd0ebb23ec96684b9e0811216812e9e9",
+        "byteLength": 6455,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "e28e2101edf10593d76f04993709c408db15c79aebbf6ede8f3fc8149ca4e137",
+        "byteLength": 6294,
+        "gitBlobId": "36e56d25447da841339efff5e86227f28b135b57",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/pages/courses/CourseCatalog.tsx",
+      "runSourceBytes": {
+        "sha256": "6927bc5c7f3d672b5509c4e747973906b0d8de5e521c1147ef2e50e11a41bf67",
+        "byteLength": 8774,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "af62622908c402ab605b53d4e124f329a53bef752df4ff2b925a0b3b6729e8eb",
+        "byteLength": 8560,
+        "gitBlobId": "21a0489193409559325935486233ab4b36c4bbdd",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/pages/courses/CourseDetail.tsx",
+      "runSourceBytes": {
+        "sha256": "4d96b0ef66a97d491e4a5c8693581b17ffaec0d715411bd1ca49d8f131b5ef77",
+        "byteLength": 19283,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "10ba4c899b52f4c91a0f30089dbb8d2b7ac35e03dd31ea2e5267f48dea539c71",
+        "byteLength": 18808,
+        "gitBlobId": "51404d407ddba2148d6932b1447e52444d9d139f",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/pages/instructor/CourseEditor.tsx",
+      "runSourceBytes": {
+        "sha256": "1a9d5a780267070e0c169a567f1af0d01ef9d1eb2a35370ddb886e5f7905f1c4",
+        "byteLength": 13700,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "a830fda2130fb1ae53207ca90c14464aea65ed2095224da6c7382012b4406c7d",
+        "byteLength": 13374,
+        "gitBlobId": "75c2ce3fdf8321737343c1d81533029185112e21",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/pages/instructor/InstructorDashboard.tsx",
+      "runSourceBytes": {
+        "sha256": "3f6089ee680814ead728e547ae2578a850823170221530d197d0be544397dd06",
+        "byteLength": 17296,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "70dd95ca24dcc3ed302090d4c915cd5b17fbafa07458eadbabb340f24ee19b1f",
+        "byteLength": 16856,
+        "gitBlobId": "289b5b38e1d14a3a751ba4a36510651ebee499e7",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/pages/student/StudentDashboard.tsx",
+      "runSourceBytes": {
+        "sha256": "6f4c3dc1f58bb6bc335f686f088ed4bc2190b62e04f3eced9acbab96a1872ab8",
+        "byteLength": 13642,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "9d60ee91965084e18e9a79c9bdf515fb0fb3c7aa368046e43415608989459966",
+        "byteLength": 13329,
+        "gitBlobId": "92eef57c19ad46801646a92a1997a7ea0d342df2",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/store/authStore.ts",
+      "runSourceBytes": {
+        "sha256": "6184ed40d6281b9b8002ba137157314bb445f0172b7c04a673a73aff53d979b2",
+        "byteLength": 1051,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "a2bcac78ddaade1ff69f9ecc4b59f70cde248c5938b42d3c8498120228934ce3",
+        "byteLength": 1013,
+        "gitBlobId": "e1cb73de06e4ff9f090c42873f94ccb08b9d2687",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/tests/advanced-analytics.test.js",
+      "runSourceBytes": {
+        "sha256": "c20b93e9e9cb999cd5e0c1c2c6eb7715e6cf8a8ca5b4484a7e90d2007f098304",
+        "byteLength": 15261,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "ae4145a8194b026141ec033590c771846643cd97db65ea97202a4a3042c6f2b4",
+        "byteLength": 15023,
+        "gitBlobId": "97fca00e588e4dadfb703ab4a04f897bd1d1e157",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/tests/course-enroll-polish.test.js",
+      "runSourceBytes": {
+        "sha256": "bf3ca135e87bded50990174ce05d9b42a8505f6d3f99c73c427488815cceb25c",
+        "byteLength": 4024,
+        "eol": "LF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "bf3ca135e87bded50990174ce05d9b42a8505f6d3f99c73c427488815cceb25c",
+        "byteLength": 4024,
+        "gitBlobId": "bb7acc07bddf832b6425304ca8b8516a8eb49679",
+        "eol": "LF"
+      },
+      "conversion": "IDENTITY"
+    },
+    {
+      "path": "frontend/src/tests/course-enroll-race.test.js",
+      "runSourceBytes": {
+        "sha256": "9a330a59c03d5848278e84a5043ed406dafa325eed00e51c65eb0fc4374df91e",
+        "byteLength": 4971,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "d903d2b7eb8c5534acb9bff653ccb63688f9c4911b6059136dd89cb6366515a4",
+        "byteLength": 4848,
+        "gitBlobId": "07907b4ff0dfad051405fb5890bfd101923ee4e7",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/tests/fixtures/sprint7.ts",
+      "runSourceBytes": {
+        "sha256": "da5dfb126cefb99d66a66af37b247dd7dfdae3742282f178f181182581de11e3",
+        "byteLength": 4949,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "28c7d9bd33e936c635f76e467b7453e8a726bf38df291757da5250e74bf25891",
+        "byteLength": 4893,
+        "gitBlobId": "270ca42c01d134be526fbfd4b317cbfe8092f966",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/tests/helpers/previewAuth.ts",
+      "runSourceBytes": {
+        "sha256": "487a2fc1325dcf99516f8bc74abe5986d3f2c3a20511d97be936aafab3dbe783",
+        "byteLength": 594,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "0a0f31501f38727558a1980c9cfd76b6ef8e0ad5dd7f9eacbce955577ddb643f",
+        "byteLength": 576,
+        "gitBlobId": "b80bf39d2a3718086ecb2d79dfaec7929997306a",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/tests/helpers/render.js",
+      "runSourceBytes": {
+        "sha256": "d0741fc39f4a4ae9dd401feb926f76bcd760bbe9205c80053b4167a72c9679cd",
+        "byteLength": 3326,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "93b9f2336250fbcd3666e8636c45cc4d8083e32c13160fa84bd5e95e4d14d97d",
+        "byteLength": 3241,
+        "gitBlobId": "31f04aabfedd1338978f6f3a93908d053c5279c9",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/tests/instructor-analytics.test.js",
+      "runSourceBytes": {
+        "sha256": "09d8497fedf502c36a521d1143853c0b5dc0745ad0a1a70b8cf67fa4b1cacdd8",
+        "byteLength": 15662,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "75cf875c41e92898750477ad793d53d22e8f9adccda155ed0ea77d52bd12c357",
+        "byteLength": 15409,
+        "gitBlobId": "27f186d38574f069a8f19211551734d2b51850e9",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/tests/preview-auth.test.js",
+      "runSourceBytes": {
+        "sha256": "d3c9f6c82962f95915d1aa733d61600e9615b95b8b425d1d588e145b202b9263",
+        "byteLength": 1723,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "0a8910252b4c629c4803a4fdbac62b68f467315b6d8aa10f11130f3c4914098e",
+        "byteLength": 1690,
+        "gitBlobId": "a290422b109c0ed41feb3b7e389a8f52d171684b",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/tests/quiz-engine-ui.test.js",
+      "runSourceBytes": {
+        "sha256": "6a7843b0be035092a9e25063d65b5b94f6a8c1e61cb4772dbe0524f165e54f7a",
+        "byteLength": 32265,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "c63813974ce5a7d8983285a210906b311fb905ee5f9526101e604320b1e5dceb",
+        "byteLength": 31452,
+        "gitBlobId": "0c58b780c9b0b0596532489cfcce76680be3971a",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/tests/sprint7-preview.tsx",
+      "runSourceBytes": {
+        "sha256": "c17379c0010f94dfc905506d5d904e274dfeb7191562a345d8845d265cbc08c2",
+        "byteLength": 4233,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "7063fdadf7fe9b784f3efc6f0ce0952713819df34843bb056672ae9062337193",
+        "byteLength": 4184,
+        "gitBlobId": "4b6884997b26383ce122b73999a8ef801c4774ab",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/tests/video-player-retry.test.js",
+      "runSourceBytes": {
+        "sha256": "4ba989e33b182dee67f34a2b4ec45469a89cd8f695e42dd8cd2008a34ecf95dd",
+        "byteLength": 6975,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "62b1c13ac9bfac24b5e1e865e60f4cfa61356094da4c4827110461c8db3c249c",
+        "byteLength": 6793,
+        "gitBlobId": "643600aafe2947158524891936d088420c6cf11d",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/tests/watch-session.test.js",
+      "runSourceBytes": {
+        "sha256": "e2580cad2e16002536711e138c6e34604c09ec8def6cd2ba302fd761f68edab9",
+        "byteLength": 4024,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "e6c429112c11c9cdf21fd77f663e8a64fb2fae4e49efb90ae79d1bd636ba7ef5",
+        "byteLength": 3947,
+        "gitBlobId": "a7506213b2f3af71a80c86879ac216d6aa500801",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/types/advancedAnalytics.ts",
+      "runSourceBytes": {
+        "sha256": "4876f8f7f5a5a8e4676383375b07866b11297b60e38e21df6be9964a1f6209ca",
+        "byteLength": 2560,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "ba3770aba4a8b8d4e972533e81e350ef47bbe50cbafc5a77d0ab71ab27b1f7ed",
+        "byteLength": 2517,
+        "gitBlobId": "e929a9d39bd6026190aa689515e0e234cc5c6bc3",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/src/types/quiz.ts",
+      "runSourceBytes": {
+        "sha256": "c7ed69a9b86ec54d960f820f52624b5400923ed80097e0efe43cdf8bfb45025d",
+        "byteLength": 2971,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "e535339206b1b832678c0d1455797cf7cc9914794566bff0e29f2c3099579977",
+        "byteLength": 2838,
+        "gitBlobId": "f2619761b33c7b6281873b77eac0a4622dedf6fd",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/tailwind.config.js",
+      "runSourceBytes": {
+        "sha256": "3798eff44caeee06233bb44802a6dc67facc15f9bf1eaed5d3d36b05b64d714c",
+        "byteLength": 2585,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "1f67a4d225c86bbdb4db5803cfe8bf22bd2cdb2f5f88db2394f17764b6e93e80",
+        "byteLength": 2499,
+        "gitBlobId": "c5f9d6b4f16122b257bd7e2c77c002e288294071",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/tsconfig.app.json",
+      "runSourceBytes": {
+        "sha256": "7fe3979ac344cd6c96e7ac7d32751e7fc97d948a3cd62227c5528ec74ffa0f35",
+        "byteLength": 757,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "6ad01d9c6013b537efe5d84afb18a119f7b9faa35fd62397660be64309e1a7ab",
+        "byteLength": 726,
+        "gitBlobId": "3a84f77ae4c40db38a9b2afd87703867f8ffe609",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "runSourceBytes": {
+        "sha256": "e1a7516f87ea68cde709fb57889ab568442df943ca73db923f5dce0976f956bf",
+        "byteLength": 203,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "50623f1e644c57bc99d8b6fc575b71f65d6e82caa988d16ad1930485d8e37084",
+        "byteLength": 192,
+        "gitBlobId": "bdc487eb4f4644a98af0e3f121c87448420f5ac3",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/tsconfig.node.json",
+      "runSourceBytes": {
+        "sha256": "a9e6c7f6fd3ec455a6fe1d4fbb83091e774b62fe116008ab6d8c5e1e88af4629",
+        "byteLength": 581,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8",
+        "byteLength": 558,
+        "gitBlobId": "8455dcbc2c947322adef8783a42741878edaea9c",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "runSourceBytes": {
+        "sha256": "2711fc874e5b687b35c713f8b294a452a9861ffe797fbaf10e4b50e4b6c8e82e",
+        "byteLength": 291,
+        "eol": "CRLF"
+      },
+      "expectedGitCleanArtifact": {
+        "sha256": "96df8f06f62aad317767fa476af5fed698e0b89c4d68cfae867e920ef216e945",
+        "byteLength": 278,
+        "gitBlobId": "fbe4c6124b89f416ce544ced560e4fe9aad5cd2e",
+        "eol": "LF"
+      },
+      "conversion": "CRLF_TO_LF_ONLY"
+    }
+  ]
+}

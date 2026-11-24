@@ -61,6 +61,10 @@ export function PublicLayout() {
             )}
           </div>
         </div>
+        <nav aria-label="Điều hướng trên điện thoại" className="flex flex-wrap gap-4 border-t px-4 py-2 text-sm text-blue-700 md:hidden">
+          <Link to="/courses">Khám phá khóa học</Link>
+          {user && <Link to={`/${user.role}/dashboard`}>Khóa học của tôi</Link>}
+        </nav>
       </header>
 
       {/* Main Content Area */}
