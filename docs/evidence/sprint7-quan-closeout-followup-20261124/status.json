@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "date": "2026-11-24",
+  "branchHeadBeforeFollowup": "d2ad0783964f560057b7f1498d9249402799ada3",
+  "main": "5b4198a81bb556893ad02cfa7d78a45df03208de",
+  "officialPass": 0,
+  "sprint7": "NOT_READY_TO_CLOSE",
+  "decisions": {
+    "canonicalInput": "#168 exact raw/expected; no ad-hoc mapping during UI",
+    "acceptanceTarget": "Existing isolated local Compose; public/Neon rollout not a Sprint7 gate",
+    "loadHost": "Existing approved Linux same-host visible2CPU/8GiB profile; actual access unavailable in this session, no campaign started",
+    "loadGate": "Actual qualification + clean reset + monitoring review required; 600s configuration alone is not coverage",
+    "sharedRollout": "PENDING; no Neon writes authorized"
+  },
+  "pr167": {
+    "head": "186becbc711cb636b99880eb35b47f2f0c64bef2",
+    "status": "MERGED",
+    "mergeSha": "9d831cc",
+    "approvalUrl": "https://github.com/edutrack-lms/edutrack-lms/pull/167#pullrequestreview-6032955774"
+  },
+  "pr169": {
+    "head": "e0e8be9b0b174855a0e07ea9c03702e2160ce650",
+    "status": "MERGED",
+    "mergeSha": "5b4198a81bb556893ad02cfa7d78a45df03208de",
+    "independentTests": 82,
+    "build": "PASS",
+    "lint": "0errors/11warnings",
+    "newBrowserRun": false,
+    "newComposeRun": false
+  },
+  "pr168": {
+    "status": "OPEN_PENDING_OTHER_MEMBER_APPROVAL",
+    "selfApproval": false,
+    "mainSynchronized": true,
+    "canonicalPeer": "PENDING_LINH",
+    "apiDbSourceComparison": "298/298 +28SQL passed22Nov; not relabelled as a new24Nov official run"
+  },
+  "pr170": {
+    "head": "6e1eee68898ae6afa90b6b713fde79b4103acb70",
+    "findings": [
+      "Current-v2 label conflicts with historical Risk DTO/reasons/errors/query/SQL",
+      "Drop-off spec still says end-of-session frequency, contradicting max-position/open-session proxy"
+    ],
+    "merge": "BLOCKED_BY_CONTENT_REVIEW"
+  },
+  "remaining": [
+    {
+      "owner": "Linh",
+      "task": "Peer exact raw/expected hashes in canonical-inputs.json, source/default choices; correct170; cover independent missing boundary rows."
+    },
+    {
+      "owner": "Quân",
+      "task": "When peer receipt arrives, prepare new approved input bytes/hash and execute official runner. Do not set independence flag or copy historical PASS before review."
+    },
+    {
+      "owner": "An",
+      "task": "Use exact accepted #168 packs/clock for API-backed UI, including5progressDrows; reuse old candidate evidence only with original provenance."
+    },
+    {
+      "owner": "Tài",
+      "task": "Peer/replay168 and11AC/3E2E; verify mergedUI on realCompose; independently review API/DB/UI report."
+    },
+    {
+      "owner": "Tú",
+      "task": "Restore actualLinux host access, qualify telemetry, verify baseline and run3pairs100/1000VU. Review168 loader/DB. #50/51 separate rollout gate."
+    }
+  ]
+}

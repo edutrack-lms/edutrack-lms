@@ -1,0 +1,149 @@
+
+> edutrack-lms-fe@0.0.0 prebuild
+> npm test
+
+
+> edutrack-lms-fe@0.0.0 test
+> node --test src/tests/*.test.js
+
+✔ four clients preserve contract paths, paging/filter and cancellation signal (8.95475ms)
+✔ overview renders server module null/zero and fixed score bins, independent of learner data (126.859959ms)
+✔ empty overview preserves five zero bins and no-submission message (37.825875ms)
+✔ video exposes session sample, proxy limits and 10 bins; selecting no-sample video preserves null (57.6455ms)
+✔ quiz distinguishes attempts and learners, null and zero, and shows question success without answers (26.21825ms)
+✔ risk trusts server flag for rounded 50 and renders missing quiz and grace honestly (27.43775ms)
+✔ risk pagination/filter use server total and full-cohort summary; filter resets page (54.604459ms)
+✔ changing course cancels all previous requests and resets page/filter and selected video (56.831166ms)
+✔ a disabled panel has its own error/retry and does not remove other panels (41.997291ms)
+✔ HTTP 401 failure is an error, never empty data or leaked detail (21.295834ms)
+✔ HTTP 403 failure is an error, never empty data or leaked detail (17.583083ms)
+✔ HTTP 404 failure is an error, never empty data or leaked detail (16.416333ms)
+✔ HTTP 500 failure is an error, never empty data or leaked detail (43.325625ms)
+✔ HTTP 503 failure is an error, never empty data or leaked detail (16.600041ms)
+✔ HTTP network failure is an error, never empty data or leaked detail (15.218208ms)
+✔ out-of-range pages keep previous navigation and video/quiz paging are independent (49.052292ms)
+✔ chart uses null gaps and zero baseline, caps percentages at 100, and cleans up (4.274042ms)
+✔ late filter response cannot replace the currently selected risk level (26.104125ms)
+✔ empty risk filter keeps full summary instead of treating the cohort as empty (17.728375ms)
+✔ render failure is contained to its panel and retry can recover (50.276958ms)
+✔ dashboard keeps six S6 KPIs during panel failures, and learner paging/search never refetch aggregates (121.35775ms)
+✔ enrollment API failure is visible and the same action can retry successfully (325.800791ms)
+✔ accepted enrollment 201 with a failed refresh retries GET without duplicate POST (120.711042ms)
+✔ accepted enrollment 409 with a failed refresh retries GET without duplicate POST (118.093584ms)
+Lỗi lấy thông tin khóa học: { isAxiosError: true, response: { status: 503 } }
+✔ a late failed enrollment cannot put an error on the next course (70.860416ms)
+✔ failed course details can retry instead of leaving the learner on a dead end (60.0995ms)
+✔ guest enrollment entry remembers the course and does not POST without authentication (72.068208ms)
+✔ pending A -> B: B can enroll; late A 201 cannot replace B or reset B's pending state (526.836292ms)
+✔ pending A -> B: after late A 201, B's idle enrollment button remains enabled (81.58875ms)
+✔ staying on A: enrollment 201 refreshes course authorization as before (57.681ms)
+✔ pending A -> B: B can enroll; late A 409 cannot replace B or reset B's pending state (81.451333ms)
+✔ pending A -> B: after late A 409, B's idle enrollment button remains enabled (58.9345ms)
+✔ staying on A: enrollment 409 refreshes course authorization as before (63.126208ms)
+✔ changing course aborts the initial read and ignores its late response (37.035791ms)
+✔ missing metrics use explicit text while zero retains its unit (1.165ms)
+✔ completion and recorded watch time render absent DTO values with units (690.470667ms)
+✔ completion and recorded watch time render null DTO values with units (103.993625ms)
+✔ completion and recorded watch time render zero DTO values with units (94.861375ms)
+✔ completion and recorded watch time render positive DTO values with units (34.702417ms)
+✔ switching courses replaces completion and watch metrics with the new API response (109.180833ms)
+✔ progress buckets cover decimal boundaries and keep missing progress separate from zero (2.688792ms)
+✔ rendered headline metrics use whole-course API values even with one student on the page (50.2105ms)
+✔ rendered zero scores and rates are not replaced by a missing-data label (33.670083ms)
+✔ no enrollments renders zero counts, explicit missing metrics and no chart (42.629958ms)
+✔ filtering names changes only table rows, never metrics or distribution; next page resets filter (53.396417ms)
+✔ empty later page keeps whole-course metrics and allows returning to previous page (56.143583ms)
+✔ course-list error has retry; retry can resolve to no published courses (30.120167ms)
+✔ analytics loading, error and retry never render stale metrics (34.045958ms)
+✔ late response for course A is aborted and cannot overwrite course B (51.654ms)
+✔ published catalog is fully paginated and filtered by instructor; admin sees other instructors (58.673875ms)
+✔ course loading is announced before empty catalog resolves (20.990834ms)
+✔ real chart component preserves raw counts, starts scale at zero and destroys obsolete instances (4.399458ms)
+✔ chart failure retains metrics and the accessible source table (12.473542ms)
+✔ selecting the current course keeps loaded analytics and does not send a redundant request (32.901833ms)
+✔ preview isolates mock auth without changing a saved login (91.07725ms)
+✔ preview isolates mock auth without changing empty browser storage (14.152792ms)
+✔ Quiz Result: Khi score là 60 nhưng passed là false (ví dụ 59.995% làm tròn) -> UI phải hiển thị CHƯA ĐẠT (4.487125ms)
+✔ Quiz Result: Khi score là 60 và passed là true (đạt đúng 60.00%) -> UI hiển thị ĐẠT (0.118333ms)
+✔ Quiz Disclosure: Khi answersRevealed là false -> Ẩn đáp án đúng và điểm chi tiết từng câu (0.129375ms)
+✔ Quiz Disclosure: Khi answersRevealed là true -> Hiển thị đáp án đúng và awardedPoints (0.12ms)
+✔ Quiz Submit Payload: Dùng UUID thật của question và options, không dùng index (0.61375ms)
+✔ Course Progress: Kiểm tra tính toán và hiển thị thanh tiến độ hoàn thành (0.10225ms)
+✔ Instructor Dashboard: Tính đúng phân bố số lượng học viên theo 5 mốc tiến độ (CSS Buckets) (0.131417ms)
+✔ Quiz Selection: Xử lý chọn đáp án single và multiple choice chuẩn xác (0.150041ms)
+✔ Quiz Attempt Retention: Giữ nguyên bài làm dở khi tạm dừng và quay lại cùng attempt (0.151667ms)
+✔ Quiz Submit Lock: Khóa tương tác khi isSubmitting = true (0.118917ms)
+✔ Instructor Dashboard: Lọc chính xác khóa học của giảng viên, loại bỏ cờ || true (0.136583ms)
+✔ Student Dashboard: Thống kê số lượng hoàn thành và đang học dựa trên danh sách tổng thể (0.093625ms)
+✔ Component Test (CourseEditor): Tải UUID thật và gọi POST /lessons/:id/quiz với lessonId thật thay vì q1 (403.542208ms)
+✔ Component Test (QuizPlayer): Click chọn đáp án multiple choice toggle chính xác một lần, không double click (38.893792ms)
+✔ Component Test (QuizPlayer): Tạm dừng và tiếp tục cùng attempt không làm mất đáp án đã chọn (41.09775ms)
+Không thể cập nhật lại danh sách lượt nộp bài sau khi submit: Error: Network error on history fetch
+    at Object.get (file:///private/tmp/s7-quan-pr169-review-20261124/frontend/src/tests/quiz-engine-ui.test.js:512:48)
+    at handleSubmit (eval at load (file:///private/tmp/s7-quan-pr169-review-20261124/frontend/src/tests/helpers/render.js:43:5), <anonymous>:150:53)
+✔ Component Test (QuizPlayer): Submit thành công hiển thị màn hình kết quả ngay cả khi fetch history lỗi (44.102791ms)
+Lỗi tải danh mục khóa học: Error: API down
+    at Object.get (file:///private/tmp/s7-quan-pr169-review-20261124/frontend/src/tests/quiz-engine-ui.test.js:599:39)
+    at eval (eval at load (file:///private/tmp/s7-quan-pr169-review-20261124/frontend/src/tests/helpers/render.js:43:5), <anonymous>:32:19)
+    at Object.react_stack_bottom_frame (/Users/mac/edutrack-lms/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:25989:20)
+    at runWithFiberInDEV (/Users/mac/edutrack-lms/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:871:30)
+    at commitHookEffectListMount (/Users/mac/edutrack-lms/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:13249:29)
+    at commitHookPassiveMountEffects (/Users/mac/edutrack-lms/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:13336:11)
+    at commitPassiveMountOnFiber (/Users/mac/edutrack-lms/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:15484:13)
+    at recursivelyTraversePassiveMountEffects (/Users/mac/edutrack-lms/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:15439:11)
+    at commitPassiveMountOnFiber (/Users/mac/edutrack-lms/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:15519:11)
+    at flushPassiveEffects (/Users/mac/edutrack-lms/frontend/node_modules/react-dom/cjs/react-dom-client.development.js:18432:9)
+✔ Component Test (QuizPlayer): Giảng viên xem trước đề thi không bị sập trang khi /attempts trả 403 (35.648625ms)
+✔ Component Test (CourseCatalog): Bấm nút "Thử lại" kích hoạt gọi lại API fetch courses (31.375167ms)
+✔ Component Test (QuizPlayer): Đổi trang lịch sử (page 2) không làm mất active attempt và nút Tiếp tục (57.68325ms)
+✔ Component Test (StudentDashboard): Tải đủ các trang khi tổng số khóa > 100 để tính đúng số khóa hoàn thành (26.693541ms)
+✔ Component Test (InstructorDashboard): Tải đủ các trang catalog để không bỏ sót khóa của giảng viên ở trang 2 (53.456833ms)
+✔ VideoPlayer Retry: POST 100 đang chờ, pending nhận 120, POST 100 lỗi mạng -> retry phải gửi 120 thay vì 100 (1.147792ms)
+✔ VideoPlayer Unmount: Không kích hoạt timer retry ngầm sau khi đã rời player (0.160125ms)
+✔ real Watch tracker excludes pause, buffering and seeking; counts wall time at any playback rate (2.137375ms)
+✔ Watch tracker retries cumulative counter after network loss and stops on denied access (0.671792ms)
+✔ VideoPlayer mounts the actual tracker; instructor preview produces no Watch traffic (101.888875ms)
+ℹ tests 82
+ℹ suites 0
+ℹ pass 82
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2421.265666
+
+> edutrack-lms-fe@0.0.0 build
+> tsc -b && vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 2071 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                0.54 kB │ gzip:   0.33 kB
+dist/assets/index-DiQuZ7AR.css                36.50 kB │ gzip:   7.55 kB
+dist/assets/chevron-down-ZRJjaqll.js           0.15 kB │ gzip:   0.15 kB
+dist/assets/chevron-left-taCnGmUS.js           0.15 kB │ gzip:   0.16 kB
+dist/assets/clock-Dp0NnuOi.js                  0.19 kB │ gzip:   0.18 kB
+dist/assets/search-DltAawNc.js                 0.20 kB │ gzip:   0.18 kB
+dist/assets/circle-check-CMCRTUKB.js           0.23 kB │ gzip:   0.20 kB
+dist/assets/award-DWOoFREZ.js                  0.30 kB │ gzip:   0.24 kB
+dist/assets/book-open-7rcFCTLt.js              0.31 kB │ gzip:   0.24 kB
+dist/assets/circle-alert-P5-HBlJD.js           0.40 kB │ gzip:   0.27 kB
+dist/assets/lock-BxuzpaWB.js                   0.49 kB │ gzip:   0.33 kB
+dist/assets/input-JUsESV_C.js                  0.62 kB │ gzip:   0.39 kB
+dist/assets/ProgressChart-BWXMoQLD.js          0.83 kB │ gzip:   0.58 kB
+dist/assets/card-Drl3V5mz.js                   1.06 kB │ gzip:   0.41 kB
+dist/assets/label-CHAstS4F.js                  1.19 kB │ gzip:   0.70 kB
+dist/assets/Register-DVxfGOBH.js               4.19 kB │ gzip:   1.56 kB
+dist/assets/CourseCatalog-eaS3ODXs.js          5.87 kB │ gzip:   2.25 kB
+dist/assets/jsx-runtime-B-hcVAMW.js            8.55 kB │ gzip:   3.26 kB
+dist/assets/StudentDashboard-mjM9WHc0.js       9.19 kB │ gzip:   2.87 kB
+dist/assets/CourseEditor-Bxs9CRBo.js          20.69 kB │ gzip:   5.80 kB
+dist/assets/CourseDetail-545Cbwgn.js          35.17 kB │ gzip:   9.70 kB
+dist/assets/Login-D9ROCkhI.js                 43.94 kB │ gzip:  15.00 kB
+dist/assets/errorHandler-D20DMo7N.js          89.63 kB │ gzip:  24.56 kB
+dist/assets/InstructorDashboard-ZmYA0QQI.js  184.56 kB │ gzip:  61.45 kB
+dist/assets/index-RDEohY8K.js                346.80 kB │ gzip: 112.87 kB
+
+✓ built in 625ms

@@ -93,3 +93,17 @@ node tests/sprint7/official/merged-source-check.cjs /ABS/PRIVATE/new-intake /ABS
 ```
 
 Runner mới luôn dùng collection technical và báo trạng thái peer Pending. Sau khi Linh/Tài review từng raw/expected cùng hash/clock, lưu xác nhận theo [peer handoff](evidence/sprint7-quan-source-comparison-20261122/handoff.json), rồi chạy quy trình official §2 trên input đã duyệt; mọi thay đổi bytes/metadata phải cập nhật binding hash, không sửa artifact lịch sử tại chỗ. An kiểm UI với đúng gói được nhận. Chưa dùng kết quả mới để đóng #14/#15/#43/#44/#47/#48 hoặc nhận NFR-05 PASS.
+
+## 6. Quyết định gói dùng chung và tích hợp — 24/11/2026
+
+Quân chọn **nguyên bytes của ba gói AB/C/D trong #168** làm đầu vào bàn giao chung, có hash/clock/expected/actual tại [canonical-inputs.json](evidence/sprint7-quan-closeout-followup-20261124/canonical-inputs.json). Đây là quyết định về UUID/metadata và đầu vào kiểm, chưa phải lời xác nhận peer của Linh. Không đổi `independentFromImplementation=false` trong raw lịch sử và không tăng `officialPass` trước khi review.
+
+Đã đối chiếu candidate C/D từ #169: C chỉ khác author và bảy started_at; D chỉ khác author và mười UUID progress. Không có khác biệt giá trị nghiệp vụ progress. [Delta từng trường](evidence/sprint7-quan-closeout-followup-20261124/an-cd-peer-delta.json) giúp Linh/An/Tài kiểm một lần. Chốt UUID synthetic của #168 để không sinh bộ thứ ba; C started_at bằng tracking_started_at như giả định đã công khai ở §5. Candidate và các lượt evidence cũ của An giữ nguyên nguồn, không sửa hash để hợp với lựa chọn mới.
+
+Linh xác nhận từng key AB/C/D, rawSha256, expectedSha256, asOf và mapping/defaults; sửa input nếu có sai khác thật. Sau peer, Quân tạo **file input mới** với khai báo độc lập đã được nhận và expected binding hash tương ứng, giữ nguyên các assertion từ nguồn Linh, rồi chạy runner §2. Không dùng cờ tự khai thay chứng cứ review. An có thể chuẩn bị/chạy đối chiếu UI trên gói chung ngay, nhưng report vẫn ghi Pending peer cho tới khi có xác nhận; Tài thực hiện replay độc lập và tổng hợp 11 AC/3 E2E.
+
+Khi chạy ở máy khác, dựng PostgreSQL test riêng và nạp đúng file raw của gói chung. Chạy `merged-source-check.cjs` như §5 để có actual/schema và access.private.json trên chính máy đó; sau đó dùng `sprint7-official-serve.cjs` như §3. Không gửi access file, token hoặc connection URL của máy Quân lên nhóm; URL loopback của máy Quân không phải view dùng được từ máy An/Tài. View technical cũng không tự trở thành official khi đổi tên file.
+
+Main sau #167/#169 là `5b4198a81bb556893ad02cfa7d78a45df03208de`. #167 đã Approve/merge công cụ; #169 đã Approve/merge code/UI polish và candidate theo Refs, không đóng issue nghiệm thu. Review local #169 đạt82/82,buildPASS,lint0errors/11warnings; không nhận là rerun53browser/Compose. Nhánh #168 đã merge main mới, vẫn cần một thành viên khác Approve; Quân không tự duyệt PR của mình. Kết quả298/298 và28SQL ngày22/11 giữ đúng nguồn, không gắn thành lượt official mới ngày24/11.
+
+Host tải thật vẫn chưa truy cập được trong phiên này. Tú cần khôi phục/chỉ định host Linux theo profile đã chốt, xác minh lại actual PID/start/cgroup/process trees/monitoring/baseline rồi mới qualification và sáu run. Không thay host bằng máy Mac/Docker khác rồi gắn kết quả vào envelope2CPU/8GiB cũ. #50/#51 vẫn là gate rollout riêng, không chặn nghiệm thu chức năng Compose local và không cho phép tự apply lên Neon.
