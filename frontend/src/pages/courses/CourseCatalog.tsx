@@ -75,8 +75,8 @@ export function CourseCatalog() {
       
       {/* 1. Header Khám phá */}
       <div className="flex items-center gap-3 mb-8">
-        <BookOpen className="h-8 w-8 text-blue-600" />
-        <h1 className="text-3xl font-bold text-gray-900 tracking-tight uppercase">Khám Phá Khóa Học</h1>
+        <BookOpen className="h-8 w-8 shrink-0 text-blue-600" />
+        <h1 className="min-w-0 break-words text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight uppercase">Khám Phá Khóa Học</h1>
       </div>
 
       {/* 2. Thanh Công cụ (Toolbar) */}

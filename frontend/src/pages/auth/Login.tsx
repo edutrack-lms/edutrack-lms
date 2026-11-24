@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate, Link } from "react-router-dom"
+import { useNavigate, useLocation, Link } from "react-router-dom"
 import { z } from "zod"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -29,6 +29,7 @@ type LoginFormValues = z.infer<typeof loginSchema>
 
 export function Login() {
   const navigate = useNavigate()
+  const location = useLocation()
   const setAuth = useAuthStore((state) => state.setAuth)
   const [isLoading, setIsLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState("")
@@ -54,7 +55,9 @@ export function Login() {
       setAuth(user, accessToken, refreshToken)
 
       // 3. Phân luồng theo Role từ API trả về (chữ thường)
-      if (user.role === "admin") navigate("/admin/dashboard")
+      const returnTo = location.state?.from
+      if (typeof returnTo === 'string' && /^\/courses\/[A-Za-z0-9_-]+$/.test(returnTo)) navigate(returnTo, { replace: true })
+      else if (user.role === "admin") navigate("/admin/dashboard")
       else if (user.role === "instructor") navigate("/instructor/dashboard")
       else navigate("/student/dashboard")
 

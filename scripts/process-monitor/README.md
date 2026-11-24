@@ -83,8 +83,9 @@ python3 scripts/process-monitor/monitor.py "$PRIVATE_CONFIG" "$NEW_PRIVATE_OUTPU
 The monitor explicitly uses the local Unix Docker socket and clears only Docker
 endpoint/TLS selectors in its subprocess environment. It preserves proxy and
 Docker configuration. It never uses full Docker inspect output or reads container
-environment. Duration is capped at 30 seconds; individual subprocesses time out
-after five seconds. Actual capture spans/gaps, rather than an assumed cadence,
+environment. Qualification captures are capped at 30 seconds; campaign captures
+are capped at 600 seconds. Individual subprocesses time out after five seconds.
+Actual capture spans/gaps, rather than an assumed cadence,
 are recorded. Failed captures preserve already collected private samples.
 
 ## Interpretation
@@ -112,3 +113,21 @@ are recorded. Failed captures preserve already collected private samples.
   do not mean performance acceptance, resource reservation or permission to run
   three baseline/load pairs. Review raw spans, role identities, cgroup scope,
   source hashes and the declared seed/asOf/profile first.
+
+## Campaign telemetry follow-up
+
+After peer qualification, `purpose: "campaign"` permits an explicitly bounded
+1–600 second capture; `purpose: "qualification"` remains capped at 30 seconds.
+The report records its measurement purpose and a distinct campaign-capture kind.
+It still never starts a load, sets monitoringValid/fixtureResetVerified, or grants
+performance acceptance. All private-file, role identity, local Docker and binary
+hash checks remain active.
+
+Plan the capture window against the actual generator lifetime: start monitoring
+while all roles are alive and cover the steady window with surrounding samples.
+Keep setup/warmup/cooldown boundaries and any missing coverage explicit. A stopped
+or replaced role still fails capture and preserves collected samples; do not
+weaken identity checks to extend a report after the target has stopped.
+
+Changing mode alone does not qualify a 390-second run. Prove coverage, sampling
+gaps, stable bindings, fresh VU/pool points and a clean reset on the actual host.

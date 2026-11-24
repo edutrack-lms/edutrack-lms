@@ -1,0 +1,85 @@
+{
+  "recordedAt": "2026-11-22T03:01:00.584706+00:00",
+  "kind": "OFFLINE_CAMPAIGN_PATCH_REVIEW_NOT_HOST_QUALIFICATION",
+  "baseSha": "d054b482a350ab62948d2d0b7a5cb96d3a243b5e",
+  "baseTreeSha": "ae52b60bdcc1cd9f40e8bc1259d9f70810594927",
+  "sourceScope": "Three source files fetched at exact base SHA; isolated source snapshot, not full application checkout",
+  "archiveSha256": "a8602857338ef985e4aaa047be1f8226958bf9e21df350d80163cd9f5f8e10b7",
+  "manifestFilesVerified": [
+    {
+      "file": "README.txt",
+      "bytes": 8852,
+      "sha256": "48ba5fa932add6bf139f19988b7bc9ff830e8e9fa0f24aff347e58bd85658e6c"
+    },
+    {
+      "file": "campaign-capture.patch",
+      "bytes": 10172,
+      "sha256": "693c4cbafe89a42411bd50255fd09ae2e2983b07fcaec729e1a7cec3d3bebc07"
+    },
+    {
+      "file": "campaign-profile.json",
+      "bytes": 3259,
+      "sha256": "0fbfb7a7eee485d304cda5cb8e8b0b8c968693dceb7a4325290ad08a73b85963"
+    },
+    {
+      "file": "monitor-config.template.json",
+      "bytes": 536,
+      "sha256": "3f32f0b38a6d34071902cf53f4ad99e48c6e463773e8412497e588a9b2ca79c1"
+    },
+    {
+      "file": "resource-peer-review.json",
+      "bytes": 2603,
+      "sha256": "8599e905c86656736c18999ed1654a6c0733208d03df0aea46ca74d0ea6d5fb5"
+    },
+    {
+      "file": "six-run-ledger.template.json",
+      "bytes": 1835,
+      "sha256": "36a215e020ea5963a06b441dd5833867b67eec2bca60227a3d6ce7d80cbdabcb"
+    }
+  ],
+  "applyCheck": "PASS against exact base source files before patch; README duration wording clarified afterwards",
+  "tests": {
+    "python": {
+      "passed": 15,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "goRerun": false,
+    "campaignMockIsLiveEvidence": false
+  },
+  "environment": {
+    "dockerCliAvailable": false,
+    "dockerSocketPresent": false,
+    "cgroupMountPresent": false,
+    "k6Available": false,
+    "psqlAvailable": false,
+    "trustedGoCompilerVerified": false
+  },
+  "qualificationExecuted": false,
+  "campaignRunsExecuted": 0,
+  "fullCampaignAllowed": false,
+  "nfr05": "NOT_EVALUATED",
+  "officialPass": 0,
+  "files": [
+    {
+      "path": "scripts/process-monitor/monitor.py",
+      "bytes": 20017,
+      "sha256": "b2de0ba55550597fd6f2631f76b8be9963a36b08843a84e3864983376380c7a1"
+    },
+    {
+      "path": "scripts/process-monitor/test_monitor.py",
+      "bytes": 9997,
+      "sha256": "c874f0e41c85dc177018948425e0f1cea9dda8ccaf74c7ff90992408f21e8000"
+    },
+    {
+      "path": "scripts/process-monitor/README.md",
+      "bytes": 6870,
+      "sha256": "fb71ca2f1f314006a04df79162757408e89f4304006fac7621eb64885cbaa547"
+    },
+    {
+      "path": "docs/evidence/sprint7-tu-campaign-preparation-20261122/python-controls.txt",
+      "bytes": 2306,
+      "sha256": "fc4c8a952d470d92481a4b3472b006975a3181a87d73ddeb3d16175b031ba6e2"
+    }
+  ]
+}

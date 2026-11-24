@@ -48,6 +48,9 @@ export function InstructorLayout() {
             </Button>
           </div>
         </div>
+        <nav aria-label="Điều hướng giảng viên trên điện thoại" className="flex flex-wrap gap-4 border-t px-4 py-2 text-sm text-blue-700 md:hidden">
+          <Link to="/instructor/dashboard">Thống kê khóa học</Link><Link to="/courses">Danh mục khóa học</Link>
+        </nav>
       </header>
 
       {/* Main Content Area */}

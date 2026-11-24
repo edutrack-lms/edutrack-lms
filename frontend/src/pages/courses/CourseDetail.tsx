@@ -68,6 +68,8 @@ export function CourseDetail() {
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isEnrolling, setIsEnrolling] = useState(false)
+  const [loadAttempt, setLoadAttempt] = useState(0)
+  const [enrollmentIssue, setEnrollmentIssue] = useState<{ message: string; refreshOnly: boolean } | null>(null)
   
   // Lưu active lesson id
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null)
@@ -94,6 +96,7 @@ export function CourseDetail() {
     setErrorMessage(null)
     setIsLoading(true)
     setIsEnrolling(false) // Reset trạng thái Enroll khi đổi course để tránh nút B bị disabled do response cũ của A
+    setEnrollmentIssue(null)
 
     fetchCourseData(id || '', controller.signal)
       .catch((error: any) => {
@@ -116,7 +119,7 @@ export function CourseDetail() {
       isCurrent = false
       controller.abort()
     }
-  }, [id, fetchCourseData])
+  }, [id, fetchCourseData, loadAttempt])
 
   // Xác định quyền xem nội dung và theo dõi tiến độ
   const isOwner = user?.role === 'instructor' && user?.id === course?.instructorId
@@ -168,31 +171,34 @@ export function CourseDetail() {
 
   const handleEnroll = async () => {
     if (!user) {
-      navigate("/login")
+      navigate("/login", { state: { from: `/courses/${id}` } })
       return
     }
     
     const targetCourseId = id
+    let accepted = enrollmentIssue?.refreshOnly === true
     setIsEnrolling(true)
+    setEnrollmentIssue(null)
     try {
-      await api.post(`/courses/${targetCourseId}/enroll`)
+      if (!accepted) {
+        try {
+          await api.post(`/courses/${targetCourseId}/enroll`)
+        } catch (error: any) {
+          if (error.response?.status !== 409) throw error
+        }
+        accepted = true
+      }
       const res = await api.get(`/courses/${targetCourseId}`)
       if (currentCourseIdRef.current === targetCourseId) {
         setCourse(res.data)
       }
     } catch (error: any) {
-      if (error.response?.status === 409) {
-        console.warn("Bạn đã enroll khóa học này rồi!")
-        try {
-          const res = await api.get(`/courses/${targetCourseId}`)
-          if (currentCourseIdRef.current === targetCourseId) {
-            setCourse(res.data)
-          }
-        } catch {
-          // Bỏ qua lỗi fetch lại nếu có
-        }
-      } else {
-        console.error("Lỗi enroll:", error)
+      if (currentCourseIdRef.current === targetCourseId) {
+        setEnrollmentIssue({ refreshOnly: accepted, message: accepted
+          ? "Đăng ký đã được ghi nhận, nhưng chưa tải được nội dung. Vui lòng tải lại khóa học."
+          : error.response?.status === 403
+            ? "Bạn không có quyền đăng ký khóa học này."
+            : "Không thể đăng ký khóa học. Vui lòng thử lại." })
       }
     } finally {
       if (currentCourseIdRef.current === targetCourseId) {
@@ -301,21 +307,22 @@ export function CourseDetail() {
         {course.image ? (
           <img src={course.image} alt="Course Banner" className="w-full h-full object-cover" />
         ) : (
-          <div className="text-3xl font-bold text-gray-300 uppercase">{course.title}</div>
+          <div className="min-w-0 p-4 text-center text-3xl font-bold text-gray-400 uppercase break-words">{course.title}</div>
         )}
       </div>
     )
   }
 
   if (isLoading) {
-    return <div className="p-20 text-center"><Loader2 className="h-10 w-10 animate-spin text-blue-600 mx-auto" /></div>
+    return <div role="status" className="p-12 text-center"><Loader2 className="h-10 w-10 animate-spin text-blue-600 mx-auto" /><p>Đang tải khóa học...</p></div>
   }
 
   if (errorMessage || !course) {
     return (
-      <div className="p-20 text-center">
+      <div role="alert" className="p-8 text-center">
         <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
         <div className="text-xl text-red-600 font-semibold">{errorMessage || "Không tìm thấy khóa học!"}</div>
+        <Button className="mt-4" onClick={() => setLoadAttempt(value => value + 1)}>Thử lại</Button>
       </div>
     )
   }
@@ -356,23 +363,24 @@ export function CourseDetail() {
         {renderHeroSection()}
         
         <div className="p-6 sm:p-8">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight uppercase mb-2">
+          <h1 className="min-w-0 break-words text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight uppercase mb-2">
             {activeLesson ? activeLesson.title : course.title}
           </h1>
           {!activeLesson && (
-            <div className="flex items-center gap-2 text-lg text-gray-600 mb-8">
+            <div className="flex flex-wrap items-center gap-2 text-lg text-gray-600 mb-8">
               <GraduationCap className="h-6 w-6 text-blue-600" />
-              Instructor: <span className="font-semibold text-gray-900">{course.instructorId}</span>
+              Instructor: <span className="min-w-0 break-all font-semibold text-gray-900">{course.instructorId}</span>
             </div>
           )}
           
-          {user?.role === 'student' && !canViewContent && (
+          {enrollmentIssue && <p role="alert" className="mt-4 text-red-700">{enrollmentIssue.message}</p>}
+          {(!user || user.role === 'student') && !canViewContent && (
             <Button 
               onClick={handleEnroll} 
               disabled={isEnrolling}
               className="bg-blue-600 hover:bg-blue-700 h-12 px-8 text-lg font-bold transition-all shadow-md hover:shadow-lg mt-4"
             >
-              {isEnrolling ? "ĐANG XỬ LÝ..." : "ENROLL NOW"}
+              {isEnrolling ? "ĐANG XỬ LÝ..." : !user ? "Đăng nhập để đăng ký" : enrollmentIssue?.refreshOnly ? "TẢI LẠI KHÓA HỌC" : "ENROLL NOW"}
             </Button>
           )}
           {user?.role === 'student' && canViewContent && !activeLesson && (
@@ -417,10 +425,10 @@ export function CourseDetail() {
               <div className="border-t border-gray-100 bg-white">
                 <ul className="flex flex-col">
                   {module.lessons?.map((item) => (
-                    <li 
-                      key={item.id} 
+                    <li key={item.id}>
+                    <button type="button"
                       onClick={() => setActiveLessonId(item.id)}
-                      className={`flex items-center gap-4 p-4 cursor-pointer border-b border-gray-50 last:border-0 transition-colors ${activeLessonId === item.id ? 'bg-blue-50' : 'hover:bg-gray-50'}`}
+                      className={`flex w-full items-center gap-4 p-4 text-left cursor-pointer border-b border-gray-50 transition-colors ${activeLessonId === item.id ? 'bg-blue-50' : 'hover:bg-gray-50'}`}
                     >
                       {item.type === 'video' ? (
                         <PlayCircle className={`h-6 w-6 flex-shrink-0 ${activeLessonId === item.id ? 'text-blue-600' : 'text-blue-500'}`} />
@@ -428,9 +436,9 @@ export function CourseDetail() {
                         <HelpCircle className={`h-6 w-6 flex-shrink-0 ${activeLessonId === item.id ? 'text-purple-600' : 'text-purple-500'}`} />
                       )}
                       
-                      <div className="flex flex-col w-full">
+                      <div className="flex min-w-0 flex-col w-full">
                         <div className="flex items-center justify-between">
-                          <span className={`font-medium ${activeLessonId === item.id ? 'text-blue-800' : 'text-gray-700'}`}>
+                          <span className={`min-w-0 break-words font-medium ${activeLessonId === item.id ? 'text-blue-800' : 'text-gray-700'}`}>
                             {item.title} {item.duration && <span className="text-gray-500 font-normal">({item.duration})</span>}
                           </span>
                           {item.type === 'quiz' && item.quizStatus === 'draft' && (
@@ -451,7 +459,7 @@ export function CourseDetail() {
                           </div>
                         )}
                       </div>
-                    </li>
+                    </button></li>
                   ))}
                   {(!module.lessons || module.lessons.length === 0) && (
                     <li className="p-4 text-slate-500 italic">Chưa có bài học nào trong module này.</li>

@@ -1,0 +1,664 @@
+{
+  "scope": "OFFLINE_BUILD_ARTIFACT_SIZE",
+  "checkoutSha": "b3173bbb8a45d72801d581851742b26e8f87049e",
+  "frontendWorkingTreeDirty": true,
+  "frontendSourceManifest": [
+    {
+      "path": "frontend/.env.example",
+      "bytes": 200,
+      "sha256": "21c5f0aaa320e99f467faf43e6691f95ab6202bb99ea6e71bff4f6e745b34868"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "bytes": 277,
+      "sha256": "d50ab07e11fa4bf3b1c7c3312e1d7baeab56cca756832ccf40476823ad2a38b7"
+    },
+    {
+      "path": "frontend/.oxlintrc.json",
+      "bytes": 253,
+      "sha256": "3f46d4038fd69c0011da897b887d747e3d66f0bbda8b523a54891fbd473d67ef"
+    },
+    {
+      "path": "frontend/README.md",
+      "bytes": 1310,
+      "sha256": "65f69f5db6b503d24978f4d7c97c35b3883240a4eb67ce25a483ce356df0e87d"
+    },
+    {
+      "path": "frontend/components.json",
+      "bytes": 417,
+      "sha256": "f875e76003de446d06f53a62f89cea68468260d962e48e9d9f492a15c3a4be51"
+    },
+    {
+      "path": "frontend/index.html",
+      "bytes": 380,
+      "sha256": "683ebac5b8db612871bb365c4cda9d94566b66d4f758326e9899be56e6543c2e"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 138077,
+      "sha256": "e4f377405e885ace0f4e75383365016f55436e4bd06a18ef87f1f87f16de539c"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 1297,
+      "sha256": "627a3e7a7256e8922f61edf38bd3010d48ad78cf4b59706f0a10ecf7492a4cc4"
+    },
+    {
+      "path": "frontend/postcss.config.js",
+      "bytes": 86,
+      "sha256": "374f669f08b18e67d0a7264fa45b71228017e604fe7f6db8a5c1bd5ba27e5c98"
+    },
+    {
+      "path": "frontend/public/favicon.svg",
+      "bytes": 9522,
+      "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
+    },
+    {
+      "path": "frontend/public/icons.svg",
+      "bytes": 5055,
+      "sha256": "7ca2d67c9c3aebf50cdc8709ee8aacf8cdb8cc7ea6325ea94939caef5da1c53d"
+    },
+    {
+      "path": "frontend/sprint7-preview.html",
+      "bytes": 311,
+      "sha256": "2a5fd21dc4bee965b00eb72b392fb0479c5f24f2eefabfd23732c55175b741fa"
+    },
+    {
+      "path": "frontend/src/App.css",
+      "bytes": 3075,
+      "sha256": "c2571ce7245629994b8adc84f6c48e1920f047a4e7e29c89a4aeb51eeb1b5433"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "bytes": 3739,
+      "sha256": "3d62c62c5f077196bc3aa7f2abbcb8e556d49904bf361aa76ce95ba1e5fa88e5"
+    },
+    {
+      "path": "frontend/src/assets/hero.png",
+      "bytes": 13057,
+      "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c"
+    },
+    {
+      "path": "frontend/src/assets/react.svg",
+      "bytes": 4126,
+      "sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5"
+    },
+    {
+      "path": "frontend/src/assets/vite.svg",
+      "bytes": 8710,
+      "sha256": "2f1f6c6f90a0ef7422cbb4cfafcd8ad329c507a18afdc34cc21fa72179b9c54a"
+    },
+    {
+      "path": "frontend/src/components/AuthInitializer.tsx",
+      "bytes": 1682,
+      "sha256": "8712752b53ac2f0ccb0fdeb4e8a696406f826e0d855556dcde5ad5e67e520334"
+    },
+    {
+      "path": "frontend/src/components/PageBoundary.tsx",
+      "bytes": 648,
+      "sha256": "807866f789cd7f4e92220f6fbfef9bb3460583c888d445be863260fbaa47a98a"
+    },
+    {
+      "path": "frontend/src/components/ProtectedRoute.tsx",
+      "bytes": 875,
+      "sha256": "740ba38c8e59a7cb46d642d0dd0227c3b945cdb127e5d704833a522c59e6a767"
+    },
+    {
+      "path": "frontend/src/components/VideoPlayer.tsx",
+      "bytes": 12003,
+      "sha256": "9690a2eb15c7943add544d07845082dbb12d3919966f9c6afcdfc738706f3c1b"
+    },
+    {
+      "path": "frontend/src/components/analytics/AdvancedAnalytics.tsx",
+      "bytes": 1064,
+      "sha256": "1725e5bf8408d41cd7fcc88b79f4a164763afc7a6fc1aa0206b7173da9a4f850"
+    },
+    {
+      "path": "frontend/src/components/analytics/AdvancedBarChart.tsx",
+      "bytes": 1106,
+      "sha256": "2ac2d33ef032dbc400802493b5343d7a80889223313e61ce53d6d09661ff3082"
+    },
+    {
+      "path": "frontend/src/components/analytics/AdvancedOverviewPanel.tsx",
+      "bytes": 3785,
+      "sha256": "5f86417b33a05f7491ef57ba90f17b85a77929cebea3e6e044c8b926e53ce086"
+    },
+    {
+      "path": "frontend/src/components/analytics/AdvancedShared.tsx",
+      "bytes": 3222,
+      "sha256": "38ad23aa32449096d6617ce9306f9c173ca74a4f9c7663d9d766020ca05405e8"
+    },
+    {
+      "path": "frontend/src/components/analytics/AnalyticsOverview.tsx",
+      "bytes": 6620,
+      "sha256": "fd09beabde7d8ec4275e471bd93e0a322c5df2df6e1e774bc16b5ae0bd24388e"
+    },
+    {
+      "path": "frontend/src/components/analytics/ProgressChart.tsx",
+      "bytes": 1628,
+      "sha256": "1df608d01f29771edada2375b2bd1614ea417746390f5c8e720d52a6f8459888"
+    },
+    {
+      "path": "frontend/src/components/analytics/QuizAnalyticsPanel.tsx",
+      "bytes": 2628,
+      "sha256": "f97ca645ea372df02aeae50e533c4c31da492011699de24c23d4230bf0ceab6a"
+    },
+    {
+      "path": "frontend/src/components/analytics/RiskStudentsPanel.tsx",
+      "bytes": 5162,
+      "sha256": "2d9d1d12352a30defc4e65a8bb550ffce9e267a8fa56be097c83d0a67913a9b3"
+    },
+    {
+      "path": "frontend/src/components/analytics/VideoAnalyticsPanel.tsx",
+      "bytes": 5139,
+      "sha256": "74826ec0a456ffb39b6b14631759b0111567b362b7358c92db2f9041af73c7fd"
+    },
+    {
+      "path": "frontend/src/components/quiz/QuizEditor.tsx",
+      "bytes": 21274,
+      "sha256": "80771b7984b8e33911aedf15afc01ca8e7d6fb2acd9fee599d5cec3e7752f14e"
+    },
+    {
+      "path": "frontend/src/components/quiz/QuizPlayer.tsx",
+      "bytes": 32370,
+      "sha256": "e649b00998e16ad5c0fc9c1db2342b6cc6831c944209193c84ed6e357e61f918"
+    },
+    {
+      "path": "frontend/src/components/ui/button.tsx",
+      "bytes": 1959,
+      "sha256": "5f06bd981938bcbc23ef34331a932b4f7bf2786551e1f5b53c60e465037f5a51"
+    },
+    {
+      "path": "frontend/src/components/ui/card.tsx",
+      "bytes": 1904,
+      "sha256": "c58a39198aab485b7bec9dde033dca0b25be3fce06c00a101c2561dceff775a1"
+    },
+    {
+      "path": "frontend/src/components/ui/dialog.tsx",
+      "bytes": 3955,
+      "sha256": "8a4215777ab3e381c840c0708818dbf4799d6fe3ba44f39cbae0da0b3e0bcab1"
+    },
+    {
+      "path": "frontend/src/components/ui/form.tsx",
+      "bytes": 4351,
+      "sha256": "377975a4e6a9da67a52d097d59a03a398e9023a45cd5a5cc79de25b6bb6a4a92"
+    },
+    {
+      "path": "frontend/src/components/ui/input.tsx",
+      "bytes": 790,
+      "sha256": "cacc180f0367350b3fe134949e04a562e027878131faadabeb300148c6cd84fb"
+    },
+    {
+      "path": "frontend/src/components/ui/label.tsx",
+      "bytes": 734,
+      "sha256": "ece819598d95360af8aedf36d90be41a93af49797240a6d6a69181180b095a76"
+    },
+    {
+      "path": "frontend/src/hooks/useAdvancedResource.ts",
+      "bytes": 1192,
+      "sha256": "ecb1c064519dc798165c1110027cceab4cbd975fe56d4da910ac084507315f56"
+    },
+    {
+      "path": "frontend/src/hooks/useAuthActions.ts",
+      "bytes": 520,
+      "sha256": "644e45a831ca22e600fff577d3b60197e62782f68a566ccff95c7b2cd72fb1fc"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "bytes": 1671,
+      "sha256": "922faa44bb95f5f4533e26b5e9a453d0ba643852e27d741b9830a07ffc91ab42"
+    },
+    {
+      "path": "frontend/src/layouts/AdminLayout.tsx",
+      "bytes": 989,
+      "sha256": "b66324fe5dbb605362b63225f03d0ec85dcd17103353f19ddf20c94fee12e541"
+    },
+    {
+      "path": "frontend/src/layouts/InstructorLayout.tsx",
+      "bytes": 2595,
+      "sha256": "0d2b021f75d65ce2fd968d8af2bd8140a5cc3f434ff4cd7ac55561ffecc49926"
+    },
+    {
+      "path": "frontend/src/layouts/MainLayout.tsx",
+      "bytes": 518,
+      "sha256": "eb9b21700612346669f04689b7c6944626c4fc5fb62b12b0d9e3ffe3358fc0c2"
+    },
+    {
+      "path": "frontend/src/layouts/PublicLayout.tsx",
+      "bytes": 3274,
+      "sha256": "75ee1597cb213560075d2597b0e5714ad0652d712e34415ee760ba6dbdbd8826"
+    },
+    {
+      "path": "frontend/src/layouts/StudentLayout.tsx",
+      "bytes": 1275,
+      "sha256": "89f6991197b1368365c448779ae711091aee29d0f9a7561dfdfacdb6c02ad794"
+    },
+    {
+      "path": "frontend/src/lib/advancedAnalytics.ts",
+      "bytes": 2754,
+      "sha256": "b102ad854c138f574b747b019e1375d8789b74165ec06dd1729773051be3ff77"
+    },
+    {
+      "path": "frontend/src/lib/analytics.ts",
+      "bytes": 1129,
+      "sha256": "bceb42284208aa70153940f5bd517a27d1934e008482af4d3841534226715063"
+    },
+    {
+      "path": "frontend/src/lib/api.ts",
+      "bytes": 998,
+      "sha256": "57406fa71d557e56e449fa2bf793b0e26f94325b81a8a8ae6197471e11df85ed"
+    },
+    {
+      "path": "frontend/src/lib/errorHandler.ts",
+      "bytes": 703,
+      "sha256": "a6dbcd08aa91c134aebe2bca2ee8d21aeea5ef4dd67940e1a674bd79945bebce"
+    },
+    {
+      "path": "frontend/src/lib/utils.ts",
+      "bytes": 172,
+      "sha256": "74a147991a119f1c4cdc25a4d9b22713632fa32eb136e55ab6939b006d71b9d6"
+    },
+    {
+      "path": "frontend/src/lib/watch-session.ts",
+      "bytes": 3442,
+      "sha256": "27b2e604e300a35487c485493d2c6ea32474669f7a69889771217cf69947a9fc"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "bytes": 240,
+      "sha256": "484f93f3048565a86a47e308f5a12ee27aa12f5291f3b52a4bb5dc03d887dbc7"
+    },
+    {
+      "path": "frontend/src/pages/Home.tsx",
+      "bytes": 483,
+      "sha256": "6c3c79d7e9b48a23ff0a3b80a8b48334670afb67e2a02b1001857d2b750b9f26"
+    },
+    {
+      "path": "frontend/src/pages/auth/Login.tsx",
+      "bytes": 10787,
+      "sha256": "dd340aad04e216d1ace77459ce4ae86ae2667ee2e4cf4a83e5a05dc15d8b8751"
+    },
+    {
+      "path": "frontend/src/pages/auth/Register.tsx",
+      "bytes": 6455,
+      "sha256": "252a7839fa33a243c6225b73474a036bcd0ebb23ec96684b9e0811216812e9e9"
+    },
+    {
+      "path": "frontend/src/pages/courses/CourseCatalog.tsx",
+      "bytes": 8774,
+      "sha256": "6927bc5c7f3d672b5509c4e747973906b0d8de5e521c1147ef2e50e11a41bf67"
+    },
+    {
+      "path": "frontend/src/pages/courses/CourseDetail.tsx",
+      "bytes": 19283,
+      "sha256": "4d96b0ef66a97d491e4a5c8693581b17ffaec0d715411bd1ca49d8f131b5ef77"
+    },
+    {
+      "path": "frontend/src/pages/instructor/CourseEditor.tsx",
+      "bytes": 13700,
+      "sha256": "1a9d5a780267070e0c169a567f1af0d01ef9d1eb2a35370ddb886e5f7905f1c4"
+    },
+    {
+      "path": "frontend/src/pages/instructor/InstructorDashboard.tsx",
+      "bytes": 17296,
+      "sha256": "3f6089ee680814ead728e547ae2578a850823170221530d197d0be544397dd06"
+    },
+    {
+      "path": "frontend/src/pages/student/StudentDashboard.tsx",
+      "bytes": 13642,
+      "sha256": "6f4c3dc1f58bb6bc335f686f088ed4bc2190b62e04f3eced9acbab96a1872ab8"
+    },
+    {
+      "path": "frontend/src/store/authStore.ts",
+      "bytes": 1051,
+      "sha256": "6184ed40d6281b9b8002ba137157314bb445f0172b7c04a673a73aff53d979b2"
+    },
+    {
+      "path": "frontend/src/tests/advanced-analytics.test.js",
+      "bytes": 15261,
+      "sha256": "c20b93e9e9cb999cd5e0c1c2c6eb7715e6cf8a8ca5b4484a7e90d2007f098304"
+    },
+    {
+      "path": "frontend/src/tests/course-enroll-polish.test.js",
+      "bytes": 4024,
+      "sha256": "bf3ca135e87bded50990174ce05d9b42a8505f6d3f99c73c427488815cceb25c"
+    },
+    {
+      "path": "frontend/src/tests/course-enroll-race.test.js",
+      "bytes": 4971,
+      "sha256": "9a330a59c03d5848278e84a5043ed406dafa325eed00e51c65eb0fc4374df91e"
+    },
+    {
+      "path": "frontend/src/tests/fixtures/sprint7.ts",
+      "bytes": 4949,
+      "sha256": "da5dfb126cefb99d66a66af37b247dd7dfdae3742282f178f181182581de11e3"
+    },
+    {
+      "path": "frontend/src/tests/helpers/previewAuth.ts",
+      "bytes": 594,
+      "sha256": "487a2fc1325dcf99516f8bc74abe5986d3f2c3a20511d97be936aafab3dbe783"
+    },
+    {
+      "path": "frontend/src/tests/helpers/render.js",
+      "bytes": 3326,
+      "sha256": "d0741fc39f4a4ae9dd401feb926f76bcd760bbe9205c80053b4167a72c9679cd"
+    },
+    {
+      "path": "frontend/src/tests/instructor-analytics.test.js",
+      "bytes": 15662,
+      "sha256": "09d8497fedf502c36a521d1143853c0b5dc0745ad0a1a70b8cf67fa4b1cacdd8"
+    },
+    {
+      "path": "frontend/src/tests/preview-auth.test.js",
+      "bytes": 1723,
+      "sha256": "d3c9f6c82962f95915d1aa733d61600e9615b95b8b425d1d588e145b202b9263"
+    },
+    {
+      "path": "frontend/src/tests/quiz-engine-ui.test.js",
+      "bytes": 32265,
+      "sha256": "6a7843b0be035092a9e25063d65b5b94f6a8c1e61cb4772dbe0524f165e54f7a"
+    },
+    {
+      "path": "frontend/src/tests/sprint7-preview.tsx",
+      "bytes": 4233,
+      "sha256": "c17379c0010f94dfc905506d5d904e274dfeb7191562a345d8845d265cbc08c2"
+    },
+    {
+      "path": "frontend/src/tests/video-player-retry.test.js",
+      "bytes": 6975,
+      "sha256": "4ba989e33b182dee67f34a2b4ec45469a89cd8f695e42dd8cd2008a34ecf95dd"
+    },
+    {
+      "path": "frontend/src/tests/watch-session.test.js",
+      "bytes": 4024,
+      "sha256": "e2580cad2e16002536711e138c6e34604c09ec8def6cd2ba302fd761f68edab9"
+    },
+    {
+      "path": "frontend/src/types/advancedAnalytics.ts",
+      "bytes": 2560,
+      "sha256": "4876f8f7f5a5a8e4676383375b07866b11297b60e38e21df6be9964a1f6209ca"
+    },
+    {
+      "path": "frontend/src/types/quiz.ts",
+      "bytes": 2971,
+      "sha256": "c7ed69a9b86ec54d960f820f52624b5400923ed80097e0efe43cdf8bfb45025d"
+    },
+    {
+      "path": "frontend/tailwind.config.js",
+      "bytes": 2585,
+      "sha256": "3798eff44caeee06233bb44802a6dc67facc15f9bf1eaed5d3d36b05b64d714c"
+    },
+    {
+      "path": "frontend/tsconfig.app.json",
+      "bytes": 757,
+      "sha256": "7fe3979ac344cd6c96e7ac7d32751e7fc97d948a3cd62227c5528ec74ffa0f35"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "bytes": 203,
+      "sha256": "e1a7516f87ea68cde709fb57889ab568442df943ca73db923f5dce0976f956bf"
+    },
+    {
+      "path": "frontend/tsconfig.node.json",
+      "bytes": 581,
+      "sha256": "a9e6c7f6fd3ec455a6fe1d4fbb83091e774b62fe116008ab6d8c5e1e88af4629"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "bytes": 291,
+      "sha256": "2711fc874e5b687b35c713f8b294a452a9861ffe797fbaf10e4b50e4b6c8e82e"
+    }
+  ],
+  "frontendSourceManifestSha256": "910d4060e5ae08d2ba897330e70e7208a39b3aec320b60b4e11a5581c41c9980",
+  "viteManifestSha256": "ec66b378d21e63c0d88043cd00671921ce3d5ff08b1d39d83b4ac483c54dd399",
+  "htmlSha256": "f6468b0d3cde1fd9964e6e26ff1591aef5e3a7f5d593fe88b55b6348a96e7e07",
+  "entryModule": {
+    "path": "assets/index-Bg1-VvoJ.js",
+    "bytes": 346787,
+    "gzipBytes": 111708,
+    "sha256": "56097f44e17b35217a85936eca87d308bbb5e55d0e12c230f974890f839d5ea5"
+  },
+  "initialCatalog": {
+    "assets": [
+      {
+        "path": "assets/CourseCatalog-Cud_n2Fr.js",
+        "bytes": 5878,
+        "gzipBytes": 2248,
+        "sha256": "5162104546b28c42227105cb2dfd05edb5625adb5b6a125735258b4a86f92013"
+      },
+      {
+        "path": "assets/book-open-CQT5Ril-.js",
+        "bytes": 318,
+        "gzipBytes": 240,
+        "sha256": "82a92247e8447079d220c9e2c894e05b9adbc58a0ba4ed2ad02c14cf8246ce9a"
+      },
+      {
+        "path": "assets/card-BfYG1Zdl.js",
+        "bytes": 1066,
+        "gzipBytes": 407,
+        "sha256": "fab4dd0c79f54b3089a429086763723d623960573e72af16ece568bb03cd3a2c"
+      },
+      {
+        "path": "assets/chevron-down-BDGUDgCp.js",
+        "bytes": 157,
+        "gzipBytes": 157,
+        "sha256": "6cddc1bbc2553d515898de4f91a8d58a823a4b2fbacc2d0f8fafc2f86f761fd3"
+      },
+      {
+        "path": "assets/chevron-left-CldZyqUe.js",
+        "bytes": 159,
+        "gzipBytes": 162,
+        "sha256": "0033e9a2019c7cd7c1fe832b8826488e5107841f93d9c5bc699b4c441e13cb87"
+      },
+      {
+        "path": "assets/circle-alert-BCO160fN.js",
+        "bytes": 406,
+        "gzipBytes": 269,
+        "sha256": "979d8aa328ed9a7803c5333e01d5f556238f1e3a60ac6f88e23dc936482421e2"
+      },
+      {
+        "path": "assets/index-Bg1-VvoJ.js",
+        "bytes": 346787,
+        "gzipBytes": 111708,
+        "sha256": "56097f44e17b35217a85936eca87d308bbb5e55d0e12c230f974890f839d5ea5"
+      },
+      {
+        "path": "assets/index-DiQuZ7AR.css",
+        "bytes": 36500,
+        "gzipBytes": 7496,
+        "sha256": "f306b79e7b833c68a75daa4c0ddf48aa9fc00e5fea44c147c0ab0f41a27dee23"
+      },
+      {
+        "path": "assets/input-0mTMve6i.js",
+        "bytes": 621,
+        "gzipBytes": 389,
+        "sha256": "130cbb08345348145bdf3b493cc20bf947138d2a4699557c7e5d653c8894019a"
+      },
+      {
+        "path": "assets/jsx-runtime-B-hcVAMW.js",
+        "bytes": 8557,
+        "gzipBytes": 3264,
+        "sha256": "6eab4df858048a4840a5d08754d84773f3f0de0ea0c4bb58e0e0abca99d1d973"
+      },
+      {
+        "path": "assets/search-FslN4zqE.js",
+        "bytes": 203,
+        "gzipBytes": 186,
+        "sha256": "1c4154c21c8746ede9c985b349d1a16eb1152c449d6c18563d644ed83d540ef5"
+      }
+    ],
+    "javascriptBytes": 364152,
+    "javascriptGzipBytes": 119030,
+    "allAssetsGzipBytes": 126526
+  },
+  "javascriptChunks": [
+    {
+      "path": "assets/award-5w24gCPQ.js",
+      "bytes": 303,
+      "gzipBytes": 243,
+      "sha256": "92e5cff6f2deceabe93a9cf79927903f16c84b13a0355e277041b7aa95e83217"
+    },
+    {
+      "path": "assets/book-open-CQT5Ril-.js",
+      "bytes": 318,
+      "gzipBytes": 240,
+      "sha256": "82a92247e8447079d220c9e2c894e05b9adbc58a0ba4ed2ad02c14cf8246ce9a"
+    },
+    {
+      "path": "assets/card-BfYG1Zdl.js",
+      "bytes": 1066,
+      "gzipBytes": 407,
+      "sha256": "fab4dd0c79f54b3089a429086763723d623960573e72af16ece568bb03cd3a2c"
+    },
+    {
+      "path": "assets/chevron-down-BDGUDgCp.js",
+      "bytes": 157,
+      "gzipBytes": 157,
+      "sha256": "6cddc1bbc2553d515898de4f91a8d58a823a4b2fbacc2d0f8fafc2f86f761fd3"
+    },
+    {
+      "path": "assets/chevron-left-CldZyqUe.js",
+      "bytes": 159,
+      "gzipBytes": 162,
+      "sha256": "0033e9a2019c7cd7c1fe832b8826488e5107841f93d9c5bc699b4c441e13cb87"
+    },
+    {
+      "path": "assets/circle-alert-BCO160fN.js",
+      "bytes": 406,
+      "gzipBytes": 269,
+      "sha256": "979d8aa328ed9a7803c5333e01d5f556238f1e3a60ac6f88e23dc936482421e2"
+    },
+    {
+      "path": "assets/circle-check-DgZ7sZ6y.js",
+      "bytes": 239,
+      "gzipBytes": 205,
+      "sha256": "9719a468ab5ca105c2f75a39567afe7d72dcb255e1612185ce5f4abfab3081ef"
+    },
+    {
+      "path": "assets/clock-B5xPFq_-.js",
+      "bytes": 198,
+      "gzipBytes": 183,
+      "sha256": "fae5024945c6645111b4bee20bd91ecf43dce6ea4d6e53a87ae0ff0b7b945ead"
+    },
+    {
+      "path": "assets/errorHandler-DY-Inbc7.js",
+      "bytes": 89631,
+      "gzipBytes": 24342,
+      "sha256": "d472fa39215afe1ebaad724e60d0b519191b5109bf29a81f1c7c514f731aa9ff"
+    },
+    {
+      "path": "assets/input-0mTMve6i.js",
+      "bytes": 621,
+      "gzipBytes": 389,
+      "sha256": "130cbb08345348145bdf3b493cc20bf947138d2a4699557c7e5d653c8894019a"
+    },
+    {
+      "path": "assets/jsx-runtime-B-hcVAMW.js",
+      "bytes": 8557,
+      "gzipBytes": 3264,
+      "sha256": "6eab4df858048a4840a5d08754d84773f3f0de0ea0c4bb58e0e0abca99d1d973"
+    },
+    {
+      "path": "assets/label-Dfaa_KA2.js",
+      "bytes": 1194,
+      "gzipBytes": 701,
+      "sha256": "c1d4c80b36f013cdfb73c6c11e72d16b1aa994c67bee2d1f4c4fee852a40790f"
+    },
+    {
+      "path": "assets/lock-IMTm2AaC.js",
+      "bytes": 493,
+      "gzipBytes": 329,
+      "sha256": "dc5ef972bbab285074585bf0244c493faf6f8f128e412f7ebd6b72965dd70b12"
+    },
+    {
+      "path": "assets/search-FslN4zqE.js",
+      "bytes": 203,
+      "gzipBytes": 186,
+      "sha256": "1c4154c21c8746ede9c985b349d1a16eb1152c449d6c18563d644ed83d540ef5"
+    },
+    {
+      "path": "assets/index-Bg1-VvoJ.js",
+      "bytes": 346787,
+      "gzipBytes": 111708,
+      "sha256": "56097f44e17b35217a85936eca87d308bbb5e55d0e12c230f974890f839d5ea5"
+    },
+    {
+      "path": "assets/ProgressChart-CKpjecub.js",
+      "bytes": 834,
+      "gzipBytes": 581,
+      "sha256": "3959ebc5e6fcdea44f14308df378b977a794653b176bb983f5810c003c9a7b71"
+    },
+    {
+      "path": "assets/Login-sVpgS1M2.js",
+      "bytes": 43946,
+      "gzipBytes": 14882,
+      "sha256": "8b748f8a1811e82885e0c69c04af9ad2193fe6a318262dc3433d9bbb043abee2"
+    },
+    {
+      "path": "assets/Register-Cfm1LeKq.js",
+      "bytes": 4197,
+      "gzipBytes": 1563,
+      "sha256": "811d0eda4957d76f46a34963d25f87294989527b8d951e592690382e75107511"
+    },
+    {
+      "path": "assets/CourseCatalog-Cud_n2Fr.js",
+      "bytes": 5878,
+      "gzipBytes": 2248,
+      "sha256": "5162104546b28c42227105cb2dfd05edb5625adb5b6a125735258b4a86f92013"
+    },
+    {
+      "path": "assets/CourseDetail-CEk3X4t2.js",
+      "bytes": 35177,
+      "gzipBytes": 9711,
+      "sha256": "6b9bddb5200eacbb75bb4a83d8dcd392c932f7b28fda58709bf252a0366835f0"
+    },
+    {
+      "path": "assets/CourseEditor-D0L_k172.js",
+      "bytes": 20696,
+      "gzipBytes": 5793,
+      "sha256": "892b9bac2fc774f15beac8553015f9f8d40dcd7b0009cc8d92b6a950a8d6303c"
+    },
+    {
+      "path": "assets/InstructorDashboard-DHS4T1OZ.js",
+      "bytes": 184560,
+      "gzipBytes": 60938,
+      "sha256": "b27b13210346ec43f1ab3cf7ccc2da4ee0632a65361cff68038c4a60e0e45905"
+    },
+    {
+      "path": "assets/StudentDashboard-Be_qjhLI.js",
+      "bytes": 9193,
+      "gzipBytes": 2865,
+      "sha256": "2a265c7a5a4794e59f6f5fe330fec2ed54a6c1c6c7f8a3a503f09222b8dad100"
+    }
+  ],
+  "largestJavascriptChunkBytes": 346787,
+  "baseline": {
+    "scope": "ARCHIVED_PRE_POLISH_BUILD",
+    "productSource": "436f8ba89affc68e9e632ee5103d035c1aac71a8",
+    "frontendDiffVsMergedMain": "",
+    "assets": [
+      {
+        "path": "/assets/index-HDIX0e81.js",
+        "bytes": 746603,
+        "gzipBytes": 228813,
+        "sha256": "a8627b84f7eb24ab9cfaca38c3bcb36575a2bc3f992a79ed6b13d05f55005e79"
+      },
+      {
+        "path": "/assets/index-dZdbAFec.css",
+        "bytes": 36402,
+        "gzipBytes": 7489,
+        "sha256": "4f18d8653468e97966001bb86463713ee3780f2b69bd5ad58808319dcd14f0f5"
+      }
+    ]
+  },
+  "entryModuleReductionPercent": 53.55,
+  "nfr06": {
+    "thresholdGzipBytes": 2097152,
+    "initialRoute": "/courses",
+    "javascriptGzipBytes": 119030,
+    "withinArtifactBudget": true,
+    "transportCompressionMeasured": false,
+    "limitations": "Gzip size of emitted assets, not network timing, API performance or production wire-compression evidence."
+  },
+  "runnerSha256": "1434567948d7ffbc386727831f8cf3d5b8e868943826e63c1115223e913bc8de"
+}
