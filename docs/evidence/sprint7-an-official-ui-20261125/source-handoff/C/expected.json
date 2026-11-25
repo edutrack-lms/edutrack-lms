@@ -1,0 +1,875 @@
+{
+  "version": 1,
+  "kind": "INDEPENDENT_SPRINT7_EXPECTED",
+  "author": "Trần Nguyễn Nhật Linh",
+  "independentFromImplementation": true,
+  "rawInputSha256": "33fe14970cba4cb90f4cadaa49d6c7f2a3639868e174b772057344937621d469",
+  "asOf": "2026-11-18T14:00:00.000Z",
+  "source": {
+    "sha": "b3173bbb8a45d72801d581851742b26e8f87049e",
+    "path": "docs/sprint7-ground-truth.md",
+    "sha256": "07ef924240f8f5edc7b47341c8bf553e5e293e84feab2623d163cfc828b90bc6",
+    "author": "Trần Nguyễn Nhật Linh",
+    "transcriptionBy": "Quân",
+    "transcriptionPeerReview": "ACCEPTED",
+    "acceptance": "PENDING_OFFICIAL_EXECUTION_UI_BOUNDARIES_MATRIX_NFR",
+    "transcriptionPeerReviewerGitHub": "52400054",
+    "transcriptionPeerReference": "https://github.com/edutrack-lms/edutrack-lms/pull/168#issuecomment-7121809020",
+    "reviewedCanonicalRawSha256": "001e91fd1d6caac7597f3efdfb6d04b6c438c229512d1c2105497611ef274392",
+    "reviewedCanonicalExpectedSha256": "6f861b2bc4e025590bad462f000e55b014472ae100ccf56302bd875e45908f2d"
+  },
+  "cases": [
+    {
+      "id": "S7-C-VIDEOS-HTTP",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/status",
+      "expected": 200
+    },
+    {
+      "id": "S7-C-VIDEOS-BODY",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body",
+      "expected": {
+        "courseId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "generatedAt": "2026-11-18T14:00:00.000Z",
+        "items": [
+          {
+            "videoId": "c0000000-0000-4000-8000-000000000001",
+            "lessonId": "c1000000-0000-4000-8000-000000000001",
+            "title": "Bai 1 - Video huong dan",
+            "duration": 600,
+            "totalWatchTime": 940,
+            "positionSampleSessions": 5,
+            "excludedPositionSessions": 1,
+            "completionSessions": 1,
+            "videoCompletionRate": 20,
+            "positionBins": [
+              {
+                "key": "0_10",
+                "lowerPercent": 0,
+                "upperPercent": 10,
+                "upperInclusive": false,
+                "count": 2
+              },
+              {
+                "key": "10_20",
+                "lowerPercent": 10,
+                "upperPercent": 20,
+                "upperInclusive": false,
+                "count": 2
+              },
+              {
+                "key": "20_30",
+                "lowerPercent": 20,
+                "upperPercent": 30,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "30_40",
+                "lowerPercent": 30,
+                "upperPercent": 40,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "40_50",
+                "lowerPercent": 40,
+                "upperPercent": 50,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "50_60",
+                "lowerPercent": 50,
+                "upperPercent": 60,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "60_70",
+                "lowerPercent": 60,
+                "upperPercent": 70,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "70_80",
+                "lowerPercent": 70,
+                "upperPercent": 80,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "80_90",
+                "lowerPercent": 80,
+                "upperPercent": 90,
+                "upperInclusive": false,
+                "count": 0
+              },
+              {
+                "key": "90_100",
+                "lowerPercent": 90,
+                "upperPercent": 100,
+                "upperInclusive": true,
+                "count": 1
+              }
+            ],
+            "dropOffProxy": {
+              "method": "MAX_POSITION_SESSION_PROXY",
+              "binKey": "0_10",
+              "count": 2,
+              "shareOfSample": 40
+            }
+          }
+        ],
+        "page": 1,
+        "limit": 20,
+        "total": 1
+      }
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-0",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/courseId",
+      "expected": "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-1",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/generatedAt",
+      "expected": "2026-11-18T14:00:00.000Z"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-2",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/videoId",
+      "expected": "c0000000-0000-4000-8000-000000000001"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-3",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/lessonId",
+      "expected": "c1000000-0000-4000-8000-000000000001"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-4",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/title",
+      "expected": "Bai 1 - Video huong dan"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-5",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/duration",
+      "expected": 600
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-6",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/totalWatchTime",
+      "expected": 940
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-7",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionSampleSessions",
+      "expected": 5
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-8",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/excludedPositionSessions",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-9",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/completionSessions",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-10",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/videoCompletionRate",
+      "expected": 20
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-11",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/0/key",
+      "expected": "0_10"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-12",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/0/lowerPercent",
+      "expected": 0
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-13",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/0/upperPercent",
+      "expected": 10
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-14",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/0/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-15",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/0/count",
+      "expected": 2
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-16",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/1/key",
+      "expected": "10_20"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-17",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/1/lowerPercent",
+      "expected": 10
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-18",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/1/upperPercent",
+      "expected": 20
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-19",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/1/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-20",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/1/count",
+      "expected": 2
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-21",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/2/key",
+      "expected": "20_30"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-22",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/2/lowerPercent",
+      "expected": 20
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-23",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/2/upperPercent",
+      "expected": 30
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-24",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/2/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-25",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/2/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-26",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/3/key",
+      "expected": "30_40"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-27",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/3/lowerPercent",
+      "expected": 30
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-28",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/3/upperPercent",
+      "expected": 40
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-29",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/3/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-30",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/3/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-31",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/4/key",
+      "expected": "40_50"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-32",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/4/lowerPercent",
+      "expected": 40
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-33",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/4/upperPercent",
+      "expected": 50
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-34",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/4/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-35",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/4/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-36",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/5/key",
+      "expected": "50_60"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-37",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/5/lowerPercent",
+      "expected": 50
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-38",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/5/upperPercent",
+      "expected": 60
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-39",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/5/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-40",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/5/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-41",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/6/key",
+      "expected": "60_70"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-42",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/6/lowerPercent",
+      "expected": 60
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-43",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/6/upperPercent",
+      "expected": 70
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-44",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/6/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-45",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/6/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-46",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/7/key",
+      "expected": "70_80"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-47",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/7/lowerPercent",
+      "expected": 70
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-48",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/7/upperPercent",
+      "expected": 80
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-49",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/7/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-50",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/7/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-51",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/8/key",
+      "expected": "80_90"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-52",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/8/lowerPercent",
+      "expected": 80
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-53",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/8/upperPercent",
+      "expected": 90
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-54",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/8/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-55",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/8/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-56",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/9/key",
+      "expected": "90_100"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-57",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/9/lowerPercent",
+      "expected": 90
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-58",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/9/upperPercent",
+      "expected": 100
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-59",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/9/upperInclusive",
+      "expected": true
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-60",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/9/count",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-61",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/dropOffProxy/method",
+      "expected": "MAX_POSITION_SESSION_PROXY"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-62",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/dropOffProxy/binKey",
+      "expected": "0_10"
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-63",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/dropOffProxy/count",
+      "expected": 2
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-64",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/items/0/dropOffProxy/shareOfSample",
+      "expected": 40
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-65",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/page",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-66",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/limit",
+      "expected": 20
+    },
+    {
+      "id": "S7-C-VIDEOS-FIELD-67",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-VIDEOS/body/total",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-QUIZZES-HTTP",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/status",
+      "expected": 200
+    },
+    {
+      "id": "S7-C-QUIZZES-BODY",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body",
+      "expected": {
+        "courseId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "generatedAt": "2026-11-18T14:00:00.000Z",
+        "items": [
+          {
+            "quizId": "c0000000-0000-4000-8000-000000000002",
+            "lessonId": "c1000000-0000-4000-8000-000000000002",
+            "title": "Bài 2 - Kiểm tra kiến thức C1",
+            "eligibleStudents": 4,
+            "attemptedStudents": 3,
+            "submittedStudents": 3,
+            "submittedAttempts": 4,
+            "averageScore": 50,
+            "passRate": 33.33,
+            "attemptRate": 75,
+            "hardestQuestion": {
+              "questionId": "c2000000-0000-4000-8000-000000000002",
+              "orderIndex": 2,
+              "correctAttempts": 1,
+              "submittedAttempts": 4,
+              "successRate": 25
+            }
+          }
+        ],
+        "page": 1,
+        "limit": 20,
+        "total": 1
+      }
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-0",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/courseId",
+      "expected": "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-1",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/generatedAt",
+      "expected": "2026-11-18T14:00:00.000Z"
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-2",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/quizId",
+      "expected": "c0000000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-3",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/lessonId",
+      "expected": "c1000000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-4",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/title",
+      "expected": "Bài 2 - Kiểm tra kiến thức C1"
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-5",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/eligibleStudents",
+      "expected": 4
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-6",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/attemptedStudents",
+      "expected": 3
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-7",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/submittedStudents",
+      "expected": 3
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-8",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/submittedAttempts",
+      "expected": 4
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-9",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/averageScore",
+      "expected": 50
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-10",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/passRate",
+      "expected": 33.33
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-11",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/attemptRate",
+      "expected": 75
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-12",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/hardestQuestion/questionId",
+      "expected": "c2000000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-13",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/hardestQuestion/orderIndex",
+      "expected": 2
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-14",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/hardestQuestion/correctAttempts",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-15",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/hardestQuestion/submittedAttempts",
+      "expected": 4
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-16",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/items/0/hardestQuestion/successRate",
+      "expected": 25
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-17",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/page",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-18",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/limit",
+      "expected": 20
+    },
+    {
+      "id": "S7-C-QUIZZES-FIELD-19",
+      "dataset": "S7-C",
+      "channel": "api",
+      "pointer": "/api/S7-C-QUIZZES/body/total",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-ROWS-USERS",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/counts/users",
+      "expected": 6
+    },
+    {
+      "id": "S7-C-ROWS-COURSES",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/counts/courses",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-ROWS-MODULES",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/counts/modules",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-ROWS-LESSONS",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/counts/lessons",
+      "expected": 2
+    },
+    {
+      "id": "S7-C-ROWS-VIDEO-ASSETS",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/counts/video_assets",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-ROWS-QUIZZES",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/counts/quizzes",
+      "expected": 1
+    },
+    {
+      "id": "S7-C-ROWS-ENROLLMENTS",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/counts/enrollments",
+      "expected": 5
+    },
+    {
+      "id": "S7-C-ROWS-WATCH-SESSIONS",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/counts/watch_sessions",
+      "expected": 7
+    },
+    {
+      "id": "S7-C-ROWS-QUESTIONS",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/counts/questions",
+      "expected": 2
+    },
+    {
+      "id": "S7-C-ROWS-SUBMISSIONS",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/counts/submissions",
+      "expected": 4
+    },
+    {
+      "id": "S7-C-ROWS-ANSWERS",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/counts/answers",
+      "expected": 7
+    },
+    {
+      "id": "S7-C-READONLY",
+      "dataset": "S7-C",
+      "channel": "db",
+      "pointer": "/db/inventoryUnchanged",
+      "expected": true
+    }
+  ]
+}

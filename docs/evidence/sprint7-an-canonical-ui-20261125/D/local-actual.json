@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "productSha": "7a27daa6b7ca6c1b5bfce26efc7b0c5ea8c37c86",
+  "rawInputSha256": "87fc853120a1eac5b6eeee7581f725a71fc3ae5982169bb438508f672e7c2c77",
+  "asOf": "2026-11-18T12:00:00.000Z",
+  "data": {
+    "api": {
+      "S7-D-RISK": {
+        "status": 200,
+        "body": {
+          "courseId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+          "generatedAt": "2026-11-18T12:00:00.000Z",
+          "summary": {
+            "onTrack": 2,
+            "highRisk": 1,
+            "moderateRisk": 2,
+            "activeStudents": 5
+          },
+          "items": [
+            {
+              "name": "Nguyen Van D1",
+              "metrics": {
+                "daysInactive": 17.5,
+                "courseProgress": {
+                  "percent": 0,
+                  "completed": false,
+                  "requiredLessons": 2,
+                  "completedLessons": 0
+                },
+                "lastActivityAt": "2026-11-01T00:00:00.000000Z",
+                "averageQuizScore": 35,
+                "submittedQuizCount": 2
+              },
+              "reasons": [
+                "NO_VIDEO_PROGRESS_OVER_7_DAYS",
+                "AVERAGE_QUIZ_SCORE_BELOW_50"
+              ],
+              "riskLevel": "HIGH_RISK",
+              "studentId": "d0100000-0000-4000-8000-000000000001",
+              "enrolledAt": "2026-10-01T00:00:00.000000Z"
+            },
+            {
+              "name": "Tran Thi D2",
+              "metrics": {
+                "daysInactive": 13,
+                "courseProgress": {
+                  "percent": 50,
+                  "completed": false,
+                  "requiredLessons": 2,
+                  "completedLessons": 1
+                },
+                "lastActivityAt": "2026-11-05T12:00:00.000000Z",
+                "averageQuizScore": 85,
+                "submittedQuizCount": 2
+              },
+              "reasons": [
+                "NO_VIDEO_PROGRESS_OVER_7_DAYS"
+              ],
+              "riskLevel": "MODERATE_RISK",
+              "studentId": "d0200000-0000-4000-8000-000000000002",
+              "enrolledAt": "2026-10-01T00:00:00.000000Z"
+            },
+            {
+              "name": "Le Van D3",
+              "metrics": {
+                "daysInactive": 2,
+                "courseProgress": {
+                  "percent": 50,
+                  "completed": false,
+                  "requiredLessons": 2,
+                  "completedLessons": 1
+                },
+                "lastActivityAt": "2026-11-16T12:00:00.000000Z",
+                "averageQuizScore": 50,
+                "submittedQuizCount": 2
+              },
+              "reasons": [
+                "AVERAGE_QUIZ_SCORE_BELOW_50"
+              ],
+              "riskLevel": "MODERATE_RISK",
+              "studentId": "d0300000-0000-4000-8000-000000000003",
+              "enrolledAt": "2026-10-01T00:00:00.000000Z"
+            },
+            {
+              "name": "Pham Thi D4",
+              "metrics": {
+                "daysInactive": 7,
+                "courseProgress": {
+                  "percent": 0,
+                  "completed": false,
+                  "requiredLessons": 2,
+                  "completedLessons": 0
+                },
+                "lastActivityAt": "2026-11-11T12:00:00.000000Z",
+                "averageQuizScore": 40,
+                "submittedQuizCount": 1
+              },
+              "reasons": [
+                "NEW_ENROLLMENT_GRACE_PERIOD"
+              ],
+              "riskLevel": "ON_TRACK",
+              "studentId": "d0400000-0000-4000-8000-000000000004",
+              "enrolledAt": "2026-11-11T12:00:00.000000Z"
+            },
+            {
+              "name": "Hoang Van D5",
+              "metrics": {
+                "daysInactive": 1,
+                "courseProgress": {
+                  "percent": 50,
+                  "completed": false,
+                  "requiredLessons": 2,
+                  "completedLessons": 1
+                },
+                "lastActivityAt": "2026-11-17T12:00:00.000000Z",
+                "averageQuizScore": null,
+                "submittedQuizCount": 0
+              },
+              "reasons": [
+                "NO_QUIZ_SUBMISSION"
+              ],
+              "riskLevel": "ON_TRACK",
+              "studentId": "d0500000-0000-4000-8000-000000000005",
+              "enrolledAt": "2026-10-01T00:00:00.000000Z"
+            }
+          ],
+          "page": 1,
+          "limit": 20,
+          "total": 5
+        }
+      }
+    },
+    "db": {
+      "counts": {
+        "analytics_snapshots": 0,
+        "answer_options": 0,
+        "answers": 0,
+        "audit_logs": 0,
+        "courses": 1,
+        "enrollments": 6,
+        "lesson_progress": 10,
+        "lessons": 3,
+        "modules": 1,
+        "options": 0,
+        "questions": 0,
+        "quizzes": 2,
+        "submissions": 8,
+        "users": 7,
+        "video_assets": 0,
+        "watch_sessions": 0
+      },
+      "inventoryUnchanged": true
+    }
+  }
+}

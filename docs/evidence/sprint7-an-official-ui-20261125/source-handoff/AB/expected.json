@@ -1,0 +1,918 @@
+{
+  "version": 1,
+  "kind": "INDEPENDENT_SPRINT7_EXPECTED",
+  "author": "Trần Nguyễn Nhật Linh",
+  "independentFromImplementation": true,
+  "rawInputSha256": "0d0f49a57aafdfb6a0d2f8ec0b35f89694e175d53445f10bf2ba5d32725dd369",
+  "asOf": "2026-11-18T14:00:00.000Z",
+  "source": {
+    "sha": "b3173bbb8a45d72801d581851742b26e8f87049e",
+    "path": "docs/sprint7-ground-truth.md",
+    "sha256": "07ef924240f8f5edc7b47341c8bf553e5e293e84feab2623d163cfc828b90bc6",
+    "author": "Trần Nguyễn Nhật Linh",
+    "transcriptionBy": "Quân",
+    "transcriptionPeerReview": "ACCEPTED",
+    "acceptance": "PENDING_OFFICIAL_EXECUTION_UI_BOUNDARIES_MATRIX_NFR",
+    "transcriptionPeerReviewerGitHub": "52400054",
+    "transcriptionPeerReference": "https://github.com/edutrack-lms/edutrack-lms/pull/168#issuecomment-7121809020",
+    "reviewedCanonicalRawSha256": "ea7cdc3f4263c6a4d02927d5760595b1f21310d2021696e36955f2c8bacd9554",
+    "reviewedCanonicalExpectedSha256": "b814b7a4e4a12cf2271e40b5d4080eb7849dd9e8342f0b7fb5967f60d9d15fab"
+  },
+  "cases": [
+    {
+      "id": "S7-A-OVERVIEW-HTTP",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/status",
+      "expected": 200
+    },
+    {
+      "id": "S7-A-OVERVIEW-BODY",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body",
+      "expected": {
+        "courseId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "generatedAt": "2026-11-18T14:00:00.000Z",
+        "eligibleStudents": 0,
+        "modules": [
+          {
+            "moduleId": "a1000000-0000-4000-8000-000000000001",
+            "title": "Module A1 - Co ban",
+            "orderIndex": 1,
+            "requiredLessons": 2,
+            "completedStudents": 0,
+            "eligibleStudents": 0,
+            "completionRate": null
+          },
+          {
+            "moduleId": "a2000000-0000-4000-8000-000000000002",
+            "title": "Module A2 - Tu chon",
+            "orderIndex": 2,
+            "requiredLessons": 0,
+            "completedStudents": 0,
+            "eligibleStudents": 0,
+            "completionRate": null
+          }
+        ],
+        "scoreHistogram": {
+          "basis": "BEST_STORED_STUDENT_QUIZ_PAIR",
+          "sampleCount": 0,
+          "bins": [
+            {
+              "key": "0_20",
+              "lower": 0,
+              "upper": 20,
+              "upperInclusive": false,
+              "count": 0
+            },
+            {
+              "key": "20_40",
+              "lower": 20,
+              "upper": 40,
+              "upperInclusive": false,
+              "count": 0
+            },
+            {
+              "key": "40_60",
+              "lower": 40,
+              "upper": 60,
+              "upperInclusive": false,
+              "count": 0
+            },
+            {
+              "key": "60_80",
+              "lower": 60,
+              "upper": 80,
+              "upperInclusive": false,
+              "count": 0
+            },
+            {
+              "key": "80_100",
+              "lower": 80,
+              "upper": 100,
+              "upperInclusive": true,
+              "count": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-0",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/courseId",
+      "expected": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-1",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/generatedAt",
+      "expected": "2026-11-18T14:00:00.000Z"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-2",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/eligibleStudents",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-3",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/0/moduleId",
+      "expected": "a1000000-0000-4000-8000-000000000001"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-4",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/0/title",
+      "expected": "Module A1 - Co ban"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-5",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/0/orderIndex",
+      "expected": 1
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-6",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/0/requiredLessons",
+      "expected": 2
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-7",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/0/completedStudents",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-8",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/0/eligibleStudents",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-9",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/0/completionRate",
+      "expected": null
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-10",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/1/moduleId",
+      "expected": "a2000000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-11",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/1/title",
+      "expected": "Module A2 - Tu chon"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-12",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/1/orderIndex",
+      "expected": 2
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-13",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/1/requiredLessons",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-14",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/1/completedStudents",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-15",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/1/eligibleStudents",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-16",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/modules/1/completionRate",
+      "expected": null
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-17",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/basis",
+      "expected": "BEST_STORED_STUDENT_QUIZ_PAIR"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-18",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/sampleCount",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-19",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/0/key",
+      "expected": "0_20"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-20",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/0/lower",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-21",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/0/upper",
+      "expected": 20
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-22",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/0/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-23",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/0/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-24",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/1/key",
+      "expected": "20_40"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-25",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/1/lower",
+      "expected": 20
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-26",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/1/upper",
+      "expected": 40
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-27",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/1/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-28",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/1/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-29",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/2/key",
+      "expected": "40_60"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-30",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/2/lower",
+      "expected": 40
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-31",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/2/upper",
+      "expected": 60
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-32",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/2/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-33",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/2/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-34",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/3/key",
+      "expected": "60_80"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-35",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/3/lower",
+      "expected": 60
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-36",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/3/upper",
+      "expected": 80
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-37",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/3/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-38",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/3/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-39",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/4/key",
+      "expected": "80_100"
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-40",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/4/lower",
+      "expected": 80
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-41",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/4/upper",
+      "expected": 100
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-42",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/4/upperInclusive",
+      "expected": true
+    },
+    {
+      "id": "S7-A-OVERVIEW-FIELD-43",
+      "dataset": "S7-A",
+      "channel": "api",
+      "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/4/count",
+      "expected": 0
+    },
+    {
+      "id": "S7-B-OVERVIEW-HTTP",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/status",
+      "expected": 200
+    },
+    {
+      "id": "S7-B-OVERVIEW-BODY",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body",
+      "expected": {
+        "courseId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "generatedAt": "2026-11-18T14:00:00.000Z",
+        "eligibleStudents": 4,
+        "modules": [
+          {
+            "moduleId": "b1000000-0000-4000-8000-000000000001",
+            "title": "Module B1 - Co ban",
+            "orderIndex": 1,
+            "requiredLessons": 2,
+            "completedStudents": 2,
+            "eligibleStudents": 4,
+            "completionRate": 50
+          },
+          {
+            "moduleId": "b2000000-0000-4000-8000-000000000002",
+            "title": "Module B2 - Bo tro",
+            "orderIndex": 2,
+            "requiredLessons": 0,
+            "completedStudents": 0,
+            "eligibleStudents": 4,
+            "completionRate": null
+          },
+          {
+            "moduleId": "b3000000-0000-4000-8000-000000000003",
+            "title": "Module B3 - Nang cao",
+            "orderIndex": 3,
+            "requiredLessons": 1,
+            "completedStudents": 4,
+            "eligibleStudents": 4,
+            "completionRate": 100
+          }
+        ],
+        "scoreHistogram": {
+          "basis": "BEST_STORED_STUDENT_QUIZ_PAIR",
+          "sampleCount": 10,
+          "bins": [
+            {
+              "key": "0_20",
+              "lower": 0,
+              "upper": 20,
+              "upperInclusive": false,
+              "count": 2
+            },
+            {
+              "key": "20_40",
+              "lower": 20,
+              "upper": 40,
+              "upperInclusive": false,
+              "count": 2
+            },
+            {
+              "key": "40_60",
+              "lower": 40,
+              "upper": 60,
+              "upperInclusive": false,
+              "count": 2
+            },
+            {
+              "key": "60_80",
+              "lower": 60,
+              "upper": 80,
+              "upperInclusive": false,
+              "count": 2
+            },
+            {
+              "key": "80_100",
+              "lower": 80,
+              "upper": 100,
+              "upperInclusive": true,
+              "count": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-0",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/courseId",
+      "expected": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-1",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/generatedAt",
+      "expected": "2026-11-18T14:00:00.000Z"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-2",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/eligibleStudents",
+      "expected": 4
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-3",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/0/moduleId",
+      "expected": "b1000000-0000-4000-8000-000000000001"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-4",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/0/title",
+      "expected": "Module B1 - Co ban"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-5",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/0/orderIndex",
+      "expected": 1
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-6",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/0/requiredLessons",
+      "expected": 2
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-7",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/0/completedStudents",
+      "expected": 2
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-8",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/0/eligibleStudents",
+      "expected": 4
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-9",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/0/completionRate",
+      "expected": 50
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-10",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/1/moduleId",
+      "expected": "b2000000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-11",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/1/title",
+      "expected": "Module B2 - Bo tro"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-12",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/1/orderIndex",
+      "expected": 2
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-13",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/1/requiredLessons",
+      "expected": 0
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-14",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/1/completedStudents",
+      "expected": 0
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-15",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/1/eligibleStudents",
+      "expected": 4
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-16",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/1/completionRate",
+      "expected": null
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-17",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/2/moduleId",
+      "expected": "b3000000-0000-4000-8000-000000000003"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-18",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/2/title",
+      "expected": "Module B3 - Nang cao"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-19",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/2/orderIndex",
+      "expected": 3
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-20",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/2/requiredLessons",
+      "expected": 1
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-21",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/2/completedStudents",
+      "expected": 4
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-22",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/2/eligibleStudents",
+      "expected": 4
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-23",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/modules/2/completionRate",
+      "expected": 100
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-24",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/basis",
+      "expected": "BEST_STORED_STUDENT_QUIZ_PAIR"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-25",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/sampleCount",
+      "expected": 10
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-26",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/0/key",
+      "expected": "0_20"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-27",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/0/lower",
+      "expected": 0
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-28",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/0/upper",
+      "expected": 20
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-29",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/0/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-30",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/0/count",
+      "expected": 2
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-31",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/1/key",
+      "expected": "20_40"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-32",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/1/lower",
+      "expected": 20
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-33",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/1/upper",
+      "expected": 40
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-34",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/1/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-35",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/1/count",
+      "expected": 2
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-36",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/2/key",
+      "expected": "40_60"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-37",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/2/lower",
+      "expected": 40
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-38",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/2/upper",
+      "expected": 60
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-39",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/2/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-40",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/2/count",
+      "expected": 2
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-41",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/3/key",
+      "expected": "60_80"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-42",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/3/lower",
+      "expected": 60
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-43",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/3/upper",
+      "expected": 80
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-44",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/3/upperInclusive",
+      "expected": false
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-45",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/3/count",
+      "expected": 2
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-46",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/4/key",
+      "expected": "80_100"
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-47",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/4/lower",
+      "expected": 80
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-48",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/4/upper",
+      "expected": 100
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-49",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/4/upperInclusive",
+      "expected": true
+    },
+    {
+      "id": "S7-B-OVERVIEW-FIELD-50",
+      "dataset": "S7-B",
+      "channel": "api",
+      "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/4/count",
+      "expected": 2
+    },
+    {
+      "id": "S7-AB-ROWS-USERS",
+      "dataset": "S7-A",
+      "channel": "db",
+      "pointer": "/db/counts/users",
+      "expected": 6
+    },
+    {
+      "id": "S7-AB-ROWS-COURSES",
+      "dataset": "S7-A",
+      "channel": "db",
+      "pointer": "/db/counts/courses",
+      "expected": 2
+    },
+    {
+      "id": "S7-AB-ROWS-MODULES",
+      "dataset": "S7-A",
+      "channel": "db",
+      "pointer": "/db/counts/modules",
+      "expected": 5
+    },
+    {
+      "id": "S7-AB-ROWS-LESSONS",
+      "dataset": "S7-A",
+      "channel": "db",
+      "pointer": "/db/counts/lessons",
+      "expected": 8
+    },
+    {
+      "id": "S7-AB-ROWS-QUIZZES",
+      "dataset": "S7-A",
+      "channel": "db",
+      "pointer": "/db/counts/quizzes",
+      "expected": 4
+    },
+    {
+      "id": "S7-AB-ROWS-ENROLLMENTS",
+      "dataset": "S7-A",
+      "channel": "db",
+      "pointer": "/db/counts/enrollments",
+      "expected": 5
+    },
+    {
+      "id": "S7-AB-ROWS-LESSON-PROGRESS",
+      "dataset": "S7-A",
+      "channel": "db",
+      "pointer": "/db/counts/lesson_progress",
+      "expected": 15
+    },
+    {
+      "id": "S7-AB-ROWS-SUBMISSIONS",
+      "dataset": "S7-A",
+      "channel": "db",
+      "pointer": "/db/counts/submissions",
+      "expected": 12
+    },
+    {
+      "id": "S7-AB-READONLY",
+      "dataset": "S7-A",
+      "channel": "db",
+      "pointer": "/db/inventoryUnchanged",
+      "expected": true
+    }
+  ]
+}

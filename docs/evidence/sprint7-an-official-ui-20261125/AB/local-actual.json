@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "productSha": "7a27daa6b7ca6c1b5bfce26efc7b0c5ea8c37c86",
+  "rawInputSha256": "0d0f49a57aafdfb6a0d2f8ec0b35f89694e175d53445f10bf2ba5d32725dd369",
+  "asOf": "2026-11-18T14:00:00.000Z",
+  "data": {
+    "api": {
+      "S7-A-OVERVIEW": {
+        "status": 200,
+        "body": {
+          "courseId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "generatedAt": "2026-11-18T14:00:00.000Z",
+          "eligibleStudents": 0,
+          "modules": [
+            {
+              "title": "Module A1 - Co ban",
+              "moduleId": "a1000000-0000-4000-8000-000000000001",
+              "orderIndex": 1,
+              "completionRate": null,
+              "requiredLessons": 2,
+              "eligibleStudents": 0,
+              "completedStudents": 0
+            },
+            {
+              "title": "Module A2 - Tu chon",
+              "moduleId": "a2000000-0000-4000-8000-000000000002",
+              "orderIndex": 2,
+              "completionRate": null,
+              "requiredLessons": 0,
+              "eligibleStudents": 0,
+              "completedStudents": 0
+            }
+          ],
+          "scoreHistogram": {
+            "basis": "BEST_STORED_STUDENT_QUIZ_PAIR",
+            "sampleCount": 0,
+            "bins": [
+              {
+                "key": "0_20",
+                "count": 0,
+                "lower": 0,
+                "upper": 20,
+                "upperInclusive": false
+              },
+              {
+                "key": "20_40",
+                "count": 0,
+                "lower": 20,
+                "upper": 40,
+                "upperInclusive": false
+              },
+              {
+                "key": "40_60",
+                "count": 0,
+                "lower": 40,
+                "upper": 60,
+                "upperInclusive": false
+              },
+              {
+                "key": "60_80",
+                "count": 0,
+                "lower": 60,
+                "upper": 80,
+                "upperInclusive": false
+              },
+              {
+                "key": "80_100",
+                "count": 0,
+                "lower": 80,
+                "upper": 100,
+                "upperInclusive": true
+              }
+            ]
+          }
+        }
+      },
+      "S7-B-OVERVIEW": {
+        "status": 200,
+        "body": {
+          "courseId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "generatedAt": "2026-11-18T14:00:00.000Z",
+          "eligibleStudents": 4,
+          "modules": [
+            {
+              "title": "Module B1 - Co ban",
+              "moduleId": "b1000000-0000-4000-8000-000000000001",
+              "orderIndex": 1,
+              "completionRate": 50,
+              "requiredLessons": 2,
+              "eligibleStudents": 4,
+              "completedStudents": 2
+            },
+            {
+              "title": "Module B2 - Bo tro",
+              "moduleId": "b2000000-0000-4000-8000-000000000002",
+              "orderIndex": 2,
+              "completionRate": null,
+              "requiredLessons": 0,
+              "eligibleStudents": 4,
+              "completedStudents": 0
+            },
+            {
+              "title": "Module B3 - Nang cao",
+              "moduleId": "b3000000-0000-4000-8000-000000000003",
+              "orderIndex": 3,
+              "completionRate": 100,
+              "requiredLessons": 1,
+              "eligibleStudents": 4,
+              "completedStudents": 4
+            }
+          ],
+          "scoreHistogram": {
+            "basis": "BEST_STORED_STUDENT_QUIZ_PAIR",
+            "sampleCount": 10,
+            "bins": [
+              {
+                "key": "0_20",
+                "count": 2,
+                "lower": 0,
+                "upper": 20,
+                "upperInclusive": false
+              },
+              {
+                "key": "20_40",
+                "count": 2,
+                "lower": 20,
+                "upper": 40,
+                "upperInclusive": false
+              },
+              {
+                "key": "40_60",
+                "count": 2,
+                "lower": 40,
+                "upper": 60,
+                "upperInclusive": false
+              },
+              {
+                "key": "60_80",
+                "count": 2,
+                "lower": 60,
+                "upper": 80,
+                "upperInclusive": false
+              },
+              {
+                "key": "80_100",
+                "count": 2,
+                "lower": 80,
+                "upper": 100,
+                "upperInclusive": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "db": {
+      "counts": {
+        "analytics_snapshots": 0,
+        "answer_options": 0,
+        "answers": 0,
+        "audit_logs": 0,
+        "courses": 2,
+        "enrollments": 5,
+        "lesson_progress": 15,
+        "lessons": 8,
+        "modules": 5,
+        "options": 0,
+        "questions": 0,
+        "quizzes": 4,
+        "submissions": 12,
+        "users": 6,
+        "video_assets": 0,
+        "watch_sessions": 0
+      },
+      "inventoryUnchanged": true
+    }
+  }
+}

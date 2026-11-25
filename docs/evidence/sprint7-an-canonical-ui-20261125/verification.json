@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-25",
+  "kind": "AN_CANONICAL_LOCAL_VERIFICATION",
+  "officialPass": 0,
+  "acceptance": "PENDING_OFFICIAL_API_DB_WORKFLOW_AND_FINAL_ACCEPTANCE",
+  "uiCheckoutSha": "5b4198a81bb556893ad02cfa7d78a45df03208de",
+  "uiTreeSha": "f67efc022a21bfff9599d0b8c7674ba51254cb5e",
+  "backendRuntimeSha": "7a27daa6b7ca6c1b5bfce26efc7b0c5ea8c37c86",
+  "canonicalManifestSha256": "b104bec1b5cf7f753f5342d182e725887bbeb364f31d8c06aa47cf1c68e4d275",
+  "bindings": [
+    {
+      "key": "AB",
+      "rawSha256": "ea7cdc3f4263c6a4d02927d5760595b1f21310d2021696e36955f2c8bacd9554",
+      "expectedSha256": "b814b7a4e4a12cf2271e40b5d4080eb7849dd9e8342f0b7fb5967f60d9d15fab",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "exactZipBytes": true,
+      "localActualSha256": "1ec79eaed77d33b47beca5080b99a45d6decf198b4cc92bf57a3e2833a75c762"
+    },
+    {
+      "key": "C",
+      "rawSha256": "001e91fd1d6caac7597f3efdfb6d04b6c438c229512d1c2105497611ef274392",
+      "expectedSha256": "6f861b2bc4e025590bad462f000e55b014472ae100ccf56302bd875e45908f2d",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "exactZipBytes": true,
+      "localActualSha256": "6dc33009ea28590a04262e576ffb024fd6f99f69701daa97e2cce29e5b382e6c"
+    },
+    {
+      "key": "D",
+      "rawSha256": "87fc853120a1eac5b6eeee7581f725a71fc3ae5982169bb438508f672e7c2c77",
+      "expectedSha256": "dfb2072bc807816a2a274bc502a122a520cb0d9e8f2d5fba8ff9506f31237400",
+      "asOf": "2026-11-18T12:00:00.000Z",
+      "exactZipBytes": true,
+      "localActualSha256": "e17afc9eec4099c4f14d0db8d10ede0a3b166b4eed055c1c1caca7b69193266a"
+    }
+  ],
+  "apiDb": {
+    "providedAssertions": 298,
+    "pass": 298,
+    "fail": 0,
+    "rawTableChecks": 28,
+    "rawTableFailures": 0
+  },
+  "ui": {
+    "pass": 41,
+    "fail": 0,
+    "skip": 0
+  },
+  "numericUiGroups": 32,
+  "layoutChecks": 9,
+  "progressD": {
+    "apiFields": 20,
+    "uiRows": 5,
+    "officialPass": 0,
+    "localMatches": 5
+  },
+  "bindingControls": {
+    "command": "node --test tests/sprint7/official/canonical-binding.test.cjs",
+    "pass": 8,
+    "fail": 0,
+    "skip": 0,
+    "runnerSha256": "0ba65bc5e09fbcaa33d319877b8999818fed1ceffb20ca77d43db38c2932c656"
+  },
+  "adapterControls": {
+    "runtimeSha": "7a27daa6b7ca6c1b5bfce26efc7b0c5ea8c37c86",
+    "command": "node --test tests/sprint7/official/merged-source-intake.test.cjs",
+    "pass": 4,
+    "fail": 0,
+    "skip": 0
+  },
+  "frontend": {
+    "tests": {
+      "pass": 82,
+      "fail": 0,
+      "skip": 0
+    },
+    "build": "PASS",
+    "buildCommand": "VITE_API_URL=/api/v1 npm --prefix frontend run build -- --manifest",
+    "buildManifestSha256": "ec66b378d21e63c0d88043cd00671921ce3d5ff08b1d39d83b4ac483c54dd399",
+    "entryAsset": "index-Bg1-VvoJ.js",
+    "entryAssetBytes": 346787,
+    "lint": {
+      "errors": 0,
+      "warnings": 11,
+      "exitCode": 0
+    },
+    "testBuildEvidence": "Observed command output during this run; stdout not saved as a separate log."
+  },
+  "historicalArtifacts": {
+    "eolProvenanceVerifier": "PASS",
+    "documents": 3,
+    "byteConversions": 3,
+    "expectedPayloadsUnchanged": 5,
+    "historicalArtifactsUnchanged": 18,
+    "fourHistoricalRunnerHashesUnchanged": true,
+    "threeHistoricalDbInventoriesUnchanged": true,
+    "trackedHistoricalEvidenceUnmodified": true
+  },
+  "productDiffBetweenUiAndRuntime": {
+    "paths": [
+      "frontend",
+      "backend",
+      "migrations"
+    ],
+    "gitDiffExitCode": 0
+  },
+  "publicPrivacyScan": {
+    "jsonFilesScanned": 18,
+    "privateMaterialFindings": 0,
+    "allUserRecordsSynthetic": true
+  },
+  "canonicalBytesUnchanged": true,
+  "rawIndependenceFlagsUnchanged": true,
+  "eol": "LF pinned by local .gitattributes; raw/expected bytes not normalized",
+  "screenshots": [
+    "AB/S7-A-OVERVIEW-1440.jpg",
+    "AB/S7-B-OVERVIEW-1440.jpg",
+    "C/C-375.jpg",
+    "C/C-768.jpg",
+    "C/S7-C-QUIZZES-1440.jpg",
+    "C/S7-C-VIDEOS-1440.jpg",
+    "D/D-375.jpg",
+    "D/D-768.jpg",
+    "D/S7-D-RISK-1440.jpg"
+  ],
+  "reportsSha256": {
+    "ui-comparison.json": "c6c81672196281d2304a2d873b4f453c0289b0809158f7efe95654ec548ba2d1",
+    "local-api-db-replay.json": "98a4ef367e3fbd11e58a84aa52669eaa9e61fbce6cbfc819991883f97294663d",
+    "receipt-verification.json": "dde9f778ad7e00f75b43610249ffcba75b4d145ecdf278412ef35978e3e82cae",
+    "peer-reference.json": "fe869bb5fd9474d864dded90cc2d96488027ba629a9b41031fcc186908ee82ef",
+    "historical-inventory-verification.json": "a4cbc7944f8976614ba33577871d4158b99a26603aad93250015435a1c95a0d0",
+    "cleanup.json": "d0d4f60bd12679aa9ca097e0511684581c337b7bdee12bb8bec550a04d19c3a9"
+  },
+  "cleanup": {
+    "readOnlyViewsStopped": 3,
+    "schemasAndPrivateFilesRetained": true,
+    "testPostgresContainerStopped": true,
+    "volumeRetained": true,
+    "publicAccessFilesWritten": 0
+  }
+}

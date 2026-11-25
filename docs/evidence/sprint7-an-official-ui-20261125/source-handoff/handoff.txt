@@ -1,0 +1,28 @@
+BÀN GIAO OFFICIAL API/DB SPRINT 7 — 24/11/2026
+
+Refs #14 #15 #43 #44 #47 #48. Quân chạy tại checkout 7a27daa6b7ca6c1b5bfce26efc7b0c5ea8c37c86, Node 24.19.0, PostgreSQL 14 test riêng.
+Backend/migrations sạch; hai file docs đang chỉnh được ghi trackedDirty, không thay runtime của lượt chạy.
+
+KẾT QUẢ MỚI
+Official runner không dùng --technical: AB 108/108, C 104/104, D 86/86; tổng 298 supplied assertions khớp (268 API + 30 DB), 0 fail. Thêm 28 SQL checks đạt, ghi thành nhóm riêng. Năm GET trên ba schema mới, mỗi schema 16 bảng giữ nguyên inventory. Không reset dữ liệu cũ.
+
+NGUỒN VÀ HASH
+Linh accepted transcription AB/C/D tại https://github.com/edutrack-lms/edutrack-lms/pull/168#issuecomment-7121809020.
+input-derivation.json được tạo trước lượt chạy: nó giữ hash canonical đã peer và hash input mới sau khi ghi author/independence/provenance/hash binding. Raw rows, requests, fixed clocks và mọi expected assertion không đổi. Không sửa bytes hoặc hash trong artifacts lịch sử. report.json và verification.json ghi kết quả thực thi sau đó.
+
+AN VÀ TÀI TIẾP NHẬN
+1. Lấy đúng raw.json/expected.json của từng AB/C/D trong gói này; đối chiếu SHA-256 với report.json và manifest.json. Không dùng lại hash candidate C/D hoặc config/access của máy Quân.
+2. Dựng PostgreSQL test riêng trên loopback, database tên edutrack_s7_<alias>_test. Runtime dùng đúng checkout/hash đã chốt. Không dùng Neon hoặc DB chung.
+3. Tạo thư mục private mode 0700 và config mode 0600 ngoài repo, với databaseUrl/rawFile/expectedFile. Chạy từ root repo, output phải mới:
+   node scripts/sprint7-official-qa.cjs /ABS/PRIVATE/config.json /ABS/PRIVATE/NEW_REPORT
+   Không thêm --technical; không lấy actual để sửa expected.
+4. Nếu chạy UI, dùng access.private.json vừa tạo trên chính máy đó:
+   node scripts/sprint7-official-serve.cjs /ABS/PRIVATE/NEW_REPORT/access.private.json /ABS/PRIVATE/NEW_UI_ACCESS.json --port=5179
+   UI nhận origin/token qua private context; không chụp hoặc gửi token/access/config. View chỉ đọc; các flow E2E có mutation dùng Compose test riêng.
+5. An kiểm API-backed UI cùng fixture/clock: module/histogram A/B, Watch940s/5 position samples/proxy0_10 share40% và quiz C; đủ progress 5 learner active D. Ghi UI SHA, Backend SHA, raw/expected hash, clock, route/role/viewport và actual.
+6. Tài replay độc lập và tổng hợp 11 AC/3 E2E cùng mapping SEC local đã được nhận. Dùng evidence cũ đúng provenance cho phần không đổi; chỉ chạy lại phần bị ảnh hưởng. Phần UI polish #169 cần actual Compose thật.
+
+CÒN PENDING
+Các ca raw độc lập bổ sung COV-04/11/12; official UI; QA cuối kỳ; PR170; NFR05 cần host thật và sáu run hợp lệ. uiProvided=0 trong runner không có nghĩa UI đã hoàn tất. COMPARISON_PASS chỉ áp dụng supplied API/DB assertions; chưa nghiệm thu toàn Sprint7. Regression378, browser53 và các evidence lịch sử không phải lượt chạy mới này.
+
+Gói này không có private config, access file, database URL hoặc token. Không đăng cả thư mục private ngoài repo. #50/#51 là rollout gate riêng; target Compose local không phải chờ production URL.

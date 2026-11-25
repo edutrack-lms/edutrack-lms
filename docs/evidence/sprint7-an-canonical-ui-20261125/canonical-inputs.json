@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "kind": "SPRINT7_CANONICAL_INPUT_SELECTION",
+  "decidedBy": "Quân",
+  "date": "2026-11-24",
+  "Refs": [
+    14,
+    15,
+    43,
+    44,
+    47,
+    48
+  ],
+  "sourceSha": "b3173bbb8a45d72801d581851742b26e8f87049e",
+  "mainAtDecision": "5b4198a81bb556893ad02cfa7d78a45df03208de",
+  "metadataDecision": "Use exact #168 artifacts unchanged; deterministic synthetic row UUIDs are operational identities, not business metric inputs. C started_at equals tracking_started_at as explicitly documented.",
+  "transcriptionPeerReview": "PENDING_LINH",
+  "officialPass": 0,
+  "packs": [
+    {
+      "key": "AB",
+      "rawPath": "docs/evidence/sprint7-quan-source-comparison-20261122/AB/raw.json",
+      "rawSha256": "ea7cdc3f4263c6a4d02927d5760595b1f21310d2021696e36955f2c8bacd9554",
+      "expectedPath": "docs/evidence/sprint7-quan-source-comparison-20261122/AB/expected.json",
+      "expectedSha256": "b814b7a4e4a12cf2271e40b5d4080eb7849dd9e8342f0b7fb5967f60d9d15fab",
+      "actualPath": "docs/evidence/sprint7-quan-source-comparison-20261122/AB/actual.json",
+      "actualSha256": "4c609c85afa53996c72b0f46c75f12f1e533c60996eee7fe6bc9027f33a9a3ce",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "sourceComparison": {
+        "pass": 108,
+        "fail": 0
+      },
+      "peerConfirmation": {
+        "reviewerGitHub": "52400054",
+        "accepted": false,
+        "reference": null
+      }
+    },
+    {
+      "key": "C",
+      "rawPath": "docs/evidence/sprint7-quan-source-comparison-20261122/C/raw.json",
+      "rawSha256": "001e91fd1d6caac7597f3efdfb6d04b6c438c229512d1c2105497611ef274392",
+      "expectedPath": "docs/evidence/sprint7-quan-source-comparison-20261122/C/expected.json",
+      "expectedSha256": "6f861b2bc4e025590bad462f000e55b014472ae100ccf56302bd875e45908f2d",
+      "actualPath": "docs/evidence/sprint7-quan-source-comparison-20261122/C/actual.json",
+      "actualSha256": "3a50a69c3361a76bf4fecd2945822d0bdd668df85aacd84d4cf780a29a426308",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "sourceComparison": {
+        "pass": 104,
+        "fail": 0
+      },
+      "peerConfirmation": {
+        "reviewerGitHub": "52400054",
+        "accepted": false,
+        "reference": null
+      }
+    },
+    {
+      "key": "D",
+      "rawPath": "docs/evidence/sprint7-quan-source-comparison-20261122/D/raw.json",
+      "rawSha256": "87fc853120a1eac5b6eeee7581f725a71fc3ae5982169bb438508f672e7c2c77",
+      "expectedPath": "docs/evidence/sprint7-quan-source-comparison-20261122/D/expected.json",
+      "expectedSha256": "dfb2072bc807816a2a274bc502a122a520cb0d9e8f2d5fba8ff9506f31237400",
+      "actualPath": "docs/evidence/sprint7-quan-source-comparison-20261122/D/actual.json",
+      "actualSha256": "6d37a625e6e15a29b84d97ec1f6a7135603d1c9b67555dd5d293b1a91aac1c13",
+      "asOf": "2026-11-18T12:00:00.000Z",
+      "sourceComparison": {
+        "pass": 86,
+        "fail": 0
+      },
+      "peerConfirmation": {
+        "reviewerGitHub": "52400054",
+        "accepted": false,
+        "reference": null
+      }
+    }
+  ]
+}

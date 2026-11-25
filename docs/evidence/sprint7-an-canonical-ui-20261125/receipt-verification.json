@@ -1,0 +1,203 @@
+{
+  "zipSha256": "35b0b67abf7b884d298835605fe108c81107e45a720bf00c734ab45b9dd5a33a",
+  "runtimeSha": "7a27daa6b7ca6c1b5bfce26efc7b0c5ea8c37c86",
+  "deliveryFilesVerified": 30,
+  "files": [
+    {
+      "path": "sprint7-quan-closeout-followup-20261124/an-cd-peer-delta.json",
+      "bytes": 3629,
+      "sha256": "9c3fc3b6213000ecca05bf33fe6e9e380273f58b668a4005aa1d2d30d36e76b7",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-closeout-followup-20261124/canonical-inputs.json",
+      "bytes": 3052,
+      "sha256": "b104bec1b5cf7f753f5342d182e725887bbeb364f31d8c06aa47cf1c68e4d275",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-closeout-followup-20261124/manifest.json",
+      "bytes": 990,
+      "sha256": "c38582205300ecbfdd9a4b3776f17c86aa8432bd291df20a4f0103e391cd1531",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-closeout-followup-20261124/pr169-build.txt",
+      "bytes": 12602,
+      "sha256": "8aad2e8824556250d5e749f9496a56b0cd7614ac6531a14d6fe2b6f63a152fc2",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-closeout-followup-20261124/pr169-lint.txt",
+      "bytes": 4553,
+      "sha256": "6f99cf17d3efdc8d1cbbe0e45f69ee8c38c970ec0e515ee3b3a39d3d92f7b507",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-closeout-followup-20261124/pr169-tests.txt",
+      "bytes": 10459,
+      "sha256": "1313def84af5934f54d714ae91d980358cfff0b28788c04816864f47ec862372",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-closeout-followup-20261124/status.json",
+      "bytes": 2831,
+      "sha256": "e9dbcecffd124cb2e177ccc03f71d33d2d46be33b3fec13c7730c0af7bda295f",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-delivery-20261124.json",
+      "bytes": 1019,
+      "sha256": "a340fc50bf9e28588a12e27becafc1212f2bddc7cdb9fb0a5bfb37fc2148034c",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/AB/actual.json",
+      "bytes": 5084,
+      "sha256": "4c609c85afa53996c72b0f46c75f12f1e533c60996eee7fe6bc9027f33a9a3ce",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/AB/comparison.json",
+      "bytes": 37986,
+      "sha256": "0457a2c6232d4c7bf145d9ba4bf75efb4679f7dba708883a2d66f75447a0b942",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/AB/expected.json",
+      "bytes": 25265,
+      "sha256": "b814b7a4e4a12cf2271e40b5d4080eb7849dd9e8342f0b7fb5967f60d9d15fab",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/AB/raw.json",
+      "bytes": 17075,
+      "sha256": "ea7cdc3f4263c6a4d02927d5760595b1f21310d2021696e36955f2c8bacd9554",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/C/actual.json",
+      "bytes": 4937,
+      "sha256": "3a50a69c3361a76bf4fecd2945822d0bdd668df85aacd84d4cf780a29a426308",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/C/comparison.json",
+      "bytes": 37238,
+      "sha256": "e2eb39628975b3b968b2b61d564595417d6e8ad2d830c604cbbd74076681470e",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/C/expected.json",
+      "bytes": 24082,
+      "sha256": "6f861b2bc4e025590bad462f000e55b014472ae100ccf56302bd875e45908f2d",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/C/raw.json",
+      "bytes": 11484,
+      "sha256": "001e91fd1d6caac7597f3efdfb6d04b6c438c229512d1c2105497611ef274392",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/D/actual.json",
+      "bytes": 4975,
+      "sha256": "6d37a625e6e15a29b84d97ec1f6a7135603d1c9b67555dd5d293b1a91aac1c13",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/D/comparison.json",
+      "bytes": 32759,
+      "sha256": "890614645a7f2712c18d895d060ba215357c46c6ad2ee7c900eeaedca089a9ed",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/D/expected.json",
+      "bytes": 20924,
+      "sha256": "dfb2072bc807816a2a274bc502a122a520cb0d9e8f2d5fba8ff9506f31237400",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/D/raw.json",
+      "bytes": 11857,
+      "sha256": "87fc853120a1eac5b6eeee7581f725a71fc3ae5982169bb438508f672e7c2c77",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/adapter-tests.txt",
+      "bytes": 497,
+      "sha256": "6e766d6ae465da1bc01ba24932ca676d126c2c6b8a4ce5113f78eb7a85667a75",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/backend-coverage.txt",
+      "bytes": 44919,
+      "sha256": "241d669d65e87cc40d72d268dbf05402c6f277fd2b2f8a0484d13fa4c33ba9a6",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/expected-source.md",
+      "bytes": 44179,
+      "sha256": "07ef924240f8f5edc7b47341c8bf553e5e293e84feab2623d163cfc828b90bc6",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/handoff.json",
+      "bytes": 6436,
+      "sha256": "79f2b2d1b4635efebdcc7b70b7ac507b5064b1dc0141afa3299eec235bfe0162",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/intake-manifest.json",
+      "bytes": 1438,
+      "sha256": "caf74db22c0c55fc34f8fc1ef53b0cb52a172372e31becd885faf890c34b2d18",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/manifest.json",
+      "bytes": 3206,
+      "sha256": "5269cc4a176e624860e343346c6368d37a647ca656b659340ad861688c42ab18",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/pr167-python-controls.txt",
+      "bytes": 2306,
+      "sha256": "99d9499a3ff9ce677ff7916c6123b12b84ca9db6ac249b70b912e05ef093802b",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/report.json",
+      "bytes": 123149,
+      "sha256": "383885a01a656adac7771494ba480b088a4670ae2809317d11bcf8039f084256",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-source-comparison-20261122/verification.json",
+      "bytes": 1526,
+      "sha256": "e22ba7ab1e9696c654928f1ebbe7f934dbb222ab5a2efbb4113026bb910013cc",
+      "status": "MATCH"
+    },
+    {
+      "path": "sprint7-quan-team-message-20261124.txt",
+      "bytes": 4724,
+      "sha256": "63c1149f506b1c92187d17635a631c3baa814f90360d089bcac8cef5e444c656",
+      "status": "MATCH"
+    }
+  ],
+  "gitBlobMatches": [
+    "docs/evidence/sprint7-quan-closeout-followup-20261124/canonical-inputs.json",
+    "docs/evidence/sprint7-quan-closeout-followup-20261124/an-cd-peer-delta.json",
+    "docs/evidence/sprint7-quan-source-comparison-20261122/AB/raw.json",
+    "docs/evidence/sprint7-quan-source-comparison-20261122/AB/expected.json",
+    "docs/evidence/sprint7-quan-source-comparison-20261122/AB/actual.json",
+    "docs/evidence/sprint7-quan-source-comparison-20261122/C/raw.json",
+    "docs/evidence/sprint7-quan-source-comparison-20261122/C/expected.json",
+    "docs/evidence/sprint7-quan-source-comparison-20261122/C/actual.json",
+    "docs/evidence/sprint7-quan-source-comparison-20261122/D/raw.json",
+    "docs/evidence/sprint7-quan-source-comparison-20261122/D/expected.json",
+    "docs/evidence/sprint7-quan-source-comparison-20261122/D/actual.json"
+  ],
+  "canonicalManifestSha256": "b104bec1b5cf7f753f5342d182e725887bbeb364f31d8c06aa47cf1c68e4d275",
+  "sourceInputsModified": false,
+  "officialPass": 0
+}

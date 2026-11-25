@@ -1,0 +1,18 @@
+{
+  "retrievedAtUtc": "2026-11-25T02:59:01.817574+00:00",
+  "prUrl": "https://github.com/edutrack-lms/edutrack-lms/pull/168",
+  "headSha": "7a27daa6b7ca6c1b5bfce26efc7b0c5ea8c37c86",
+  "prState": "open",
+  "formalReviews": [],
+  "sourceTranscriptionPeerComment": {
+    "id": 7121809020,
+    "url": "https://github.com/edutrack-lms/edutrack-lms/pull/168#issuecomment-7121809020",
+    "author": "52400054",
+    "createdAt": "2026-11-24T04:12:39Z",
+    "updatedAt": "2026-11-24T04:12:39Z",
+    "body": "@minhquan006 Peer #168: AB — accepted, C — accepted, D — accepted. Đã đối chiếu hash raw/expected, clock, mapping và defaults; C xác nhận started_at = tracking_started_at, D xác nhận 10 dòng progress, hai absence, hai bài required và Quiz 2 optional. Kết quả này chỉ xác nhận transcription AB/C/D; chưa tự tăng officialPass hay thay thế UI/NFR và peer độc lập.",
+    "bodyUtf8Sha256": "dc8206073f5f8e4143c07ab5e797337e6d14ccda12ba8bdf723637716b7700fa"
+  },
+  "interpretation": "Source transcription accepted by comment; immutable handoff snapshot unchanged; not formal PR approval or official UI/API/DB acceptance.",
+  "officialPass": 0
+}
