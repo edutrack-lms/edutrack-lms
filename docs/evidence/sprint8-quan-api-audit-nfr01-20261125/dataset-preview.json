@@ -1,0 +1,145 @@
+{
+  "kind": "NFR01_DATASET_V1",
+  "seed": "s8-nfr01-v1",
+  "asOf": "2026-11-25T00:00:00.000Z",
+  "fingerprint": "4e4b2cd731680a2045e0fce819102bff9952b5e9a50839a259a28e15743aed81",
+  "counts": {
+    "users": 1000,
+    "courses": 2200,
+    "modules": 100,
+    "lessons": 1440,
+    "video_assets": 400,
+    "quizzes": 1040,
+    "questions": 1640,
+    "options": 3280,
+    "enrollments": 4500,
+    "submissions": 19500,
+    "answers": 36000,
+    "answer_options": 36000,
+    "lesson_progress": 24750,
+    "watch_sessions": 18000
+  },
+  "baseFingerprint": "b3ea15c4c50f3f0340cbe02585778c86fd36e7e9534645bc7c094d541ae884aa",
+  "concurrency": 500,
+  "warmupWaves": 1,
+  "measuredWaves": 20,
+  "measuredRequestsPerProfile": 10000,
+  "replicas": 3,
+  "profiles": [
+    {
+      "key": "login",
+      "method": "POST",
+      "path": "/auth/login",
+      "expectedStatus": 200,
+      "role": "public"
+    },
+    {
+      "key": "catalog",
+      "method": "GET",
+      "path": "/courses?page=1&limit=20",
+      "expectedStatus": 200,
+      "role": "public"
+    },
+    {
+      "key": "course_create",
+      "method": "POST",
+      "path": "/courses",
+      "expectedStatus": 201,
+      "role": "instructor"
+    },
+    {
+      "key": "course_detail",
+      "method": "GET",
+      "path": "/courses/{courseId}",
+      "expectedStatus": 200,
+      "role": "student"
+    },
+    {
+      "key": "enroll",
+      "method": "POST",
+      "path": "/courses/{courseId}/enroll",
+      "expectedStatus": 201,
+      "role": "student"
+    },
+    {
+      "key": "progress_write",
+      "method": "POST",
+      "path": "/lessons/{lessonId}/progress",
+      "expectedStatus": 200,
+      "role": "student"
+    },
+    {
+      "key": "quiz_start",
+      "method": "POST",
+      "path": "/quizzes/{quizId}/attempts",
+      "expectedStatus": 201,
+      "role": "student"
+    },
+    {
+      "key": "quiz_submit",
+      "method": "POST",
+      "path": "/submissions/{submissionId}/submit",
+      "expectedStatus": 200,
+      "role": "student"
+    },
+    {
+      "key": "result_read",
+      "method": "GET",
+      "path": "/submissions/{submissionId}",
+      "expectedStatus": 200,
+      "role": "student"
+    },
+    {
+      "key": "analytics_basic",
+      "method": "GET",
+      "path": "/courses/{courseId}/analytics?page=1&limit=20",
+      "expectedStatus": 200,
+      "role": "instructor"
+    },
+    {
+      "key": "risk",
+      "method": "GET",
+      "path": "/courses/{courseId}/risk-students?page=1&limit=20&riskLevel=ALL",
+      "expectedStatus": 200,
+      "role": "instructor"
+    },
+    {
+      "key": "my_courses",
+      "method": "GET",
+      "path": "/me/courses?page=1&limit=20",
+      "expectedStatus": 200,
+      "role": "student"
+    },
+    {
+      "key": "quiz_read",
+      "method": "GET",
+      "path": "/quizzes/{quizId}",
+      "expectedStatus": 200,
+      "role": "student"
+    },
+    {
+      "key": "overview",
+      "method": "GET",
+      "path": "/courses/{courseId}/analytics/overview",
+      "expectedStatus": 200,
+      "role": "instructor"
+    },
+    {
+      "key": "videos",
+      "method": "GET",
+      "path": "/courses/{courseId}/analytics/videos?page=1&limit=20",
+      "expectedStatus": 200,
+      "role": "instructor"
+    },
+    {
+      "key": "quizzes",
+      "method": "GET",
+      "path": "/courses/{courseId}/analytics/quizzes?page=1&limit=20",
+      "expectedStatus": 200,
+      "role": "instructor"
+    }
+  ],
+  "productRequestsExecuted": 0,
+  "performanceStatus": "NOT_RUN",
+  "fullNfr01Accepted": false
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "NFR01_METADATA_READ_ONLY_SMOKE",
+  "performanceStatus": "NOT_RUN",
+  "fullNfr01Accepted": false,
+  "status": "FAIL",
+  "containerStopped": true,
+  "storagePreserved": true
+}

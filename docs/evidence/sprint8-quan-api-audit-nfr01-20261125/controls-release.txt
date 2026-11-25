@@ -1,0 +1,14 @@
+✔ Aggregator refuses configuration drift and duplicate profiles (7.944875ms)
+✔ Incomplete campaign never becomes full NFR-01 acceptance (2.411833ms)
+✔ P95 strict boundary; failures and sparse/no concurrency cannot become PASS (0.392208ms)
+✔ Deterministic dataset isolates all 500 enrollment/quiz writes in every wave (1310.332917ms)
+✔ Real transport control reaches 500 overlapping requests; mock server is never product evidence (105.777417ms)
+✔ Deadline, wrong status, aborted body and remote URLs fail closed (111.947584ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1709.564958
