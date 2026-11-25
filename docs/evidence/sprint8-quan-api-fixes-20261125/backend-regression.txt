@@ -457,40 +457,39 @@ LOCAL_S7_BACKEND_REGRESSION; isolated test DB; credentials omitted.
 ℹ todo 0
 ℹ duration_ms 18712.045292
 --------------------------------|---------|----------|---------|---------|--------------------------
-File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s        
+File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
 --------------------------------|---------|----------|---------|---------|--------------------------
-All files                       |   95.49 |    91.88 |   98.34 |   95.49 |                          
- middleware                     |   89.41 |    90.32 |     100 |   89.41 |                          
-  auth.middleware.js            |   94.11 |    91.66 |     100 |   94.11 | 3-4                      
-  optional-auth.middleware.js   |   81.08 |    84.61 |     100 |   81.08 | 5-6,14-18                
-  rbac.middleware.js            |     100 |      100 |     100 |     100 |                          
- routes                         |   92.79 |    91.06 |      96 |   92.79 |                          
-  advanced-analytics.routes.js  |     100 |      100 |     100 |     100 |                          
-  auth.routes.js                |   83.87 |     61.9 |   83.33 |   83.87 | ...-51,57-58,67-68,86-87 
-  course.routes.js              |   92.97 |    88.79 |     100 |   92.97 | 65-66,103-109,134-137    
-  progress.routes.js            |     100 |      100 |     100 |     100 |                          
-  quiz.routes.js                |     100 |      100 |     100 |     100 |                          
-  watch-session.routes.js       |     100 |      100 |     100 |     100 |                          
- services                       |   96.53 |    92.24 |    98.9 |   96.53 |                          
-  advanced-analytics.service.js |     100 |      100 |     100 |     100 |                          
-  analytics-read.service.js     |     100 |    96.96 |     100 |     100 | 31                       
-  analytics-snapshot.service.js |     100 |      100 |     100 |     100 |                          
-  analytics-source.service.js   |     100 |      100 |     100 |     100 |                          
-  audit.service.js              |     100 |       75 |     100 |     100 | 5                        
-  content-history.service.js    |     100 |    84.61 |     100 |     100 | 12-14                    
-  course-mutation.service.js    |     100 |       80 |     100 |     100 | 8-10                     
-  course-summary.service.js     |     100 |       85 |     100 |     100 | 24-38,46                 
-  course.service.js             |    91.6 |    89.83 |   93.75 |    91.6 | ...65-67,223-231,265-266 
-  lesson.service.js             |     100 |    98.57 |     100 |     100 | 48                       
-  password.service.js           |     100 |      100 |     100 |     100 |                          
-  progress.service.js           |     100 |    98.03 |     100 |     100 | 92                       
-  quiz-grading.service.js       |     100 |      100 |     100 |     100 |                          
-  quiz.service.js               |     100 |    87.66 |     100 |     100 | ...5,160,176,196,222,238 
-  risk-students.service.js      |     100 |      100 |     100 |     100 |                          
-  token.service.js              |     100 |      100 |     100 |     100 |                          
-  transaction.js                |    92.3 |    71.42 |     100 |    92.3 | 18-19                    
-  user.service.js               |   77.62 |       60 |     100 |   77.62 | ...94-98,104-105,117-121 
-  video-asset.service.js        |     100 |      100 |     100 |     100 |                          
-  watch-session.service.js      |     100 |    97.22 |     100 |     100 | 30                       
+All files                       |   95.49 |    91.88 |   98.34 |   95.49 |
+ middleware                     |   89.41 |    90.32 |     100 |   89.41 |
+  auth.middleware.js            |   94.11 |    91.66 |     100 |   94.11 | 3-4
+  optional-auth.middleware.js   |   81.08 |    84.61 |     100 |   81.08 | 5-6,14-18
+  rbac.middleware.js            |     100 |      100 |     100 |     100 |
+ routes                         |   92.79 |    91.06 |      96 |   92.79 |
+  advanced-analytics.routes.js  |     100 |      100 |     100 |     100 |
+  auth.routes.js                |   83.87 |     61.9 |   83.33 |   83.87 | ...-51,57-58,67-68,86-87
+  course.routes.js              |   92.97 |    88.79 |     100 |   92.97 | 65-66,103-109,134-137
+  progress.routes.js            |     100 |      100 |     100 |     100 |
+  quiz.routes.js                |     100 |      100 |     100 |     100 |
+  watch-session.routes.js       |     100 |      100 |     100 |     100 |
+ services                       |   96.53 |    92.24 |    98.9 |   96.53 |
+  advanced-analytics.service.js |     100 |      100 |     100 |     100 |
+  analytics-read.service.js     |     100 |    96.96 |     100 |     100 | 31
+  analytics-snapshot.service.js |     100 |      100 |     100 |     100 |
+  analytics-source.service.js   |     100 |      100 |     100 |     100 |
+  audit.service.js              |     100 |       75 |     100 |     100 | 5
+  content-history.service.js    |     100 |    84.61 |     100 |     100 | 12-14
+  course-mutation.service.js    |     100 |       80 |     100 |     100 | 8-10
+  course-summary.service.js     |     100 |       85 |     100 |     100 | 24-38,46
+  course.service.js             |    91.6 |    89.83 |   93.75 |    91.6 | ...65-67,223-231,265-266
+  lesson.service.js             |     100 |    98.57 |     100 |     100 | 48
+  password.service.js           |     100 |      100 |     100 |     100 |
+  progress.service.js           |     100 |    98.03 |     100 |     100 | 92
+  quiz-grading.service.js       |     100 |      100 |     100 |     100 |
+  quiz.service.js               |     100 |    87.66 |     100 |     100 | ...5,160,176,196,222,238
+  risk-students.service.js      |     100 |      100 |     100 |     100 |
+  token.service.js              |     100 |      100 |     100 |     100 |
+  transaction.js                |    92.3 |    71.42 |     100 |    92.3 | 18-19
+  user.service.js               |   77.62 |       60 |     100 |   77.62 | ...94-98,104-105,117-121
+  video-asset.service.js        |     100 |      100 |     100 |     100 |
+  watch-session.service.js      |     100 |    97.22 |     100 |     100 | 30
 --------------------------------|---------|----------|---------|---------|--------------------------
-

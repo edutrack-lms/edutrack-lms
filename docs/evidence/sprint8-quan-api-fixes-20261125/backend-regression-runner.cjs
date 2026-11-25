@@ -24,7 +24,9 @@ async function main(){
   const dotenv=require(root+'/backend/node_modules/dotenv');
   if(fs.existsSync(root+'/backend/.env'))privateValues.push(...Object.values(dotenv.parse(fs.readFileSync(root+'/backend/.env'))).filter(v=>v.length>=12));
   if(privateValues.some(v=>v&&log.includes(v)))throw new Error('SECRET_SCAN_BLOCKED_LOG_EXPORT');
-  fs.writeFileSync(out+'/backend-regression.txt',log,{flag:'wx'});
+  const publicLog=log.split('\n').map(line=>line.trimEnd()).join('\n').trimEnd()+'\n';
+  report.logExport={rawSha256:require('node:crypto').createHash('sha256').update(log).digest('hex'),publicSha256:require('node:crypto').createHash('sha256').update(publicLog).digest('hex'),normalization:'Strip trailing whitespace per line and blank lines at EOF; raw output retained privately. No result/status content altered.'};
+  fs.writeFileSync(out+'/backend-regression.txt',publicLog,{flag:'wx'});
   report.exitCode=result.status;
   report.status=result.status===0?'PASS':'FAIL';
   const count=label=>{const m=log.match(new RegExp('(?:# |ℹ )'+label+' (\\d+)'));return m?Number(m[1]):null;};

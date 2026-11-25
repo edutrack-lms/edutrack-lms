@@ -45,23 +45,23 @@
     },
     {
       "path": "docs/evidence/sprint8-quan-api-fixes-20261125/README.md",
-      "bytes": 2166,
-      "sha256": "1b351d322969d3d65a72d6ddf10f43f00d83c75d8f3f8805064c85c1e3b537ca"
+      "bytes": 2291,
+      "sha256": "10450c2118752d3077e4016d0e0185b00e8594b41731b5405a0377a21a7a90b6"
     },
     {
       "path": "docs/evidence/sprint8-quan-api-fixes-20261125/backend-regression-runner.cjs",
-      "bytes": 4057,
-      "sha256": "f589f6bd93544c654d7000d0ba40955278d1bf894cf3d531b87132483f2df696"
+      "bytes": 4481,
+      "sha256": "b93b78f315f8b90df48fd0a9a31104c9a606b85156bcd98b78efbebb87041c7f"
     },
     {
       "path": "docs/evidence/sprint8-quan-api-fixes-20261125/backend-regression.json",
-      "bytes": 9975,
-      "sha256": "e252da277cf601479585306291ef8a0323969235acc69533fcf5d06f2ccf5384"
+      "bytes": 10317,
+      "sha256": "10c95916a9091a8c230e6b355ccce3954675e971a73574e8d50460df8e3f4930"
     },
     {
       "path": "docs/evidence/sprint8-quan-api-fixes-20261125/backend-regression.txt",
-      "bytes": 47436,
-      "sha256": "ffa6b53d4193153b4f9b1c90394d7fa428c62bacc6df838308eac0e9b06d1b84"
+      "bytes": 46745,
+      "sha256": "4a13de3514b80679e1860a239441d036c43682265513c41e0e40ea2e2ac04723"
     },
     {
       "path": "docs/evidence/sprint8-quan-api-fixes-20261125/document-check.json",

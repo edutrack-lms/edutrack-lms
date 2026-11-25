@@ -263,5 +263,10 @@
   },
   "credentialScan": "PASS",
   "containerStopped": true,
-  "storagePreserved": true
+  "storagePreserved": true,
+  "logExport": {
+    "rawSha256": "ffa6b53d4193153b4f9b1c90394d7fa428c62bacc6df838308eac0e9b06d1b84",
+    "publicSha256": "4a13de3514b80679e1860a239441d036c43682265513c41e0e40ea2e2ac04723",
+    "normalization": "Strip trailing whitespace per line and blank lines at EOF; raw output retained privately. No result/status content altered."
+  }
 }
