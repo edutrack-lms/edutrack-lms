@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "productSha": "7a27daa6b7ca6c1b5bfce26efc7b0c5ea8c37c86",
+  "rawInputSha256": "001e91fd1d6caac7597f3efdfb6d04b6c438c229512d1c2105497611ef274392",
+  "asOf": "2026-11-18T14:00:00.000Z",
+  "data": {
+    "api": {
+      "S7-C-VIDEOS": {
+        "status": 200,
+        "body": {
+          "courseId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+          "generatedAt": "2026-11-18T14:00:00.000Z",
+          "items": [
+            {
+              "title": "Bai 1 - Video huong dan",
+              "videoId": "c0000000-0000-4000-8000-000000000001",
+              "duration": 600,
+              "lessonId": "c1000000-0000-4000-8000-000000000001",
+              "positionBins": [
+                {
+                  "key": "0_10",
+                  "count": 2,
+                  "lowerPercent": 0,
+                  "upperPercent": 10,
+                  "upperInclusive": false
+                },
+                {
+                  "key": "10_20",
+                  "count": 2,
+                  "lowerPercent": 10,
+                  "upperPercent": 20,
+                  "upperInclusive": false
+                },
+                {
+                  "key": "20_30",
+                  "count": 0,
+                  "lowerPercent": 20,
+                  "upperPercent": 30,
+                  "upperInclusive": false
+                },
+                {
+                  "key": "30_40",
+                  "count": 0,
+                  "lowerPercent": 30,
+                  "upperPercent": 40,
+                  "upperInclusive": false
+                },
+                {
+                  "key": "40_50",
+                  "count": 0,
+                  "lowerPercent": 40,
+                  "upperPercent": 50,
+                  "upperInclusive": false
+                },
+                {
+                  "key": "50_60",
+                  "count": 0,
+                  "lowerPercent": 50,
+                  "upperPercent": 60,
+                  "upperInclusive": false
+                },
+                {
+                  "key": "60_70",
+                  "count": 0,
+                  "lowerPercent": 60,
+                  "upperPercent": 70,
+                  "upperInclusive": false
+                },
+                {
+                  "key": "70_80",
+                  "count": 0,
+                  "lowerPercent": 70,
+                  "upperPercent": 80,
+                  "upperInclusive": false
+                },
+                {
+                  "key": "80_90",
+                  "count": 0,
+                  "lowerPercent": 80,
+                  "upperPercent": 90,
+                  "upperInclusive": false
+                },
+                {
+                  "key": "90_100",
+                  "count": 1,
+                  "lowerPercent": 90,
+                  "upperPercent": 100,
+                  "upperInclusive": true
+                }
+              ],
+              "totalWatchTime": 940,
+              "completionSessions": 1,
+              "positionSampleSessions": 5,
+              "excludedPositionSessions": 1,
+              "videoCompletionRate": 20,
+              "dropOffProxy": {
+                "method": "MAX_POSITION_SESSION_PROXY",
+                "binKey": "0_10",
+                "count": 2,
+                "shareOfSample": 40
+              }
+            }
+          ],
+          "page": 1,
+          "limit": 20,
+          "total": 1
+        }
+      },
+      "S7-C-QUIZZES": {
+        "status": 200,
+        "body": {
+          "courseId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+          "generatedAt": "2026-11-18T14:00:00.000Z",
+          "items": [
+            {
+              "title": "Bài 2 - Kiểm tra kiến thức C1",
+              "quizId": "c0000000-0000-4000-8000-000000000002",
+              "lessonId": "c1000000-0000-4000-8000-000000000002",
+              "passRate": 33.33,
+              "attemptRate": 75,
+              "averageScore": 50,
+              "hardestQuestion": {
+                "orderIndex": 2,
+                "questionId": "c2000000-0000-4000-8000-000000000002",
+                "successRate": 25,
+                "correctAttempts": 1,
+                "submittedAttempts": 4
+              },
+              "eligibleStudents": 4,
+              "attemptedStudents": 3,
+              "submittedAttempts": 4,
+              "submittedStudents": 3
+            }
+          ],
+          "page": 1,
+          "limit": 20,
+          "total": 1
+        }
+      }
+    },
+    "db": {
+      "counts": {
+        "analytics_snapshots": 0,
+        "answer_options": 0,
+        "answers": 7,
+        "audit_logs": 0,
+        "courses": 1,
+        "enrollments": 5,
+        "lesson_progress": 0,
+        "lessons": 2,
+        "modules": 1,
+        "options": 0,
+        "questions": 2,
+        "quizzes": 1,
+        "submissions": 4,
+        "users": 6,
+        "video_assets": 1,
+        "watch_sessions": 7
+      },
+      "inventoryUnchanged": true
+    }
+  }
+}

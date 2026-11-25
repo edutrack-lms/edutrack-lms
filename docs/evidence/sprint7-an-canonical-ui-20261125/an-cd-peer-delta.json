@@ -1,0 +1,111 @@
+{
+  "C": {
+    "differences": [
+      {
+        "pointer": "/author",
+        "an": "Linh PR163 prose, candidate transcription by An",
+        "quan": "Linh #163 merged source; transcription by Quân pending peer review"
+      },
+      {
+        "pointer": "/tables/watch_sessions/0/started_at",
+        "an": "2026-10-01T00:00:00.000Z",
+        "quan": "2026-11-18T13:00:00.000Z"
+      },
+      {
+        "pointer": "/tables/watch_sessions/1/started_at",
+        "an": "2026-10-01T00:00:00.000Z",
+        "quan": "2026-11-18T13:10:00.000Z"
+      },
+      {
+        "pointer": "/tables/watch_sessions/2/started_at",
+        "an": "2026-10-01T00:00:00.000Z",
+        "quan": "2026-11-18T13:20:00.000Z"
+      },
+      {
+        "pointer": "/tables/watch_sessions/3/started_at",
+        "an": "2026-10-01T00:00:00.000Z",
+        "quan": "2026-11-18T13:30:00.000Z"
+      },
+      {
+        "pointer": "/tables/watch_sessions/4/started_at",
+        "an": "2026-10-01T00:00:00.000Z",
+        "quan": "2026-11-18T13:40:00.000Z"
+      },
+      {
+        "pointer": "/tables/watch_sessions/5/started_at",
+        "an": "2026-10-01T00:00:00.000Z",
+        "quan": "2026-11-18T13:55:00.000Z"
+      },
+      {
+        "pointer": "/tables/watch_sessions/6/started_at",
+        "an": "2026-10-01T00:00:00.000Z",
+        "quan": "2026-11-18T13:00:00.000Z"
+      }
+    ],
+    "selected": "#168 exact bytes",
+    "historicalAnArtifacts": "PRESERVE_UNCHANGED",
+    "businessProgressFieldsDiffer": false
+  },
+  "D": {
+    "differences": [
+      {
+        "pointer": "/author",
+        "an": "Linh PR163 prose, candidate transcription by An",
+        "quan": "Linh #163 merged source; transcription by Quân pending peer review"
+      },
+      {
+        "pointer": "/tables/lesson_progress/0/id",
+        "an": "e7ba2ee0-1af1-4e9b-8b2c-62b086a4126b",
+        "quan": "ddd946e8-6a03-4dc4-86ca-06ac80ce8b21"
+      },
+      {
+        "pointer": "/tables/lesson_progress/1/id",
+        "an": "6849a0cf-3d23-44e5-8d72-bcd88c9365ba",
+        "quan": "8c92dfe7-2986-48dd-8b08-22bc9abb7a5e"
+      },
+      {
+        "pointer": "/tables/lesson_progress/2/id",
+        "an": "8ff4568f-8375-4a1e-8949-7cb4351c63f4",
+        "quan": "89cf2d9a-97f5-4011-8525-5f1601f0d7ee"
+      },
+      {
+        "pointer": "/tables/lesson_progress/3/id",
+        "an": "d7599b8b-ddd0-4fb8-8bba-2d8aae317d0d",
+        "quan": "7645bc30-b6e1-44d8-8653-d52ebf95d19b"
+      },
+      {
+        "pointer": "/tables/lesson_progress/4/id",
+        "an": "472324b7-bc32-46c2-8344-76c0b9056bf4",
+        "quan": "7f19a4b3-b0bb-4aa5-8df4-939d2a5bc622"
+      },
+      {
+        "pointer": "/tables/lesson_progress/5/id",
+        "an": "883b16e3-2235-4a75-832c-95dc22e69a6a",
+        "quan": "4e81e9ed-a588-46be-88b8-70577def7ee5"
+      },
+      {
+        "pointer": "/tables/lesson_progress/6/id",
+        "an": "c4556473-f2de-4b6e-8529-49ffbb0d1965",
+        "quan": "be141e20-010b-410a-89bd-85440fd611c2"
+      },
+      {
+        "pointer": "/tables/lesson_progress/7/id",
+        "an": "a3716fd3-db70-4944-8934-2f49ed0096b7",
+        "quan": "8559eb6a-02d0-40c1-80cb-9d0e656a8d4e"
+      },
+      {
+        "pointer": "/tables/lesson_progress/8/id",
+        "an": "e48ce803-4334-4aa8-8867-8f1e4fbfe1da",
+        "quan": "e451656d-eec4-447a-8b1a-786e52a92739"
+      },
+      {
+        "pointer": "/tables/lesson_progress/9/id",
+        "an": "d2c7778d-517f-4a58-8da5-fbee1da5850e",
+        "quan": "6e809232-6832-40a0-87eb-c4d6b2091da8"
+      }
+    ],
+    "selected": "#168 exact bytes",
+    "historicalAnArtifacts": "PRESERVE_UNCHANGED",
+    "businessProgressFieldsDiffer": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-25",
+  "readOnly": true,
+  "results": [
+    {
+      "key": "AB",
+      "tables": 16,
+      "status": "UNCHANGED"
+    },
+    {
+      "key": "C",
+      "tables": 16,
+      "status": "UNCHANGED"
+    },
+    {
+      "key": "D",
+      "tables": 16,
+      "status": "UNCHANGED"
+    }
+  ],
+  "officialPass": 0
+}

@@ -1,0 +1,7 @@
+{
+  "readOnlyViewsStopped": 3,
+  "schemasAndPrivateFilesRetained": true,
+  "testPostgresContainerStopped": true,
+  "volumeRetained": true,
+  "publicAccessFilesWritten": 0
+}
