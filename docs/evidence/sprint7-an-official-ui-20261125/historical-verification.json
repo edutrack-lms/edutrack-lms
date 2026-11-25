@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-25",
+  "readOnly": true,
+  "results": [
+    {
+      "source": "original-intake",
+      "key": "AB",
+      "tables": 16,
+      "inventory": "UNCHANGED"
+    },
+    {
+      "source": "original-intake",
+      "key": "C",
+      "tables": 16,
+      "inventory": "UNCHANGED"
+    },
+    {
+      "source": "original-intake",
+      "key": "D",
+      "tables": 16,
+      "inventory": "UNCHANGED"
+    },
+    {
+      "source": "canonical-local-25Nov",
+      "key": "AB",
+      "tables": 16,
+      "inventory": "UNCHANGED"
+    },
+    {
+      "source": "canonical-local-25Nov",
+      "key": "C",
+      "tables": 16,
+      "inventory": "UNCHANGED"
+    },
+    {
+      "source": "canonical-local-25Nov",
+      "key": "D",
+      "tables": 16,
+      "inventory": "UNCHANGED"
+    }
+  ],
+  "historicalFilesModified": false
+}

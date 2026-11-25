@@ -1,0 +1,8 @@
+{
+  "readOnlyViewsStopped": 3,
+  "privateFilesAndSchemasRetained": true,
+  "testContainerStopped": true,
+  "volumeRetained": true,
+  "newTestDatabaseRetained": true,
+  "publicAccessFiles": 0
+}

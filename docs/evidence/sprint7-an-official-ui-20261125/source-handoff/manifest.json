@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "date": "2026-11-24",
+  "files": [
+    {
+      "path": "AB/actual.json",
+      "bytes": 5084,
+      "sha256": "8dbc1c612f2f99a49b436bebd135eab84506d1dfdfb5769b87f7c993abd291ff"
+    },
+    {
+      "path": "AB/comparison.json",
+      "bytes": 35298,
+      "sha256": "81dc0e4e935583e0e3f4dd35ba411cdad35a3246cb3e2c14a1a76da6ad816a04"
+    },
+    {
+      "path": "AB/expected.json",
+      "bytes": 25666,
+      "sha256": "9aac1f1d2485b9931966285c2985e19afda8ca98fd31b600f5adaf04c2f53e7b"
+    },
+    {
+      "path": "AB/raw.json",
+      "bytes": 17110,
+      "sha256": "0d0f49a57aafdfb6a0d2f8ec0b35f89694e175d53445f10bf2ba5d32725dd369"
+    },
+    {
+      "path": "C/actual.json",
+      "bytes": 4937,
+      "sha256": "d5223e0d088793d582977bfa76dc6378cfd25708780cedb61698fc41397919d6"
+    },
+    {
+      "path": "C/comparison.json",
+      "bytes": 34201,
+      "sha256": "c6bf07f8f628ad8e3cb40a3643bf5d8ec6bb4e9a65c9a29042e707287b407a54"
+    },
+    {
+      "path": "C/expected.json",
+      "bytes": 24483,
+      "sha256": "7b3395fa2f22f02b8b02a4533499ce4eaa06a707b6ae1227172e3cf6f5773b18"
+    },
+    {
+      "path": "C/raw.json",
+      "bytes": 11519,
+      "sha256": "33fe14970cba4cb90f4cadaa49d6c7f2a3639868e174b772057344937621d469"
+    },
+    {
+      "path": "D/actual.json",
+      "bytes": 4975,
+      "sha256": "711e7a557a76100fdde8db0fecdf823b583c1327b2c59a1adcfb9faa0226b37e"
+    },
+    {
+      "path": "D/comparison.json",
+      "bytes": 30167,
+      "sha256": "123b3791e962ad39ae437c1966e5deb974dc8749cea46fd957d36dae0e11f2e4"
+    },
+    {
+      "path": "D/expected.json",
+      "bytes": 21325,
+      "sha256": "f0e202b5d410c1b684db44cc30ed83abcadc44ae1544d9d9bf3bfaa21f08353f"
+    },
+    {
+      "path": "D/raw.json",
+      "bytes": 11892,
+      "sha256": "a663d8be313616413697e927a57d9cb88e142979f2c7bf402eb4f5ca750d61f2"
+    },
+    {
+      "path": "handoff.txt",
+      "bytes": 3402,
+      "sha256": "4cece1107b9b03e9fc92900c517919251ea1a7800f9959a68af271b0316b8592"
+    },
+    {
+      "path": "input-derivation.json",
+      "bytes": 12361,
+      "sha256": "f66c60b3ce9c5fb4b9f6e6c0abf1f1d7770864652d92686d0626c4d64136dc8b"
+    },
+    {
+      "path": "report.json",
+      "bytes": 3706,
+      "sha256": "57ffecb401da919b64af763ac1a04d7e16c2eaa7659e7d26a87d7f1ac3975bb9"
+    },
+    {
+      "path": "team-message-draft.txt",
+      "bytes": 1255,
+      "sha256": "f688831ca27302452596288160702a4cac1fe48de4b82c648b77d568d8fb6866"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 8373,
+      "sha256": "842af00943ac14056e0677a6422f94e10ee24ba2da83d8da7d919dce817427ca"
+    }
+  ],
+  "excludedPrivateFiles": [
+    "database.private.json",
+    "config.private.json",
+    "access.private.json"
+  ],
+  "wholeSprintAccepted": false
+}

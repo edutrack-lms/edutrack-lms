@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "kind": "SPRINT7_OFFICIAL_API_DB_VERIFICATION",
+  "date": "2026-11-24",
+  "checkoutSha": "7a27daa6b7ca6c1b5bfce26efc7b0c5ea8c37c86",
+  "node": "v24.19.0",
+  "runtimeManifestSha256": "f9db96e3eb64b625b72262ab2351ff058fdff88e4f1c65224c43f4ff55af4340",
+  "packs": [
+    {
+      "key": "AB",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "rawInputSha256": "0d0f49a57aafdfb6a0d2f8ec0b35f89694e175d53445f10bf2ba5d32725dd369",
+      "sourceExpectedSha256": "9aac1f1d2485b9931966285c2985e19afda8ca98fd31b600f5adaf04c2f53e7b",
+      "comparison": "COMPARISON_PASS",
+      "counts": {
+        "pass": 108,
+        "fail": 0
+      },
+      "technical": false,
+      "requestCount": 2,
+      "schema": "s7_quan_official_90f323f4fc583a00",
+      "identity": {
+        "database": "edutrack_s7_quan_20261122_test",
+        "schema": "s7_quan_official_90f323f4fc583a00",
+        "readonly": "on",
+        "timezone": "UTC",
+        "postgres": "14.24 (Debian 14.24-1.pgdg13+2)"
+      },
+      "dbChecks": [
+        {
+          "table": "users",
+          "checkedRows": 6,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "courses",
+          "checkedRows": 2,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "modules",
+          "checkedRows": 5,
+          "checkedColumns": 4,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "lessons",
+          "checkedRows": 8,
+          "checkedColumns": 6,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "quizzes",
+          "checkedRows": 4,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "enrollments",
+          "checkedRows": 5,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "lesson_progress",
+          "checkedRows": 15,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "submissions",
+          "checkedRows": 12,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        }
+      ],
+      "inventoryRecheck": "PASS",
+      "tablesUnchanged": 16,
+      "ui": "NOT_RUN_IN_THIS_RUN; zero provided ui cases does not mean UI acceptance complete"
+    },
+    {
+      "key": "C",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "rawInputSha256": "33fe14970cba4cb90f4cadaa49d6c7f2a3639868e174b772057344937621d469",
+      "sourceExpectedSha256": "7b3395fa2f22f02b8b02a4533499ce4eaa06a707b6ae1227172e3cf6f5773b18",
+      "comparison": "COMPARISON_PASS",
+      "counts": {
+        "pass": 104,
+        "fail": 0
+      },
+      "technical": false,
+      "requestCount": 2,
+      "schema": "s7_quan_official_f024499a011d4784",
+      "identity": {
+        "database": "edutrack_s7_quan_20261122_test",
+        "schema": "s7_quan_official_f024499a011d4784",
+        "readonly": "on",
+        "timezone": "UTC",
+        "postgres": "14.24 (Debian 14.24-1.pgdg13+2)"
+      },
+      "dbChecks": [
+        {
+          "table": "users",
+          "checkedRows": 6,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "courses",
+          "checkedRows": 1,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "modules",
+          "checkedRows": 1,
+          "checkedColumns": 4,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "lessons",
+          "checkedRows": 2,
+          "checkedColumns": 6,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "video_assets",
+          "checkedRows": 1,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "quizzes",
+          "checkedRows": 1,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "enrollments",
+          "checkedRows": 5,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "watch_sessions",
+          "checkedRows": 7,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "questions",
+          "checkedRows": 2,
+          "checkedColumns": 6,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "submissions",
+          "checkedRows": 4,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "answers",
+          "checkedRows": 7,
+          "checkedColumns": 4,
+          "mismatches": 0,
+          "status": "PASS"
+        }
+      ],
+      "inventoryRecheck": "PASS",
+      "tablesUnchanged": 16,
+      "ui": "NOT_RUN_IN_THIS_RUN; zero provided ui cases does not mean UI acceptance complete"
+    },
+    {
+      "key": "D",
+      "asOf": "2026-11-18T12:00:00.000Z",
+      "rawInputSha256": "a663d8be313616413697e927a57d9cb88e142979f2c7bf402eb4f5ca750d61f2",
+      "sourceExpectedSha256": "f0e202b5d410c1b684db44cc30ed83abcadc44ae1544d9d9bf3bfaa21f08353f",
+      "comparison": "COMPARISON_PASS",
+      "counts": {
+        "pass": 86,
+        "fail": 0
+      },
+      "technical": false,
+      "requestCount": 1,
+      "schema": "s7_quan_official_b7abad565b7e5d24",
+      "identity": {
+        "database": "edutrack_s7_quan_20261122_test",
+        "schema": "s7_quan_official_b7abad565b7e5d24",
+        "readonly": "on",
+        "timezone": "UTC",
+        "postgres": "14.24 (Debian 14.24-1.pgdg13+2)"
+      },
+      "dbChecks": [
+        {
+          "table": "users",
+          "checkedRows": 7,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "courses",
+          "checkedRows": 1,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "modules",
+          "checkedRows": 1,
+          "checkedColumns": 4,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "lessons",
+          "checkedRows": 3,
+          "checkedColumns": 6,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "quizzes",
+          "checkedRows": 2,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "enrollments",
+          "checkedRows": 6,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "lesson_progress",
+          "checkedRows": 10,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "submissions",
+          "checkedRows": 8,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "D-COMPLETED-COUNTS",
+          "expected": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "actual": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "status": "PASS"
+        }
+      ],
+      "inventoryRecheck": "PASS",
+      "tablesUnchanged": 16,
+      "ui": "NOT_RUN_IN_THIS_RUN; zero provided ui cases does not mean UI acceptance complete"
+    }
+  ],
+  "providedAssertions": {
+    "pass": 298,
+    "fail": 0
+  },
+  "sqlChecks": {
+    "pass": 28,
+    "fail": 0
+  },
+  "requestCount": 5,
+  "peerEvidence": {
+    "reviewerGitHub": "52400054",
+    "reference": "https://github.com/edutrack-lms/edutrack-lms/pull/168#issuecomment-7121809020",
+    "decision": {
+      "AB": "accepted",
+      "C": "accepted",
+      "D": "accepted"
+    }
+  },
+  "technical": false,
+  "sprint7Acceptance": "PENDING_UI_INDEPENDENT_BOUNDARY_INPUTS_MATRIX_NFR",
+  "newRegressionRun": false,
+  "newBrowserRun": false,
+  "newLoadRun": false
+}

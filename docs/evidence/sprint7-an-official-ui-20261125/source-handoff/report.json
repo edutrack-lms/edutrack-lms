@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "date": "2026-11-24",
+  "kind": "SPRINT7_OFFICIAL_SUPPLIED_API_DB_COMPARISON",
+  "status": "COMPARISON_PASS",
+  "technical": false,
+  "checkoutSha": "7a27daa6b7ca6c1b5bfce26efc7b0c5ea8c37c86",
+  "runtimeManifestSha256": "f9db96e3eb64b625b72262ab2351ff058fdff88e4f1c65224c43f4ff55af4340",
+  "runtimeDirty": false,
+  "trackedDocsDirtyAtExecution": true,
+  "node": "v24.19.0",
+  "peerEvidence": {
+    "reviewerGitHub": "52400054",
+    "reference": "https://github.com/edutrack-lms/edutrack-lms/pull/168#issuecomment-7121809020",
+    "decision": {
+      "AB": "accepted",
+      "C": "accepted",
+      "D": "accepted"
+    }
+  },
+  "providedAssertions": {
+    "pass": 298,
+    "fail": 0,
+    "api": 268,
+    "db": 30,
+    "uiProvided": 0
+  },
+  "sqlChecks": {
+    "pass": 28,
+    "fail": 0
+  },
+  "requests": 5,
+  "packs": [
+    {
+      "key": "AB",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "counts": {
+        "pass": 108,
+        "fail": 0
+      },
+      "technical": false,
+      "rawSha256": "0d0f49a57aafdfb6a0d2f8ec0b35f89694e175d53445f10bf2ba5d32725dd369",
+      "expectedSha256": "9aac1f1d2485b9931966285c2985e19afda8ca98fd31b600f5adaf04c2f53e7b",
+      "actualSha256": "8dbc1c612f2f99a49b436bebd135eab84506d1dfdfb5769b87f7c993abd291ff",
+      "inventoryRecheck": "PASS",
+      "tablesUnchanged": 16,
+      "postgres": "14.24 (Debian 14.24-1.pgdg13+2)"
+    },
+    {
+      "key": "C",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "counts": {
+        "pass": 104,
+        "fail": 0
+      },
+      "technical": false,
+      "rawSha256": "33fe14970cba4cb90f4cadaa49d6c7f2a3639868e174b772057344937621d469",
+      "expectedSha256": "7b3395fa2f22f02b8b02a4533499ce4eaa06a707b6ae1227172e3cf6f5773b18",
+      "actualSha256": "d5223e0d088793d582977bfa76dc6378cfd25708780cedb61698fc41397919d6",
+      "inventoryRecheck": "PASS",
+      "tablesUnchanged": 16,
+      "postgres": "14.24 (Debian 14.24-1.pgdg13+2)"
+    },
+    {
+      "key": "D",
+      "asOf": "2026-11-18T12:00:00.000Z",
+      "counts": {
+        "pass": 86,
+        "fail": 0
+      },
+      "technical": false,
+      "rawSha256": "a663d8be313616413697e927a57d9cb88e142979f2c7bf402eb4f5ca750d61f2",
+      "expectedSha256": "f0e202b5d410c1b684db44cc30ed83abcadc44ae1544d9d9bf3bfaa21f08353f",
+      "actualSha256": "711e7a557a76100fdde8db0fecdf823b583c1327b2c59a1adcfb9faa0226b37e",
+      "inventoryRecheck": "PASS",
+      "tablesUnchanged": 16,
+      "postgres": "14.24 (Debian 14.24-1.pgdg13+2)"
+    }
+  ],
+  "inputDerivation": "New files after peer acceptance; only author/independence/provenance/hash-binding metadata changed; all business rows, requests, clocks and oracle assertions identical to peer-reviewed canonical #168.",
+  "historicalEvidence": "22Nov source comparison/raw artifacts and 24Nov canonical selection remain unchanged; this is a new official-mode run with new input hashes.",
+  "acceptance": "PENDING_UI_INDEPENDENT_BOUNDARY_INPUTS_MATRIX_NFR",
+  "remaining": [
+    "An: API-backed UI on these new accepted input hashes/clocks, including C and five D learner progress rows",
+    "Tai: independent replay, 11 AC/3 E2E and SEC local mapping in report",
+    "Linh: missing independent boundary raw COV04/11/12, metrics peer and PR170 corrections",
+    "Tu: formal review168 and actual Linux qualification/reset/monitoring/six valid load runs for NFR05",
+    "Quan: review/fix deltas, integrate after appropriate formal peer approval and CI, then finalize review/retro/issues"
+  ],
+  "newRegressionRun": false,
+  "newBrowserRun": false,
+  "newLoadRun": false,
+  "credentialPolicy": "Configs, database URL, access.private.json and tokens stay outside repo; exported raw/expected/actual are synthetic."
+}

@@ -1,0 +1,2916 @@
+{
+  "kind": "AN_ACCEPTED_INPUT_OFFICIAL_MODE_LOCAL_REPLAY",
+  "date": "2026-11-25",
+  "checkoutSha": "7a27daa6b7ca6c1b5bfce26efc7b0c5ea8c37c86",
+  "runtimeManifestSha256": "f9db96e3eb64b625b72262ab2351ff058fdff88e4f1c65224c43f4ff55af4340",
+  "postgresVersion": "14.25",
+  "handedReportSha256": "57ffecb401da919b64af763ac1a04d7e16c2eaa7659e7d26a87d7f1ac3975bb9",
+  "technical": false,
+  "wholeSprintAccepted": false,
+  "acceptance": "PENDING_UI_PEER_BOUNDARIES_MATRIX_NFR",
+  "packs": [
+    {
+      "key": "AB",
+      "rawInputSha256": "0d0f49a57aafdfb6a0d2f8ec0b35f89694e175d53445f10bf2ba5d32725dd369",
+      "sourceExpectedSha256": "9aac1f1d2485b9931966285c2985e19afda8ca98fd31b600f5adaf04c2f53e7b",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "counts": {
+        "pass": 108,
+        "fail": 0
+      },
+      "technical": false,
+      "requestCount": 2,
+      "apiAssertions": 99,
+      "dbAssertions": 9,
+      "comparisonCases": [
+        {
+          "id": "S7-A-OVERVIEW-HTTP",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/status",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-BODY",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-0",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/courseId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-1",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/generatedAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-2",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/eligibleStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-3",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/0/moduleId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-4",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/0/title",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-5",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/0/orderIndex",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-6",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/0/requiredLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-7",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/0/completedStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-8",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/0/eligibleStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-9",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/0/completionRate",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-10",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/1/moduleId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-11",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/1/title",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-12",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/1/orderIndex",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-13",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/1/requiredLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-14",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/1/completedStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-15",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/1/eligibleStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-16",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/modules/1/completionRate",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-17",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/basis",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-18",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/sampleCount",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-19",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/0/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-20",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/0/lower",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-21",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/0/upper",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-22",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/0/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-23",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/0/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-24",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/1/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-25",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/1/lower",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-26",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/1/upper",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-27",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/1/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-28",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/1/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-29",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/2/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-30",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/2/lower",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-31",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/2/upper",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-32",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/2/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-33",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/2/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-34",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/3/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-35",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/3/lower",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-36",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/3/upper",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-37",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/3/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-38",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/3/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-39",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/4/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-40",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/4/lower",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-41",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/4/upper",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-42",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/4/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-A-OVERVIEW-FIELD-43",
+          "dataset": "S7-A",
+          "channel": "api",
+          "pointer": "/api/S7-A-OVERVIEW/body/scoreHistogram/bins/4/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-HTTP",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/status",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-BODY",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-0",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/courseId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-1",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/generatedAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-2",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/eligibleStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-3",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/0/moduleId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-4",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/0/title",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-5",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/0/orderIndex",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-6",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/0/requiredLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-7",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/0/completedStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-8",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/0/eligibleStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-9",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/0/completionRate",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-10",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/1/moduleId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-11",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/1/title",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-12",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/1/orderIndex",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-13",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/1/requiredLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-14",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/1/completedStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-15",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/1/eligibleStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-16",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/1/completionRate",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-17",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/2/moduleId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-18",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/2/title",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-19",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/2/orderIndex",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-20",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/2/requiredLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-21",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/2/completedStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-22",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/2/eligibleStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-23",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/modules/2/completionRate",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-24",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/basis",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-25",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/sampleCount",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-26",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/0/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-27",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/0/lower",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-28",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/0/upper",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-29",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/0/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-30",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/0/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-31",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/1/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-32",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/1/lower",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-33",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/1/upper",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-34",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/1/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-35",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/1/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-36",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/2/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-37",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/2/lower",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-38",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/2/upper",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-39",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/2/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-40",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/2/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-41",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/3/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-42",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/3/lower",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-43",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/3/upper",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-44",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/3/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-45",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/3/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-46",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/4/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-47",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/4/lower",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-48",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/4/upper",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-49",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/4/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-B-OVERVIEW-FIELD-50",
+          "dataset": "S7-B",
+          "channel": "api",
+          "pointer": "/api/S7-B-OVERVIEW/body/scoreHistogram/bins/4/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-AB-ROWS-USERS",
+          "dataset": "S7-A",
+          "channel": "db",
+          "pointer": "/db/counts/users",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-AB-ROWS-COURSES",
+          "dataset": "S7-A",
+          "channel": "db",
+          "pointer": "/db/counts/courses",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-AB-ROWS-MODULES",
+          "dataset": "S7-A",
+          "channel": "db",
+          "pointer": "/db/counts/modules",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-AB-ROWS-LESSONS",
+          "dataset": "S7-A",
+          "channel": "db",
+          "pointer": "/db/counts/lessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-AB-ROWS-QUIZZES",
+          "dataset": "S7-A",
+          "channel": "db",
+          "pointer": "/db/counts/quizzes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-AB-ROWS-ENROLLMENTS",
+          "dataset": "S7-A",
+          "channel": "db",
+          "pointer": "/db/counts/enrollments",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-AB-ROWS-LESSON-PROGRESS",
+          "dataset": "S7-A",
+          "channel": "db",
+          "pointer": "/db/counts/lesson_progress",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-AB-ROWS-SUBMISSIONS",
+          "dataset": "S7-A",
+          "channel": "db",
+          "pointer": "/db/counts/submissions",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-AB-READONLY",
+          "dataset": "S7-A",
+          "channel": "db",
+          "pointer": "/db/inventoryUnchanged",
+          "status": "PASS",
+          "reason": null
+        }
+      ],
+      "sqlChecks": [
+        {
+          "table": "users",
+          "checkedRows": 6,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "courses",
+          "checkedRows": 2,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "modules",
+          "checkedRows": 5,
+          "checkedColumns": 4,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "lessons",
+          "checkedRows": 8,
+          "checkedColumns": 6,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "quizzes",
+          "checkedRows": 4,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "enrollments",
+          "checkedRows": 5,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "lesson_progress",
+          "checkedRows": 15,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "submissions",
+          "checkedRows": 12,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        }
+      ],
+      "inventory": [
+        {
+          "table": "analytics_snapshots",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answer_options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answers",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "audit_logs",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "courses",
+          "count": 2,
+          "sha256": "f1a2ddf82d66633ea6c5ec20f0d0cdaa6b6962bff93f34210347d19b43135197"
+        },
+        {
+          "table": "enrollments",
+          "count": 5,
+          "sha256": "bee8504e42e1804c247556b370a172e790f251233c7094150579019a05e92793"
+        },
+        {
+          "table": "lesson_progress",
+          "count": 15,
+          "sha256": "da4fcbb243925eedaee6a4aa93d4b23e8f6e2fbc637e65d6308e209ed14009af"
+        },
+        {
+          "table": "lessons",
+          "count": 8,
+          "sha256": "7e04709e1dfa0c992794d4ea906a9c0e30ae477e0e00107aa44078faf7678701"
+        },
+        {
+          "table": "modules",
+          "count": 5,
+          "sha256": "aa7732018c2c1c36775c5a74f8e4542a085c384b749c17c3b268271df93b494d"
+        },
+        {
+          "table": "options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "questions",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "quizzes",
+          "count": 4,
+          "sha256": "be4ec219c238c3dd96768beb8eace47900218e4cc61dd5a9293d33a1ab74a771"
+        },
+        {
+          "table": "submissions",
+          "count": 12,
+          "sha256": "2fac333e10d7c7571d7cb69896e0b965e074b291a669abfaf67071e2344d4b64"
+        },
+        {
+          "table": "users",
+          "count": 6,
+          "sha256": "9b23e324890b002139839d45367df0cb5d985bf0070b47230118a725cf1d2d22"
+        },
+        {
+          "table": "video_assets",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "watch_sessions",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "actualDtoMatchesHandoff": true
+    },
+    {
+      "key": "C",
+      "rawInputSha256": "33fe14970cba4cb90f4cadaa49d6c7f2a3639868e174b772057344937621d469",
+      "sourceExpectedSha256": "7b3395fa2f22f02b8b02a4533499ce4eaa06a707b6ae1227172e3cf6f5773b18",
+      "asOf": "2026-11-18T14:00:00.000Z",
+      "counts": {
+        "pass": 104,
+        "fail": 0
+      },
+      "technical": false,
+      "requestCount": 2,
+      "apiAssertions": 92,
+      "dbAssertions": 12,
+      "comparisonCases": [
+        {
+          "id": "S7-C-VIDEOS-HTTP",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/status",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-BODY",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-0",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/courseId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-1",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/generatedAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-2",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/videoId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-3",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/lessonId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-4",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/title",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-5",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/duration",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-6",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/totalWatchTime",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-7",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionSampleSessions",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-8",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/excludedPositionSessions",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-9",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/completionSessions",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-10",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/videoCompletionRate",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-11",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/0/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-12",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/0/lowerPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-13",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/0/upperPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-14",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/0/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-15",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/0/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-16",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/1/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-17",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/1/lowerPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-18",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/1/upperPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-19",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/1/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-20",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/1/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-21",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/2/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-22",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/2/lowerPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-23",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/2/upperPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-24",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/2/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-25",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/2/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-26",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/3/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-27",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/3/lowerPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-28",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/3/upperPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-29",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/3/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-30",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/3/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-31",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/4/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-32",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/4/lowerPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-33",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/4/upperPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-34",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/4/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-35",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/4/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-36",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/5/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-37",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/5/lowerPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-38",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/5/upperPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-39",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/5/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-40",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/5/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-41",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/6/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-42",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/6/lowerPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-43",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/6/upperPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-44",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/6/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-45",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/6/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-46",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/7/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-47",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/7/lowerPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-48",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/7/upperPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-49",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/7/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-50",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/7/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-51",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/8/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-52",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/8/lowerPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-53",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/8/upperPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-54",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/8/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-55",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/8/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-56",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/9/key",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-57",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/9/lowerPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-58",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/9/upperPercent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-59",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/9/upperInclusive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-60",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/positionBins/9/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-61",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/dropOffProxy/method",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-62",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/dropOffProxy/binKey",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-63",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/dropOffProxy/count",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-64",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/items/0/dropOffProxy/shareOfSample",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-65",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/page",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-66",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/limit",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-VIDEOS-FIELD-67",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-VIDEOS/body/total",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-HTTP",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/status",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-BODY",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-0",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/courseId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-1",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/generatedAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-2",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/quizId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-3",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/lessonId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-4",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/title",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-5",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/eligibleStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-6",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/attemptedStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-7",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/submittedStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-8",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/submittedAttempts",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-9",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/averageScore",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-10",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/passRate",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-11",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/attemptRate",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-12",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/hardestQuestion/questionId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-13",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/hardestQuestion/orderIndex",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-14",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/hardestQuestion/correctAttempts",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-15",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/hardestQuestion/submittedAttempts",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-16",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/items/0/hardestQuestion/successRate",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-17",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/page",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-18",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/limit",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-QUIZZES-FIELD-19",
+          "dataset": "S7-C",
+          "channel": "api",
+          "pointer": "/api/S7-C-QUIZZES/body/total",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-ROWS-USERS",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/counts/users",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-ROWS-COURSES",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/counts/courses",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-ROWS-MODULES",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/counts/modules",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-ROWS-LESSONS",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/counts/lessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-ROWS-VIDEO-ASSETS",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/counts/video_assets",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-ROWS-QUIZZES",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/counts/quizzes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-ROWS-ENROLLMENTS",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/counts/enrollments",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-ROWS-WATCH-SESSIONS",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/counts/watch_sessions",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-ROWS-QUESTIONS",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/counts/questions",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-ROWS-SUBMISSIONS",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/counts/submissions",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-ROWS-ANSWERS",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/counts/answers",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-C-READONLY",
+          "dataset": "S7-C",
+          "channel": "db",
+          "pointer": "/db/inventoryUnchanged",
+          "status": "PASS",
+          "reason": null
+        }
+      ],
+      "sqlChecks": [
+        {
+          "table": "users",
+          "checkedRows": 6,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "courses",
+          "checkedRows": 1,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "modules",
+          "checkedRows": 1,
+          "checkedColumns": 4,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "lessons",
+          "checkedRows": 2,
+          "checkedColumns": 6,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "video_assets",
+          "checkedRows": 1,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "quizzes",
+          "checkedRows": 1,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "enrollments",
+          "checkedRows": 5,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "watch_sessions",
+          "checkedRows": 7,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "questions",
+          "checkedRows": 2,
+          "checkedColumns": 6,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "submissions",
+          "checkedRows": 4,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "answers",
+          "checkedRows": 7,
+          "checkedColumns": 4,
+          "mismatches": 0,
+          "status": "PASS"
+        }
+      ],
+      "inventory": [
+        {
+          "table": "analytics_snapshots",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answer_options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answers",
+          "count": 7,
+          "sha256": "8518f5f74ad07d456199b755480755fd90172e0debeddb424c01125fcfa7d19c"
+        },
+        {
+          "table": "audit_logs",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "courses",
+          "count": 1,
+          "sha256": "e630ea50a41ef38d9ee26f410c376b9a9dcf21eb3937a3624892002bba7791c7"
+        },
+        {
+          "table": "enrollments",
+          "count": 5,
+          "sha256": "6f25e3ac706b983fc2015fa923f722d79be178afe764c48208b851c194fa6def"
+        },
+        {
+          "table": "lesson_progress",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "lessons",
+          "count": 2,
+          "sha256": "3317771a4d95338a9f2df9241917aeb105405d08811bcdbf36ad955e82c9de55"
+        },
+        {
+          "table": "modules",
+          "count": 1,
+          "sha256": "f504051e119804438e568bb20d746ec5f28f36678180048aeac09e375ad373db"
+        },
+        {
+          "table": "options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "questions",
+          "count": 2,
+          "sha256": "43b171e0e6e90e333b829c97baa7317a7596b4923be80a7242228d563803a21f"
+        },
+        {
+          "table": "quizzes",
+          "count": 1,
+          "sha256": "908096f3d95dc2b59a53f34a4b66b524d804358d90d369b6ff653141258b7607"
+        },
+        {
+          "table": "submissions",
+          "count": 4,
+          "sha256": "a8ba2c087fc4a847e180fb1c14078ed29e5a5684325f95e2c58f13d2864d57fc"
+        },
+        {
+          "table": "users",
+          "count": 6,
+          "sha256": "872cfa941eb37d11a768dd739120844a0883235a15b5acf8d2f964fb59214c33"
+        },
+        {
+          "table": "video_assets",
+          "count": 1,
+          "sha256": "b6470f92aef9fe2aa0add36724d59ee272e555ad73aa8690507bb445e14b6255"
+        },
+        {
+          "table": "watch_sessions",
+          "count": 7,
+          "sha256": "4939492f6e0d0b24e254f822b9413a2931d9283df2b5ca29d4f4fe86c3d42e3d"
+        }
+      ],
+      "actualDtoMatchesHandoff": true
+    },
+    {
+      "key": "D",
+      "rawInputSha256": "a663d8be313616413697e927a57d9cb88e142979f2c7bf402eb4f5ca750d61f2",
+      "sourceExpectedSha256": "f0e202b5d410c1b684db44cc30ed83abcadc44ae1544d9d9bf3bfaa21f08353f",
+      "asOf": "2026-11-18T12:00:00.000Z",
+      "counts": {
+        "pass": 86,
+        "fail": 0
+      },
+      "technical": false,
+      "requestCount": 1,
+      "apiAssertions": 77,
+      "dbAssertions": 9,
+      "comparisonCases": [
+        {
+          "id": "S7-D-RISK-HTTP",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/status",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-BODY",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-0",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/courseId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-1",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/generatedAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-2",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/summary/activeStudents",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-3",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/summary/highRisk",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-4",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/summary/moderateRisk",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-5",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/summary/onTrack",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-6",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/studentId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-7",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/name",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-8",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/enrolledAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-9",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/riskLevel",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-10",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/reasons/0",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-11",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/reasons/1",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-12",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/metrics/lastActivityAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-13",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/metrics/daysInactive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-14",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/metrics/averageQuizScore",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-15",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/metrics/submittedQuizCount",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-16",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/metrics/courseProgress/requiredLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-17",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/metrics/courseProgress/completedLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-18",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/metrics/courseProgress/percent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-19",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/0/metrics/courseProgress/completed",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-20",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/studentId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-21",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/name",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-22",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/enrolledAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-23",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/riskLevel",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-24",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/reasons/0",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-25",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/metrics/lastActivityAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-26",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/metrics/daysInactive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-27",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/metrics/averageQuizScore",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-28",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/metrics/submittedQuizCount",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-29",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/metrics/courseProgress/requiredLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-30",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/metrics/courseProgress/completedLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-31",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/metrics/courseProgress/percent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-32",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/1/metrics/courseProgress/completed",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-33",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/studentId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-34",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/name",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-35",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/enrolledAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-36",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/riskLevel",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-37",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/reasons/0",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-38",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/metrics/lastActivityAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-39",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/metrics/daysInactive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-40",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/metrics/averageQuizScore",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-41",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/metrics/submittedQuizCount",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-42",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/metrics/courseProgress/requiredLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-43",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/metrics/courseProgress/completedLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-44",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/metrics/courseProgress/percent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-45",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/2/metrics/courseProgress/completed",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-46",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/studentId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-47",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/name",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-48",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/enrolledAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-49",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/riskLevel",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-50",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/reasons/0",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-51",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/metrics/lastActivityAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-52",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/metrics/daysInactive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-53",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/metrics/averageQuizScore",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-54",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/metrics/submittedQuizCount",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-55",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/metrics/courseProgress/requiredLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-56",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/metrics/courseProgress/completedLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-57",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/metrics/courseProgress/percent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-58",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/3/metrics/courseProgress/completed",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-59",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/studentId",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-60",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/name",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-61",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/enrolledAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-62",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/riskLevel",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-63",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/reasons/0",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-64",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/metrics/lastActivityAt",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-65",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/metrics/daysInactive",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-66",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/metrics/averageQuizScore",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-67",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/metrics/submittedQuizCount",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-68",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/metrics/courseProgress/requiredLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-69",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/metrics/courseProgress/completedLessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-70",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/metrics/courseProgress/percent",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-71",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/items/4/metrics/courseProgress/completed",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-72",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/page",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-73",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/limit",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-RISK-FIELD-74",
+          "dataset": "S7-D",
+          "channel": "api",
+          "pointer": "/api/S7-D-RISK/body/total",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-ROWS-USERS",
+          "dataset": "S7-D",
+          "channel": "db",
+          "pointer": "/db/counts/users",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-ROWS-COURSES",
+          "dataset": "S7-D",
+          "channel": "db",
+          "pointer": "/db/counts/courses",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-ROWS-MODULES",
+          "dataset": "S7-D",
+          "channel": "db",
+          "pointer": "/db/counts/modules",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-ROWS-LESSONS",
+          "dataset": "S7-D",
+          "channel": "db",
+          "pointer": "/db/counts/lessons",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-ROWS-QUIZZES",
+          "dataset": "S7-D",
+          "channel": "db",
+          "pointer": "/db/counts/quizzes",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-ROWS-ENROLLMENTS",
+          "dataset": "S7-D",
+          "channel": "db",
+          "pointer": "/db/counts/enrollments",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-ROWS-LESSON-PROGRESS",
+          "dataset": "S7-D",
+          "channel": "db",
+          "pointer": "/db/counts/lesson_progress",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-ROWS-SUBMISSIONS",
+          "dataset": "S7-D",
+          "channel": "db",
+          "pointer": "/db/counts/submissions",
+          "status": "PASS",
+          "reason": null
+        },
+        {
+          "id": "S7-D-READONLY",
+          "dataset": "S7-D",
+          "channel": "db",
+          "pointer": "/db/inventoryUnchanged",
+          "status": "PASS",
+          "reason": null
+        }
+      ],
+      "sqlChecks": [
+        {
+          "table": "users",
+          "checkedRows": 7,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "courses",
+          "checkedRows": 1,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "modules",
+          "checkedRows": 1,
+          "checkedColumns": 4,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "lessons",
+          "checkedRows": 3,
+          "checkedColumns": 6,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "quizzes",
+          "checkedRows": 2,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "enrollments",
+          "checkedRows": 6,
+          "checkedColumns": 5,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "lesson_progress",
+          "checkedRows": 10,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "table": "submissions",
+          "checkedRows": 8,
+          "checkedColumns": 7,
+          "mismatches": 0,
+          "status": "PASS"
+        },
+        {
+          "id": "D-COMPLETED-COUNTS",
+          "expected": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "actual": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "status": "PASS"
+        }
+      ],
+      "inventory": [
+        {
+          "table": "analytics_snapshots",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answer_options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "answers",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "audit_logs",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "courses",
+          "count": 1,
+          "sha256": "7aa2637e84ed1099ad6748e2323cb4d8056dd4846aae82cda19433857a07c0e6"
+        },
+        {
+          "table": "enrollments",
+          "count": 6,
+          "sha256": "3b59f000785021e045fd0a0ccd800a3735619b1150a35992f9bedb8c690385aa"
+        },
+        {
+          "table": "lesson_progress",
+          "count": 10,
+          "sha256": "d7bfa39f38166acc3c47c5b0eb97d9d5291693c97c523f5b9bd30abd1e0ef3f6"
+        },
+        {
+          "table": "lessons",
+          "count": 3,
+          "sha256": "50d665edbb925933c3746436151bd73004bd845cfdd597f94b6afcad31a15b07"
+        },
+        {
+          "table": "modules",
+          "count": 1,
+          "sha256": "98605191d8b18a745f500d4f0ff255acd2f8dbbd8a63253263d6c4de442757e6"
+        },
+        {
+          "table": "options",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "questions",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "quizzes",
+          "count": 2,
+          "sha256": "c0dd383f2ca84ceb28ae68a4913939d49c5c56eb3ae9486cce36224f71aca008"
+        },
+        {
+          "table": "submissions",
+          "count": 8,
+          "sha256": "b029df13940a5a17e54074bb0bdcd2e26a938c78b996f58ae210d2d5d982016b"
+        },
+        {
+          "table": "users",
+          "count": 7,
+          "sha256": "4b9da1d813ce683879a5cc76773c1ce39cde96e393292ce65a737b69e65c299d"
+        },
+        {
+          "table": "video_assets",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "watch_sessions",
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "actualDtoMatchesHandoff": true
+    }
+  ],
+  "counts": {
+    "pass": 298,
+    "fail": 0,
+    "sqlPass": 28,
+    "sqlFail": 0
+  },
+  "status": "COMPARISON_PASS"
+}

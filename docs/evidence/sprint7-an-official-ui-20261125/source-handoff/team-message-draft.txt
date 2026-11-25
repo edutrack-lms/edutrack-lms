@@ -1,0 +1,7 @@
+Mọi người ơi, mình đã chạy official API/DB trên các gói AB/C/D sau khi Linh accepted transcription: AB108/108, C104/104, D86/86; tổng298 assertion khớp, 0fail. Có thêm28 SQL checks đạt; năm GET/ba schema mới, inventory16bảng/schema không đổi. Runner lần này không dùng --technical.
+
+Gói bàn giao mới có raw/expected/actual, report và hash. Chỉ metadata author/independence/provenance/hash binding đổi so với canonical #168 đã peer; rows, clock và expected assertions giữ nguyên. Không sửa evidence cũ.
+
+Nhờ An kiểm UI cùng input/hash/clock mới, gồm C và đủ5learner progressD. Tài replay độc lập, nhận mappingSEC local và hoàn thiện11AC/3E2E. Hai bạn tái tạo trên DB test riêng theo handoff.txt; không dùng access/config/URLloopback máy mình. Finding gửi theo route/role/viewport/input/expected/actual/SHA.
+
+Linh tiếp tục sửa finding #170 và bổ sung rawbiên độc lập còn thiếu. Tú review chính thức #168, đồng thời giải quyết host/qualification/reset/monitoring và sáu run tải hợp lệ. Mình xử lý finding Backend và phối hợp chốt hồ sơ. Chưa nhận UI/NFR hoặc toànSprint7 PASS; #50/#51 rollout riêng.

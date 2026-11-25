@@ -1,0 +1,745 @@
+{
+  "version": 1,
+  "kind": "INDEPENDENT_SPRINT7_EXPECTED",
+  "author": "Trần Nguyễn Nhật Linh",
+  "independentFromImplementation": true,
+  "rawInputSha256": "a663d8be313616413697e927a57d9cb88e142979f2c7bf402eb4f5ca750d61f2",
+  "asOf": "2026-11-18T12:00:00.000Z",
+  "source": {
+    "sha": "b3173bbb8a45d72801d581851742b26e8f87049e",
+    "path": "docs/sprint7-ground-truth.md",
+    "sha256": "07ef924240f8f5edc7b47341c8bf553e5e293e84feab2623d163cfc828b90bc6",
+    "author": "Trần Nguyễn Nhật Linh",
+    "transcriptionBy": "Quân",
+    "transcriptionPeerReview": "ACCEPTED",
+    "acceptance": "PENDING_OFFICIAL_EXECUTION_UI_BOUNDARIES_MATRIX_NFR",
+    "transcriptionPeerReviewerGitHub": "52400054",
+    "transcriptionPeerReference": "https://github.com/edutrack-lms/edutrack-lms/pull/168#issuecomment-7121809020",
+    "reviewedCanonicalRawSha256": "87fc853120a1eac5b6eeee7581f725a71fc3ae5982169bb438508f672e7c2c77",
+    "reviewedCanonicalExpectedSha256": "dfb2072bc807816a2a274bc502a122a520cb0d9e8f2d5fba8ff9506f31237400"
+  },
+  "cases": [
+    {
+      "id": "S7-D-RISK-HTTP",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/status",
+      "expected": 200
+    },
+    {
+      "id": "S7-D-RISK-BODY",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body",
+      "expected": {
+        "courseId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        "generatedAt": "2026-11-18T12:00:00.000Z",
+        "summary": {
+          "activeStudents": 5,
+          "highRisk": 1,
+          "moderateRisk": 2,
+          "onTrack": 2
+        },
+        "items": [
+          {
+            "studentId": "d0100000-0000-4000-8000-000000000001",
+            "name": "Nguyen Van D1",
+            "enrolledAt": "2026-10-01T00:00:00.000000Z",
+            "riskLevel": "HIGH_RISK",
+            "reasons": [
+              "NO_VIDEO_PROGRESS_OVER_7_DAYS",
+              "AVERAGE_QUIZ_SCORE_BELOW_50"
+            ],
+            "metrics": {
+              "lastActivityAt": "2026-11-01T00:00:00.000000Z",
+              "daysInactive": 17.5,
+              "averageQuizScore": 35,
+              "submittedQuizCount": 2,
+              "courseProgress": {
+                "requiredLessons": 2,
+                "completedLessons": 0,
+                "percent": 0,
+                "completed": false
+              }
+            }
+          },
+          {
+            "studentId": "d0200000-0000-4000-8000-000000000002",
+            "name": "Tran Thi D2",
+            "enrolledAt": "2026-10-01T00:00:00.000000Z",
+            "riskLevel": "MODERATE_RISK",
+            "reasons": [
+              "NO_VIDEO_PROGRESS_OVER_7_DAYS"
+            ],
+            "metrics": {
+              "lastActivityAt": "2026-11-05T12:00:00.000000Z",
+              "daysInactive": 13,
+              "averageQuizScore": 85,
+              "submittedQuizCount": 2,
+              "courseProgress": {
+                "requiredLessons": 2,
+                "completedLessons": 1,
+                "percent": 50,
+                "completed": false
+              }
+            }
+          },
+          {
+            "studentId": "d0300000-0000-4000-8000-000000000003",
+            "name": "Le Van D3",
+            "enrolledAt": "2026-10-01T00:00:00.000000Z",
+            "riskLevel": "MODERATE_RISK",
+            "reasons": [
+              "AVERAGE_QUIZ_SCORE_BELOW_50"
+            ],
+            "metrics": {
+              "lastActivityAt": "2026-11-16T12:00:00.000000Z",
+              "daysInactive": 2,
+              "averageQuizScore": 50,
+              "submittedQuizCount": 2,
+              "courseProgress": {
+                "requiredLessons": 2,
+                "completedLessons": 1,
+                "percent": 50,
+                "completed": false
+              }
+            }
+          },
+          {
+            "studentId": "d0400000-0000-4000-8000-000000000004",
+            "name": "Pham Thi D4",
+            "enrolledAt": "2026-11-11T12:00:00.000000Z",
+            "riskLevel": "ON_TRACK",
+            "reasons": [
+              "NEW_ENROLLMENT_GRACE_PERIOD"
+            ],
+            "metrics": {
+              "lastActivityAt": "2026-11-11T12:00:00.000000Z",
+              "daysInactive": 7,
+              "averageQuizScore": 40,
+              "submittedQuizCount": 1,
+              "courseProgress": {
+                "requiredLessons": 2,
+                "completedLessons": 0,
+                "percent": 0,
+                "completed": false
+              }
+            }
+          },
+          {
+            "studentId": "d0500000-0000-4000-8000-000000000005",
+            "name": "Hoang Van D5",
+            "enrolledAt": "2026-10-01T00:00:00.000000Z",
+            "riskLevel": "ON_TRACK",
+            "reasons": [
+              "NO_QUIZ_SUBMISSION"
+            ],
+            "metrics": {
+              "lastActivityAt": "2026-11-17T12:00:00.000000Z",
+              "daysInactive": 1,
+              "averageQuizScore": null,
+              "submittedQuizCount": 0,
+              "courseProgress": {
+                "requiredLessons": 2,
+                "completedLessons": 1,
+                "percent": 50,
+                "completed": false
+              }
+            }
+          }
+        ],
+        "page": 1,
+        "limit": 20,
+        "total": 5
+      }
+    },
+    {
+      "id": "S7-D-RISK-FIELD-0",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/courseId",
+      "expected": "dddddddd-dddd-4ddd-8ddd-dddddddddddd"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-1",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/generatedAt",
+      "expected": "2026-11-18T12:00:00.000Z"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-2",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/summary/activeStudents",
+      "expected": 5
+    },
+    {
+      "id": "S7-D-RISK-FIELD-3",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/summary/highRisk",
+      "expected": 1
+    },
+    {
+      "id": "S7-D-RISK-FIELD-4",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/summary/moderateRisk",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-RISK-FIELD-5",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/summary/onTrack",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-RISK-FIELD-6",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/studentId",
+      "expected": "d0100000-0000-4000-8000-000000000001"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-7",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/name",
+      "expected": "Nguyen Van D1"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-8",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/enrolledAt",
+      "expected": "2026-10-01T00:00:00.000000Z"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-9",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/riskLevel",
+      "expected": "HIGH_RISK"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-10",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/reasons/0",
+      "expected": "NO_VIDEO_PROGRESS_OVER_7_DAYS"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-11",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/reasons/1",
+      "expected": "AVERAGE_QUIZ_SCORE_BELOW_50"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-12",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/metrics/lastActivityAt",
+      "expected": "2026-11-01T00:00:00.000000Z"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-13",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/metrics/daysInactive",
+      "expected": 17.5
+    },
+    {
+      "id": "S7-D-RISK-FIELD-14",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/metrics/averageQuizScore",
+      "expected": 35
+    },
+    {
+      "id": "S7-D-RISK-FIELD-15",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/metrics/submittedQuizCount",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-RISK-FIELD-16",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/metrics/courseProgress/requiredLessons",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-RISK-FIELD-17",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/metrics/courseProgress/completedLessons",
+      "expected": 0
+    },
+    {
+      "id": "S7-D-RISK-FIELD-18",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/metrics/courseProgress/percent",
+      "expected": 0
+    },
+    {
+      "id": "S7-D-RISK-FIELD-19",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/0/metrics/courseProgress/completed",
+      "expected": false
+    },
+    {
+      "id": "S7-D-RISK-FIELD-20",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/studentId",
+      "expected": "d0200000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-21",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/name",
+      "expected": "Tran Thi D2"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-22",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/enrolledAt",
+      "expected": "2026-10-01T00:00:00.000000Z"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-23",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/riskLevel",
+      "expected": "MODERATE_RISK"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-24",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/reasons/0",
+      "expected": "NO_VIDEO_PROGRESS_OVER_7_DAYS"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-25",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/metrics/lastActivityAt",
+      "expected": "2026-11-05T12:00:00.000000Z"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-26",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/metrics/daysInactive",
+      "expected": 13
+    },
+    {
+      "id": "S7-D-RISK-FIELD-27",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/metrics/averageQuizScore",
+      "expected": 85
+    },
+    {
+      "id": "S7-D-RISK-FIELD-28",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/metrics/submittedQuizCount",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-RISK-FIELD-29",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/metrics/courseProgress/requiredLessons",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-RISK-FIELD-30",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/metrics/courseProgress/completedLessons",
+      "expected": 1
+    },
+    {
+      "id": "S7-D-RISK-FIELD-31",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/metrics/courseProgress/percent",
+      "expected": 50
+    },
+    {
+      "id": "S7-D-RISK-FIELD-32",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/1/metrics/courseProgress/completed",
+      "expected": false
+    },
+    {
+      "id": "S7-D-RISK-FIELD-33",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/studentId",
+      "expected": "d0300000-0000-4000-8000-000000000003"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-34",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/name",
+      "expected": "Le Van D3"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-35",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/enrolledAt",
+      "expected": "2026-10-01T00:00:00.000000Z"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-36",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/riskLevel",
+      "expected": "MODERATE_RISK"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-37",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/reasons/0",
+      "expected": "AVERAGE_QUIZ_SCORE_BELOW_50"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-38",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/metrics/lastActivityAt",
+      "expected": "2026-11-16T12:00:00.000000Z"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-39",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/metrics/daysInactive",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-RISK-FIELD-40",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/metrics/averageQuizScore",
+      "expected": 50
+    },
+    {
+      "id": "S7-D-RISK-FIELD-41",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/metrics/submittedQuizCount",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-RISK-FIELD-42",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/metrics/courseProgress/requiredLessons",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-RISK-FIELD-43",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/metrics/courseProgress/completedLessons",
+      "expected": 1
+    },
+    {
+      "id": "S7-D-RISK-FIELD-44",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/metrics/courseProgress/percent",
+      "expected": 50
+    },
+    {
+      "id": "S7-D-RISK-FIELD-45",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/2/metrics/courseProgress/completed",
+      "expected": false
+    },
+    {
+      "id": "S7-D-RISK-FIELD-46",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/studentId",
+      "expected": "d0400000-0000-4000-8000-000000000004"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-47",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/name",
+      "expected": "Pham Thi D4"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-48",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/enrolledAt",
+      "expected": "2026-11-11T12:00:00.000000Z"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-49",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/riskLevel",
+      "expected": "ON_TRACK"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-50",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/reasons/0",
+      "expected": "NEW_ENROLLMENT_GRACE_PERIOD"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-51",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/metrics/lastActivityAt",
+      "expected": "2026-11-11T12:00:00.000000Z"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-52",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/metrics/daysInactive",
+      "expected": 7
+    },
+    {
+      "id": "S7-D-RISK-FIELD-53",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/metrics/averageQuizScore",
+      "expected": 40
+    },
+    {
+      "id": "S7-D-RISK-FIELD-54",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/metrics/submittedQuizCount",
+      "expected": 1
+    },
+    {
+      "id": "S7-D-RISK-FIELD-55",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/metrics/courseProgress/requiredLessons",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-RISK-FIELD-56",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/metrics/courseProgress/completedLessons",
+      "expected": 0
+    },
+    {
+      "id": "S7-D-RISK-FIELD-57",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/metrics/courseProgress/percent",
+      "expected": 0
+    },
+    {
+      "id": "S7-D-RISK-FIELD-58",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/3/metrics/courseProgress/completed",
+      "expected": false
+    },
+    {
+      "id": "S7-D-RISK-FIELD-59",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/studentId",
+      "expected": "d0500000-0000-4000-8000-000000000005"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-60",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/name",
+      "expected": "Hoang Van D5"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-61",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/enrolledAt",
+      "expected": "2026-10-01T00:00:00.000000Z"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-62",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/riskLevel",
+      "expected": "ON_TRACK"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-63",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/reasons/0",
+      "expected": "NO_QUIZ_SUBMISSION"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-64",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/metrics/lastActivityAt",
+      "expected": "2026-11-17T12:00:00.000000Z"
+    },
+    {
+      "id": "S7-D-RISK-FIELD-65",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/metrics/daysInactive",
+      "expected": 1
+    },
+    {
+      "id": "S7-D-RISK-FIELD-66",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/metrics/averageQuizScore",
+      "expected": null
+    },
+    {
+      "id": "S7-D-RISK-FIELD-67",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/metrics/submittedQuizCount",
+      "expected": 0
+    },
+    {
+      "id": "S7-D-RISK-FIELD-68",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/metrics/courseProgress/requiredLessons",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-RISK-FIELD-69",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/metrics/courseProgress/completedLessons",
+      "expected": 1
+    },
+    {
+      "id": "S7-D-RISK-FIELD-70",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/metrics/courseProgress/percent",
+      "expected": 50
+    },
+    {
+      "id": "S7-D-RISK-FIELD-71",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/items/4/metrics/courseProgress/completed",
+      "expected": false
+    },
+    {
+      "id": "S7-D-RISK-FIELD-72",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/page",
+      "expected": 1
+    },
+    {
+      "id": "S7-D-RISK-FIELD-73",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/limit",
+      "expected": 20
+    },
+    {
+      "id": "S7-D-RISK-FIELD-74",
+      "dataset": "S7-D",
+      "channel": "api",
+      "pointer": "/api/S7-D-RISK/body/total",
+      "expected": 5
+    },
+    {
+      "id": "S7-D-ROWS-USERS",
+      "dataset": "S7-D",
+      "channel": "db",
+      "pointer": "/db/counts/users",
+      "expected": 7
+    },
+    {
+      "id": "S7-D-ROWS-COURSES",
+      "dataset": "S7-D",
+      "channel": "db",
+      "pointer": "/db/counts/courses",
+      "expected": 1
+    },
+    {
+      "id": "S7-D-ROWS-MODULES",
+      "dataset": "S7-D",
+      "channel": "db",
+      "pointer": "/db/counts/modules",
+      "expected": 1
+    },
+    {
+      "id": "S7-D-ROWS-LESSONS",
+      "dataset": "S7-D",
+      "channel": "db",
+      "pointer": "/db/counts/lessons",
+      "expected": 3
+    },
+    {
+      "id": "S7-D-ROWS-QUIZZES",
+      "dataset": "S7-D",
+      "channel": "db",
+      "pointer": "/db/counts/quizzes",
+      "expected": 2
+    },
+    {
+      "id": "S7-D-ROWS-ENROLLMENTS",
+      "dataset": "S7-D",
+      "channel": "db",
+      "pointer": "/db/counts/enrollments",
+      "expected": 6
+    },
+    {
+      "id": "S7-D-ROWS-LESSON-PROGRESS",
+      "dataset": "S7-D",
+      "channel": "db",
+      "pointer": "/db/counts/lesson_progress",
+      "expected": 10
+    },
+    {
+      "id": "S7-D-ROWS-SUBMISSIONS",
+      "dataset": "S7-D",
+      "channel": "db",
+      "pointer": "/db/counts/submissions",
+      "expected": 8
+    },
+    {
+      "id": "S7-D-READONLY",
+      "dataset": "S7-D",
+      "channel": "db",
+      "pointer": "/db/inventoryUnchanged",
+      "expected": true
+    }
+  ]
+}
