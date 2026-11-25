@@ -91,10 +91,16 @@
 
 ---
 
-### 3.5. Điểm rơi bài giảng video (Drop-off Point sơ khởi)
-- **Ý nghĩa:** Mốc thời gian trong video có tỷ lệ học viên dừng xem cao nhất.
-- **Công thức:** Xác định mốc vị trí $T_{\text{drop}}$ có tần suất kết thúc phiên cao nhất dựa trên phân bố `max_position` trong bảng `watch_sessions` của từng video bài giảng.
-- **Ranh giới kỹ thuật:** Sprint 6 chỉ dừng ở mức nghiên cứu đề xuất cho Sprint 7. Lưu ý: trường `max_position` trong `watch_sessions` chỉ ghi nhận mốc vị trí cao nhất đầu phát đạt tới (có thể tăng do người dùng tua/seek), không đại diện cho điểm kết thúc thực tế của phiên xem. Không coi đây là contract Sprint 6 đã chốt và Backend không triển khai thêm trong #139.
+### 3.5. Điểm rơi bài giảng video ước tính (Drop-off Proxy)
+- **Ý nghĩa:** Điểm rơi ước tính theo vị trí tối đa (Drop-off Proxy) dựa trên phân bố `max_position` của các phiên có mẫu vị trí hợp lệ (`positionSampleSessions`).
+- **Công thức:**
+  - Chia tỷ lệ `max_position / duration` thành 10 khoảng (bins) đều nhau: `[0,10)`, `[10,20)`, ... `[80,90)`, `[90,100]`.
+  - Xét **9 bins dưới 90%** (`[0,10)` đến `[80,90)`): chọn bin có số lượng phiên mẫu (`count`) lớn nhất $> 0$.
+  - **Quy tắc giải quyết đồng hạng (Tie-breaker):** Nếu có nhiều bins có cùng số lượng mẫu lớn nhất, hệ thống ưu tiên chọn bin xuất hiện sớm hơn.
+  - Tỷ lệ mẫu của điểm rơi:
+    $$\text{shareOfSample} = \frac{\text{count}}{\text{positionSampleSessions}} \times 100\%$$
+- **Xử lý ngoại lệ:** Nếu không có phiên mẫu nào rơi vào 9 bins dưới 90% (tất cả các phiên đều đạt $\ge 90\%$) $\implies$ `dropOffProxy` trả về **`null`**.
+- **Cảnh báo nghiệp vụ (Disclaimer):** Chỉ số này đại diện cho vị trí xem tối đa ghi nhận được trong phiên, có thể chịu ảnh hưởng do học viên tua/seek và bao gồm cả các phiên mở chưa đóng; **tuyệt đối không suy diễn đây là mốc thời gian thoát thực tế (actual exit time) hay đường cong duy trì người học (retention curve)**.
 
 ---
 
