@@ -28,9 +28,12 @@ function createCourseRouter({ db, tokenService }) {
 
   router.get('/', async (req, res, next) => {
     try {
-      const page = Number.parseInt(req.query.page || '1', 10);
-      const limit = Number.parseInt(req.query.limit || '10', 10);
-      if (!Number.isInteger(page) || page < 1 || !Number.isInteger(limit) || limit < 1 || limit > 100) {
+      const integer = (value, fallback) => value === undefined ? fallback :
+        typeof value === 'string' && /^[0-9]+$/.test(value) ? Number(value) : NaN;
+      const page = integer(req.query.page, 1);
+      const limit = integer(req.query.limit, 10);
+      if (!Number.isSafeInteger(page) || page < 1 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100 ||
+          !Number.isSafeInteger((page - 1) * limit)) {
         throw course.serviceError('INVALID_REQUEST', 'page và limit không hợp lệ.');
       }
       res.json(await course.listPublishedCourses(db, page, limit, req.query.category));

@@ -1,0 +1,31 @@
+{
+  "kind": "API_DOC_SCOPED_VALIDATION",
+  "checks": [
+    {
+      "id": "openapi-yaml-no-duplicate-keys",
+      "status": "PASS"
+    },
+    {
+      "id": "openapi-internal-refs",
+      "status": "PASS",
+      "references": 194
+    },
+    {
+      "id": "scoped-request-response-contract",
+      "status": "PASS"
+    },
+    {
+      "id": "srs-sample-and-preserved-gap",
+      "status": "PASS",
+      "srsOperations": 13,
+      "unimplemented": 2
+    },
+    {
+      "id": "new-document-local-links",
+      "status": "PASS",
+      "links": 7
+    }
+  ],
+  "status": "PASS",
+  "fullOpenApiValidatorRun": false
+}
