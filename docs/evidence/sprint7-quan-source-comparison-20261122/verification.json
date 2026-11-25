@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "date": "2026-11-22",
+  "checkoutSha": "b3173bbb8a45d72801d581851742b26e8f87049e",
+  "newToolingUncommittedAtExecution": true,
+  "trackedDocsOrWorkflowDirtyAtExecution": true,
+  "backendRuntimeAndMigrationsChanged": false,
+  "githubActionsRunForThisBranch": false,
+  "preservation": {
+    "originalUntracked": 200,
+    "unchanged": 200
+  },
+  "acceptance": "PENDING_PEER_UI_MATRIX_NFR",
+  "publicArtifactPolicy": "Synthetic raw/expected/actual only; no private configs, access files, connection URLs or tokens",
+  "boundaryEvidence": "Existing executable regression suites, not independent raw from Linh",
+  "secPeerArtifactsVerified": 10,
+  "pr167": {
+    "head": "186becbc711cb636b99880eb35b47f2f0c64bef2",
+    "pythonControls": 15,
+    "ciChecks": 4,
+    "conflicts": false,
+    "postedReview": false
+  },
+  "toolingSources": {
+    "tests/sprint7/official/merged-source-intake.cjs": "cc8abba15d826f504b9467db7606d18c8a406515035bef23869e43c2293c3764",
+    "tests/sprint7/official/merged-source-intake.test.cjs": "c32cb5692b03809aa142e32eac83c05cba6376b04264b23495dcd096fda62f23",
+    "tests/sprint7/official/merged-source-check.cjs": "5431b4a60908f7caa736066bb5f2c4fc9869e6e6ce5c628ac98ae8016ea79eb8"
+  },
+  "backendLogExport": {
+    "transformation": "Strip trailing whitespace only; exact original retained privately",
+    "originalSha256": "0ab4c4dc354f7ca81c26bdff683c7b39e50a473043124593b01ccdaaf0553459",
+    "publicSha256": "241d669d65e87cc40d72d268dbf05402c6f277fd2b2f8a0484d13fa4c33ba9a6"
+  }
+}

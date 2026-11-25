@@ -80,6 +80,9 @@ jobs:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/edutrack_lms
           PGPASSWORD: postgres
 
+      - name: Verify merged Sprint 7 oracle transcription controls
+        run: node --test tests/sprint7/official/merged-source-intake.test.cjs
+
       - name: Lint frontend
         working-directory: frontend
         run: npm run lint

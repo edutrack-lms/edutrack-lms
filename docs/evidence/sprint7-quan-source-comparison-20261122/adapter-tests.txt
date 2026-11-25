@@ -1,0 +1,12 @@
+✔ merged source intake rejects a changed oracle or historical raw artifact (6.526417ms)
+✔ D transcribes ten real rows, preserves two absences and two required lessons (4.287417ms)
+✔ C transcribes tracking source and canonical module without claiming grading (1.274834ms)
+✔ source expectations retain D progress and microseconds, transcription remains unapproved (7.07975ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.702834

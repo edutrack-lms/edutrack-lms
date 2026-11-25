@@ -1,0 +1,20 @@
+test_campaign_accepts_workload_window_and_hard_cap (test_monitor.CampaignCaptureControls.test_campaign_accepts_workload_window_and_hard_cap) ... ok
+test_campaign_mock_capture_is_distinct_and_cannot_certify_load (test_monitor.CampaignCaptureControls.test_campaign_mock_capture_is_distinct_and_cannot_certify_load) ... ok
+test_duration_rejects_bool_float_and_string (test_monitor.CampaignCaptureControls.test_duration_rejects_bool_float_and_string) ... ok
+test_invalid_campaign_rejected_before_file_or_docker_access (test_monitor.CampaignCaptureControls.test_invalid_campaign_rejected_before_file_or_docker_access) ... ok
+test_qualification_stays_capped_at_thirty (test_monitor.CampaignCaptureControls.test_qualification_stays_capped_at_thirty) ... ok
+test_unknown_profile_or_schema_never_falls_back (test_monitor.CampaignCaptureControls.test_unknown_profile_or_schema_never_falls_back) ... ok
+test_background_partial_pss_is_not_total_memory (test_monitor.ResourceControls.test_background_partial_pss_is_not_total_memory) ... ok
+test_container_namespace_pid_is_joined_to_verified_host_instance (test_monitor.ResourceControls.test_container_namespace_pid_is_joined_to_verified_host_instance) ... ok
+test_future_or_missing_vu_point_never_becomes_observed (test_monitor.ResourceControls.test_future_or_missing_vu_point_never_becomes_observed) ... ok
+test_guarded_private_source_is_exact_and_symlink_refused (test_monitor.ResourceControls.test_guarded_private_source_is_exact_and_symlink_refused) ... ok
+test_new_worker_between_censuses_is_recorded (test_monitor.ResourceControls.test_new_worker_between_censuses_is_recorded) ... ok
+test_reused_host_pid_does_not_match_by_pid_number (test_monitor.ResourceControls.test_reused_host_pid_does_not_match_by_pid_number) ... ok
+test_root_reuse_or_reaping_race_does_not_become_zero_cpu (test_monitor.ResourceControls.test_root_reuse_or_reaping_race_does_not_become_zero_cpu) ... ok
+test_unknown_limit_not_converted_to_unlimited_or_zero (test_monitor.ResourceControls.test_unknown_limit_not_converted_to_unlimited_or_zero) ... ok
+test_visible_ancestor_minimum_not_leaf_declaration (test_monitor.ResourceControls.test_visible_ancestor_minimum_not_leaf_declaration) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.033s
+
+OK

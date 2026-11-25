@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "date": "2026-11-24",
+  "files": [
+    {
+      "path": "an-cd-peer-delta.json",
+      "bytes": 3629,
+      "sha256": "9c3fc3b6213000ecca05bf33fe6e9e380273f58b668a4005aa1d2d30d36e76b7"
+    },
+    {
+      "path": "canonical-inputs.json",
+      "bytes": 3052,
+      "sha256": "b104bec1b5cf7f753f5342d182e725887bbeb364f31d8c06aa47cf1c68e4d275"
+    },
+    {
+      "path": "pr169-build.txt",
+      "bytes": 12602,
+      "sha256": "8aad2e8824556250d5e749f9496a56b0cd7614ac6531a14d6fe2b6f63a152fc2"
+    },
+    {
+      "path": "pr169-lint.txt",
+      "bytes": 4553,
+      "sha256": "6f99cf17d3efdc8d1cbbe0e45f69ee8c38c970ec0e515ee3b3a39d3d92f7b507"
+    },
+    {
+      "path": "pr169-tests.txt",
+      "bytes": 10459,
+      "sha256": "1313def84af5934f54d714ae91d980358cfff0b28788c04816864f47ec862372"
+    },
+    {
+      "path": "status.json",
+      "bytes": 2831,
+      "sha256": "e9dbcecffd124cb2e177ccc03f71d33d2d46be33b3fec13c7730c0af7bda295f"
+    }
+  ],
+  "officialPass": 0
+}
