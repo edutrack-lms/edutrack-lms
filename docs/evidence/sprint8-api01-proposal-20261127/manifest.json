@@ -1,0 +1,31 @@
+{
+  "kind": "API01_PROPOSAL_DELIVERY",
+  "sourceSha": "7d67f35ebb909b28de36bac568e6e3e094ba7158",
+  "files": [
+    {
+      "path": "docs/sprint8-api01-contract-proposal-20261127.md",
+      "bytes": 14318,
+      "sha256": "fc7562f0ef79e723fe779cf2b824967c7a6cbe088eec475dd710de2995527e64"
+    },
+    {
+      "path": "docs/sprint8-peer-intake-20261127.md",
+      "bytes": 6372,
+      "sha256": "9b884c1814b7bc3e9f947be8331c29ed92585c9ac5078966f42b6cca769e43be"
+    },
+    {
+      "path": "docs/evidence/sprint8-api01-proposal-20261127/README.md",
+      "bytes": 1590,
+      "sha256": "280294c55206f451536c3e20f7b17d7071ef66b0b09d24d1af3e9747c1b59268"
+    },
+    {
+      "path": "docs/proposals/sprint8-api01.openapi.yaml",
+      "bytes": 13002,
+      "sha256": "97c9c760a71a2f8a5b148144d2680a9ac0187873c2ead8a1a5c6725acdacef08"
+    },
+    {
+      "path": "docs/evidence/sprint8-api01-proposal-20261127/verification.json",
+      "bytes": 6163,
+      "sha256": "1a7cf747475dc1d6f440f8f21b8aafcad65e4db85128adfd0ee852715ea7731c"
+    }
+  ]
+}

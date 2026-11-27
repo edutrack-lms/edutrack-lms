@@ -1,0 +1,413 @@
+openapi: 3.1.0
+info:
+  title: EduTrack API-01 proposal - NOT IMPLEMENTED
+  version: 0.1.0-proposal
+  description: Review artifact only, not the canonical API contract or an implementation. Requires explicit contract
+    decision and a separately reviewed implementation. Global JSON parser/errors from main still apply, including
+    invalid JSON/oversized body before route auth; these GET operations declare no requestBody.
+x-decision-status: PROPOSED_PENDING_PEER
+x-source-sha: 7d67f35ebb909b28de36bac568e6e3e094ba7158
+x-canonical-contract: ../openapi-spec.yaml
+servers:
+- url: http://localhost:3000/api/v1
+  description: Path prefix illustration only; proposed routes are not implemented.
+paths:
+  /lessons/{lessonId}:
+    get:
+      operationId: proposedReadAuthorizedLesson
+      summary: PROPOSED - read one authorized lesson
+      description: Bearer required; no query parameters. Enrolled active/completed student can read published course
+        lesson and own progress. Course-owner instructor/admin can read published/draft, progress=null. Other instructor
+        is 403 on published course and 404 on draft course, matching course-detail draft hiding; guest unauthorized.
+        Video asset only when ready, no legacy video URL; quiz questions/correct answers/results remain behind existing
+        quiz/result endpoints.
+      tags:
+      - API01Proposal
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: lessonId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$
+      responses:
+        '200':
+          description: Authorized read, Cache-Control no-store. GET never creates or updates activity, progress,
+            enrollment, audit or watch state.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+            x-request-id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonReadResponse'
+        '400':
+          $ref: '#/components/responses/BadInput'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalFailure'
+      x-implementation-status: NOT_IMPLEMENTED
+  /courses/{courseId}/progress:
+    get:
+      operationId: proposedReadOneStudentCourseProgress
+      summary: PROPOSED - read course progress for one student
+      description: Stable object response, never cohort pagination. Student omits studentId and reads own published-course
+        progress; any studentId override by a student is 400. Course-owner instructor/admin must provide studentId
+        and may read draft course; eligible target is a student enrolled active/completed in this course, otherwise
+        generic 404. Foreign instructor is 403 before target lookup. Query whitelist is studentId only; reject empty/repeated/unknown
+        values. Summary semantics match existing course-summary.service; no enrollment sync from GET.
+      tags:
+      - API01Proposal
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$
+      - name: studentId
+        in: query
+        required: false
+        description: Conditionally required for course-owner instructor/admin; forbidden for student caller, even
+          their own ID. Must be a single UUID scalar.
+        schema:
+          type: string
+          format: uuid
+          pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$
+      responses:
+        '200':
+          description: Authorized read, Cache-Control no-store. GET never creates or updates activity, progress,
+            enrollment, audit or watch state.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+            x-request-id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseProgressReadResponse'
+        '400':
+          $ref: '#/components/responses/BadInput'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalFailure'
+      x-implementation-status: NOT_IMPLEMENTED
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      required:
+      - code
+      - message
+      - requestId
+      properties:
+        code:
+          type: string
+          examples:
+          - AUTH_INVALID_CREDENTIALS
+          - INVALID_JSON
+          - PAYLOAD_TOO_LARGE
+          - INVALID_PROGRESS
+        message:
+          type: string
+          examples:
+          - Email hoặc mật khẩu không chính xác
+        requestId:
+          type: string
+          examples:
+          - req_123456
+    VideoAsset:
+      type: object
+      required:
+      - id
+      - lessonId
+      - storageUrl
+      - duration
+      - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        lessonId:
+          type: string
+          format: uuid
+        storageUrl:
+          type: string
+          format: uri
+        duration:
+          type: integer
+          minimum: 1
+          description: Thời lượng video tính bằng giây. Là nguồn duy nhất để tính percent tiến độ.
+        status:
+          type: string
+          const: ready
+      additionalProperties: false
+    LessonProgress:
+      type: object
+      description: Stored lesson progress for the authenticated enrolled student. Video keeps max percent, sticky
+        completion and latest position; quiz completion follows passing, never rounded display score.
+      required:
+      - percent
+      - completed
+      - lastPosition
+      properties:
+        percent:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: 'Tiến độ cao nhất đã lưu, làm tròn đến hai chữ số thập phân.
+
+            Là JSON number, không phải chuỗi định dạng cố định hai chữ số;
+
+            ví dụ 90 hoặc 16.67 đều hợp lệ.
+
+            '
+        completed:
+          type: boolean
+        lastPosition:
+          type: integer
+          minimum: 0
+          description: Vị trí xem gần nhất tính theo giây.
+      additionalProperties: false
+    CourseProgressSummary:
+      type: object
+      required:
+      - requiredLessons
+      - completedLessons
+      - percent
+      - completed
+      properties:
+        requiredLessons:
+          type: integer
+          minimum: 0
+        completedLessons:
+          type: integer
+          minimum: 0
+        percent:
+          type: number
+          minimum: 0
+          maximum: 100
+        completed:
+          type: boolean
+      additionalProperties: false
+    AuthorizedLesson:
+      type: object
+      required:
+      - id
+      - moduleId
+      - title
+      - type
+      - orderIndex
+      - required
+      - content
+      - videoAsset
+      - videoStatus
+      - progress
+      properties:
+        id:
+          type: string
+          format: uuid
+        moduleId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        type:
+          type: string
+          enum:
+          - video
+          - quiz
+        orderIndex:
+          type: integer
+          minimum: 0
+        required:
+          type: boolean
+        quizId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        quizStatus:
+          type:
+          - string
+          - 'null'
+          enum:
+          - draft
+          - published
+          - null
+        videoAsset:
+          description: 'Video của lesson (chỉ có khi type = video). Thay thế lessons.contentUrl.
+
+            Chỉ trả video metadata khi status=ready.
+
+            Nếu chưa ready (processing/failed) thì videoAsset=null
+
+            và FE dựa vào videoStatus để hiển thị trạng thái xử lý.
+
+            '
+          anyOf:
+          - $ref: '#/components/schemas/VideoAsset'
+          - type: 'null'
+        videoStatus:
+          description: 'Trạng thái video của lesson. null nếu lesson không phải video
+
+            hoặc chưa có video asset.
+
+            Ready: videoAsset có dữ liệu, videoStatus="ready".
+
+            Processing: videoAsset=null, videoStatus="processing".
+
+            '
+          type:
+          - string
+          - 'null'
+          enum:
+          - processing
+          - ready
+          - failed
+          - null
+        progress:
+          description: Chỉ trả cho student đã enroll. Dùng cho resume và sticky completed.
+          anyOf:
+          - $ref: '#/components/schemas/LessonProgress'
+          - type: 'null'
+        content:
+          type:
+          - string
+          - 'null'
+        contentUrl:
+          type:
+          - string
+          - 'null'
+          description: Only non-video content may retain this legacy field. Never returned for video.
+      description: Proposed authorized lesson projection. Caller-specific data only; no quiz questions, correct
+        answers or result.
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            type:
+              const: video
+          required:
+          - type
+        then:
+          not:
+            required:
+            - contentUrl
+      - if:
+          properties:
+            type:
+              const: quiz
+          required:
+          - type
+        then:
+          required:
+          - quizId
+          - quizStatus
+          properties:
+            videoAsset:
+              type: 'null'
+            videoStatus:
+              type: 'null'
+    LessonReadResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - courseId
+      - lesson
+      properties:
+        courseId:
+          type: string
+          format: uuid
+          pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$
+        lesson:
+          $ref: '#/components/schemas/AuthorizedLesson'
+    CourseProgressReadResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - courseId
+      - studentId
+      - enrollmentStatus
+      - courseProgress
+      properties:
+        courseId:
+          type: string
+          format: uuid
+          pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$
+        studentId:
+          type: string
+          format: uuid
+          pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$
+        enrollmentStatus:
+          type: string
+          enum:
+          - active
+          - completed
+        courseProgress:
+          $ref: '#/components/schemas/CourseProgressSummary'
+  responses:
+    BadInput:
+      description: INVALID_UUID for invalid path/subject UUID; INVALID_REQUEST for unsupported/repeated query, student
+        subject override or missing owner/admin subject.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: AUTH_REQUIRED, INVALID_TOKEN, TOKEN_EXPIRED or AUTH_ACCOUNT_INACTIVE; auth precedes path/query
+        validation.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: Wrong course owner or student without active/completed enrollment; no target student lookup for
+        a foreign instructor.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Missing lesson/course, draft hidden according to the role matrix, or target student not eligible
+        in course; do not distinguish missing/foreign/dropped/nonstudent target.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    InternalFailure:
+      description: INTERNAL_ERROR with generic message and correlated requestId; no driver code/detail.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

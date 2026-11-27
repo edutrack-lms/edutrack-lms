@@ -1,0 +1,190 @@
+{
+  "kind": "API01_PROPOSAL_DOCUMENT_SOURCE_VALIDATION",
+  "date": "2026-11-27",
+  "status": "PASS",
+  "sourceSha": "7d67f35ebb909b28de36bac568e6e3e094ba7158",
+  "sourceBindings": [
+    {
+      "path": "backend/routes/course.routes.js",
+      "sha256": "60d6612a6190858d6fb7b95587192ddd8c4ffa0e4161bf77f748ce141e0600fe"
+    },
+    {
+      "path": "backend/services/course.service.js",
+      "sha256": "461321b1d0505fe5f487539f05bb7772f717374a6407841fc11ff406f99e7387"
+    },
+    {
+      "path": "backend/services/course-summary.service.js",
+      "sha256": "a5e4d248742ca2c38440f0146ffd308cd13bf340acb316fd2bca1d3d8fe7a9c5"
+    },
+    {
+      "path": "backend/middleware/auth.middleware.js",
+      "sha256": "e7bfe3b2e9123bbd6b9ea27a602771d1bcbe025f88a5b6d64fd7fa46f004c5ff"
+    },
+    {
+      "path": "backend/services/quiz.service.js",
+      "sha256": "63fd8b5fa22d1ed662ce2e069b3f79b4effcb5712f46f483bdd8b1b192c0dca0"
+    },
+    {
+      "path": "frontend/src/pages/courses/CourseDetail.tsx",
+      "sha256": "10ba4c899b52f4c91a0f30089dbb8d2b7ac35e03dd31ea2e5267f48dea539c71"
+    },
+    {
+      "path": "frontend/src/pages/student/StudentDashboard.tsx",
+      "sha256": "9d60ee91965084e18e9a79c9bdf515fb0fb3c7aa368046e43415608989459966"
+    },
+    {
+      "path": "frontend/src/pages/instructor/InstructorDashboard.tsx",
+      "sha256": "70dd95ca24dcc3ed302090d4c915cd5b17fbafa07458eadbabb340f24ee19b1f"
+    },
+    {
+      "path": "frontend/src/components/quiz/QuizPlayer.tsx",
+      "sha256": "eb3cbc9e7d73601bf14bce79e341f9bc455ca4ebadf67d92fad34356a3dbee4a"
+    },
+    {
+      "path": "docs/SRS_Topic_16.md",
+      "sha256": "b263e1ef1280c5d7283519869e8ba7b1059acb01c98ea15dc5d24fcceef219bf"
+    },
+    {
+      "path": "docs/openapi-spec.yaml",
+      "sha256": "28f8593aa3eb8bfcd4c05b7d0deefea313ea434c1c52bc1f0b6e626a65f907a9"
+    },
+    {
+      "path": "tests/sprint8/nfr01/plan.cjs",
+      "sha256": "882cf2ddbcb119552796bd99478f592bc632cc7372583faa96a853adbfa9b80f"
+    }
+  ],
+  "checks": [
+    {
+      "id": "draft-yaml-structure-internal-refs",
+      "status": "PASS",
+      "operations": 2,
+      "references": 21
+    },
+    {
+      "id": "draft-does-not-claim-canonical-implementation",
+      "status": "PASS"
+    },
+    {
+      "id": "document-json-examples-fields-arithmetic",
+      "status": "PASS",
+      "examples": 2,
+      "apiExecuted": false,
+      "fullSchemaValidation": false
+    },
+    {
+      "id": "local-markdown-links",
+      "status": "PASS",
+      "links": 11
+    },
+    {
+      "id": "source-bindings-match-main",
+      "status": "PASS",
+      "files": 12
+    },
+    {
+      "id": "preexisting-files-preserved",
+      "status": "PASS",
+      "files": 246
+    }
+  ],
+  "proposal": {
+    "decision": "PROPOSED_A_PENDING_PEER",
+    "implementedOperations": 0,
+    "proposedOperations": 2,
+    "currentNfr01Profiles": 16,
+    "proposedNfr01Profiles": 19,
+    "proposedUniqueOperations": 18,
+    "proposedReports": 57,
+    "harnessChanged": false
+  },
+  "githubIntake": {
+    "pr172": {
+      "state": "closed",
+      "merged": true,
+      "headSha": "34abe8833899b41adcdc4374d8e50ff270864cb7",
+      "mergedAt": "2026-11-27T16:43:48Z",
+      "mergeCommitSha": null
+    },
+    "mainSha": "7d67f35ebb909b28de36bac568e6e3e094ba7158",
+    "openPullsAtIntake": 0,
+    "newHostOrPipelineArtifactsInIssueComments": false
+  },
+  "tuZip": {
+    "filename": "Tu_DB_Load_Handoff_20261127_v2.zip",
+    "bytes": 30760,
+    "sha256": "ad8e80c2ab2a26b3f2e240c832b7373e216e0446101abb8dc9cb1cb4dee7a163",
+    "manifestEntriesVerified": 10,
+    "historicalSourceCopiesVerified": 5,
+    "newLoadSummaryOrMonitoringIncluded": false,
+    "manifest": [
+      {
+        "path": "DB_RECOVERY_CHECKLIST.md",
+        "bytes": 7693,
+        "sha256": "acafc35109449e961e994c77298ee71a4157c658f976511987ca708b37df7651"
+      },
+      {
+        "path": "GROUP_COMMENT.txt",
+        "bytes": 3774,
+        "sha256": "b616ffb758749180b98573f3223dc0995c38b34430b9fab52c23cfb0ce0f2718"
+      },
+      {
+        "path": "LOAD_HOST_HANDOFF.md",
+        "bytes": 3020,
+        "sha256": "45371888d9f32cdcd8b08a45148cdf6d90f767dcb6a09c21517170c5861e515e"
+      },
+      {
+        "path": "sources/historical-recovery-README.md",
+        "bytes": 4789,
+        "sha256": "5c5ea973f86a9bc088100ba5170b58ef629511577e47f07f42650ba1232ec121"
+      },
+      {
+        "path": "sources/historical-recovery-guards.json",
+        "bytes": 401,
+        "sha256": "25807166803e401e003a07ef03c339a1ade073496ea65383974a3ff6fed2bb33"
+      },
+      {
+        "path": "sources/historical-recovery-report.json",
+        "bytes": 118692,
+        "sha256": "d3d38d60f4a3e0bf6cb3d7a80d97fb9ea0a515333b4fb2f4ed10b6145219f4ae"
+      },
+      {
+        "path": "sources/historical-sprint6-db-audit-runbook.md",
+        "bytes": 12203,
+        "sha256": "0d5b92d8bfe0bfa3998fe09d91d795454e93b33b1eb64ecbdfc65282b7891fee"
+      },
+      {
+        "path": "sources/rollout-preparation-b521e7f.md",
+        "bytes": 8167,
+        "sha256": "78300b90b47a050e78561f1a82b9a6473ee4cea41236cea0f7d4b9c306662167"
+      },
+      {
+        "path": "target-inputs.template.json",
+        "bytes": 802,
+        "sha256": "bf05fcc27b28850ef024b80516caa8ebf234012ae650701864af7d24522cc086"
+      },
+      {
+        "path": "verification.json",
+        "bytes": 1234,
+        "sha256": "e3e1b4d79ce0e2f58c18f1eecef2e109355846ba40d1c8c31e9fb55ce751d360"
+      }
+    ]
+  },
+  "execution": {
+    "backendTestsRerun": false,
+    "uiTestsRerun": false,
+    "canonicalApiChanged": false,
+    "databaseOpened": false,
+    "newHostQualified": false,
+    "nfr01Run": "NOT_RUN",
+    "nfr05CampaignRun": "NOT_RUN",
+    "restoreRun": false,
+    "deploymentRun": false,
+    "groupMessageSent": false
+  },
+  "limitations": [
+    "Checks validate YAML/refs/examples/source and file hashes, not full JSON Schema/OpenAPI conformance or API runtime.",
+    "Group-chat replies not observable from GitHub; only user-supplied handoff content is reviewed.",
+    "API01 remains OPEN pending decision, reviewed implementation and runtime evidence.",
+    "No new preflight/qualification or #51 pipeline was available at intake."
+  ]
+}
