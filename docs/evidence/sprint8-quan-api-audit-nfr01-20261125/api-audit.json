@@ -1,0 +1,613 @@
+{
+  "date": "2026-11-25",
+  "sourceSha": "b521e7f676bf465a30ca0bcf47df2c0992fd1701",
+  "operationCount": 13,
+  "implemented": 11,
+  "missing": 2,
+  "findings": [
+    {
+      "id": "API-01",
+      "priority": 2,
+      "kind": "SRS_ROUTE_GAP",
+      "title": "Hai GET trong SRS chưa có implementation hoặc OpenAPI",
+      "paths": [
+        "GET /api/v1/lessons/{lessonId}",
+        "GET /api/v1/courses/{courseId}/progress"
+      ],
+      "evidence": [
+        "docs/SRS_Topic_16.md:390,395; see inventory for exact operations",
+        "router-probes-corrected.json: authenticated404 for both",
+        "backend/index.js mounted routers"
+      ],
+      "action": "Confirm whether obsolete SRS rows should be replaced by current course detail/MyCourses/analytics, or require new compatibility endpoints; do not add unprotected aliases. Keep role/cohort semantics separate."
+    },
+    {
+      "id": "API-02",
+      "priority": 2,
+      "kind": "SRS_ACCESS_DRIFT",
+      "title": "Course detail cho guest đọc metadata, không bắt buộc Authenticated như SRS",
+      "evidence": [
+        "docs/SRS_Topic_16.md: GET course detail role",
+        "docs/openapi-spec.yaml: security bearerAuth OR {} and guest description",
+        "backend/routes/course.routes.js: optionalAuthenticate, metadata/content gating"
+      ],
+      "action": "Update SRS role description to public published metadata; preserve enrolled/owner/admin content gate."
+    },
+    {
+      "id": "API-03",
+      "priority": 2,
+      "kind": "IMPLEMENTATION_VALIDATION",
+      "title": "Catalog parseInt chấp nhận query không hợp lệ và số không safe",
+      "evidence": [
+        "router-probes-corrected.json: page1junk,page1.5,repeatedlimit ->200; unsafe page loses precision",
+        "backend/routes/course.routes.js:29-37"
+      ],
+      "action": "Use strict scalar digit parser + Number.isSafeInteger(page/limit/offset); reject repeated/array/junk/decimal/overflow with400 INVALID_REQUEST; add targeted regression in future fix."
+    },
+    {
+      "id": "API-04",
+      "priority": 2,
+      "kind": "OPENAPI_ERROR_COVERAGE",
+      "title": "Thiếu400 validation và bounds trong OpenAPI một số operation",
+      "evidence": [
+        "GET /courses/{courseId}: actual400 INVALID_UUID missing; path schema lacks format uuid",
+        "POST /courses: actual400 INVALID_REQUEST missing",
+        "POST /courses/{courseId}/enroll: actual400 INVALID_UUID missing",
+        "POST progress: input upper bound2147483647 and INVALID_UUID not fully documented",
+        "Global JSON32kb body parser also produces413 for course/progress/submit"
+      ],
+      "action": "Add operation-specific400/413 and global500 policy, matching Error envelope; document UUID and integer/body constraints without changing accepted business behavior."
+    },
+    {
+      "id": "API-05",
+      "priority": 2,
+      "kind": "IMPLEMENTATION_ERROR_NORMALIZATION",
+      "title": "Global500 trả nguyên driver code thay vì mã ứng dụng ổn định",
+      "evidence": [
+        "router-probes-corrected.json: injected driver42P01 ->HTTP500/code42P01",
+        "backend/index.js: const code uses error.code before INTERNAL_ERROR"
+      ],
+      "action": "Normalize unexpected5xx to INTERNAL_ERROR with requestId; preserve known domain4xx codes; keep driver detail in controlled logs. Reproduce with stub only; no real DB failure induced."
+    },
+    {
+      "id": "API-06",
+      "priority": 2,
+      "kind": "QUIZ_STATUS_DOCUMENTATION",
+      "title": "SRS ví dụ hết lượt409 khác403 ATTEMPTS_EXHAUSTED; OpenAPI409 template dư",
+      "evidence": [
+        "docs/SRS_Topic_16.md12.2: example exhausted409",
+        "backend/services/quiz.service.js:148 ->403 ATTEMPTS_EXHAUSTED",
+        "OpenAPI POST attempts description/403 correct;409 description names QUIZ_EXISTS/QUIZ_LOCKED/SUBMISSION_LOCKED from other handlers"
+      ],
+      "action": "Align SRS example and operation409 descriptions; preserve Sprint5 semantics:201 new/200 resume/403 exhausted, submit409 for changed answers."
+    },
+    {
+      "id": "API-07",
+      "priority": 3,
+      "kind": "REQUEST_SCHEMA_BOUNDS",
+      "title": "Một số schema request khác validator hiện tại",
+      "evidence": [
+        "LoginRequest.password minLength8 vs validateLogin nonempty only; registration still>=8",
+        "POST courses title lacks minLength/nonblank; description lacks maxLength10000"
+      ],
+      "action": "Document current login validation separately from registration, and exact course bounds/trim; do not silently change login legacy behavior in audit."
+    },
+    {
+      "id": "API-08",
+      "priority": 2,
+      "kind": "RELATED_SRS_EXAMPLE_DRIFT",
+      "title": "Trích đoạn12.3 còn required totalSeconds trái progress contract đã nghiệm thu",
+      "evidence": [
+        "docs/SRS_Topic_16.md12.3 required[watchedSeconds,totalSeconds]",
+        "OpenAPI POST progress requires only watchedSeconds; server video_assets.duration authoritative"
+      ],
+      "action": "Update adjacent SRS sample to watchedSeconds only; never trust client duration."
+    },
+    {
+      "id": "API-09",
+      "priority": 3,
+      "kind": "RESPONSE_SCHEMA_COMPLETENESS",
+      "title": "Course DTO có createdAt nhưng schema Course chưa mô tả",
+      "evidence": [
+        "backend/services/course.service.js: mapCourse returns createdAt",
+        "components.schemas.Course properties omit createdAt, additional properties remain allowed"
+      ],
+      "action": "Add createdAt date-time property and appropriate example; this is schema coverage gap, not evidence of rejected responses."
+    }
+  ],
+  "inventory": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "implemented": true,
+      "srsLine": 385,
+      "code": {
+        "path": "backend/routes/auth.routes.js",
+        "line": 90
+      },
+      "openapi": {
+        "line": 1679,
+        "security": [],
+        "responses": [
+          "200",
+          "400",
+          "401",
+          "403",
+          "413"
+        ],
+        "requestSchema": {
+          "$ref": "#/components/schemas/LoginRequest"
+        },
+        "successSchemas": {
+          "200": {
+            "$ref": "#/components/schemas/AuthResponse"
+          }
+        }
+      },
+      "actualRole": "Public",
+      "actualRequest": "email,password",
+      "actualResponse": "AuthResponse: accessToken,refreshToken,user",
+      "actualStatusAndErrors": "200;400 INVALID_REQUEST/INVALID_JSON;401 AUTH_INVALID_CREDENTIALS;403 AUTH_ACCOUNT_SUSPENDED;413 PAYLOAD_TOO_LARGE;500"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/courses",
+      "implemented": true,
+      "srsLine": 386,
+      "code": {
+        "path": "backend/routes/course.routes.js",
+        "line": 29
+      },
+      "openapi": {
+        "line": 1745,
+        "security": [],
+        "responses": [
+          "200",
+          "400"
+        ],
+        "requestSchema": null,
+        "successSchemas": {
+          "200": {
+            "$ref": "#/components/schemas/CoursePage"
+          }
+        }
+      },
+      "actualRole": "Public",
+      "actualRequest": "page=1,limit=10<=100,category optional",
+      "actualResponse": "CoursePage:items,page,limit,total; Course includes createdAt",
+      "actualStatusAndErrors": "200;400 INVALID_REQUEST (parser permissive);500 may expose driver code"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/courses",
+      "implemented": true,
+      "srsLine": 386,
+      "code": {
+        "path": "backend/routes/course.routes.js",
+        "line": 61
+      },
+      "openapi": {
+        "line": 1745,
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": [
+          "201",
+          "401",
+          "403"
+        ],
+        "requestSchema": {
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "published"
+              ],
+              "default": "draft"
+            }
+          }
+        },
+        "successSchemas": {
+          "201": {
+            "$ref": "#/components/schemas/Course"
+          }
+        }
+      },
+      "actualRole": "Instructor/Admin",
+      "actualRequest": "title nonblank<=255;description<=10000;category<=100;status draft/published",
+      "actualResponse": "Course; instructorId set from authenticated actor",
+      "actualStatusAndErrors": "201;400 INVALID_REQUEST;401;403 FORBIDDEN;413;500"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/courses/{courseId}",
+      "implemented": true,
+      "srsLine": 388,
+      "code": {
+        "path": "backend/routes/course.routes.js",
+        "line": 40
+      },
+      "openapi": {
+        "line": 1788,
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "responses": [
+          "200",
+          "401",
+          "404"
+        ],
+        "requestSchema": null,
+        "successSchemas": {
+          "200": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Course"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "isEnrolled"
+                ],
+                "properties": {
+                  "isEnrolled": {
+                    "type": "boolean",
+                    "description": "True only for the authenticated student with an active or completed enrollment in this course. False for all other callers.\n",
+                    "example": true
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "actualRole": "Guest metadata for published; enrolled student or owner/admin gets content",
+      "actualRequest": "courseId UUID",
+      "actualResponse": "Course + modules/lessons + isEnrolled + courseProgress; student progress only from enrollment identity",
+      "actualStatusAndErrors": "200;400 INVALID_UUID;401 invalid/expired token;404 missing/unpublished for nonprivileged;500"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/courses/{courseId}/enroll",
+      "implemented": true,
+      "srsLine": 389,
+      "code": {
+        "path": "backend/routes/course.routes.js",
+        "line": 66
+      },
+      "openapi": {
+        "line": 2007,
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": [
+          "201",
+          "401",
+          "403",
+          "404",
+          "409"
+        ],
+        "requestSchema": null,
+        "successSchemas": {
+          "201": {
+            "$ref": "#/components/schemas/Enrollment"
+          }
+        }
+      },
+      "actualRole": "Student",
+      "actualRequest": "courseId UUID; no body",
+      "actualResponse": "Enrollment:id,studentId,courseId,status,enrolledAt",
+      "actualStatusAndErrors": "201;400 INVALID_UUID;401;403;404 missing/unpublished;409 ALREADY_ENROLLED;500"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lessons/{lessonId}",
+      "implemented": false,
+      "srsLine": 390,
+      "code": {
+        "path": "backend/index.js",
+        "line": 37
+      },
+      "openapi": null,
+      "actualRole": "SRS: authorized learner",
+      "actualRequest": "Not implemented",
+      "actualResponse": "No standalone operation; authorized course detail contains lessons",
+      "actualStatusAndErrors": "Authenticated unmatched route ->404 NOT_FOUND; unauthenticated can hit global quiz auth first"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lessons/{lessonId}/progress",
+      "implemented": true,
+      "srsLine": 391,
+      "code": {
+        "path": "backend/routes/progress.routes.js",
+        "line": 19
+      },
+      "openapi": {
+        "line": 2052,
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": [
+          "200",
+          "400",
+          "401",
+          "403",
+          "404"
+        ],
+        "requestSchema": {
+          "type": "object",
+          "required": [
+            "watchedSeconds"
+          ],
+          "properties": {
+            "watchedSeconds": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Số giây đã xem (vị trí xem hiện tại). Không được vượt quá duration của video."
+            }
+          }
+        },
+        "successSchemas": {
+          "200": {
+            "$ref": "#/components/schemas/LessonProgress"
+          }
+        }
+      },
+      "actualRole": "Student, active/completed enrollment, published course",
+      "actualRequest": "watchedSeconds integer0..2147483647 and<=server duration; lessonId UUID",
+      "actualResponse": "LessonProgress:percent(number,max historical),completed(sticky),lastPosition(latest)",
+      "actualStatusAndErrors": "200;400 INVALID_PROGRESS/INVALID_UUID;401;403;404;413;500"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/quizzes/{quizId}/attempts",
+      "implemented": true,
+      "srsLine": 392,
+      "code": {
+        "path": "backend/routes/quiz.routes.js",
+        "line": 28
+      },
+      "openapi": {
+        "line": 2424,
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": [
+          "201",
+          "400",
+          "401",
+          "403",
+          "404",
+          "409",
+          "500",
+          "200"
+        ],
+        "requestSchema": null,
+        "successSchemas": {
+          "201": {
+            "$ref": "#/components/schemas/QuizAttempt"
+          },
+          "200": {
+            "$ref": "#/components/schemas/QuizAttempt"
+          }
+        }
+      },
+      "actualRole": "Student enrolled; quiz/course published",
+      "actualRequest": "quizId UUID; no body",
+      "actualResponse": "QuizAttempt:id,quizId,attemptNo,status,score,submittedAt",
+      "actualStatusAndErrors": "201 new;200 resume same active attempt;400;401;403 ATTEMPTS_EXHAUSTED or enrollment/role;404;500"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/submissions/{submissionId}/submit",
+      "implemented": true,
+      "srsLine": 393,
+      "code": {
+        "path": "backend/routes/quiz.routes.js",
+        "line": 30
+      },
+      "openapi": {
+        "line": 2559,
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": [
+          "200",
+          "400",
+          "401",
+          "403",
+          "404",
+          "409",
+          "500"
+        ],
+        "requestSchema": {
+          "$ref": "#/components/schemas/QuizSubmitInput"
+        },
+        "successSchemas": {
+          "200": {
+            "$ref": "#/components/schemas/QuizResult"
+          }
+        }
+      },
+      "actualRole": "Student owns attempt, enrolled",
+      "actualRequest": "answers:[{questionId,selectedOptionIds:[]}]; submissionId UUID",
+      "actualResponse": "QuizResult; same answers retry idempotent; changed submitted answers locked",
+      "actualStatusAndErrors": "200;400 INVALID_ANSWERS/INVALID_UUID;401;403;404;409 SUBMISSION_LOCKED;500"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/submissions/{submissionId}",
+      "implemented": true,
+      "srsLine": 394,
+      "code": {
+        "path": "backend/routes/quiz.routes.js",
+        "line": 31
+      },
+      "openapi": {
+        "line": 2630,
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": [
+          "200",
+          "400",
+          "401",
+          "403",
+          "404",
+          "409",
+          "500"
+        ],
+        "requestSchema": null,
+        "successSchemas": {
+          "200": {
+            "$ref": "#/components/schemas/QuizResult"
+          }
+        }
+      },
+      "actualRole": "Owner student (enrolled), course-owner instructor, admin",
+      "actualRequest": "submissionId UUID",
+      "actualResponse": "QuizResult with answersRevealed policy; no premature correct answers",
+      "actualStatusAndErrors": "200;400 INVALID_UUID;401;403;404;500"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/courses/{courseId}/progress",
+      "implemented": false,
+      "srsLine": 395,
+      "code": {
+        "path": "backend/index.js",
+        "line": 37
+      },
+      "openapi": null,
+      "actualRole": "SRS: Student/Instructor/Admin",
+      "actualRequest": "Not implemented",
+      "actualResponse": "Student: course detail.courseProgress or GET/me/courses; authors: per-learner analytics with distinct cohort",
+      "actualStatusAndErrors": "Authenticated unmatched route ->404 NOT_FOUND"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/courses/{courseId}/analytics",
+      "implemented": true,
+      "srsLine": 396,
+      "code": {
+        "path": "backend/routes/quiz.routes.js",
+        "line": 33
+      },
+      "openapi": {
+        "line": 2754,
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": [
+          "200",
+          "400",
+          "401",
+          "403",
+          "404",
+          "409",
+          "500"
+        ],
+        "requestSchema": null,
+        "successSchemas": {
+          "200": {
+            "$ref": "#/components/schemas/CourseAnalytics"
+          }
+        }
+      },
+      "actualRole": "Course owner Instructor/Admin",
+      "actualRequest": "courseId UUID,page=1,limit=20<=100",
+      "actualResponse": "CourseAnalytics:courseId,core metrics,items[studentId,name,courseProgress,...],page,limit,total",
+      "actualStatusAndErrors": "200;400 INVALID_UUID/INVALID_REQUEST;401;403 FORBIDDEN;404;500"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/courses/{courseId}/risk-students",
+      "implemented": true,
+      "srsLine": 397,
+      "code": {
+        "path": "backend/routes/advanced-analytics.routes.js",
+        "line": 41
+      },
+      "openapi": {
+        "line": 1496,
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": [
+          "200",
+          "400",
+          "401",
+          "403",
+          "404",
+          "500",
+          "503"
+        ],
+        "requestSchema": null,
+        "successSchemas": {
+          "200": {
+            "$ref": "#/components/schemas/Sprint7RiskPage"
+          }
+        }
+      },
+      "actualRole": "Course owner Instructor/Admin; feature flag after auth/ownership",
+      "actualRequest": "courseId UUID,page=1,limit=20<=100,riskLevel ALL/HIGH_RISK/MODERATE_RISK/ON_TRACK",
+      "actualResponse": "Sprint7RiskPage:courseId,generatedAt,summary,items,page,limit,total; active cohort",
+      "actualStatusAndErrors": "200;400 INVALID_UUID/INVALID_REQUEST;401;403;404;500 INTERNAL_ERROR;503 ADVANCED_ANALYTICS_DISABLED"
+    }
+  ],
+  "sourceSha256": {
+    "docs/SRS_Topic_16.md": "921d627058cd309d006c556e0a2b1368906004fda903cb3efe3edb416515ce98",
+    "docs/openapi-spec.yaml": "7b554fc5b771661542a254b4af7e183963e003cff82e798cf53cbf97495b4ca0",
+    "backend/index.js": "d474af0bfe58b24dfa05cc0deb5a59645e980b98f6b21e03540489087088e40c",
+    "backend/routes/auth.routes.js": "96626e584189fe429e3a9f280ff97b17b2d8f9a41e998b290d82aaea4f0b1319",
+    "backend/routes/course.routes.js": "8e8f5fc07d606a3cc1d7c75f36be970f81ad98d56a20c1131b9b806da0318e34",
+    "backend/routes/progress.routes.js": "b9cf019108fd58f18fbd7c91ea524d7171cbcbe35cb39fd3f69fda87b4d094fa",
+    "backend/routes/quiz.routes.js": "89902757a97d3b913cd03faafb94cd5fdac87446057d84283137b40c703be1bc",
+    "backend/routes/advanced-analytics.routes.js": "136287c19ba16c2a68ea34eb058e08a3826aef0f132da951ef6498ff03b2b9ab",
+    "backend/services/course.service.js": "461321b1d0505fe5f487539f05bb7772f717374a6407841fc11ff406f99e7387",
+    "backend/services/course-summary.service.js": "a5e4d248742ca2c38440f0146ffd308cd13bf340acb316fd2bca1d3d8fe7a9c5",
+    "backend/services/progress.service.js": "3a8d0af11b5481ca73f3786ef056792d4880820a3b003274ba073652f78e6184",
+    "backend/services/quiz.service.js": "63fd8b5fa22d1ed662ce2e069b3f79b4effcb5712f46f483bdd8b1b192c0dca0",
+    "backend/services/user.service.js": "f6972d0baefec50d39aa03f205b8b877815e6acdd708841450070fa708979bbd",
+    "backend/middleware/auth.middleware.js": "e7bfe3b2e9123bbd6b9ea27a602771d1bcbe025f88a5b6d64fd7fa46f004c5ff",
+    "backend/middleware/optional-auth.middleware.js": "f4b44bacc70321dc57e6a06eeece9acfac7cd8c7f3dd25d65f8c18cff09e93e7"
+  },
+  "scope": "Source comparison plus stub router probes; preparation-smoke covers real happy path for16profiles, not exhaustive live role/error acceptance",
+  "applicationFilesChanged": false
+}

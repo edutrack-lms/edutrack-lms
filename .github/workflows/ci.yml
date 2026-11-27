@@ -83,6 +83,9 @@ jobs:
       - name: Verify merged Sprint 7 oracle transcription controls
         run: node --test tests/sprint7/official/merged-source-intake.test.cjs
 
+      - name: Verify isolated NFR-01 harness controls (synthetic server only)
+        run: node --test tests/sprint8/nfr01/controls.test.cjs
+
       - name: Lint frontend
         working-directory: frontend
         run: npm run lint

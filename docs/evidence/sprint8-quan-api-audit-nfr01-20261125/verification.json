@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-25",
+  "branch": "chore/BE-PERF-01-api-audit-nfr01",
+  "sourceSha": "b521e7f676bf465a30ca0bcf47df2c0992fd1701",
+  "refs": [
+    49
+  ],
+  "api": {
+    "srsOperations": 13,
+    "implemented": 11,
+    "missing": 2,
+    "findingGroups": 9,
+    "finalRouterProbes": 10,
+    "stubDbAuth": true,
+    "liveErrorAuthorizationAcceptanceClaimed": false
+  },
+  "preparation": {
+    "profiles": 16,
+    "concurrency": 500,
+    "warmupWaves": 1,
+    "measuredWaves": 20,
+    "measuredRequestsPerProfile": 10000,
+    "replicas": 3,
+    "datasetFingerprint": "4e4b2cd731680a2045e0fce819102bff9952b5e9a50839a259a28e15743aed81",
+    "counts": {
+      "users": 1000,
+      "courses": 2200,
+      "modules": 100,
+      "lessons": 1440,
+      "video_assets": 400,
+      "quizzes": 1040,
+      "questions": 1640,
+      "options": 3280,
+      "enrollments": 4500,
+      "submissions": 19500,
+      "answers": 36000,
+      "answer_options": 36000,
+      "lesson_progress": 24750,
+      "watch_sessions": 18000
+    },
+    "performanceRun": "NOT_RUN",
+    "fullNfr01Accepted": false
+  },
+  "validation": {
+    "controls": {
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "artifact": "controls-release.txt"
+    },
+    "concurrencyControl": {
+      "syntheticServerObservedPeak": 500,
+      "clientWirePeak": 500,
+      "productLatencyEvidence": false
+    },
+    "preparationSmoke": {
+      "pass": 17,
+      "fail": 0,
+      "artifact": "preparation-smoke.json",
+      "actualNode": "v24.19.0",
+      "fullLoadExecuted": false
+    },
+    "metadataSmoke": {
+      "status": "PASS",
+      "artifact": "metadata-smoke2.json"
+    },
+    "syntaxAllCjs": "PASS",
+    "runWithoutExecuteRefused": true
+  },
+  "history": [
+    {
+      "artifact": "router-probes.json",
+      "issue": "Initial auth DB stub whitespace matcher missed user query; authenticated conclusions use router-probes-corrected.json only"
+    },
+    {
+      "issue": "Sandbox loopback listen denied for first controls; rerun with required permission"
+    },
+    {
+      "issue": "Unprepared500TCP burst control reached only134/132server requests before timeout. Raising process FD limit did not resolve it. Split TCP preconnect from the fixed500HTTP wave; final transport control passed. Not a product NFR result."
+    },
+    {
+      "artifact": "metadata-smoke.json",
+      "issue": "Restarted test container changed dynamic host port; metadata remained empty and setup failed. Update private connection ports and wait for nonempty metadata; metadata-smoke2.json passed."
+    }
+  ],
+  "cleanup": {
+    "testContainer": "edutrack-nfr01-prepare-20261125",
+    "testContainerStopped": true,
+    "storagePreserved": true,
+    "smokeFixtureConsumed": true,
+    "sharedNeonTouched": false,
+    "applicationFilesModified": false,
+    "srsOrOpenapiModified": false,
+    "nfr05HarnessModified": false,
+    "optimizationsApplied": false
+  },
+  "formalEnvelope": {
+    "generatorAndSut": "Linux Node22",
+    "database": "PostgreSQL14 isolated test TCP",
+    "pool": {
+      "max": 5,
+      "connectionTimeoutMillis": 20000,
+      "idleTimeoutMillis": 10000
+    },
+    "hardwareQualification": "PENDING actual resource envelope",
+    "keepAliveTcpSetupExcluded": true,
+    "coldTlsPublicNetworkMeasured": false
+  },
+  "limitations": [
+    "Only16selected business operations; two missing SRS routes and other CRUD operation coverage need scope decision before full-system NFR acceptance.",
+    "Preparation smoke used Node24 on local Mac; formal runner pins Linux/Node22/PG14.",
+    "No performance run or baseline P95 exists yet; no pool/index/migration/application optimization was made.",
+    "Counts/logical fingerprint are not a blanket baselineClean/resourceValid certificate.",
+    "New tooling/docs are uncommitted and not peer approved."
+  ],
+  "preservation": {
+    "preexistingUntrackedByteIdentical": 244,
+    "protectedSourcePathsUnchanged": [
+      "backend",
+      "migrations",
+      "docs/SRS_Topic_16.md",
+      "docs/openapi-spec.yaml",
+      "tests/sprint7/load",
+      "scripts/sprint7-load-evidence.cjs"
+    ],
+    "privateCredentialScan": "PASS"
+  }
+}

@@ -385,78 +385,84 @@ Báo cáo cuối kỳ cần bổ sung các sơ đồ UML sau (không thuộc ph�
 | POST | `/api/v1/auth/login` | Đăng nhập | Public |
 | GET | `/api/v1/courses` | Danh sách khóa học đã publish | Public/Authenticated |
 | POST | `/api/v1/courses` | Tạo khóa học | Instructor/Admin |
-| GET | `/api/v1/courses/{courseId}` | Chi tiết khóa học | Authenticated |
+| GET | `/api/v1/courses/{courseId}` | Chi tiết khóa học | Public: metadata/outline của khóa published; Student đã enroll hoặc owner/Admin: nội dung |
 | POST | `/api/v1/courses/{courseId}/enroll` | Đăng ký khóa học | Student |
-| GET | `/api/v1/lessons/{lessonId}` | Chi tiết bài học | Authorized learner |
+| GET | `/api/v1/lessons/{lessonId}` | Chi tiết bài học — **chưa triển khai, cần quyết định API-01** | Authorized learner (yêu cầu dự kiến) |
 | POST | `/api/v1/lessons/{lessonId}/progress` | Cập nhật tiến độ xem video | Student |
 | POST | `/api/v1/quizzes/{quizId}/attempts` | Bắt đầu một lượt làm quiz | Student |
 | POST | `/api/v1/submissions/{submissionId}/submit` | Nộp bài & chấm điểm tự động | Student |
 | GET | `/api/v1/submissions/{submissionId}` | Xem kết quả bài nộp | Owner/Instructor/Admin |
-| GET | `/api/v1/courses/{courseId}/progress` | Tiến độ khóa học | Student/Instructor/Admin |
-| GET | `/api/v1/courses/{courseId}/analytics` | Số liệu phân tích khóa học | Instructor/Admin |
-| GET | `/api/v1/courses/{courseId}/risk-students` | Danh sách sinh viên có nguy cơ (Advanced Scope) | Instructor/Admin |
+| GET | `/api/v1/courses/{courseId}/progress` | Tiến độ khóa học — **chưa triển khai, cần quyết định API-01** | Student/Instructor/Admin (yêu cầu dự kiến) |
+| GET | `/api/v1/courses/{courseId}/analytics` | Số liệu phân tích khóa học | Instructor owner/Admin |
+| GET | `/api/v1/courses/{courseId}/risk-students` | Danh sách sinh viên có nguy cơ (Advanced Scope) | Instructor owner/Admin |
+
+Hai GET đánh dấu API-01 vẫn là yêu cầu chưa được giải quyết; chưa được coi là API hiện có hoặc đưa vào kết quả NFR như một response 404 nhanh. Hiện lesson được đọc trong course detail có kiểm quyền; tiến độ Student qua `courseProgress` của course detail hoặc `GET /api/v1/me/courses`. Analytics của Instructor owner/Admin có cohort/quyền riêng. Nhóm cần review lựa chọn triển khai endpoint tương thích hay sửa yêu cầu; chưa xóa hai yêu cầu này. Xem [audit](sprint8-api-audit-20261125.md).
 
 ### **12.2 Chuẩn hóa response & mã lỗi**
 
-* `200/201`: thành công · `400`: lỗi validate dữ liệu đầu vào · `401`: chưa xác thực · `403`: không đủ quyền · `404`: không tìm thấy tài nguyên · `409`: xung đột nghiệp vụ (ví dụ: đã hết lượt làm quiz) · `500`: lỗi hệ thống ngoài dự kiến.  
-* Error response nên có cấu trúc thống nhất `{ code, message, requestId }` để hỗ trợ debugging và log correlation.  
-* **Không** trả về stack trace hoặc thông tin nhạy cảm (mật khẩu, token) trong response ở môi trường production.
+* `200/201`: thành công · `400`: lỗi validate dữ liệu đầu vào · `401`: chưa xác thực · `403`: không đủ quyền · `404`: không tìm thấy tài nguyên · `409`: xung đột nghiệp vụ (đã enroll hoặc thay đổi đáp án sau khi nộp) · `413`: JSON vượt 32 KiB · `500`: lỗi hệ thống ngoài dự kiến (`INTERNAL_ERROR`).
+* Bắt đầu quiz mới trả `201`, tiếp tục lượt đang làm trả `200`; hết lượt trả `403 ATTEMPTS_EXHAUSTED`. Nộp lại cùng đáp án chuẩn hóa trả `200`, đổi đáp án đã nộp trả `409 SUBMISSION_LOCKED`.
+* Error response có cấu trúc thống nhất `{ code, message, requestId }` để hỗ trợ debugging và log correlation.
+* `requestId` cũng có trong header `x-request-id`; lỗi 5xx ngoài dự kiến dùng `INTERNAL_ERROR`, giữ `503 ADVANCED_ANALYTICS_DISABLED` khi tính năng phân tích nâng cao tắt.
+* **Không** trả về mã lỗi driver, stack trace hoặc thông tin nhạy cảm (mật khẩu, token) trong response ở môi trường production.
 
 ### **12.3 Trích đoạn OpenAPI 3.1 mẫu**
 
-openapi: 3.1.0  
-info:  
-  title: EduTrack LMS API  
-  version: 1.0.0  
-paths:  
-  /api/v1/lessons/{lessonId}/progress:  
-    post:  
-      summary: Ghi nhận tiến độ xem video của sinh viên  
-      operationId: updateLessonProgress  
-      requestBody:  
-        required: true  
-        content:  
-          application/json:  
-            schema:  
-              type: object  
-              required: \[watchedSeconds, totalSeconds\]  
-              properties:  
-                watchedSeconds:  
-                  type: integer  
-                totalSeconds:  
-                  type: integer  
-      responses:  
-        '200':  
-          description: Tiến độ được cập nhật thành công.  
-        '404':  
-          description: Không tìm thấy bài học.
+Mẫu dưới đây dùng path đầy đủ; contract đầy đủ nằm trong [OpenAPI](openapi-spec.yaml). Duration video lấy từ `video_assets` phía server, client chỉ gửi `watchedSeconds`.
 
-  /api/v1/quizzes/{quizId}/submit:  
-    post:  
-      summary: Nộp bài quiz và nhận điểm tự động  
-      operationId: submitQuiz  
-      requestBody:  
-        required: true  
-        content:  
-          application/json:  
-            schema:  
-              type: object  
-              required: \[answers\]  
-              properties:  
-                answers:  
-                  type: array  
-                  items:  
-                    type: object  
-                    properties:  
-                      questionId:  
-                        type: string  
-                      selectedOptionId:  
-                        type: string  
-      responses:  
-        '200':  
-          description: Kết quả chấm điểm.  
-        '403':  
-          description: Đã hết số lần làm bài cho phép.
+```yaml
+openapi: 3.1.0
+info:
+  title: EduTrack LMS API
+  version: 1.0.0
+paths:
+  /api/v1/lessons/{lessonId}/progress:
+    post:
+      summary: Ghi nhận tiến độ xem video của sinh viên
+      parameters:
+        - {name: lessonId, in: path, required: true, schema: {type: string, format: uuid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [watchedSeconds]
+              properties:
+                watchedSeconds: {type: integer, minimum: 0, maximum: 2147483647}
+      responses:
+        '200': {description: Tiến độ được cập nhật thành công}
+        '400': {description: INVALID_UUID hoặc INVALID_PROGRESS}
+        '404': {description: Không tìm thấy bài học}
+  /api/v1/submissions/{submissionId}/submit:
+    post:
+      summary: Nộp đáp án cho một lượt quiz đã bắt đầu
+      parameters:
+        - {name: submissionId, in: path, required: true, schema: {type: string, format: uuid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answers]
+              properties:
+                answers:
+                  type: array
+                  items:
+                    type: object
+                    required: [questionId, selectedOptionIds]
+                    properties:
+                      questionId: {type: string, format: uuid}
+                      selectedOptionIds:
+                        type: array
+                        items: {type: string, format: uuid}
+      responses:
+        '200': {description: Kết quả chấm điểm hoặc retry cùng đáp án}
+        '400': {description: INVALID_UUID hoặc INVALID_ANSWERS}
+        '403': {description: Không đủ quyền hoặc không có enrollment hợp lệ}
+        '409': {description: SUBMISSION_LOCKED khi đổi đáp án đã nộp}
+```
 
 ---
 

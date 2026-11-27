@@ -80,7 +80,12 @@ function createApp({ db = pool, tokenService, progressLogger, advancedAnalytics 
               error.code === 'AUTH_ACCOUNT_INACTIVE'
             ? 401
             : 500;
-    const code = isMalformedJson
+    // Feature-disabled is an intentional public 503; driver/unexpected 5xx codes
+    // are internal details, even when the driver supplies error.code.
+    const isFeatureDisabled = status === 503 && error.code === 'ADVANCED_ANALYTICS_DISABLED';
+    const code = status >= 500 && !isFeatureDisabled
+      ? 'INTERNAL_ERROR'
+      : isMalformedJson
       ? 'INVALID_JSON'
       : isPayloadTooLarge
         ? 'PAYLOAD_TOO_LARGE'

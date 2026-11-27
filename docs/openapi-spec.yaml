@@ -6,6 +6,13 @@ info:
   description: |
     Hệ thống Quản lý Học tập & Phân tích Khóa học Video.
     Sprint 4 (D1): video source chính thức là video_assets, không dùng lessons.content_url.
+    API errors use {code, message, requestId}, correlated with x-request-id.
+    Unexpected 5xx failures use INTERNAL_ERROR and a generic message; database codes,
+    stack traces and connection details are never public error codes/messages.
+    Intentional 503 ADVANCED_ANALYTICS_DISABLED remains part of the analytics contract.
+    The global JSON parser rejects malformed JSON with 400 INVALID_JSON and JSON
+    bodies over 32 KiB with 413 PAYLOAD_TOO_LARGE before route authentication.
+    Endpoint-specific errors below supplement this global policy.
 
 servers:
   - url: http://localhost:3000/api/v1
@@ -155,7 +162,8 @@ components:
         password:
           type: string
           format: password
-          minLength: 8
+          minLength: 1
+          description: Login requires a nonempty password; the 8-character minimum applies to registration.
           examples:
             - password123
 
@@ -178,6 +186,10 @@ components:
         status:
           type: string
           enum: [draft, published]
+        createdAt:
+          type: string
+          format: date-time
+          examples: ['2026-11-25T00:00:00.000Z']
         courseProgress:
           anyOf:
             - {$ref: '#/components/schemas/CourseProgressSummary'}
@@ -1719,6 +1731,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '500': {description: 'INTERNAL_ERROR - unexpected server failure; details are private', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
 
   /auth/me:
     get:
@@ -1745,10 +1758,15 @@ paths:
   /courses:
     get:
       summary: Lấy danh mục khóa học đã xuất bản
+      description: >-
+        page and limit must each be a single nonempty ASCII digit string, representing
+        a positive safe integer; limit <= 100 and (page - 1) * limit must also be safe.
+        Repeated, decimal, signed, whitespace, exponent, junk and unsafe values return
+        400 INVALID_REQUEST before querying the database. Leading zeroes are allowed.
       tags:
         - Course
       parameters:
-        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, maximum: 9007199254740991, default: 1}}
         - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 10}}
         - {name: category, in: query, schema: {type: string}}
       responses:
@@ -1760,6 +1778,7 @@ paths:
         '400':
           description: Tham số phân trang không hợp lệ
           content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '500': {description: 'INTERNAL_ERROR - unexpected server failure; details are private', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
 
     post:
       summary: Tạo khóa học mới
@@ -1774,8 +1793,8 @@ paths:
               type: object
               required: [title]
               properties:
-                title: {type: string, maxLength: 255}
-                description: {type: string}
+                title: {type: string, minLength: 1, maxLength: 255, pattern: '\S', description: 'Must contain a non-whitespace character; raw length is checked before trimming.'}
+                description: {type: string, maxLength: 10000, description: 'Raw length is checked before trimming.'}
                 category: {type: string, maxLength: 100}
                 status: {type: string, enum: [draft, published], default: draft}
       responses:
@@ -1784,6 +1803,9 @@ paths:
           content: {application/json: {schema: {$ref: '#/components/schemas/Course'}}}
         '401': {description: Thiếu hoặc sai token, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
         '403': {description: Không đủ role, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '400': {description: 'INVALID_REQUEST for invalid course fields; INVALID_JSON for malformed JSON', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '413': {description: 'PAYLOAD_TOO_LARGE - JSON body exceeds 32 KiB', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '500': {description: 'INTERNAL_ERROR - unexpected server failure; details are private', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
 
   /courses/{courseId}:
     get:
@@ -1825,6 +1847,7 @@ paths:
           required: true
           schema:
             type: string
+            format: uuid
       responses:
         '200':
           description: Lấy khóa học thành công
@@ -1851,6 +1874,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '400': {description: 'INVALID_UUID - courseId is not a valid UUID', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '500': {description: 'INTERNAL_ERROR - unexpected server failure; details are private', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
     patch:
       summary: Cập nhật khóa học
       tags: [Course]
@@ -2048,6 +2073,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '400': {description: 'INVALID_UUID - courseId is not a valid UUID', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '500': {description: 'INTERNAL_ERROR - unexpected server failure; details are private', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
 
   /lessons/{lessonId}/progress:
     post:
@@ -2088,6 +2115,7 @@ paths:
                 watchedSeconds:
                   type: integer
                   minimum: 0
+                  maximum: 2147483647
                   description: Số giây đã xem (vị trí xem hiện tại). Không được vượt quá duration của video.
       responses:
         '200':
@@ -2097,7 +2125,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/LessonProgress'
         '400':
-          description: INVALID_PROGRESS - watchedSeconds vượt quá duration của video hoặc dữ liệu không hợp lệ
+          description: INVALID_UUID for invalid lessonId; INVALID_PROGRESS for invalid watchedSeconds or exceeding server duration; INVALID_JSON for malformed JSON
           content:
             application/json:
               schema:
@@ -2120,6 +2148,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '413': {description: 'PAYLOAD_TOO_LARGE - JSON body exceeds 32 KiB', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '500': {description: 'INTERNAL_ERROR - unexpected server failure; details are private', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
 
   "/lessons/{lessonId}/quiz":
     post:
@@ -2468,12 +2498,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/Error"
-        '409':
-          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/Error"
         '500':
           description: Transaction failed; no partial writes
           content:
@@ -2598,7 +2622,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Error"
         '403':
-          description: Forbidden or ATTEMPTS_EXHAUSTED
+          description: Forbidden - wrong role, non-owner student or invalid enrollment
           content:
             application/json:
               schema:
@@ -2610,7 +2634,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Error"
         '409':
-          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
+          description: SUBMISSION_LOCKED - changed answers after submission; identical normalized answers remain an idempotent 200 retry
           content:
             application/json:
               schema:
@@ -2621,6 +2645,7 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/Error"
+        '413': {description: 'PAYLOAD_TOO_LARGE - JSON body exceeds 32 KiB', content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
       requestBody:
         required: true
         content:
@@ -2662,19 +2687,13 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Error"
         '403':
-          description: Forbidden or ATTEMPTS_EXHAUSTED
+          description: Forbidden - result ownership or course-owner/admin access required
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/Error"
         '404':
           description: Resource not found or unpublished
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/Error"
-        '409':
-          description: QUIZ_EXISTS, QUIZ_LOCKED or SUBMISSION_LOCKED
           content:
             application/json:
               schema:

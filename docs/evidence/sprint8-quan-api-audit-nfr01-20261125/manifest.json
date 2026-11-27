@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "date": "2026-11-25",
+  "sourceSha": "b521e7f676bf465a30ca0bcf47df2c0992fd1701",
+  "fullNfr01Accepted": false,
+  "files": [
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/README.md",
+      "bytes": 2381,
+      "sha256": "1c9837150e14461d12d49b6fc7b84cfb7a0def4f4681c2e849379da15282934d"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/api-audit.json",
+      "bytes": 21020,
+      "sha256": "24e427ab43faa8d9588be50aed2cc58d2e880a6ce0b6a92b9851ffc5dc7c7d11"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/controls-final.txt",
+      "bytes": 576,
+      "sha256": "427823468038f0b996e6d4d383ae57c3e2c74cb75331d31f035727eeb9871946"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/controls-release.txt",
+      "bytes": 655,
+      "sha256": "e728fb7419e56bb6841856e9fdeab6db6f92232c2a0353972047d52501176c3b"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/dataset-preview.json",
+      "bytes": 3510,
+      "sha256": "04381a1da7b7cc6108c312c30a80beb9f97b40e24f4e8d99be5246655d7eeeac"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/metadata-smoke-runner.cjs",
+      "bytes": 3046,
+      "sha256": "e579ba29a75871135a380264db226da7ca5168c6adf9fb2095f70078eb3e6ff4"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/metadata-smoke.json",
+      "bytes": 187,
+      "sha256": "2b55ce50ef54a17fd4881d2b944400b82c1a74b19e5c9a7dc6feab7c57ccdc1a"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/metadata-smoke2.json",
+      "bytes": 10416,
+      "sha256": "b7a1cb7efb9378c25f4f5b0d5a9f1922ede866b142d9a3536a6d9f4bbcb85773"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/preparation-smoke-runner.cjs",
+      "bytes": 5204,
+      "sha256": "9c44e6e06d9dc17a5ee1eb1958653f49ad0f114b84eaf55c06de155e8971246d"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/preparation-smoke.json",
+      "bytes": 13948,
+      "sha256": "c0e6fa166523ec605c7d93c8f72b57fe0b4c187d5f240c6348af8c986ca27c27"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/router-probes-corrected.json",
+      "bytes": 11645,
+      "sha256": "5b2f6902f5508cd8b55447cddacccb9aa7dc631b5d71b5bf634c5185ab4946e9"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/router-probes.json",
+      "bytes": 11684,
+      "sha256": "92a219a9347101ba2284a1624171f65f90dccdef5dfbc738e273c8765c85644d"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-api-audit-nfr01-20261125/verification.json",
+      "bytes": 4130,
+      "sha256": "24685c357ac09282bb8068a3051fac24e403a42944696610c0dd416c26bb2ff2"
+    },
+    {
+      "path": "docs/sprint8-api-audit-20261125.md",
+      "bytes": 10551,
+      "sha256": "d83c5fedb0165c8e513feff33979d6a1d8f0a48edabe64bc96a538be627962c0"
+    },
+    {
+      "path": "docs/sprint8-nfr01-plan-20261125.md",
+      "bytes": 10620,
+      "sha256": "e634378d46edd65d70d892823065c68035bbbe850073a630e3b94872328ed3a0"
+    },
+    {
+      "path": "tests/sprint8/nfr01/README.md",
+      "bytes": 4965,
+      "sha256": "0d4a4f6e621a6ccaf959ba45229efdafbd6393dcd868554e392ee6de598a667b"
+    },
+    {
+      "path": "tests/sprint8/nfr01/aggregate.cjs",
+      "bytes": 2746,
+      "sha256": "b65fe779198c8389b7ce986767b62db332412610971af0a6a76ffd8489d992c7"
+    },
+    {
+      "path": "tests/sprint8/nfr01/api-probes.cjs",
+      "bytes": 2851,
+      "sha256": "82a202e47288deab0cd169b36264692b236533a977533b49d799edf44c48d421"
+    },
+    {
+      "path": "tests/sprint8/nfr01/controls.test.cjs",
+      "bytes": 5710,
+      "sha256": "88cdd0b24d5ab8c3e125008cc0c1925d08254f521a8585505c1479c1e187db94"
+    },
+    {
+      "path": "tests/sprint8/nfr01/engine.cjs",
+      "bytes": 5456,
+      "sha256": "6fc03a6d2557b74e498f4b59997f50fde3dc4bc9eb17aa724ef13eb63756c247"
+    },
+    {
+      "path": "tests/sprint8/nfr01/plan.cjs",
+      "bytes": 7472,
+      "sha256": "882cf2ddbcb119552796bd99478f592bc632cc7372583faa96a853adbfa9b80f"
+    },
+    {
+      "path": "tests/sprint8/nfr01/prepare-preview.cjs",
+      "bytes": 624,
+      "sha256": "455d936b5e004da0a91ef82c43f2035f129cfce6964c602e6d4cd9b8ce7e6ad0"
+    },
+    {
+      "path": "tests/sprint8/nfr01/prepare.cjs",
+      "bytes": 3572,
+      "sha256": "c67a108051d125511a934403215f2fcacc12948ee76435a067f2751196f62440"
+    },
+    {
+      "path": "tests/sprint8/nfr01/run.cjs",
+      "bytes": 6566,
+      "sha256": "26714a8445006e4795f67f7d0f9fca5133d018da450f629b9f83f8bb813eadc2"
+    },
+    {
+      "path": "tests/sprint8/nfr01/source.cjs",
+      "bytes": 1707,
+      "sha256": "0434c4031f4daf3b186a734cf8109cd1fdb5fd3748c5397573ada109b4d386ee"
+    },
+    {
+      "path": "tests/sprint8/nfr01/start-local.cjs",
+      "bytes": 4496,
+      "sha256": "2b09c8f7121a33d06dda596047f7c4334fdbb93ac3c2f50b9a67afda2857d110"
+    }
+  ]
+}
