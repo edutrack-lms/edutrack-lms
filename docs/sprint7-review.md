@@ -1,0 +1,61 @@
+# BIÊN BẢN TỔNG KẾT & NGHIỆM THU SPRINT 7
+
+- **Dự án:** EduTrack LMS
+- **Sprint:** Sprint 7 (Analytics nâng cao, Cảnh báo học viên At-risk & Tích hợp hệ thống)
+- **Người lập (PO/BA):** Trần Nguyễn Nhật Linh (M5)
+- **Tình trạng:** **Đạt triển khai cốt lõi, E2E Docker Compose và kiểm thử bảo mật; Kiểm thử tải NFR-05 (#46) ở trạng thái PENDING** (Chưa chốt toàn bộ Sprint 7 đạt Full PASS).
+- **Mốc code tích hợp:** Application SHA `b521e7f676bf465a30ca0bcf47df2c0992fd1701`, Merge main `7d67f35ebb909b28de36bac568e6e3e094ba7158`, Gói bằng chứng ZIP SHA-256 `f71fa93bc4200f0df2d39b97b87c24e62c26d86230ac8c47c05d8ed108f75f0c`.
+
+---
+
+## 1. SPRINT GOAL (MỤC TIÊU SPRINT)
+Hoàn thiện phân hệ Analytics nâng cao (Module completion, Phổ điểm 5 bins cố định, Bảng Video/Quiz, Điểm rơi Drop-off proxy) và Cảnh báo học viên At-risk theo luật suy diễn tường minh. Đồng thời thực hiện rà soát 8 chuẩn bảo mật (SEC-01..08), đo kiểm tải k6 mô phỏng 1.000 VUs (NFR-05), và nghiệm thu triển khai toàn hệ thống qua Docker Compose (AC-11).
+
+---
+
+## 2. KẾT QUẢ TRIỂN KHAI THEO PHÂN CÔNG & BẰNG CHỨNG
+
+### 2.1 Backend & Điều phối QA (Quân — M2)
+- **Tính năng hoàn thành:**
+  - Hoàn thiện 4 endpoint Analytics nâng cao: `/overview`, `/videos`, `/quizzes`, `/risk-students` chạy trong transaction READ ONLY REPEATABLE READ; bảo vệ bởi Feature Flag `ADVANCED_ANALYTICS_ENABLED` (khi tắt trả về 503 sau khi check Auth/Ownership).
+  - Triển khai logic Drop-off Proxy (chọn bin lớn nhất trong 9 bins < 90% kèm tie-breaker sớm hơn) và Quiz analytics (`hardestQuestion`, điểm thô $\ge 60\%$).
+  - Triển khai môi trường Docker Compose hoàn chỉnh chạy ứng dụng thật trên DB local độc lập; vượt qua 76/76 offline tests và khôi phục nguyên vẹn 16 bảng qua restart.
+- **Bằng chứng kỹ thuật:**
+  - PR #148, #151, #159; Backend test suite đạt **375 passed / 0 failed / 0 skipped** (line coverage đạt **94.53%**).
+  - CI Run #45637323337 & #45637323674 trên commit tích hợp đạt 100% xanh.
+
+### 2.2 Frontend & Trực quan hóa Biểu đồ (An — M1)
+- **Tính năng hoàn thành:**
+  - Hoàn thiện Instructor Analytics Dashboard (UI-08) và tối ưu Responsive (UI-10) trên 3 độ phân giải (1440px, 768px, 375px) không tràn trang.
+  - Tích hợp Chart.js hiển thị biểu đồ cột tiến độ module, phổ điểm 5 bins, bảng video/quiz và biểu đồ vị trí video 10 bins.
+  - Xây dựng tab Cảnh báo học viên (UI At-risk) kèm khối thẻ tổng kết Summary bất biến khi lọc và bộ lọc `riskLevel`.
+- **Bằng chứng kỹ thuật:**
+  - PR #160: Báo cáo kiểm thử Compose đạt **3/3 luồng E2E thành công** (Tạo/publish $\rightarrow$ enroll/video/resume; Quiz submit $\rightarrow$ analytics; Quyền chéo 2 giảng viên + admin + tắt flag).
+  - Gói bằng chứng supplemental 11/11 ca UI panel states đạt chuẩn.
+
+### 2.3 Database, Bảo mật & Kiểm thử tải (Tú — M3)
+- **Tính năng hoàn thành & Bằng chứng:**
+  - **Bảo mật (Issue #45):** Hoàn thành rà soát 8 chuẩn bảo mật (SEC-01 đến SEC-08) tại PR #161; đạt **126/126 probes HTTP** thành công; cô lập hoàn toàn quyền sở hữu khóa học và dữ liệu giữa các học viên.
+  - **Kiểm thử tải (Issue #46):** Đã hoàn thành đo lường Preflight trên môi trường máy test (Docker Engine 12 CPUs / 7.61 GiB RAM).
+- **Ranh giới chưa nghiệm thu (#46 PENDING):**
+  - Hiện tại ghi nhận **0/6 lượt chạy tải chính thức**; kiểm thử k6 tải 1.000 VUs đang ở trạng thái `QUALIFICATION_PENDING`. **Chỉ số NFR-05 được ghi nhận minh bạch là `NOT_EVALUATED`** (Issue #46 tiếp tục mở).
+
+### 2.4 Nghiệp vụ, Dữ liệu chuẩn & Đối chiếu (Linh — M5)
+- Hoàn thành bàn giao 4 bộ dữ liệu mẫu tính tay độc lập S7-A, S7-B, S7-C, S7-D (PR #170).
+- Báo cáo đối chiếu `docs/sprint7-discrepancy-report.md` xác nhận **kết quả thực tế khớp 100% với tính tay (0 sai lệch)**.
+- Ban hành Từ điển giải nghĩa `docs/analytics-glossary.md` kèm Proxy Disclaimer bắt buộc và nguyên tắc At-risk tường minh.
+
+---
+
+## 3. CHECKPOINT C7 VERIFICATION & RANH GIỚI HỆ THỐNG
+
+### 3.1 Các tiêu chí ĐÃ ĐẠT:
+- [x] **Core Analytics & At-risk:** 4 API nâng cao và giao diện Dashboard/Risk hoạt động chính xác theo contract.
+- [x] **Bảo mật hệ thống (SEC-01..08):** Đạt 126/126 checks, cô lập cache và phân quyền sở hữu chặt chẽ (#45).
+- [x] **Triển khai hệ thống (AC-11):** Khởi chạy và vận hành thành công toàn bộ hệ thống bằng một lệnh `docker-compose up` duy nhất trên DB test riêng (PR #159/#160).
+- [x] **3 Kịch bản E2E lớn:** Chạy thông suốt trên cả giao diện và Docker Compose thật.
+- [x] **Độ bao phủ kiểm thử:** Unit/Integration test coverage đạt **94.53%** (vượt xa chỉ tiêu NFR-08 $\ge 60\%$).
+
+### 3.2 Các tiêu chí PENDING / CHUYỂN TIẾP:
+- [ ] **Kiểm thử tải 1.000 VUs (Issue #46 còn MỞ):** Đang chờ hoàn tất xác minh collector và chạy chiến dịch 3 cặp 100/1000 VUs để đánh giá suy giảm hiệu năng NFR-05.
+- [ ] **Triển khai môi trường Cloud / Rollout (#50, #51):** Tách thành phạm vi Sprint 8 riêng biệt, không dùng làm điều kiện chặn Sprint 7.
