@@ -1,0 +1,14 @@
+{"at":"2026-12-01T02:21:19.645Z","rssBytes":104689664,"cpu":{"user":155186,"system":95794},"eventLoopP99Ms":113.442815,"pool":{"total":1,"idle":1,"waiting":0}}
+{"at":"2026-12-01T02:21:20.646Z","rssBytes":104689664,"cpu":{"user":158317,"system":96535},"eventLoopP99Ms":16.244735,"pool":{"total":1,"idle":1,"waiting":0}}
+{"at":"2026-12-01T02:21:21.647Z","rssBytes":104689664,"cpu":{"user":160206,"system":98065},"eventLoopP99Ms":16.490495,"pool":{"total":1,"idle":1,"waiting":0}}
+{"at":"2026-12-01T02:21:22.649Z","rssBytes":104689664,"cpu":{"user":164613,"system":98378},"eventLoopP99Ms":16.244735,"pool":{"total":1,"idle":1,"waiting":0}}
+{"at":"2026-12-01T02:21:23.650Z","rssBytes":104689664,"cpu":{"user":166642,"system":99791},"eventLoopP99Ms":15.564799,"pool":{"total":1,"idle":1,"waiting":0}}
+{"at":"2026-12-01T02:21:24.651Z","rssBytes":115798016,"cpu":{"user":1014974,"system":198305},"eventLoopP99Ms":26.198015,"pool":{"total":5,"idle":0,"waiting":267}}
+{"at":"2026-12-01T02:21:25.651Z","rssBytes":119267328,"cpu":{"user":1930341,"system":317835},"eventLoopP99Ms":27.262975,"pool":{"total":5,"idle":0,"waiting":3}}
+{"at":"2026-12-01T02:21:26.651Z","rssBytes":122281984,"cpu":{"user":2817046,"system":440133},"eventLoopP99Ms":28.278783,"pool":{"total":5,"idle":5,"waiting":0}}
+{"at":"2026-12-01T02:21:27.652Z","rssBytes":123592704,"cpu":{"user":3660877,"system":564036},"eventLoopP99Ms":28.278783,"pool":{"total":5,"idle":0,"waiting":192}}
+{"at":"2026-12-01T02:21:28.654Z","rssBytes":123723776,"cpu":{"user":4383143,"system":658541},"eventLoopP99Ms":28.049407,"pool":{"total":5,"idle":5,"waiting":0}}
+{"at":"2026-12-01T02:21:29.654Z","rssBytes":123723776,"cpu":{"user":4385521,"system":660845},"eventLoopP99Ms":27.279359,"pool":{"total":5,"idle":5,"waiting":0}}
+{"at":"2026-12-01T02:21:30.658Z","rssBytes":123723776,"cpu":{"user":4391822,"system":661207},"eventLoopP99Ms":27.262975,"pool":{"total":5,"idle":5,"waiting":0}}
+{"at":"2026-12-01T02:21:31.659Z","rssBytes":123723776,"cpu":{"user":4395697,"system":662178},"eventLoopP99Ms":26.558463,"pool":{"total":5,"idle":5,"waiting":0}}
+{"at":"2026-12-01T02:21:32.660Z","rssBytes":123723776,"cpu":{"user":4402348,"system":663274},"eventLoopP99Ms":26.558463,"pool":{"total":5,"idle":5,"waiting":0}}

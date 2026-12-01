@@ -1,0 +1,7 @@
+{
+  "databaseUrl": "postgresql://PRIVATE_OWNER:PRIVATE_PASSWORD@127.0.0.1:5432/PRIVATE_TEST_DB",
+  "inputHead": "703faaf416ca90b9243330600ef496c876d5e530",
+  "inputSha256": "62567114829658a355b18ccf890d9473681da285a60642bbd2a0502f99e8fab0",
+  "runtimeCheckoutSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "transcriptionAccepted": false
+}

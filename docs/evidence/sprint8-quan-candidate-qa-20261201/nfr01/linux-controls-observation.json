@@ -1,0 +1,14 @@
+{
+  "kind": "CONTROL_OBSERVATION_NOT_PRODUCT_BENCHMARK",
+  "node": "v22.23.5",
+  "platform": "linux",
+  "image": "edutrack-s8-quan-nfr-tools:94b3f41",
+  "sourceSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "testFile": "tests/sprint8/nfr01/controls.test.cjs",
+  "tests": 7,
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "durationMs": 3421.600876,
+  "provenance": "Observed complete TAP output from exec session 20331; raw stdout was displayed in the tool result, not persisted to a file. This metadata is not a replacement raw log."
+}

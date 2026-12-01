@@ -1,0 +1,24 @@
+{
+  "source": {
+    "producer": "52400054",
+    "commit": "dbf078e01606421199c018584f4fd200ca611c26",
+    "path": "docs/sprint7-supplementary-ground-truth.md",
+    "sha256": "0c93b68732d860fd9101052a5a65015a4085b0f7e34f7d396b12589c8ed3ceae",
+    "sections": [
+      "2.1",
+      "2.2",
+      "3.1",
+      "3.2"
+    ]
+  },
+  "status": "PENDING_LINH_TRANSCRIPTION_PEER",
+  "producerFields": "COV course/lesson/quiz/question/student/submission IDs, weights, choices, best scores, timestamps, clocks and listed business expectations are transcribed from source.",
+  "technicalChoicesRequiringPeer": [
+    "All module/lesson/quiz/question/option/student/enrollment/submission IDs, option text and video progress values now use the new producer supplementary file at dbf078e; they differ from the earlier 703faaf technical defaults.",
+    "Use common instructor111 from frozen oracle as owner; all users active with alias names/synthetic required emails; grading enrollment date 2026-10-01T00:00:00Z is a technical default not specified in supplementary rows.",
+    "Producer COV-04 rows describe final submitted state. Replay initializes their same submission IDs as attempt1/in_progress with scoreNULL, no answers/progress, then invokes real POST grading to produce the declared final state. Wrong questions explicitly choose Option B, never omitted.",
+    "Time input has one submitted quiz score80/80/40 at technical submitted_at2026-11-01T00:00:00Z, no question/answer fixture. This tests stored-score risk, not grading; quiz status published/maxAttempts2 and lesson order1/2 are operational choices.",
+    "Product grading clock_timestamp() is real execution time; analytics clocks are fixed14Z/12Z. No historical submission timestamp is forged."
+  ],
+  "unrelatedAcceptedEvidence": "Old accepted A/B/C/D source, fixtures, hashes and 298+28 assertions are untouched and not rerun."
+}

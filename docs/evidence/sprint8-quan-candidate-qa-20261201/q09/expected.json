@@ -1,0 +1,58 @@
+{
+  "grading": [
+    {
+      "studentId": "e4400000-0000-4000-8000-000000000001",
+      "earnedPoints": 11999,
+      "totalPoints": 20000,
+      "storedScore": 60,
+      "passed": false,
+      "completed": false
+    },
+    {
+      "studentId": "e4400000-0000-4000-8000-000000000002",
+      "earnedPoints": 12000,
+      "totalPoints": 20000,
+      "storedScore": 60,
+      "passed": true,
+      "completed": true
+    }
+  ],
+  "passRate": 50,
+  "histogramCounts": [
+    0,
+    0,
+    0,
+    2,
+    0
+  ],
+  "time": [
+    {
+      "studentId": "e7100000-0000-4000-8000-000000000001",
+      "daysInactive": 7,
+      "riskLevel": "ON_TRACK",
+      "reasons": [],
+      "inactive": false,
+      "averageQuizScore": 80
+    },
+    {
+      "studentId": "e7100000-0000-4000-8000-000000000002",
+      "daysInactive": 7,
+      "riskLevel": "MODERATE_RISK",
+      "reasons": [
+        "NO_VIDEO_PROGRESS_OVER_7_DAYS"
+      ],
+      "inactive": true,
+      "averageQuizScore": 80
+    },
+    {
+      "studentId": "e7100000-0000-4000-8000-000000000003",
+      "daysInactive": 0,
+      "riskLevel": "MODERATE_RISK",
+      "reasons": [
+        "AVERAGE_QUIZ_SCORE_BELOW_50"
+      ],
+      "inactive": false,
+      "averageQuizScore": 40
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "profile": "lesson_read_student",
+  "purpose": "CANDIDATE_QUALIFICATION_NOT_FULL_NFR_ACCEPTANCE",
+  "sourceSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "generatorExit": 0,
+  "result": "METRICS_PASS_PENDING_ENVIRONMENT_REVIEW",
+  "metrics": {
+    "requests": 10000,
+    "errors": 0,
+    "errorRate": 0,
+    "p50Ms": 198.11287500000617,
+    "p95Ms": 298.3240000000078,
+    "p99Ms": 335.747749999995,
+    "maxMs": 368.51120799999626,
+    "fastFraction": 1,
+    "concurrencyValid": true,
+    "latencyGate": "PASS",
+    "correctnessGate": "PASS",
+    "result": "METRICS_PASS_PENDING_ENVIRONMENT_REVIEW"
+  },
+  "generator": {
+    "node": "v22.23.5",
+    "eventLoopP99Ms": 28.196863,
+    "rssBytes": 222629888,
+    "cpuDelta": {
+      "user": 1860747,
+      "system": 330873
+    }
+  },
+  "all16TableHashesUnchanged": true,
+  "grantsAndRolesUnchanged": true,
+  "baselineClean": null,
+  "environmentReview": "PENDING_PEER",
+  "fullNfr01Accepted": false,
+  "backgroundWorkloads": "Observed and retained, not stopped; per-container limits and stats recorded."
+}

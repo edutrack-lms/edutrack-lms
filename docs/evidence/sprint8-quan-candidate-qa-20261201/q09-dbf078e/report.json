@@ -1,0 +1,27 @@
+{
+  "status": "CANDIDATE_REPLAY_PASS_PENDING_TRANSCRIPTION_PEER",
+  "startedAt": "2026-12-01T05:20:08.696Z",
+  "completedAt": "2026-12-01T05:20:09.464Z",
+  "runtimeCheckoutSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "producerCommit": "dbf078e01606421199c018584f4fd200ca611c26",
+  "producerSha256": "0c93b68732d860fd9101052a5a65015a4085b0f7e34f7d396b12589c8ed3ceae",
+  "runtime": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "arm64"
+  },
+  "groups": 3,
+  "httpRequests": 6,
+  "assertions": {
+    "passed": 44,
+    "failed": 0
+  },
+  "transcriptionAccepted": false,
+  "fullSprint7Pass": false,
+  "scopes": [
+    "COV-04 actual POST grading",
+    "COV-11 exact 7d vs 7d1s",
+    "COV-12 future activity plus low stored score"
+  ],
+  "fixtureRetention": "Fresh schemas/roles kept only in the owned local test DB for peer inspection. No shared DB or old accepted schema modified."
+}

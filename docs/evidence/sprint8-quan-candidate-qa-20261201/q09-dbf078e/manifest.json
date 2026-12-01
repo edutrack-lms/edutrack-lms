@@ -1,0 +1,53 @@
+{
+  "algorithm": "sha256",
+  "entries": [
+    {
+      "path": "assertions.json",
+      "sha256": "4bf3fddbb2685d67fa629a33d4766b3c4a522ea626b0a45ed9d264867a0ec225"
+    },
+    {
+      "path": "captures.json",
+      "sha256": "50f78f84ced67a4ae72e18a447db44a7c236d3326840ebc33ef3fe3549cd2cf5"
+    },
+    {
+      "path": "expected.json",
+      "sha256": "e46ac57480c6d298a9fba7161acb2f920bfae68263a51e3db4804cf8392be517"
+    },
+    {
+      "path": "grading-after.json",
+      "sha256": "3f5cf1f3d1714e8de24c0676ee344e28c732e3139db18ccad71e92f5df9e6ad6"
+    },
+    {
+      "path": "grading-before.json",
+      "sha256": "f56aec78c14b4d4758f8bcf750dd498959bbd2820c5d9d4e7779f25105ddf41b"
+    },
+    {
+      "path": "grading-db-public.json",
+      "sha256": "af97fb4ed2f37ed08c015b13143df872acdf5e54db03291005834dd57b317172"
+    },
+    {
+      "path": "raw.json",
+      "sha256": "d5545db483faadba90a5c4ea71b6dee7d9456995fc7317c7969cd2b8691a17f8"
+    },
+    {
+      "path": "report.json",
+      "sha256": "01e4b86f1fdb6ff4f803376801d6aa7e8c45c95a2c8b621dd50ee0caf0b80c47"
+    },
+    {
+      "path": "time-after.json",
+      "sha256": "c61ea27e8cef6169d450e32bcc0b3e20df068114acc24aa66e63bf289f0a1893"
+    },
+    {
+      "path": "time-before.json",
+      "sha256": "c61ea27e8cef6169d450e32bcc0b3e20df068114acc24aa66e63bf289f0a1893"
+    },
+    {
+      "path": "time-db-public.json",
+      "sha256": "13805dc71424abef40ddf4275e5d769d8fa46706479d4896ef8b3183c1efe2dd"
+    },
+    {
+      "path": "transcription.json",
+      "sha256": "40964d0f1b9881b7db6b3ad601c051c02cb4b2a602bd434fe9c8fb74784dbf06"
+    }
+  ]
+}
