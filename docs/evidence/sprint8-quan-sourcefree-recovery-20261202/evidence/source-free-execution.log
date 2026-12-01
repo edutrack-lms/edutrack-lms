@@ -1,0 +1,9 @@
+{"stage": "authenticate_kit"}
+{"stage": "extract_only_frozen_support"}
+{"stage": "authenticate_dump_and_load_images"}
+{"stage": "create_new_isolated_cluster"}
+{"stage": "restore_owner_and_acl_into_new_database"}
+{"stage": "start_frozen_candidate_app_isolated"}
+{"stage": "verify_gateway_and_mutation_ledger"}
+{"stage": "bookkeeping_verified"}
+{"status": "PASS", "stage": "bookkeeping_verified", "rtoObservedSeconds": 10.26050933310762, "target": "edutrack-recovery-60db5b8f", "failure": null, "releaseTargetAccepted": false}

@@ -1,0 +1,18 @@
+{
+  "status": "WAITING_FOR_TAI_NEW_RELEASE_ARTIFACT",
+  "expectedMainAtIntake": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "platform": "linux/arm64",
+  "checks": [
+    "Current main/clean tooling exact SHA and per-directory product trees",
+    "Manifest SHA-256 and backend/frontend archive bytes, SHA-256, OCI image IDs",
+    "Pinned base-image platform digests; imagesBuilt; mode release; deployable evaluated by merged validator",
+    "CI run/attempt/job/actual checkout verified against GitHub and final post-build promotion; no placeholder binding",
+    "Runtime config private absolute realpath outside repository, owner-only; no secret in public receipt",
+    "Gate50 receipt bound to actual target DB/user/schema/search_path/roles/ACL and current artifact, backed by restore/preflight/mutation evidence and peer",
+    "Media URL/bundle approved, not /fixtures/, hash/bytes/MIME/duration/reference and GET+Range proof",
+    "Dry-run reads Docker Server linux/arm64; then actual deploy/smoke/rollback and UI/E2E source/fixture/origin freeze"
+  ],
+  "oldVerificationBundleAccepted": false,
+  "oldCandidateRecoveryReLabelled": false,
+  "acceptance": "PENDING_ARTIFACT_AND_TARGET_BINDING"
+}

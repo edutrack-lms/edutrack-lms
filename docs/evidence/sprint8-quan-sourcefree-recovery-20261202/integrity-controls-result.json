@@ -1,0 +1,8 @@
+{
+  "scope": "UNIT_SYNTHETIC_KIT_GUARDS_NO_DOCKER_OR_PRODUCT_CHECKS",
+  "tests": 10,
+  "pass": 10,
+  "fail": 0,
+  "command": "python3 /private/tmp/quan-target-execution-20261202/test-recovery-integrity.py",
+  "controlsSourceSha256": "818741a55fd93838a6637080e119ebb5cd9238eea41359d6c5b79380dd557a85"
+}

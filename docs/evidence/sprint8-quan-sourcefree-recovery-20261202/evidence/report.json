@@ -1,0 +1,62 @@
+{
+  "kind": "SOURCE_FREE_FROZEN_CANDIDATE_MAC_RECOVERY",
+  "status": "PASS",
+  "failure": null,
+  "applicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "kitManifestSha256": "977f5a75f50a2052a8b4be7c04246cef877119ce3d4ba8bfba1e761938259ec3",
+  "target": "edutrack-recovery-60db5b8f",
+  "startedAtEpochMs": 1796148033891,
+  "readyAtEpochMs": 1796148044152,
+  "rtoObservedSeconds": 10.26050933310762,
+  "rtoTargetSeconds": 900,
+  "rtoWithinTargetThisDrill": true,
+  "rtoScope": "Same Mac with OS/Docker/Node/Python ready and warm image cache; kit authentication, decrypt/load, new cluster/roles/DB restore, full comparison, preflight, gateway and mutation ledger, bookkeeping. Excludes kit preparation and subsequent retained-target stop.",
+  "rpoScope": "Exact frozen dataset in checkpoint; mutation ledger follows restore. Not PITR or loss-of-Mac protection.",
+  "sourceLiveAccess": false,
+  "newBackupTaken": false,
+  "network": "edutrack-recovery-60db5b8f-net",
+  "retainedVolume": "edutrack-recovery-60db5b8f-data",
+  "stoppedContainers": [
+    "edutrack-recovery-60db5b8f-frontend",
+    "edutrack-recovery-60db5b8f-backend",
+    "edutrack-recovery-60db5b8f-database"
+  ],
+  "releaseTargetAccepted": false,
+  "issue50Complete": false,
+  "issue51Complete": false,
+  "requiresIndependentPeer": true,
+  "timeline": [
+    {
+      "stage": "authenticate_kit",
+      "atEpochMs": 1796148033891
+    },
+    {
+      "stage": "extract_only_frozen_support",
+      "atEpochMs": 1796148034079
+    },
+    {
+      "stage": "authenticate_dump_and_load_images",
+      "atEpochMs": 1796148034100
+    },
+    {
+      "stage": "create_new_isolated_cluster",
+      "atEpochMs": 1796148037636
+    },
+    {
+      "stage": "restore_owner_and_acl_into_new_database",
+      "atEpochMs": 1796148039704
+    },
+    {
+      "stage": "start_frozen_candidate_app_isolated",
+      "atEpochMs": 1796148040554
+    },
+    {
+      "stage": "verify_gateway_and_mutation_ledger",
+      "atEpochMs": 1796148041081
+    },
+    {
+      "stage": "bookkeeping_verified",
+      "atEpochMs": 1796148044152
+    }
+  ]
+}
