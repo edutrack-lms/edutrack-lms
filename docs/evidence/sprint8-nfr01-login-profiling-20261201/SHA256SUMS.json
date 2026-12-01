@@ -3,6 +3,11 @@
   "scope": "Published login diagnostics only; integrity is not execution/acceptance",
   "entries": [
     {
+      "path": ".gitattributes",
+      "bytes": 47,
+      "sha256": "32e16103c497d9b14827a401b051443957d4471f8744766e3415b8faef9b7806"
+    },
+    {
       "path": "README.md",
       "bytes": 8495,
       "sha256": "5fd073b15c6577dc400c06f58570dbfd3572df65db6bd39b0b2ef7c0680c87ad"
