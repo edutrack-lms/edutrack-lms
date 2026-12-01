@@ -1,0 +1,22 @@
+services:
+  database:
+    image: postgres:14-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${RELEASE_PG_USER:-postgres}
+      POSTGRES_PASSWORD: ${RELEASE_PG_PASSWORD:?RELEASE_PG_PASSWORD is required for CI isolated database}
+      POSTGRES_DB: ${RELEASE_PG_DB:-edutrack_e2e}
+    volumes:
+      - edutrack_ci_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${RELEASE_PG_USER:-postgres} -d ${RELEASE_PG_DB:-edutrack_e2e}",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  edutrack_ci_pgdata:
