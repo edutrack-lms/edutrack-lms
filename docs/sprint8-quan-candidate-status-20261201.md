@@ -13,8 +13,8 @@ Refs #49 #47 #48 #46 #50 #51. Bản cập nhật sau snapshot implementation tro
 | Q07 — harness | 19 profile / 18 operation / 57 reports yêu cầu; owner chọn học viên enrolled thật; validators đúng subject/course | Chưa đủ campaign/coverage/resource peer để đóng #49 |
 | Q08 — peer/tích hợp | Đăng CHANGES_REQUESTED #174 và #175 tại đúng head; #176 Ready và request Tú review; candidate Compose smoke 7/7 nhóm | Tài cập nhật mapping và pipeline implementation; Linh tách fixture khỏi oracle pin hash; peer/CI trước merge |
 | Q09 — raw biên | Nguồn703faaf:40/40; delta mới dbf078e chốt IDs/OptionB/progress:44/44 assertions,6HTTP trên Node22/PG14; giữ16bảng risk GET không đổi | Linh peer transcription mới rồi mới accepted; giữ nguyên lịch sử và hai attempt lỗi setup |
-| Q10 — NFR-01 | Có baseline candidate theo endpoint, Linux Node22/PG14; raw latency/error và monitoring giữ riêng | Peer tài nguyên/baseline, đủ 3 replica × 19 profile và review scope trước nghiệm thu |
-| Q11 — sửa theo số đo | Các baseline đã có không phát hiện lỗi correctness hoặc vượt ngưỡng P95 tại profile đã đo; không thay thuật toán/expected để làm đẹp số | Tiếp tục xử lý finding thực tế từ phần còn lại và review |
+| Q10 — NFR-01 | Bốn readprofile candidate đạt metrics; probe riêng500login có264timeout30s trên SUT2CPU; raw/monitoring giữ riêng | NFR-01 chưa đạt; peer tài nguyên/baseline, xử lý auth finding và đủ3replica×19profile trước nghiệm thu |
+| Q11 — sửa theo số đo | SUTauthmedian~200%CPU tại hạn2CPU, DBmedian0,305%; EXPLAIN hậu kiểm dùngindex0,832ms. Giữ bcrypt12; nguyên nhân hashing/capacity cần profiling/peer, chưa sửa code suy đoán | Chốt envelope/SLA và hướng xử lý; giữ FAIL, không giảm bảo mật hoặc giấu timeout |
 | Q12 — release cuối | Đã có candidate sạch, image/source binding và handoff cho peer | Chờ các gate bên dưới, không tự đóng issue hoặc tuyên bố full PASS |
 
 ## Nguồn và cách đọc

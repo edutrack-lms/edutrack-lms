@@ -2,6 +2,8 @@
 
 **METRICS_PASS_PENDING_ENVIRONMENT_REVIEW**. Bốn profile đều đạt metrics ở lượt này; **chưa kết luận toàn NFR-01 PASS**. Candidate/application/tooling `94b3f4127e9e34a51236275013eb861c8b98e12f`, chưa phải release cuối đã merge. Không thay nguồn #46 b521e7f hoặc nhận thành campaign 1.000 VU.
 
+**Finding mới: [probe500login](login-single-wave/README.md) FAIL trên envelope2CPU**: 236HTTP200,264timeout30s, không request nào dưới500ms. Đây là probe một wave, không cộng vào bốn campaign reports bên dưới. bcrypt12 giữ nguyên; NFR-01 chưa được nghiệm thu dù các profile đọc đạt.
+
 | Profile | Endpoint | Request đo | P95 (ms) | Lỗi | Concurrency |
 | --- | --- | ---: | ---: | ---: | --- |
 | catalog | GET /courses?page=1&limit=20 | 10.000 | 202,49 | 0 | 500/wave hợp lệ |

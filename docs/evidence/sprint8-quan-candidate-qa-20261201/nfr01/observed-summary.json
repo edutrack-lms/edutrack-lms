@@ -48,5 +48,15 @@
   },
   "fullNfr01Accepted": false,
   "baselineClean": null,
-  "environmentReview": "PENDING"
+  "environmentReview": "PENDING",
+  "authSingleWaveProbe": {
+    "kind": "NFR01_AUTH_SINGLE_WAVE_PROBE_V1",
+    "requests": 500,
+    "http200": 236,
+    "deadlineExceeded30s": 264,
+    "result": "FAIL",
+    "scope": "one wave qualification on SUT2CPU, not full campaign report",
+    "bcryptCostUnchanged": 12
+  },
+  "overallAcceptance": "NOT_ACCEPTED_AUTH_PROBE_FAILURE_AND_COVERAGE_ENVIRONMENT_PENDING"
 }

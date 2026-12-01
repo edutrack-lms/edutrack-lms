@@ -51,4 +51,6 @@ Nguồn producer: PR #175, commit `703faaf416ca90b9243330600ef496c876d5e530`, Gi
 
 [Baseline NFR-01 theo endpoint](nfr01/README.md): bốn profile, 40.000 request đo, P95 202,49–316,99ms, 0 lỗi; metrics đạt tại lượt này, còn53/57 report và environment/baseline/coverage peer. Đây là candidate qualification, không full NFR acceptance.
 
+[Finding500login](nfr01/login-single-wave/README.md): một wave500login có264timeout30s trên SUT2CPU; giữ bcrypt12. Không cộng probe này vào coverage4/57 hoặc dùng bốn profile đọc che finding. Cần peer và xử lý/chốt SLA rõ trước nghiệm thu #49.
+
 Peer #176, delta #175 và transcription Q09; môi trường/phạm vi/đủ replica NFR-01; qualification và sáu lượt #46; backup/restore #50; pipeline implementation/target execution #51; báo cáo release cuối. Không dùng CI, controls hoặc smoke thay các gate này.

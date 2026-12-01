@@ -1,0 +1,53 @@
+{
+  "purpose": "Post-probe diagnosis; not latency measured under load",
+  "statement": "SELECT id,name,email,password_hash,role,status FROM users WHERE email=$1",
+  "syntheticEmailParameter": "s7.s8-nfr01-v1.0@example.test",
+  "plan": [
+    {
+      "Plan": {
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "users_email_key",
+        "Relation Name": "users",
+        "Alias": "users",
+        "Startup Cost": 0.28,
+        "Total Cost": 8.29,
+        "Plan Rows": 1,
+        "Plan Width": 131,
+        "Actual Startup Time": 0.253,
+        "Actual Total Time": 0.256,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Index Cond": "((email)::text = 's7.s8-nfr01-v1.0@example.test'::text)",
+        "Rows Removed by Index Recheck": 0,
+        "Shared Hit Blocks": 3,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning": {
+        "Shared Hit Blocks": 136,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 1.324,
+      "Triggers": [],
+      "Execution Time": 0.832
+    }
+  ]
+}
