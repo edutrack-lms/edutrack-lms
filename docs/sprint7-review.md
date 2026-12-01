@@ -4,7 +4,7 @@
 - **Sprint:** Sprint 7 (Analytics nâng cao, Cảnh báo học viên At-risk & Tích hợp hệ thống)
 - **Người lập (PO/BA):** Trần Nguyễn Nhật Linh (M5)
 - **Tình trạng:** **Đạt triển khai cốt lõi, E2E Docker Compose và kiểm thử bảo mật; Kiểm thử tải NFR-05 (#46) ở trạng thái PENDING** (Chưa chốt toàn bộ Sprint 7 đạt Full PASS).
-- **Mốc code tích hợp:** Application SHA `b521e7f676bf465a30ca0bcf47df2c0992fd1701`, Merge main `7d67f35ebb909b28de36bac568e6e3e094ba7158`, Gói bằng chứng ZIP SHA-256 `f71fa93bc4200f0df2d39b97b87c24e62c26d86230ac8c47c05d8ed108f75f0c`.
+- **Mốc đối chiếu & Nguồn gốc:** Gói closeout ZIP 25/11 (SHA-256 `f71fa93bc4200f0df2d39b97b87c24e62c26d86230ac8c47c05d8ed108f75f0c`); Official API/DB 24/11 (Backend `7a27daa`); Official UI 25/11 (UI `d4eaca` / Backend `7a27daa`); An Compose 3/3 (`9181cff`, PR #160 `09ad35a`); Quân Compose 11/11 (`b521e7f`); Merge `main` `7d67f35` (CI #172 event head `34abe883`, actual checkout `3348bca`).
 
 ---
 
@@ -21,7 +21,7 @@ Hoàn thiện phân hệ Analytics nâng cao (Module completion, Phổ điểm 5
   - Triển khai logic Drop-off Proxy (chọn bin lớn nhất trong 9 bins < 90% kèm tie-breaker sớm hơn) và Quiz analytics (`hardestQuestion`, điểm thô $\ge 60\%$).
   - Triển khai môi trường Docker Compose hoàn chỉnh chạy ứng dụng thật trên DB local độc lập; vượt qua 76/76 offline tests và khôi phục nguyên vẹn 16 bảng qua restart.
 - **Bằng chứng kỹ thuật:**
-  - PR #148, #151, #159; Backend test suite đạt **375 passed / 0 failed / 0 skipped** (line coverage đạt **94.53%**).
+  - PR #148, #151, #159; Lượt kiểm thử Backend local ngày 22/11 (ghi nhận trong gói closeout 25/11 ZIP SHA `f71fa93b...`) đạt **378/378 passed**, line coverage **94.53%** (tách biệt với các lượt nguồn sau tại local là 415/415 coverage 95.49% và 433/433 coverage 95.76%; không dùng count CI thay cho lượt local).
   - CI Run #45637323337 & #45637323674 trên commit tích hợp đạt 100% xanh.
 
 ### 2.2 Frontend & Trực quan hóa Biểu đồ (An — M1)
@@ -54,7 +54,7 @@ Hoàn thiện phân hệ Analytics nâng cao (Module completion, Phổ điểm 5
 - [x] **Bảo mật hệ thống (SEC-01..08):** Đạt 126/126 checks, cô lập cache và phân quyền sở hữu chặt chẽ (#45).
 - [x] **Triển khai hệ thống (AC-11):** Khởi chạy và vận hành thành công toàn bộ hệ thống bằng một lệnh `docker-compose up` duy nhất trên DB test riêng (PR #159/#160).
 - [x] **3 Kịch bản E2E lớn:** Chạy thông suốt trên cả giao diện và Docker Compose thật.
-- [x] **Độ bao phủ kiểm thử:** Unit/Integration test coverage đạt **94.53%** (vượt xa chỉ tiêu NFR-08 $\ge 60\%$).
+- [x] **Độ bao phủ kiểm thử:** Unit/Integration test coverage đạt **94.53%** (theo lượt Backend local ngày 22/11: 378/378, vượt chỉ tiêu NFR-08 $\ge 60\%$).
 
 ### 3.2 Các tiêu chí PENDING / CHUYỂN TIẾP:
 - [ ] **Kiểm thử tải 1.000 VUs (Issue #46 còn MỞ):** Đang chờ hoàn tất xác minh collector và chạy chiến dịch 3 cặp 100/1000 VUs để đánh giá suy giảm hiệu năng NFR-05.

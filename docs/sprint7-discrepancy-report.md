@@ -5,7 +5,13 @@
 - **Phân hệ:** Analytics nâng cao & Cảnh báo học viên At-risk (Sprint 7)
 - **Tác giả:** Trần Nguyễn Nhật Linh (M5 — PO/BA)
 - **Mã nhiệm vụ:** `PM-DROPOFF-01` (Refs `#48`)
-- **Mốc đối chiếu:** Application SHA `b521e7f676bf465a30ca0bcf47df2c0992fd1701`, Compose evidence PR #160 (`09ad35a`), gói closeout ZIP SHA-256 `f71fa93bc4200f0df2d39b97b87c24e62c26d86230ac8c47c05d8ed108f75f0c`.
+- **Mốc đối chiếu & Nguồn gốc từng lượt (Evidence Provenance):**
+  - **Official API/DB (24/11):** Thực chạy tại Backend `7a27daa`.
+  - **Official UI (25/11):** Thực chạy tại UI checkout `d4eaca` / Backend `7a27daa`.
+  - **An Compose E2E (3/3 luồng):** Thực chạy trên Compose `9181cff` (`09ad35a` là head PR chứa evidence #160).
+  - **Quân Compose Delta (11/11 nhóm):** Thực chạy tại `b521e7f676bf465a30ca0bcf47df2c0992fd1701`.
+  - **Gói closeout ZIP (25/11):** SHA-256 `f71fa93bc4200f0df2d39b97b87c24e62c26d86230ac8c47c05d8ed108f75f0c`.
+  - **CI #172:** Event head `34abe883`, actual CI merge checkout `3348bca` (phân biệt với merge `main` `7d67f35`).
 
 ---
 
