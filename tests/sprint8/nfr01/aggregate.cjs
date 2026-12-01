@@ -25,7 +25,7 @@ function aggregate(files){
  }
  const missing=Object.keys(profiles).flatMap(p=>[1,2,3].filter(i=>!seen.has(p+'/'+i)).map(i=>p+'/'+i));
  return {kind:'NFR01_CAMPAIGN_SUMMARY_V1',reports:results,missing,allProfileMetricsPass:!missing.length&&results.every(r=>r.result==='METRICS_PASS_PENDING_ENVIRONMENT_REVIEW'),
-  fullNfr01Accepted:false,acceptance:'PENDING_ENVIRONMENT_RESOURCE_RESET_REVIEW_AND_TWO_SRS_ROUTE_DECISIONS',rule:'Each profile AND each replica must satisfy strict P95<500ms, >=95% requests<500ms and zero unexpected errors; no median hides a failed replica'};
+  fullNfr01Accepted:false,acceptance:'PENDING_ENVIRONMENT_RESOURCE_RESET_AND_API_COVERAGE_REVIEW',rule:'Each profile AND each replica must satisfy strict P95<500ms, >=95% requests<500ms and zero unexpected errors; no median hides a failed replica'};
 }
 if(require.main===module){try{const [output,...files]=process.argv.slice(2);if(!output||!files.length||fs.existsSync(output))throw new Error('NFR01_AGGREGATE_USAGE');const report=aggregate(files);fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({reports:report.reports.length,missing:report.missing.length,fullNfr01Accepted:false}));}catch{console.error('NFR01_AGGREGATE_REFUSED');process.exitCode=2;}}
 module.exports={aggregate};

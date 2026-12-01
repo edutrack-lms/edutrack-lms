@@ -40,7 +40,7 @@ async function main(){
   }
   const requestsByWave=plan.matrix.map((rows,wave)=>rows.map((row,index)=>{const r=requestFor(profile,row,wave,index,fixture.accounts);return {...r,...(r.actorId?{token:tokens.get(r.actorId)}:{})};}));
   fd=fs.openSync(path.join(output,'samples.jsonl'),'wx',0o600);
-  const result=await runWaves({baseUrl:base.origin,requestsByWave,concurrency:CONCURRENCY,validate:b=>validResponse(profile,b),onSample:s=>fs.writeSync(fd,JSON.stringify({...s,phase:s.wave<WARMUP_WAVES?'warmup':'measured'})+'\n')});
+  const result=await runWaves({baseUrl:base.origin,requestsByWave,concurrency:CONCURRENCY,validate:(b,r)=>validResponse(profile,b,r),onSample:s=>fs.writeSync(fd,JSON.stringify({...s,phase:s.wave<WARMUP_WAVES?'warmup':'measured'})+'\n')});
   const samples=result.samples.filter(s=>s.wave>=WARMUP_WAVES),waves=result.waves.filter(w=>w.wave>=WARMUP_WAVES);
   report.waveCoverage=result.waves;report.captureStartedAt=result.captureStartedAt;report.connectionSetupMs=result.connectionSetupMs;report.preconnectedSockets=result.preconnectedSockets;report.metrics=evaluate(samples,waves,CONCURRENCY);report.generator=result.generator;
   report.result=report.metrics.result;report.completedAt=new Date().toISOString();
