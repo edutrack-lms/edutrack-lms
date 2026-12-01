@@ -49,4 +49,4 @@ Theo yêu cầu của Quân để hoàn thiện đầu vào cho runner, dưới 
 ### 2.3 Ca COV-12: Mốc hoạt động ở tương lai (Future Timestamp Handling)
 - **Mục đích:** Xử lý lệch đồng hồ hoặc dữ liệu thử nghiệm có mốc thời gian lớn hơn `asOf`.
 - **Hàng dữ liệu:** Học viên Z có `lastActivityAt = 2026-11-19T12:00:00.000000Z` (sau `asOf` 1 ngày).
-- **Kỳ vọng:** Hệ thống không đánh cờ vi phạm; tự động clamp `daysInactive = 0.00` qua hàm `GREATEST(0, ...)`; giữ nguyên timestamp nguồn, không làm sai lệch DB.
+- **Kỳ vọng:** Hệ thống đảm bảo `inactive = false` và tự động clamp `daysInactive = 0.00` qua hàm `GREATEST(0, ...)` (giữ nguyên timestamp nguồn ở tương lai, không làm sai lệch DB); tuy nhiên, do điểm quiz trung bình là 40.00đ ($< 50.0$đ) nên học viên vẫn bị gắn cờ **`MODERATE_RISK`** với mã lý do `AVERAGE_QUIZ_SCORE_BELOW_50` (chứng minh timestamp tương lai chỉ vô hiệu hóa cờ inactive, không che giấu rủi ro điểm thấp).

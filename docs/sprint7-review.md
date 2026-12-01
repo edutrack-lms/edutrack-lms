@@ -41,9 +41,9 @@ Hoàn thiện phân hệ Analytics nâng cao (Module completion, Phổ điểm 5
   - Hiện tại ghi nhận **0/6 lượt chạy tải chính thức**; kiểm thử k6 tải 1.000 VUs đang ở trạng thái `QUALIFICATION_PENDING`. **Chỉ số NFR-05 được ghi nhận minh bạch là `NOT_EVALUATED`** (Issue #46 tiếp tục mở).
 
 ### 2.4 Nghiệp vụ, Dữ liệu chuẩn & Đối chiếu (Linh — M5)
-- Hoàn thành bàn giao 4 bộ dữ liệu mẫu tính tay độc lập S7-A, S7-B, S7-C, S7-D (PR #170).
-- Báo cáo đối chiếu `docs/sprint7-discrepancy-report.md` xác nhận **kết quả thực tế khớp 100% với tính tay (0 sai lệch)**.
-- Ban hành Từ điển giải nghĩa `docs/analytics-glossary.md` kèm Proxy Disclaimer bắt buộc và nguyên tắc At-risk tường minh.
+- Bàn giao 4 bộ dữ liệu mẫu tính tay độc lập S7-A, S7-B, S7-C, S7-D (raw/expected gốc tại **PR #163**, bản transcription accepted tích hợp qua **PR #168** tại tệp `docs/sprint7-ground-truth.md`).
+- Ban hành Từ điển giải nghĩa `docs/analytics-glossary.md` kèm Proxy Disclaimer bắt buộc và đồng bộ đặc tả nghiệp vụ tại **PR #170**.
+- Bổ sung tệp dữ liệu thô độc lập cho 3 ca biên COV-04, COV-11, COV-12 tại `docs/sprint7-supplementary-ground-truth.md` (chờ Quân chạy Q09 replay) và lập báo cáo đối chiếu `docs/sprint7-discrepancy-report.md` (khớp 100% các bộ đã chạy, 0 sai lệch).
 
 ---
 

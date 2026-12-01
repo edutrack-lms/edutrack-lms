@@ -173,29 +173,19 @@ Tất cả các định danh alias được ánh xạ sang UUIDv4 chuẩn theo c
 | `(std_b02, Quiz 3)` | 100.00 | - | **100.00** | `[80,100]` | Điểm tối đa tuyệt đối (Cận trên gồm) |
 | *(std_b05, Quiz 1)* | 100.00 | - | *100.00* | *(Bị loại)* | *Học viên dropped không được tính vào mẫu* |
 
-#### 3.1.1 Đặc tả Dữ liệu Thô Ca Kiểm chứng Biên Điểm thô 59.995% vs 60.000% (COV-04)
-Để chứng minh thuật toán chấm điểm (Grading Engine) phân biệt chính xác giữa điểm thô chưa làm tròn và điểm lưu hiển thị mà không phụ thuộc vào 10 cặp histogram của Bộ S7-B:
-
-- **Khóa học kiểm chứng độc lập:** `crs_cov04` (`e4000000-0000-4000-8000-000000000000`), Bài học Quiz: `les_cov04_q` (`e4100000-0000-4000-8000-000000000001`), Quiz: `quiz_cov04` (`e4200000-0000-4000-8000-000000000001`).
-- **Cấu trúc 23 câu hỏi chuẩn điểm số (Tổng = 20.000 điểm, mỗi câu có 2 options text "A" isCorrect=true, "B" isCorrect=false):**
-  - Câu $Q_1$: 1 điểm (`e4300000-0000-4000-8000-000000000001`, Single choice)
-  - Câu $Q_2 \dots Q_{13}$ (12 câu): mỗi câu 999 điểm (`e4300000-...-0002` đến `0013`) $\implies$ tổng 11.988 điểm
-  - Câu $Q_{14}$: 11 điểm (`e4300000-0000-4000-8000-000000000014`)
-  - Câu $Q_{15} \dots Q_{22}$ (8 câu): mỗi câu 999 điểm (`e4300000-...-0015` đến `0022`) $\implies$ tổng 7.992 điểm
-  - Câu $Q_{23}$: 8 điểm (`e4300000-0000-4000-8000-000000000023`)
-  - $\implies$ Tổng điểm bài quiz: $1 + 11.988 + 11 + 7.992 + 8 = \mathbf{20.000\ \text{điểm}}$.
-  - Ngưỡng đạt theo luật: $\text{earnedPoints} \times 100 \ge 20.000 \times 60 \iff \text{earnedPoints} \ge 12.000\ \text{điểm}$.
-
-- **Bảng hàng dữ liệu bài nộp (`submissions` & `answers`):**
-
-| Học viên | Mã Submission | Danh sách câu trả lời đúng (chọn Option A) | Điểm đạt được (`earnedPoints`) | Điểm lưu DB (`score`) | Trạng thái `passed` | Hoàn thành bài học |
-|:---|:---|:---|:---:|:---:|:---:|:---:|
-| **`std_cov04_fail`** (`e4400000-0000-4000-8000-000000000001`) | `e4500000-0000-4000-8000-000000000001` | Trả lời đúng 13 câu: $Q_2 \dots Q_{14}$ (chọn sai hoặc bỏ trống $Q_1, Q_{15} \dots Q_{23}$) | **11.999** (tỷ lệ $59.995\%$) | **`60.00`** | **`false`** | `completed = false` |
-| **`std_cov04_pass`** (`e4400000-0000-4000-8000-000000000002`) | `e4500000-0000-4000-8000-000000000002` | Trả lời đúng 14 câu: $Q_1$ VÀ $Q_2 \dots Q_{14}$ | **12.000** (tỷ lệ $60.000\%$) | **`60.00`** | **`true`** | `completed = true` |
-
-- **Kết quả đối chứng độc lập:**
-  - Cả 2 bài nộp đều hiển thị điểm làm tròn là `60.00`, và nếu xếp vào phổ điểm Histogram thì cả hai đều nằm trong bin `[60, 80)`.
-  - Nhưng trong bảng phân tích Quiz (`CourseAnalytics` / `quizzes`), chỉ có `std_cov04_pass` được tính là đạt $\implies \mathbf{passRate} = (1 / 2) \times 100\% = \mathbf{50.00\%}$, chứng minh hệ thống không bị lỗi làm tròn điểm đạt.
+#### 3.1.1 Ca Kiểm chứng Biên Điểm thô 59.995% vs 60.000% (Supplementary Invariant Test)
+Để chứng minh logic phân biệt giữa điểm lưu làm tròn (`submissions.score`) và cờ đạt thực tế (`QuizResult.passed`):
+- **Cấu hình bài thi kiểm chứng:** Bài quiz có tổng điểm câu hỏi = 20,000 điểm. Ngưỡng đạt theo quy định SRS/Contract là đạt $\ge 60\%$ điểm thô:
+  $$\text{earnedPoints} \times 100 \ge \text{totalPoints} \times 60 \iff \text{earnedPoints} \ge 12,000\ \text{điểm}.$$
+- **Trường hợp A (59.995% — Trượt):**
+  - Học viên đạt $\text{earnedPoints} = 11,999$ điểm $\implies$ Tỷ lệ thô = $11,999 / 20,000 \times 100 = 59.995\%$.
+  - Điểm lưu hiển thị trong DB (`DECIMAL(5,2)`): **`60.00`** (làm tròn).
+  - Trạng thái kiểm chứng: **`passed = false`** (do $11,999 < 12,000$), bài học quiz **không** được đánh dấu hoàn thành.
+  - Phổ điểm Histogram: Do cơ sở là `BEST_STORED_STUDENT_QUIZ_PAIR`, bài nộp này được xếp vào bin **`[60, 80)`** theo giá trị lưu `60.00`.
+- **Trường hợp B (60.000% — Đạt):**
+  - Học viên đạt $\text{earnedPoints} = 12,000$ điểm $\implies$ Tỷ lệ thô = $12,000 / 20,000 \times 100 = 60.000\%$.
+  - Điểm lưu: **`60.00`**.
+  - Trạng thái kiểm chứng: **`passed = true`**, bài học quiz chuyển sang `completed = true`. Xếp vào bin **`[60, 80)`**.
 
 ### 3.2 Các bước tính toán số học độc lập (Hand Calculations)
 1. **Số lượng học viên hợp lệ (`eligibleStudents`):**
@@ -653,39 +643,20 @@ Theo đúng hợp đồng thiết kế, danh sách được sắp xếp theo:
 }
 ```
 
-## 7. BẢNG HÀNG DỮ LIỆU THÔ VÀ ĐẶC TẢ CÁC CA BIÊN BỔ SUNG (COV-11 & COV-12)
-
-Để phục vụ kiểm thử độc lập mà không ảnh hưởng tới 4 bộ dữ liệu mẫu đã accepted, các ca biên thời gian được thiết lập trên khóa học kiểm chứng `crs_s7_edge` (`e7000000-0000-4000-8000-000000000000`) với đồng hồ cố định `asOf = 2026-11-18T12:00:00.000000Z`:
-
-### 7.1 Bảng hàng dữ liệu nguồn (`enrollments`, `lesson_progress`, `submissions`):
-
-| Alias học viên | UUID học viên | `enrolled_at` | Mốc cập nhật video (`lesson_progress.updated_at`) | Best Score Quiz | Mốc thời gian so với `asOf - 7d` | Phân loại `riskLevel` kỳ vọng | Mã `reasons` kỳ vọng |
-|:---|:---|:---:|:---:|:---:|:---:|:---:|:---|
-| **`std_cov11_exact`** *(COV-11)* | `e7100000-0000-4000-8000-000000000001` | `2026-10-01T00:00:00.000000Z` | `2026-11-11T12:00:00.000000Z` | 80.00đ | Đúng 7 ngày 0 giây (không < ngưỡng) | **`ON_TRACK`** | `[]` (rỗng, không vi phạm) |
-| **`std_cov11_over`** *(COV-11)* | `e7100000-0000-4000-8000-000000000002` | `2026-10-01T00:00:00.000000Z` | `2026-11-11T11:59:59.000000Z` | 80.00đ | Hơn 7 ngày 1 giây (< ngưỡng) | **`MODERATE_RISK`** | `["NO_VIDEO_PROGRESS_OVER_7_DAYS"]` |
-| **`std_cov12_future`** *(COV-12)* | `e7100000-0000-4000-8000-000000000003` | `2026-10-01T00:00:00.000000Z` | `2026-11-19T12:00:00.000000Z` | 40.00đ | Tương lai (+1 ngày) | **`MODERATE_RISK`** | `["AVERAGE_QUIZ_SCORE_BELOW_50"]` |
-
-### 7.2 Phân tích kết quả kỳ vọng độc lập:
-1. **`std_cov11_exact` (Đúng 7 ngày):** Học viên đăng ký từ lâu (`grace = false`). Vì `lastActivityAt = asOf - 7d` nên biểu thức so sánh `< (asOf - 7d)` trả về `false` $\implies$ Không bị gắn cờ inactive, `daysInactive = 7.00`, điểm quiz 80.00đ $\ge 50$đ $\implies$ Xếp loại **`ON_TRACK`**.
-2. **`std_cov11_over` (Hơn 7 ngày 1 giây):** Vì `lastActivityAt < asOf - 7d` (lệch 1 giây) $\implies$ Bị gắn cờ inactive, `daysInactive = 7.00`, điểm quiz 80.00đ $\implies$ Xếp loại **`MODERATE_RISK`** với lý do `NO_VIDEO_PROGRESS_OVER_7_DAYS`.
-3. **`std_cov12_future` (Timestamp tương lai):** `lastActivityAt` ở tương lai $\implies$ Hàm `GREATEST(0, ...)` clamp ngày không hoạt động về `daysInactive = 0.00` và `inactive = false`. Tuy nhiên, vì điểm quiz trung bình là 40.00đ ($< 50.0$đ) $\implies$ Vẫn bị xếp loại **`MODERATE_RISK`** với lý do `AVERAGE_QUIZ_SCORE_BELOW_50` (chứng minh hệ thống không bỏ sót rủi ro học lực).
-
----
-
-## 8. MA TRẬN BAO PHỦ KIỂM THỬ (TEST COVERAGE STATUS)
+## 7. MA TRẬN BAO PHỦ KIỂM THỬ (TEST COVERAGE & BOUNDARY MATRIX)
 
 | Mã Case | Yêu cầu / Biên kiểm thử | Phép tính / Expected | Raw rows nạp được | Trạng thái xác nhận | Ghi chú kỹ thuật |
 |:---|---|:---:|:---:|:---:|:---|
-| **COV-01** | Cold-start 0 enrollment | Có (S7-A) | Đã nạp | **Đã kiểm chứng** | 0 student, counts = 0, rates = null |
-| **COV-02** | Module rỗng, dở dang, hoàn thành | Có (S7-B) | Đã nạp | **Đã kiểm chứng** | `std_b02` hoàn thành Video 1, chưa hoàn thành Quiz 1 |
-| **COV-03** | 5 Bins phổ điểm biên [0,20)..[80,100] | Có (S7-B) | Đã nạp | **Đã kiểm chứng** | 10 cặp bài nộp, Quiz 3 là optional trong Module B2 |
-| **COV-04** | Điểm thô biên 59.995% vs 60.000% | Có (Mục 3.1.1) | **Đã có rows cụ thể** | **Sẵn sàng test (Q09)** | 23 câu hỏi, tổng 20.000đ: 11.999đ fail vs 12.000đ pass |
-| **COV-05** | Watch Time tách riêng Position samples | Có (S7-C) | Đã nạp | **Đã kiểm chứng** | Watch Time 940s (7 sessions), Sample 5 sessions |
-| **COV-06** | Drop-off Proxy & Tie-breaker | Có (S7-C) | Đã nạp | **Đã kiểm chứng** | Đồng hạng bin `0_10` và `10_20` $\implies$ chọn `0_10` (share 40.00%) |
-| **COV-07** | Hardest Question & All-or-nothing | Có (S7-C) | Đã nạp | **Đã kiểm chứng** | Câu 2 multiple-choice tỷ lệ đúng 25.00% |
-| **COV-08** | At-risk Grace period đúng 7 ngày | Có (S7-D) | Đã nạp | **Đã kiểm chứng** | `std_d4` kiểm tra biên ân hạn (`enrolledAt = asOf - 7d`) |
-| **COV-09** | At-risk Điểm aggregate biên 49.995 | Có (S7-D) | Đã nạp | **Đã kiểm chứng** | `std_d3` lowScore = true dù hiển thị 50.00đ |
-| **COV-10** | Học viên completed bị loại khỏi At-risk | Có (S7-D) | Đã nạp | **Đã kiểm chứng** | `std_d6` bị loại khỏi cohort active |
-| **COV-11** | Inactive boundary học viên cũ (Đúng 7d vs >7d 1s) | Có (Mục 7) | **Đã có rows cụ thể** | **Sẵn sàng test (Q09)** | `std_cov11_exact` (ON_TRACK) vs `std_cov11_over` (MODERATE_RISK) |
-| **COV-12** | Timestamp nguồn ở tương lai nhưng điểm thấp | Có (Mục 7) | **Đã có rows cụ thể** | **Sẵn sàng test (Q09)** | `std_cov12_future` (clamp days=0.00, MODERATE_RISK do quiz < 50) |
+| **COV-01** | Cold-start 0 enrollment | Có (S7-A) | Đã duyệt | **Sẵn sàng test** | 0 student, counts = 0, rates = null |
+| **COV-02** | Module rỗng, dở dang, hoàn thành | Có (S7-B) | Đã duyệt | **Sẵn sàng test** | Xác nhận `std_b02` hoàn thành Video 1, chưa hoàn thành Quiz 1 |
+| **COV-03** | 5 Bins phổ điểm biên [0,20)..[80,100] | Có (S7-B) | Đã duyệt | **Sẵn sàng test** | 10 cặp bài nộp, Quiz 3 là optional trong Module B2 |
+| **COV-04** | Điểm thô biên 59.995% vs 60.000% | Có (S7-B) | *Chưa có rows* | **PENDING RAW** | Đã chứng minh số học 11999/20000; chưa có câu hỏi/option để test grading engine |
+| **COV-05** | Watch Time tách riêng Position samples | Có (S7-C) | Đã duyệt | **Sẵn sàng test** | Xác nhận đủ `tracking_started_at` cho cả 7 phiên; kiểm aggregate awarded_points |
+| **COV-06** | Drop-off Proxy & Tie-breaker | Có (S7-C) | Đã duyệt | **Sẵn sàng test** | Đồng hạng bin `0_10` và `10_20` $\implies$ chọn `0_10` (share 40.00%) |
+| **COV-07** | Hardest Question từ awarded_points | Có (S7-C) | Đã duyệt | **Sẵn sàng test** | Câu 2 multiple-choice tỷ lệ đúng 25.00% |
+| **COV-08** | At-risk Grace period đúng 7 ngày | Có (S7-D) | Đã duyệt | **Sẵn sàng test** | `std_d4` kiểm tra biên ân hạn (`enrolledAt = asOf - 7d`) |
+| **COV-09** | At-risk Điểm aggregate biên 49.995 | Có (S7-D) | Đã duyệt | **Sẵn sàng test** | `std_d3` lowScore = true dù hiển thị 50.00đ |
+| **COV-10** | Học viên completed bị loại khỏi At-risk | Có (S7-D) | Đã duyệt | **Sẵn sàng test** | `std_d6` bị loại khỏi cohort active |
+| **COV-11** | Inactive boundary học viên cũ (Đúng 7d vs >7d 1s) | Chưa có | Chưa có | **PENDING RAW** | Khác ca ân hạn `std_d4`; cần bổ sung test case riêng ngoài 4 bộ chính |
+| **COV-12** | Timestamp nguồn ở tương lai | Chưa có | Chưa có | **PENDING RAW** | Cần ca test riêng: `lastActivity > asOf` $\implies$ inactive=false, daysInactive=0 |
 | **COV-13** | Phân trang (Page / Limit) & Filter riskLevel | API Test | Đã có | **Theo dõi QA** | Thuộc phạm vi kiểm thử tự động của Backend |
