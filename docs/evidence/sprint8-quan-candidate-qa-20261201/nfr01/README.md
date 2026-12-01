@@ -31,6 +31,8 @@ Tất cả path ở bảng trên nằm dưới `/api/v1`. Tổng **40.000 reques
 
 [Partial aggregate](partial-summary.json) đã kiểm sample hashes và tính lại metrics: **4/57 reports, còn thiếu53**; `allProfileMetricsPass=false`, `fullNfr01Accepted=false`. 15 profile chưa chạy; replica2/3 của bốn profile cũng chưa chạy. Các profile/replica còn lại và scope API ngoài harness không được ghi PASS.
 
+Đây là coverage của **candidate94b3f412**, không phải 4 lượt official của một release cuối đã freeze. Nếu SHA/envelope đổi, không mang bốn report này sang cộng với nguồn mới; aggregator từ chối trộn binding. Campaign trên nguồn mới cần đủ57 report riêng, hoặc một quyết định delta/source được review bằng quy trình rõ ràng trước đó; không tự bỏ guard hoặc sửa SHA trong report.
+
 [Controls Linux](linux-controls-observation.json) là 7/7 controls synthetic trên Node22; nguồn stdout được mô tả đúng giới hạn. [Postflight](environment-postflight.json) là quan sát môi trường sau đo, không phải preflight/run mới hoặc con số tài nguyên rảnh trong toàn cửa sổ đo.
 
 ## Tiếp theo
