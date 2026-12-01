@@ -82,7 +82,7 @@ async function executeDeploy(opts, deps = {}) {
     targetAlias: opts.targetAlias,
   });
   try {
-    const envSummary = validateRuntimeEnvFile(opts.envFile);
+    const envSummary = validateRuntimeEnvFile(opts.envFile, REPO_ROOT);
     if (opts.allowVerificationBundle) {
       assertIsolatedCiVerificationContext({
         targetAlias: opts.targetAlias,

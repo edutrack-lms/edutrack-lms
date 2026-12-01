@@ -695,6 +695,124 @@ test('deploy.cjs and rollback.cjs enforce cross-arch, DB/schema compatibility, f
   }
 });
 
+test('runtime env rejects in-repo, relative and symlink paths before reading secrets or Docker for deploy/rollback', async t => {
+  const temp = makeTempDir('edutrack-s8-private-path-');
+  const inRepoDir = fs.mkdtempSync(path.join(REPO_ROOT, '.qa-release-env-control-'));
+  const createdLinks = [];
+  try {
+    const insideEnv = path.join(inRepoDir, 'runtime.env');
+    const outsideEnv = path.join(temp, 'runtime.env');
+    writePrivateEnv(insideEnv);
+    writePrivateEnv(outsideEnv);
+    fs.chmodSync(inRepoDir, 0o700);
+    fs.chmodSync(insideEnv, 0o600);
+    fs.chmodSync(outsideEnv, 0o600);
+
+    const parentLink = path.join(temp, 'parent-link');
+    fs.symlinkSync(inRepoDir, parentLink, process.platform === 'win32' ? 'junction' : 'dir');
+    createdLinks.push(parentLink);
+    const directLink = path.join(temp, 'direct-link');
+    // Windows junctions need no file-symlink privilege; Linux CI also exercises
+    // a direct file symlink. Both must be refused by the shared guard itself.
+    fs.symlinkSync(process.platform === 'win32' ? temp : outsideEnv, directLink,
+      process.platform === 'win32' ? 'junction' : 'file');
+    createdLinks.push(directLink);
+
+    const v1Dir = path.join(temp, 'v1');
+    const v2Dir = path.join(temp, 'v2');
+    const v1 = createFakeManifestBundle(v1Dir, { shaChar: '1' });
+    const v2 = createFakeManifestBundle(v2Dir, { shaChar: '2' });
+    const gate1 = path.join(temp, 'gate50-v1.json');
+    const gate2 = path.join(temp, 'gate50-v2.json');
+    writeGate50Receipt(gate1, { manifestSha: v1.manifestSha, releaseSha: '1'.repeat(40) });
+    writeGate50Receipt(gate2, { manifestSha: v2.manifestSha, releaseSha: '2'.repeat(40) });
+    const stateFile = path.join(temp, 'state.json');
+    const lockFile = path.join(temp, 'target.lock');
+    const commonOpts = {
+      targetAlias: 'mac-quan-demo', envFile: outsideEnv, stateFile, lockFile,
+      composeProject: 'mock-proj', httpPort: 5173, allowCrossArch: false,
+    };
+    const seedDeps = {
+      detectDockerPlatform: () => 'linux/arm64',
+      loadTarAndVerifyImageId: (_tar, imageId) => ({ imageId }),
+      composeUpRelease: () => {},
+      runSmokeChecks: async () => ({ passed: true, checks: [] }),
+    };
+    await executeDeploy({ ...commonOpts, manifestDir: v1Dir, gate50: gate1 }, seedDeps);
+    await executeDeploy({ ...commonOpts, manifestDir: v2Dir, gate50: gate2 }, seedDeps);
+    const stateBefore = fs.readFileSync(stateFile, 'utf8');
+    const deployOpts = { ...commonOpts, manifestDir: v2Dir, gate50: gate2, dryRun: true };
+    const rollbackOpts = { ...commonOpts, manifestDir: v1Dir, mode: 'rollback-active', dryRun: true };
+    let engineCalls = 0;
+    const dryDeps = {
+      detectDockerPlatform: () => { engineCalls += 1; return 'linux/arm64'; },
+      loadTarAndVerifyImageId: () => assert.fail('dry-run must not load images'),
+      composeUpRelease: () => assert.fail('dry-run must not replace containers'),
+      runSmokeChecks: () => assert.fail('dry-run must not run HTTP smoke'),
+    };
+    const negatives = [
+      [insideEnv, 'DEPLOY_ENV_OUTSIDE_REPOSITORY_REQUIRED'],
+      [path.relative(process.cwd(), insideEnv), 'DEPLOY_ENV_ABSOLUTE_PATH_REQUIRED'],
+      [path.join('..', 'runtime.env'), 'DEPLOY_ENV_ABSOLUTE_PATH_REQUIRED'],
+      [path.join(parentLink, 'runtime.env'), 'DEPLOY_ENV_OUTSIDE_REPOSITORY_REQUIRED'],
+      [path.join(parentLink, 'missing.env'), 'DEPLOY_ENV_OUTSIDE_REPOSITORY_REQUIRED'],
+      [directLink, 'DEPLOY_ENV_SYMLINK_REFUSED'],
+    ];
+    if (path.sep === '\\') {
+      negatives.push([insideEnv.toUpperCase(), 'DEPLOY_ENV_OUTSIDE_REPOSITORY_REQUIRED']);
+      assert.throws(() => validateRuntimeEnvFile(insideEnv, REPO_ROOT.toLowerCase()),
+        { code: 'DEPLOY_ENV_OUTSIDE_REPOSITORY_REQUIRED' });
+    }
+    const blockedReads = new Set(negatives.map(([file]) => path.resolve(file)));
+    const realReadFileSync = fs.readFileSync;
+    let checkingRejectedPath = true;
+    t.mock.method(fs, 'readFileSync', (file, ...args) => {
+      if (checkingRejectedPath && blockedReads.has(path.resolve(String(file)))) {
+        assert.fail('rejected runtime env must not be read');
+      }
+      return realReadFileSync(file, ...args);
+    });
+    for (const [envFile, code] of negatives) {
+      assert.throws(() => validateRuntimeEnvFile(envFile), { code });
+      assert.throws(() => validateRuntimeEnvFile(envFile, REPO_ROOT), { code });
+      for (const [execute, opts] of [[executeDeploy, deployOpts], [executeRollback, rollbackOpts]]) {
+        await assert.rejects(execute({ ...opts, envFile }, dryDeps), err => {
+          assert.equal(err.code, code);
+          assert.equal(err.message.includes('FakePass99'), false);
+          assert.equal(err.message.includes('FakeProdAccessSecretKey'), false);
+          return true;
+        });
+        assert.equal(fs.existsSync(lockFile), false);
+      }
+    }
+    assert.equal(engineCalls, 0, 'all invalid paths must fail before Docker preflight');
+    checkingRejectedPath = false;
+    const summary = validateRuntimeEnvFile(outsideEnv);
+    assert.equal(summary.envPath, fs.realpathSync(outsideEnv));
+    const deploy = await executeDeploy(deployOpts, dryDeps);
+    const rollback = await executeRollback(rollbackOpts, dryDeps);
+    assert.equal(deploy.status, 'DEPLOY_DRY_RUN_READY');
+    assert.equal(rollback.status, 'ROLLBACK_DRY_RUN_READY');
+    assert.equal(engineCalls, 2);
+    assert.equal(fs.existsSync(lockFile), false);
+    const publicOutput = JSON.stringify({ summary, deploy, rollback });
+    assert.equal(publicOutput.includes('FakePass99'), false);
+    assert.equal(publicOutput.includes('FakeProdAccessSecretKey'), false);
+    assert.equal(fs.readFileSync(stateFile, 'utf8'), stateBefore);
+  } finally {
+    t.mock.restoreAll();
+    // Remove only the links themselves, never traverse their repository targets.
+    for (const link of createdLinks.reverse()) fs.unlinkSync(link);
+    assert.equal(path.dirname(path.resolve(inRepoDir)), path.resolve(REPO_ROOT));
+    assert.ok(path.basename(inRepoDir).startsWith('.qa-release-env-control-'));
+    fs.rmSync(inRepoDir, { recursive: true, force: true });
+    assert.equal(path.dirname(path.resolve(temp)), path.resolve(os.tmpdir()));
+    assert.ok(path.basename(temp).startsWith('edutrack-s8-private-path-'));
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+  assert.equal(fs.existsSync(inRepoDir), false, 'leave no private fixture in the real repository');
+});
+
 test('unsupported DB schema/startup overrides stop deploy before Docker or container changes', async () => {
   const temp = makeTempDir('edutrack-s8-db-overrides-');
   try {

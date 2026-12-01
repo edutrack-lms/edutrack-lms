@@ -5,6 +5,7 @@ const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { execFileSync, spawnSync } = require('node:child_process');
 
+const DEFAULT_REPO_ROOT = path.resolve(__dirname, '../../..');
 const SUPPORTED_PLATFORMS = ['linux/arm64', 'linux/amd64'];
 // Registry distribution stays blocked until a target registry and buildx --push policy are approved.
 const SUPPORTED_DISTRIBUTIONS = ['oci-archive'];
@@ -149,9 +150,12 @@ function assertOutsideRepository(targetPath, repoRoot, codePrefix = 'RELEASE') {
     ancestor = parent;
   }
   const realTarget = path.resolve(fs.realpathSync(ancestor), path.relative(ancestor, resolvedTarget));
+  // Windows paths are case-insensitive, including drive-letter casing.
+  const comparisonTarget = path.sep === '\\' ? realTarget.toLowerCase() : realTarget;
+  const comparisonRoot = path.sep === '\\' ? resolvedRoot.toLowerCase() : resolvedRoot;
   if (
-    realTarget === resolvedRoot ||
-    realTarget.startsWith(resolvedRoot + path.sep) ||
+    comparisonTarget === comparisonRoot ||
+    comparisonTarget.startsWith(comparisonRoot + path.sep) ||
     /[\r\n']/.test(realTarget)
   ) {
     fail(`${codePrefix}_OUTSIDE_REPOSITORY_REQUIRED`);
@@ -503,9 +507,9 @@ function computeDbTargetFingerprint({ dbHost, dbPort, dbName, dbSchema, dbRole }
  * Validates a private runtime env file without ever returning secret values.
  * Unconditionally forbids Neon targets and extracts non-secret DB target identity.
  */
-function validateRuntimeEnvFile(envPath) {
+function validateRuntimeEnvFile(envPath, repoRoot = DEFAULT_REPO_ROOT) {
   if (!envPath) fail('DEPLOY_ENV_PATH_REQUIRED');
-  const resolved = path.resolve(envPath);
+  const resolved = assertOutsideRepository(envPath, repoRoot, 'DEPLOY_ENV');
   if (!fs.existsSync(resolved)) fail('DEPLOY_ENV_NOT_FOUND');
   assertPrivateMode(resolved, false, 'DEPLOY_ENV');
   const content = fs.readFileSync(resolved, 'utf8');
