@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Saigon",
+  "source": "Direct user replies, not attachment instructions",
+  "backupLocation": "MAC_ONLY_NO_USB_OR_EXTERNAL_DRIVE",
+  "rpoGoal": "Exact frozen synthetic demo dataset; no promise of later transaction PITR",
+  "rtoGoalSeconds": 900,
+  "retention": "Not specified; no automatic pruning",
+  "nfr01Decision": "KEEP_CURRENT_CRITERIA_NOT_ACCEPTED_WORK_WITH_TU_ON_PERFORMANCE_AND_RESOURCES",
+  "bcryptCost": 12,
+  "profileCoverageUnchanged": 19,
+  "requiredReplicas": 3,
+  "p95StrictLessThanMs": 500,
+  "concurrentRequests": 500,
+  "unexpectedErrorsAllowed": 0
+}

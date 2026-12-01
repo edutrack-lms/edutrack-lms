@@ -58,5 +58,16 @@
     "scope": "one wave qualification on SUT2CPU, not full campaign report",
     "bcryptCostUnchanged": 12
   },
-  "overallAcceptance": "NOT_ACCEPTED_AUTH_PROBE_FAILURE_AND_COVERAGE_ENVIRONMENT_PENDING"
+  "overallAcceptance": "NOT_ACCEPTED_AUTH_PROBE_FAILURE_AND_COVERAGE_ENVIRONMENT_PENDING",
+  "capacityProbe4Cpu": {
+    "kind": "NFR01_AUTH_SINGLE_WAVE_PROBE_V1",
+    "requests": 500,
+    "http200": 478,
+    "deadlineExceeded30s": 22,
+    "observedP95Ms": 29771.665347,
+    "result": "FAIL",
+    "sameBcryptCost12": true,
+    "officialCampaignReport": false
+  },
+  "userRetainedExistingCriteria": true
 }

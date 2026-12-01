@@ -2,6 +2,12 @@
 
 Refs #47 #48 #49. Kết quả dưới đây gắn với candidate **94b3f4127e9e34a51236275013eb861c8b98e12f** của PR #176; không phải kết luận toàn Sprint 7/8 PASS.
 
+## Quyết định và kiểm tra bổ sung sau phản hồi của Quân
+
+[Phiếu target](../../sprint8-quan-target-decisions-20261201.md): backup chỉ trên Mac, RPO đúng frozen dataset, RTO mục tiêu15phút; giữ nguyên NFR-01 và trạng thái chưa đạt. [Warm recovery](mac-recovery/README.md) khớp16bảng/catalog/owner/ACL/preflight/gateway, quan sát19,4015giây; có lỗi metadata pointer sau verification, được ghi và sửa riêng, không replay. #50/#51 vẫn cần peer/gate riêng.
+
+[Capacity4CPU](nfr01/login-cpu4-single-wave/README.md): chỉ tăng hạnSUT từ2→4CPU, giữ source/bcrypt12/pool/threadpool; 478HTTP200/22timeout30s, P95~29,77giây,0/500dưới500ms. Không đạtNFR-01; không cộng probe vào4/57campaignreports. PR#175 đã được Approve tại8a417d1, raw0c93 và oracle07ef không đổi; Q09 không chạy lại.
+
 ## Delta mới nhất — source dbf078e
 
 Linh đã khôi phục frozen oracle đúng hash `07ef9242...`, tách raw sang `docs/sprint7-supplementary-ground-truth.md` tại **dbf078e01606421199c018584f4fd200ca611c26**, SHA-256 **0c93b68732d860fd9101052a5a65015a4085b0f7e34f7d396b12589c8ed3ceae**. File mới đồng thời chốt module/options/enrollment/submission IDs, yêu cầu chọn sai OptionB và progress video90%/90%/50%, khác các technical defaults của nguồn703faaf.

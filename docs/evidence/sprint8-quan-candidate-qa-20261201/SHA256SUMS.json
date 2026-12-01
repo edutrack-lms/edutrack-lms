@@ -3,7 +3,7 @@
   "entries": [
     {
       "path": "README.md",
-      "sha256": "520995246f7c5d0712de899b7e0aa325238274875fbc82343055b233ca0bd0e2"
+      "sha256": "cdce93f39d34d44f74da133d1d96757c7466c410a3c193f0489577dd64c873ff"
     },
     {
       "path": "candidate-api-smoke.json",
@@ -24,6 +24,70 @@
     {
       "path": "candidate-verification.json",
       "sha256": "50aa976f440f67c9f721e7952b6b7caead85bf39c9a4904de5d1e3ab29788d05"
+    },
+    {
+      "path": "mac-recovery/README.md",
+      "sha256": "f01c45d227ab47ba624d821e67db8bc194b08b139ae864dea241527eb43038f0"
+    },
+    {
+      "path": "mac-recovery/attempt01-public-error.json",
+      "sha256": "1f1d9326f721551c20637f3df1d551a6b64afd1cc55aba405120d789123fd7bf"
+    },
+    {
+      "path": "mac-recovery/attempt01-setup-failure.json",
+      "sha256": "0ca8c83a239d4b9679b3ab793a2e7b16befc1e2cdd477ff5ab6248f1bc92bbc9"
+    },
+    {
+      "path": "mac-recovery/backup-public.json",
+      "sha256": "e44eeac97f7baa69656beb19d6b57fad09ec6e1e343ef694a8893ccb403a9ee1"
+    },
+    {
+      "path": "mac-recovery/bookkeeping.json",
+      "sha256": "614ffab9d246968309d6ea7264a7f8b9f7ccd9f42459c6f13d1e4f29f76201c9"
+    },
+    {
+      "path": "mac-recovery/candidate-api-smoke.json",
+      "sha256": "3e2d6015ffb9f10a9dd73880f21678d4f534ef7fd58bc35be44a520d21257051"
+    },
+    {
+      "path": "mac-recovery/crypt.cjs",
+      "sha256": "2f47689301e20480a4997551d30c345ce16fb8ff227558fa45a4c8d275d233b4"
+    },
+    {
+      "path": "mac-recovery/final-verified.json",
+      "sha256": "104dad6c7f01a8d574a39f4c278140ca6fc963fd58213a6543e034c81290200f"
+    },
+    {
+      "path": "mac-recovery/inspector.cjs",
+      "sha256": "016de1dc31175346fb85e4cdb315089097dce717a88dc58b6456eaf967fb8c1b"
+    },
+    {
+      "path": "mac-recovery/inventory.cjs",
+      "sha256": "733dd4aea376bbfb4c1f6937241d3445cb4b3a8c7d7acc34245b38ba5bdbb955"
+    },
+    {
+      "path": "mac-recovery/operator-executed.py",
+      "sha256": "4ea5ac5615cac38e83d001e9233a78a9a3a5821157f61bd43b3f06d7700795b7"
+    },
+    {
+      "path": "mac-recovery/operator-fixed-not-rerun.py",
+      "sha256": "0c26a70a3fc251093157b715134f035e58ff0d5f861a6cb916f0c467407236d6"
+    },
+    {
+      "path": "mac-recovery/report.json",
+      "sha256": "e0cf90e6c51620bf1cc28fe258f4efaaf25ae099fd7610eb16719e54398f0357"
+    },
+    {
+      "path": "mac-recovery/restored-verified.json",
+      "sha256": "9480ddd6cda57435b6dc2d8ffbfc2d2a77f27f84d7e41f8c52cd7f4d94f4e407"
+    },
+    {
+      "path": "mac-recovery/roles-ready.json",
+      "sha256": "e3135ffa571b087f2429e906995cf132090b4b55195a9bd96aa9850dd35bf899"
+    },
+    {
+      "path": "mac-recovery/source-before.json",
+      "sha256": "7d2e852c26d1e8c4a8c0ec0acb247c0f5d9ee18ecaa6679332101e786b1d3e73"
     },
     {
       "path": "nfr01/README.md",
@@ -182,6 +246,54 @@
       "sha256": "a7cb836692eb6552d5650e554ea6be321f6213b5942d5e8a2f1aadeb21d76c46"
     },
     {
+      "path": "nfr01/login-cpu4-single-wave/README.md",
+      "sha256": "1e361febd8436c027e9ba122d0c3a7688530bbd43022609ff2e1989cd4fc7159"
+    },
+    {
+      "path": "nfr01/login-cpu4-single-wave/after.json",
+      "sha256": "e3861c24141a6e75037566e802d3967ac7598db0ec67a5dd267823ae68782e8d"
+    },
+    {
+      "path": "nfr01/login-cpu4-single-wave/before.json",
+      "sha256": "6c16e7fa430a0db52e8433c084aed54cf1a5a85e455017e2c9e3bb96d0d990da"
+    },
+    {
+      "path": "nfr01/login-cpu4-single-wave/capacity-note.json",
+      "sha256": "ef9d9a41678dc1195c775ff21209b20bd7fd1f1f9df299548ed7e59898ad80e5"
+    },
+    {
+      "path": "nfr01/login-cpu4-single-wave/db-monitor.jsonl",
+      "sha256": "b67eaa1d3f237e79135405f724384fed93e880f49a36f7059cbeab46813ef07d"
+    },
+    {
+      "path": "nfr01/login-cpu4-single-wave/docker-stats.jsonl",
+      "sha256": "02f77d0b0f42239ce2aeacc3629f2dd3ee26deee9ff9e82fd29b0efd3b508e02"
+    },
+    {
+      "path": "nfr01/login-cpu4-single-wave/pool.jsonl",
+      "sha256": "24aef648ca28ce2e21337154f930f2de129f3f4df7c6aac02374a46cbaa40f79"
+    },
+    {
+      "path": "nfr01/login-cpu4-single-wave/post-deadline-drain.json",
+      "sha256": "425978d1d0815f4901fdc3306b19d41956acb5533dc36f206fb6383f2027066f"
+    },
+    {
+      "path": "nfr01/login-cpu4-single-wave/qualification.json",
+      "sha256": "fe702279dc20fb35cb70a12b1eeaceba4f940000f2f2ada5638c63eb42fb46ac"
+    },
+    {
+      "path": "nfr01/login-cpu4-single-wave/report.json",
+      "sha256": "2485e52a8f26444ef16c3a41c5cec9e983c648529a6c45d5f496422c98a33126"
+    },
+    {
+      "path": "nfr01/login-cpu4-single-wave/samples.jsonl",
+      "sha256": "8cd8ca584b31156398f47cc05f5ec57735a3b8b71e77541ce8e0ed7c13332c6a"
+    },
+    {
+      "path": "nfr01/login-cpu4-single-wave/topology.json",
+      "sha256": "5e9a75dd24edeadce029b3c3fefad01ee9052ba07c6b464450db11f2a66baf10"
+    },
+    {
       "path": "nfr01/login-single-wave/README.md",
       "sha256": "8025c93d788636e7d44eca772ae4e7ea09df44b90cd4fa191e81e30bf533fe78"
     },
@@ -239,7 +351,7 @@
     },
     {
       "path": "nfr01/observed-summary.json",
-      "sha256": "12bc1250603904834cbe10d3ad541dbde73b825111da98a9f5133ce87e320af9"
+      "sha256": "656a5b57d2289fcece13f02addba99d46c0f663864b9344cd2d24f38f3ed9efd"
     },
     {
       "path": "nfr01/partial-summary.json",
@@ -388,6 +500,10 @@
     {
       "path": "q09-image-source-binding.json",
       "sha256": "f7f79dab13019c32a69ec7dcf45784ab1b2f07a47b9ea901bdb0770e83a37be3"
+    },
+    {
+      "path": "user-decisions.json",
+      "sha256": "469658024f0426bca2f46e166adf9ee22260a15e419234e19d1248e0c9021f45"
     }
   ]
 }

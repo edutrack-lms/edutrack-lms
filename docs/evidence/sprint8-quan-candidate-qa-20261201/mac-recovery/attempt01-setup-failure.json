@@ -1,0 +1,16 @@
+{
+  "status": "MAC_CANDIDATE_RECOVERY_DRILL_FAILED",
+  "stage": "freeze_checkpoint",
+  "error": "RuntimeError",
+  "checkpointAlias": "20261201-94b3f41-8abc1db9",
+  "targetProject": "edutrack-s7-ac11-8abc1db9",
+  "timeline": [
+    {
+      "stage": "freeze_checkpoint",
+      "atEpochMs": 1796105768879
+    }
+  ],
+  "rtoObservedSeconds": null,
+  "issue50Complete": false,
+  "issue51Complete": false
+}

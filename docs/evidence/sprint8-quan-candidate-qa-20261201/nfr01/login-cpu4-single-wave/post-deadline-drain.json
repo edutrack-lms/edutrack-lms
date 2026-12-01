@@ -1,0 +1,31 @@
+{
+  "observations": [
+    {
+      "atEpochMs": 1796105458387,
+      "cpuTicks": 12053,
+      "deltaTicks": null
+    },
+    {
+      "atEpochMs": 1796105459483,
+      "cpuTicks": 12420,
+      "deltaTicks": 367
+    },
+    {
+      "atEpochMs": 1796105460582,
+      "cpuTicks": 12421,
+      "deltaTicks": 1
+    },
+    {
+      "atEpochMs": 1796105461732,
+      "cpuTicks": 12422,
+      "deltaTicks": 1
+    },
+    {
+      "atEpochMs": 1796105462873,
+      "cpuTicks": 12423,
+      "deltaTicks": 1
+    }
+  ],
+  "quietObserved": true,
+  "criterion": "Three consecutive one-second observations with <=3 CPU ticks; diagnostic quiescence observation, not independent host acceptance."
+}

@@ -1,0 +1,12 @@
+{
+  "comparison": "Single-wave2CPU versus4CPU; not a full NFR campaign or accepted environment",
+  "sameRuntimeSha256": "86e96eb02d1e4bbbbf54fea9ccededef8c9da60f589ad98d68f3961bf63835d7",
+  "sutCpuLimit": 4,
+  "generatorCpuLimit": 2,
+  "bcryptCost": 12,
+  "defaultPoolMax": 5,
+  "defaultThreadPoolUnchanged": true,
+  "cpuMedianPercent": 399.475,
+  "result": "FAIL",
+  "acceptedNfr01": false
+}
