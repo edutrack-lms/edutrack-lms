@@ -10,7 +10,7 @@
 - **Slide 8 (Video Analytics & Metrics):** Tách biệt `bestScore` vs `latestScore`, Watch Time pipeline, Snapshot current-state (`Asia/Ho_Chi_Minh`) (Người nói: **Linh**).
 - **Slide 9 (Drop-off Proxy & At-risk Heuristics):** Trình bày biểu đồ 10 bins + Disclaimer rõ ràng; Luật At-risk tường minh 3 mức + ân hạn 7 ngày (Người nói: **Linh**).
 - **Slide 10 (Testing Strategy & Ground Truth):** Mô hình kiểm thử đa tầng (Unit/Integration/Playwright E2E), đối chứng Ground Truth S7-A..D & 3 ca biên (Người nói: **Quân / Tài**).
-- **Slide 11 (Quality & Load/Performance Results):** Tổng hợp số liệu Coverage, Security 126/126 probes, `[PENDING_L06: kết quả NFR-01 #49 & NFR-05 #46]` (Người nói: **Tú / Tài**).
-- **Slide 12 (CI/CD & Deployment):** Pipeline GitHub Actions, Build Artifact Digest, Deploy qua Docker Compose (`AC-11`) `[PENDING_L06: kết quả #51]` (Người nói: **Tài**).
+- **Slide 11 (Quality & Load/Performance Results):** Tổng hợp số liệu Coverage (94.53% lượt local 22/11), Bảo mật SEC 126/126 probes; ghi nhận Q09 `q09-dbf078e/` 44/44 đã peer tại `8dfeb119` (giữ `q09/` 40/40 riêng); NFR-01 (#49) trạng thái `NOT_ACCEPTED` (FAIL tại #177/#180); NFR-05 (#46) trạng thái `NOT_EVALUATED` (0/6 official runs) (Người nói: **Tú / Quân**).
+- **Slide 12 (CI/CD & Deployment):** Pipeline GitHub Actions, Build Artifact Digest, Deploy qua Docker Compose local (`AC-11`); ghi rõ CI pipeline không thay thế nghiệm thu deploy thực tế; `#50/#51` giữ trạng thái `PENDING` theo target (Người nói: **Tài**).
 - **Slide 13 (Live Demo Transition):** Sơ đồ 3 luồng demo trực tiếp chuẩn bị mở máy chạy thật (Người nói: **Cả nhóm**).
 - **Slide 14 (Conclusion & Q&A):** Tổng kết 11 AC, các giới hạn minh bạch và lời cảm ơn Hội đồng (Người nói: **Linh**).
