@@ -1,0 +1,763 @@
+{
+  "schema": "s7_quan_cov04_78a2e8160630",
+  "role": "s7_quan_cov04_78a2e8160630_runtime",
+  "pgVersion": "14.24",
+  "roles": [
+    {
+      "rolname": "s7_quan_cov04_78a2e8160630_runtime",
+      "rolsuper": false,
+      "rolinherit": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": true
+    }
+  ],
+  "membership": [],
+  "grants": [
+    {
+      "table_name": "analytics_snapshots",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "answer_options",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "answer_options",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "answers",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "answers",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "audit_logs",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "courses",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "enrollments",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "enrollments",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lesson_progress",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lessons",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "modules",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "options",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "questions",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "quizzes",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "submissions",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "submissions",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "users",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "video_assets",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "watch_sessions",
+      "privilege_type": "SELECT"
+    }
+  ],
+  "columnGrants": [
+    {
+      "table_name": "analytics_snapshots",
+      "column_name": "course_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "analytics_snapshots",
+      "column_name": "created_at",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "analytics_snapshots",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "analytics_snapshots",
+      "column_name": "metric_type",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "analytics_snapshots",
+      "column_name": "metric_value",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "analytics_snapshots",
+      "column_name": "period_end",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "analytics_snapshots",
+      "column_name": "period_start",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "answer_options",
+      "column_name": "answer_id",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "answer_options",
+      "column_name": "answer_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "answer_options",
+      "column_name": "option_id",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "answer_options",
+      "column_name": "option_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "awarded_points",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "awarded_points",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "id",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "question_id",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "question_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "selected_option_id",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "selected_option_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "submission_id",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "submission_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "action",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "actor_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "created_at",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "resource_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "resource_type",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "category",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "created_at",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "description",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "instructor_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "status",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "title",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "completed_at",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "completed_at",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "course_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "course_id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "enrolled_at",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "enrolled_at",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "status",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "status",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "student_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "enrollments",
+      "column_name": "student_id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "completed",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "completed",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "completed",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "id",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "last_position",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "last_position",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "last_position",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "lesson_id",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "lesson_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "lesson_id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "percent",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "percent",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "percent",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "student_id",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "student_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "student_id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "updated_at",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "updated_at",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "column_name": "updated_at",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lessons",
+      "column_name": "content",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lessons",
+      "column_name": "content_url",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lessons",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lessons",
+      "column_name": "id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lessons",
+      "column_name": "module_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lessons",
+      "column_name": "order_index",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lessons",
+      "column_name": "required",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lessons",
+      "column_name": "title",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lessons",
+      "column_name": "type",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "modules",
+      "column_name": "course_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "modules",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "modules",
+      "column_name": "order_index",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "modules",
+      "column_name": "title",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "options",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "options",
+      "column_name": "is_correct",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "options",
+      "column_name": "question_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "options",
+      "column_name": "text",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "questions",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "questions",
+      "column_name": "order_index",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "questions",
+      "column_name": "points",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "questions",
+      "column_name": "quiz_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "questions",
+      "column_name": "text",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "questions",
+      "column_name": "type",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "lesson_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "max_attempts",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "status",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "title",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "attempt_no",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "attempt_no",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "quiz_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "quiz_id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "score",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "score",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "status",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "status",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "student_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "student_id",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "submitted_at",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "submissions",
+      "column_name": "submitted_at",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "users",
+      "column_name": "created_at",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "users",
+      "column_name": "email",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "users",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "users",
+      "column_name": "name",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "users",
+      "column_name": "password_hash",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "users",
+      "column_name": "role",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "users",
+      "column_name": "status",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "video_assets",
+      "column_name": "duration",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "video_assets",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "video_assets",
+      "column_name": "lesson_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "video_assets",
+      "column_name": "status",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "video_assets",
+      "column_name": "storage_url",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "watch_sessions",
+      "column_name": "ended_at",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "watch_sessions",
+      "column_name": "id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "watch_sessions",
+      "column_name": "max_position",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "watch_sessions",
+      "column_name": "session_watch_seconds",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "watch_sessions",
+      "column_name": "started_at",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "watch_sessions",
+      "column_name": "student_id",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "watch_sessions",
+      "column_name": "tracking_started_at",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "watch_sessions",
+      "column_name": "video_id",
+      "privilege_type": "SELECT"
+    }
+  ]
+}

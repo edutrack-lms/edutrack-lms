@@ -2,6 +2,14 @@
 
 Refs #47 #48 #49. Kết quả dưới đây gắn với candidate **94b3f4127e9e34a51236275013eb861c8b98e12f** của PR #176; không phải kết luận toàn Sprint 7/8 PASS.
 
+## Delta mới nhất — source dbf078e
+
+Linh đã khôi phục frozen oracle đúng hash `07ef9242...`, tách raw sang `docs/sprint7-supplementary-ground-truth.md` tại **dbf078e01606421199c018584f4fd200ca611c26**, SHA-256 **0c93b68732d860fd9101052a5a65015a4085b0f7e34f7d396b12589c8ed3ceae**. File mới đồng thời chốt module/options/enrollment/submission IDs, yêu cầu chọn sai OptionB và progress video90%/90%/50%, khác các technical defaults của nguồn703faaf.
+
+Vì input đổi, Quân chỉ replay lại ba ca bị ảnh hưởng trên hai schema mới: **[44/44 assertions, 6 HTTP, 0 fail](q09-dbf078e/report.json)**, gồm thêm đúng endpoint `/analytics/quizzes` (submittedStudents2, averageScore60, passRate50). Giữ application94b3f412, hai clock14Z/12Z, không chạy lại accepted A/B/C/D hoặc bốn baseline NFR-01. [Raw](q09-dbf078e/raw.json), [expected](q09-dbf078e/expected.json), [captures](q09-dbf078e/captures.json), [transcription cần Linh peer](q09-dbf078e/transcription.json); bảng snapshot chứng minh fields/IDs được nạp đúng, grading chưa có score/answers trước POST và risk GET không đổi16bảng. Nguồn703faaf/40assertions bên dưới là lịch sử, không đổi nhãn sang dbf078e.
+
+Tái tạo lượt mới dùng runner/config mẫu tại `q09-dbf078e/`, Git blob producer `dbf078e:docs/sprint7-supplementary-ground-truth.md` và hash0c93...; tên file mount trong private directory vẫn là `producer-ground-truth.md`. Các lựa chọn vận hành chưa được producer nêu vẫn ghi rõ trong transcription; trạng thái tiếp tục **PENDING_TRANSCRIPTION_PEER**, không tự nhận full Sprint PASS.
+
 ## CI và Compose
 
 - [CI binding](pr176-ci-binding.json): cả 4 job xanh. Event head `94b3f412...`; log của từng job xác nhận checkout thực `4d38f3145b3a28ee6bfe31c10de3aa707c101d7a`, ref `pull/176/merge`. Không gán số test local cho CI.

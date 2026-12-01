@@ -3,7 +3,7 @@
   "entries": [
     {
       "path": "README.md",
-      "sha256": "57857514b932a810f35b838f003bd7d9c2fedb10c3127611850390bb84279253"
+      "sha256": "9388f8c8adfee72af9d9667dc5efe1dadb39381574e1a6aa3229f60b66e02f27"
     },
     {
       "path": "candidate-api-smoke.json",
@@ -268,6 +268,66 @@
     {
       "path": "q09/transcription.json",
       "sha256": "fef8f15544405e160b7354f44c346e44832ed7dad4a530459a15fe866eda36a4"
+    },
+    {
+      "path": "q09-dbf078e/assertions.json",
+      "sha256": "4bf3fddbb2685d67fa629a33d4766b3c4a522ea626b0a45ed9d264867a0ec225"
+    },
+    {
+      "path": "q09-dbf078e/captures.json",
+      "sha256": "50f78f84ced67a4ae72e18a447db44a7c236d3326840ebc33ef3fe3549cd2cf5"
+    },
+    {
+      "path": "q09-dbf078e/config.example.json",
+      "sha256": "87b931ad714e98f1b36c25dabccfade014e2250a32bf6be4655445b6b4216b43"
+    },
+    {
+      "path": "q09-dbf078e/expected.json",
+      "sha256": "e46ac57480c6d298a9fba7161acb2f920bfae68263a51e3db4804cf8392be517"
+    },
+    {
+      "path": "q09-dbf078e/grading-after.json",
+      "sha256": "3f5cf1f3d1714e8de24c0676ee344e28c732e3139db18ccad71e92f5df9e6ad6"
+    },
+    {
+      "path": "q09-dbf078e/grading-before.json",
+      "sha256": "f56aec78c14b4d4758f8bcf750dd498959bbd2820c5d9d4e7779f25105ddf41b"
+    },
+    {
+      "path": "q09-dbf078e/grading-db-public.json",
+      "sha256": "af97fb4ed2f37ed08c015b13143df872acdf5e54db03291005834dd57b317172"
+    },
+    {
+      "path": "q09-dbf078e/manifest.json",
+      "sha256": "e11020ec7bbbbc19ad7bad610fd93f0122845871605dbe39858bb0a28fb44d3c"
+    },
+    {
+      "path": "q09-dbf078e/raw.json",
+      "sha256": "d5545db483faadba90a5c4ea71b6dee7d9456995fc7317c7969cd2b8691a17f8"
+    },
+    {
+      "path": "q09-dbf078e/replay.cjs",
+      "sha256": "912d25286b2a54d20201471aa7172f0c764373b6b8b906cd45e905b4861f4daa"
+    },
+    {
+      "path": "q09-dbf078e/report.json",
+      "sha256": "01e4b86f1fdb6ff4f803376801d6aa7e8c45c95a2c8b621dd50ee0caf0b80c47"
+    },
+    {
+      "path": "q09-dbf078e/time-after.json",
+      "sha256": "c61ea27e8cef6169d450e32bcc0b3e20df068114acc24aa66e63bf289f0a1893"
+    },
+    {
+      "path": "q09-dbf078e/time-before.json",
+      "sha256": "c61ea27e8cef6169d450e32bcc0b3e20df068114acc24aa66e63bf289f0a1893"
+    },
+    {
+      "path": "q09-dbf078e/time-db-public.json",
+      "sha256": "13805dc71424abef40ddf4275e5d769d8fa46706479d4896ef8b3183c1efe2dd"
+    },
+    {
+      "path": "q09-dbf078e/transcription.json",
+      "sha256": "40964d0f1b9881b7db6b3ad601c051c02cb4b2a602bd434fe9c8fb74784dbf06"
     },
     {
       "path": "q09-image-source-binding.json",
