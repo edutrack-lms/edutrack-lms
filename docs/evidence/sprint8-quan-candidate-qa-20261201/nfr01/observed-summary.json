@@ -1,0 +1,73 @@
+{
+  "purpose": "CANDIDATE_QUALIFICATION_PENDING_PEER",
+  "checkoutSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "profiles": [
+    {
+      "profile": "catalog",
+      "replica": 1,
+      "requestsMeasured": 10000,
+      "p95Ms": 202.4875830000001,
+      "errors": 0,
+      "concurrencyValid": true,
+      "result": "METRICS_PASS_PENDING_ENVIRONMENT_REVIEW"
+    },
+    {
+      "profile": "course_progress_self",
+      "replica": 1,
+      "requestsMeasured": 10000,
+      "p95Ms": 316.99112500000047,
+      "errors": 0,
+      "concurrencyValid": true,
+      "result": "METRICS_PASS_PENDING_ENVIRONMENT_REVIEW"
+    },
+    {
+      "profile": "lesson_read_student",
+      "replica": 1,
+      "requestsMeasured": 10000,
+      "p95Ms": 298.3240000000078,
+      "errors": 0,
+      "concurrencyValid": true,
+      "result": "METRICS_PASS_PENDING_ENVIRONMENT_REVIEW"
+    },
+    {
+      "profile": "course_progress_owner",
+      "replica": 1,
+      "requestsMeasured": 10000,
+      "p95Ms": 288.27649999999994,
+      "errors": 0,
+      "concurrencyValid": true,
+      "result": "METRICS_PASS_PENDING_ENVIRONMENT_REVIEW"
+    }
+  ],
+  "measuredRequests": 40000,
+  "warmupRequests": 2000,
+  "reportCoverage": {
+    "present": 4,
+    "required": 57,
+    "missing": 53
+  },
+  "fullNfr01Accepted": false,
+  "baselineClean": null,
+  "environmentReview": "PENDING",
+  "authSingleWaveProbe": {
+    "kind": "NFR01_AUTH_SINGLE_WAVE_PROBE_V1",
+    "requests": 500,
+    "http200": 236,
+    "deadlineExceeded30s": 264,
+    "result": "FAIL",
+    "scope": "one wave qualification on SUT2CPU, not full campaign report",
+    "bcryptCostUnchanged": 12
+  },
+  "overallAcceptance": "NOT_ACCEPTED_AUTH_PROBE_FAILURE_AND_COVERAGE_ENVIRONMENT_PENDING",
+  "capacityProbe4Cpu": {
+    "kind": "NFR01_AUTH_SINGLE_WAVE_PROBE_V1",
+    "requests": 500,
+    "http200": 478,
+    "deadlineExceeded30s": 22,
+    "observedP95Ms": 29771.665347,
+    "result": "FAIL",
+    "sameBcryptCost12": true,
+    "officialCampaignReport": false
+  },
+  "userRetainedExistingCriteria": true
+}

@@ -1,0 +1,198 @@
+{
+  "purpose": "Resource observation for failed single-wave auth probe; CPU cause requires peer/profiling",
+  "captureStartedAt": "2026-12-01T05:27:05.593Z",
+  "completedAt": "2026-12-01T05:27:35.763Z",
+  "CPU_percent_per_logical_core_100": {
+    "edutrack-s8-quan-nfr-auth": {
+      "samples": 16,
+      "median": 199.765,
+      "max": 203.66
+    },
+    "edutrack-s8-quan-test-d0ef4c2a27": {
+      "samples": 16,
+      "median": 0.305,
+      "max": 10.81
+    },
+    "edutrack-s8-quan-nfr-auth-generator": {
+      "samples": 15,
+      "median": 0.52,
+      "max": 74.19
+    }
+  },
+  "drain": {
+    "observations": [
+      {
+        "atEpochMs": 1796102856115,
+        "cpuTicks": 6123,
+        "deltaTicks": null
+      },
+      {
+        "atEpochMs": 1796102857232,
+        "cpuTicks": 6352,
+        "deltaTicks": 229
+      },
+      {
+        "atEpochMs": 1796102858322,
+        "cpuTicks": 6568,
+        "deltaTicks": 216
+      },
+      {
+        "atEpochMs": 1796102859427,
+        "cpuTicks": 6788,
+        "deltaTicks": 220
+      },
+      {
+        "atEpochMs": 1796102860535,
+        "cpuTicks": 7005,
+        "deltaTicks": 217
+      },
+      {
+        "atEpochMs": 1796102861630,
+        "cpuTicks": 7222,
+        "deltaTicks": 217
+      },
+      {
+        "atEpochMs": 1796102862725,
+        "cpuTicks": 7436,
+        "deltaTicks": 214
+      },
+      {
+        "atEpochMs": 1796102863832,
+        "cpuTicks": 7658,
+        "deltaTicks": 222
+      },
+      {
+        "atEpochMs": 1796102864929,
+        "cpuTicks": 7873,
+        "deltaTicks": 215
+      },
+      {
+        "atEpochMs": 1796102866026,
+        "cpuTicks": 8089,
+        "deltaTicks": 216
+      },
+      {
+        "atEpochMs": 1796102867212,
+        "cpuTicks": 8318,
+        "deltaTicks": 229
+      },
+      {
+        "atEpochMs": 1796102868339,
+        "cpuTicks": 8544,
+        "deltaTicks": 226
+      },
+      {
+        "atEpochMs": 1796102869436,
+        "cpuTicks": 8764,
+        "deltaTicks": 220
+      },
+      {
+        "atEpochMs": 1796102870539,
+        "cpuTicks": 8980,
+        "deltaTicks": 216
+      },
+      {
+        "atEpochMs": 1796102871627,
+        "cpuTicks": 9195,
+        "deltaTicks": 215
+      },
+      {
+        "atEpochMs": 1796102872734,
+        "cpuTicks": 9415,
+        "deltaTicks": 220
+      },
+      {
+        "atEpochMs": 1796102873843,
+        "cpuTicks": 9636,
+        "deltaTicks": 221
+      },
+      {
+        "atEpochMs": 1796102874930,
+        "cpuTicks": 9849,
+        "deltaTicks": 213
+      },
+      {
+        "atEpochMs": 1796102876031,
+        "cpuTicks": 10066,
+        "deltaTicks": 217
+      },
+      {
+        "atEpochMs": 1796102877132,
+        "cpuTicks": 10285,
+        "deltaTicks": 219
+      },
+      {
+        "atEpochMs": 1796102878242,
+        "cpuTicks": 10504,
+        "deltaTicks": 219
+      },
+      {
+        "atEpochMs": 1796102879336,
+        "cpuTicks": 10719,
+        "deltaTicks": 215
+      },
+      {
+        "atEpochMs": 1796102880429,
+        "cpuTicks": 10934,
+        "deltaTicks": 215
+      },
+      {
+        "atEpochMs": 1796102881620,
+        "cpuTicks": 11164,
+        "deltaTicks": 230
+      },
+      {
+        "atEpochMs": 1796102882841,
+        "cpuTicks": 11403,
+        "deltaTicks": 239
+      },
+      {
+        "atEpochMs": 1796102883934,
+        "cpuTicks": 11620,
+        "deltaTicks": 217
+      },
+      {
+        "atEpochMs": 1796102885104,
+        "cpuTicks": 11843,
+        "deltaTicks": 223
+      },
+      {
+        "atEpochMs": 1796102886231,
+        "cpuTicks": 12076,
+        "deltaTicks": 233
+      },
+      {
+        "atEpochMs": 1796102887327,
+        "cpuTicks": 12292,
+        "deltaTicks": 216
+      },
+      {
+        "atEpochMs": 1796102888515,
+        "cpuTicks": 12516,
+        "deltaTicks": 224
+      },
+      {
+        "atEpochMs": 1796102889605,
+        "cpuTicks": 12708,
+        "deltaTicks": 192
+      },
+      {
+        "atEpochMs": 1796102890712,
+        "cpuTicks": 12709,
+        "deltaTicks": 1
+      },
+      {
+        "atEpochMs": 1796102891809,
+        "cpuTicks": 12710,
+        "deltaTicks": 1
+      },
+      {
+        "atEpochMs": 1796102892922,
+        "cpuTicks": 12711,
+        "deltaTicks": 1
+      }
+    ],
+    "quietObserved": true,
+    "criterion": "Three consecutive one-second observations with <=3 CPU ticks; diagnostic quiescence observation, not independent host acceptance."
+  }
+}

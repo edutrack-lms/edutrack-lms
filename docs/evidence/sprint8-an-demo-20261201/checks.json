@@ -1,0 +1,732 @@
+{
+  "kind": "AN_S8_DEMO_LOCAL_CANDIDATE_PRECHECK",
+  "date": "2026-12-01",
+  "timezone": "Asia/Bangkok",
+  "environment": "Windows Chrome → WSL2 Docker Compose → Nginx/Backend/PostgreSQL test volume",
+  "applicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "frontendTreeSha": "f67efc022a21bfff9599d0b8c7674ba51254cb5e",
+  "harnessCheckoutSha": "d8efaa3b6f54708bdd854228037f826182667cd9",
+  "targetAcceptance": "NOT_RUN_ON_QUAN_MAC",
+  "releaseCandidateFrozen": false,
+  "wholeSprintAccepted": false,
+  "runnerSha256": {
+    "demo-compose.cjs": "289118a3593946c3a0ade91825f2a6bec2db9f0338046f23003a1cc332408050",
+    "demo-fixture.cjs": "62b7c7570e9bd8384bf6404d44cb3130fe7363907941cbd33f96a0ea05358cd4",
+    "../sprint7/ui-supplemental.cjs": "70753cc1e080b69ec709316bdb169f432fdb54c690be26017da6777ef1e025e1"
+  },
+  "origin": "http://127.0.0.1:5183",
+  "project": "edutrack-s7-ac11-d76c6738",
+  "checks": [
+    {
+      "id": "A01-MEDIA",
+      "route": "/",
+      "role": "guest",
+      "viewport": null,
+      "input": "Synthetic local MP4, Range and exact bytes",
+      "expected": {
+        "sha256": "a51b47f05497500a4511db05f9d8b9b5986f41ecc2a9d821dcea66445a8f2ab6",
+        "range": 206
+      },
+      "actual": {
+        "sha256": "a51b47f05497500a4511db05f9d8b9b5986f41ecc2a9d821dcea66445a8f2ab6",
+        "range": 206
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A01-ROLES",
+      "route": "/",
+      "role": "guest",
+      "viewport": null,
+      "input": "Roles returned by real login and /auth/me, not localStorage elevation",
+      "expected": [
+        "instructor",
+        "instructor",
+        "admin",
+        "student"
+      ],
+      "actual": [
+        "instructor",
+        "instructor",
+        "admin",
+        "student"
+      ],
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-CATALOG-360",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 360,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-ENROLL-360",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 360,
+      "input": "Three trusted UI clicks from Dashboard; real POST enroll",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-DETAIL-360",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 360,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-CATALOG-375",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 375,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-ENROLL-375",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 375,
+      "input": "Three trusted UI clicks from Dashboard; real POST enroll",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-DETAIL-375",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 375,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-CATALOG-768",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 768,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-ENROLL-768",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 768,
+      "input": "Three trusted UI clicks from Dashboard; real POST enroll",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-DETAIL-768",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 768,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-CATALOG-1440",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 1440,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-ENROLL-1440",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 1440,
+      "input": "Three trusted UI clicks from Dashboard; real POST enroll",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-DETAIL-1440",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 1440,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-CATALOG-1920",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 1920,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-ENROLL-1920",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 1920,
+      "input": "Three trusted UI clicks from Dashboard; real POST enroll",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-DETAIL-1920",
+      "route": "/student/dashboard → /courses → /courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 1920,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-GUEST-RETURN",
+      "route": "/courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196 → /login → course",
+      "role": "guest/student",
+      "viewport": 375,
+      "input": "Real login returns to requested course without automatic enrollment",
+      "expected": {
+        "returned": true,
+        "enrollPosts": 0
+      },
+      "actual": {
+        "returned": true,
+        "enrollPosts": 0
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A02-GET-ONLY-RETRY-201",
+      "route": "/courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 1440,
+      "input": "Abort one GET transport after real POST 201; retry must not POST",
+      "expected": {
+        "acceptedStatus": 201,
+        "browserEnrollPosts": 1
+      },
+      "actual": {
+        "acceptedStatus": 201,
+        "browserEnrollPosts": 1
+      },
+      "result": "PASS",
+      "scope": "REAL_API_WITH_ONE_ABORTED_GET_CONTROL"
+    },
+    {
+      "id": "A02-GET-ONLY-RETRY-409",
+      "route": "/courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 1440,
+      "input": "Abort one GET transport after real POST 409; retry must not POST",
+      "expected": {
+        "acceptedStatus": 409,
+        "browserEnrollPosts": 1
+      },
+      "actual": {
+        "acceptedStatus": 409,
+        "browserEnrollPosts": 1
+      },
+      "result": "PASS",
+      "scope": "REAL_API_WITH_ONE_ABORTED_GET_CONTROL"
+    },
+    {
+      "id": "E2E-01",
+      "route": "course/student/instructor/admin",
+      "role": "multiple real logged-in roles",
+      "viewport": 1440,
+      "input": "Tạo/publish bằng API; học viên enroll, phát, pause và mở lại qua UI",
+      "expected": {
+        "draft": "draft",
+        "unpublishedStatus": 404,
+        "published": "published",
+        "asset": "ready",
+        "enroll": 201,
+        "save": 200,
+        "resumed": true
+      },
+      "actual": {
+        "draft": "draft",
+        "unpublishedStatus": 404,
+        "published": "published",
+        "asset": "ready",
+        "enroll": 201,
+        "save": 200,
+        "resumed": true
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "E2E-02",
+      "route": "course/student/instructor/admin",
+      "role": "multiple real logged-in roles",
+      "viewport": 1440,
+      "input": "Học viên chọn đúng câu 3 điểm, sai câu 2 điểm. Quiz bắt buộc, video chưa hoàn thành.",
+      "expected": {
+        "result": "60",
+        "passed": "ĐẠT (PASSED)",
+        "quizProgress": 100,
+        "courseProgress": 50,
+        "histogram": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "dashboardScore": "60 / 100",
+        "dashboardPass": "100%"
+      },
+      "actual": {
+        "result": "60",
+        "passed": "ĐẠT (PASSED)",
+        "quizProgress": 100,
+        "courseProgress": 50,
+        "histogram": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "dashboardScore": "60 / 100",
+        "dashboardPass": "100%"
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "E2E-03",
+      "route": "course/student/instructor/admin",
+      "role": "multiple real logged-in roles",
+      "viewport": 1440,
+      "input": "Hai instructor, admin và học viên trước/sau ADVANCED_ANALYTICS_ENABLED=false",
+      "expected": {
+        "ownership": true,
+        "adminBoth": true,
+        "on": [
+          403,
+          403,
+          403,
+          403,
+          200,
+          200
+        ],
+        "off": [
+          403,
+          503,
+          503,
+          200,
+          200
+        ],
+        "errors": 4,
+        "kpis": 6,
+        "enrolled": true
+      },
+      "actual": {
+        "ownership": true,
+        "adminBoth": true,
+        "on": [
+          403,
+          403,
+          403,
+          403,
+          200,
+          200
+        ],
+        "off": [
+          403,
+          503,
+          503,
+          200,
+          200
+        ],
+        "errors": 4,
+        "kpis": 6,
+        "enrolled": true
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A04-QUIZ-NO-EARLY-ANSWER-REVEAL",
+      "route": "/courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 1440,
+      "input": "Enrolled student before submitting",
+      "expected": false,
+      "actual": false,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A04-GRADE-60",
+      "route": "/courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 1440,
+      "input": "3/5 earned points, quiz required, video not complete",
+      "expected": {
+        "score": "60",
+        "coursePercent": 50
+      },
+      "actual": {
+        "score": "60",
+        "coursePercent": 50
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A04-QUIZ-STICKY",
+      "route": "/courses/e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "role": "student",
+      "viewport": 1440,
+      "input": "Failed retake must preserve prior completion and best score basis",
+      "expected": {
+        "latestScore": "0",
+        "quizCompleted": true,
+        "coursePercent": 50
+      },
+      "actual": {
+        "latestScore": "0",
+        "quizCompleted": true,
+        "coursePercent": 50
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A05-INSTRUCTOR-360",
+      "route": "/instructor/dashboard",
+      "role": "instructor",
+      "viewport": 360,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A05-INSTRUCTOR-375",
+      "route": "/instructor/dashboard",
+      "role": "instructor",
+      "viewport": 375,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A05-INSTRUCTOR-768",
+      "route": "/instructor/dashboard",
+      "role": "instructor",
+      "viewport": 768,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A05-INSTRUCTOR-1440",
+      "route": "/instructor/dashboard",
+      "role": "instructor",
+      "viewport": 1440,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A05-INSTRUCTOR-1920",
+      "route": "/instructor/dashboard",
+      "role": "instructor",
+      "viewport": 1920,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A05-ADMIN-360",
+      "route": "/admin/dashboard",
+      "role": "admin",
+      "viewport": 360,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A05-ADMIN-375",
+      "route": "/admin/dashboard",
+      "role": "admin",
+      "viewport": 375,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A05-ADMIN-768",
+      "route": "/admin/dashboard",
+      "role": "admin",
+      "viewport": 768,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A05-ADMIN-1440",
+      "route": "/admin/dashboard",
+      "role": "admin",
+      "viewport": 1440,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A05-ADMIN-1920",
+      "route": "/admin/dashboard",
+      "role": "admin",
+      "viewport": 1920,
+      "input": "No document horizontal overflow after chart resize; tables may scroll internally",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "A01-FRESH-DEMO-READY",
+      "route": "/admin/dashboard",
+      "role": "admin",
+      "viewport": 1920,
+      "input": "Untouched student reserved for actual presentation; private credentials retained",
+      "expected": {
+        "enrolled": false,
+        "video": "ready",
+        "quiz": "published"
+      },
+      "actual": {
+        "enrolled": false,
+        "video": "ready",
+        "quiz": "published"
+      },
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    },
+    {
+      "id": "NO-PAGE-ERRORS",
+      "route": "/admin/dashboard",
+      "role": "admin",
+      "viewport": 1920,
+      "input": "All real UI flows, excluding deliberate network aborts",
+      "expected": [],
+      "actual": [],
+      "result": "PASS",
+      "scope": "REAL_COMPOSE_API_UI"
+    }
+  ],
+  "pageErrors": [],
+  "faultInjection": [
+    {
+      "id": "A02-GET-ONLY-RETRY-201",
+      "transportOnly": true,
+      "mockedResponse": false,
+      "abortedGets": 1
+    },
+    {
+      "id": "A02-GET-ONLY-RETRY-409",
+      "transportOnly": true,
+      "mockedResponse": false,
+      "abortedGets": 1
+    }
+  ],
+  "pending": [
+    "Mac target smoke/peer",
+    "Q08 release freeze/T07 pipeline",
+    "A07 final Mac handoff"
+  ],
+  "backupMachine": "NONE — latest Quan/user decision; do not invent a second-machine PASS",
+  "privateFixtureFile": "demo-fixture-b3bf7257.json",
+  "fixture": {
+    "suffix": "b3bf7257",
+    "title": "S8 Demo b3bf7257 — Video, Quiz và Analytics cho buổi bảo vệ EduTrack",
+    "courseId": "e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+    "moduleId": "f28abeab-7386-482b-ae13-8f13829a4c82",
+    "videoLessonId": "a41c5e8b-32bf-4da2-ac0b-8656ebd7bae5",
+    "quizLessonId": "c0c9bbb8-ec34-4793-a798-144a6b81c077",
+    "quizId": "485cacaf-86c4-42d9-8000-4380071737ac",
+    "questions": [
+      {
+        "id": "4d9eb011-feee-4894-84a7-0e0f7a0345c3",
+        "points": 3
+      },
+      {
+        "id": "d32a79ca-7514-4460-ba8f-e0275fcc8d0e",
+        "points": 2
+      }
+    ],
+    "mediaUrl": "http://127.0.0.1:5183/fixtures/lesson-120s.mp4",
+    "expected": {
+      "points": [
+        3,
+        2
+      ],
+      "totalPoints": 5,
+      "firstChoices": [
+        "A — Đúng",
+        "B — Sai"
+      ],
+      "score": 60,
+      "pass": true,
+      "afterQuizPercent": 50
+    }
+  },
+  "accounts": {
+    "instructor": {
+      "email": "s5.demo.instructor@example.test",
+      "role": "instructor"
+    },
+    "other": {
+      "email": "s7.local.other-instructor@example.test",
+      "role": "instructor"
+    },
+    "admin": {
+      "email": "s5.demo.admin@example.test",
+      "role": "admin"
+    },
+    "student": {
+      "email": "s5.demo.new@example.test",
+      "role": "student"
+    },
+    "fresh": {
+      "email": "s8.b3bf7257.fresh@demo.example.test",
+      "role": "student"
+    },
+    "guest": {
+      "email": "s8.b3bf7257.guest@demo.example.test",
+      "role": "student"
+    },
+    "retry201": {
+      "email": "s8.b3bf7257.retry201@demo.example.test",
+      "role": "student"
+    },
+    "retry409": {
+      "email": "s8.b3bf7257.retry409@demo.example.test",
+      "role": "student"
+    },
+    "quiz": {
+      "email": "s8.b3bf7257.quiz@demo.example.test",
+      "role": "student"
+    },
+    "width360": {
+      "email": "s8.b3bf7257.width360@demo.example.test",
+      "role": "student"
+    },
+    "width375": {
+      "email": "s8.b3bf7257.width375@demo.example.test",
+      "role": "student"
+    },
+    "width768": {
+      "email": "s8.b3bf7257.width768@demo.example.test",
+      "role": "student"
+    },
+    "width1440": {
+      "email": "s8.b3bf7257.width1440@demo.example.test",
+      "role": "student"
+    },
+    "width1920": {
+      "email": "s8.b3bf7257.width1920@demo.example.test",
+      "role": "student"
+    }
+  },
+  "chromium": "158.0.8127.38",
+  "counts": {
+    "pass": 38,
+    "fail": 0
+  },
+  "collectionComplete": true,
+  "fixtureRetained": true
+}

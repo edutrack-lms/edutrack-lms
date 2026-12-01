@@ -1,0 +1,7 @@
+{
+  "targetSystemIdentifier": "7714215769274408995",
+  "sourceSystemIdentifier": "7714147121465884706",
+  "distinctClusters": true,
+  "postgresRolePasswordsDumped": false,
+  "roleMapping": "Bootstrap postgres retained; application roles recreated from validated source attributes and private checkpoint secrets."
+}

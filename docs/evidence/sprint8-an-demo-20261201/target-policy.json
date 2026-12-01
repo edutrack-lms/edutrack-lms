@@ -1,0 +1,21 @@
+{
+  "source": "User supplied Quan update on 2026-12-01; supersedes workbook two-machine assumption",
+  "primaryDisplayName": "Mac Quân",
+  "operator": "Quân",
+  "backupMachine": null,
+  "macOrigin": "http://127.0.0.1:5173",
+  "localPrecheckOrigin": "http://127.0.0.1:5183",
+  "applicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "officialReleaseFrozen": false,
+  "pipeline178Accepted": false,
+  "backupPolicy": "Mac only; no USB/external drive",
+  "rpo": "Exactly frozen demo dataset",
+  "rtoTargetSeconds": 900,
+  "localPrecheckIsMacAcceptance": false,
+  "privateMacConfigReceived": false,
+  "references": [
+    "https://github.com/edutrack-lms/edutrack-lms/pull/176",
+    "https://github.com/edutrack-lms/edutrack-lms/pull/177",
+    "https://github.com/edutrack-lms/edutrack-lms/pull/178"
+  ]
+}

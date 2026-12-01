@@ -1,0 +1,8 @@
+[
+  {
+    "label": "raw total points",
+    "status": "PASS",
+    "expected": 20000,
+    "actual": 20000
+  }
+]

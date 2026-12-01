@@ -1,0 +1,151 @@
+{
+  "kind": "CANDIDATE_NODE22_GATEWAY_SMOKE_NOT_BROWSER_NOT_NFR",
+  "checkoutSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "project": "edutrack-s7-ac11-19649783",
+  "origin": "http://127.0.0.1:5173",
+  "startedAt": "2026-12-01T02:01:17.240Z",
+  "checks": [
+    {
+      "id": "GW-HEALTH",
+      "result": "PASS",
+      "frontendSpa": true,
+      "apiDbHealth": true
+    },
+    {
+      "id": "GW-MEDIA",
+      "result": "PASS",
+      "rangeStatus": 206,
+      "bytes": 32
+    },
+    {
+      "id": "GW-LESSON-STUDENT",
+      "result": "PASS",
+      "courseId": "1ad2af83-de44-5cd8-a5f0-63ec34066177",
+      "lessonId": "71fc885f-5a86-5b4c-ad85-bae8c8b64848",
+      "progress": null
+    },
+    {
+      "id": "GW-LESSON-OWNER",
+      "result": "PASS",
+      "progress": null
+    },
+    {
+      "id": "GW-PROGRESS-SUBJECT",
+      "result": "PASS",
+      "studentSelf": true,
+      "ownerSameStudent": true,
+      "adminSameStudent": true,
+      "courseProgress": {
+        "requiredLessons": 2,
+        "completedLessons": 0,
+        "percent": 0,
+        "completed": false
+      }
+    },
+    {
+      "id": "GW-AUTHORIZATION",
+      "result": "PASS",
+      "ownerMustSelectStudent": true,
+      "studentSelectorDenied": true,
+      "foreignDenied": true,
+      "guestDenied": true,
+      "errorNoStore": true
+    },
+    {
+      "id": "GW-SOURCE",
+      "result": "PASS",
+      "node22Linux": true,
+      "sourceFilesMatchArchive": true
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/lessons/71fc885f-5a86-5b4c-ad85-bae8c8b64848",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/lessons/71fc885f-5a86-5b4c-ad85-bae8c8b64848",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177/progress",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177/progress?studentId=6ae08c36-d986-5847-a12f-646b8edcf4c1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177/progress?studentId=6ae08c36-d986-5847-a12f-646b8edcf4c1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177/progress",
+      "status": 400
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177/progress?studentId=6ae08c36-d986-5847-a12f-646b8edcf4c1",
+      "status": 400
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177/progress?studentId=6ae08c36-d986-5847-a12f-646b8edcf4c1",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/lessons/71fc885f-5a86-5b4c-ad85-bae8c8b64848",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/lessons/71fc885f-5a86-5b4c-ad85-bae8c8b64848",
+      "status": 401
+    }
+  ],
+  "frontendBuild": "Docker cache reused; no new local Frontend82 claim",
+  "credentialsExported": false,
+  "runtime": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "files": {
+      "backend/index.js": "677fb987e48cad5eaf5a01616bf09e3941ab44b0eba5408d42fc18503824b257",
+      "backend/routes/content-read.routes.js": "5c90545ffc11093a215baf82f14ae6cbbf8f18c516588ad662482d9439ca260c",
+      "backend/services/content-read.service.js": "50a07f0334709147cea4c7d4d91f1f8fd96871c6d85401f009ad0e1b4d618876"
+    }
+  },
+  "completedAt": "2026-12-01T02:01:18.517Z",
+  "result": "PASS"
+}

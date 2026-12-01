@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: Aggregator refuses configuration drift and duplicate profiles
+ok 1 - Aggregator refuses configuration drift and duplicate profiles
+  ---
+  duration_ms: 3.53175
+  type: 'test'
+  ...
+# Subtest: Incomplete campaign never becomes full NFR-01 acceptance
+ok 2 - Incomplete campaign never becomes full NFR-01 acceptance
+  ---
+  duration_ms: 1.142542
+  type: 'test'
+  ...
+# Subtest: P95 strict boundary; failures and sparse/no concurrency cannot become PASS
+ok 3 - P95 strict boundary; failures and sparse/no concurrency cannot become PASS
+  ---
+  duration_ms: 0.46025
+  type: 'test'
+  ...
+# Subtest: Deterministic dataset isolates all 500 enrollment/quiz writes in every wave
+ok 4 - Deterministic dataset isolates all 500 enrollment/quiz writes in every wave
+  ---
+  duration_ms: 1355.833584
+  type: 'test'
+  ...
+# Subtest: New read profiles bind owner targets to actual enrollments and reject a fast wrong-subject response
+ok 5 - New read profiles bind owner targets to actual enrollments and reject a fast wrong-subject response
+  ---
+  duration_ms: 411.441625
+  type: 'test'
+  ...
+# Subtest: Real transport control reaches 500 overlapping requests; mock server is never product evidence
+ok 6 - Real transport control reaches 500 overlapping requests; mock server is never product evidence
+  ---
+  duration_ms: 121.202333
+  type: 'test'
+  ...
+# Subtest: Deadline, wrong status, aborted body and remote URLs fail closed
+ok 7 - Deadline, wrong status, aborted body and remote URLs fail closed
+  ---
+  duration_ms: 115.136292
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2096.84725

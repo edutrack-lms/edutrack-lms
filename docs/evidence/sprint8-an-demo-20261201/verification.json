@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-01",
+  "kind": "AN_ASSIGNMENT_LOCAL_PRECHECK_VERIFICATION",
+  "applicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "harnessBaseSha": "d8efaa3b6f54708bdd854228037f826182667cd9",
+  "counts": {
+    "pass": 38,
+    "fail": 0
+  },
+  "realApiNormalChecks": 36,
+  "controlledTransportChecks": 2,
+  "coreE2EGroups": 3,
+  "roleViewportChecks": 10,
+  "sourceWorkbookSha256": "f95d56529ffb53c04101b8d2c03df30c08d3a292d7eb4a6813c06d50e39af5dc",
+  "sourceWorkbookSheet": "Phân công",
+  "sourceWorkbookRange": "A42:J48",
+  "tasks": {
+    "A01": "LOCAL_READY_MAC_CONFIRM_PENDING",
+    "A02": "LOCAL_PASS",
+    "A03": "NO_LOCAL_PRODUCT_FIX_NEEDED_CHECKLIST_READY",
+    "A04": "LOCAL_PRECHECK_PASS_MAC_NOT_RUN",
+    "A05": "LOCAL_PRECHECK_PASS_MAC_NOT_RUN",
+    "A06": "NO_LOCAL_PRODUCT_FINDING_MAC_DELTA_PENDING",
+    "A07": "MAC_FINAL_HANDOFF_PENDING_NO_SECOND_MACHINE_BY_LATEST_DECISION"
+  },
+  "macExecution": "NOT_RUN",
+  "releaseFreeze": "PENDING_Q08_T07",
+  "backupMachine": null,
+  "historicalFilesModified": false,
+  "credentialsPublished": false,
+  "privacyFindings": 0,
+  "imageSourceFilesVerified": 49,
+  "migrationsVerified": 6,
+  "composeBuildStart": "PASS",
+  "noNewBackendRegressionOrNfrRun": true,
+  "runnerHashesVerified": true,
+  "imageSourceBindingSha256": "bc7e834b435fe232056b6dc7395f961765edaff820e99579318d0fb47996fdac",
+  "reportSha256": "5972a7f38270a1ca6794a7694bf8722d16bd0ef8e81e3cc012b9b3d5e7c60048",
+  "screenshots": [
+    "admin-1440.jpg",
+    "admin-1920.jpg",
+    "admin-360.jpg",
+    "admin-375.jpg",
+    "admin-768.jpg",
+    "e2e-admin-feature-off.jpg",
+    "e2e-quiz-result.jpg",
+    "instructor-1440.jpg",
+    "instructor-1920.jpg",
+    "instructor-360.jpg",
+    "instructor-375.jpg",
+    "instructor-768.jpg",
+    "quiz-sticky.jpg",
+    "student-1440.jpg",
+    "student-1920.jpg",
+    "student-360.jpg",
+    "student-375.jpg",
+    "student-768.jpg"
+  ],
+  "retainedEnvironment": {
+    "origin": "http://127.0.0.1:5183",
+    "volumePolicy": "PRESERVE",
+    "advancedFlagRestored": true,
+    "freshStudentUnenrolled": true
+  },
+  "supplementaryReadyCaptures": {
+    "count": 4,
+    "acceptanceChecksAdded": 0,
+    "reference": "ready-captures.json",
+    "originalScreenshotsPreserved": true
+  },
+  "privateHandling": {
+    "directory": "0700",
+    "files": "0600",
+    "publicSecretMatches": 0,
+    "advancedFlagRestored": true
+  },
+  "visualReview": {
+    "reviewed": [
+      "student-360.jpg",
+      "admin-375.jpg"
+    ],
+    "findings": [],
+    "note": "Lazy-chart still captures followed up separately after loading; no product code change."
+  }
+}

@@ -16,7 +16,7 @@ Trạng thái: **WAITING_FOR_TEST_HOST**. Chưa có hạ tầng được cấp; 
 | Dataset | `s8-nfr01-v1`, clock `2026-11-25T00:00:00.000Z`, fingerprint `4e4b2cd731680a2045e0fce819102bff9952b5e9a50839a259a28e15743aed81` | PREPARED; tạo mới trên host đo |
 | Fresh baseline | Schema/fixture/output mới cho mỗi profile × replica; trace tạo mới, rows/default fields, role grants/indexes và after-state; `baselineClean` cần peer, không tự đổi true từ counts | PENDING |
 | Monitoring | Generator CPU/RSS/event loop, SUT CPU/RSS/event loop và pool queue; DB CPU/RAM/I/O/locks/connections; timestamp bao trùm cửa sổ đo và SHA/hash liên kết | PENDING |
-| Phạm vi ký nhận | 16 profile đã định nghĩa; hai GET chưa triển khai và các API ngoài phạm vi còn cần quyết định coverage trước kết luận toàn NFR-01 | PENDING |
+| Phạm vi ký nhận | Cập nhật01/12:19profile/18operation gồm hai GET API-01; các API ngoài phạm vi còn cần quyết định coverage trước kết luận toàn NFR-01 | PENDING |
 
 Giới hạn FD 2.048 là điều kiện chuẩn bị cho 500 socket HTTP cộng kết nối theo dõi; vẫn phải quan sát tài nguyên thực tế. Không tự tăng cấu hình hệ thống hoặc mua host. Các lệnh runner hiện tại dùng HTTP/TCP loopback: nếu chọn nhiều host với remote URL, phải sửa guard/protocol và review trước, không bỏ guard để chạy.
 
@@ -27,7 +27,7 @@ Giới hạn FD 2.048 là điều kiện chuẩn bị cho 500 socket HTTP cộng
 3. Khởi động SUT bằng `start-local.cjs`, đối chiếu nguồn/cấu hình, bật monitoring cho generator/SUT/DB. Chạy `run.cjs ... --execute` theo README; không cần dựng campaign 1.000 VU của #46.
 4. Đo từng endpoint riêng: 500 request mỗi wave, 1 warmup + 20 wave đo, 3 replica mới. Mỗi wave phải thực sự có 500 HTTP request chồng lấp; thiếu overlap là INVALID. TCP preconnect nằm ngoài latency; đây là burst với keep-alive, không phải 500 request giữ liên tục hay TLS/public-network benchmark.
 5. Ghi P50/P95/P99/max, status/error counts, concurrency/overlap, SHA và sample hashes theo endpoint/replica. Tất cả lỗi/timeout ở trong số đo. Chỉ đạt metrics khi P95 **< 500 ms**, ít nhất 95% request dưới 500 ms và zero unexpected errors; không gộp endpoint hoặc lấy median để che fail.
-6. Gộp đủ 48 report qua `aggregate.cjs`; peer tài nguyên, baseline và coverage. Bất kỳ phần nào chưa xác minh giữ `fullNfr01Accepted=false`.
+6. Gộp đủ 57 report qua `aggregate.cjs`; peer tài nguyên, baseline và coverage. Bộ48report là nguồn cũ16profile, không đổi nhãn sang lượt mới. Bất kỳ phần nào chưa xác minh giữ `fullNfr01Accepted=false`.
 
 ## Tối ưu sau baseline
 

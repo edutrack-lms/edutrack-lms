@@ -1,0 +1,9 @@
+{
+  "recoveryVerification": "PASS",
+  "operatorExitCode": 1,
+  "postRecoveryFailure": "FileExistsError on prior global metadata pointer, after report save and source frontend restored",
+  "recoveryReplayedForRepair": false,
+  "operatorExecutedSha256": "4ea5ac5615cac38e83d001e9233a78a9a3a5821157f61bd43b3f06d7700795b7",
+  "operatorFixedSha256": "0c26a70a3fc251093157b715134f035e58ff0d5f861a6cb916f0c467407236d6",
+  "fixedOperatorExecution": "NOT_RUN; only metadata writing changed"
+}

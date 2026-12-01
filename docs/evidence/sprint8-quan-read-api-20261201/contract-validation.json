@@ -1,0 +1,15 @@
+{
+  "kind": "OPENAPI_RESPONSE_SCHEMA_AND_REFERENCE_VALIDATION",
+  "validator": "jsonschema 4.23.0",
+  "schemaDialect": "Draft 2020-12",
+  "httpCapturesValidated": 15,
+  "negativeSchemaControls": [
+    "legacy-video-url",
+    "quiz-answer-field",
+    "string-progress-percent"
+  ],
+  "internalReferencesResolved": 215,
+  "srs12_1OperationsPresentInOpenapi": 13,
+  "scope": "Response schemas, internal refs and SRS presence; not an entire OpenAPI meta-schema audit or business oracle",
+  "newBenchmark": false
+}

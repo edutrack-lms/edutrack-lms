@@ -1,0 +1,10 @@
+{
+  "kind": "CLEAN_GIT_ARCHIVE_CANDIDATE_NOT_FINAL_RELEASE",
+  "checkoutSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "archiveSha256": "12ee02aaa9022a075d1c0137a0192d4ef45772eb42353a79e43e44e5535d38d6",
+  "backendTree": "c44849e775178063029e24aba1ac6b88b43e329b",
+  "frontendTree": "f67efc022a21bfff9599d0b8c7674ba51254cb5e",
+  "sourceDirectory": "/private/tmp/quan-execution-20261201/candidate-source",
+  "candidatePrivateDirectory": "/private/tmp/edutrack-s8-quan-demo-20261201-94b3f41",
+  "existingProjectChanged": false
+}

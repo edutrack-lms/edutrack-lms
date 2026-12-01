@@ -1,0 +1,1107 @@
+{
+  "analytics_snapshots": [],
+  "answer_options": [
+    {
+      "answer_id": "091bfb4f-60c1-4c93-bf7f-edfd92db7673",
+      "option_id": "e4310000-0000-4000-8000-000000000014"
+    },
+    {
+      "answer_id": "15be5e8f-b482-4b78-ba2a-88758e6089e6",
+      "option_id": "e4320000-0000-4000-8000-000000000020"
+    },
+    {
+      "answer_id": "1ad93f0e-b21a-4680-891b-953c7685636d",
+      "option_id": "e4320000-0000-4000-8000-000000000015"
+    },
+    {
+      "answer_id": "1f8b7cad-62ac-485f-9847-f52147256bc2",
+      "option_id": "e4310000-0000-4000-8000-000000000013"
+    },
+    {
+      "answer_id": "20bf799e-70ac-401d-b92b-30d1cba62ba7",
+      "option_id": "e4310000-0000-4000-8000-000000000010"
+    },
+    {
+      "answer_id": "21756777-2570-485d-ac83-c1101a399d52",
+      "option_id": "e4320000-0000-4000-8000-000000000022"
+    },
+    {
+      "answer_id": "2d201e00-f13c-4ce4-bba7-a1e496da451b",
+      "option_id": "e4310000-0000-4000-8000-000000000012"
+    },
+    {
+      "answer_id": "31d0287b-f273-4023-bb24-87c4ece072b4",
+      "option_id": "e4320000-0000-4000-8000-000000000017"
+    },
+    {
+      "answer_id": "36656db4-5c3d-4ca3-94ad-a569f01d3309",
+      "option_id": "e4320000-0000-4000-8000-000000000023"
+    },
+    {
+      "answer_id": "47fc17c1-ee29-4de3-b0ba-3be34c4f45b6",
+      "option_id": "e4310000-0000-4000-8000-000000000003"
+    },
+    {
+      "answer_id": "4f194b47-1c57-4d45-9860-a58151638930",
+      "option_id": "e4310000-0000-4000-8000-000000000004"
+    },
+    {
+      "answer_id": "54e64bda-98c7-4653-9ebc-e6dbff778e84",
+      "option_id": "e4310000-0000-4000-8000-000000000011"
+    },
+    {
+      "answer_id": "57891e84-2b94-4676-a67a-f0c41a14da29",
+      "option_id": "e4310000-0000-4000-8000-000000000010"
+    },
+    {
+      "answer_id": "581245fd-d6cd-4e35-81ed-d925e5240999",
+      "option_id": "e4310000-0000-4000-8000-000000000005"
+    },
+    {
+      "answer_id": "684e3d72-41e0-4976-80de-a7d887bce39b",
+      "option_id": "e4320000-0000-4000-8000-000000000022"
+    },
+    {
+      "answer_id": "6ba55464-1b9e-452e-86c6-142a58665d78",
+      "option_id": "e4320000-0000-4000-8000-000000000015"
+    },
+    {
+      "answer_id": "6df92b7f-7547-4dce-adec-a4a5df41a203",
+      "option_id": "e4310000-0000-4000-8000-000000000002"
+    },
+    {
+      "answer_id": "70b67a90-629a-4391-9aa9-236720ab77d1",
+      "option_id": "e4310000-0000-4000-8000-000000000005"
+    },
+    {
+      "answer_id": "797cfce0-addb-4398-971f-158cbca258fd",
+      "option_id": "e4320000-0000-4000-8000-000000000019"
+    },
+    {
+      "answer_id": "8495e65d-b8ff-48ed-b994-96cb7e7c9d6c",
+      "option_id": "e4320000-0000-4000-8000-000000000019"
+    },
+    {
+      "answer_id": "8745fe8f-8b71-4fb7-bd94-13645960bbc3",
+      "option_id": "e4310000-0000-4000-8000-000000000008"
+    },
+    {
+      "answer_id": "91a44196-3b7f-485b-9bac-600d8c08ca66",
+      "option_id": "e4320000-0000-4000-8000-000000000021"
+    },
+    {
+      "answer_id": "9b9aa28d-e580-4724-a031-ef2ce6806cd8",
+      "option_id": "e4310000-0000-4000-8000-000000000003"
+    },
+    {
+      "answer_id": "9da569d1-96f6-4cf0-851e-16083bed7c52",
+      "option_id": "e4310000-0000-4000-8000-000000000014"
+    },
+    {
+      "answer_id": "9e9a902b-7cae-4574-a092-6b1824a74d82",
+      "option_id": "e4310000-0000-4000-8000-000000000008"
+    },
+    {
+      "answer_id": "a1ee7bd2-3002-4996-b15c-ae229e0c17a6",
+      "option_id": "e4310000-0000-4000-8000-000000000001"
+    },
+    {
+      "answer_id": "ad718caa-ddda-4e2a-925a-778531cb698a",
+      "option_id": "e4320000-0000-4000-8000-000000000001"
+    },
+    {
+      "answer_id": "af8675ce-b0aa-4baf-8e12-ff8152c1cb6d",
+      "option_id": "e4320000-0000-4000-8000-000000000020"
+    },
+    {
+      "answer_id": "b113e4c9-49a5-4b6f-89ac-8b212fed47a3",
+      "option_id": "e4310000-0000-4000-8000-000000000007"
+    },
+    {
+      "answer_id": "b4882e47-e043-40f3-88e2-a31c923fcab2",
+      "option_id": "e4320000-0000-4000-8000-000000000018"
+    },
+    {
+      "answer_id": "b79e7a20-03ad-4d6f-92f7-4c774ebc2b7b",
+      "option_id": "e4310000-0000-4000-8000-000000000007"
+    },
+    {
+      "answer_id": "bd5e3b5d-7d76-4edb-9ebe-05cdf9ce1465",
+      "option_id": "e4310000-0000-4000-8000-000000000006"
+    },
+    {
+      "answer_id": "c09aa899-4efa-4415-8382-517ea7dba38f",
+      "option_id": "e4320000-0000-4000-8000-000000000016"
+    },
+    {
+      "answer_id": "c748c135-bdad-441e-ad06-edfca7f54b7c",
+      "option_id": "e4310000-0000-4000-8000-000000000011"
+    },
+    {
+      "answer_id": "ccb743ac-05f8-4c45-baf6-98cb48abcce8",
+      "option_id": "e4310000-0000-4000-8000-000000000012"
+    },
+    {
+      "answer_id": "ccecc1ff-9c5e-4aea-9bf0-a83441ee23cb",
+      "option_id": "e4320000-0000-4000-8000-000000000016"
+    },
+    {
+      "answer_id": "d1ee4894-bc6a-42d4-bcec-52132522c37f",
+      "option_id": "e4310000-0000-4000-8000-000000000004"
+    },
+    {
+      "answer_id": "d5149ea6-f60e-4765-892d-ee9f1c9c4323",
+      "option_id": "e4310000-0000-4000-8000-000000000009"
+    },
+    {
+      "answer_id": "dcb7414b-c54f-4467-9538-72e727d25cec",
+      "option_id": "e4320000-0000-4000-8000-000000000021"
+    },
+    {
+      "answer_id": "dcf3e4d5-528f-4ccc-9cb6-6a09c7e2bfba",
+      "option_id": "e4310000-0000-4000-8000-000000000006"
+    },
+    {
+      "answer_id": "dd2ec930-6f0f-47b2-8943-a732fa7eb9c5",
+      "option_id": "e4310000-0000-4000-8000-000000000009"
+    },
+    {
+      "answer_id": "e4896ade-dc05-4ee7-a710-74423d6c7d6b",
+      "option_id": "e4320000-0000-4000-8000-000000000018"
+    },
+    {
+      "answer_id": "f6c0f3d6-dd26-418c-9e43-84fc0a4eae0c",
+      "option_id": "e4320000-0000-4000-8000-000000000017"
+    },
+    {
+      "answer_id": "fe985cd6-10fc-46d6-9b37-ec9beadf7fd9",
+      "option_id": "e4310000-0000-4000-8000-000000000013"
+    },
+    {
+      "answer_id": "feca93c1-22f1-4c8b-9ac7-6a3d012a4d2d",
+      "option_id": "e4320000-0000-4000-8000-000000000023"
+    },
+    {
+      "answer_id": "ffa0ed15-dc83-4b0b-86c8-b945b695e357",
+      "option_id": "e4310000-0000-4000-8000-000000000002"
+    }
+  ],
+  "answers": [
+    {
+      "id": "091bfb4f-60c1-4c93-bf7f-edfd92db7673",
+      "question_id": "e4300000-0000-4000-8000-000000000014",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 11,
+      "selected_option_id": null
+    },
+    {
+      "id": "15be5e8f-b482-4b78-ba2a-88758e6089e6",
+      "question_id": "e4300000-0000-4000-8000-000000000020",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "1ad93f0e-b21a-4680-891b-953c7685636d",
+      "question_id": "e4300000-0000-4000-8000-000000000015",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "1f8b7cad-62ac-485f-9847-f52147256bc2",
+      "question_id": "e4300000-0000-4000-8000-000000000013",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "20bf799e-70ac-401d-b92b-30d1cba62ba7",
+      "question_id": "e4300000-0000-4000-8000-000000000010",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "21756777-2570-485d-ac83-c1101a399d52",
+      "question_id": "e4300000-0000-4000-8000-000000000022",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "2d201e00-f13c-4ce4-bba7-a1e496da451b",
+      "question_id": "e4300000-0000-4000-8000-000000000012",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "31d0287b-f273-4023-bb24-87c4ece072b4",
+      "question_id": "e4300000-0000-4000-8000-000000000017",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "36656db4-5c3d-4ca3-94ad-a569f01d3309",
+      "question_id": "e4300000-0000-4000-8000-000000000023",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "47fc17c1-ee29-4de3-b0ba-3be34c4f45b6",
+      "question_id": "e4300000-0000-4000-8000-000000000003",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "4f194b47-1c57-4d45-9860-a58151638930",
+      "question_id": "e4300000-0000-4000-8000-000000000004",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "54e64bda-98c7-4653-9ebc-e6dbff778e84",
+      "question_id": "e4300000-0000-4000-8000-000000000011",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "57891e84-2b94-4676-a67a-f0c41a14da29",
+      "question_id": "e4300000-0000-4000-8000-000000000010",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "581245fd-d6cd-4e35-81ed-d925e5240999",
+      "question_id": "e4300000-0000-4000-8000-000000000005",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "684e3d72-41e0-4976-80de-a7d887bce39b",
+      "question_id": "e4300000-0000-4000-8000-000000000022",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "6ba55464-1b9e-452e-86c6-142a58665d78",
+      "question_id": "e4300000-0000-4000-8000-000000000015",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "6df92b7f-7547-4dce-adec-a4a5df41a203",
+      "question_id": "e4300000-0000-4000-8000-000000000002",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "70b67a90-629a-4391-9aa9-236720ab77d1",
+      "question_id": "e4300000-0000-4000-8000-000000000005",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "797cfce0-addb-4398-971f-158cbca258fd",
+      "question_id": "e4300000-0000-4000-8000-000000000019",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "8495e65d-b8ff-48ed-b994-96cb7e7c9d6c",
+      "question_id": "e4300000-0000-4000-8000-000000000019",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "8745fe8f-8b71-4fb7-bd94-13645960bbc3",
+      "question_id": "e4300000-0000-4000-8000-000000000008",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "91a44196-3b7f-485b-9bac-600d8c08ca66",
+      "question_id": "e4300000-0000-4000-8000-000000000021",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "9b9aa28d-e580-4724-a031-ef2ce6806cd8",
+      "question_id": "e4300000-0000-4000-8000-000000000003",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "9da569d1-96f6-4cf0-851e-16083bed7c52",
+      "question_id": "e4300000-0000-4000-8000-000000000014",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 11,
+      "selected_option_id": null
+    },
+    {
+      "id": "9e9a902b-7cae-4574-a092-6b1824a74d82",
+      "question_id": "e4300000-0000-4000-8000-000000000008",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "a1ee7bd2-3002-4996-b15c-ae229e0c17a6",
+      "question_id": "e4300000-0000-4000-8000-000000000001",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 1,
+      "selected_option_id": null
+    },
+    {
+      "id": "ad718caa-ddda-4e2a-925a-778531cb698a",
+      "question_id": "e4300000-0000-4000-8000-000000000001",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "af8675ce-b0aa-4baf-8e12-ff8152c1cb6d",
+      "question_id": "e4300000-0000-4000-8000-000000000020",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "b113e4c9-49a5-4b6f-89ac-8b212fed47a3",
+      "question_id": "e4300000-0000-4000-8000-000000000007",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "b4882e47-e043-40f3-88e2-a31c923fcab2",
+      "question_id": "e4300000-0000-4000-8000-000000000018",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "b79e7a20-03ad-4d6f-92f7-4c774ebc2b7b",
+      "question_id": "e4300000-0000-4000-8000-000000000007",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "bd5e3b5d-7d76-4edb-9ebe-05cdf9ce1465",
+      "question_id": "e4300000-0000-4000-8000-000000000006",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "c09aa899-4efa-4415-8382-517ea7dba38f",
+      "question_id": "e4300000-0000-4000-8000-000000000016",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "c748c135-bdad-441e-ad06-edfca7f54b7c",
+      "question_id": "e4300000-0000-4000-8000-000000000011",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "ccb743ac-05f8-4c45-baf6-98cb48abcce8",
+      "question_id": "e4300000-0000-4000-8000-000000000012",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "ccecc1ff-9c5e-4aea-9bf0-a83441ee23cb",
+      "question_id": "e4300000-0000-4000-8000-000000000016",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "d1ee4894-bc6a-42d4-bcec-52132522c37f",
+      "question_id": "e4300000-0000-4000-8000-000000000004",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "d5149ea6-f60e-4765-892d-ee9f1c9c4323",
+      "question_id": "e4300000-0000-4000-8000-000000000009",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "dcb7414b-c54f-4467-9538-72e727d25cec",
+      "question_id": "e4300000-0000-4000-8000-000000000021",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "dcf3e4d5-528f-4ccc-9cb6-6a09c7e2bfba",
+      "question_id": "e4300000-0000-4000-8000-000000000006",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "dd2ec930-6f0f-47b2-8943-a732fa7eb9c5",
+      "question_id": "e4300000-0000-4000-8000-000000000009",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "e4896ade-dc05-4ee7-a710-74423d6c7d6b",
+      "question_id": "e4300000-0000-4000-8000-000000000018",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "f6c0f3d6-dd26-418c-9e43-84fc0a4eae0c",
+      "question_id": "e4300000-0000-4000-8000-000000000017",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "fe985cd6-10fc-46d6-9b37-ec9beadf7fd9",
+      "question_id": "e4300000-0000-4000-8000-000000000013",
+      "submission_id": "e4500000-0000-4000-8000-000000000002",
+      "awarded_points": 999,
+      "selected_option_id": null
+    },
+    {
+      "id": "feca93c1-22f1-4c8b-9ac7-6a3d012a4d2d",
+      "question_id": "e4300000-0000-4000-8000-000000000023",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 0,
+      "selected_option_id": null
+    },
+    {
+      "id": "ffa0ed15-dc83-4b0b-86c8-b945b695e357",
+      "question_id": "e4300000-0000-4000-8000-000000000002",
+      "submission_id": "e4500000-0000-4000-8000-000000000001",
+      "awarded_points": 999,
+      "selected_option_id": null
+    }
+  ],
+  "audit_logs": [],
+  "courses": [
+    {
+      "id": "e4000000-0000-4000-8000-000000000000",
+      "title": "COV-04",
+      "status": "published",
+      "category": null,
+      "created_at": "2026-12-01T05:20:08.92507",
+      "description": null,
+      "instructor_id": "11111111-1111-4111-8111-111111111111"
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "e4410000-0000-4000-8000-000000000001",
+      "status": "active",
+      "course_id": "e4000000-0000-4000-8000-000000000000",
+      "student_id": "e4400000-0000-4000-8000-000000000001",
+      "enrolled_at": "2026-10-01T00:00:00",
+      "completed_at": null
+    },
+    {
+      "id": "e4410000-0000-4000-8000-000000000002",
+      "status": "completed",
+      "course_id": "e4000000-0000-4000-8000-000000000000",
+      "student_id": "e4400000-0000-4000-8000-000000000002",
+      "enrolled_at": "2026-10-01T00:00:00",
+      "completed_at": "2026-12-01T12:20:09.059321"
+    }
+  ],
+  "lesson_progress": [
+    {
+      "id": "9bc9a9c3-f195-4462-b998-57e8dadef401",
+      "percent": 100,
+      "completed": true,
+      "lesson_id": "e4100000-0000-4000-8000-000000000001",
+      "student_id": "e4400000-0000-4000-8000-000000000002",
+      "updated_at": "2026-12-01T12:20:09.058247",
+      "last_position": 0
+    },
+    {
+      "id": "bd47a565-fcbe-427c-ae9d-191e93f55bcb",
+      "percent": 0,
+      "completed": false,
+      "lesson_id": "e4100000-0000-4000-8000-000000000001",
+      "student_id": "e4400000-0000-4000-8000-000000000001",
+      "updated_at": "2026-12-01T12:20:09.032433",
+      "last_position": 0
+    }
+  ],
+  "lessons": [
+    {
+      "id": "e4100000-0000-4000-8000-000000000001",
+      "type": "quiz",
+      "title": "COV-04",
+      "content": null,
+      "required": true,
+      "module_id": "e4010000-0000-4000-8000-000000000001",
+      "content_url": null,
+      "order_index": 1
+    }
+  ],
+  "modules": [
+    {
+      "id": "e4010000-0000-4000-8000-000000000001",
+      "title": "COV-04",
+      "course_id": "e4000000-0000-4000-8000-000000000000",
+      "order_index": 1
+    }
+  ],
+  "options": [
+    {
+      "id": "e4310000-0000-4000-8000-000000000001",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000001"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000002",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000003",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000003"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000004",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000004"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000005",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000005"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000006",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000006"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000007",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000007"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000008",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000008"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000009",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000009"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000010",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000010"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000011",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000011"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000012",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000012"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000013",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000013"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000014",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000014"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000015",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000015"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000016",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000016"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000017",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000017"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000018",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000018"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000019",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000019"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000020",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000020"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000021",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000021"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000022",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000022"
+    },
+    {
+      "id": "e4310000-0000-4000-8000-000000000023",
+      "text": "Option A",
+      "is_correct": true,
+      "question_id": "e4300000-0000-4000-8000-000000000023"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000001",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000001"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000002",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000003",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000003"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000004",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000004"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000005",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000005"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000006",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000006"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000007",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000007"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000008",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000008"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000009",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000009"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000010",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000010"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000011",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000011"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000012",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000012"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000013",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000013"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000014",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000014"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000015",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000015"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000016",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000016"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000017",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000017"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000018",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000018"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000019",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000019"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000020",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000020"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000021",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000021"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000022",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000022"
+    },
+    {
+      "id": "e4320000-0000-4000-8000-000000000023",
+      "text": "Option B",
+      "is_correct": false,
+      "question_id": "e4300000-0000-4000-8000-000000000023"
+    }
+  ],
+  "questions": [
+    {
+      "id": "e4300000-0000-4000-8000-000000000001",
+      "text": "Q1",
+      "type": "single",
+      "points": 1,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 1
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000002",
+      "text": "Q2",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 2
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000003",
+      "text": "Q3",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 3
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000004",
+      "text": "Q4",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 4
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000005",
+      "text": "Q5",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 5
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000006",
+      "text": "Q6",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 6
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000007",
+      "text": "Q7",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 7
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000008",
+      "text": "Q8",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 8
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000009",
+      "text": "Q9",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 9
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000010",
+      "text": "Q10",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 10
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000011",
+      "text": "Q11",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 11
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000012",
+      "text": "Q12",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 12
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000013",
+      "text": "Q13",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 13
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000014",
+      "text": "Q14",
+      "type": "single",
+      "points": 11,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 14
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000015",
+      "text": "Q15",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 15
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000016",
+      "text": "Q16",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 16
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000017",
+      "text": "Q17",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 17
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000018",
+      "text": "Q18",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 18
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000019",
+      "text": "Q19",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 19
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000020",
+      "text": "Q20",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 20
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000021",
+      "text": "Q21",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 21
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000022",
+      "text": "Q22",
+      "type": "single",
+      "points": 999,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 22
+    },
+    {
+      "id": "e4300000-0000-4000-8000-000000000023",
+      "text": "Q23",
+      "type": "single",
+      "points": 8,
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "order_index": 23
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "e4200000-0000-4000-8000-000000000001",
+      "title": "COV-04",
+      "status": "published",
+      "lesson_id": "e4100000-0000-4000-8000-000000000001",
+      "max_attempts": 2
+    }
+  ],
+  "submissions": [
+    {
+      "id": "e4500000-0000-4000-8000-000000000001",
+      "score": 60,
+      "status": "submitted",
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "attempt_no": 1,
+      "student_id": "e4400000-0000-4000-8000-000000000001",
+      "submitted_at": "2026-12-01T12:20:09.031162"
+    },
+    {
+      "id": "e4500000-0000-4000-8000-000000000002",
+      "score": 60,
+      "status": "submitted",
+      "quiz_id": "e4200000-0000-4000-8000-000000000001",
+      "attempt_no": 1,
+      "student_id": "e4400000-0000-4000-8000-000000000002",
+      "submitted_at": "2026-12-01T12:20:09.057857"
+    }
+  ],
+  "users": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "name": "usr_instructor_01",
+      "role": "instructor",
+      "email": "usr_instructor_01@q09.test",
+      "status": "active",
+      "created_at": "2026-12-01T05:20:08.923391",
+      "password_hash": "unused-local-fixture"
+    },
+    {
+      "id": "e4400000-0000-4000-8000-000000000001",
+      "name": "std_cov04_fail",
+      "role": "student",
+      "email": "std_cov04_fail@q09.test",
+      "status": "active",
+      "created_at": "2026-12-01T05:20:08.945646",
+      "password_hash": "unused-local-fixture"
+    },
+    {
+      "id": "e4400000-0000-4000-8000-000000000002",
+      "name": "std_cov04_pass",
+      "role": "student",
+      "email": "std_cov04_pass@q09.test",
+      "status": "active",
+      "created_at": "2026-12-01T05:20:08.947449",
+      "password_hash": "unused-local-fixture"
+    }
+  ],
+  "video_assets": [],
+  "watch_sessions": []
+}

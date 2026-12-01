@@ -45,10 +45,10 @@ async function openEnvironment() {
             [name, name + '@sprint7.test', userRole])).rows[0];
         const instructor = await addUser('instructor', 'instructor'), other = await addUser('other', 'instructor');
         const student = await addUser('student'), admin = await addUser('admin', 'admin');
-        const request = async (route, actor = instructor, status = 200) => {
+        const request = async (route, actor = instructor, status = 200, extraHeaders = {}) => {
             const token = actor ? tokenService.issueTokenPair(actor).accessToken : null;
             const response = await fetch(`http://127.0.0.1:${server.address().port}/api/v1${route}`, {
-                headers: token ? { authorization: `Bearer ${token}` } : {},
+                headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), ...extraHeaders },
             });
             const body = await response.json();
             assert.equal(response.status, status, `${route}: ${JSON.stringify(body)}`);
