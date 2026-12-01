@@ -12,7 +12,7 @@ test('Aggregator refuses configuration drift and duplicate profiles',()=>{
   assert.throws(()=>aggregate([path.join(dir,'a.json'),path.join(dir,'a.json')]),/REPORT_IDENTITY/);
  }finally{for(const n of ['a.json','b.json'])fs.unlinkSync(path.join(dir,n));fs.rmdirSync(dir);}
 });
-test('Incomplete campaign never becomes full NFR-01 acceptance',()=>{const r=aggregate([]);assert.equal(r.missing.length,48);assert.equal(r.allProfileMetricsPass,false);assert.equal(r.fullNfr01Accepted,false);});
+test('Incomplete campaign never becomes full NFR-01 acceptance',()=>{const r=aggregate([]);assert.equal(r.missing.length,57);assert.equal(r.allProfileMetricsPass,false);assert.equal(r.fullNfr01Accepted,false);});
 test('P95 strict boundary; failures and sparse/no concurrency cannot become PASS',()=>{
  const waves=[{requests:500,wirePeak:500,overlapAtTargetMs:1}];
  const samples=Array.from({length:100},()=>({elapsedMs:499,ok:true}));
@@ -24,7 +24,7 @@ test('P95 strict boundary; failures and sparse/no concurrency cannot become PASS
  assert.equal(evaluate([],waves,500).latencyGate,'FAIL');
 });
 test('Deterministic dataset isolates all 500 enrollment/quiz writes in every wave',()=>{
- const p=buildPlan(),q=buildPlan();assert.equal(p.fingerprint,q.fingerprint);assert.equal(Object.keys(profiles).length,16);assert.equal(p.matrix.length,MEASURED_WAVES+1);
+ const p=buildPlan(),q=buildPlan();assert.equal(p.fingerprint,q.fingerprint);assert.equal(Object.keys(profiles).length,19);assert.equal(p.matrix.length,MEASURED_WAVES+1);
  const enrollmentKeys=new Set(),submissions=new Set(),quizzes=new Set();
  for(const wave of p.matrix){assert.equal(wave.length,CONCURRENCY);for(const r of wave){
   const key=r.studentId+'/'+r.enrollCourseId;assert.ok(!enrollmentKeys.has(key));enrollmentKeys.add(key);
@@ -36,6 +36,30 @@ test('Deterministic dataset isolates all 500 enrollment/quiz writes in every wav
  for(const [key,[method,,status]]of Object.entries(profiles)){const r=requestFor(key,p.matrix[0][0],0,0,accounts);assert.equal(r.method,method);assert.equal(r.status,status);assert.ok(r.path.startsWith('/api/v1/'));assert.ok(!r.path.includes('{'));}
  assert.equal(validResponse('quiz_start',{status:'in_progress',attemptNo:2}),false);
  assert.equal(validResponse('quiz_submit',{status:'submitted',score:100,passed:false}),false);
+});
+test('New read profiles bind owner targets to actual enrollments and reject a fast wrong-subject response',()=>{
+ const p=buildPlan(),accounts=p.accounts.map(a=>({...a,password:'synthetic-only'}));
+ const courseById=new Map(p.tables.courses.map(c=>[c.id,c]));
+ const enrollments=new Set(p.tables.enrollments.filter(e=>['active','completed'].includes(e.status)).map(e=>e.course_id+'/'+e.student_id));
+ for(const row of p.matrix[0]){
+  assert.equal(courseById.get(row.teacherCourseId).instructor_id,row.instructorId);
+  assert.ok(enrollments.has(row.teacherCourseId+'/'+row.ownerStudentId));
+  assert.ok(enrollments.has(row.courseId+'/'+row.studentId));
+ }
+ const row=p.matrix[0][0],owner=requestFor('course_progress_owner',row,0,0,accounts);
+ assert.equal(owner.actorId,row.instructorId);assert.ok(owner.path.includes(row.teacherCourseId));assert.ok(owner.path.endsWith('studentId='+row.ownerStudentId));
+ const body={courseId:row.teacherCourseId,studentId:row.ownerStudentId,enrollmentStatus:'active',courseProgress:{requiredLessons:2,completedLessons:1,percent:50,completed:false}};
+ assert.equal(validResponse('course_progress_owner',body,owner),true);
+ assert.equal(validResponse('course_progress_owner',{...body,studentId:row.instructorId},owner),false);
+ assert.equal(validResponse('course_progress_owner',{...body,courseProgress:{...body.courseProgress,percent:100}},owner),false);
+ assert.equal(validResponse('course_progress_owner',body),false);
+ const lesson=requestFor('lesson_read_student',row,0,0,accounts);
+ const read={courseId:row.courseId,lesson:{id:row.lessonId,type:'video',videoStatus:'ready',videoAsset:{lessonId:row.lessonId,status:'ready',duration:600,storageUrl:'https://media.example.test/test.mp4'},progress:null}};
+ assert.equal(validResponse('lesson_read_student',read,lesson),true);
+ assert.equal(validResponse('lesson_read_student',{...read,lesson:{...read.lesson,contentUrl:'https://legacy.test'}},lesson),false);
+ assert.equal(validResponse('lesson_read_student',{...read,courseId:'00000000-0000-4000-8000-000000000000'},lesson),false);
+ assert.equal(validResponse('lesson_read_student',{...read,lesson:{...read.lesson,progress:{percent:-1,completed:false,lastPosition:0}}},lesson),false);
+ assert.equal(validResponse('lesson_read_student',{...read,lesson:{...read.lesson,progress:{percent:50,completed:false,lastPosition:-1}}},lesson),false);
 });
 test('Real transport control reaches 500 overlapping requests; mock server is never product evidence',async()=>{
  let pending=[],active=0,peak=0;

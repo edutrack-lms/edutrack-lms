@@ -1,0 +1,60 @@
+{
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2956,
+      "sha256": "45b99aef8df283d11824998e8e9dfb4a52d1f73659a6eeb2a8df7d56d31b990b"
+    },
+    {
+      "path": "contract-captures.json",
+      "bytes": 11696,
+      "sha256": "e622a321593d05f322a709c04740b777c053959eef74dfc55f5d4b58ed0a9418"
+    },
+    {
+      "path": "contract-validation.json",
+      "bytes": 510,
+      "sha256": "8e724167a276745c6473c1da51905defc432c72d9bc7a42e42523810d0ab091b"
+    },
+    {
+      "path": "coverage-test-output.txt",
+      "bytes": 103162,
+      "sha256": "80102ec27934c63e0bba573650582138945f158a6959c59eddb3299ac12d5b63"
+    },
+    {
+      "path": "coverage-test-report.json",
+      "bytes": 1573,
+      "sha256": "6ee2af2fe6198f6419c24f988fc8fb88e12b9cbb1d26aa8b421547d8c432dc13"
+    },
+    {
+      "path": "nfr01-controls-verification.json",
+      "bytes": 503,
+      "sha256": "8d4ea0fe0b6ab97aff774cba00e70a0c397356a4c25ab71d4a00b9e44d837c54"
+    },
+    {
+      "path": "nfr01-controls.txt",
+      "bytes": 1669,
+      "sha256": "3aaa1c053afffbb657c67ddc49b1dfa2b3ac050bd5ffc6b51f7b1eb2a4cb40d7"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 9325,
+      "sha256": "21996067385957412ad3189ed427e561ff34f2f563b4de6caf7ac9cb16064697"
+    },
+    {
+      "path": "targeted-test-output.txt",
+      "bytes": 1928,
+      "sha256": "4ff6f2f58093600becf3756ca07e8285271b55afacec5c17ef0ff90b6284768b"
+    },
+    {
+      "path": "targeted-test-report.json",
+      "bytes": 1310,
+      "sha256": "7041149aecd3f05d6548a42405cd797c72ca8d3a332b90a3275afe148ef64aa2"
+    },
+    {
+      "path": "test-db-public.json",
+      "bytes": 585,
+      "sha256": "958a5cd9fd11b86ba61494ab2a6d1c01d7cb330058982775e30a3e3c23070e6e"
+    }
+  ]
+}

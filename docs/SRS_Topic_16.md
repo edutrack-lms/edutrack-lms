@@ -387,16 +387,16 @@ Báo cáo cuối kỳ cần bổ sung các sơ đồ UML sau (không thuộc ph�
 | POST | `/api/v1/courses` | Tạo khóa học | Instructor/Admin |
 | GET | `/api/v1/courses/{courseId}` | Chi tiết khóa học | Public: metadata/outline của khóa published; Student đã enroll hoặc owner/Admin: nội dung |
 | POST | `/api/v1/courses/{courseId}/enroll` | Đăng ký khóa học | Student |
-| GET | `/api/v1/lessons/{lessonId}` | Chi tiết bài học — **chưa triển khai, cần quyết định API-01** | Authorized learner (yêu cầu dự kiến) |
+| GET | `/api/v1/lessons/{lessonId}` | Chi tiết một bài học; Student nhận tiến độ của mình, owner/Admin nhận progress null | Student đã enroll active/completed trong khóa published; Instructor owner/Admin |
 | POST | `/api/v1/lessons/{lessonId}/progress` | Cập nhật tiến độ xem video | Student |
 | POST | `/api/v1/quizzes/{quizId}/attempts` | Bắt đầu một lượt làm quiz | Student |
 | POST | `/api/v1/submissions/{submissionId}/submit` | Nộp bài & chấm điểm tự động | Student |
 | GET | `/api/v1/submissions/{submissionId}` | Xem kết quả bài nộp | Owner/Instructor/Admin |
-| GET | `/api/v1/courses/{courseId}/progress` | Tiến độ khóa học — **chưa triển khai, cần quyết định API-01** | Student/Instructor/Admin (yêu cầu dự kiến) |
+| GET | `/api/v1/courses/{courseId}/progress` | Tiến độ một học viên theo required lessons | Student self; Instructor owner/Admin bắt buộc chỉ rõ studentId |
 | GET | `/api/v1/courses/{courseId}/analytics` | Số liệu phân tích khóa học | Instructor owner/Admin |
 | GET | `/api/v1/courses/{courseId}/risk-students` | Danh sách sinh viên có nguy cơ (Advanced Scope) | Instructor owner/Admin |
 
-Hai GET đánh dấu API-01 vẫn là yêu cầu chưa được giải quyết; chưa được coi là API hiện có hoặc đưa vào kết quả NFR như một response 404 nhanh. Hiện lesson được đọc trong course detail có kiểm quyền; tiến độ Student qua `courseProgress` của course detail hoặc `GET /api/v1/me/courses`. Analytics của Instructor owner/Admin có cohort/quyền riêng. Nhóm cần review lựa chọn triển khai endpoint tương thích hay sửa yêu cầu; chưa xóa hai yêu cầu này. Xem [audit](sprint8-api-audit-20261125.md).
+Hai GET API-01 được bổ sung ngày 01/12/2026, giữ tương thích các API course detail/My Courses/Analytics đang có. Lesson read không nhận query; khóa draft chỉ owner/Admin được đọc, video chỉ trả URL khi asset ready và không lộ câu hỏi/đáp án quiz. Progress là một object: Student không được truyền studentId kể cả chính mình; owner/Admin bắt buộc truyền một UUID studentId có enrollment active/completed trong đúng khóa. Instructor khác nhận 403 trước lookup học viên; target thiếu/ngoài khóa/dropped/không phải student trả 404 chung. Query lặp/array/không hỗ trợ bị từ chối. Hai GET dùng snapshot REPEATABLE READ READ ONLY và Cache-Control no-store, không sync enrollment hoặc tạo activity/progress/watch/audit; không phụ thuộc advanced feature flag. Xem [OpenAPI](openapi-spec.yaml). [Audit 25/11](sprint8-api-audit-20261125.md) giữ nguyên như snapshot lịch sử trước implementation, không phải kết quả benchmark.
 
 ### **12.2 Chuẩn hóa response & mã lỗi**
 

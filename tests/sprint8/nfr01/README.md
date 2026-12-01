@@ -1,6 +1,6 @@
 # Chuẩn bị NFR-01 / #49
 
-[Audit13operation](../../../docs/sprint8-api-audit-20261125.md), [protocol đã chốt](../../../docs/sprint8-nfr01-plan-20261125.md). Không đổi runtime/migrations/workload của #46. Đầu ra mặc định không tự kết luận NFR-01 PASS.
+[Audit13operation lịch sử](../../../docs/sprint8-api-audit-20261125.md), [protocol đã chốt](../../../docs/sprint8-nfr01-plan-20261125.md). Cập nhật 01/12: implementation hai GET bổ sung ba profile `lesson_read_student`, `course_progress_self`, `course_progress_owner`; hiện có 19 profile/18 operation, ba replica = 57 report. Owner profile chọn student thực sự enrolled trong khóa của instructor; validator kiểm đúng course/subject, không chỉ status 200. Không đổi runtime/migrations/workload của #46. Đầu ra mặc định không tự kết luận NFR-01 PASS.
 
 ## Kiểm offline và preview
 
@@ -54,7 +54,7 @@ Giữ schema/volume để điều tra sau run. Gửi SIGTERM cho đúng PID SUT 
 node tests/sprint8/nfr01/aggregate.cjs /private/tmp/nfr01-summary.json /private/tmp/nfr01-catalog-r1/result/report.json
 ```
 
-Truyền đủ48report cho16profile×3replica. Aggregator kiểm raw sample hash, tính lại percentile và yêu cầu coverage; chỉ một report thì liệt kê47phần còn thiếu. Không gộp khácSHA/tooling/dataset/protocol, không dùng median để giấu fail. Host/resource/reset và scope hai route SRS thiếu vẫn cần peer; chưa có automatic full-system acceptance.
+Truyền đủ57report cho19profile×3replica. Aggregator kiểm raw sample hash, tính lại percentile và yêu cầu coverage; chỉ một report thì liệt kê56phần còn thiếu. Không gộp khácSHA/tooling/dataset/protocol, không dùng median để giấu fail. Host/resource/reset và coverage các API ngoài profile vẫn cần peer; chưa có automatic full-system acceptance. Bộ48report/16profile thuộc nguồn chuẩn bị25/11, không relabel thành campaign mới.
 
 ## Files
 
