@@ -40,7 +40,8 @@ def build(archive, expected_sha256, version, output):
         members = bundle.getmembers()
         if len(members) > 100000 or sum(m.size for m in members) > 2 * 1024**3:
             raise ValueError("GO_ARCHIVE_SIZE_LIMIT")
-        if any(not m.name.startswith("go/") or ".." in Path(m.name).parts for m in members):
+        # Tar readers normalize a top-level directory entry "go/" to "go".
+        if any(not (m.name.startswith("go/") or (m.name == "go" and m.isdir())) or ".." in Path(m.name).parts for m in members):
             raise ValueError("GO_ARCHIVE_PATH_INVALID")
         bundle.extractall(output, filter="data")
     compiler = output / "go/bin/go"

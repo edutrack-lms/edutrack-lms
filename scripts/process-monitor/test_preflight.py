@@ -193,6 +193,7 @@ class LauncherControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"METADATA_MODE_ONLY"):
             pf.launch_args(config(),Path("/private/new"),"edutrack-s7-test","campaign")
 
+    @unittest.skipUnless(build_helper.platform.system() == "Linux", "native helper builder targets Linux")
     def test_trusted_go_archive_mismatch_stops_before_extract_or_execution(self):
         with tempfile.TemporaryDirectory() as d,patch.object(build_helper.subprocess,"check_output") as child:
             archive=Path(d)/"go.tar.gz";archive.write_bytes(b"not-an-archive")
@@ -201,6 +202,7 @@ class LauncherControls(unittest.TestCase):
                 build_helper.build(str(archive),"0"*64,"go1.27.4",str(output))
             child.assert_not_called();self.assertFalse(output.exists())
 
+    @unittest.skipUnless(build_helper.platform.system() == "Linux", "native helper builder targets Linux")
     def test_traversal_archive_rejected_without_compiler_execution(self):
         with tempfile.TemporaryDirectory() as d,patch.object(build_helper.subprocess,"check_output") as child:
             archive=Path(d)/"go.tar.gz"
@@ -210,5 +212,38 @@ class LauncherControls(unittest.TestCase):
                 build_helper.build(str(archive),hashlib.sha256(archive.read_bytes()).hexdigest(),"go1.27.4",str(Path(d)/"new"))
             child.assert_not_called();self.assertFalse((Path(d).parent/"escape").exists())
 
+
+
+    @unittest.skipUnless(build_helper.platform.system() == "Linux", "native helper builder targets Linux")
+    def test_official_archive_root_directory_is_accepted_with_mock_compiler(self):
+        # Archive structure is exercised for real; compiler calls are mocked.
+        # This is not trusted-Go or actual-host build evidence.
+        with tempfile.TemporaryDirectory() as directory:
+            parent=Path(directory)
+            archive=parent/"go.tar.gz"
+            driver=b"synthetic-compiler-never-executed"
+            with tarfile.open(archive,"w:gz") as tar:
+                for name in ("go","go/bin"):
+                    item=tarfile.TarInfo(name);item.type=tarfile.DIRTYPE;item.mode=0o755
+                    tar.addfile(item)
+                item=tarfile.TarInfo("go/bin/go");item.mode=0o755;item.size=len(driver)
+                tar.addfile(item,io.BytesIO(driver))
+            arch={"x86_64":"amd64","aarch64":"arm64"}.get(build_helper.platform.machine())
+            if arch is None:self.skipTest("native test architecture unsupported")
+            output=parent/"new-build"
+            def command(args,**kwargs):
+                if args[-1]=="version":return ("go version go1.27.4 linux/"+arch+"\n").encode()
+                self.assertEqual(args[1:],[ "test","-v","." ])
+                return b"SYNTHETIC UNIT CONTROL - NOT NATIVE GO BUILD\n"
+            def compile_mock(args,**kwargs):
+                self.assertEqual(args[1],"build")
+                Path(args[args.index("-o")+1]).write_bytes(b"\x7fELFsynthetic-test-only")
+            with patch.object(build_helper.subprocess,"check_output",side_effect=command) as controls,patch.object(build_helper.subprocess,"check_call",side_effect=compile_mock) as compile_call:
+                receipt=build_helper.build(str(archive),hashlib.sha256(archive.read_bytes()).hexdigest(),"go1.27.4",str(output))
+            self.assertEqual(controls.call_count,2)
+            compile_call.assert_called_once()
+            self.assertEqual(receipt["architecture"],arch)
+            self.assertEqual(receipt["binarySha256"],hashlib.sha256((output/"tu-proc-probe").read_bytes()).hexdigest())
+            self.assertEqual(receipt["qualification"],"NOT_RUN")
 
 if __name__=="__main__":unittest.main()
