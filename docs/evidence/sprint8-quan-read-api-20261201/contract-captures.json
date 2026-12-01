@@ -1,0 +1,372 @@
+{
+  "kind": "TECHNICAL_API_SCHEMA_CAPTURE_NOT_INDEPENDENT_GROUND_TRUTH",
+  "node": "v24.19.0",
+  "cases": [
+    {
+      "id": "lesson-ready",
+      "route": "/lessons/a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+      "callerRole": "student",
+      "status": 200,
+      "schema": "LessonReadResponse",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_ffb803d2-e3fd-4d1f-8a5d-2877ee4368b7"
+      },
+      "body": {
+        "courseId": "ec255b27-72bf-45a8-8949-84c491a4aece",
+        "lesson": {
+          "id": "a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+          "moduleId": "b0b867af-2454-4223-9761-b101dc318d6e",
+          "title": "Lesson video",
+          "type": "video",
+          "orderIndex": 0,
+          "required": true,
+          "content": null,
+          "videoAsset": {
+            "id": "88c652e5-58a1-4874-95e5-ddf2c5e39252",
+            "lessonId": "a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+            "storageUrl": "https://media.test/ready.mp4",
+            "duration": 600,
+            "status": "ready"
+          },
+          "videoStatus": "ready",
+          "progress": {
+            "percent": 92,
+            "completed": true,
+            "lastPosition": 60
+          }
+        }
+      }
+    },
+    {
+      "id": "lesson-processing",
+      "route": "/lessons/c13f54bf-2937-4201-9813-95464c5b94af",
+      "callerRole": "student",
+      "status": 200,
+      "schema": "LessonReadResponse",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_a2a2c567-189c-4f71-8015-796b265085bb"
+      },
+      "body": {
+        "courseId": "ec255b27-72bf-45a8-8949-84c491a4aece",
+        "lesson": {
+          "id": "c13f54bf-2937-4201-9813-95464c5b94af",
+          "moduleId": "b0b867af-2454-4223-9761-b101dc318d6e",
+          "title": "Lesson video",
+          "type": "video",
+          "orderIndex": 1,
+          "required": true,
+          "content": null,
+          "videoAsset": null,
+          "videoStatus": "processing",
+          "progress": null
+        }
+      }
+    },
+    {
+      "id": "lesson-failed",
+      "route": "/lessons/23e8b5a2-708b-434d-9d48-e1c3d4e2d2de",
+      "callerRole": "student",
+      "status": 200,
+      "schema": "LessonReadResponse",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_2489e88e-022f-470e-b097-a7927d267e83"
+      },
+      "body": {
+        "courseId": "ec255b27-72bf-45a8-8949-84c491a4aece",
+        "lesson": {
+          "id": "23e8b5a2-708b-434d-9d48-e1c3d4e2d2de",
+          "moduleId": "b0b867af-2454-4223-9761-b101dc318d6e",
+          "title": "Lesson video",
+          "type": "video",
+          "orderIndex": 2,
+          "required": true,
+          "content": null,
+          "videoAsset": null,
+          "videoStatus": "failed",
+          "progress": null
+        }
+      }
+    },
+    {
+      "id": "lesson-missing",
+      "route": "/lessons/96229f79-e3fa-44fd-a8a0-fe6cbc93f119",
+      "callerRole": "student",
+      "status": 200,
+      "schema": "LessonReadResponse",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_ac4dcc44-5537-457c-9aae-3fe09cbc249e"
+      },
+      "body": {
+        "courseId": "ec255b27-72bf-45a8-8949-84c491a4aece",
+        "lesson": {
+          "id": "96229f79-e3fa-44fd-a8a0-fe6cbc93f119",
+          "moduleId": "b0b867af-2454-4223-9761-b101dc318d6e",
+          "title": "Lesson video",
+          "type": "video",
+          "orderIndex": 3,
+          "required": true,
+          "content": null,
+          "videoAsset": null,
+          "videoStatus": null,
+          "progress": null
+        }
+      }
+    },
+    {
+      "id": "lesson-quiz",
+      "route": "/lessons/340d3b0d-4203-4825-bed4-9189b650841f",
+      "callerRole": "student",
+      "status": 200,
+      "schema": "LessonReadResponse",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_401736a9-ff1e-4630-8e56-a829b788a0d0"
+      },
+      "body": {
+        "courseId": "ec255b27-72bf-45a8-8949-84c491a4aece",
+        "lesson": {
+          "id": "340d3b0d-4203-4825-bed4-9189b650841f",
+          "moduleId": "b0b867af-2454-4223-9761-b101dc318d6e",
+          "title": "Lesson quiz",
+          "type": "quiz",
+          "orderIndex": 4,
+          "required": true,
+          "content": null,
+          "contentUrl": null,
+          "videoAsset": null,
+          "videoStatus": null,
+          "progress": null,
+          "quizId": "f61dbc5f-08e5-43bd-b737-aef037cbb477",
+          "quizStatus": "draft"
+        }
+      }
+    },
+    {
+      "id": "lesson-noquiz",
+      "route": "/lessons/f5fb704e-71ce-4c24-932b-3759cee72b7e",
+      "callerRole": "student",
+      "status": 200,
+      "schema": "LessonReadResponse",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_dee0dfe7-5be9-4f4f-8147-ef81bf5edfcd"
+      },
+      "body": {
+        "courseId": "ec255b27-72bf-45a8-8949-84c491a4aece",
+        "lesson": {
+          "id": "f5fb704e-71ce-4c24-932b-3759cee72b7e",
+          "moduleId": "b0b867af-2454-4223-9761-b101dc318d6e",
+          "title": "Lesson quiz",
+          "type": "quiz",
+          "orderIndex": 5,
+          "required": true,
+          "content": null,
+          "contentUrl": null,
+          "videoAsset": null,
+          "videoStatus": null,
+          "progress": null,
+          "quizId": null,
+          "quizStatus": null
+        }
+      }
+    },
+    {
+      "id": "lesson-owner",
+      "route": "/lessons/a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+      "callerRole": "instructor",
+      "status": 200,
+      "schema": "LessonReadResponse",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_e86b8f81-e596-4574-ba0b-63b8e69baac1"
+      },
+      "body": {
+        "courseId": "ec255b27-72bf-45a8-8949-84c491a4aece",
+        "lesson": {
+          "id": "a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+          "moduleId": "b0b867af-2454-4223-9761-b101dc318d6e",
+          "title": "Lesson video",
+          "type": "video",
+          "orderIndex": 0,
+          "required": true,
+          "content": null,
+          "videoAsset": {
+            "id": "88c652e5-58a1-4874-95e5-ddf2c5e39252",
+            "lessonId": "a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+            "storageUrl": "https://media.test/ready.mp4",
+            "duration": 600,
+            "status": "ready"
+          },
+          "videoStatus": "ready",
+          "progress": null
+        }
+      }
+    },
+    {
+      "id": "progress-self",
+      "route": "/courses/ec255b27-72bf-45a8-8949-84c491a4aece/progress",
+      "callerRole": "student",
+      "status": 200,
+      "schema": "CourseProgressReadResponse",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_dc38c423-0a27-4c16-b684-d59d8f303dca"
+      },
+      "body": {
+        "courseId": "ec255b27-72bf-45a8-8949-84c491a4aece",
+        "studentId": "cb349804-b1bb-4e63-ab23-d9c3173d9d58",
+        "enrollmentStatus": "active",
+        "courseProgress": {
+          "requiredLessons": 6,
+          "completedLessons": 1,
+          "percent": 16.67,
+          "completed": false
+        }
+      }
+    },
+    {
+      "id": "progress-owner",
+      "route": "/courses/ec255b27-72bf-45a8-8949-84c491a4aece/progress?studentId=cb349804-b1bb-4e63-ab23-d9c3173d9d58",
+      "callerRole": "instructor",
+      "status": 200,
+      "schema": "CourseProgressReadResponse",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_e7e66c71-bf3f-4908-a214-7e4912114c08"
+      },
+      "body": {
+        "courseId": "ec255b27-72bf-45a8-8949-84c491a4aece",
+        "studentId": "cb349804-b1bb-4e63-ab23-d9c3173d9d58",
+        "enrollmentStatus": "active",
+        "courseProgress": {
+          "requiredLessons": 6,
+          "completedLessons": 1,
+          "percent": 16.67,
+          "completed": false
+        }
+      }
+    },
+    {
+      "id": "progress-admin",
+      "route": "/courses/ec255b27-72bf-45a8-8949-84c491a4aece/progress?studentId=cb349804-b1bb-4e63-ab23-d9c3173d9d58",
+      "callerRole": "admin",
+      "status": 200,
+      "schema": "CourseProgressReadResponse",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_88c8b0d0-1620-4208-898a-7264e2d8dd77"
+      },
+      "body": {
+        "courseId": "ec255b27-72bf-45a8-8949-84c491a4aece",
+        "studentId": "cb349804-b1bb-4e63-ab23-d9c3173d9d58",
+        "enrollmentStatus": "active",
+        "courseProgress": {
+          "requiredLessons": 6,
+          "completedLessons": 1,
+          "percent": 16.67,
+          "completed": false
+        }
+      }
+    },
+    {
+      "id": "lesson-guest",
+      "route": "/lessons/a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+      "callerRole": "guest",
+      "status": 401,
+      "schema": "Error",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_c6b155f3-adad-4907-8e98-eb9db035717c"
+      },
+      "body": {
+        "code": "AUTH_REQUIRED",
+        "message": "Authorization token is required.",
+        "requestId": "req_c6b155f3-adad-4907-8e98-eb9db035717c"
+      }
+    },
+    {
+      "id": "lesson-foreign",
+      "route": "/lessons/a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+      "callerRole": "instructor",
+      "status": 403,
+      "schema": "Error",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_f7b3518f-6dec-4e01-9080-4dfa243fd138"
+      },
+      "body": {
+        "code": "FORBIDDEN",
+        "message": "Bạn không có quyền xem bài học.",
+        "requestId": "req_f7b3518f-6dec-4e01-9080-4dfa243fd138"
+      }
+    },
+    {
+      "id": "progress-invalid-selector",
+      "route": "/courses/ec255b27-72bf-45a8-8949-84c491a4aece/progress?studentId=cb349804-b1bb-4e63-ab23-d9c3173d9d58",
+      "callerRole": "student",
+      "status": 400,
+      "schema": "Error",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_546cab8e-1027-447c-b214-4f6195c253fe"
+      },
+      "body": {
+        "code": "INVALID_REQUEST",
+        "message": "studentId không phù hợp với vai trò người gọi.",
+        "requestId": "req_546cab8e-1027-447c-b214-4f6195c253fe"
+      }
+    },
+    {
+      "id": "lesson-draft-student",
+      "route": "/lessons/a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+      "callerRole": "student",
+      "status": 404,
+      "schema": "Error",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_546a2a62-698f-47c2-9ba2-c39223f5e710"
+      },
+      "body": {
+        "code": "NOT_FOUND",
+        "message": "Không tìm thấy bài học.",
+        "requestId": "req_546a2a62-698f-47c2-9ba2-c39223f5e710"
+      }
+    },
+    {
+      "id": "lesson-draft-owner",
+      "route": "/lessons/a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+      "callerRole": "instructor",
+      "status": 200,
+      "schema": "LessonReadResponse",
+      "headers": {
+        "cacheControl": "no-store",
+        "requestId": "req_cb085f12-2027-464f-b54d-757bfc7eca27"
+      },
+      "body": {
+        "courseId": "ec255b27-72bf-45a8-8949-84c491a4aece",
+        "lesson": {
+          "id": "a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+          "moduleId": "b0b867af-2454-4223-9761-b101dc318d6e",
+          "title": "Lesson video",
+          "type": "video",
+          "orderIndex": 0,
+          "required": true,
+          "content": null,
+          "videoAsset": {
+            "id": "88c652e5-58a1-4874-95e5-ddf2c5e39252",
+            "lessonId": "a01c9bbe-e5fb-4de9-95b3-ec9d31360cb2",
+            "storageUrl": "https://media.test/ready.mp4",
+            "duration": 600,
+            "status": "ready"
+          },
+          "videoStatus": "ready",
+          "progress": null
+        }
+      }
+    }
+  ]
+}

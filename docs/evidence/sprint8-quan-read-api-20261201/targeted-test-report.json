@@ -1,0 +1,43 @@
+{
+  "kind": "LOCAL_FUNCTIONAL_TEST_NOT_NFR",
+  "mode": "targeted",
+  "exitCode": 0,
+  "node": "v24.19.0",
+  "postgresContainer": "edutrack-s8-quan-test-d0ef4c2a27",
+  "counts": {
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "logSha256": "4ff6f2f58093600becf3756ca07e8285271b55afacec5c17ef0ff90b6284768b",
+  "runtimeDirty": true,
+  "files": [
+    {
+      "path": "backend/index.js",
+      "sha256": "677fb987e48cad5eaf5a01616bf09e3941ab44b0eba5408d42fc18503824b257"
+    },
+    {
+      "path": "backend/routes/content-read.routes.js",
+      "sha256": "5c90545ffc11093a215baf82f14ae6cbbf8f18c516588ad662482d9439ca260c"
+    },
+    {
+      "path": "backend/services/content-read.service.js",
+      "sha256": "50a07f0334709147cea4c7d4d91f1f8fd96871c6d85401f009ad0e1b4d618876"
+    },
+    {
+      "path": "backend/tests/content-read.test.js",
+      "sha256": "f835a5276e41fd8992cd8bbe8c51073d0910e8afb4a8e9a46d16e318d53386d0"
+    },
+    {
+      "path": "backend/tests/content-read.integration.test.js",
+      "sha256": "078c26f8c48ad2c3e4d93265359891f604366cdf43ad1f31595624b54f9bef88"
+    },
+    {
+      "path": "backend/tests/helpers/sprint7-environment.js",
+      "sha256": "c555ea63c622e0b155b98599c5cb8a8c65c55693d792050db4f5cc2f92dc82f4"
+    }
+  ]
+}

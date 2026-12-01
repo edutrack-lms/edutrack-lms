@@ -1,0 +1,13 @@
+{
+  "kind": "SYNTHETIC_CONTROLS_NOT_PRODUCT_NFR",
+  "node": "v24.19.0",
+  "executionCheckoutSha": "7d67f35ebb909b28de36bac568e6e3e094ba7158",
+  "workingTreeDirtyAtExecution": true,
+  "sourceFilesMatchCommit": "7dc24dfefd338e0b2b8345c56cd8a3e768c1a2bc",
+  "tests": 7,
+  "pass": 7,
+  "fail": 0,
+  "skipped": 0,
+  "logSha256": "3aaa1c053afffbb657c67ddc49b1dfa2b3ac050bd5ffc6b51f7b1eb2a4cb40d7",
+  "note": "Initial sandbox attempt had EPERM on listen; authorized rerun passed. No product load performed."
+}
