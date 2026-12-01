@@ -727,37 +727,120 @@ test('unsupported DB schema/startup overrides stop deploy before Docker or conta
   }
 });
 
-test('dry-run uses Linux Docker Server rather than the operator OS and refuses an unknown engine', async () => {
+test('simulated Mac Node darwin/arm64 + Linux/arm64 Docker dry-runs deploy and rollback without cross-arch override (not real Mac T07)', async t => {
+  const platformDescriptor = Object.getOwnPropertyDescriptor(process, 'platform');
+  const archDescriptor = Object.getOwnPropertyDescriptor(process, 'arch');
+  const originalPlatform = process.platform;
   const temp = makeTempDir('edutrack-s8-mac-preflight-');
   try {
-    const manifestDir = path.join(temp, 'bundle');
-    const { manifestSha } = createFakeManifestBundle(manifestDir);
+    // All fixture paths are resolved by the actual host before simulating Node OS.
+    const v1Dir = path.join(temp, 'v1');
+    const v2Dir = path.join(temp, 'v2');
+    const v1 = createFakeManifestBundle(v1Dir, { shaChar: '1' });
+    const v2 = createFakeManifestBundle(v2Dir, { shaChar: '2' });
     const envFile = path.join(temp, 'runtime.env');
-    const gate50 = path.join(temp, 'gate50.json');
-    writePrivateEnv(envFile);
-    writeGate50Receipt(gate50, { manifestSha });
+    const gate1 = path.join(temp, 'gate50-v1.json');
+    const gate2 = path.join(temp, 'gate50-v2.json');
+    const stateFile = path.join(temp, 'state.json');
     const lockFile = path.join(temp, 'target.lock');
-    const engine = () => detectDockerPlatform((command, args) => {
-      assert.equal(command, 'docker');
-      assert.deepEqual(args, ['version', '--format', '{{.Server.Os}}/{{.Server.Arch}}']);
-      return 'linux/aarch64\n';
-    });
-    const opts = {
-      targetAlias: 'mac-quan-demo', manifestDir, envFile, gate50,
-      stateFile: path.join(temp, 'state.json'), lockFile,
-      composeProject: 'mock-proj', httpPort: 5173, dryRun: true,
+    writePrivateEnv(envFile);
+    writeGate50Receipt(gate1, { manifestSha: v1.manifestSha, releaseSha: '1'.repeat(40) });
+    writeGate50Receipt(gate2, { manifestSha: v2.manifestSha, releaseSha: '2'.repeat(40) });
+    const commonOpts = {
+      targetAlias: 'mac-quan-demo', envFile, stateFile, lockFile,
+      composeProject: 'mock-proj', httpPort: 5173, allowCrossArch: false,
     };
-    const result = await executeDeploy(opts, { detectDockerPlatform: engine });
-    assert.equal(result.status, 'DEPLOY_DRY_RUN_READY');
-    assert.equal(result.hostPlatform, 'linux/arm64');
-    assert.equal(result.crossArchOverride, false);
-    await assert.rejects(executeDeploy({ ...opts, allowCrossArch: true }, {
-      detectDockerPlatform: () => detectDockerPlatform(() => { throw new Error('engine unavailable'); }),
-    }), /DEPLOY_DOCKER_PLATFORM_UNKNOWN/);
+    const seedDeps = {
+      detectDockerPlatform: () => 'linux/arm64',
+      loadTarAndVerifyImageId: (_tar, imageId) => ({ imageId }),
+      composeUpRelease: () => {},
+      runSmokeChecks: async () => ({ passed: true, checks: [] }),
+    };
+    // Establish v1 -> v2 only in fake orchestration state; no Docker/DB is run.
+    await executeDeploy({ ...commonOpts, manifestDir: v1Dir, gate50: gate1 }, seedDeps);
+    await executeDeploy({ ...commonOpts, manifestDir: v2Dir, gate50: gate2 }, seedDeps);
+    const stateBefore = fs.readFileSync(stateFile, 'utf8');
+    assert.equal(JSON.parse(stateBefore).activeRelease.releaseSha, '2'.repeat(40));
+    assert.equal(JSON.parse(stateBefore).rollbackTarget.releaseSha, '1'.repeat(40));
+
+    function chmodFixtures(dir) {
+      fs.chmodSync(dir, 0o700);
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) chmodFixtures(full);
+        else fs.chmodSync(full, 0o600);
+      }
+    }
+    chmodFixtures(temp);
+    if (originalPlatform === 'win32') {
+      // Windows cannot expose POSIX chmod bits. Emulate that metadata only for
+      // these fake fixtures; preserve file type/symlink checks and all guards.
+      // Linux CI uses real 0700/0600 metadata without this fixture adapter.
+      const realLstatSync = fs.lstatSync;
+      t.mock.method(fs, 'lstatSync', (target, ...args) => {
+        const stat = realLstatSync(target, ...args);
+        const relative = path.relative(temp, path.resolve(String(target)));
+        if (!path.isAbsolute(relative) && relative !== '..' && !relative.startsWith(`..${path.sep}`)) {
+          stat.mode = (stat.mode & ~0o777) | (stat.isDirectory() ? 0o700 : 0o600);
+        }
+        return stat;
+      });
+    }
+    Object.defineProperty(process, 'platform', { ...platformDescriptor, value: 'darwin' });
+    Object.defineProperty(process, 'arch', { ...archDescriptor, value: 'arm64' });
+    assert.equal(process.platform, 'darwin');
+    assert.equal(process.arch, 'arm64');
+    assert.equal(fs.lstatSync(envFile).mode & 0o077, 0);
+
+    const engine = output => () => {
+      assert.equal(process.platform, 'darwin');
+      assert.equal(process.arch, 'arm64');
+      return detectDockerPlatform((command, args) => {
+        assert.equal(command, 'docker');
+        assert.deepEqual(args, ['version', '--format', '{{.Server.Os}}/{{.Server.Arch}}']);
+        return output;
+      });
+    };
+    const dryDeps = {
+      detectDockerPlatform: engine('linux/aarch64\n'),
+      loadTarAndVerifyImageId: () => assert.fail('dry-run must not load images'),
+      composeUpRelease: () => assert.fail('dry-run must not replace containers'),
+      runSmokeChecks: () => assert.fail('dry-run must not run HTTP smoke'),
+    };
+    const deployOpts = { ...commonOpts, manifestDir: v2Dir, gate50: gate2, dryRun: true };
+    const rollbackOpts = { ...commonOpts, manifestDir: v1Dir, mode: 'rollback-active', dryRun: true };
+    const deployed = await executeDeploy(deployOpts, dryDeps);
+    assert.equal(deployed.status, 'DEPLOY_DRY_RUN_READY');
+    assert.equal(deployed.hostPlatform, 'linux/arm64');
+    assert.equal(deployed.crossArchOverride, false);
     assert.equal(fs.existsSync(lockFile), false);
+    const rolledBack = await executeRollback(rollbackOpts, dryDeps);
+    assert.equal(rolledBack.status, 'ROLLBACK_DRY_RUN_READY');
+    assert.equal(rolledBack.hostPlatform, 'linux/arm64');
+    assert.equal(rolledBack.plan.targetRelease.releaseSha, '1'.repeat(40));
+    assert.equal(fs.existsSync(lockFile), false);
+
+    const unavailableEngine = () => detectDockerPlatform(() => { throw new Error('engine unavailable'); });
+    for (const [execute, opts, mismatchCode] of [
+      [executeDeploy, deployOpts, 'DEPLOY_PLATFORM_MISMATCH'],
+      [executeRollback, rollbackOpts, 'ROLLBACK_PLATFORM_MISMATCH'],
+    ]) {
+      await assert.rejects(execute(opts, { ...dryDeps, detectDockerPlatform: unavailableEngine }),
+        { code: 'DEPLOY_DOCKER_PLATFORM_UNKNOWN' });
+      assert.equal(fs.existsSync(lockFile), false);
+      await assert.rejects(execute(opts, { ...dryDeps, detectDockerPlatform: engine('linux/amd64\n') }),
+        { code: mismatchCode });
+      assert.equal(fs.existsSync(lockFile), false);
+    }
+    assert.equal(fs.readFileSync(stateFile, 'utf8'), stateBefore, 'dry-runs must not mutate release state');
   } finally {
+    Object.defineProperty(process, 'platform', platformDescriptor);
+    Object.defineProperty(process, 'arch', archDescriptor);
+    t.mock.restoreAll();
     fs.rmSync(temp, { recursive: true, force: true });
   }
+  assert.deepEqual(Object.getOwnPropertyDescriptor(process, 'platform'), platformDescriptor);
+  assert.deepEqual(Object.getOwnPropertyDescriptor(process, 'arch'), archDescriptor);
 });
 
 test('smoke deadline includes response body and releases deploy/rollback locks on timeout', async () => {
