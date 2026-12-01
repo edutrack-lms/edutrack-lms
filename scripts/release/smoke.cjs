@@ -42,14 +42,29 @@ function sanitizeOrigin(rawUrl) {
   return parsed.origin;
 }
 
-async function fetchWithTimeout(fetchImpl, url, timeoutMs) {
+async function fetchWithTimeout(fetchImpl, url, timeoutMs, bodyMethod = 'text') {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timer;
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      const err = new Error(`SMOKE_TIMEOUT: response body did not complete within ${timeoutMs}ms`);
+      err.code = 'SMOKE_TIMEOUT';
+      reject(err);
+      controller.abort();
+    }, timeoutMs);
+  });
   try {
-    return await fetchImpl(url, {
-      redirect: 'manual',
-      signal: controller.signal,
-    });
+    return await Promise.race([
+      (async () => {
+        const res = await fetchImpl(url, {
+          redirect: 'manual',
+          signal: controller.signal,
+        });
+        const body = await res[bodyMethod]();
+        return { res, body };
+      })(),
+      deadline,
+    ]);
   } finally {
     clearTimeout(timer);
   }
@@ -69,8 +84,7 @@ async function runSmokeChecks({ baseUrl, timeoutMs = 10000, fetchImpl = fetch } 
 
   // 1. /health -> Nginx dynamic proxy -> Backend -> DB SELECT 1
   {
-    const res = await fetchWithTimeout(fetchImpl, `${origin}/health`, timeoutMs);
-    const bodyText = await res.text();
+    const { res, body: bodyText } = await fetchWithTimeout(fetchImpl, `${origin}/health`, timeoutMs);
     let json = null;
     try {
       json = JSON.parse(bodyText);
@@ -89,9 +103,8 @@ async function runSmokeChecks({ baseUrl, timeoutMs = 10000, fetchImpl = fetch } 
 
   // 2. / -> SPA root HTML
   {
-    const res = await fetchWithTimeout(fetchImpl, `${origin}/`, timeoutMs);
+    const { res, body: bodyText } = await fetchWithTimeout(fetchImpl, `${origin}/`, timeoutMs);
     const contentType = String(res.headers.get('content-type') || '').toLowerCase();
-    const bodyText = await res.text();
     const ok =
       res.status === 200 &&
       contentType.includes('text/html') &&
@@ -107,9 +120,8 @@ async function runSmokeChecks({ baseUrl, timeoutMs = 10000, fetchImpl = fetch } 
 
   // 3. /fixtures/lesson-120s.mp4 -> Must NOT serve test video asset in release artifact
   {
-    const res = await fetchWithTimeout(fetchImpl, `${origin}/fixtures/lesson-120s.mp4`, timeoutMs);
+    const { res } = await fetchWithTimeout(fetchImpl, `${origin}/fixtures/lesson-120s.mp4`, timeoutMs, 'arrayBuffer');
     const contentType = String(res.headers.get('content-type') || '').toLowerCase();
-    await res.arrayBuffer();
     const ok = !contentType.includes('video/mp4') && res.status !== 200;
     checks.push({
       name: 'no_test_fixture_video',
@@ -122,9 +134,8 @@ async function runSmokeChecks({ baseUrl, timeoutMs = 10000, fetchImpl = fetch } 
 
   // 4. /api/v1/courses -> JSON list via Nginx /api/ dynamic proxy
   {
-    const res = await fetchWithTimeout(fetchImpl, `${origin}/api/v1/courses`, timeoutMs);
+    const { res, body: bodyText } = await fetchWithTimeout(fetchImpl, `${origin}/api/v1/courses`, timeoutMs);
     const contentType = String(res.headers.get('content-type') || '').toLowerCase();
-    const bodyText = await res.text();
     let json = null;
     try {
       json = JSON.parse(bodyText);
@@ -143,8 +154,7 @@ async function runSmokeChecks({ baseUrl, timeoutMs = 10000, fetchImpl = fetch } 
 
   // 5. /api/v1/auth/me without token -> Must fail closed with 401
   {
-    const res = await fetchWithTimeout(fetchImpl, `${origin}/api/v1/auth/me`, timeoutMs);
-    await res.arrayBuffer();
+    const { res } = await fetchWithTimeout(fetchImpl, `${origin}/api/v1/auth/me`, timeoutMs, 'arrayBuffer');
     const ok = res.status === 401;
     checks.push({
       name: 'auth_me_fail_closed',

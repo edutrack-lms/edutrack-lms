@@ -28,6 +28,7 @@ const {
   writeReleaseState,
   createInitialState,
   composeUpRelease,
+  detectDockerPlatform,
 } = require(COMMON_LIB);
 const { runSmokeChecks } = require(SMOKE_SCRIPT);
 const { executeDeploy } = require(DEPLOY_SCRIPT);
@@ -455,39 +456,24 @@ test('deploy.cjs and rollback.cjs enforce cross-arch, DB/schema compatibility, f
     const stateFile = path.join(temp, 'state.json');
     const lockFile = path.join(temp, 'target.lock');
 
-    const archMismatch = spawnSync(process.execPath, [
-      DEPLOY_SCRIPT,
-      '--target-alias', 'mac-quan-demo',
-      '--compose-project', 'mock-proj',
-      '--manifest-dir', v1Dir,
-      '--env-file', envFile,
-      '--gate50', g1,
-      '--state-file', stateFile,
-      '--lock-file', lockFile,
-      '--dry-run',
-    ], { encoding: 'utf8' });
-    if (process.platform !== 'linux' || process.arch !== 'arm64') {
-      assert.notEqual(archMismatch.status, 0);
-      assert.match(archMismatch.stderr, /DEPLOY_PLATFORM_MISMATCH/);
-    }
-
-    const dryOk = spawnSync(process.execPath, [
-      DEPLOY_SCRIPT,
-      '--target-alias', 'mac-quan-demo',
-      '--compose-project', 'mock-proj',
-      '--manifest-dir', v1Dir,
-      '--env-file', envFile,
-      '--gate50', g1,
-      '--state-file', stateFile,
-      '--lock-file', lockFile,
-      '--allow-cross-arch',
-      '--dry-run',
-    ], { encoding: 'utf8' });
-    assert.equal(dryOk.status, 0, dryOk.stderr);
-    const dryJson = JSON.parse(dryOk.stdout);
+    const dryOpts = {
+      targetAlias: 'mac-quan-demo', manifestDir: v1Dir, envFile,
+      gate50: g1, stateFile, lockFile, composeProject: 'mock-proj',
+      httpPort: 5173, dryRun: true,
+    };
+    await assert.rejects(executeDeploy(dryOpts, {
+      detectDockerPlatform: () => 'linux/amd64',
+    }), /DEPLOY_PLATFORM_MISMATCH/);
+    const dryJson = await executeDeploy(dryOpts, {
+      detectDockerPlatform: () => 'linux/arm64',
+      composeUpRelease: () => assert.fail('dry-run must not replace containers'),
+      loadTarAndVerifyImageId: () => assert.fail('dry-run must not load images'),
+    });
     assert.equal(dryJson.status, 'DEPLOY_DRY_RUN_READY');
     assert.equal(dryJson.executionScope, 'RELEASE_TARGET_DEPLOY');
     assert.equal(dryJson.activeRelease, null);
+    assert.equal(dryJson.hostPlatform, 'linux/arm64');
+    assert.equal(dryJson.crossArchOverride, false);
     assert.equal(fs.existsSync(lockFile), false);
 
     const mockDepsPass = {
@@ -691,23 +677,132 @@ test('deploy.cjs and rollback.cjs enforce cross-arch, DB/schema compatibility, f
     assert.notEqual(rbMismatchProj.status, 0);
     assert.match(rbMismatchProj.stderr, /STATE_COMPOSE_PROJECT_MISMATCH/);
 
-    const rbDry = spawnSync(process.execPath, [
-      ROLLBACK_SCRIPT,
-      '--target-alias', 'mac-quan-demo',
-      '--compose-project', 'mock-proj',
-      '--manifest-dir', v1Dir,
-      '--env-file', envFile,
-      '--state-file', stateFile,
-      '--lock-file', lockFile,
-      '--allow-cross-arch',
-      '--dry-run',
-    ], { encoding: 'utf8' });
-    assert.equal(rbDry.status, 0, rbDry.stderr);
-    const rbDryJson = JSON.parse(rbDry.stdout);
+    const rbDryJson = await executeRollback({
+      targetAlias: 'mac-quan-demo', composeProject: 'mock-proj',
+      manifestDir: v1Dir, envFile, stateFile, lockFile, httpPort: 5173,
+      dryRun: true,
+    }, {
+      detectDockerPlatform: () => 'linux/arm64',
+      composeUpRelease: () => assert.fail('dry-run must not replace containers'),
+      loadTarAndVerifyImageId: () => assert.fail('dry-run must not load images'),
+    });
+    assert.equal(rbDryJson.hostPlatform, 'linux/arm64');
     assert.equal(rbDryJson.status, 'ROLLBACK_DRY_RUN_READY');
     assert.equal(rbDryJson.plan.targetRelease.releaseSha, '1'.repeat(40));
     assert.equal(rbDryJson.plan.dbAction, 'NONE_NO_RESTORE_OR_DROP');
   } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test('unsupported DB schema/startup overrides stop deploy before Docker or container changes', async () => {
+  const temp = makeTempDir('edutrack-s8-db-overrides-');
+  try {
+    const envFile = path.join(temp, 'runtime.env');
+    const lockFile = path.join(temp, 'target.lock');
+    for (const query of [
+      '?schema=isolated_demo', '?schema=public',
+      '?options=-c%20search_path%3Dother_schema',
+      '?options=-c%20role%3Dother_role', '?host=other-db',
+    ]) {
+      writePrivateEnv(envFile, `postgresql://edutrack_app:FakePass99@127.0.0.1:5432/edutrack_release${query}`);
+      await assert.rejects(executeDeploy({
+        targetAlias: 'mac-quan-demo', manifestDir: path.join(temp, 'not-loaded'),
+        gate50: path.join(temp, 'not-read.json'), envFile,
+        stateFile: path.join(temp, 'state.json'), lockFile,
+        composeProject: 'mock-proj', httpPort: 5173,
+      }, {
+        detectDockerPlatform: () => assert.fail('reject before Docker access'),
+        composeUpRelease: () => assert.fail('reject before container changes'),
+      }), /DEPLOY_ENV_UNSUPPORTED_DB_QUERY/);
+      assert.equal(fs.existsSync(lockFile), false);
+    }
+    writePrivateEnv(envFile);
+    fs.appendFileSync(envFile, 'PGOPTIONS=-c search_path=other_schema\n');
+    assert.throws(() => validateRuntimeEnvFile(envFile), /DEPLOY_ENV_UNSUPPORTED_PG_OVERRIDE/);
+    writePrivateEnv(envFile);
+    assert.equal(validateRuntimeEnvFile(envFile).dbSchema, 'public');
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test('dry-run uses Linux Docker Server rather than the operator OS and refuses an unknown engine', async () => {
+  const temp = makeTempDir('edutrack-s8-mac-preflight-');
+  try {
+    const manifestDir = path.join(temp, 'bundle');
+    const { manifestSha } = createFakeManifestBundle(manifestDir);
+    const envFile = path.join(temp, 'runtime.env');
+    const gate50 = path.join(temp, 'gate50.json');
+    writePrivateEnv(envFile);
+    writeGate50Receipt(gate50, { manifestSha });
+    const lockFile = path.join(temp, 'target.lock');
+    const engine = () => detectDockerPlatform((command, args) => {
+      assert.equal(command, 'docker');
+      assert.deepEqual(args, ['version', '--format', '{{.Server.Os}}/{{.Server.Arch}}']);
+      return 'linux/aarch64\n';
+    });
+    const opts = {
+      targetAlias: 'mac-quan-demo', manifestDir, envFile, gate50,
+      stateFile: path.join(temp, 'state.json'), lockFile,
+      composeProject: 'mock-proj', httpPort: 5173, dryRun: true,
+    };
+    const result = await executeDeploy(opts, { detectDockerPlatform: engine });
+    assert.equal(result.status, 'DEPLOY_DRY_RUN_READY');
+    assert.equal(result.hostPlatform, 'linux/arm64');
+    assert.equal(result.crossArchOverride, false);
+    await assert.rejects(executeDeploy({ ...opts, allowCrossArch: true }, {
+      detectDockerPlatform: () => detectDockerPlatform(() => { throw new Error('engine unavailable'); }),
+    }), /DEPLOY_DOCKER_PLATFORM_UNKNOWN/);
+    assert.equal(fs.existsSync(lockFile), false);
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test('smoke deadline includes response body and releases deploy/rollback locks on timeout', async () => {
+  const temp = makeTempDir('edutrack-s8-smoke-body-');
+  const server = http.createServer((_req, res) => {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.flushHeaders();
+    const timer = setTimeout(() => res.end('{"status":"OK"}'), 1000);
+    res.on('close', () => clearTimeout(timer));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const manifestDir = path.join(temp, 'bundle');
+    const { manifestSha } = createFakeManifestBundle(manifestDir);
+    const envFile = path.join(temp, 'runtime.env');
+    const gate50 = path.join(temp, 'gate50.json');
+    writePrivateEnv(envFile);
+    writeGate50Receipt(gate50, { manifestSha });
+    const lockFile = path.join(temp, 'target.lock');
+    const opts = {
+      targetAlias: 'mac-quan-demo', manifestDir, envFile, gate50,
+      stateFile: path.join(temp, 'state.json'), lockFile,
+      composeProject: 'mock-proj', httpPort: 5173, smokeTimeoutMs: 100,
+    };
+    const deps = {
+      detectDockerPlatform: () => 'linux/arm64',
+      loadTarAndVerifyImageId: (_tar, imageId) => ({ imageId }),
+      composeUpRelease: () => {},
+      runSmokeChecks: ({ timeoutMs }) => runSmokeChecks({ baseUrl, timeoutMs }),
+    };
+    const start = performance.now();
+    await assert.rejects(executeDeploy(opts, deps), /SMOKE_TIMEOUT/);
+    assert.ok(performance.now() - start < 900, 'must not wait for the 1000ms body');
+    assert.equal(fs.existsSync(lockFile), false);
+    assert.equal(readReleaseState(opts.stateFile, REPO_ROOT, 'mac-quan-demo').activeRelease, null);
+    // Establish a prior release without HTTP; subsequent rollback uses real slow-body HTTP.
+    await executeDeploy(opts, { ...deps, runSmokeChecks: async () => ({ passed: true, checks: [] }) });
+    await assert.rejects(executeDeploy(opts, deps), /SMOKE_TIMEOUT/);
+    await assert.rejects(executeRollback({ ...opts, mode: 'auto' }, deps), /SMOKE_TIMEOUT/);
+    assert.equal(fs.existsSync(lockFile), false);
+    assert.equal(readReleaseState(opts.stateFile, REPO_ROOT, 'mac-quan-demo').activeRelease.releaseSha, '1'.repeat(40));
+  } finally {
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
     fs.rmSync(temp, { recursive: true, force: true });
   }
 });

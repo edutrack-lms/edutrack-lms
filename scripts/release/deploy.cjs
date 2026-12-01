@@ -18,7 +18,6 @@ const {
   releaseTargetLock,
   readReleaseState,
   writeReleaseState,
-  normalizePlatform,
   detectDockerPlatform,
   loadTarAndVerifyImageId,
   composeUpRelease,
@@ -106,9 +105,9 @@ async function executeDeploy(opts, deps = {}) {
     });
     const { manifest, manifestSha256, tarPaths } = artifact;
 
-    const hostPlatform = opts.dryRun
-      ? normalizePlatform(process.platform, process.arch)
-      : detectPlatformFn();
+    // Artifact compatibility is with Docker Server, including dry-run on Mac.
+    // No Node-OS fallback: an unavailable engine is an unverified preflight.
+    const hostPlatform = detectPlatformFn();
     if (hostPlatform !== manifest.targetPlatform && opts.allowCrossArch !== true) {
       fail(
         'DEPLOY_PLATFORM_MISMATCH',

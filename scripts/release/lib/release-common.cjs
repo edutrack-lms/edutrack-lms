@@ -536,9 +536,19 @@ function validateRuntimeEnvFile(envPath) {
   if (!dbRole) {
     fail('DEPLOY_ENV_INVALID_DATABASE_URL', 'DATABASE_URL must include a database role');
   }
-  const dbSchema = parsedUrl.searchParams.get('schema') || 'public';
+  const dbSchema = 'public';
   if (dbHost === 'neon.tech' || dbHost.endsWith('.neon.tech')) {
     fail('DEPLOY_FORBIDDEN_NEON_TARGET', 'Neon targets are strictly forbidden by Sprint 8 release policy');
+  }
+  // This release path supports only the public schema and no startup overrides.
+  // pg ignores ?schema=, while options/other query keys can override connection
+  // identity or search_path. Reject them rather than attest a URL label as an
+  // effective server schema. Gate #50 still requires target-owner preflight.
+  if ([...parsedUrl.searchParams.keys()].some(key => key !== 'sslmode')) {
+    fail('DEPLOY_ENV_UNSUPPORTED_DB_QUERY', 'Only sslmode is supported; schema/options/identity overrides require a separately reviewed target');
+  }
+  if (Object.keys(vars).some(key => /^PG/i.test(key))) {
+    fail('DEPLOY_ENV_UNSUPPORTED_PG_OVERRIDE', 'Runtime DB configuration must use DATABASE_URL without PG startup overrides');
   }
   const dbTargetFingerprint = computeDbTargetFingerprint({
     dbHost,
@@ -889,9 +899,14 @@ function normalizePlatform(osName, archName) {
 }
 
 function detectDockerPlatform(execImpl = execFileSync) {
-  const raw = String(
-    execImpl('docker', ['version', '--format', '{{.Server.Os}}/{{.Server.Arch}}'], { encoding: 'utf8' }) || ''
-  ).trim();
+  let raw;
+  try {
+    raw = String(
+      execImpl('docker', ['version', '--format', '{{.Server.Os}}/{{.Server.Arch}}'], { encoding: 'utf8', timeout: 10000, stdio: ['ignore', 'pipe', 'pipe'] }) || ''
+    ).trim();
+  } catch {
+    fail('DEPLOY_DOCKER_PLATFORM_UNKNOWN', 'Docker Server platform could not be verified; start the engine and retry preflight');
+  }
   const [osPart, archPart] = raw.split('/');
   if (!osPart || !archPart) {
     fail('DEPLOY_DOCKER_PLATFORM_UNKNOWN');
