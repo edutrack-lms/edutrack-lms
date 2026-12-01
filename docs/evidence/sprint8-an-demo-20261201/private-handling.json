@@ -1,0 +1,20 @@
+{
+  "directoryMode": 448,
+  "fileModes": [
+    {
+      "name": "demo_password",
+      "mode": 384,
+      "symlink": false
+    },
+    {
+      "name": "demo-fixture-b3bf7257.json",
+      "mode": 384,
+      "symlink": false
+    }
+  ],
+  "advancedEnabled": true,
+  "port": 5183,
+  "volumePolicy": "PRESERVE",
+  "publicSecretMatches": 0,
+  "passwordOrTokenPublished": false
+}
