@@ -1,0 +1,13 @@
+{
+  "kind": "CANDIDATE_GATEWAY_VERIFICATION",
+  "checkoutSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "apiGroups": 7,
+  "httpRequests": 15,
+  "runtime": "v22.23.5",
+  "tablesUnchanged": 16,
+  "rolesAndGrantsUnchanged": true,
+  "beforeAndAfterBracketFullSmoke": true,
+  "newBrowserRun": false,
+  "newNfrRun": false,
+  "frontendBuildCacheReused": true
+}

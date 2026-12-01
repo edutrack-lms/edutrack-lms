@@ -1,0 +1,263 @@
+[
+  {
+    "label": "raw total points",
+    "status": "PASS",
+    "expected": 20000,
+    "actual": 20000
+  },
+  {
+    "label": "cov04: POST /submissions/e4500000-0000-4000-8000-000000000001/submit status",
+    "status": "PASS",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "label": "std_cov04_fail stored score",
+    "status": "PASS",
+    "expected": 60,
+    "actual": 60
+  },
+  {
+    "label": "std_cov04_fail unrounded pass",
+    "status": "PASS",
+    "expected": false,
+    "actual": false
+  },
+  {
+    "label": "std_cov04_fail earned points SQL",
+    "status": "PASS",
+    "expected": 11999,
+    "actual": 11999
+  },
+  {
+    "label": "std_cov04_fail lesson completion SQL",
+    "status": "PASS",
+    "expected": false,
+    "actual": false
+  },
+  {
+    "label": "cov04: POST /submissions/e4500000-0000-4000-8000-000000000002/submit status",
+    "status": "PASS",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "label": "std_cov04_pass stored score",
+    "status": "PASS",
+    "expected": 60,
+    "actual": 60
+  },
+  {
+    "label": "std_cov04_pass unrounded pass",
+    "status": "PASS",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "label": "std_cov04_pass earned points SQL",
+    "status": "PASS",
+    "expected": 12000,
+    "actual": 12000
+  },
+  {
+    "label": "std_cov04_pass lesson completion SQL",
+    "status": "PASS",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "label": "cov04: GET /courses/e4000000-0000-4000-8000-000000000000/analytics/overview status",
+    "status": "PASS",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "label": "COV-04 histogram counts",
+    "status": "PASS",
+    "expected": [
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "actual": [
+      0,
+      0,
+      0,
+      2,
+      0
+    ]
+  },
+  {
+    "label": "cov04: GET /courses/e4000000-0000-4000-8000-000000000000/analytics status",
+    "status": "PASS",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "label": "COV-04 class quiz passRate",
+    "status": "PASS",
+    "expected": 50,
+    "actual": 50
+  },
+  {
+    "label": "time: GET /courses/e7000000-0000-4000-8000-000000000000/risk-students status",
+    "status": "PASS",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "label": "risk clock",
+    "status": "PASS",
+    "expected": "2026-11-18T12:00:00.000Z",
+    "actual": "2026-11-18T12:00:00.000Z"
+  },
+  {
+    "label": "risk cohort",
+    "status": "PASS",
+    "expected": 3,
+    "actual": 3
+  },
+  {
+    "label": "std_cov11_exact risk",
+    "status": "PASS",
+    "expected": "ON_TRACK",
+    "actual": "ON_TRACK"
+  },
+  {
+    "label": "std_cov11_exact reasons",
+    "status": "PASS",
+    "expected": [],
+    "actual": []
+  },
+  {
+    "label": "std_cov11_exact days",
+    "status": "PASS",
+    "expected": 7,
+    "actual": 7
+  },
+  {
+    "label": "std_cov11_exact best score",
+    "status": "PASS",
+    "expected": 80,
+    "actual": 80
+  },
+  {
+    "label": "std_cov11_exact source microsecond timestamp",
+    "status": "PASS",
+    "expected": "2026-11-11T12:00:00.000000Z",
+    "actual": "2026-11-11T12:00:00.000000Z"
+  },
+  {
+    "label": "std_cov11_exact enrollment timestamp",
+    "status": "PASS",
+    "expected": "2026-10-01T00:00:00.000000Z",
+    "actual": "2026-10-01T00:00:00.000000Z"
+  },
+  {
+    "label": "std_cov11_exact inactive reason",
+    "status": "PASS",
+    "expected": false,
+    "actual": false
+  },
+  {
+    "label": "std_cov11_over risk",
+    "status": "PASS",
+    "expected": "MODERATE_RISK",
+    "actual": "MODERATE_RISK"
+  },
+  {
+    "label": "std_cov11_over reasons",
+    "status": "PASS",
+    "expected": [
+      "NO_VIDEO_PROGRESS_OVER_7_DAYS"
+    ],
+    "actual": [
+      "NO_VIDEO_PROGRESS_OVER_7_DAYS"
+    ]
+  },
+  {
+    "label": "std_cov11_over days",
+    "status": "PASS",
+    "expected": 7,
+    "actual": 7
+  },
+  {
+    "label": "std_cov11_over best score",
+    "status": "PASS",
+    "expected": 80,
+    "actual": 80
+  },
+  {
+    "label": "std_cov11_over source microsecond timestamp",
+    "status": "PASS",
+    "expected": "2026-11-11T11:59:59.000000Z",
+    "actual": "2026-11-11T11:59:59.000000Z"
+  },
+  {
+    "label": "std_cov11_over enrollment timestamp",
+    "status": "PASS",
+    "expected": "2026-10-01T00:00:00.000000Z",
+    "actual": "2026-10-01T00:00:00.000000Z"
+  },
+  {
+    "label": "std_cov11_over inactive reason",
+    "status": "PASS",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "label": "std_cov12_future risk",
+    "status": "PASS",
+    "expected": "MODERATE_RISK",
+    "actual": "MODERATE_RISK"
+  },
+  {
+    "label": "std_cov12_future reasons",
+    "status": "PASS",
+    "expected": [
+      "AVERAGE_QUIZ_SCORE_BELOW_50"
+    ],
+    "actual": [
+      "AVERAGE_QUIZ_SCORE_BELOW_50"
+    ]
+  },
+  {
+    "label": "std_cov12_future days",
+    "status": "PASS",
+    "expected": 0,
+    "actual": 0
+  },
+  {
+    "label": "std_cov12_future best score",
+    "status": "PASS",
+    "expected": 40,
+    "actual": 40
+  },
+  {
+    "label": "std_cov12_future source microsecond timestamp",
+    "status": "PASS",
+    "expected": "2026-11-19T12:00:00.000000Z",
+    "actual": "2026-11-19T12:00:00.000000Z"
+  },
+  {
+    "label": "std_cov12_future enrollment timestamp",
+    "status": "PASS",
+    "expected": "2026-10-01T00:00:00.000000Z",
+    "actual": "2026-10-01T00:00:00.000000Z"
+  },
+  {
+    "label": "std_cov12_future inactive reason",
+    "status": "PASS",
+    "expected": false,
+    "actual": false
+  },
+  {
+    "label": "risk GET preserves all 16 tables",
+    "status": "PASS",
+    "expected": "3124085c989d7e1282fdfe17e2164b06d706081aa3a7314bcd9b02addeb59ed5",
+    "actual": "3124085c989d7e1282fdfe17e2164b06d706081aa3a7314bcd9b02addeb59ed5",
+    "tables": 16
+  }
+]

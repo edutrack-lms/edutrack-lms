@@ -1,0 +1,25 @@
+{
+  "source": {
+    "producer": "52400054",
+    "commit": "703faaf416ca90b9243330600ef496c876d5e530",
+    "path": "docs/sprint7-ground-truth.md",
+    "sha256": "62567114829658a355b18ccf890d9473681da285a60642bbd2a0502f99e8fab0",
+    "sections": [
+      "3.1.1",
+      "7.1",
+      "7.2"
+    ]
+  },
+  "status": "PENDING_LINH_TRANSCRIPTION_PEER",
+  "producerFields": "COV course/lesson/quiz/question/student/submission IDs, weights, choices, best scores, timestamps, clocks and listed business expectations are transcribed from source.",
+  "technicalChoicesRequiringPeer": [
+    "Parent module and option UUIDs are deterministic e405/e460/e470; time support IDs e705/e720/e730/e740 are technical mapping, not producer IDs.",
+    "Both courses/quizzes published, users active, enrollments active, required=true, one module with order=1; lesson orders 1/2. Grading students enrolled 2026-10-01T00:00:00Z.",
+    "Grading maxAttempts=2, initial attempt_no=1/in_progress, score=NULL, submitted_at=NULL, no saved answers or progress. Nonselected questions are omitted, as source permits.",
+    "Time source has one published quiz with already-submitted attempt 1, score 80/80/40 at 2026-11-01T00:00:00Z; no question/answer fixture. This scope tests stored-score risk, not grading.",
+    "Time video progress uses percent=0, completed=false, last_position=0; no asset/watch fixture. Course progress metrics outside source assertions are not independently accepted.",
+    "Display names are aliases; synthetic email/password placeholders used only for DB-required fields. JWTs issued locally, not captured.",
+    "Product grading uses actual database clock_timestamp() for submitted_at/progress; only analytics clocks fixed. No relabeling actual submission dates to 18 November."
+  ],
+  "unrelatedAcceptedEvidence": "Old accepted A/B/C/D source, fixtures, hashes and 298+28 assertions are untouched and not rerun."
+}
