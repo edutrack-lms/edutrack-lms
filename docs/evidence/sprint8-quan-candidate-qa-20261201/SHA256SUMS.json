@@ -247,7 +247,7 @@
     },
     {
       "path": "nfr01/login-cpu4-single-wave/README.md",
-      "sha256": "1e361febd8436c027e9ba122d0c3a7688530bbd43022609ff2e1989cd4fc7159"
+      "sha256": "42ebebcba969e06d237dccbc9876457dd99f0e878e5dbc40c9033506f68d9272"
     },
     {
       "path": "nfr01/login-cpu4-single-wave/after.json",
@@ -259,7 +259,7 @@
     },
     {
       "path": "nfr01/login-cpu4-single-wave/capacity-note.json",
-      "sha256": "ef9d9a41678dc1195c775ff21209b20bd7fd1f1f9df299548ed7e59898ad80e5"
+      "sha256": "e22a7dbc6b8426a1b0db74ff986bc0941fc95e22cc495e261b222bc2faf671ae"
     },
     {
       "path": "nfr01/login-cpu4-single-wave/db-monitor.jsonl",

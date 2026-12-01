@@ -8,5 +8,10 @@
   "defaultThreadPoolUnchanged": true,
   "cpuMedianPercent": 399.475,
   "result": "FAIL",
-  "acceptedNfr01": false
+  "acceptedNfr01": false,
+  "fixturePasswordsAndSaltsRegenerated": true,
+  "storedBcryptCostBothVerified": 12,
+  "passwordBytesLengthSame": true,
+  "sameLogicalDatasetFingerprint": true,
+  "crossSchemaAllColumnHashesIdenticalClaimed": false
 }

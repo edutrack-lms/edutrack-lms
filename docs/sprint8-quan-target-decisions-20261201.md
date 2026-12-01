@@ -33,7 +33,7 @@ Giữ application94b3f412, bcrypt12/defaultpool/defaultthreadpool, generator2CPU
 | 2CPU | 236/500 | 264/500 | 30.037,33ms, tail bị chặn deadline | 0/500 |
 | 4CPU | 478/500 | 22/500 | 29.771,67ms; tail timeout vẫn giữ | 0/500 |
 
-Tăng CPU cải thiện throughput/timeout, **chưa đạtNFR-01**. Metadata xác nhận quota4CPU, cùng runtime/tooling/dataset binding; không nới tiêu chí hoặc thay hashes mật khẩu. Cần Tú peer bottleneck/hashing/capacity và hướng xử lý. Bốn readprofile đạt không bù finding login. Không thêm index/pool hoặc cache xác thực theo phỏng đoán.
+Tăng CPU cải thiện throughput/timeout, **chưa đạtNFR-01**. Metadata xác nhận quota4CPU, cùng runtime/tooling/dataset binding; không nới tiêu chí hoặc giảm work factor mật khẩu. Fixture mới sinh password/salt/hash private mới theo loader, cùng bcrypt cost12 và độ dài password; logical fingerprint không có nghĩa mọi byte DB giữa hai schema giống nhau. Cần Tú peer bottleneck/hashing/capacity và hướng xử lý. Bốn readprofile đạt không bù finding login. Không thêm index/pool hoặc cache xác thực theo phỏng đoán.
 
 ## Gate tiếp theo
 
