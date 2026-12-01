@@ -1,0 +1,15 @@
+{
+  "kind": "ISOLATED_FUNCTIONAL_TEST_DATABASE",
+  "container": "edutrack-s8-quan-test-d0ef4c2a27",
+  "containerId": "f8d8da8e01c855a3f92828898ad685678e47fe78d1dd88dfbc58d0d0c7ab7d35",
+  "volume": "edutrack-s8-quan-test-d0ef4c2a27-data",
+  "database": "edutrack_s8_quan_test",
+  "port": 56137,
+  "imageId": "sha256:4ea9e5ed06591da7ea23eb65465e8d3187fe79f4d5ec3ae976d29a33b013e77a",
+  "repoDigests": [
+    "postgres@sha256:4ea9e5ed06591da7ea23eb65465e8d3187fe79f4d5ec3ae976d29a33b013e77a"
+  ],
+  "cpuQuota": 2000000000,
+  "memoryLimitBytes": 1610612736,
+  "notNfrQualification": true
+}

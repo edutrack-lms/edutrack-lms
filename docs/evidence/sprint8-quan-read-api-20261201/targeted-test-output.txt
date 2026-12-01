@@ -1,0 +1,27 @@
+▶ Core lesson/progress GETs enforce identity and use SELECT-only PostgreSQL snapshots
+  ✔ authentication precedes path validation and failures cannot be cached (86.0515ms)
+  ✔ student sees own stored progress; completion and latest position stay distinct (42.037458ms)
+  ✔ owner/admin get content with null progress even when stale progress rows exist (40.317125ms)
+  ✔ unready video never exposes current or legacy storage URLs (18.883042ms)
+  ✔ quiz metadata does not reveal questions/answers or change quiz publication policy (16.892333ms)
+  ✔ lesson rejects every unsupported selector instead of accepting identity spoofing (11.84025ms)
+  ✔ course progress reads self only and reuses required-only summary semantics (51.737ms)
+  ✔ privileged progress requires a student enrolled in this course without filtering target account status (94.292166ms)
+  ✔ progress rejects malformed, repeated and unknown query parameters (25.564667ms)
+  ✔ core reads remain available with advanced Analytics disabled (22.372417ms)
+  ✔ all sixteen tables remain byte-equivalent after every preceding GET (10.749375ms)
+  ✔ draft visibility differs correctly for lesson read and owner progress (76.2435ms)
+  ✔ authorization, content and progress use the same snapshot across a concurrent revocation (11.335042ms)
+✔ Core lesson/progress GETs enforce identity and use SELECT-only PostgreSQL snapshots (840.361ms)
+✔ invalid path/query is rejected before acquiring a DB connection (1.264417ms)
+✔ forbidden reader never loads content or subject data and returns the connection after rollback (1.823042ms)
+✔ driver failures are sanitized and rollback failure destroys the pooled connection (0.247208ms)
+✔ connect/begin failures do not leak driver details or leave a checked-out client (0.19225ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1092.206083

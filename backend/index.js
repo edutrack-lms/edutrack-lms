@@ -9,6 +9,7 @@ const { createCourseRouter } = require('./routes/course.routes');
 const { createProgressRouter } = require('./routes/progress.routes');
 const { createWatchSessionRouter } = require('./routes/watch-session.routes');
 const { createAdvancedAnalyticsRouter } = require('./routes/advanced-analytics.routes');
+const { createContentReadRouter } = require('./routes/content-read.routes');
 
 const { createQuizRouter } = require('./routes/quiz.routes');
 
@@ -34,6 +35,7 @@ function createApp({ db = pool, tokenService, progressLogger, advancedAnalytics 
   app.use('/api/v1/lessons', createProgressRouter({ db, tokenService, logger: progressLogger }));
   app.use('/api/v1/lessons', createWatchSessionRouter({ db, tokenService }));
 
+  app.use('/api/v1', createContentReadRouter({ db, tokenService }));
   app.use('/api/v1', createQuizRouter({ db, tokenService }));
 
   app.get('/health', async (req, res) => {

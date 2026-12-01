@@ -1,10 +1,10 @@
 # NFR-01 — phép đo 500 request đồng thời, 25/11/2026
 
-Refs #49. Nguồn yêu cầu: [SRS NFR-01](SRS_Topic_16.md), API nghiệp vụ trừ streaming, dưới tải 500 request đồng thời phải có ít nhất95% số lần gọi <500ms. Gói này **chuẩn bị phép đo**, chưa có kết quả tải sản phẩm hoặc quyết định tối ưu. [Audit API](sprint8-api-audit-20261125.md), [harness/lệnh chạy](../tests/sprint8/nfr01/README.md).
+Refs #49. Nguồn yêu cầu: [SRS NFR-01](SRS_Topic_16.md), API nghiệp vụ trừ streaming, dưới tải 500 request đồng thời phải có ít nhất95% số lần gọi <500ms. Gói này **chuẩn bị phép đo**, chưa có kết quả tải sản phẩm hoặc quyết định tối ưu. Cập nhật01/12: hai GET API-01 có implementation và ba profile mới, tổng19profile/18operation; evidence16profile ngày25/11 giữ nguyên nguồn. [Audit API lịch sử](sprint8-api-audit-20261125.md), [harness/lệnh chạy](../tests/sprint8/nfr01/README.md).
 
 ## Phạm vi đã chốt
 
-Mỗi profile đo riêng tại500 request đồng thời, không dùng mixed aggregate để che endpoint chậm. Có16operation:11operation đã có trong SRS12.1 và5API đọc bổ sung UI đang dùng. Hai GET còn thiếu trong SRS là gap contract, không gửi404 rồi đếm như request nhanh thành công.
+Mỗi profile đo riêng tại500 request đồng thời, không dùng mixed aggregate để che endpoint chậm. Có18operation:13operation SRS12.1 và5API đọc bổ sung UI đang dùng. Progress có hai profile self/owner, nên tổng19profile. Không gửi404 hoặc dùng nhầm student/owner rồi đếm như request nhanh thành công.
 
 | Profile | Operation (prefix `/api/v1`) | Actor và expected status |
 | --- | --- | --- |
@@ -12,6 +12,9 @@ Mỗi profile đo riêng tại500 request đồng thời, không dùng mixed agg
 | catalog | GET `/courses?page=1&limit=20` | Public →200 |
 | course_create | POST `/courses` | Instructor tạo course draft mới →201 |
 | course_detail | GET `/courses/{courseId}` | Student đã enroll →200, có content/progress |
+| lesson_read_student | GET `/lessons/{lessonId}` | Student đã enroll →200, đúng lesson/course và video ready |
+| course_progress_self | GET `/courses/{courseId}/progress` | Student tự đọc →200, đúng student/course và summary |
+| course_progress_owner | GET `/courses/{courseId}/progress?studentId={studentId}` | Instructor owner, target student thực sự enrolled trong khóa đó →200 |
 | enroll | POST `/courses/{courseId}/enroll` | Student chưa enroll target →201 |
 | progress_write | POST `/lessons/{lessonId}/progress` | Student đã enroll, watchedSeconds=3 →200 |
 | quiz_start | POST `/quizzes/{quizId}/attempts` | Student, chưa có active attempt ở quiz riêng →201 |
@@ -25,7 +28,7 @@ Mỗi profile đo riêng tại500 request đồng thời, không dùng mixed agg
 | videos | GET `/courses/{courseId}/analytics/videos?page=1&limit=20` | Instructor owner →200 |
 | quizzes | GET `/courses/{courseId}/analytics/quizzes?page=1&limit=20` | Instructor owner →200 |
 
-Login là profile đo riêng; login chuẩn bị token cho profile khác nằm ngoài cửa sổ đo. Không tính streaming/media bytes, UI browser, `/health`, lỗi quyền có chủ đích hoặc thiếu tài nguyên thành latency thành công. Watch start/update, auth register/me, quiz history/authoring và các mutation course/module/lesson khác ngoài16profile chưa được bao phủ; kết luận chỉ áp dụng phạm vi này, chưa đại diện toàn bộ API của hệ thống.
+Login là profile đo riêng; login chuẩn bị token cho profile khác nằm ngoài cửa sổ đo. Không tính streaming/media bytes, UI browser, `/health`, lỗi quyền có chủ đích hoặc thiếu tài nguyên thành latency thành công. Watch start/update, auth register/me, quiz history/authoring và các mutation course/module/lesson khác ngoài19profile chưa được bao phủ; kết luận chỉ áp dụng phạm vi này, chưa đại diện toàn bộ API của hệ thống.
 
 ## Dataset và tính lặp lại
 
@@ -33,7 +36,7 @@ Login là profile đo riêng; login chuẩn bị token cho profile khác nằm n
 - 1.000 account synthetic (900 student/100 instructor), dùng500student khác nhau cho các profile học viên; instructor profile có100owner, mỗi owner phục vụ5slot. Reuse builder của #46 làm nền dữ liệu nhưng seed/clock/fingerprint/profile độc lập; không thay nguồn #46.
 - Sau mở rộng:2.200course,100module,1.440lesson,400video,1.040quiz,1.640question,3.280option,4.500enrollment,19.500submission,36.000answer +36.000answer_option,24.750progress,18.000watch. Catalog có cả course benchmark enrollment rỗng và100course core có dữ liệu; analytics target là course core của owner.
 - Mỗi wave có500enrollment pairs mới,500start-attempt pairs chưa dùng và500submission in-progress riêng. Warmup có fixture riêng; không reuse active attempt200 hoặc submit retry để giả write mới201. Quiz bổ sung là optional, giữ denominator required lessons của nền.
-- Tạo **schema mới cho mỗi profile × replica**, tổng16×3=48schema nếu thực hiện đủ campaign. Không reset schema/volume đã có. Counts/fingerprint chỉ xác nhận phần declared rows; default columns, indexes, role grants, nguồn seed và trace tạo mới vẫn cần kiểm baseline trước nghiệm thu (`baselineClean=null` cho đến khi review).
+- Tạo **schema mới cho mỗi profile × replica**, tổng19×3=57schema nếu thực hiện đủ campaign. Không reset schema/volume đã có. Ba profile mới tái dùng rows hiện hữu nên counts/fingerprint tables không đổi; matrix thêm mapping ownerStudentId và phải kiểm binding mới. Counts/fingerprint chỉ xác nhận phần declared rows; default columns, indexes, role grants, nguồn seed và trace tạo mới vẫn cần kiểm baseline trước nghiệm thu (`baselineClean=null` cho đến khi review).
 - Mọi password/token/DB URI/config ở thư mục private0700, file0600 ngoài repo. Seeder chỉ chấp nhận loopback DB có tên test/qa và schema `s7_tu_nfr01_*`; prefix s7_tu_ là tương thích loader đã review, không biến lượt này thành campaign #46.
 
 ## Môi trường và cấu hình
@@ -62,10 +65,10 @@ Chọn cơ chế request-slot vì k6 constant-VUs điều khiển số VU, còn 
 - P95 theo nearest rank `sorted[ceil(0.95*N)-1]`; **P95 <500ms**, đúng500ms là FAIL. Đồng thời ít nhất95% request <500ms. Gate chất lượng riêng đã chốt: **zero unexpected status/body/transport errors**; không nhận500lỗi nhanh là đạt tốc độ.
 - Mỗi endpoint **và mỗi replica** phải đạt. Không lấy median ba replica hoặc overall gộp để che một route/replica fail.
 - `INVALID` khi không đủ concurrency, sample/hash/source drift hoặc setup thất bại. Có metrics đạt vẫn là `METRICS_PASS_PENDING_ENVIRONMENT_REVIEW`; không tự chứng nhận host/resource/reset, baseline hoặc toàn NFR-01.
-- Hai route thiếu trong SRS và CRUD phụ ngoài16profile phải được chốt scope/coverage trước khi ký nghiệm thu NFR-01 toàn hệ thống. Không coi controls,17smoke hoặc readiness là sản phẩm PASS.
+- Các API ngoài19profile phải được chốt scope/coverage trước khi ký nghiệm thu NFR-01 toàn hệ thống. Hai GET API-01 đã có code trong candidate nhưng chưa có benchmark. Không coi controls, smoke hoặc readiness là sản phẩm PASS.
 
 ## Đã kiểm và bước thực thi sau chuẩn bị
 
 [Dataset preview](evidence/sprint8-quan-api-audit-nfr01-20261125/dataset-preview.json), [smoke nạp DB mới +16profile](evidence/sprint8-quan-api-audit-nfr01-20261125/preparation-smoke.json). DB smoke và SUT đã dừng, storage giữ nguyên; fixture smoke đã đánh dấu consumed, không dùng làm baseline. Controls chỉ gọi server synthetic loopback, chứng minh500overlap và fail-closed, không đo sản phẩm.
 
-Khi có host: qualification tài nguyên trước → fresh schema/profile/replica → freeze metadata/reset evidence → run từng profile → aggregate48report → peer resource/coverage và raw metrics → chọn endpoint chậm để điều tra query/pool/CPU bằng số đo → sửa qua PR và đo lại phần ảnh hưởng trên baseline mới. Đây tách riêng NFR-05: không dùng3cặp100/1000VU hoặc ngưỡng degradation<20% của #46 để chứng minh NFR-01.
+Khi có host: qualification tài nguyên trước → fresh schema/profile/replica → freeze metadata/reset evidence → run từng profile → aggregate57report → peer resource/coverage và raw metrics → chọn endpoint chậm để điều tra query/pool/CPU bằng số đo → sửa qua PR và đo lại phần ảnh hưởng trên baseline mới. Đây tách riêng NFR-05: không dùng3cặp100/1000VU hoặc ngưỡng degradation<20% của #46 để chứng minh NFR-01.
