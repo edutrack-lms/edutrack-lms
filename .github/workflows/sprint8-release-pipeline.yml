@@ -1,0 +1,583 @@
+name: Sprint 8 Release Pipeline
+
+on:
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'deploy/release/**'
+      - 'scripts/release/**'
+      - 'tests/sprint8/release/**'
+      - '.github/workflows/sprint8-release-pipeline.yml'
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Full 40-char main commit SHA to package
+        required: true
+        type: string
+      target_platform:
+        description: Target OCI platform
+        required: true
+        default: linux/arm64
+        type: choice
+        options:
+          - linux/arm64
+          - linux/amd64
+      vite_api_url:
+        description: Frontend API base path
+        required: false
+        default: /api/v1
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sprint8-release-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  release-unit-tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run offline release unit tests
+        run: node --test tests/sprint8/release/*.test.cjs
+
+      - name: Verify release files contain zero trailing whitespace
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const files = [
+              'deploy/release/backend.Dockerfile',
+              'deploy/release/frontend.Dockerfile',
+              'deploy/release/nginx.conf',
+              'deploy/release/docker-compose.release.yml',
+              'deploy/release/docker-compose.ci-db.yml',
+              'scripts/release/build-manifest.cjs',
+              'scripts/release/promote-manifest.cjs',
+              'scripts/release/smoke.cjs',
+              'scripts/release/deploy.cjs',
+              'scripts/release/rollback.cjs',
+              'scripts/release/lib/release-common.cjs',
+              'tests/sprint8/release/build-manifest.test.cjs',
+              'tests/sprint8/release/deploy-rollback.test.cjs',
+              '.github/workflows/sprint8-release-pipeline.yml',
+            ];
+            for (const f of files) {
+              const lines = fs.readFileSync(f, 'utf8').split(/\r?\n/);
+              lines.forEach((l, i) => {
+                if (/[ \t]+$/.test(l)) {
+                  console.error('Trailing whitespace in ' + f + ':' + (i + 1));
+                  process.exit(1);
+                }
+              });
+            }
+          "
+
+  release-compose-e2e:
+    if: github.event_name == 'pull_request'
+    needs: release-unit-tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Run isolated E2E orchestration (build v1/v2 -> least-privilege DB -> deploy v1/v2 -> IP recreate -> rollback -> DB verify)
+        run: |
+          set -euo pipefail
+          umask 077
+          E2E_DIR="$RUNNER_TEMP/release-e2e"
+          rm -rf "$E2E_DIR"
+          mkdir -p -m 700 "$E2E_DIR" "$E2E_DIR/evidence"
+
+          # Verify detached PR checkout can resolve origin/main cleanly without assuming local branch main exists
+          git rev-parse --verify --quiet "refs/remotes/origin/main^{commit}" >/dev/null
+
+          docker pull node:22-bookworm-slim >/dev/null
+          docker pull nginx:stable-alpine >/dev/null
+          NODE_PINNED="$(docker image inspect --format '{{index .RepoDigests 0}}' node:22-bookworm-slim)"
+          NGINX_PINNED="$(docker image inspect --format '{{index .RepoDigests 0}}' nginx:stable-alpine)"
+          CANDIDATE_SHA="$(git rev-parse HEAD)"
+
+          # Build genuinely distinct v1 & v2 OCI bundles via --artifact-label (jobId stays PENDING)
+          node scripts/release/build-manifest.cjs \
+            --sha "$CANDIDATE_SHA" \
+            --allow-non-main-candidate \
+            --build-images \
+            --mode verification \
+            --platform linux/amd64 \
+            --distribution oci-archive \
+            --artifact-label ci-e2e-v1 \
+            --node-base-image "$NODE_PINNED" \
+            --nginx-base-image "$NGINX_PINNED" \
+            --ci-run-id "$GITHUB_RUN_ID" \
+            --ci-attempt "$GITHUB_RUN_ATTEMPT" \
+            --ci-job-name "$GITHUB_JOB" \
+            --ci-merge-sha "$GITHUB_SHA" \
+            --output "$E2E_DIR/bundle-v1"
+
+          node scripts/release/build-manifest.cjs \
+            --sha "$CANDIDATE_SHA" \
+            --allow-non-main-candidate \
+            --build-images \
+            --mode verification \
+            --platform linux/amd64 \
+            --distribution oci-archive \
+            --artifact-label ci-e2e-v2 \
+            --node-base-image "$NODE_PINNED" \
+            --nginx-base-image "$NGINX_PINNED" \
+            --ci-run-id "$GITHUB_RUN_ID" \
+            --ci-attempt "$GITHUB_RUN_ATTEMPT" \
+            --ci-job-name "$GITHUB_JOB" \
+            --ci-merge-sha "$GITHUB_SHA" \
+            --output "$E2E_DIR/bundle-v2"
+
+          V1_MANIFEST_SHA="$(node -p "require('fs').readFileSync('$E2E_DIR/bundle-v1/release-manifest.sha256','utf8').trim().split(/\s+/)[0]")"
+          V2_MANIFEST_SHA="$(node -p "require('fs').readFileSync('$E2E_DIR/bundle-v2/release-manifest.sha256','utf8').trim().split(/\s+/)[0]")"
+          V1_BE_ID="$(node -p "require('$E2E_DIR/bundle-v1/release-manifest.json').services.backend.imageId")"
+          V1_FE_ID="$(node -p "require('$E2E_DIR/bundle-v1/release-manifest.json').services.frontend.imageId")"
+          V2_BE_ID="$(node -p "require('$E2E_DIR/bundle-v2/release-manifest.json').services.backend.imageId")"
+          V2_FE_ID="$(node -p "require('$E2E_DIR/bundle-v2/release-manifest.json').services.frontend.imageId")"
+          SCHEMA_FINGERPRINT="$(node -p "require('$E2E_DIR/bundle-v1/release-manifest.json').application.trees.migrations")"
+
+          test "$V1_MANIFEST_SHA" != "$V2_MANIFEST_SHA"
+          test "$V1_BE_ID" != "$V2_BE_ID"
+          test "$V1_FE_ID" != "$V2_FE_ID"
+
+          # Start isolated CI Postgres using dedicated CI override file (NOT deploy/release/docker-compose.release.yml)
+          export RELEASE_PG_USER=edutrack_admin
+          export RELEASE_PG_PASSWORD="$(node -e "console.log(require('crypto').randomBytes(18).toString('hex'))")"
+          export RELEASE_PG_DB=edutrack_e2e
+
+          RUNTIME_PASS="$(node -e "console.log(require('crypto').randomBytes(18).toString('hex'))")"
+          ACCESS_SEC="$(node -e "console.log(require('crypto').randomBytes(24).toString('hex'))")"
+          REFRESH_SEC="$(node -e "console.log(require('crypto').randomBytes(24).toString('hex'))")"
+
+          printf 'NODE_ENV=production\nDATABASE_URL=postgresql://edutrack_runtime:%s@database:5432/%s\nJWT_ACCESS_SECRET=%s\nJWT_REFRESH_SECRET=%s\n' \
+            "$RUNTIME_PASS" "$RELEASE_PG_DB" "$ACCESS_SEC" "$REFRESH_SEC" > "$E2E_DIR/release.env"
+          chmod 600 "$E2E_DIR/release.env"
+
+          printf 'NODE_ENV=production\nDATABASE_URL=postgresql://u:p@ep-fake.neon.tech/%s\nJWT_ACCESS_SECRET=%s\nJWT_REFRESH_SECRET=%s\n' \
+            "$RELEASE_PG_DB" "$ACCESS_SEC" "$REFRESH_SEC" > "$E2E_DIR/neon-bad.env"
+          chmod 600 "$E2E_DIR/neon-bad.env"
+
+          printf 'NODE_ENV=production\nDATABASE_URL=postgresql://edutrack_runtime:%s@other-db-host:5432/%s\nJWT_ACCESS_SECRET=%s\nJWT_REFRESH_SECRET=%s\n' \
+            "$RUNTIME_PASS" "$RELEASE_PG_DB" "$ACCESS_SEC" "$REFRESH_SEC" > "$E2E_DIR/same-dbname-other-host.env"
+          chmod 600 "$E2E_DIR/same-dbname-other-host.env"
+
+          docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.ci-db.yml up -d --wait database
+          for sql_file in $(ls migrations/*.sql | sort); do
+            docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.ci-db.yml exec -T database \
+              psql -v ON_ERROR_STOP=1 -U "$RELEASE_PG_USER" -d "$RELEASE_PG_DB" < "$sql_file" >/dev/null
+          done
+
+          # Grant strict runtime-only table privileges matching scripts/local/initialize.cjs policy
+          docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.ci-db.yml exec -T database \
+            psql -v ON_ERROR_STOP=1 -U "$RELEASE_PG_USER" -d "$RELEASE_PG_DB" <<SQL >/dev/null
+          CREATE ROLE edutrack_runtime LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT PASSWORD '${RUNTIME_PASS}';
+          REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+          REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC;
+          GRANT CONNECT ON DATABASE ${RELEASE_PG_DB} TO edutrack_runtime;
+          GRANT USAGE ON SCHEMA public TO edutrack_runtime;
+          GRANT SELECT, INSERT, UPDATE ON users, enrollments, lesson_progress, watch_sessions TO edutrack_runtime;
+          GRANT SELECT, INSERT, UPDATE, DELETE ON courses, modules, lessons, video_assets, quizzes, questions, options,
+            submissions, answers, answer_options TO edutrack_runtime;
+          GRANT INSERT ON audit_logs TO edutrack_runtime;
+          GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO edutrack_runtime;
+          WITH inst AS (
+            INSERT INTO users (name, email, password_hash, role)
+            VALUES ('CI Instructor', 'ci-inst@edutrack.local', '\$2b\$10\$placeholderhashplaceholderhash0000000000000000000000', 'instructor')
+            RETURNING id
+          )
+          INSERT INTO courses (instructor_id, title, description, category, status)
+          SELECT id, 'CI E2E Persistence Marker', 'Marker row for before/after verification', 'QA', 'published' FROM inst;
+          SQL
+
+          # Verify runtime privilege boundaries directly in Postgres
+          docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.ci-db.yml exec -T database \
+            psql -v ON_ERROR_STOP=1 -U "$RELEASE_PG_USER" -d "$RELEASE_PG_DB" -tAc "
+              SELECT CASE WHEN
+                NOT has_schema_privilege('edutrack_runtime', 'public', 'CREATE') AND
+                NOT has_table_privilege('edutrack_runtime', 'analytics_snapshots', 'SELECT') AND
+                NOT has_table_privilege('edutrack_runtime', 'analytics_snapshots', 'INSERT') AND
+                has_table_privilege('edutrack_runtime', 'audit_logs', 'INSERT') AND
+                NOT has_table_privilege('edutrack_runtime', 'audit_logs', 'SELECT') AND
+                NOT has_table_privilege('edutrack_runtime', 'audit_logs', 'UPDATE') AND
+                NOT has_table_privilege('edutrack_runtime', 'audit_logs', 'DELETE') AND
+                NOT has_table_privilege('edutrack_runtime', 'users', 'DELETE') AND
+                NOT has_table_privilege('edutrack_runtime', 'enrollments', 'DELETE')
+              THEN 'PRIVILEGE_MATRIX_OK' ELSE 'PRIVILEGE_MATRIX_VIOLATION' END;
+            " | grep -qx "PRIVILEGE_MATRIX_OK"
+
+          for denied_sql in \
+            "SELECT 1 FROM analytics_snapshots;" \
+            "SELECT 1 FROM audit_logs;" \
+            "DELETE FROM users;" \
+            "CREATE TABLE public.should_fail_priv(id int);"
+          do
+            set +e
+            DENY_OUT="$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.ci-db.yml exec -T -e PGPASSWORD="$RUNTIME_PASS" database \
+              psql -v ON_ERROR_STOP=1 -U edutrack_runtime -d "$RELEASE_PG_DB" -c "$denied_sql" 2>&1 >/dev/null)"
+            DENY_RC=$?
+            set -e
+            test "$DENY_RC" -ne 0
+            echo "$DENY_OUT" | grep -qi "permission denied"
+          done
+
+          cat > "$E2E_DIR/evidence/runtime-privilege-check.json" <<EOF
+          {
+            "role": "edutrack_runtime",
+            "policyAlignedWith": "scripts/local/initialize.cjs",
+            "privilegeMatrixVerified": true,
+            "deniedProbesVerified": [
+              "SELECT analytics_snapshots",
+              "SELECT audit_logs",
+              "DELETE users",
+              "CREATE TABLE public"
+            ]
+          }
+          EOF
+
+          capture_db_snapshot() {
+            docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.ci-db.yml exec -T database \
+              psql -v ON_ERROR_STOP=1 -U "$RELEASE_PG_USER" -d "$RELEASE_PG_DB" -tAc "
+                SELECT json_build_object(
+                  'tableCount', (SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public'),
+                  'tables', (SELECT json_agg(table_name ORDER BY table_name) FROM information_schema.tables WHERE table_schema = 'public'),
+                  'coursesCount', (SELECT count(*) FROM courses),
+                  'markerTitles', (SELECT json_agg(title ORDER BY title) FROM courses),
+                  'runtimeGrants', (
+                    SELECT json_agg(row_to_json(g) ORDER BY g.table_name, g.privilege_type)
+                    FROM (
+                      SELECT table_name, privilege_type
+                      FROM information_schema.role_table_grants
+                      WHERE grantee = 'edutrack_runtime' AND table_schema = 'public'
+                    ) g
+                  )
+                )::text;
+              " > "$1"
+          }
+
+          capture_db_snapshot "$E2E_DIR/evidence/db-before.json"
+
+          DB_TARGET_FP="$(node -e "
+            const { computeDbTargetFingerprint } = require('./scripts/release/lib/release-common.cjs');
+            console.log(computeDbTargetFingerprint({
+              dbHost: 'database',
+              dbPort: 5432,
+              dbName: 'edutrack_e2e',
+              dbSchema: 'public',
+              dbRole: 'edutrack_runtime'
+            }));
+          ")"
+
+          # Create full target/Compose/DB-identity Gate #50 receipts for v1, v2, and negative mismatch control
+          for item in "v1:$V1_MANIFEST_SHA" "v2:$V2_MANIFEST_SHA"; do
+            ver="${item%%:*}"
+            msha="${item#*:}"
+            cat > "$E2E_DIR/gate50-${ver}.json" <<EOF
+          {
+            "kind": "EDUTRACK_GATE50_RECEIPT",
+            "gate50Approved": true,
+            "operatorVerified": true,
+            "verifiedBy": "ci-isolated-e2e-harness",
+            "targetAlias": "ci-isolated-e2e",
+            "composeProject": "edutrack-ci-e2e",
+            "targetPlatform": "linux/amd64",
+            "dbName": "edutrack_e2e",
+            "dbHost": "database",
+            "dbPort": 5432,
+            "dbSchema": "public",
+            "dbRole": "edutrack_runtime",
+            "dbTargetFingerprint": "$DB_TARGET_FP",
+            "schemaFingerprint": "$SCHEMA_FINGERPRINT",
+            "releaseSha": "$CANDIDATE_SHA",
+            "manifestSha256": "$msha",
+            "backupSha256": "$(printf 'e%.0s' {1..64})",
+            "verifiedAtUtc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+            chmod 600 "$E2E_DIR/gate50-${ver}.json"
+          done
+
+          sed 's/"targetAlias": "ci-isolated-e2e"/"targetAlias": "mac-quan-demo"/' "$E2E_DIR/gate50-v1.json" > "$E2E_DIR/gate50-wrong-target.json"
+          chmod 600 "$E2E_DIR/gate50-wrong-target.json"
+
+          # Release deploy/rollback must NOT require or read RELEASE_PG_PASSWORD
+          set +e
+          NEG1_ERR="$(env -u RELEASE_PG_PASSWORD node scripts/release/deploy.cjs \
+            --target-alias ci-isolated-e2e \
+            --manifest-dir "$E2E_DIR/bundle-v1" \
+            --env-file "$E2E_DIR/release.env" \
+            --gate50 "$E2E_DIR/gate50-v1.json" \
+            --state-file "$E2E_DIR/state.json" \
+            --lock-file "$E2E_DIR/target.lock" \
+            --compose-project edutrack-ci-e2e \
+            --http-port 15173 \
+            --dry-run 2>&1 >/dev/null)"
+          NEG1_RC=$?
+          NEG2_ERR="$(env -u RELEASE_PG_PASSWORD node scripts/release/deploy.cjs \
+            --target-alias ci-isolated-e2e \
+            --allow-verification-bundle \
+            --manifest-dir "$E2E_DIR/bundle-v1" \
+            --env-file "$E2E_DIR/neon-bad.env" \
+            --gate50 "$E2E_DIR/gate50-v1.json" \
+            --state-file "$E2E_DIR/state.json" \
+            --lock-file "$E2E_DIR/target.lock" \
+            --compose-project edutrack-ci-e2e \
+            --http-port 15173 \
+            --dry-run 2>&1 >/dev/null)"
+          NEG2_RC=$?
+          NEG3_ERR="$(env -u RELEASE_PG_PASSWORD node scripts/release/deploy.cjs \
+            --target-alias ci-isolated-e2e \
+            --allow-verification-bundle \
+            --manifest-dir "$E2E_DIR/bundle-v1" \
+            --env-file "$E2E_DIR/release.env" \
+            --gate50 "$E2E_DIR/gate50-wrong-target.json" \
+            --state-file "$E2E_DIR/state.json" \
+            --lock-file "$E2E_DIR/target.lock" \
+            --compose-project edutrack-ci-e2e \
+            --http-port 15173 \
+            --dry-run 2>&1 >/dev/null)"
+          NEG3_RC=$?
+          NEG4_ERR="$(env -u RELEASE_PG_PASSWORD node scripts/release/deploy.cjs \
+            --target-alias ci-isolated-e2e \
+            --allow-verification-bundle \
+            --manifest-dir "$E2E_DIR/bundle-v1" \
+            --env-file "$E2E_DIR/same-dbname-other-host.env" \
+            --gate50 "$E2E_DIR/gate50-v1.json" \
+            --state-file "$E2E_DIR/state.json" \
+            --lock-file "$E2E_DIR/target.lock" \
+            --compose-project edutrack-ci-e2e \
+            --http-port 15173 \
+            --dry-run 2>&1 >/dev/null)"
+          NEG4_RC=$?
+          set -e
+
+          test "$NEG1_RC" -ne 0 && echo "$NEG1_ERR" | grep -q "MANIFEST_NOT_DEPLOYABLE"
+          test "$NEG2_RC" -ne 0 && echo "$NEG2_ERR" | grep -q "DEPLOY_FORBIDDEN_NEON_TARGET"
+          test "$NEG3_RC" -ne 0 && echo "$NEG3_ERR" | grep -q "DEPLOY_GATE50_TARGET_MISMATCH"
+          test "$NEG4_RC" -ne 0 && echo "$NEG4_ERR" | grep -q "DEPLOY_VERIFICATION_DB_NOT_ISOLATED"
+
+          # Real orchestration deploy v1 (without RELEASE_PG_PASSWORD)
+          env -u RELEASE_PG_PASSWORD node scripts/release/deploy.cjs \
+            --target-alias ci-isolated-e2e \
+            --allow-verification-bundle \
+            --manifest-dir "$E2E_DIR/bundle-v1" \
+            --env-file "$E2E_DIR/release.env" \
+            --gate50 "$E2E_DIR/gate50-v1.json" \
+            --state-file "$E2E_DIR/state.json" \
+            --lock-file "$E2E_DIR/target.lock" \
+            --compose-project edutrack-ci-e2e \
+            --http-port 15173 \
+            --smoke-output "$E2E_DIR/evidence/smoke-v1.json" > "$E2E_DIR/evidence/deploy-v1.json"
+
+          DEPLOYED_V1_BE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q backend)")"
+          DEPLOYED_V1_FE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q frontend)")"
+          test "$DEPLOYED_V1_BE_IMG" = "$V1_BE_ID"
+          test "$DEPLOYED_V1_FE_IMG" = "$V1_FE_ID"
+
+          # Real orchestration deploy v2 (without RELEASE_PG_PASSWORD)
+          env -u RELEASE_PG_PASSWORD node scripts/release/deploy.cjs \
+            --target-alias ci-isolated-e2e \
+            --allow-verification-bundle \
+            --manifest-dir "$E2E_DIR/bundle-v2" \
+            --env-file "$E2E_DIR/release.env" \
+            --gate50 "$E2E_DIR/gate50-v2.json" \
+            --state-file "$E2E_DIR/state.json" \
+            --lock-file "$E2E_DIR/target.lock" \
+            --compose-project edutrack-ci-e2e \
+            --http-port 15173 \
+            --smoke-output "$E2E_DIR/evidence/smoke-v2.json" > "$E2E_DIR/evidence/deploy-v2.json"
+
+          DEPLOYED_V2_BE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q backend)")"
+          DEPLOYED_V2_FE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q frontend)")"
+          test "$DEPLOYED_V2_BE_IMG" = "$V2_BE_ID"
+          test "$DEPLOYED_V2_FE_IMG" = "$V2_FE_ID"
+          test "$DEPLOYED_V2_BE_IMG" != "$DEPLOYED_V1_BE_IMG"
+          test "$DEPLOYED_V2_FE_IMG" != "$DEPLOYED_V1_FE_IMG"
+
+          # Backend IP-change recreate test while unchanged frontend keeps running
+          FE_CID_BEFORE="$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q frontend)"
+          BE_CID_BEFORE="$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q backend)"
+          BE_IP_BEFORE="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$BE_CID_BEFORE")"
+          NET_NAME="$(docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}' "$BE_CID_BEFORE")"
+
+          docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml rm -s -f backend >/dev/null
+          docker run -d --name edutrack-ip-holder --network "$NET_NAME" nginx:stable-alpine sleep 90 >/dev/null
+          HOLDER_IP="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' edutrack-ip-holder)"
+          docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml up --no-build --detach --no-deps --wait backend
+
+          FE_CID_AFTER="$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q frontend)"
+          BE_CID_AFTER="$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q backend)"
+          BE_IP_AFTER="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$BE_CID_AFTER")"
+
+          test "$FE_CID_BEFORE" = "$FE_CID_AFTER"
+          test "$BE_IP_BEFORE" != "$BE_IP_AFTER"
+
+          sleep 6
+          node scripts/release/smoke.cjs --base-url "http://127.0.0.1:15173" --output "$E2E_DIR/evidence/smoke-after-ip-change.json"
+          docker rm -f edutrack-ip-holder >/dev/null || true
+
+          # Real orchestration rollback v2 -> v1 (without RELEASE_PG_PASSWORD, without touching DB)
+          env -u RELEASE_PG_PASSWORD node scripts/release/rollback.cjs \
+            --target-alias ci-isolated-e2e \
+            --allow-verification-bundle \
+            --mode rollback-active \
+            --manifest-dir "$E2E_DIR/bundle-v1" \
+            --env-file "$E2E_DIR/release.env" \
+            --state-file "$E2E_DIR/state.json" \
+            --lock-file "$E2E_DIR/target.lock" \
+            --compose-project edutrack-ci-e2e \
+            --http-port 15173 \
+            --smoke-output "$E2E_DIR/evidence/smoke-after-rollback.json" > "$E2E_DIR/evidence/rollback-v2-to-v1.json"
+
+          ROLLED_BACK_BE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q backend)")"
+          ROLLED_BACK_FE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q frontend)")"
+          test "$ROLLED_BACK_BE_IMG" = "$V1_BE_ID"
+          test "$ROLLED_BACK_FE_IMG" = "$V1_FE_ID"
+
+          node -e "
+            const fs = require('node:fs');
+            const rb = JSON.parse(fs.readFileSync('$E2E_DIR/evidence/rollback-v2-to-v1.json', 'utf8'));
+            const st = JSON.parse(fs.readFileSync('$E2E_DIR/state.json', 'utf8'));
+            if (rb.status !== 'ROLLBACK_PASS' || rb.dbAction !== 'NONE_NO_RESTORE_OR_DROP') process.exit(1);
+            if (st.activeRelease?.manifestSha256 !== '$V1_MANIFEST_SHA') process.exit(1);
+            fs.writeFileSync('$E2E_DIR/evidence/artifact-transitions.json', JSON.stringify({
+              v1: { backendImageId: '$V1_BE_ID', frontendImageId: '$V1_FE_ID' },
+              v2: { backendImageId: '$V2_BE_ID', frontendImageId: '$V2_FE_ID' },
+              deployedV1: { backendImageId: '$DEPLOYED_V1_BE_IMG', frontendImageId: '$DEPLOYED_V1_FE_IMG' },
+              deployedV2: { backendImageId: '$DEPLOYED_V2_BE_IMG', frontendImageId: '$DEPLOYED_V2_FE_IMG' },
+              rolledBackV1: { backendImageId: '$ROLLED_BACK_BE_IMG', frontendImageId: '$ROLLED_BACK_FE_IMG' }
+            }, null, 2) + '\n');
+            fs.writeFileSync('$E2E_DIR/evidence/ip-recreate.json', JSON.stringify({
+              frontendContainerIdUnchanged: '$FE_CID_BEFORE' === '$FE_CID_AFTER',
+              backendIpBefore: '$BE_IP_BEFORE',
+              ipHolderIp: '$HOLDER_IP',
+              backendIpAfter: '$BE_IP_AFTER'
+            }, null, 2) + '\n');
+            fs.copyFileSync('$E2E_DIR/state.json', '$E2E_DIR/evidence/state-final.json');
+          "
+
+          capture_db_snapshot "$E2E_DIR/evidence/db-after.json"
+          diff -u "$E2E_DIR/evidence/db-before.json" "$E2E_DIR/evidence/db-after.json"
+
+      - name: Upload isolated CI E2E evidence (non-secret)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edutrack-s8-release-e2e-evidence
+          path: ${{ runner.temp }}/release-e2e/evidence
+          retention-days: 7
+
+      - name: Cleanup isolated E2E Compose stack and temp files
+        if: always()
+        run: |
+          docker rm -f edutrack-ip-holder >/dev/null 2>&1 || true
+          RELEASE_PG_PASSWORD=cleanup docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml -f deploy/release/docker-compose.ci-db.yml down -v --remove-orphans || true
+          rm -rf "$RUNNER_TEMP/release-e2e"
+
+  build-release-artifact:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up QEMU for cross-arch linux/arm64 build
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Validate inputs and build release bundle (PENDING ciBinding.jobId until post-build promotion)
+        id: build
+        env:
+          INPUT_RELEASE_SHA: ${{ inputs.release_sha }}
+          INPUT_TARGET_PLATFORM: ${{ inputs.target_platform }}
+          INPUT_VITE_API_URL: ${{ inputs.vite_api_url }}
+        run: |
+          set -euo pipefail
+          umask 077
+
+          if [[ ! "$INPUT_RELEASE_SHA" =~ ^[a-f0-9]{40}$ ]]; then
+            echo "Invalid release_sha format" >&2
+            exit 1
+          fi
+          if [[ "$INPUT_TARGET_PLATFORM" != "linux/arm64" && "$INPUT_TARGET_PLATFORM" != "linux/amd64" ]]; then
+            echo "Unsupported target_platform" >&2
+            exit 1
+          fi
+          if [[ ! "$INPUT_VITE_API_URL" =~ ^/[A-Za-z0-9/_.-]*$ ]]; then
+            echo "Invalid vite_api_url path" >&2
+            exit 1
+          fi
+
+          OUT_DIR="$RUNNER_TEMP/release-bundle"
+          rm -rf "$OUT_DIR"
+
+          docker pull node:22-bookworm-slim >/dev/null
+          docker pull nginx:stable-alpine >/dev/null
+          NODE_PINNED="$(docker image inspect --format '{{index .RepoDigests 0}}' node:22-bookworm-slim)"
+          NGINX_PINNED="$(docker image inspect --format '{{index .RepoDigests 0}}' nginx:stable-alpine)"
+
+          # Emits immutable tarballs with ciBinding.jobIdStatus=PENDING and deployable=false until post-run promotion.
+          node scripts/release/build-manifest.cjs \
+            --sha "$INPUT_RELEASE_SHA" \
+            --build-images \
+            --mode release \
+            --platform "$INPUT_TARGET_PLATFORM" \
+            --distribution oci-archive \
+            --artifact-label "release-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --node-base-image "$NODE_PINNED" \
+            --nginx-base-image "$NGINX_PINNED" \
+            --vite-api-url "$INPUT_VITE_API_URL" \
+            --ci-run-id "$GITHUB_RUN_ID" \
+            --ci-attempt "$GITHUB_RUN_ATTEMPT" \
+            --ci-job-name "$GITHUB_JOB" \
+            --ci-merge-sha "$GITHUB_SHA" \
+            --output "$OUT_DIR"
+
+          echo "Bundle built with deployable=false (CI_BINDING_INCOMPLETE: numeric ciBinding.jobId PENDING)."
+          echo "After inspecting run ${GITHUB_RUN_ID} UI/job URL, promote WITHOUT rebuilding via:"
+          echo "  node scripts/release/promote-manifest.cjs --input-dir <downloaded-bundle> --output-dir <promoted-bundle> --ci-job-id <numeric-job-id> --promoted-by <operator>"
+
+          ARCH_TAG="amd64"
+          if [[ "$INPUT_TARGET_PLATFORM" == "linux/arm64" ]]; then
+            ARCH_TAG="arm64"
+          fi
+          echo "artifact_name=edutrack-release-${INPUT_RELEASE_SHA}-${ARCH_TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload release bundle artifact (pending post-run promote-manifest.cjs binding)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build.outputs.artifact_name }}
+          path: ${{ runner.temp }}/release-bundle
+          retention-days: 14
