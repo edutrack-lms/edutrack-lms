@@ -163,6 +163,9 @@ class CampaignCaptureControls(unittest.TestCase):
             self.assertEqual(report["kind"], "SHARED_HOST_PROCESS_TREE_CAMPAIGN_CAPTURE")
             self.assertEqual(report["measurementPurpose"], "campaign")
             self.assertFalse(report["fullCampaignAllowed"])
+            # The default layout still records unequal memberships; it must not
+            # fall through to the new multi-cgroup proof implicitly.
+            self.assertIn("db:SHARED_HOST_CGROUP_MEMBERSHIP_NOT_CONFIRMED", report["omissions"])
             self.assertNotIn("monitoringValid", report)
             self.assertNotIn("fixtureResetVerified", report)
             self.assertEqual(output.stat().st_mode & 0o777, 0o600)

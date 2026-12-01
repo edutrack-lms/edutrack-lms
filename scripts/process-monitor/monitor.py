@@ -15,6 +15,7 @@ import stat
 import subprocess
 import sys
 import time
+import role_cgroups
 
 
 def utc():
@@ -250,20 +251,26 @@ def main(config_file, output_file):
     config_bytes = read_private(config_file)
     c = json.loads(config_bytes)
     profile = capture_profile(c)
+    multi_cgroup = role_cgroups.validate_config(c)
     if type(c.get("intervalMs")) is not int or not 1000 <= c["intervalMs"] <= 10000:
         raise ValueError("BOUNDED_INTERVAL_REQUIRED")
-    if type(c.get("sutPid")) is not int or c["sutPid"] < 2 or type(c.get("sutStartTicks")) is not int:
+    if not multi_cgroup and (type(c.get("sutPid")) is not int or c["sutPid"] < 2 or type(c.get("sutStartTicks")) is not int):
         raise ValueError("SUT_INSTANCE_REQUIRED")
-    for role in ["db", "generator"]:
+    container_roles = ["db", "generator", "sut"] if multi_cgroup else ["db", "generator"]
+    for role in container_roles:
         if not re.fullmatch(r"edutrack-s7-[a-z0-9-]{1,80}", c[role]["container"]):
             raise ValueError("ISOLATED_TEST_CONTAINER_REQUIRED")
     if not re.fullmatch(r"/tmp/tu-proc-probe-[a-z0-9-]{1,80}", c["db"]["probePath"]) or c["generator"]["probePath"] != "/tu-proc-probe":
+        raise ValueError("FIXED_METADATA_PROBE_PATH_REQUIRED")
+    if multi_cgroup and c["sut"]["probePath"] != "/tu-proc-probe":
         raise ValueError("FIXED_METADATA_PROBE_PATH_REQUIRED")
     if not Path(c["binaryPath"]).is_absolute():
         raise ValueError("ABSOLUTE_PROBE_PATH_REQUIRED")
     binary = Path(c["binaryPath"]).resolve(strict=True)
     if hashlib.sha256(binary.read_bytes()).hexdigest() != c["binarySha256"]:
         raise ValueError("PROBE_BINARY_MISMATCH")
+    source_files = [Path(__file__).resolve(), Path(role_cgroups.__file__).resolve()]
+    source_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files}
     env = os.environ.copy()
     for name in ["DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_TLS", "DOCKER_TLS_VERIFY", "DOCKER_CERT_PATH"]:
         env.pop(name, None)
@@ -274,14 +281,26 @@ def main(config_file, output_file):
     def docker(*args):
         return run(["docker", "--host=unix:///var/run/docker.sock", *args])
 
-    identities = {role: docker("inspect", "--format", DOCKER_FORMAT, c[role]["container"]) for role in ["db", "generator"]}
+    identities = {role: docker("inspect", "--format", DOCKER_FORMAT, c[role]["container"]) for role in container_roles}
     for role, value in identities.items():
         if not value["running"] or value["id"] != c[role]["containerId"] or value["startedAt"] != c[role]["startedAt"]:
             raise ValueError("CONTAINER_INSTANCE_MISMATCH")
     info = docker("info", "--format", '{"driver":{{json .CgroupDriver}},"version":{{json .CgroupVersion}},"warnings":{{json .Warnings}}}')
+    if multi_cgroup:
+        if str(info["version"]) != "2" or info["driver"] not in ("cgroupfs", "systemd"):
+            raise ValueError("ENFORCED_CGROUP_V2_DRIVER_REQUIRED")
+        for role in container_roles:
+            args = ["docker", "--host=unix:///var/run/docker.sock", "exec"]
+            if role == "db":
+                args += ["--user", "postgres"]
+            digest = subprocess.check_output(args + [c[role]["container"], "sha256sum", c[role]["probePath"]],
+                                            env=env, timeout=5, stderr=subprocess.DEVNULL).decode().split()
+            if not digest or digest[0] != c["binarySha256"]:
+                raise ValueError("CONTAINER_PROBE_BINARY_MISMATCH")
     output = private_path(output_file)
     fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
     samples, omissions = [], set()
+    cgroup_pins, role_pins = {}, {}
     started = time.monotonic()
     def write_report(value):
         data = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
@@ -293,25 +312,37 @@ def main(config_file, output_file):
             sample_start = time.monotonic()
             record = {"startedAt": utc(), "elapsedMs": (sample_start - started) * 1000}
             roles = {}
-            for role in ["db", "generator"]:
+            for role in container_roles:
                 current = docker("inspect", "--format", DOCKER_FORMAT, c[role]["container"])
-                if not current["running"] or any(current[k] != identities[role][k] for k in ["id", "startedAt", "image"]):
+                keys = ["id", "startedAt", "image", "pid"] if multi_cgroup else ["id", "startedAt", "image"]
+                if not current["running"] or any(current[k] != identities[role][k] for k in keys):
                     raise ValueError("CONTAINER_RESTARTED_OR_REPLACED")
                 user = ["--user", "postgres"] if role == "db" else []
-                roles[role] = docker("exec", *user, c[role]["container"], c[role]["probePath"], "--root", "1", "--expected-name", "postgres" if role == "db" else "k6")
-            roles["sut"] = run([str(binary), "--root", str(c["sutPid"]), "--expected-name", "node"])
-            root = next(p for p in roles["sut"]["processes"] if p["pid"] == c["sutPid"])
-            if root["startTicks"] != c["sutStartTicks"]:
-                raise ValueError("SUT_PID_REUSED")
+                expected_name = {"db": "postgres", "generator": "k6", "sut": "node"}[role]
+                roles[role] = docker("exec", *user, c[role]["container"], c[role]["probePath"], "--root", "1", "--expected-name", expected_name)
+                if multi_cgroup:
+                    root = next(p for p in roles[role]["processes"] if p["pid"] == 1)
+                    instance = (root["name"], root["startTicks"], roles[role]["bootId"], roles[role]["pidNamespace"])
+                    if role_pins.setdefault(role, instance) != instance:
+                        raise ValueError("ROLE_PROCESS_INSTANCE_CHANGED")
+            if not multi_cgroup:
+                roles["sut"] = run([str(binary), "--root", str(c["sutPid"]), "--expected-name", "node"])
+                root = next(p for p in roles["sut"]["processes"] if p["pid"] == c["sutPid"])
+                if root["startTicks"] != c["sutStartTicks"]:
+                    raise ValueError("SUT_PID_REUSED")
             host = run([str(binary), "--all"])
             binding = bind_roles(host, roles)
             record.update(roles=roles, hostProcesses=host, partition=binding, host=cgroup_host())
             if host["censusErrors"]:
                 omissions.add("HOST_PROCESS_CENSUS_INCOMPLETE")
-            for role, bound in binding["bindings"].items():
-                for p in host["processes"]:
-                    if p["pid"] in bound["hostTreePids"] and p.get("cgroupMembership") != record["host"]["membership"]:
-                        omissions.add(role + ":SHARED_HOST_CGROUP_MEMBERSHIP_NOT_CONFIRMED")
+            if multi_cgroup:
+                record["cgroupProof"] = role_cgroups.prove(c, host, roles, binding, identities, cgroup_pins)
+                omissions.update(record["cgroupProof"]["omissions"])
+            else:
+                for role, bound in binding["bindings"].items():
+                    for p in host["processes"]:
+                        if p["pid"] in bound["hostTreePids"] and p.get("cgroupMembership") != record["host"]["membership"]:
+                            omissions.add(role + ":SHARED_HOST_CGROUP_MEMBERSHIP_NOT_CONFIRMED")
             now = time.time() * 1000
             record["vus"] = jsonl_point(c["k6JsonFile"], "vus", now)
             record["pool"] = jsonl_point(c["poolSampleFile"], "pool", now)
@@ -322,7 +353,7 @@ def main(config_file, output_file):
                     omissions.add(role + ":CENSUS_INCOMPLETE")
                 if not snap["summary"]["pssComplete"]:
                     omissions.add(role + ":PSS_INCOMPLETE_RSS_SUM_ONLY")
-            if not record["host"]["effectiveVisibleUpperBounds"]["completeForVisibleAncestors"]:
+            if not multi_cgroup and not record["host"]["effectiveVisibleUpperBounds"]["completeForVisibleAncestors"]:
                 omissions.add("HOST_VISIBLE_CGROUP_ANCESTORS_INCOMPLETE")
             for field in ["vus", "pool"]:
                 if record[field]["status"] != "OBSERVED":
@@ -339,7 +370,11 @@ def main(config_file, output_file):
             if elapsed >= c["durationSeconds"]:
                 break
             time.sleep(min(c["intervalMs"] / 1000, c["durationSeconds"] - elapsed))
+        if any(hashlib.sha256(p.read_bytes()).hexdigest() != source_hashes[p.name] for p in source_files):
+            raise ValueError("COLLECTOR_SOURCE_CHANGED")
         report = {"version": 1, "kind": profile["kind"], "measurementPurpose": profile["purpose"], "status": "CAPTURED_PEER_REVIEW_REQUIRED", "recordedAt": utc(),
+                  "layout": c.get("layout", "legacy-shared-membership"),
+                  "collectorSourceSha256": source_hashes,
                   "durationRequestedSeconds": c["durationSeconds"], "intervalRequestedMs": c["intervalMs"], "configSha256": hashlib.sha256(config_bytes).hexdigest(),
                   "probeBinarySha256": c["binarySha256"], "docker": info, "containerIdentities": identities,
                   "declaredPerRoleLimitsAreNotEffective": info["driver"] == "none", "samples": samples, "omissions": sorted(omissions), "fullCampaignAllowed": False,
@@ -353,7 +388,9 @@ def main(config_file, output_file):
         write_report(report)
         print(json.dumps({"status": report["status"], "samples": len(samples), "omissions": report["omissions"], "fullCampaignAllowed": False}))
     except Exception:
-        write_report({"status": "CAPTURE_FAILED", "fullCampaignAllowed": False, "samplesCollected": len(samples), "samples": samples, "omissions": sorted(omissions), "detailsPrivate": True})
+        write_report({"status": "CAPTURE_FAILED", "layout": c.get("layout", "legacy-shared-membership"),
+                      "collectorSourceSha256": source_hashes, "configSha256": hashlib.sha256(config_bytes).hexdigest(),
+                      "fullCampaignAllowed": False, "samplesCollected": len(samples), "samples": samples, "omissions": sorted(omissions), "detailsPrivate": True})
         raise
     finally:
         os.close(fd)
