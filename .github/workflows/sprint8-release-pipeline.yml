@@ -379,6 +379,10 @@ jobs:
           test "$NEG3_RC" -ne 0 && echo "$NEG3_ERR" | grep -q "DEPLOY_GATE50_TARGET_MISMATCH"
           test "$NEG4_RC" -ne 0 && echo "$NEG4_ERR" | grep -q "DEPLOY_VERIFICATION_DB_NOT_ISOLATED"
 
+          compose_cid() {
+            docker ps -q --filter "label=com.docker.compose.project=edutrack-ci-e2e" --filter "label=com.docker.compose.service=$1"
+          }
+
           # Real orchestration deploy v1 (without RELEASE_PG_PASSWORD)
           env -u RELEASE_PG_PASSWORD node scripts/release/deploy.cjs \
             --target-alias ci-isolated-e2e \
@@ -392,8 +396,12 @@ jobs:
             --http-port 15173 \
             --smoke-output "$E2E_DIR/evidence/smoke-v1.json" > "$E2E_DIR/evidence/deploy-v1.json"
 
-          DEPLOYED_V1_BE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q backend)")"
-          DEPLOYED_V1_FE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q frontend)")"
+          DEPLOYED_V1_BE_CID="$(compose_cid backend)"
+          DEPLOYED_V1_FE_CID="$(compose_cid frontend)"
+          test -n "$DEPLOYED_V1_BE_CID"
+          test -n "$DEPLOYED_V1_FE_CID"
+          DEPLOYED_V1_BE_IMG="$(docker inspect -f '{{.Image}}' "$DEPLOYED_V1_BE_CID")"
+          DEPLOYED_V1_FE_IMG="$(docker inspect -f '{{.Image}}' "$DEPLOYED_V1_FE_CID")"
           test "$DEPLOYED_V1_BE_IMG" = "$V1_BE_ID"
           test "$DEPLOYED_V1_FE_IMG" = "$V1_FE_ID"
 
@@ -410,26 +418,39 @@ jobs:
             --http-port 15173 \
             --smoke-output "$E2E_DIR/evidence/smoke-v2.json" > "$E2E_DIR/evidence/deploy-v2.json"
 
-          DEPLOYED_V2_BE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q backend)")"
-          DEPLOYED_V2_FE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q frontend)")"
+          DEPLOYED_V2_BE_CID="$(compose_cid backend)"
+          DEPLOYED_V2_FE_CID="$(compose_cid frontend)"
+          test -n "$DEPLOYED_V2_BE_CID"
+          test -n "$DEPLOYED_V2_FE_CID"
+          DEPLOYED_V2_BE_IMG="$(docker inspect -f '{{.Image}}' "$DEPLOYED_V2_BE_CID")"
+          DEPLOYED_V2_FE_IMG="$(docker inspect -f '{{.Image}}' "$DEPLOYED_V2_FE_CID")"
           test "$DEPLOYED_V2_BE_IMG" = "$V2_BE_ID"
           test "$DEPLOYED_V2_FE_IMG" = "$V2_FE_ID"
           test "$DEPLOYED_V2_BE_IMG" != "$DEPLOYED_V1_BE_IMG"
           test "$DEPLOYED_V2_FE_IMG" != "$DEPLOYED_V1_FE_IMG"
 
           # Backend IP-change recreate test while unchanged frontend keeps running
-          FE_CID_BEFORE="$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q frontend)"
-          BE_CID_BEFORE="$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q backend)"
+          FE_CID_BEFORE="$(compose_cid frontend)"
+          BE_CID_BEFORE="$(compose_cid backend)"
+          test -n "$FE_CID_BEFORE"
+          test -n "$BE_CID_BEFORE"
           BE_IP_BEFORE="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$BE_CID_BEFORE")"
           NET_NAME="$(docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}' "$BE_CID_BEFORE")"
 
-          docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml rm -s -f backend >/dev/null
+          docker rm -f "$BE_CID_BEFORE" >/dev/null
           docker run -d --name edutrack-ip-holder --network "$NET_NAME" nginx:stable-alpine sleep 90 >/dev/null
           HOLDER_IP="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' edutrack-ip-holder)"
+          env -u RELEASE_PG_PASSWORD \
+          RELEASE_BACKEND_IMAGE="$V2_BE_ID" \
+          RELEASE_FRONTEND_IMAGE="$V2_FE_ID" \
+          RELEASE_BACKEND_ENV_FILE="$E2E_DIR/release.env" \
+          RELEASE_HTTP_PORT=15173 \
           docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml up --no-build --detach --no-deps --wait backend
 
-          FE_CID_AFTER="$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q frontend)"
-          BE_CID_AFTER="$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q backend)"
+          FE_CID_AFTER="$(compose_cid frontend)"
+          BE_CID_AFTER="$(compose_cid backend)"
+          test -n "$FE_CID_AFTER"
+          test -n "$BE_CID_AFTER"
           BE_IP_AFTER="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$BE_CID_AFTER")"
 
           test "$FE_CID_BEFORE" = "$FE_CID_AFTER"
@@ -452,8 +473,12 @@ jobs:
             --http-port 15173 \
             --smoke-output "$E2E_DIR/evidence/smoke-after-rollback.json" > "$E2E_DIR/evidence/rollback-v2-to-v1.json"
 
-          ROLLED_BACK_BE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q backend)")"
-          ROLLED_BACK_FE_IMG="$(docker inspect -f '{{.Image}}' "$(docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml ps -q frontend)")"
+          ROLLED_BACK_BE_CID="$(compose_cid backend)"
+          ROLLED_BACK_FE_CID="$(compose_cid frontend)"
+          test -n "$ROLLED_BACK_BE_CID"
+          test -n "$ROLLED_BACK_FE_CID"
+          ROLLED_BACK_BE_IMG="$(docker inspect -f '{{.Image}}' "$ROLLED_BACK_BE_CID")"
+          ROLLED_BACK_FE_IMG="$(docker inspect -f '{{.Image}}' "$ROLLED_BACK_FE_CID")"
           test "$ROLLED_BACK_BE_IMG" = "$V1_BE_ID"
           test "$ROLLED_BACK_FE_IMG" = "$V1_FE_ID"
 
@@ -494,7 +519,11 @@ jobs:
         if: always()
         run: |
           docker rm -f edutrack-ip-holder >/dev/null 2>&1 || true
-          RELEASE_PG_PASSWORD=cleanup docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml -f deploy/release/docker-compose.ci-db.yml down -v --remove-orphans || true
+          RELEASE_BACKEND_IMAGE=unused \
+          RELEASE_FRONTEND_IMAGE=unused \
+          RELEASE_BACKEND_ENV_FILE=/dev/null \
+          RELEASE_PG_PASSWORD=cleanup \
+          docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml -f deploy/release/docker-compose.ci-db.yml down -v --remove-orphans || true
           rm -rf "$RUNNER_TEMP/release-e2e"
 
   build-release-artifact:
