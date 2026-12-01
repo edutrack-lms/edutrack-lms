@@ -1,0 +1,5 @@
+{
+  "cpuMax": "800000 100000",
+  "cpuSetEffective": "0-7",
+  "memoryMax": "805306368"
+}

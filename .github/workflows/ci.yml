@@ -86,6 +86,9 @@ jobs:
       - name: Verify isolated NFR-01 harness controls (synthetic server only)
         run: node --test tests/sprint8/nfr01/controls.test.cjs
 
+      - name: Verify private login profiling controls (no application or DB load)
+        run: node --test tests/sprint8/nfr01/diagnostics/login-profile.test.cjs
+
       - name: Lint frontend
         working-directory: frontend
         run: npm run lint

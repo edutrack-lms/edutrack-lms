@@ -1,0 +1,7 @@
+{
+  "status": "DIAGNOSTIC_COMPLETED_NOT_NFR_ACCEPTED",
+  "fixtureFileUnchanged": true,
+  "productCodeUnchanged": true,
+  "baselineAndTunedRuns": 2,
+  "scope": "Both instrumented, same frozen fixture and exact application SHA; accepted historical evidence untouched"
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "UV8_UNINSTRUMENTED_CONFIRMATION_NOT_PAIRED_NFR_CAMPAIGN",
+  "all16TableHashesUnchanged": true,
+  "grantsAndRolesUnchanged": true,
+  "metrics": {
+    "requests": 500,
+    "errors": 0,
+    "errorRate": 0,
+    "p50Ms": 11234.133713,
+    "p95Ms": 20303.416134,
+    "p99Ms": 21068.643926,
+    "maxMs": 21228.965968,
+    "fastFraction": 0.014,
+    "concurrencyValid": true,
+    "latencyGate": "FAIL",
+    "correctnessGate": "PASS",
+    "result": "FAIL"
+  },
+  "officialAcceptance": false,
+  "generatorExit": 2,
+  "sameFrozenFixtureSha256": "740dbff3ce5d620d766d7f911631902a5d8d3f7faf21eab644f62725142d8918"
+}

@@ -1,0 +1,216 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "Published login diagnostics only; integrity is not execution/acceptance",
+  "entries": [
+    {
+      "path": "README.md",
+      "bytes": 8495,
+      "sha256": "5fd073b15c6577dc400c06f58570dbfd3572df65db6bd39b0b2ef7c0680c87ad"
+    },
+    {
+      "path": "after.json",
+      "bytes": 7429,
+      "sha256": "fb1f7a1264ed70b6fc5b9cbbc00c46f9130babba748795f924a4b6662d6cb6fa"
+    },
+    {
+      "path": "analysis.json",
+      "bytes": 5036,
+      "sha256": "5375bc3fe97ef2e9af78a165136ad390709fb4ca4d82751bfc3ac5b40d97bbf7"
+    },
+    {
+      "path": "bcrypt-cost.json",
+      "bytes": 12064,
+      "sha256": "41a20b0f01c345aba3a268dbee55d5c641498302ea4bb5c3feb44e39b948b9b9"
+    },
+    {
+      "path": "before.json",
+      "bytes": 7429,
+      "sha256": "d5880ffbac9a7246f5daee906755cf3f25d95b1eba09c924b86ff95c9c4bb5c5"
+    },
+    {
+      "path": "completed.json",
+      "bytes": 268,
+      "sha256": "d8445b188c9b2ae5d59fa233bdd5edc47c202d1edc01d89e983fb8576e586263"
+    },
+    {
+      "path": "docker-stats.jsonl",
+      "bytes": 118798,
+      "sha256": "7a210735891b67c848dcb9b5b735a7a66158e56f88c23ea08562bcb8d3c3ffb1"
+    },
+    {
+      "path": "operator-executed.py",
+      "bytes": 8155,
+      "sha256": "4940389b1567b928d2d9e46d1fb03195da9e6c2bd92964ecb628a63074044fc7"
+    },
+    {
+      "path": "operator.json",
+      "bytes": 542,
+      "sha256": "63136a252ccde3fa7d1c40398da774e783110e695825295d79e2a774f3fc2f61"
+    },
+    {
+      "path": "setup-failure.json",
+      "bytes": 313,
+      "sha256": "c10d45cf6e210f924485b2f3dc33d677387b6028ea519bc033361748adfc030a"
+    },
+    {
+      "path": "topology-after.json",
+      "bytes": 5373,
+      "sha256": "38705869c19313e153b9ff52d1e475439d88e710ab907e275910ad43c3689a12"
+    },
+    {
+      "path": "topology-before.json",
+      "bytes": 4814,
+      "sha256": "2212a004e0e341840a123c257ef5f0a3de87d2cf49903331ba2e647bbd00e519"
+    },
+    {
+      "path": "uv4/after.json",
+      "bytes": 7429,
+      "sha256": "37849bd1162ecfe73d213e0e1777c8225c486677abe477e08bb8a12aec12df85"
+    },
+    {
+      "path": "uv4/before.json",
+      "bytes": 7429,
+      "sha256": "b44a4811e762d250630dca209abc0216d881d3cc61d9328c5b8620089947daf5"
+    },
+    {
+      "path": "uv4/cgroup.json",
+      "bytes": 88,
+      "sha256": "a15eddcf43546d14c426417b1a1ed84aadf59ffec127b5e50ff191dc8ec156ff"
+    },
+    {
+      "path": "uv4/pool.jsonl",
+      "bytes": 6125,
+      "sha256": "67139361de02cf3cef6d94370e5c8733fdf179ccdd39cbffa8534b3d03659945"
+    },
+    {
+      "path": "uv4/profile.jsonl",
+      "bytes": 150553,
+      "sha256": "94af675c4a349abdff014219e06d1f13038852b4e49b40a40e53d7f717bda266"
+    },
+    {
+      "path": "uv4/report.json",
+      "bytes": 11538,
+      "sha256": "c6f222543ce243a18b5cc40990fb48f1f4e1e5a8e51a4a0b3d6d57816ab9d4ec"
+    },
+    {
+      "path": "uv4/samples.jsonl",
+      "bytes": 77764,
+      "sha256": "85b38ef50042b87c64455f38ccb4a45e56a23a196350769d751df3ace7df96ab"
+    },
+    {
+      "path": "uv4/topology.json",
+      "bytes": 5930,
+      "sha256": "90262e2da51908f7bc2e5d51fcc33d608e96dc3ac662e4609cf9a440c389c6f8"
+    },
+    {
+      "path": "uv4/verified.json",
+      "bytes": 555,
+      "sha256": "19ec14b859cffe9841a622a16a845b83182765c1cbfa0698508b5f48c0a181ce"
+    },
+    {
+      "path": "uv8/after.json",
+      "bytes": 7429,
+      "sha256": "80c9f2f9047c5b185f9406bdda959d7aa17a29c343a6b57816b56d253a45930f"
+    },
+    {
+      "path": "uv8/before.json",
+      "bytes": 7429,
+      "sha256": "16cfa7146d5d64d6f2928c7dc08bc48d033df12936b1a6fca0bdfdc84496650a"
+    },
+    {
+      "path": "uv8/cgroup.json",
+      "bytes": 88,
+      "sha256": "a15eddcf43546d14c426417b1a1ed84aadf59ffec127b5e50ff191dc8ec156ff"
+    },
+    {
+      "path": "uv8/pool.jsonl",
+      "bytes": 4368,
+      "sha256": "2d325744f5ea9a74a65700a70bd4617a9c4f3d3f64a18e54f5fcaa4fd653ebc1"
+    },
+    {
+      "path": "uv8/profile.jsonl",
+      "bytes": 140718,
+      "sha256": "c1ba4fb1bae35c99e2b94180ddbb3e269111e9ea5d2fb869fc798b9e55794edf"
+    },
+    {
+      "path": "uv8/report.json",
+      "bytes": 11535,
+      "sha256": "b6d04fd3a04ad8e5dbbad19601afe990493bb2dc8f86998063b25ae2dab2e807"
+    },
+    {
+      "path": "uv8/samples.jsonl",
+      "bytes": 77205,
+      "sha256": "84de7df2db10d8688f8ffdaf125986d8d0e7ef563eb9c2b34154fc417dd61cb8"
+    },
+    {
+      "path": "uv8/topology.json",
+      "bytes": 5930,
+      "sha256": "598cd83f2966237cb1ae4618a41810c3536060c30cc9a284bccf173915e690d1"
+    },
+    {
+      "path": "uv8/verified.json",
+      "bytes": 544,
+      "sha256": "dd6b90990ce567a23926492dbcf83a76d2d60661b68e73d837a47e0ed9af8d4d"
+    },
+    {
+      "path": "uv8-uninstrumented/after.json",
+      "bytes": 7429,
+      "sha256": "3c63db1c1567fd785e940e6c7db3b75d5b20e798d7d2438fd5fcfd68326f4d04"
+    },
+    {
+      "path": "uv8-uninstrumented/before.json",
+      "bytes": 7429,
+      "sha256": "086c3846cd9d44c7a5bf67bea607652f2937d0c6da870f86f5309a1f496cb8f2"
+    },
+    {
+      "path": "uv8-uninstrumented/operator-executed.py",
+      "bytes": 5531,
+      "sha256": "7b826937553e795c0cd65969ae21b5cb7677f64482cdc73ed4e22a76a43f623e"
+    },
+    {
+      "path": "uv8-uninstrumented/operator.json",
+      "bytes": 464,
+      "sha256": "fa7cd0affbfa2671dcfa4d148c7a97ef59e822395b2d741a4aa49462b051bcb6"
+    },
+    {
+      "path": "uv8-uninstrumented/pool.jsonl",
+      "bytes": 5043,
+      "sha256": "c3abe9b144a495b41c75581fdbaca14de63bd1fb0eba813e472a56bbaf5bacea"
+    },
+    {
+      "path": "uv8-uninstrumented/report.json",
+      "bytes": 11515,
+      "sha256": "763bfa97cb6bc6b85f66e903b04fbbde4275363bfa0fc97d1278f9763e80af5f"
+    },
+    {
+      "path": "uv8-uninstrumented/samples.jsonl",
+      "bytes": 77304,
+      "sha256": "9caf5c1d9b7f7f905b823eb8328b341cb9c713023fb917c0e974fac344032194"
+    },
+    {
+      "path": "uv8-uninstrumented/sut.json",
+      "bytes": 11161,
+      "sha256": "1dc76080afc5588e71586b2ac5303fa44cdfb4f95d1caeb8774eed6643ba78f6"
+    },
+    {
+      "path": "uv8-uninstrumented/topology-after.json",
+      "bytes": 5364,
+      "sha256": "1d3ab19bc0ee21a09206f8d0c8ccf63c532b29ee16b7e5dae55879e538a07bad"
+    },
+    {
+      "path": "uv8-uninstrumented/topology-before.json",
+      "bytes": 4814,
+      "sha256": "ecf78252ac36a16e40ef1dfd508ee3fed3026574dd8a155910c68b3cb0641f4f"
+    },
+    {
+      "path": "uv8-uninstrumented/verified.json",
+      "bytes": 617,
+      "sha256": "6eb860b9d6fe7f41867558c5f3a889de9b9d037b7dcd4f8cdd66ee5162608ff1"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 1157,
+      "sha256": "57e6d164e0df4d115a44225f26242928ef4e918ad9fd2f388f829725107861e9"
+    }
+  ]
+}

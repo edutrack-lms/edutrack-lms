@@ -1,0 +1,167 @@
+[
+  {
+    "name": "/edutrack-login-diagnostic-18f84383-dbmon",
+    "id": "f944aece82ea6833fe096bcd6e7b533e9afc1f2b5566c89614697da4b26c7298",
+    "image": "sha256:9a576b3272d19527ab4e7d644660e0da6ba630e2acb36ecd552e45d1b4989360",
+    "startedAt": "2026-12-01T10:06:25.196416718Z",
+    "limits": {
+      "NanoCpus": 2000000000,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Memory": 805306368,
+      "MemorySwap": 1610612736,
+      "NetworkMode": "container:f8d8da8e01c855a3f92828898ad685678e47fe78d1dd88dfbc58d0d0c7ab7d35"
+    }
+  },
+  {
+    "name": "/edutrack-s7-ac11-19649783-frontend-1",
+    "id": "d0e321d7afc42b48949a28f60c09fe31d9712cb7f0107c571a350049cb69a016",
+    "image": "sha256:3fdac614f878e07f4bd0c026366fdaaf5642d93716c3812aa3bc3861902f31e0",
+    "startedAt": "2026-12-01T06:17:18.296130419Z",
+    "limits": {
+      "NanoCpus": 0,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Memory": 0,
+      "MemorySwap": 0,
+      "NetworkMode": "edutrack-s7-ac11-19649783_default"
+    }
+  },
+  {
+    "name": "/edutrack-s7-ac11-19649783-backend-1",
+    "id": "f04de9ee461a11e0bf49227aca92c853c9c4ac63ab1c94d1d217259f08341936",
+    "image": "sha256:f94e863d0ba9eb152056ba6d8a52becff163f1b5a17afbc123b188863fb256a4",
+    "startedAt": "2026-12-01T01:50:44.114580629Z",
+    "limits": {
+      "NanoCpus": 0,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Memory": 0,
+      "MemorySwap": 0,
+      "NetworkMode": "edutrack-s7-ac11-19649783_default"
+    }
+  },
+  {
+    "name": "/edutrack-s7-ac11-19649783-database-1",
+    "id": "09172806529b6cc9c6d36a580a47c0f24708e1176c3da2300dd318096a71f6d3",
+    "image": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+    "startedAt": "2026-12-01T01:50:39.297857585Z",
+    "limits": {
+      "NanoCpus": 0,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Memory": 0,
+      "MemorySwap": 0,
+      "NetworkMode": "edutrack-s7-ac11-19649783_default"
+    }
+  },
+  {
+    "name": "/edutrack-s8-quan-test-d0ef4c2a27",
+    "id": "f8d8da8e01c855a3f92828898ad685678e47fe78d1dd88dfbc58d0d0c7ab7d35",
+    "image": "sha256:4ea9e5ed06591da7ea23eb65465e8d3187fe79f4d5ec3ae976d29a33b013e77a",
+    "startedAt": "2026-12-01T10:06:14.732987505Z",
+    "limits": {
+      "NanoCpus": 2000000000,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Memory": 1610612736,
+      "MemorySwap": 3221225472,
+      "NetworkMode": "bridge"
+    }
+  },
+  {
+    "name": "/studymate-demo-9cb5dea-app-1",
+    "id": "65673e3abc9667469c8a4d33cd3b0ba6eced787826453cb88dfc3dd2c5ce04f9",
+    "image": "sha256:2c8fda6bd40cc1ff4e2ef864ff54b032240285ad0e54984a5fcd2848a350413a",
+    "startedAt": "2026-11-22T02:16:31.621958466Z",
+    "limits": {
+      "NanoCpus": 0,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Memory": 0,
+      "MemorySwap": 0,
+      "NetworkMode": "studymate-demo-9cb5dea_default"
+    }
+  },
+  {
+    "name": "/studymate-demo-9cb5dea-db-1",
+    "id": "8851dad9cb0132907634c29dcb8123fe3c6308f3969bc911272a072cdff67775",
+    "image": "sha256:76f0358884cb92d9a086d24e5671c38048d3fef40f2588703d73eb55392d6b69",
+    "startedAt": "2026-11-20T17:10:56.575415844Z",
+    "limits": {
+      "NanoCpus": 0,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Memory": 0,
+      "MemorySwap": 0,
+      "NetworkMode": "studymate-demo-9cb5dea_default"
+    }
+  },
+  {
+    "name": "/edutrack-s7-ac11-26208b1b-frontend-1",
+    "id": "b8e9f0f64ad9e808873ad1f2b1a85930286f05f1288d77a0d99b2c14e6ddac70",
+    "image": "sha256:621f5feca1433fb5e8f962df2611b5ced0c90e074c2c27f00a8a7591f5bb72b5",
+    "startedAt": "2026-11-12T17:45:34.402386297Z",
+    "limits": {
+      "NanoCpus": 0,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Memory": 0,
+      "MemorySwap": 0,
+      "NetworkMode": "edutrack-s7-ac11-26208b1b_default"
+    }
+  },
+  {
+    "name": "/edutrack-s7-ac11-26208b1b-backend-1",
+    "id": "9d16442d3c6eb25385cb8bda4f814de9c1c80c184a5bce6a2e102dd3635762b3",
+    "image": "sha256:563b955c704e6c0b1ffc91d245347846d72e6ae7ba25b4be6ebb80a1946d6bd8",
+    "startedAt": "2026-11-12T17:45:30.736741379Z",
+    "limits": {
+      "NanoCpus": 0,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Memory": 0,
+      "MemorySwap": 0,
+      "NetworkMode": "edutrack-s7-ac11-26208b1b_default"
+    }
+  },
+  {
+    "name": "/edutrack-s7-ac11-26208b1b-database-1",
+    "id": "69ea9f7c6734cbec00fd2addffda9fd9a3af9c5f48a772219fc3075faabf475f",
+    "image": "sha256:4ea9e5ed06591da7ea23eb65465e8d3187fe79f4d5ec3ae976d29a33b013e77a",
+    "startedAt": "2026-11-12T17:17:09.461082842Z",
+    "limits": {
+      "NanoCpus": 0,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Memory": 0,
+      "MemorySwap": 0,
+      "NetworkMode": "edutrack-s7-ac11-26208b1b_default"
+    }
+  },
+  {
+    "name": "/bookflow-db-1",
+    "id": "1d3d2202e86025802501b996f87eb2ae71beaebdcedaf382f91397c81f3e9b64",
+    "image": "sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3",
+    "startedAt": "2026-10-23T17:19:27.870725009Z",
+    "limits": {
+      "NanoCpus": 0,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpusetCpus": "",
+      "Memory": 0,
+      "MemorySwap": 0,
+      "NetworkMode": "bookflow_default"
+    }
+  }
+]
