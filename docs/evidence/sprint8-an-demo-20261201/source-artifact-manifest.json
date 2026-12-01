@@ -1,0 +1,196 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "Local preparation/evidence bytes, not release artifacts",
+  "files": [
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/.gitattributes",
+      "bytes": 36,
+      "sha256": "3f142fa4d164c2efd7c4a473db4bd894756df2063a4a721687383359130579de"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/admin-1440.jpg",
+      "bytes": 465975,
+      "sha256": "f4be1dd5ac8bbbf9e1628beca9e590b43e6144586ad0aa7669d4b4467f8d7df1"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/admin-1920.jpg",
+      "bytes": 485533,
+      "sha256": "63b32ed544e900d923b89b62942126049a4b081ebcea54e6e6c4fdc303b2d3cf"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/admin-360.jpg",
+      "bytes": 295233,
+      "sha256": "964e273edc2183ffa5be158f9a4f18aed7033ac50d67ee6b0669753867b4d1e6"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/admin-375.jpg",
+      "bytes": 305035,
+      "sha256": "115527b6879906a78601fbbf4be433dad7059f531d7fe3b333a7826833dac2c2"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/admin-768.jpg",
+      "bytes": 432132,
+      "sha256": "b373691b0c3d4d729c18ee66272d6ac8e411141eb154182b50ed483a0bc4819e"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/assignment-source.json",
+      "bytes": 4766,
+      "sha256": "382c74ce5b1d2e7bd76f734ffb0b2c2aeb610156b00173d3f4806cd7f4a78c2c"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/checks.json",
+      "bytes": 21074,
+      "sha256": "5972a7f38270a1ca6794a7694bf8722d16bd0ef8e81e3cc012b9b3d5e7c60048"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/e2e-admin-feature-off.jpg",
+      "bytes": 177023,
+      "sha256": "39df83f0e78c3ef6b7ff1391ff5975955b81e0a8a778e48770a64a0bc68e85f7"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/e2e-quiz-result.jpg",
+      "bytes": 110230,
+      "sha256": "d9d01e5767360a79e2ceca58412ae9e65b941db0260ab52adcfc1ac71f99ea3b"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/findings.json",
+      "bytes": 1153,
+      "sha256": "44f694f295e64e9691b8d51ec74104a37f84f3140adf116811fb3df37caac4e6"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/handoff.md",
+      "bytes": 2453,
+      "sha256": "3831663668c12ec8e21b3947e8dfd5fdc6a16b7f7aa52242f635d5e99315b37f"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/image-source-binding.json",
+      "bytes": 9268,
+      "sha256": "bc7e834b435fe232056b6dc7395f961765edaff820e99579318d0fb47996fdac"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/instructor-1440.jpg",
+      "bytes": 481600,
+      "sha256": "b60f86bcc11c05d76794685d0e22ad74f7d26c5c35de1d5a3f2fbb53ec721a81"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/instructor-1920.jpg",
+      "bytes": 502046,
+      "sha256": "98b2d1027d3fcd0dd27c34e6f494fa47336e8370ddb494eaf8b1266050bb1717"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/instructor-360.jpg",
+      "bytes": 300614,
+      "sha256": "1182b2fdaed51f19e9c8e317d887864065c173f255f0379ff0ef9db12649aedb"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/instructor-375.jpg",
+      "bytes": 305926,
+      "sha256": "949000924974b6c274ac4ebe0dbf72a05751444e9bf74950c2af5faeed0fa2e5"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/instructor-768.jpg",
+      "bytes": 442860,
+      "sha256": "31a71507a787c5522cac4f871b48cf6144cfc8c552b40b400fb667fa1daaa325"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/private-handling.json",
+      "bytes": 371,
+      "sha256": "2311cf6ae9095450e6a84eb7f0c0b5fabafdb7a90addf310d1a63a1c0c543c81"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/quiz-sticky.jpg",
+      "bytes": 102821,
+      "sha256": "69e312400b61b8d82ca0a2e8812558f756f62713e29bda8b96e9584f05cdcbdd"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/README.md",
+      "bytes": 10065,
+      "sha256": "31fd6c273f9b90e89b27a3fbdcf49db32189a8793dd39f35f8b221f83a71dfaa"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/ready-admin-1440.jpg",
+      "bytes": 475696,
+      "sha256": "5c63b1e11146dd44a747819e1606f0140e8205b8eb65dbf7ed95885be6eca9f5"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/ready-admin-375.jpg",
+      "bytes": 307518,
+      "sha256": "e1fa8950b53dade2a3df822b7b116acfd67b505444a909e5c79011435105316a"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/ready-captures.json",
+      "bytes": 1445,
+      "sha256": "4550d9d84077cf2a01545c47323f10dc6aa772b47c9613db19ffd9fde93c650b"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/ready-instructor-1440.jpg",
+      "bytes": 482615,
+      "sha256": "c951df6eddef393b2f4414813b7b5f01371368888cd252f76a3c1cf5af213cca"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/ready-instructor-375.jpg",
+      "bytes": 305943,
+      "sha256": "e915e5a8ae6358ab6327f376876b17272702af0579d03911a1f860c8269e91c2"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/student-1440.jpg",
+      "bytes": 84114,
+      "sha256": "f01f5b4d998f84ca678905455a054ffa35366a87b31ea2ef2d0a17dbfc477b8d"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/student-1920.jpg",
+      "bytes": 89807,
+      "sha256": "1cb1b0b0dfcb595a9451d8f62b6a766426528e49221d60a942fdd91f54b8182a"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/student-360.jpg",
+      "bytes": 62820,
+      "sha256": "dcd11f64e74f0f7044fe1586e29b4bf4c182fb8a1cbb970bedff62b27a512d8c"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/student-375.jpg",
+      "bytes": 62392,
+      "sha256": "23c5ef44d72751132a5d8289a8fcd51c49a5d23329481eff33963adc2fd90817"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/student-768.jpg",
+      "bytes": 74065,
+      "sha256": "e14e437b4748f874603ef39343941f1a3b75b70564e625c1e79327f9d7457af4"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/target-policy.json",
+      "bytes": 810,
+      "sha256": "5e657b4fa7087006d400689cd884df1f532955c64bcdf4aff63cc99aefcf97f6"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-demo-20261201/verification.json",
+      "bytes": 2607,
+      "sha256": "0b042188574245e10f8f8f1d5ae868682ddc3f38980ad784134c7c8f121b46c7"
+    },
+    {
+      "path": "docs/sprint8-an-demo-checklist-20261201.md",
+      "bytes": 5552,
+      "sha256": "31fc36e77880f7ea3acf6afa035dff7e20af48c4e4a1e7686e538457d6824e3b"
+    },
+    {
+      "path": "docs/sprint8-an-demo-pr-description-20261201.md",
+      "bytes": 2500,
+      "sha256": "1e647d5769b132a1774cdae37f1906dc5bc72ae55327df02211598bccb3a8d0a"
+    },
+    {
+      "path": "tests/sprint8/demo-compose.cjs",
+      "bytes": 17992,
+      "sha256": "289118a3593946c3a0ade91825f2a6bec2db9f0338046f23003a1cc332408050"
+    },
+    {
+      "path": "tests/sprint8/demo-fixture.cjs",
+      "bytes": 4036,
+      "sha256": "62b7c7570e9bd8384bf6404d44cb3130fe7363907941cbd33f96a0ea05358cd4"
+    },
+    {
+      "path": "tests/sprint8/demo-ready-captures.cjs",
+      "bytes": 3646,
+      "sha256": "ac3becc55a968b95d4f7e035962baced156a511780be429fe4726da4d518fcfc"
+    }
+  ]
+}

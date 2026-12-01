@@ -1,0 +1,45 @@
+{
+  "scope": "SUPPLEMENTARY_CAPTURES_ONLY_SAME_LOCAL_CANDIDATE",
+  "runnerSha256": "ac3becc55a968b95d4f7e035962baced156a511780be429fe4726da4d518fcfc",
+  "acceptanceChecksAdded": 0,
+  "replacesOldScreenshots": false,
+  "macAcceptance": false,
+  "captures": [
+    {
+      "filename": "ready-instructor-375.jpg",
+      "route": "/instructor/dashboard",
+      "role": "instructor",
+      "width": 375,
+      "applicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+      "courseId": "e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "lazyChartReady": true
+    },
+    {
+      "filename": "ready-instructor-1440.jpg",
+      "route": "/instructor/dashboard",
+      "role": "instructor",
+      "width": 1440,
+      "applicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+      "courseId": "e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "lazyChartReady": true
+    },
+    {
+      "filename": "ready-admin-375.jpg",
+      "route": "/admin/dashboard",
+      "role": "admin",
+      "width": 375,
+      "applicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+      "courseId": "e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "lazyChartReady": true
+    },
+    {
+      "filename": "ready-admin-1440.jpg",
+      "route": "/admin/dashboard",
+      "role": "admin",
+      "width": 1440,
+      "applicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+      "courseId": "e569edf8-16fc-4aa0-a66b-1c39f9ff5196",
+      "lazyChartReady": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "productFindings": [],
+  "runnerAttempts": [
+    {
+      "id": "attempt1",
+      "classification": "RUNNER_LOCATOR_TIMEOUT_NOT_PRODUCT_FAILURE",
+      "completed": false,
+      "counts": {
+        "pass": 3,
+        "fail": 1
+      },
+      "reason": "Card class bg-card was replaced by bg-white through tailwind-merge. Locator now follows actual title heading to its card ancestor. Each rerun keeps its own fixture record.",
+      "sourceRunnerSha256": "adfc9cad6618078d2d372b53281caa2bc341535c8b66dfef6e1415403f4c184a"
+    },
+    {
+      "id": "attempt2",
+      "classification": "COMPLETE_LOCAL_CANDIDATE_PRECHECK",
+      "completed": true,
+      "counts": {
+        "pass": 38,
+        "fail": 0
+      }
+    }
+  ],
+  "imageProbeNotes": [
+    "Initial inventory request overlapped the explicit feature toggle/container replacement; rechecked only after flows completed.",
+    "backend/.env.example is intentionally absent from image under the existing .dockerignore; all 49 included Backend files and all six SQL files match source."
+  ],
+  "scope": "No application code fix required from these diagnostics; Mac/official release still pending"
+}
