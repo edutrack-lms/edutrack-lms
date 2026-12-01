@@ -1,0 +1,39 @@
+{
+  "kind": "AN_MAC_INTAKE_HELPER_VERIFICATION",
+  "date": "2026-12-01",
+  "baseSha": "49013ec4c7a17a85c030f6bd6998a26a2b4297cd",
+  "scope": "CONTROLS_AND_PREPARATION_ONLY_NOT_MAC_UI_OR_RELEASE",
+  "controls": {
+    "windows": {
+      "pass": 17,
+      "fail": 0,
+      "skip": 0,
+      "node": "v24.20.0"
+    },
+    "linux": {
+      "pass": 17,
+      "fail": 0,
+      "skip": 0,
+      "node": "v22.23.5",
+      "platform": "linux/x64",
+      "dockerNetwork": "none; loopback only",
+      "logSha256": "009f611e75e9885117d450c4201cb6c2dad0c2923f696611c1a50e19334f6fad"
+    }
+  },
+  "runnerSha256": "85b4e92e750e0c6028966a0aff5a46d58cea1eee26991e0f771488c7ebbed59f",
+  "testsSha256": "98f854e6dbe2d5e0c792a69555f3bcc2472c7cda893a18391aab845b5cf4ec51",
+  "pendingCli": {
+    "exitCode": 2,
+    "requests": 0,
+    "reportSha256": "75365567a2aea5ec17cd2c40231c501d44b4d79a35b941b7127f24e85927f73c"
+  },
+  "historicalPr179ManifestFilesVerified": 38,
+  "historicalFilesChanged": false,
+  "newUiReplay": false,
+  "newMacExecution": false,
+  "newDeployOrBackupOrLoadRun": false,
+  "approvedActualMediaReceived": false,
+  "declaredArtifactStillVerification": true,
+  "privateValuesPublished": false,
+  "status": "PENDING_VALID_ARTIFACT_ORIGIN_FIXTURE_APPROVED_MEDIA"
+}

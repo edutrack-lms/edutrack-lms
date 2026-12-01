@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-01",
+  "kind": "AN_MAC_DELTA_INTAKE_NOT_EXECUTION",
+  "status": "PENDING_VALID_ARTIFACT_ORIGIN_FIXTURE_APPROVED_MEDIA",
+  "oldLocalApplicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "newQualificationCandidateSha": "49013ec4c7a17a85c030f6bd6998a26a2b4297cd",
+  "productTrees": {
+    "frontend": {
+      "oldTree": "f67efc022a21bfff9599d0b8c7674ba51254cb5e",
+      "newTree": "f67efc022a21bfff9599d0b8c7674ba51254cb5e",
+      "equal": true
+    },
+    "backend": {
+      "oldTree": "c44849e775178063029e24aba1ac6b88b43e329b",
+      "newTree": "c44849e775178063029e24aba1ac6b88b43e329b",
+      "equal": true
+    },
+    "migrations": {
+      "oldTree": "671e473c3b2ee7f15845897581a8d0eddb0bae42",
+      "newTree": "671e473c3b2ee7f15845897581a8d0eddb0bae42",
+      "equal": true
+    }
+  },
+  "toolingSnapshotSha": "f8336f9706277e1dd6378448b82997ac9ffe59ec",
+  "releaseNginxSha256": "7d1b37b074fc66be9a1c43c3ee12f248b7de4fed90f69860be8796b137864f44",
+  "fixturesBlocked": true,
+  "reportedQuanBundle": {
+    "manifestSha256": "7c684ab181b6a48dbe403ab1d629d2b014a0e40afadd4b54e567f8a9dc8ac10c",
+    "mode": "verification",
+    "deployable": false,
+    "bytesReceivedByAn": false,
+    "source": "Quan report at issue51 comment7311378723; not independently verified by An"
+  },
+  "mac": {
+    "operator": "Quân",
+    "backupMachine": null,
+    "currentOrigin": "http://127.0.0.1:5173",
+    "currentAppIsOldPrecheck": true,
+    "cutoverByAn": false
+  },
+  "backupPolicy": {
+    "location": "Mac only",
+    "retainUntilQuanRequestsDeletion": true,
+    "automaticPrune": false,
+    "rpo": "Frozen demo dataset",
+    "rtoTargetSeconds": 900,
+    "oldWarmRecoverySeconds": 19.4015,
+    "newRecoveryRun": false
+  },
+  "newMacUiExecution": false,
+  "newLocal38Replay": false,
+  "newAcceptedAbcdReplay": false,
+  "newDeployOrLoadRun": false,
+  "remaining": [
+    "Tài sửa #178 runtime-env guard; Tú peer đúng head",
+    "Bind lại artifact/manifest sau delta tooling",
+    "Quân/Tài chốt origin/fixture/media được duyệt",
+    "Quân vận hành Mac; An phối hợp delta A04/A05/A07",
+    "NFR-01 FAIL; NFR-05/#46 chưa đánh giá; #50/#51 còn mở"
+  ],
+  "references": [
+    "https://github.com/edutrack-lms/edutrack-lms/pull/179#pullrequestreview-6128646715",
+    "https://github.com/edutrack-lms/edutrack-lms/issues/51#issuecomment-7311378723"
+  ]
+}
