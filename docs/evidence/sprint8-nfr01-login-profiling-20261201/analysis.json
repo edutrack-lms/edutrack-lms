@@ -1,0 +1,188 @@
+{
+  "uv4": {
+    "metrics": {
+      "requests": 500,
+      "errors": 20,
+      "errorRate": 0.04,
+      "p50Ms": 15754.718382000001,
+      "p95Ms": 29688.604388000003,
+      "p99Ms": 30009.585222,
+      "maxMs": 30010.594430999998,
+      "fastFraction": 0.008,
+      "concurrencyValid": true,
+      "latencyGate": "FAIL",
+      "correctnessGate": "FAIL",
+      "result": "FAIL"
+    },
+    "generator": {
+      "node": "v22.23.5",
+      "eventLoopP99Ms": 14.589951,
+      "rssBytes": 162021376,
+      "cpuDelta": {
+        "user": 836018,
+        "system": 161011
+      }
+    },
+    "waveCoverage": [
+      {
+        "wave": 0,
+        "requests": 500,
+        "wirePeak": 500,
+        "overlapAtTargetMs": 329.1661250000002,
+        "elapsedMs": 30051.116597
+      }
+    ],
+    "processCpuMsIncludingObservation": 126206.201,
+    "libuvWorkerCpuTicks": 12433,
+    "allThreadCpuTicks": 12613,
+    "libuvWorkerFractionOfObservedThreadCpu": 0.9857290097518433,
+    "libuvWorkerThreadsAtEnd": 4,
+    "groups": {
+      "bcrypt": {
+        "count": 500,
+        "p50Ms": 15580.594924,
+        "p95Ms": 29509.049514,
+        "sumElapsedMs": 7851816.930586
+      },
+      "database": {
+        "count": 503,
+        "p50Ms": 94.17945800000052,
+        "p95Ms": 104.6329169999999,
+        "sumElapsedMs": 46547.751211999996
+      },
+      "jwt": {
+        "count": 500,
+        "p50Ms": 0.27312499999970896,
+        "p95Ms": 0.9839159999974072,
+        "sumElapsedMs": 184.0435100000759
+      }
+    },
+    "rssPeakBytes": 104099840,
+    "cgroup": {
+      "cpuMax": "800000 100000",
+      "cpuSetEffective": "0-7",
+      "memoryMax": "805306368"
+    }
+  },
+  "uv8": {
+    "metrics": {
+      "requests": 500,
+      "errors": 0,
+      "errorRate": 0,
+      "p50Ms": 10447.337296,
+      "p95Ms": 20045.711134999998,
+      "p99Ms": 20832.866260000003,
+      "maxMs": 20979.11751,
+      "fastFraction": 0.004,
+      "concurrencyValid": true,
+      "latencyGate": "FAIL",
+      "correctnessGate": "PASS",
+      "result": "FAIL"
+    },
+    "generator": {
+      "node": "v22.23.5",
+      "eventLoopP99Ms": 26.361855,
+      "rssBytes": 160677888,
+      "cpuDelta": {
+        "user": 946996,
+        "system": 219242
+      }
+    },
+    "waveCoverage": [
+      {
+        "wave": 0,
+        "requests": 500,
+        "wirePeak": 500,
+        "overlapAtTargetMs": 441.61933299999987,
+        "elapsedMs": 21004.051719000003
+      }
+    ],
+    "processCpuMsIncludingObservation": 153711.915,
+    "libuvWorkerCpuTicks": 15186,
+    "allThreadCpuTicks": 15363,
+    "libuvWorkerFractionOfObservedThreadCpu": 0.9884788127318883,
+    "libuvWorkerThreadsAtEnd": 8,
+    "groups": {
+      "bcrypt": {
+        "count": 500,
+        "p50Ms": 10242.610671,
+        "p95Ms": 19805.995968,
+        "sumElapsedMs": 5087868.931315
+      },
+      "database": {
+        "count": 503,
+        "p50Ms": 127.6685010000001,
+        "p95Ms": 140.54866700000002,
+        "sumElapsedMs": 62289.09507499999
+      },
+      "jwt": {
+        "count": 500,
+        "p50Ms": 0.28833400000075926,
+        "p95Ms": 1.5679999999993015,
+        "sumElapsedMs": 304.5675870000023
+      }
+    },
+    "rssPeakBytes": 102490112,
+    "cgroup": {
+      "cpuMax": "800000 100000",
+      "cpuSetEffective": "0-7",
+      "memoryMax": "805306368"
+    }
+  },
+  "micro": {
+    "samples": 16,
+    "meanCpuMs": 228.921125,
+    "medianElapsedMs": 227.08224999999993,
+    "storedHashesChecked": 500,
+    "cost": 12,
+    "uniqueStoredHashes": 1,
+    "controls": {
+      "wrongPasswordRejected": true,
+      "over72BytesRejected": true
+    }
+  },
+  "comparison": {
+    "p95ReductionPercent": 32.480116367132496,
+    "latencyGate": "FAIL",
+    "costOnlyP95FloorAt8CpusMsIllustrative": 13592.191796874999,
+    "cpuEquivalentFor475ChecksWithin500MsIllustrative": 217.47506874999996,
+    "boundLimitations": "Arithmetic based on 16 sequential observations on this CPU; assumes equal cost, perfect parallelism and zero HTTP/DB/JWT overhead. Not a measured platform capacity or provisioning recommendation.",
+    "pairedReplicates": 1,
+    "fullNfr01Accepted": false
+  },
+  "uv8Uninstrumented": {
+    "metrics": {
+      "requests": 500,
+      "errors": 0,
+      "errorRate": 0,
+      "p50Ms": 11234.133713,
+      "p95Ms": 20303.416134,
+      "p99Ms": 21068.643926,
+      "maxMs": 21228.965968,
+      "fastFraction": 0.014,
+      "concurrencyValid": true,
+      "latencyGate": "FAIL",
+      "correctnessGate": "PASS",
+      "result": "FAIL"
+    },
+    "generator": {
+      "node": "v22.23.5",
+      "eventLoopP99Ms": 20.676607,
+      "rssBytes": 160272384,
+      "cpuDelta": {
+        "user": 883613,
+        "system": 149969
+      }
+    },
+    "waveCoverage": [
+      {
+        "wave": 0,
+        "requests": 500,
+        "wirePeak": 500,
+        "overlapAtTargetMs": 330.300209,
+        "elapsedMs": 21259.032467999998
+      }
+    ],
+    "comparisonScope": "Separate confirmation after DB restart; no preload, extra DB monitor or docker-stats sampler. Not a controlled observer-overhead A/B or paired replicate."
+  }
+}

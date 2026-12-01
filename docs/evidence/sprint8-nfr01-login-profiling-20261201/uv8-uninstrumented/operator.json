@@ -1,0 +1,10 @@
+{
+  "operatorSha256": "7b826937553e795c0cd65969ae21b5cb7677f64482cdc73ed4e22a76a43f623e",
+  "scope": "UV8_UNINSTRUMENTED_CONFIRMATION_NOT_PAIRED_NFR_CAMPAIGN",
+  "productSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "toolingSha": "56525db3d0fb7bff9f379dd1e8aa726b68879dc8",
+  "bcryptCost": 12,
+  "sutCpus": 8,
+  "uvThreadpoolSize": 8,
+  "instrumentation": "Canonical pool sampling only; no bcrypt/SQL/JWT preload, extra DB monitor or docker-stats sampler"
+}

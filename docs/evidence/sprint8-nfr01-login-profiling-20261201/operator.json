@@ -1,0 +1,11 @@
+{
+  "operatorSha256": "4940389b1567b928d2d9e46d1fb03195da9e6c2bd92964ecb628a63074044fc7",
+  "diagnosticCommitSha": "56525db3d0fb7bff9f379dd1e8aa726b68879dc8",
+  "productSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "frozenPrivateFixtureSha256": "740dbff3ce5d620d766d7f911631902a5d8d3f7faf21eab644f62725142d8918",
+  "bcryptCost": 12,
+  "sutCpus": 8,
+  "generatorCpus": 2,
+  "comparison": "Same 8CPU SUT and frozen read-only fixture, UV_THREADPOOL_SIZE=4 versus8, both instrumented; not official campaign",
+  "databaseWasStopped": true
+}

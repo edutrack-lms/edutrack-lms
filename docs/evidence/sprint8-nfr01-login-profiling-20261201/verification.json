@@ -1,0 +1,32 @@
+{
+  "productSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "diagnosticToolingSha": "56525db3d0fb7bff9f379dd1e8aa726b68879dc8",
+  "productChanged": false,
+  "bcryptCost": 12,
+  "httpRuns": 3,
+  "requestsPerRun": 500,
+  "actualWireConcurrencyAllRuns": 500,
+  "timeoutMs": 30000,
+  "fullNfr01Accepted": false,
+  "findings": [
+    "LOGIN_P95_EXCEEDS_500_MS_ON_EACH_RUN"
+  ],
+  "localUnitTests": {
+    "pass": 9,
+    "fail": 0,
+    "scope": "Password security + observer controls; no DB integration",
+    "source": "Precommit working-tree bytes subsequently committed as56525db"
+  },
+  "fixtureReuse": "Explicit frozen read-only series, no consumed-marker deletion/reset/copy-to-rearm",
+  "crossRunAllColumnHashesEqual": true,
+  "negativeControls": {
+    "wrongPasswordRejected": true,
+    "over72Utf8BytesRejected": true
+  },
+  "privacyScan": {
+    "actualPrivateValueMatches": 0,
+    "bcryptHashOrJwtOrConnectionUriMatches": 0,
+    "scope": "Published evidence text; compares known fixture password/hash/connection strings in memory and secret-format patterns; values not exported"
+  },
+  "ci": "SEPARATE_PR_BODY_BINDING_NOT_LOCAL_BENCHMARK_ACCEPTANCE"
+}

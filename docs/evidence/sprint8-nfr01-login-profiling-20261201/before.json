@@ -1,0 +1,318 @@
+{
+  "at": "2026-12-01T10:06:17.873Z",
+  "schema": "s7_tu_nfr01_q_auth4_qual",
+  "fixtureFingerprint": "4e4b2cd731680a2045e0fce819102bff9952b5e9a50839a259a28e15743aed81",
+  "declaredBaselineClean": null,
+  "tables": {
+    "analytics_snapshots": {
+      "count": 0,
+      "allColumnsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "answer_options": {
+      "count": 36000,
+      "allColumnsSha256": "09d4133a16d98f9a8a5a7efa1550bf5dfda0489e043b53041141e035895e92a1"
+    },
+    "answers": {
+      "count": 36000,
+      "allColumnsSha256": "a439e7ca9946e19013b1cf4ef213c5cfd771f6d4a6b1b7435e8e9d7d261b0bb8"
+    },
+    "audit_logs": {
+      "count": 0,
+      "allColumnsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "courses": {
+      "count": 2200,
+      "allColumnsSha256": "c7f87c5df4ffb614b64f785bb585d6bd439fc22de90c8bed04928713aefc206f"
+    },
+    "enrollments": {
+      "count": 4500,
+      "allColumnsSha256": "d522bfa2a6d186b9964d5b5d15b739dfd78a343b96d20ed6ab684789e12e578d"
+    },
+    "lesson_progress": {
+      "count": 24750,
+      "allColumnsSha256": "d56d48c57dc0190dcc1495415f19de8d5d6e8f6e6e2edb020c973e78d0fcc87f"
+    },
+    "lessons": {
+      "count": 1440,
+      "allColumnsSha256": "73e54fa697d1ee38a21d643ba8b719e113f0e4139fc17dcf1f5737b4a601fd04"
+    },
+    "modules": {
+      "count": 100,
+      "allColumnsSha256": "93a7120bf3b4619f88e56a1809c60f4978a9d3805f79b71caa35d44754e45c61"
+    },
+    "options": {
+      "count": 3280,
+      "allColumnsSha256": "81e346df5e1655b5bfba3595b7d2a42b69fa110fc62acf64daedffe14ade0aba"
+    },
+    "questions": {
+      "count": 1640,
+      "allColumnsSha256": "220795916a797cb21979ed7c880168b529357be58713a0c5e55a7f033935022a"
+    },
+    "quizzes": {
+      "count": 1040,
+      "allColumnsSha256": "61c931d4ddb7e7dfab9f01a541044f67366207063856e2aab4960884cdaeb20c"
+    },
+    "submissions": {
+      "count": 19500,
+      "allColumnsSha256": "0a67ae458433f0a8d5afe07ff3305bff69f3e6661cc8dbc0b34ec5110daa2455"
+    },
+    "users": {
+      "count": 1000,
+      "allColumnsSha256": "60e28ebc1ff2930c846726e1cc39b756fa55c1c0c034ff537724970f73d4fde3"
+    },
+    "video_assets": {
+      "count": 400,
+      "allColumnsSha256": "6ae00b47f2adfd4c4327fc728d70648ae378a997e15334b31fa72d9901d1cb0e"
+    },
+    "watch_sessions": {
+      "count": 18000,
+      "allColumnsSha256": "c7345f5994001cfca59d9323f516f13f552c1fdab5d681a19c71cf4eb5dc9fdd"
+    }
+  },
+  "grants": [
+    {
+      "table_name": "answer_options",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "answer_options",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "answer_options",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "answer_options",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "answers",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "answers",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "answers",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "answers",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "audit_logs",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "courses",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "courses",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "courses",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "courses",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "enrollments",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "enrollments",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "enrollments",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "enrollments",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lesson_progress",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "lesson_progress",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lesson_progress",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "lessons",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "lessons",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "lessons",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "lessons",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "modules",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "modules",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "modules",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "modules",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "options",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "options",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "options",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "options",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "questions",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "questions",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "questions",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "questions",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "quizzes",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "quizzes",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "quizzes",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "quizzes",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "submissions",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "submissions",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "submissions",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "submissions",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "users",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "users",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "users",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "users",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "video_assets",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "video_assets",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "video_assets",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "video_assets",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "watch_sessions",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "watch_sessions",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "watch_sessions",
+      "privilege_type": "UPDATE"
+    }
+  ],
+  "roles": [
+    {
+      "rolname": "s7_tu_nfr01_q_auth4_qual_operator",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolreplication": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "s7_tu_nfr01_q_auth4_qual_runtime",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolreplication": false,
+      "rolbypassrls": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "classification": "OPERATOR_READINESS_CHECK_FAILURE_NOT_PRODUCT_RESULT",
+  "reason": "Historical dedicated test container has no Docker Healthcheck; operator must use pg_isready, not expect Health.Status",
+  "httpRunsExecuted": 0,
+  "historicalFixtureReset": false,
+  "databaseReturnedToStoppedState": true
+}

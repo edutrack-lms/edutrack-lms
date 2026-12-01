@@ -8,10 +8,10 @@ const {
   verifyPassword
 } = require('../services/password.service');
 
-test('Hash dùng bcrypt với cost ít nhất 10', async () => {
+test('Hash giữ đúng bcrypt cost 12 theo tiêu chí NFR-01', async () => {
   const hash = await hashPassword('TestOnly@123');
 
-  assert.ok(BCRYPT_COST >= 10);
+  assert.equal(BCRYPT_COST, 12);
   assert.equal(bcrypt.getRounds(hash), BCRYPT_COST);
 });
 
