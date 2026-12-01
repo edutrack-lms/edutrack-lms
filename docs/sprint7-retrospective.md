@@ -22,5 +22,5 @@
 
 ## 3. ACTION ITEMS CHO SPRINT 8 (HÀNH ĐỘNG CẢI TIẾN)
 1. **Hoàn tất chiến dịch tải NFR-05 (#46):** Tú và Quân chốt môi trường Linux chuẩn, chạy 3 cặp phép đo 100/1000 VUs để đo mức suy giảm Median P95 $< 20\%$.
-2. **Triển khai NFR-01 (#49) & Rollout (#50, #51):** Thực hiện phép đo độ trễ P95 $< 500\text{ms}$ dưới tải 500 req/s và chuẩn bị pipeline triển khai sản phẩm.
+2. **Triển khai NFR-01 (#49) & Rollout (#50, #51):** Thực hiện phép đo độ trễ $P95 < 500\text{ms}$ dưới tải **500 request đồng thời** (concurrent requests) theo đúng quy chuẩn SRS NFR-01 và protocol #49 (tách biệt hoàn toàn với bài đo 1.000 VUs think-time 3s của #46).
 3. **Đóng gói Đồ án & Chuẩn bị Bảo vệ (#52):** Linh chủ trì tổng hợp báo cáo đồ án cuối kỳ, slide thuyết trình, kịch bản demo và biểu mẫu đánh giá chéo thành viên (Peer Evaluation).

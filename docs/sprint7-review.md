@@ -30,8 +30,8 @@ Hoàn thiện phân hệ Analytics nâng cao (Module completion, Phổ điểm 5
   - Tích hợp Chart.js hiển thị biểu đồ cột tiến độ module, phổ điểm 5 bins, bảng video/quiz và biểu đồ vị trí video 10 bins.
   - Xây dựng tab Cảnh báo học viên (UI At-risk) kèm khối thẻ tổng kết Summary bất biến khi lọc và bộ lọc `riskLevel`.
 - **Bằng chứng kỹ thuật:**
-  - PR #160: Báo cáo kiểm thử Compose đạt **3/3 luồng E2E thành công** (Tạo/publish $\rightarrow$ enroll/video/resume; Quiz submit $\rightarrow$ analytics; Quyền chéo 2 giảng viên + admin + tắt flag).
-  - Gói bằng chứng supplemental 11/11 ca UI panel states đạt chuẩn.
+  - Gói supplemental của An đạt 11/11 ca (gồm **8 ca kiểm tra trạng thái panel** + **3 luồng E2E trên Vite Preview**).
+  - PR #160: Báo cáo kiểm thử Compose đạt **3/3 luồng E2E thành công** trên Docker Compose thật (chạy độc lập với lượt Compose 11/11 nhóm delta của Quân tại `b521e7f`).
 
 ### 2.3 Database, Bảo mật & Kiểm thử tải (Tú — M3)
 - **Tính năng hoàn thành & Bằng chứng:**
@@ -59,3 +59,4 @@ Hoàn thiện phân hệ Analytics nâng cao (Module completion, Phổ điểm 5
 ### 3.2 Các tiêu chí PENDING / CHUYỂN TIẾP:
 - [ ] **Kiểm thử tải 1.000 VUs (Issue #46 còn MỞ):** Đang chờ hoàn tất xác minh collector và chạy chiến dịch 3 cặp 100/1000 VUs để đánh giá suy giảm hiệu năng NFR-05.
 - [ ] **Triển khai môi trường Cloud / Rollout (#50, #51):** Tách thành phạm vi Sprint 8 riêng biệt, không dùng làm điều kiện chặn Sprint 7.
+- [ ] **Kiểm thử độc lập 3 ca biên & Tổng hợp QA #47 (PENDING):** Đã bổ sung đầy đủ raw rows cho COV-04 (grading 59.995% vs 60%), COV-11 (biên inactive học viên cũ đúng 7d vs 7d 1s), và COV-12 (timestamp tương lai); đang chờ Quân thực thi chạy kiểm thử độc lập (lệnh Q09) và peer báo cáo tổng hợp #47.

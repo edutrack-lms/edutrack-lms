@@ -15,12 +15,15 @@
 
 | Bộ dữ liệu | Chỉ số kiểm tra | Giá trị tính tay (Expected) | Giá trị thực tế (Actual) | Kết luận |
 |:---|:---|:---:|:---:|:---:|
-| **Bộ S7-A** *(Cold-Start)* | `eligibleStudents`<br>`completionRate`<br>`scoreHistogram`<br>`totalWatchTime` | `0`<br>`null`<br>5 bins đều `count = 0`<br>`null` | `0`<br>`null`<br>5 bins đều `count = 0`<br>`null` | ✅ **KHỚP 100% (0 sai lệch)** |
+| **Bộ S7-A** *(Cold-Start)* | `eligibleStudents`<br>`completionRate`<br>`scoreHistogram`<br>`totalWatchTime` | `0`<br>`null`<br>5 bins đều `count = 0`<br>`null` | `0`<br>`null`<br>5 bins đều `count = 0`<br>*Chưa đo tại nguồn này (endpoint overview không chứa totalWatchTime)* | ✅ **KHỚP 100% CÁC CHỈ SỐ CÓ TRONG OVERVIEW** |
 | **Bộ S7-B** *(Boundaries)* | `eligibleStudents`<br>`completionRate` (Mod 1/2/3)<br>`scoreHistogram` (5 bins)<br>`sampleCount` | `4`<br>`50.00%` / `null` / `100.00%`<br>Mỗi bin đúng 2 mẫu<br>`10` | `4`<br>`50.00%` / `null` / `100.00%`<br>Mỗi bin đúng 2 mẫu<br>`10` | ✅ **KHỚP 100% (0 sai lệch)** |
 | **Bộ S7-C** *(Video/Quiz)* | `totalWatchTime`<br>`positionSampleSessions`<br>`videoCompletionRate`<br>`dropOffProxy`<br>`averageScore` / `passRate`<br>`hardestQuestion` | `940s`<br>`5`<br>`20.00%`<br>`binKey: "0_10"`, `share: 40.00%`<br>`50.00` / `33.33%`<br>Câu 2 (`successRate: 25.00%`) | `940s`<br>`5`<br>`20.00%`<br>`binKey: "0_10"`, `share: 40.00%`<br>`50.00` / `33.33%`<br>Câu 2 (`successRate: 25.00%`) | ✅ **KHỚP 100% (0 sai lệch)** |
 | **Bộ S7-D** *(At-Risk)* | `summary` (active/high/mod/on)<br>`std_d1` classification<br>`std_d2` classification<br>`std_d3` classification<br>`std_d4` (grace 7d)<br>`std_d5` (no quiz) | `5 / 1 / 2 / 2`<br>`HIGH_RISK`<br>`MODERATE_RISK`<br>`MODERATE_RISK` (49.995đ)<br>`ON_TRACK` (grace)<br>`ON_TRACK` (null score) | `5 / 1 / 2 / 2`<br>`HIGH_RISK`<br>`MODERATE_RISK`<br>`MODERATE_RISK` (50.00đ)<br>`ON_TRACK` (grace)<br>`ON_TRACK` (null score) | ✅ **KHỚP 100% (0 sai lệch)** |
 
-> **Kết luận đối chiếu:** Toàn bộ 4 bộ dữ liệu mẫu S7-A, S7-B, S7-C, S7-D đạt độ chính xác tuyệt đối **100% (Không phát sinh Discrepancy)** trên môi trường thực thi.
+> **Nguồn gốc bằng chứng & Ranh giới kỹ thuật (Evidence Provenance):**
+> - **Nguồn dữ liệu:** Bộ raw/expected S7-A..D gốc thuộc PR #163; bản transcription accepted tích hợp qua PR #168; PR #170 đóng vai trò là đặc tả/glossary.
+> - **Frontend Evidence:** Bằng chứng An supplemental (11/11 ca) gồm **8 ca panel + 3 luồng E2E trên Vite Preview**. Bằng chứng Compose của An (PR #160, 3/3 luồng) và Compose của Quân (11/11 nhóm delta tại `b521e7f`) là các nguồn độc lập riêng biệt.
+> - **Trạng thái 3 ca biên (COV-04, COV-11, COV-12):** Đã bổ sung đầy đủ hàng dữ liệu thô (raw rows) độc lập; hiện đang ở trạng thái **PENDING REPLAY** chờ Quân thực thi kiểm chứng độc lập trên DB test riêng (lệnh Q09) để hoàn tất nghiệm thu #47.
 
 ---
 
