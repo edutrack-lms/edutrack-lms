@@ -9,3 +9,4 @@ All 16 old table rows/catalog/ACL were preserved after QA and initial course cre
 Covers are a new frontend source delta on preview 5175, not part of measured V2/5174 evidence.
 Historical checkpoint/gate receipt remains bound to its own data, not the later QA/library additions.
 NFR-01 remains FAIL; NFR-05 not evaluated, campaign 0/6. No full-Sprint PASS.
+Later recovery delta: new library checkpoint attempt1 failed due to baseline audit assumption; fixed verifier attempt2 PASS. See library-recovery/summary.json. Peer and updated dataset receipt remain pending.

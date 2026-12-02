@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "sourceSystemIdentifier": "7714659244597366818",
+  "targetSystemIdentifier": "7714763902661460006",
+  "distinctCluster": true,
+  "targetDatabaseDidNotExist": true,
+  "roleMapping": "Exact validated frozen application role attributes; passwords from private checkpoint. Bootstrap postgres retained.",
+  "rolePasswordsIncludedInReport": false
+}

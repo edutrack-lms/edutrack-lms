@@ -1,0 +1,30 @@
+[
+  {
+    "path": "migrations/001_init_schema.sql",
+    "sha256": "e2653eb99f18d0f23ad8c70d07bce7b681ed9476dc138d8ec36093f2515cc32d"
+  },
+  {
+    "path": "migrations/002_auth_hardening.sql",
+    "sha256": "eec65c98db3ba98d718bf2d8c9e94cb1d8a04b425e97b5b312c8f8b583fc4943"
+  },
+  {
+    "path": "migrations/003_course_content_fields.sql",
+    "sha256": "e3a00c70dc38911d3adb7e6b3a82b285391bcb2fd62b4ec11350b4b653af7f54"
+  },
+  {
+    "path": "migrations/004_video_progress_constraints.sql",
+    "sha256": "556f04586d265b43d43efff92f1cbe10098314a2603127d95a31906e46394ae5"
+  },
+  {
+    "path": "migrations/005_quiz_engine.sql",
+    "sha256": "b406a97eb9e37fe3d4b8ee5a9f1e434b9f3e1ce1a6c6c37fd9d48d19889abc72"
+  },
+  {
+    "path": "migrations/006_analytics_foundation.sql",
+    "sha256": "9028e7d13692c3dff1cf7f5b21e2f85169fbb8d3855254a7e566ba69f1cf1bf4"
+  },
+  {
+    "path": "scripts/lib/sprint5-demo-data.js",
+    "sha256": "8a2258f329e0d9c14bb8494e591dd9ff6ea52f96f8c420b9ac38885f250f94f9"
+  }
+]

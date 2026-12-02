@@ -1,0 +1,38 @@
+{
+  "kind": "COURSE_LIBRARY_SOURCE_FREE_RECOVERY",
+  "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+  "firstAttempt": "FAIL verifier incorrectly expected only 2 total audit rows; baseline already had 5",
+  "secondAttempt": "PASS",
+  "verificationReadySeconds": 12.584344583796337,
+  "wholeOperatorSeconds": 13.456941875163466,
+  "scope": "Separate new DB/volume, same Mac warm cache, not loss-of-Mac protection",
+  "baselineAuditRows": 5,
+  "afterDrillAuditRows": 7,
+  "expectedIncrements": {
+    "analytics_snapshots": 6,
+    "audit_logs": 2,
+    "watch_sessions": 1
+  },
+  "other13TablesUnchanged": true,
+  "sourceLiveDatabaseUntouched": true,
+  "oldAttemptsAndKitsRetained": true,
+  "newKitManifestSha256": "23ca6d344dc12b0c0f1a04560645805868b53586b32537fe87ca239c7b46bbe2",
+  "gate50NewDatasetApproved": false,
+  "independentPeer": "PENDING",
+  "operatorDelta": {
+    "recover.py": "UNCHANGED",
+    "inventory.cjs": "UNCHANGED",
+    "crypt.cjs": "UNCHANGED",
+    "verifier.cjs": "baseline-aware audit history preservation",
+    "audit-ledger.cjs": "NEW"
+  },
+  "sourceFiles": {
+    "scripts/recovery/verify-restored.cjs": {
+      "sha256": "840ff1c65e45030084c8eb9876bdfb20184d7515a784bd9bedc6de941be01792"
+    },
+    "scripts/recovery/audit-ledger.cjs": {
+      "sha256": "d3ce5702e744eab6d809a3c4ac9d7732d7a30ac8a5d953984a519be2206529c3"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "kind": "SOURCE_FREE_FROZEN_RELEASE_DATASET_MAC_RECOVERY",
+  "status": "FAIL",
+  "failure": {
+    "stage": "verify_gateway_and_mutation_ledger",
+    "type": "RuntimeError",
+    "code": "COMMAND_FAILED_PRIVATE_DETAILS_RETAINED"
+  },
+  "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "releaseManifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+  "mediaSha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+  "kitManifestSha256": "952adce7ac9b3f8ff893590fb59e5902acff58b405e5eedc1ae80af2533edfcf",
+  "target": "edutrack-release-recovery-eb2d4d8f",
+  "startedAtEpochMs": 1796233307187,
+  "readyAtEpochMs": 1796233320287,
+  "rtoObservedSeconds": 13.100375583861023,
+  "rtoTargetSeconds": 900,
+  "rtoWithinTargetThisDrill": false,
+  "rtoScope": "Same Mac with OS/Docker/Node/Python ready and warm image cache; kit authentication, decrypt/load, new cluster/roles/DB restore, full comparison including global/public default ACL, preflight, production-entrypoint app, kit-restored media GET/Range, gateway and mutation ledger, bookkeeping. Excludes kit preparation and subsequent retained-target stop.",
+  "rpoScope": "Exact frozen dataset in checkpoint; mutation ledger follows restore. Not PITR or loss-of-Mac protection.",
+  "sourceLiveAccess": false,
+  "newBackupTaken": false,
+  "network": "edutrack-release-recovery-eb2d4d8f-net",
+  "retainedVolume": "edutrack-release-recovery-eb2d4d8f-data",
+  "stoppedContainers": [
+    "edutrack-release-recovery-eb2d4d8f-frontend",
+    "edutrack-release-recovery-eb2d4d8f-backend",
+    "edutrack-release-recovery-eb2d4d8f-media",
+    "edutrack-release-recovery-eb2d4d8f-database"
+  ],
+  "releaseTargetAccepted": false,
+  "issue50Complete": false,
+  "issue51Complete": false,
+  "requiresIndependentPeer": true,
+  "timeline": [
+    {
+      "stage": "authenticate_kit",
+      "atEpochMs": 1796233307188
+    },
+    {
+      "stage": "extract_only_frozen_support",
+      "atEpochMs": 1796233307490
+    },
+    {
+      "stage": "authenticate_dump_and_load_images",
+      "atEpochMs": 1796233307494
+    },
+    {
+      "stage": "create_new_isolated_cluster",
+      "atEpochMs": 1796233313719
+    },
+    {
+      "stage": "restore_owner_and_acl_into_new_database",
+      "atEpochMs": 1796233315679
+    },
+    {
+      "stage": "start_release_app_and_media_isolated",
+      "atEpochMs": 1796233316410
+    },
+    {
+      "stage": "verify_restored_media_and_gateway",
+      "atEpochMs": 1796233317248
+    },
+    {
+      "stage": "verify_gateway_and_mutation_ledger",
+      "atEpochMs": 1796233317288
+    }
+  ]
+}

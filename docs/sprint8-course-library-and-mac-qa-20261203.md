@@ -43,3 +43,11 @@ Cùng thư mục config/state; nếu state đã tồn tại thì từ chối. Kh
 Cần peer độc lập và CI đúng head trước merge delta ảnh bìa; sau đó cắt/promote artifact mới, bind checkpoint/receipt đúng dữ liệu và kiểm delta frontend trên Mac. Backup cũ giữ nguyên đến khi Quân yêu cầu xóa. Snapshot mới của thư viện không được tự nhận là recovery đã chạy hoặc Gate50 đã ký.
 
 NFR-01 login vẫn FAIL với bcrypt 12, 500 request đồng thời, P95 < 500 ms. #46 campaign vẫn 0/6; NFR-05 NOT_EVALUATED. Các kết quả browser/quiz mới không đổi kết luận này và không đủ để ghi toàn Sprint PASS. #51 bao gồm cả nghiệm thu/Test Report, nên không đóng chỉ từ pipeline hoặc ảnh bìa.
+
+## Delta recovery của thư viện mới
+
+Snapshot mới đã được drill trên DB/volume riêng. Attempt 1 FAIL: verifier hardcode tổng audit = 2 dù baseline mới đã có 5 dòng. Đã sửa `scripts/recovery/verify-restored.cjs` và helper `audit-ledger.cjs`: giữ chính xác mọi dòng cũ; chỉ thêm đúng hai status transition của owner/course; từ chối sửa/xóa, sai actor/course, thừa dòng hoặc trùng ID. 9/9 controls đạt.
+
+Attempt 2 PASS đầy đủ 16 bảng/catalog/ACL/preflight và mutation ledger Snapshot+6/Audit+2/Watch+1, 13 bảng khác giữ nguyên. Verification-ready 12.584344583796337 giây; toàn operator 13.456941875163466 giây, same-Mac/cache ấm. Không cộng lượt lỗi thành PASS. Dump/source/image/runtime env giữ nguyên giữa hai attempt; chỉ verifier + helper thay đổi. DB demo gốc không được join hoặc mutate trong drill. Media gốc được bật lại và kiểm hash sau drill.
+
+`library-checkpoint.json` giữ nguyên trạng thái NOT_RUN tại thời điểm chụp; kết quả mới nằm trong `library-recovery/summary.json`. Chưa ký lại receipt cho dữ liệu mới; Tú cần peer đúng head mới trước acceptance. Không thay bằng chứng/receipt lịch sử.
