@@ -1,0 +1,407 @@
+{
+  "status": "PASS",
+  "canonical": {
+    "status": "PASS",
+    "recordedAt": "2026-12-02T17:41:56.267Z",
+    "permissionsChecked": true,
+    "environment": {
+      "database": "edutrack_s7_local_test",
+      "operator": "postgres",
+      "schema": "public",
+      "read_only": "on",
+      "postgres_version": "14.24"
+    },
+    "counts": {
+      "watch_sessions": "5",
+      "analytics_snapshots": "0",
+      "audit_logs": "5"
+    },
+    "roles": [
+      {
+        "role": "edutrack_local_runtime",
+        "kind": "runtime",
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "no_administration",
+            "pass": true
+          },
+          {
+            "name": "login_role",
+            "pass": true
+          },
+          {
+            "name": "database_connect",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "no_database_ownership",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "no_privileged_membership",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "schema_usage",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "no_schema_create",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "watch_sessions:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "watch_sessions:INSERT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "watch_sessions:UPDATE",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "audit_logs:INSERT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "audit_logs:UPDATE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "audit_logs:DELETE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "audit_logs:TRUNCATE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "audit_logs:UPDATE(any_column)",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          }
+        ]
+      },
+      {
+        "role": "edutrack_local_snapshot",
+        "kind": "snapshot",
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "no_administration",
+            "pass": true
+          },
+          {
+            "name": "login_role",
+            "pass": true
+          },
+          {
+            "name": "database_connect",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "no_database_ownership",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "no_privileged_membership",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "schema_usage",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "no_schema_create",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "courses:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "enrollments:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "modules:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "lessons:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "submissions:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "quizzes:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "questions:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "answers:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "lesson_progress:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "video_assets:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "watch_sessions:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "analytics_snapshots:SELECT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "analytics_snapshots:INSERT",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          },
+          {
+            "name": "analytics_snapshots:UPDATE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "analytics_snapshots:DELETE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "analytics_snapshots:TRUNCATE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "analytics_snapshots:UPDATE(any_column)",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "courses:UPDATE",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "courses:no_update_except_id",
+            "pass": true,
+            "expected": false,
+            "actual": false
+          },
+          {
+            "name": "courses:locking_update_column",
+            "pass": true,
+            "expected": true,
+            "actual": true
+          }
+        ]
+      }
+    ]
+  },
+  "identities": [
+    {
+      "database": "edutrack_s7_local_test",
+      "role": "postgres",
+      "schema": "public",
+      "effective_schemas": [
+        "public"
+      ],
+      "search_path": "public",
+      "transaction_read_only": "on",
+      "postgres_version": "14.24",
+      "inherit": true
+    },
+    {
+      "database": "edutrack_s7_local_test",
+      "role": "edutrack_local_runtime",
+      "schema": "public",
+      "effective_schemas": [
+        "public"
+      ],
+      "search_path": "public",
+      "transaction_read_only": "on",
+      "postgres_version": "14.24",
+      "inherit": false
+    },
+    {
+      "database": "edutrack_s7_local_test",
+      "role": "edutrack_local_snapshot",
+      "schema": "public",
+      "effective_schemas": [
+        "public"
+      ],
+      "search_path": "public",
+      "transaction_read_only": "on",
+      "postgres_version": "14.24",
+      "inherit": false
+    }
+  ],
+  "database": {
+    "datname": "edutrack_s7_local_test",
+    "owner": "postgres",
+    "datacl": "{=Tc/postgres,postgres=CTc/postgres,edutrack_local_runtime=c/postgres,edutrack_local_snapshot=c/postgres}"
+  },
+  "databaseAcl": [
+    {
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "CONNECT",
+      "is_grantable": false
+    },
+    {
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "CONNECT",
+      "is_grantable": false
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "CONNECT",
+      "is_grantable": false
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "CREATE",
+      "is_grantable": false
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TEMPORARY",
+      "is_grantable": false
+    },
+    {
+      "grantee": "PUBLIC",
+      "grantor": "postgres",
+      "privilege_type": "CONNECT",
+      "is_grantable": false
+    },
+    {
+      "grantee": "PUBLIC",
+      "grantor": "postgres",
+      "privilege_type": "TEMPORARY",
+      "is_grantable": false
+    }
+  ],
+  "databaseAclSource": {
+    "database": "edutrack_s7_local_test",
+    "owner": "postgres",
+    "commands": [
+      {
+        "action": "GRANT",
+        "privileges": [
+          "CONNECT"
+        ],
+        "grantee": "edutrack_local_runtime"
+      },
+      {
+        "action": "GRANT",
+        "privileges": [
+          "CONNECT"
+        ],
+        "grantee": "edutrack_local_snapshot"
+      }
+    ],
+    "source": "Authenticated custom dump rendered by pinned PostgreSQL14 pg_restore --schema-only",
+    "schemaSqlSha256": "94b4da5e2bf1f9161c1536bbf3db8693f65ab6360dd8da93257c5828676aba1f"
+  },
+  "globalAndPublicDefaultAcl": [],
+  "catalogPartsMatched": [
+    "data",
+    "objects",
+    "schemaOwner",
+    "tableAcl",
+    "columnAcl",
+    "schemaAcl",
+    "roleAttributes",
+    "memberships",
+    "defaults",
+    "indexes",
+    "constraints",
+    "columns"
+  ],
+  "tables": 16,
+  "baselineSha256": "a33fd9a14739629dfbeaa648894ebcd2548b1dcc9a16f1d81464b508d6f70728",
+  "normalization": "Only the two previously reviewed PG14 questions.chk_question_type deparse forms."
+}

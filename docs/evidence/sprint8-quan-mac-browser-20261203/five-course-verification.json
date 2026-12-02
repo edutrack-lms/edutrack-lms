@@ -1,0 +1,67 @@
+{
+  "origin": "http://127.0.0.1:5174",
+  "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "cases": [
+    {
+      "courseId": "ad0ee9e5-e3c5-4b7c-936e-dae78a4fd3ab",
+      "title": "Lập trình Web với HTML, CSS và JavaScript",
+      "questions": 5,
+      "correct": 3,
+      "score": 60,
+      "passed": true,
+      "courseProgress": 100,
+      "unenrolledDenied": true,
+      "noEarlyReveal": true,
+      "result": "PASS"
+    },
+    {
+      "courseId": "b1a5466a-b25b-4f53-8032-7d532d1100bb",
+      "title": "React từ Cơ bản đến Ứng dụng Thực tế",
+      "questions": 5,
+      "correct": 3,
+      "score": 60,
+      "passed": true,
+      "courseProgress": 100,
+      "unenrolledDenied": true,
+      "noEarlyReveal": true,
+      "result": "PASS"
+    },
+    {
+      "courseId": "d670804d-555a-4f6b-8042-aeee07ba49cd",
+      "title": "Python cho Phân tích Dữ liệu",
+      "questions": 5,
+      "correct": 3,
+      "score": 60,
+      "passed": true,
+      "courseProgress": 100,
+      "unenrolledDenied": true,
+      "noEarlyReveal": true,
+      "result": "PASS"
+    },
+    {
+      "courseId": "8173cf04-6b71-4dc4-a9d5-e1c12f99194a",
+      "title": "Thiết kế Giao diện UI/UX với Figma",
+      "questions": 5,
+      "correct": 3,
+      "score": 60,
+      "passed": true,
+      "courseProgress": 100,
+      "unenrolledDenied": true,
+      "noEarlyReveal": true,
+      "result": "PASS"
+    },
+    {
+      "courseId": "0ac52e79-d36a-4b27-8762-523ee9aad7ad",
+      "title": "Cơ sở Dữ liệu PostgreSQL và SQL",
+      "questions": 5,
+      "correct": 3,
+      "score": 60,
+      "passed": true,
+      "courseProgress": 100,
+      "unenrolledDenied": true,
+      "noEarlyReveal": true,
+      "result": "PASS"
+    }
+  ],
+  "allPass": true
+}

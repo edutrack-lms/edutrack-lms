@@ -1,0 +1,56 @@
+{
+  "kind": "FIVE_EDUCATIONAL_COURSES_REAL_API",
+  "origin": "http://127.0.0.1:5174",
+  "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "createdAt": "2026-12-02T17:27:53.210Z",
+  "courses": [
+    {
+      "id": "ad0ee9e5-e3c5-4b7c-936e-dae78a4fd3ab",
+      "title": "Lập trình Web với HTML, CSS và JavaScript",
+      "status": "published",
+      "moduleId": "5140acb0-08de-4e23-8075-d140255cf098",
+      "lessonId": "12937cff-95bd-4c1a-b08a-cea8ef2c4fcd",
+      "quizId": "e2b26a8e-6445-4e73-97a2-f8240f38977a",
+      "questions": 5
+    },
+    {
+      "id": "b1a5466a-b25b-4f53-8032-7d532d1100bb",
+      "title": "React từ Cơ bản đến Ứng dụng Thực tế",
+      "status": "published",
+      "moduleId": "d036315f-fa1c-4567-aa94-8661a5e2b75a",
+      "lessonId": "f728a20b-1a9f-4ac0-b29b-a1b60b20c0d1",
+      "quizId": "eb1da149-c39a-467d-876e-51254fa7b542",
+      "questions": 5
+    },
+    {
+      "id": "d670804d-555a-4f6b-8042-aeee07ba49cd",
+      "title": "Python cho Phân tích Dữ liệu",
+      "status": "published",
+      "moduleId": "2eae0116-9c5a-49ec-a70a-177a215c0c88",
+      "lessonId": "444f5421-13ea-45af-91ba-3a0d6505bb48",
+      "quizId": "0a3a5fd9-d047-41c2-ac68-3a25d9e8ae40",
+      "questions": 5
+    },
+    {
+      "id": "8173cf04-6b71-4dc4-a9d5-e1c12f99194a",
+      "title": "Thiết kế Giao diện UI/UX với Figma",
+      "status": "published",
+      "moduleId": "3940137e-578f-4373-8581-9fdb1aa75e1f",
+      "lessonId": "6f82d505-8e72-4629-8e4a-fc3ab2fcb4e1",
+      "quizId": "5fc6f025-d48e-4969-b4f2-1aa8908e7a61",
+      "questions": 5
+    },
+    {
+      "id": "0ac52e79-d36a-4b27-8762-523ee9aad7ad",
+      "title": "Cơ sở Dữ liệu PostgreSQL và SQL",
+      "status": "published",
+      "moduleId": "78b6d101-403a-477a-902a-7df5c575e33d",
+      "lessonId": "47baa651-7846-4afa-8116-40c3dcad282e",
+      "quizId": "adfbc449-0e23-4d58-9fa0-e73fa6281ef6",
+      "questions": 5
+    }
+  ],
+  "quizQuestions": 25,
+  "coverImplementation": "CourseCover source change pending reviewed release",
+  "oldRowsDeleted": 0
+}

@@ -1,0 +1,14 @@
+{
+  "courseId": "1ad2af83-de44-5cd8-a5f0-63ec34066177",
+  "before": {
+    "title": "[S5 DEMO v1] Quiz, progress & dashboard",
+    "description": "Dedicated reproducible Sprint 5 demo. Do not use as production content.",
+    "category": "demo"
+  },
+  "after": {
+    "title": "Học Chủ động cùng EduTrack",
+    "description": "Thực hành hành trình học tập trực tuyến: đăng ký khóa học, xem video, làm bài kiểm tra và theo dõi tiến độ trên EduTrack.",
+    "category": "Kỹ năng học tập"
+  },
+  "scope": "Requested course display metadata only; quiz questions/submissions/progress untouched"
+}

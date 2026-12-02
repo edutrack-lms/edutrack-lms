@@ -1,0 +1,45 @@
+{
+  "operatorExitCode": 1,
+  "wholeOperatorElapsedSeconds": 14.874444750137627,
+  "scope": "New selected-data source-free restore into a separate new target; warm same-Mac image cache; distinct verification-ready RTO in report.json",
+  "sourceActiveApplicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "liveDatabaseNotJoinedOrMutated": true,
+  "precheckHealthBefore": {
+    "5173": {
+      "status": 200,
+      "body": {
+        "status": "OK",
+        "message": "Database connected"
+      }
+    },
+    "5174": {
+      "status": 200,
+      "body": {
+        "status": "OK",
+        "message": "Database connected"
+      }
+    }
+  },
+  "precheckHealthAfter": {
+    "5173": {
+      "status": 200,
+      "body": {
+        "status": "OK",
+        "message": "Database connected"
+      }
+    },
+    "5174": {
+      "status": 200,
+      "body": {
+        "status": "OK",
+        "message": "Database connected"
+      }
+    }
+  },
+  "mediaRestoredAfterDrill": true,
+  "kitManifestSha256": "952adce7ac9b3f8ff893590fb59e5902acff58b405e5eedc1ae80af2533edfcf",
+  "originalCheckpointsAndOldEvidencePreserved": true,
+  "gate50V2Approved": false,
+  "releaseCutover": false,
+  "independentPeer": "PENDING"
+}

@@ -14,6 +14,7 @@ import {
   AlertCircle 
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { CourseCover } from "@/components/CourseCover"
 import { VideoPlayer } from "@/components/VideoPlayer"
 import { QuizPlayer } from "@/components/quiz/QuizPlayer"
 import type { CourseProgressSummary } from "@/types/quiz"
@@ -54,6 +55,7 @@ interface Course {
   description: string
   instructorId: string
   image?: string
+  category?: string
   isEnrolled?: boolean
   courseProgress?: CourseProgressSummary | null
   modules: Module[]
@@ -304,11 +306,7 @@ export function CourseDetail() {
     // Default Hero Banner
     return (
       <div className="w-full h-64 sm:h-80 bg-gray-100 relative flex items-center justify-center">
-        {course.image ? (
-          <img src={course.image} alt="Course Banner" className="w-full h-full object-cover" />
-        ) : (
-          <div className="min-w-0 p-4 text-center text-3xl font-bold text-gray-400 uppercase break-words">{course.title}</div>
-        )}
+        <CourseCover title={course.title} category={course.category} image={course.image} />
       </div>
     )
   }

@@ -1,0 +1,238 @@
+{
+  "kind": "REAL_MAC_FINAL_TARGET_BROWSER",
+  "startedAt": "2026-12-02T17:24:22.676Z",
+  "origin": "http://127.0.0.1:5174",
+  "before": {
+    "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+    "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+    "containers": {
+      "frontend": {
+        "id": "7ea6e0481288763691e0fbc3c1c823c11e30a251150590c7d0e636b7e8e1e33d",
+        "imageId": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8",
+        "startedAt": "2026-12-02T16:35:53.040404416Z"
+      },
+      "backend": {
+        "id": "4f6cc8e4b84f99d336be41e61fd5e845de9af37824de8c2ea3220f0074b88993",
+        "imageId": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+        "startedAt": "2026-12-02T16:35:49.425375262Z"
+      },
+      "database": {
+        "id": "ac0d299504210d942e15eb3c1eb9c4f7797611936f8c6e44e908f2dffc104a17",
+        "imageId": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+        "startedAt": "2026-12-02T11:02:07.254207388Z"
+      }
+    }
+  },
+  "runnerSha256": "60ec5dacbff739347a38ff3bbd70b3e39d61f85275dc1a98f9180f2d102ff7cc",
+  "checks": [
+    {
+      "id": "REAL_ROLES",
+      "expected": [
+        "instructor",
+        "admin",
+        "instructor",
+        "student"
+      ],
+      "actual": [
+        "instructor",
+        "admin",
+        "instructor",
+        "student"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "OUTSIDER_FRESH_BEFORE",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "id": "ENROLL_360",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "STUDENT_LAYOUT_360",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "GUEST_RETURN_WITHOUT_ENROLL",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "id": "ENROLL_375",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "STUDENT_LAYOUT_375",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ENROLL_768",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "STUDENT_LAYOUT_768",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ENROLL_1440",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "STUDENT_LAYOUT_1440",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ENROLL_1920",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "STUDENT_LAYOUT_1920",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "NO_EARLY_ANSWER_REVEAL",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "id": "QUIZ_PASS",
+      "expected": {
+        "score": "100",
+        "percent": 50
+      },
+      "actual": {
+        "score": "100",
+        "percent": 50
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "FAILED_RETAKE_STICKY",
+      "expected": {
+        "score": "0",
+        "completed": true,
+        "percent": 50
+      },
+      "actual": {
+        "score": "0",
+        "completed": true,
+        "percent": 50
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "VIDEO_PROGRESS_SAVE",
+      "expected": {
+        "status": 200,
+        "valid": true
+      },
+      "actual": {
+        "status": 200,
+        "valid": true
+      },
+      "result": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "unexpectedHttp": [],
+  "mockedResponses": 0,
+  "databaseReset": false,
+  "mutations": "New marked QA students only; existing outsider reserved",
+  "humanAudibility": "PENDING_HUMAN_LISTENING",
+  "fullSprintPass": false,
+  "nfr01": "FAIL",
+  "nfr05": "NOT_EVALUATED",
+  "browser": {
+    "name": "Google Chrome",
+    "version": "158.0.8127.89",
+    "headless": false,
+    "os": "darwin"
+  },
+  "qaMarker": "mac-qa-a6308942d3",
+  "qaActors": [
+    {
+      "id": "74de744c-6b63-4914-ad47-75ff15e370a6",
+      "width": 360
+    },
+    {
+      "id": "2e90e3cc-2b1e-4fcb-8c8d-ec042754d5b5",
+      "width": 375
+    },
+    {
+      "id": "999c98c6-3cdc-4b0b-810d-aed5751af8e0",
+      "width": 768
+    },
+    {
+      "id": "70082d1b-ad49-47f5-9020-d75b2a26bf7a",
+      "width": 1440
+    },
+    {
+      "id": "3776691a-3ec0-4cf0-9b56-fd1a5ca8e6a3",
+      "width": 1920
+    }
+  ],
+  "failure": {
+    "stage": "video-play-pause-resume",
+    "type": "TimeoutError"
+  },
+  "finishedAt": "2026-12-02T17:25:18.286Z",
+  "counts": {
+    "pass": 17,
+    "fail": 1
+  }
+}

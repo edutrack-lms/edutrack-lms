@@ -1,0 +1,22 @@
+{
+  "database": "edutrack_s7_local_test",
+  "owner": "postgres",
+  "commands": [
+    {
+      "action": "GRANT",
+      "privileges": [
+        "CONNECT"
+      ],
+      "grantee": "edutrack_local_runtime"
+    },
+    {
+      "action": "GRANT",
+      "privileges": [
+        "CONNECT"
+      ],
+      "grantee": "edutrack_local_snapshot"
+    }
+  ],
+  "source": "Authenticated custom dump rendered by pinned PostgreSQL14 pg_restore --schema-only",
+  "schemaSqlSha256": "94b4da5e2bf1f9161c1536bbf3db8693f65ab6360dd8da93257c5828676aba1f"
+}

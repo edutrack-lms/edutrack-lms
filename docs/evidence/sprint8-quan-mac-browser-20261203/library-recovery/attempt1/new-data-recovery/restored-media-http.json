@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "originRestoredFromKit": true,
+  "url": "http://127.0.0.1:5180/media/edutrack-hoc-chu-dong-120s.mp4",
+  "bytes": 2047778,
+  "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+  "fullStatus": 200,
+  "rangeStatus": 206,
+  "rangePrefixMatches": true
+}
