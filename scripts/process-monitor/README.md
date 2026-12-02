@@ -131,3 +131,59 @@ weaken identity checks to extend a report after the target has stopped.
 
 Changing mode alone does not qualify a 390-second run. Prove coverage, sampling
 gaps, stable bindings, fresh VU/pool points and a clean reset on the actual host.
+
+## Proposed multi-container cgroup-v2 qualification layout
+
+The default `legacy-shared-membership` layout retains the exact-equality guard.
+An explicit `layout: "per-role-cgroup-v1"` opts into a separate, qualification-only
+proof. It does not permit campaign mode and does not remove existing omissions.
+Keep the application candidate clean and pin diagnostic tooling independently.
+
+In this proposed layout **all three roles are containers in the same local Docker
+Engine context**: `postgres`, `k6`, and `node` must be their respective PID 1.
+The collector must see the Docker Engine host PID namespace and the full cgroup2
+mount root, with a working local Unix Docker socket. Running it directly in the
+separate Ubuntu namespace observed on 1 December does not meet this layout.
+Host PID access, socket access and PSS permissions require target-owner review;
+do not use `--privileged`, grant broad process-memory access, or disable isolation
+on existing containers as a shortcut. Missing access remains an error/omission.
+
+Keep the existing config fields except native `sutPid`/`sutStartTicks`. Add a
+`sut` container section with the same id/start fields as `generator` and
+`probePath: "/tu-proc-probe"`. All role names must match `edutrack-s7-*`.
+The same newly built Go metadata helper must be available in each role; hash it
+as `postgres` in DB and as the actual exec user in the other two containers.
+The monitor verifies all three helper hashes before creating the output.
+
+Add `topology` containing the actual collector `collectorBootId`,
+`collectorPidNamespace`, `collectorCgroupNamespace`, plus `memberships` for `db`,
+`generator`, `sut`: canonical `0::/absolute/host/cgroup/path` values obtained from
+a reviewed preflight. Every role leaf must contain its full pinned Docker ID;
+leaves must be disjoint. Do not infer these paths from the tag or PID number.
+Do not copy namespace IDs or paths from another attempt or the test fixtures.
+
+For every sample, PID/start/NSpid joins must still be complete and unambiguous.
+Docker host PID must agree with the joined root; role snapshots must share the
+collector boot ID. Root process instances and container id/image/start/PID stay
+stable. Each worker's host membership must be the pinned role leaf or a child;
+the worker must also appear in that group's observed `cgroup.procs`.
+
+Every observed worker group, collector group and shared ancestor is recorded
+through the full visible mount root, including quotas, cpuset, CPU/throttle,
+memory/events/pressure and directory identities. Missing/unreadable non-root
+limits remain unknown. At the visible root only, ENOENT for `cpu.max`,
+`memory.max`, `memory.current` or `memory.events` is labelled a non-root interface absence; it is never
+rewritten to an observed `max`. Permission failures remain unknown at root too.
+See https://docs.kernel.org/6.6/admin-guide/cgroup-v2.html for these interfaces.
+
+Role limits and shared-envelope limits are separate upper bounds, not guaranteed
+free or dedicated resources. Physical VM/host samples and background/PSS remain
+separate from role memory. Outside-VM ancestors are still unobservable. Review
+the actual capture spans, VU/pool freshness, source hashes, fixture reset and
+resource headroom independently; the report never grants acceptance.
+
+Controls: `python3 -m unittest discover -s scripts/process-monitor -p 'test_*.py' -v`.
+The new controls use fake cgroup files and mocked subprocesses; they are not
+live Docker qualification evidence. Go probe source is unchanged. Build/control
+it using the trusted toolchain separately, then submit the proposed layout and
+delta for peer before running a qualification on the actual host.

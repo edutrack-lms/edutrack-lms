@@ -1,0 +1,70 @@
+{
+  "kind": "METADATA_COLLECTOR_IMAGE_BUILD",
+  "collectorImageId": "sha256:f91912c719de8a0bdde1d4dc78e797a108280d07c543e8602bd266817160dcb1",
+  "image": {
+    "id": "sha256:f91912c719de8a0bdde1d4dc78e797a108280d07c543e8602bd266817160dcb1",
+    "digests": [],
+    "os": "linux",
+    "architecture": "amd64"
+  },
+  "bases": {
+    "python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20": {
+      "id": "sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20",
+      "digests": [
+        "python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20"
+      ],
+      "os": "linux",
+      "architecture": "amd64"
+    },
+    "docker@sha256:f5b8bb0333cfaa027640106e5f02e48b0a8e0c00f7165015f581d58783c76fcf": {
+      "id": "sha256:f5b8bb0333cfaa027640106e5f02e48b0a8e0c00f7165015f581d58783c76fcf",
+      "digests": [
+        "docker@sha256:f5b8bb0333cfaa027640106e5f02e48b0a8e0c00f7165015f581d58783c76fcf"
+      ],
+      "os": "linux",
+      "architecture": "amd64"
+    }
+  },
+  "buildArgs": [
+    "build",
+    "--network=none",
+    "--pull=false",
+    "--platform=linux/amd64",
+    "--iidfile",
+    "/home/vantu/edutrack-helper-prep-znwkzaa9/collector-build-1/image-id.txt",
+    "--build-arg",
+    "PYTHON_BASE=python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20",
+    "--build-arg",
+    "DOCKER_CLI_BASE=docker@sha256:f5b8bb0333cfaa027640106e5f02e48b0a8e0c00f7165015f581d58783c76fcf",
+    "--file",
+    "/home/vantu/edutrack-helper-prep-znwkzaa9/collector-build-1/collector.Dockerfile",
+    "/home/vantu/edutrack-helper-prep-znwkzaa9/collector-build-1"
+  ],
+  "helperBuild": {
+    "kind": "TRUSTED_GO_METADATA_HELPER_BUILD",
+    "goVersion": "go version go1.27.4 linux/amd64",
+    "goArchiveSha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+    "goCompilerSha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+    "archiveTrust": "OWNER_REVIEWED_AGAINST_OFFICIAL_GO_RELEASE_CHECKSUM",
+    "sources": {
+      "probe.go": "a4d8fb84d5bb31df7893d78d143c0380de8e09d22bbca8bd4ec59203c5ad4507",
+      "probe_test.go": "3a39ee438157e3ae775d9acc760fe42c48f9124377e221bdde1faa77d28c8aea"
+    },
+    "binarySha256": "57ea03ab2c77bbe7bc707dc43656b1c90da885fbcc2a279abe184ebc882846c9",
+    "controlsLogSha256": "ce732ae63ad37c8e5233474258d0605bea4b3010cbd87137bfcda2573a901d1d",
+    "goControls": "COMMAND_SUCCEEDED_REVIEW_LOG_COUNTS",
+    "architecture": "amd64",
+    "qualification": "NOT_RUN",
+    "fullCampaignAllowed": false
+  },
+  "helperBuildReceiptSha256": "ba8e63f20a5eb4dd2827f0cabb2f8d71eafa6ff9f6327911db672323c7dd43ec",
+  "toolingSourceHashes": {
+    "monitor.py": "fc0bc2c2f1275a0acf93dc981871d4be7d4a47c1c3628df634cb269ac1010b7c",
+    "role_cgroups.py": "ea55325df8633b0688ff2cadcc1b36cdcad591ef2d90f3e1a0e5deddb16a4284",
+    "preflight.py": "dfa86c680c5c9ccc0869d8a3f992eb27d60e7a1b82272e5c28bc9334184e972d"
+  },
+  "dockerfileSha256": "8e814936d9827ac599c1f0ab9200c4dc06322a928d218be82953f77a8f40657b",
+  "qualification": "NOT_RUN",
+  "fullCampaignAllowed": false,
+  "imageDigestScope": "Local immutable Docker image configuration ID; registry manifest digest exists only if RepoDigests reports it."
+}

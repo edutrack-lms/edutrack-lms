@@ -1,0 +1,471 @@
+{
+  "kind": "SUT_PACKAGING_PERMISSION_REPAIR_AND_ACTUAL_ROLE_PLAN",
+  "applicationSha": "49013ec4c7a17a85c030f6bd6998a26a2b4297cd",
+  "executionTooling": "7ceb1b3dd0e46c83f5c85c4f67748204569858bf",
+  "helperSha256": "57ea03ab2c77bbe7bc707dc43656b1c90da885fbcc2a279abe184ebc882846c9",
+  "previousFailedReceiptSha256": "ddc03f7c6c8ee3bf6b6d66204645777f111e844a76e96b50e18d962ba3eaef5d",
+  "originalRoleImageReceiptSha256": "755a90a76ed6973e79e093b284684a2c17c52114e08e80613e44be9263facf4b",
+  "collectorBuildReceiptSha256": "106237e19bb59b057cbf431703a738fd095364e835e28f5c57cb169e5db786e0",
+  "sourceFiles": 99,
+  "sourceManifestSha256": "f566be3226db6b051b4598e484565883e5bdd1150490e7fca2b4af7ae520f71a",
+  "repairScriptSha256": "a9a2348838277a6d982b001a95174fba7a285530fff9720f46f138129916895c",
+  "dockerfileSha256": "c482eeb14de5affddca63ed747341371412197c67cd9758677fdbab62e704f16",
+  "baseImage": "sha256:6d9eec9463720a5d7006f26f132224b46fe43dc11ed67afbe77b64f021f1d743",
+  "localBaseAlias": "edutrack-s7-tu-permission-base-c4f486b538c9430c88114a76db599740:exact",
+  "failedSUTPreserved": {
+    "id": "19f52d547b0f0178e48213da6c67fa686cb1311eaf6ea298cf12d2a05f7c353f",
+    "image": "sha256:6d9eec9463720a5d7006f26f132224b46fe43dc11ed67afbe77b64f021f1d743",
+    "pid": 0,
+    "startedAt": "2026-12-02T12:37:33.6702061Z",
+    "running": false,
+    "defaultExecUser": "1000:1000",
+    "privileged": false,
+    "pidMode": "",
+    "cgroupnsMode": "private",
+    "readOnlyRootfs": true,
+    "capAdd": null,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "groupAdd": null,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=16m,mode=1777"
+    },
+    "networkMode": "edutrack-s7-tu-986f511c8261-network",
+    "portBindings": {},
+    "mounts": [],
+    "nanoCpus": 2000000000,
+    "memoryLimitBytes": 805306368,
+    "restartPolicy": {
+      "MaximumRetryCount": 0,
+      "Name": "no"
+    }
+  },
+  "dbAtRepairStart": {
+    "id": "07ce5d299f98f4cae19d96e4ec9c41e219328aee08b092d69b37076df001591e",
+    "image": "sha256:e683974984cc297ae452bc3e0a485338378d8fd576d85e80fd27425fbd8a3263",
+    "pid": 1073,
+    "startedAt": "2026-12-02T12:37:29.003557237Z",
+    "running": true,
+    "defaultExecUser": "0:0",
+    "privileged": false,
+    "pidMode": "",
+    "cgroupnsMode": "private",
+    "readOnlyRootfs": false,
+    "capAdd": null,
+    "capDrop": null,
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "groupAdd": null,
+    "tmpfs": null,
+    "networkMode": "edutrack-s7-tu-986f511c8261-network",
+    "portBindings": {},
+    "mounts": [
+      {
+        "Destination": "/docker-entrypoint-initdb.d/10-tu-roles.sh",
+        "Mode": "",
+        "Propagation": "rprivate",
+        "RW": false,
+        "Source": "/run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/00305f371078c0fb27364bf8614c4511124a9f953e8af6cd4ef0b0910d123ec4",
+        "Type": "bind"
+      },
+      {
+        "Destination": "/var/lib/postgresql/data",
+        "Driver": "local",
+        "Mode": "z",
+        "Name": "edutrack-s7-tu-986f511c8261-pgdata",
+        "Propagation": "",
+        "RW": true,
+        "Source": "/var/lib/docker/volumes/edutrack-s7-tu-986f511c8261-pgdata/_data",
+        "Type": "volume"
+      }
+    ],
+    "nanoCpus": 1000000000,
+    "memoryLimitBytes": 805306368,
+    "restartPolicy": {
+      "MaximumRetryCount": 0,
+      "Name": "no"
+    }
+  },
+  "roles": {
+    "db": {
+      "id": "07ce5d299f98f4cae19d96e4ec9c41e219328aee08b092d69b37076df001591e",
+      "image": "sha256:e683974984cc297ae452bc3e0a485338378d8fd576d85e80fd27425fbd8a3263",
+      "pid": 1073,
+      "startedAt": "2026-12-02T12:37:29.003557237Z",
+      "running": true,
+      "defaultExecUser": "0:0",
+      "privileged": false,
+      "pidMode": "",
+      "cgroupnsMode": "private",
+      "readOnlyRootfs": false,
+      "capAdd": null,
+      "capDrop": null,
+      "securityOpt": [
+        "no-new-privileges"
+      ],
+      "groupAdd": null,
+      "tmpfs": null,
+      "networkMode": "edutrack-s7-tu-986f511c8261-network",
+      "portBindings": {},
+      "mounts": [
+        {
+          "Destination": "/docker-entrypoint-initdb.d/10-tu-roles.sh",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "/run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/00305f371078c0fb27364bf8614c4511124a9f953e8af6cd4ef0b0910d123ec4",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/var/lib/postgresql/data",
+          "Driver": "local",
+          "Mode": "z",
+          "Name": "edutrack-s7-tu-986f511c8261-pgdata",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/edutrack-s7-tu-986f511c8261-pgdata/_data",
+          "Type": "volume"
+        }
+      ],
+      "nanoCpus": 1000000000,
+      "memoryLimitBytes": 805306368,
+      "restartPolicy": {
+        "MaximumRetryCount": 0,
+        "Name": "no"
+      }
+    },
+    "sut": {
+      "id": "2a5d9be9add6118e7eaae15d700f2e4996526d9446d43ac1a4eff55a1b908b4b",
+      "image": "sha256:297a8b0ad2c99a74b57713cc421ba154574a57f09b2be21d9e68aa8f70217379",
+      "pid": 22920,
+      "startedAt": "2026-12-02T13:15:04.315270426Z",
+      "running": true,
+      "defaultExecUser": "1000:1000",
+      "privileged": false,
+      "pidMode": "",
+      "cgroupnsMode": "private",
+      "readOnlyRootfs": true,
+      "capAdd": null,
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges"
+      ],
+      "groupAdd": null,
+      "tmpfs": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=16m,mode=1777"
+      },
+      "networkMode": "edutrack-s7-tu-986f511c8261-network",
+      "portBindings": {},
+      "mounts": [],
+      "nanoCpus": 2000000000,
+      "memoryLimitBytes": 805306368,
+      "restartPolicy": {
+        "MaximumRetryCount": 0,
+        "Name": "no"
+      }
+    },
+    "generator": {
+      "id": "3ef296815bb720c6760f320a09f094607e38a918567fc87ecc23fc68e7223dd5",
+      "image": "sha256:5ba76ae54168b742215cf4a1750b420e78d1a0b9207f5fc3a6192d78d872443d",
+      "pid": 22999,
+      "startedAt": "2026-12-02T13:15:06.657315627Z",
+      "running": true,
+      "defaultExecUser": "12345:12345",
+      "privileged": false,
+      "pidMode": "",
+      "cgroupnsMode": "private",
+      "readOnlyRootfs": true,
+      "capAdd": null,
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges"
+      ],
+      "groupAdd": null,
+      "tmpfs": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=16m,mode=1777"
+      },
+      "networkMode": "container:2a5d9be9add6118e7eaae15d700f2e4996526d9446d43ac1a4eff55a1b908b4b",
+      "portBindings": {},
+      "mounts": [],
+      "nanoCpus": 2000000000,
+      "memoryLimitBytes": 536870912,
+      "restartPolicy": {
+        "MaximumRetryCount": 0,
+        "Name": "no"
+      }
+    }
+  },
+  "roleCommands": {
+    "sut": [
+      "create",
+      "--name",
+      "edutrack-s7-tu-986f511c8261-sut-rc4f486b5",
+      "--label",
+      "edutrack.purpose=s7-topology-preparation",
+      "--label",
+      "edutrack.run=986f511c82614def89827901f76c1792",
+      "--restart=no",
+      "--cgroupns=private",
+      "--security-opt=no-new-privileges",
+      "--pids-limit=256",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777",
+      "--user=1000:1000",
+      "--network=edutrack-s7-tu-986f511c8261-network",
+      "--cpus=2",
+      "--memory=768m",
+      "--env-file",
+      "/home/vantu/edutrack-role-stack-prep-ttvuizoa/sut.env",
+      "sha256:297a8b0ad2c99a74b57713cc421ba154574a57f09b2be21d9e68aa8f70217379"
+    ],
+    "generator": [
+      "create",
+      "--name",
+      "edutrack-s7-tu-986f511c8261-generator-rc4f486b5",
+      "--label",
+      "edutrack.purpose=s7-topology-preparation",
+      "--label",
+      "edutrack.run=986f511c82614def89827901f76c1792",
+      "--restart=no",
+      "--cgroupns=private",
+      "--security-opt=no-new-privileges",
+      "--pids-limit=256",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777",
+      "--user=12345:12345",
+      "--network=container:edutrack-s7-tu-986f511c8261-sut-rc4f486b5",
+      "--cpus=2",
+      "--memory=512m",
+      "sha256:5ba76ae54168b742215cf4a1750b420e78d1a0b9207f5fc3a6192d78d872443d"
+    ]
+  },
+  "actualPreflight": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "campaign": "0/6",
+  "NFR05": "NOT_EVALUATED",
+  "fullCampaignAllowed": false,
+  "scope": "Changes only public source DIRECTORY modes in a NEW SUT image; verifies99public file bytes/helper and module/native dependency access as1000:1000 during build. Old failed SUT/image/receipts retained. Same dedicated DB/network/volume/private env; no DB init/reset/migration, no HTTP/load.",
+  "generatorBoundary": "Real paused k6 topology safety script only; not a qualification workload. Shared SUT network namespace, private PID/cgroup.",
+  "resourceBoundary": "HostConfig resource declarations only; enforced cgroup/ancestor limits, PSS and headroom still require peer-accepted actual preflight.",
+  "buildArgs": [
+    "build",
+    "--pull=false",
+    "--network=none",
+    "--platform=linux/amd64",
+    "--iidfile",
+    "/home/vantu/edutrack-sut-permission-repair-lz1corjb/image-id.txt",
+    "--file",
+    "/home/vantu/edutrack-sut-permission-repair-lz1corjb/Dockerfile",
+    "/home/vantu/edutrack-sut-permission-repair-lz1corjb"
+  ],
+  "repairedSUTImage": {
+    "id": "sha256:297a8b0ad2c99a74b57713cc421ba154574a57f09b2be21d9e68aa8f70217379",
+    "digests": [],
+    "os": "linux",
+    "architecture": "amd64",
+    "defaultUser": "1000:1000"
+  },
+  "diagnosticPlan": {
+    "status": "PLAN_ONLY_NOT_EXECUTED",
+    "commands": {
+      "witness": [
+        "create",
+        "--name",
+        "edutrack-s7-preflight-43ad125f0653-witness",
+        "--label",
+        "edutrack.purpose=metadata-preflight",
+        "--network",
+        "none",
+        "--read-only",
+        "--user",
+        "1000:1000",
+        "--pid=host",
+        "--cgroupns=host",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--mount",
+        "type=bind,source=/proc,target=/proc,readonly,bind-recursive=readonly",
+        "--mount",
+        "type=bind,source=/sys/fs/cgroup,target=/sys/fs/cgroup,readonly,bind-recursive=readonly",
+        "--mount",
+        "type=bind,source=/home/vantu/edutrack-sut-permission-repair-lz1corjb/future-preflight,target=/evidence",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777",
+        "sha256:f91912c719de8a0bdde1d4dc78e797a108280d07c543e8602bd266817160dcb1",
+        "witness",
+        "766faa6ac498353fcd537fd0352a490bee660394bf7d373ed60131e6f6a54b0d"
+      ],
+      "collect": [
+        "create",
+        "--name",
+        "edutrack-s7-preflight-43ad125f0653-collect",
+        "--label",
+        "edutrack.purpose=metadata-preflight",
+        "--network",
+        "none",
+        "--read-only",
+        "--user",
+        "1000:1000",
+        "--pid=host",
+        "--cgroupns=host",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--mount",
+        "type=bind,source=/proc,target=/proc,readonly,bind-recursive=readonly",
+        "--mount",
+        "type=bind,source=/sys/fs/cgroup,target=/sys/fs/cgroup,readonly,bind-recursive=readonly",
+        "--mount",
+        "type=bind,source=/home/vantu/edutrack-sut-permission-repair-lz1corjb/future-preflight,target=/evidence",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777",
+        "--mount",
+        "type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock,readonly",
+        "--group-add",
+        "1001",
+        "sha256:f91912c719de8a0bdde1d4dc78e797a108280d07c543e8602bd266817160dcb1",
+        "collect",
+        "766faa6ac498353fcd537fd0352a490bee660394bf7d373ed60131e6f6a54b0d"
+      ]
+    },
+    "qualification": "NOT_RUN",
+    "fullCampaignAllowed": false,
+    "socketWarning": "Readonly socket mount does not restrict Docker API; trusted image/host only."
+  },
+  "launcherConfigPath": "/home/vantu/edutrack-sut-permission-repair-lz1corjb/launcher.json",
+  "launcherConfigSha256": "d437423cd4c5614c30e6318347f4bfb2eb3d118faedf444854767530c5152192",
+  "roleNames": {
+    "db": "edutrack-s7-tu-986f511c8261-db",
+    "sut": "edutrack-s7-tu-986f511c8261-sut-rc4f486b5",
+    "generator": "edutrack-s7-tu-986f511c8261-generator-rc4f486b5"
+  },
+  "resources": {
+    "networkId": "93edb6590494310635eda5d113d34b90774e9d96e2bc2868d8af74f78c1af750",
+    "volumeName": "edutrack-s7-tu-986f511c8261-pgdata"
+  },
+  "rolesAfterPlan": {
+    "db": {
+      "id": "07ce5d299f98f4cae19d96e4ec9c41e219328aee08b092d69b37076df001591e",
+      "image": "sha256:e683974984cc297ae452bc3e0a485338378d8fd576d85e80fd27425fbd8a3263",
+      "pid": 1073,
+      "startedAt": "2026-12-02T12:37:29.003557237Z",
+      "running": true,
+      "defaultExecUser": "0:0",
+      "privileged": false,
+      "pidMode": "",
+      "cgroupnsMode": "private",
+      "readOnlyRootfs": false,
+      "capAdd": null,
+      "capDrop": null,
+      "securityOpt": [
+        "no-new-privileges"
+      ],
+      "groupAdd": null,
+      "tmpfs": null,
+      "networkMode": "edutrack-s7-tu-986f511c8261-network",
+      "portBindings": {},
+      "mounts": [
+        {
+          "Destination": "/docker-entrypoint-initdb.d/10-tu-roles.sh",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "/run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/00305f371078c0fb27364bf8614c4511124a9f953e8af6cd4ef0b0910d123ec4",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/var/lib/postgresql/data",
+          "Driver": "local",
+          "Mode": "z",
+          "Name": "edutrack-s7-tu-986f511c8261-pgdata",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/edutrack-s7-tu-986f511c8261-pgdata/_data",
+          "Type": "volume"
+        }
+      ],
+      "nanoCpus": 1000000000,
+      "memoryLimitBytes": 805306368,
+      "restartPolicy": {
+        "MaximumRetryCount": 0,
+        "Name": "no"
+      }
+    },
+    "sut": {
+      "id": "2a5d9be9add6118e7eaae15d700f2e4996526d9446d43ac1a4eff55a1b908b4b",
+      "image": "sha256:297a8b0ad2c99a74b57713cc421ba154574a57f09b2be21d9e68aa8f70217379",
+      "pid": 22920,
+      "startedAt": "2026-12-02T13:15:04.315270426Z",
+      "running": true,
+      "defaultExecUser": "1000:1000",
+      "privileged": false,
+      "pidMode": "",
+      "cgroupnsMode": "private",
+      "readOnlyRootfs": true,
+      "capAdd": null,
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges"
+      ],
+      "groupAdd": null,
+      "tmpfs": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=16m,mode=1777"
+      },
+      "networkMode": "edutrack-s7-tu-986f511c8261-network",
+      "portBindings": {},
+      "mounts": [],
+      "nanoCpus": 2000000000,
+      "memoryLimitBytes": 805306368,
+      "restartPolicy": {
+        "MaximumRetryCount": 0,
+        "Name": "no"
+      }
+    },
+    "generator": {
+      "id": "3ef296815bb720c6760f320a09f094607e38a918567fc87ecc23fc68e7223dd5",
+      "image": "sha256:5ba76ae54168b742215cf4a1750b420e78d1a0b9207f5fc3a6192d78d872443d",
+      "pid": 22999,
+      "startedAt": "2026-12-02T13:15:06.657315627Z",
+      "running": true,
+      "defaultExecUser": "12345:12345",
+      "privileged": false,
+      "pidMode": "",
+      "cgroupnsMode": "private",
+      "readOnlyRootfs": true,
+      "capAdd": null,
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges"
+      ],
+      "groupAdd": null,
+      "tmpfs": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=16m,mode=1777"
+      },
+      "networkMode": "container:2a5d9be9add6118e7eaae15d700f2e4996526d9446d43ac1a4eff55a1b908b4b",
+      "portBindings": {},
+      "mounts": [],
+      "nanoCpus": 2000000000,
+      "memoryLimitBytes": 536870912,
+      "restartPolicy": {
+        "MaximumRetryCount": 0,
+        "Name": "no"
+      }
+    }
+  },
+  "status": "THREE_ROLES_RUNNING_AFTER_PACKAGING_REPAIR_PLAN_PEER_REQUIRED",
+  "completedAtUtc": "2026-12-02T13:15:08.938310+00:00"
+}

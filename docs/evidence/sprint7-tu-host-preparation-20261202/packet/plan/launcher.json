@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "applicationSha": "49013ec4c7a17a85c030f6bd6998a26a2b4297cd",
+  "applicationRoot": "/home/vantu/edutrack-s7-49013ec4",
+  "collectorBuildReceipt": "/home/vantu/edutrack-helper-prep-znwkzaa9/collector-build-1/collector-build.json",
+  "collectorImage": "sha256:f91912c719de8a0bdde1d4dc78e797a108280d07c543e8602bd266817160dcb1",
+  "uid": 1000,
+  "gid": 1000,
+  "socketGid": 1001,
+  "sutSourceRoot": "/source",
+  "roles": {
+    "db": {
+      "container": "edutrack-s7-tu-986f511c8261-db",
+      "image": "sha256:e683974984cc297ae452bc3e0a485338378d8fd576d85e80fd27425fbd8a3263",
+      "probePath": "/tmp/tu-proc-probe-tu-20261202"
+    },
+    "sut": {
+      "container": "edutrack-s7-tu-986f511c8261-sut-rc4f486b5",
+      "image": "sha256:297a8b0ad2c99a74b57713cc421ba154574a57f09b2be21d9e68aa8f70217379",
+      "probePath": "/tu-proc-probe"
+    },
+    "generator": {
+      "container": "edutrack-s7-tu-986f511c8261-generator-rc4f486b5",
+      "image": "sha256:5ba76ae54168b742215cf4a1750b420e78d1a0b9207f5fc3a6192d78d872443d",
+      "probePath": "/tu-proc-probe"
+    }
+  }
+}
