@@ -1,0 +1,11 @@
+{
+  "number": 182,
+  "approvedHead": "dbae02ee77144661b99191a354ffb9652c79e2fc",
+  "previousMain": "caf71b15ad520eef661e40d28c120a38654b4a83",
+  "mergeSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "approvedBlobsUnchanged": true,
+  "previousMainFilesUnchanged": true,
+  "applicationImagesRebuilt": false,
+  "gate50Approved": false,
+  "deployed": false
+}

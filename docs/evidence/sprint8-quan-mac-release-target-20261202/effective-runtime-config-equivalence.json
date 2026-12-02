@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "change": "Added explicit NODE_ENV=production for release env validator",
+  "runtimeEnvBytesChangedAfterCheckpoint": true,
+  "actualRecoveryNodeEnv": "production",
+  "releaseNodeEnv": "production",
+  "recoveryExplicitOverrides": [
+    "NODE_ENV=production",
+    "PORT=3000"
+  ],
+  "effectiveKeyValueMapsEqual": true,
+  "allOtherKeyValuesEqual": true,
+  "executedRecoveryKitAndCheckpointUnmodified": true,
+  "configHashesOrSecretsExported": false,
+  "scope": "Configuration equivalence check; no new recovery/RTO run or evidence relabel"
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "NEW_ISOLATED_RELEASE_TARGET_ONLY",
+  "changes": [
+    {
+      "table": "video_assets",
+      "id": "63e3da0f-d10c-524d-a1d5-d55da95e3556",
+      "lessonId": "71fc885f-5a86-5b4c-ad85-bae8c8b64848",
+      "field": "storage_url",
+      "before": "http://127.0.0.1:5173/fixtures/lesson-120s.mp4",
+      "after": "http://127.0.0.1:5180/media/edutrack-hoc-chu-dong-120s.mp4",
+      "durationSeconds": 120,
+      "status": "ready"
+    },
+    {
+      "table": "video_assets",
+      "id": "1cd45d0c-1f82-59e2-aa56-12cc43eb4670",
+      "lessonId": "ec641261-af92-59d1-a6a4-2c5f7991c2a9",
+      "field": "storage_url",
+      "before": "http://127.0.0.1:5173/fixtures/lesson-120s.mp4",
+      "after": "http://127.0.0.1:5180/media/edutrack-hoc-chu-dong-120s.mp4",
+      "durationSeconds": 120,
+      "status": "ready"
+    }
+  ],
+  "onlyChangedTable": "video_assets",
+  "other15TableHashesUnchanged": true,
+  "catalogOwnerAclRolesUnchanged": true,
+  "globalAndPublicDefaultAcl": []
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "Read-only check of prepared source target after isolated recovery",
+  "tables": 16,
+  "all16TableHashesAndCatalogUnchanged": true,
+  "clusterIdentityUnchanged": true,
+  "targetSystemIdentifier": "7714659244597366818",
+  "baselineSha256": "8d56dc7b6b2c886a2f1a186497f8878e88fe005dd384723de9d09d47c0d0ba5f",
+  "globalPublicDefaultAclEntries": 0,
+  "appTargetStarted": false,
+  "gate50Approved": false
+}

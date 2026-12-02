@@ -1,0 +1,45 @@
+{
+  "applicationSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "executionToolingSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "migrationsTreeSha": "671e473c3b2ee7f15845897581a8d0eddb0bae42",
+  "releaseManifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+  "sourceFreeKitManifestSha256": "0ce79eaa94b786a465ead33afe527523f8d4877e82272aa8bccb8d6ca8ca3dbc",
+  "baselineSha256": "8d56dc7b6b2c886a2f1a186497f8878e88fe005dd384723de9d09d47c0d0ba5f",
+  "encryptedBackupSha256": "ade8c20204a3b5ffdff43ab361899f9329b04ec3773f9777ab9cbea4a3ee2ba4",
+  "mediaSha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+  "operatorSourceSha256": {
+    "recover.py": "1a343aad58865744aa591585d2d902bebac2908527b5c02ab9513ed21562554a",
+    "verifier.cjs": "9b9437e48f437225298c1f0337fdd45b2cc3165876d3c8aec572e79b86db0651",
+    "inventory.cjs": "733dd4aea376bbfb4c1f6937241d3445cb4b3a8c7d7acc34245b38ba5bdbb955",
+    "crypt.cjs": "2f47689301e20480a4997551d30c345ce16fb8ff227558fa45a4c8d275d233b4"
+  },
+  "images": {
+    "database": {
+      "loadedStoreId": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+      "identityScope": "Pinned local Mac image ID from reviewed original kit"
+    },
+    "backend": {
+      "configDigest": "sha256:6ea665618941925f184edf1f223154c1ab5a19cf49fef75ffe5b46b9dc877587",
+      "ociManifestDigest": "sha256:7f825b0c77311d08aeaf6ae88ca90d0877b4e40cd9c368f8ca88851060cef668",
+      "loadedStoreId": "sha256:7f825b0c77311d08aeaf6ae88ca90d0877b4e40cd9c368f8ca88851060cef668"
+    },
+    "frontend": {
+      "configDigest": "sha256:211e90553dfc23edc2c1a2a3b3fdf55675beffb2a8aeece08e44a316e12d4b6a",
+      "ociManifestDigest": "sha256:11aa27e728a13ce9af9cd1803d0ef63341db69ece6fd792b2cd911b33e42458f",
+      "loadedStoreId": "sha256:11aa27e728a13ce9af9cd1803d0ef63341db69ece6fd792b2cd911b33e42458f"
+    }
+  },
+  "archives": {
+    "images.tar": {
+      "bytes": 447335424,
+      "sha256": "9db296dbfd6e334dce352243cc090e52b2652118f447ccd5607dfcd06b2ce6c6"
+    },
+    "source-support.tar": {
+      "bytes": 51200,
+      "sha256": "135aebc891916d3799474475f7396e3009e7ea4b284c1d0c0f6f36758bcf37c1"
+    }
+  },
+  "archiveScope": "images.tar is a new recovery archive of the three pinned loaded images; original distribution tar files remain unchanged.",
+  "privateConfigHashesExported": false,
+  "gate50Approved": false
+}
