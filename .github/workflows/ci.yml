@@ -3,6 +3,7 @@ name: EduTrack CI Pipeline
 on:
   pull_request:
     branches: [ "main", "develop" ]
+  workflow_dispatch:
 
 jobs:
   test-and-build:
