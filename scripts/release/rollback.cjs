@@ -7,6 +7,7 @@ const {
   redactSecrets,
   formatCliError,
   assertOutsideRepository,
+  collectToolingBinding,
   selectRollbackPlan,
   recordRollbackSuccess,
   recordRollbackFailure,
@@ -160,8 +161,22 @@ async function executeRollback(opts, deps = {}) {
     }
 
     try {
-      const beLoaded = loadTarFn(tarPaths.backend, manifest.services.backend.imageId, 'backend');
-      const feLoaded = loadTarFn(tarPaths.frontend, manifest.services.frontend.imageId, 'frontend');
+      const beLoaded = loadTarFn(tarPaths.backend, manifest.services.backend, 'backend');
+      const feLoaded = loadTarFn(tarPaths.frontend, manifest.services.frontend, 'frontend');
+      if ((expected.backendOciManifestDigest && expected.backendOciManifestDigest !== beLoaded.ociManifestDigest) ||
+          (expected.frontendOciManifestDigest && expected.frontendOciManifestDigest !== feLoaded.ociManifestDigest)) {
+        fail('ROLLBACK_OCI_MANIFEST_MISMATCH');
+      }
+      const verifiedPlan = { ...plan, targetRelease: {
+        ...expected,
+        backendOciManifestDigest: beLoaded.ociManifestDigest,
+        frontendOciManifestDigest: feLoaded.ociManifestDigest,
+        backendLoadedStoreId: beLoaded.imageId,
+        frontendLoadedStoreId: feLoaded.imageId,
+        backendStoreIdentityType: beLoaded.storeIdentityType,
+        frontendStoreIdentityType: feLoaded.storeIdentityType,
+        executionTooling: collectToolingBinding(REPO_ROOT),
+      } };
 
       composeUpFn({
         repoRoot: REPO_ROOT,
@@ -184,7 +199,7 @@ async function executeRollback(opts, deps = {}) {
         fail('ROLLBACK_SMOKE_FAILED', failed);
       }
 
-      const nextState = recordRollbackSuccess(state, plan, { smokePassed: true });
+      const nextState = recordRollbackSuccess(state, verifiedPlan, { smokePassed: true });
       writeReleaseState(opts.stateFile, REPO_ROOT, nextState);
 
       return {

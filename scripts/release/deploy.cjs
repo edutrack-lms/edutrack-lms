@@ -8,6 +8,7 @@ const {
   formatCliError,
   assertOutsideRepository,
   summarizeRelease,
+  collectToolingBinding,
   recordDeploySuccess,
   recordDeployFailure,
   validateRuntimeEnvFile,
@@ -145,6 +146,7 @@ async function executeDeploy(opts, deps = {}) {
       dbTargetFingerprint: envSummary.dbTargetFingerprint,
       backendImageId: manifest.services.backend.imageId,
       frontendImageId: manifest.services.frontend.imageId,
+      executionTooling: collectToolingBinding(REPO_ROOT),
       backendRegistryDigest: manifest.services.backend.registryDigest || null,
       frontendRegistryDigest: manifest.services.frontend.registryDigest || null,
     });
@@ -171,8 +173,16 @@ async function executeDeploy(opts, deps = {}) {
 
     let smokeReport = null;
     try {
-      const beLoaded = loadTarFn(tarPaths.backend, manifest.services.backend.imageId, 'backend');
-      const feLoaded = loadTarFn(tarPaths.frontend, manifest.services.frontend.imageId, 'frontend');
+      const beLoaded = loadTarFn(tarPaths.backend, manifest.services.backend, 'backend');
+      const feLoaded = loadTarFn(tarPaths.frontend, manifest.services.frontend, 'frontend');
+      Object.assign(candidateRelease, {
+        backendOciManifestDigest: beLoaded.ociManifestDigest,
+        frontendOciManifestDigest: feLoaded.ociManifestDigest,
+        backendLoadedStoreId: beLoaded.imageId,
+        frontendLoadedStoreId: feLoaded.imageId,
+        backendStoreIdentityType: beLoaded.storeIdentityType,
+        frontendStoreIdentityType: feLoaded.storeIdentityType,
+      });
 
       composeUpFn({
         repoRoot: REPO_ROOT,

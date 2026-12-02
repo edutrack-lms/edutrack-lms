@@ -69,6 +69,7 @@ jobs:
               'scripts/release/deploy.cjs',
               'scripts/release/rollback.cjs',
               'scripts/release/lib/release-common.cjs',
+              'tests/sprint8/release/oci-fixture.cjs',
               'tests/sprint8/release/build-manifest.test.cjs',
               'tests/sprint8/release/deploy-rollback.test.cjs',
               '.github/workflows/sprint8-release-pipeline.yml',
@@ -396,14 +397,16 @@ jobs:
             --http-port 15173 \
             --smoke-output "$E2E_DIR/evidence/smoke-v1.json" > "$E2E_DIR/evidence/deploy-v1.json"
 
+          V1_BE_STORE_ID="$(node -p "require('$E2E_DIR/evidence/deploy-v1.json').activeRelease.backendLoadedStoreId")"
+          V1_FE_STORE_ID="$(node -p "require('$E2E_DIR/evidence/deploy-v1.json').activeRelease.frontendLoadedStoreId")"
           DEPLOYED_V1_BE_CID="$(compose_cid backend)"
           DEPLOYED_V1_FE_CID="$(compose_cid frontend)"
           test -n "$DEPLOYED_V1_BE_CID"
           test -n "$DEPLOYED_V1_FE_CID"
           DEPLOYED_V1_BE_IMG="$(docker inspect -f '{{.Image}}' "$DEPLOYED_V1_BE_CID")"
           DEPLOYED_V1_FE_IMG="$(docker inspect -f '{{.Image}}' "$DEPLOYED_V1_FE_CID")"
-          test "$DEPLOYED_V1_BE_IMG" = "$V1_BE_ID"
-          test "$DEPLOYED_V1_FE_IMG" = "$V1_FE_ID"
+          test "$DEPLOYED_V1_BE_IMG" = "$V1_BE_STORE_ID"
+          test "$DEPLOYED_V1_FE_IMG" = "$V1_FE_STORE_ID"
 
           # Real orchestration deploy v2 (without RELEASE_PG_PASSWORD)
           env -u RELEASE_PG_PASSWORD node scripts/release/deploy.cjs \
@@ -418,14 +421,16 @@ jobs:
             --http-port 15173 \
             --smoke-output "$E2E_DIR/evidence/smoke-v2.json" > "$E2E_DIR/evidence/deploy-v2.json"
 
+          V2_BE_STORE_ID="$(node -p "require('$E2E_DIR/evidence/deploy-v2.json').activeRelease.backendLoadedStoreId")"
+          V2_FE_STORE_ID="$(node -p "require('$E2E_DIR/evidence/deploy-v2.json').activeRelease.frontendLoadedStoreId")"
           DEPLOYED_V2_BE_CID="$(compose_cid backend)"
           DEPLOYED_V2_FE_CID="$(compose_cid frontend)"
           test -n "$DEPLOYED_V2_BE_CID"
           test -n "$DEPLOYED_V2_FE_CID"
           DEPLOYED_V2_BE_IMG="$(docker inspect -f '{{.Image}}' "$DEPLOYED_V2_BE_CID")"
           DEPLOYED_V2_FE_IMG="$(docker inspect -f '{{.Image}}' "$DEPLOYED_V2_FE_CID")"
-          test "$DEPLOYED_V2_BE_IMG" = "$V2_BE_ID"
-          test "$DEPLOYED_V2_FE_IMG" = "$V2_FE_ID"
+          test "$DEPLOYED_V2_BE_IMG" = "$V2_BE_STORE_ID"
+          test "$DEPLOYED_V2_FE_IMG" = "$V2_FE_STORE_ID"
           test "$DEPLOYED_V2_BE_IMG" != "$DEPLOYED_V1_BE_IMG"
           test "$DEPLOYED_V2_FE_IMG" != "$DEPLOYED_V1_FE_IMG"
 
@@ -441,8 +446,8 @@ jobs:
           docker run -d --name edutrack-ip-holder --network "$NET_NAME" nginx:stable-alpine sleep 90 >/dev/null
           HOLDER_IP="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' edutrack-ip-holder)"
           env -u RELEASE_PG_PASSWORD \
-          RELEASE_BACKEND_IMAGE="$V2_BE_ID" \
-          RELEASE_FRONTEND_IMAGE="$V2_FE_ID" \
+          RELEASE_BACKEND_IMAGE="$V2_BE_STORE_ID" \
+          RELEASE_FRONTEND_IMAGE="$V2_FE_STORE_ID" \
           RELEASE_BACKEND_ENV_FILE="$E2E_DIR/release.env" \
           RELEASE_HTTP_PORT=15173 \
           docker compose -p edutrack-ci-e2e -f deploy/release/docker-compose.release.yml up --no-build --detach --no-deps --wait backend
@@ -479,8 +484,10 @@ jobs:
           test -n "$ROLLED_BACK_FE_CID"
           ROLLED_BACK_BE_IMG="$(docker inspect -f '{{.Image}}' "$ROLLED_BACK_BE_CID")"
           ROLLED_BACK_FE_IMG="$(docker inspect -f '{{.Image}}' "$ROLLED_BACK_FE_CID")"
-          test "$ROLLED_BACK_BE_IMG" = "$V1_BE_ID"
-          test "$ROLLED_BACK_FE_IMG" = "$V1_FE_ID"
+          test "$ROLLED_BACK_BE_IMG" = "$DEPLOYED_V1_BE_IMG"
+          test "$ROLLED_BACK_BE_IMG" = "$(node -p "require('$E2E_DIR/evidence/rollback-v2-to-v1.json').activeRelease.backendLoadedStoreId")"
+          test "$ROLLED_BACK_FE_IMG" = "$DEPLOYED_V1_FE_IMG"
+          test "$ROLLED_BACK_FE_IMG" = "$(node -p "require('$E2E_DIR/evidence/rollback-v2-to-v1.json').activeRelease.frontendLoadedStoreId")"
 
           node -e "
             const fs = require('node:fs');
@@ -491,6 +498,7 @@ jobs:
             fs.writeFileSync('$E2E_DIR/evidence/artifact-transitions.json', JSON.stringify({
               v1: { backendImageId: '$V1_BE_ID', frontendImageId: '$V1_FE_ID' },
               v2: { backendImageId: '$V2_BE_ID', frontendImageId: '$V2_FE_ID' },
+              identityNote: 'v1/v2 imageId is canonical config digest; deployed/rolledBack imageId is verified loaded-store ID',
               deployedV1: { backendImageId: '$DEPLOYED_V1_BE_IMG', frontendImageId: '$DEPLOYED_V1_FE_IMG' },
               deployedV2: { backendImageId: '$DEPLOYED_V2_BE_IMG', frontendImageId: '$DEPLOYED_V2_FE_IMG' },
               rolledBackV1: { backendImageId: '$ROLLED_BACK_BE_IMG', frontendImageId: '$ROLLED_BACK_FE_IMG' }

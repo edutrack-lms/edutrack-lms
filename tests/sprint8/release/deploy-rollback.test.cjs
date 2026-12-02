@@ -29,7 +29,10 @@ const {
   createInitialState,
   composeUpRelease,
   detectDockerPlatform,
+  loadTarAndVerifyImageId,
+  inspectOciArchiveIdentity,
 } = require(COMMON_LIB);
+const { makeOciFixture, dockerInspect } = require('./oci-fixture.cjs');
 const { runSmokeChecks } = require(SMOKE_SCRIPT);
 const { executeDeploy } = require(DEPLOY_SCRIPT);
 const { executeRollback } = require(ROLLBACK_SCRIPT);
@@ -167,6 +170,164 @@ function writeGate50Receipt(filePath, { manifestSha, releaseSha = '1'.repeat(40)
   };
   fs.writeFileSync(filePath, JSON.stringify(payload, null, 2) + '\n', { mode: 0o600 });
 }
+
+function createPortableBundle(dir, { shaChar = '1', legacy = false, fixtureOptions = {}, changeService } = {}) {
+  const { manifest } = createFakeManifestBundle(dir, { shaChar });
+  const identities = {};
+  for (const name of ['backend', 'frontend']) {
+    const fixture = makeOciFixture({ salt: name + shaChar, ...fixtureOptions });
+    const svc = manifest.services[name];
+    fs.writeFileSync(path.join(dir, svc.tarArchive.file), fixture.buffer);
+    svc.tarArchive.bytes = fixture.buffer.length;
+    svc.tarArchive.sha256 = sha256Buffer(fixture.buffer);
+    svc.imageId = fixture.identity.configDigest;
+    if (!legacy) svc.imageIdentity = { configDigest: fixture.identity.configDigest,
+      ociManifestDigest: fixture.identity.ociManifestDigest, platform: fixture.identity.platform,
+      rootfsDiffIds: fixture.identity.rootfsDiffIds };
+    identities[name] = fixture.identity;
+    changeService?.(svc);
+  }
+  const text = JSON.stringify(manifest, null, 2) + '\n';
+  const manifestSha = sha256Buffer(Buffer.from(text));
+  fs.writeFileSync(path.join(dir, 'release-manifest.json'), text);
+  fs.writeFileSync(path.join(dir, 'release-manifest.sha256'), manifestSha + '  release-manifest.json\n');
+  return { manifest, manifestSha, identities };
+}
+
+function mockStoreLoader(containerd, changeInspect = () => {}) {
+  // Real archive validator + loader; only the Docker process boundary is mocked.
+  return (tar, expected, service) => {
+    const identity = inspectOciArchiveIdentity(tar);
+    const img = dockerInspect(identity, containerd);
+    changeInspect(img);
+    return loadTarAndVerifyImageId(tar, expected, service, (_cmd, args) => {
+      if (args[0] === 'load') return 'Loaded image: fixture:loaded\n';
+      assert.deepEqual(args, ['image', 'inspect', 'fixture:loaded']);
+      return JSON.stringify([img]);
+    });
+  };
+}
+
+test('portable load/deploy/rollback v1->v2->v1 supports classic and containerd stores with new and legacy manifests', async t => {
+  for (const containerd of [false, true]) for (const legacy of [false, true]) {
+    await t.test(`${containerd ? 'containerd' : 'classic'} / ${legacy ? 'legacy 7a0547a8 schema' : 'imageIdentity metadata'}`, async () => {
+      const temp = makeTempDir('edutrack-portable-positive-');
+      try {
+        const envFile = path.join(temp, 'runtime.env'); writePrivateEnv(envFile);
+        const opts = { targetAlias: 'mac-quan-demo', composeProject: 'mock-proj', httpPort: 5173,
+          envFile, stateFile: path.join(temp, 'state.json'), lockFile: path.join(temp, 'target.lock') };
+        let lastCompose;
+        const deps = { detectDockerPlatform: () => 'linux/arm64', loadTarAndVerifyImageId: mockStoreLoader(containerd),
+          composeUpRelease: params => { lastCompose = params; }, runSmokeChecks: async () => ({ passed: true, checks: [], scope: 'MOCK_NOT_MAC_T07' }) };
+        const bundles = [];
+        for (const shaChar of ['1', '2']) {
+          const dir = path.join(temp, 'v' + shaChar);
+          const bundle = createPortableBundle(dir, { shaChar, legacy }); bundles.push(bundle);
+          const gate50 = path.join(temp, 'gate' + shaChar + '.json');
+          writeGate50Receipt(gate50, { manifestSha: bundle.manifestSha, releaseSha: shaChar.repeat(40) });
+          const result = await executeDeploy({ ...opts, manifestDir: dir, gate50 }, deps);
+          const expected = bundle.identities.backend;
+          assert.equal(result.activeRelease.backendImageId, expected.configDigest);
+          assert.equal(result.activeRelease.backendOciManifestDigest, expected.ociManifestDigest);
+          assert.equal(result.activeRelease.backendLoadedStoreId, containerd ? expected.ociManifestDigest : expected.configDigest);
+          assert.equal(result.activeRelease.backendStoreIdentityType, containerd ? 'containerd-oci-manifest-digest' : 'classic-config-digest');
+          assert.equal(lastCompose.backendImage, result.activeRelease.backendLoadedStoreId);
+          assert.equal(lastCompose.frontendImage, result.activeRelease.frontendLoadedStoreId);
+          assert.ok(result.activeRelease.executionTooling.toolingCommitSha);
+        }
+        const rb = await executeRollback({ ...opts, manifestDir: path.join(temp, 'v1'), mode: 'rollback-active' }, deps);
+        assert.equal(rb.status, 'ROLLBACK_PASS');
+        assert.equal(rb.activeRelease.backendImageId, bundles[0].identities.backend.configDigest);
+        assert.equal(rb.activeRelease.backendOciManifestDigest, bundles[0].identities.backend.ociManifestDigest);
+        assert.equal(rb.activeRelease.backendLoadedStoreId, lastCompose.backendImage);
+        assert.equal(rb.activeRelease.frontendLoadedStoreId, lastCompose.frontendImage);
+        assert.equal(rb.dbAction, 'NONE_NO_RESTORE_OR_DROP');
+        assert.equal(fs.existsSync(opts.lockFile), false);
+        // Legacy string argument is still strictly verified, never blindly accepted.
+        const identity = bundles[0].identities.backend;
+        const direct = mockStoreLoader(containerd)(path.join(temp, 'v1', 'edutrack-backend.tar'), identity.configDigest, 'backend');
+        assert.equal(direct.configDigest, identity.configDigest);
+      } finally { fs.rmSync(temp, { recursive: true, force: true }); }
+    });
+  }
+});
+
+test('portable identity negative controls fail before Compose for both deploy and rollback, preserving active state and releasing lock', async t => {
+  const cases = [
+    ['unknown loaded ID', {}, img => { img.Id = 'sha256:' + 'f'.repeat(64); }, 'DEPLOY_IMAGE_ID_MISMATCH_BACKEND'],
+    ['wrong loaded platform', {}, img => { img.Architecture = 'amd64'; }, 'DEPLOY_LOADED_PLATFORM_MISMATCH_BACKEND'],
+    ['wrong loaded layers', {}, img => { img.RootFS.Layers.reverse(); }, 'DEPLOY_LOADED_LAYERS_MISMATCH_BACKEND'],
+    ['wrong loaded descriptor', {}, img => { img.Descriptor.digest = 'sha256:' + 'f'.repeat(64); }, 'DEPLOY_IMAGE_ID_MISMATCH_BACKEND'],
+    ['wrong expected config', { legacy: true, changeService: svc => { svc.imageId = 'sha256:' + 'f'.repeat(64); } }, null, 'ARCHIVE_EXPECTED_CONFIG_MISMATCH'],
+    ['wrong archive platform', { legacy: true, fixtureOptions: { platform: 'linux/amd64' } }, null, 'ARCHIVE_PLATFORM_MISMATCH'],
+    ['wrong recorded OCI identity', { changeService: svc => { svc.imageIdentity.ociManifestDigest = 'sha256:' + 'f'.repeat(64); } }, null, 'DEPLOY_ARCHIVE_IDENTITY_MISMATCH_BACKEND'],
+    ['ambiguous index', { fixtureOptions: { indexChanges: idx => idx.manifests.push(idx.manifests[0]) } }, null, 'ARCHIVE_AMBIGUOUS_INDEX'],
+    ['ambiguous Docker manifest', { fixtureOptions: { dockerChanges: d => d.push(d[0]) } }, null, 'ARCHIVE_AMBIGUOUS_DOCKER_MANIFEST'],
+    ['duplicate entries', { fixtureOptions: { mutateEntries: e => e.push(e[0]) } }, null, 'ARCHIVE_DUPLICATE_ENTRY'],
+    ['Docker cross-check', { fixtureOptions: { dockerChanges: d => d[0].Layers.reverse() } }, null, 'ARCHIVE_LAYERS_CROSSCHECK_MISMATCH'],
+    ...[['manifest', 2], ['config', 3], ['layer', 4]].map(([kind, at]) => [
+      'tampered ' + kind, { fixtureOptions: { mutateEntries: e => { e[at].data = Buffer.from(e[at].data); e[at].data[0] ^= 1; } } }, null,
+      'ARCHIVE_' + kind.toUpperCase() + '_DIGEST_MISMATCH',
+    ]),
+  ];
+  for (const [name, bundleOptions, changeInspect, code] of cases) await t.test(name, async () => {
+    const temp = makeTempDir('edutrack-portable-negative-');
+    try {
+      const dir = path.join(temp, 'bad');
+      const bad = createPortableBundle(dir, bundleOptions);
+      const envFile = path.join(temp, 'runtime.env'); writePrivateEnv(envFile);
+      const gate50 = path.join(temp, 'gate.json'); writeGate50Receipt(gate50, { manifestSha: bad.manifestSha });
+      const opts = { manifestDir: dir, gate50, envFile, stateFile: path.join(temp, 'state.json'),
+        lockFile: path.join(temp, 'target.lock'), httpPort: 5173, composeProject: 'mock-proj', targetAlias: 'mac-quan-demo' };
+      const target = { releaseSha: '1'.repeat(40), manifestSha256: bad.manifestSha, targetPlatform: 'linux/arm64',
+        backendImageId: bad.manifest.services.backend.imageId, frontendImageId: bad.manifest.services.frontend.imageId,
+        migrationsTreeSha: DEFAULT_MIGRATIONS_SHA };
+      let seed = createInitialState('mac-quan-demo');
+      seed = require(COMMON_LIB).recordDeploySuccess(seed, target);
+      seed = require(COMMON_LIB).recordDeploySuccess(seed, { ...target, releaseSha: '2'.repeat(40), manifestSha256: '2'.repeat(64) });
+      let composeCalls = 0;
+      let dockerCalls = 0;
+      const deps = { detectDockerPlatform: () => 'linux/arm64',
+        loadTarAndVerifyImageId: (tar, expected, service) => loadTarAndVerifyImageId(tar, expected, service, (_cmd, args) => {
+          dockerCalls++;
+          if (args[0] === 'load') return 'Loaded image: fixture:loaded\n';
+          const img = dockerInspect(bad.identities[service], true);
+          changeInspect?.(img);
+          return JSON.stringify([img]);
+        }), composeUpRelease: () => { composeCalls++; }, runSmokeChecks: () => assert.fail('must stop before smoke') };
+      for (const action of ['deploy', 'rollback']) {
+        writeReleaseState(opts.stateFile, REPO_ROOT, seed);
+        await assert.rejects(action === 'deploy' ? executeDeploy(opts, deps) : executeRollback({ ...opts, mode: 'rollback-active' }, deps), { code });
+        assert.equal(composeCalls, 0);
+        assert.equal(fs.existsSync(opts.lockFile), false);
+        assert.deepEqual(JSON.parse(fs.readFileSync(opts.stateFile)).activeRelease, seed.activeRelease);
+      }
+      if (code.startsWith('ARCHIVE_') || code.startsWith('DEPLOY_ARCHIVE_')) assert.equal(dockerCalls, 0);
+    } finally { fs.rmSync(temp, { recursive: true, force: true }); }
+  });
+});
+
+test('rollback refuses a recorded OCI digest mismatch even when the legacy config identity matches', async () => {
+  const temp = makeTempDir('edutrack-rollback-oci-');
+  try {
+    const dir = path.join(temp, 'v1'); const v1 = createPortableBundle(dir, { legacy: true });
+    const target = { releaseSha: '1'.repeat(40), manifestSha256: v1.manifestSha, migrationsTreeSha: DEFAULT_MIGRATIONS_SHA,
+      backendImageId: v1.manifest.services.backend.imageId, frontendImageId: v1.manifest.services.frontend.imageId,
+      backendOciManifestDigest: 'sha256:' + 'f'.repeat(64) };
+    let state = require(COMMON_LIB).recordDeploySuccess(createInitialState('mac-quan-demo'), target);
+    state = require(COMMON_LIB).recordDeploySuccess(state, { ...target, releaseSha: '2'.repeat(40) });
+    const stateFile = path.join(temp, 'state.json'); writeReleaseState(stateFile, REPO_ROOT, state);
+    const envFile = path.join(temp, 'runtime.env'); writePrivateEnv(envFile);
+    const lockFile = path.join(temp, 'lock');
+    await assert.rejects(executeRollback({ manifestDir: dir, envFile, stateFile, lockFile,
+      targetAlias: 'mac-quan-demo', composeProject: 'mock-proj', httpPort: 5173, mode: 'rollback-active' }, {
+      detectDockerPlatform: () => 'linux/arm64', loadTarAndVerifyImageId: mockStoreLoader(true),
+      composeUpRelease: () => assert.fail('must not replace containers'),
+    }), { code: 'ROLLBACK_OCI_MANIFEST_MISMATCH' });
+    assert.equal(fs.existsSync(lockFile), false);
+    assert.deepEqual(JSON.parse(fs.readFileSync(stateFile)).activeRelease, state.activeRelease);
+  } finally { fs.rmSync(temp, { recursive: true, force: true }); }
+});
 
 test('validateRuntimeEnvFile unconditionally forbids neon.tech and CLI rejects --allow-neon flag', () => {
   const temp = makeTempDir('edutrack-s8-env-');
@@ -478,7 +639,7 @@ test('deploy.cjs and rollback.cjs enforce cross-arch, DB/schema compatibility, f
 
     const mockDepsPass = {
       detectDockerPlatform: () => 'linux/arm64',
-      loadTarAndVerifyImageId: (_tar, expectedId) => ({ loadedRef: 'loaded:tag', imageId: expectedId }),
+      loadTarAndVerifyImageId: (_tar, expectedId) => ({ loadedRef: 'loaded:tag', imageId: expectedId.imageId }),
       composeUpRelease: () => {},
       runSmokeChecks: async () => ({
         scope: 'POST_DEPLOY_HEALTH_AND_ORIGIN_SMOKE_NOT_FULL_AC',
@@ -734,7 +895,7 @@ test('runtime env rejects in-repo, relative and symlink paths before reading sec
     };
     const seedDeps = {
       detectDockerPlatform: () => 'linux/arm64',
-      loadTarAndVerifyImageId: (_tar, imageId) => ({ imageId }),
+      loadTarAndVerifyImageId: (_tar, identity) => ({ imageId: identity.imageId }),
       composeUpRelease: () => {},
       runSmokeChecks: async () => ({ passed: true, checks: [] }),
     };
@@ -870,7 +1031,7 @@ test('simulated Mac Node darwin/arm64 + Linux/arm64 Docker dry-runs deploy and r
     };
     const seedDeps = {
       detectDockerPlatform: () => 'linux/arm64',
-      loadTarAndVerifyImageId: (_tar, imageId) => ({ imageId }),
+      loadTarAndVerifyImageId: (_tar, identity) => ({ imageId: identity.imageId }),
       composeUpRelease: () => {},
       runSmokeChecks: async () => ({ passed: true, checks: [] }),
     };
@@ -986,7 +1147,7 @@ test('smoke deadline includes response body and releases deploy/rollback locks o
     };
     const deps = {
       detectDockerPlatform: () => 'linux/arm64',
-      loadTarAndVerifyImageId: (_tar, imageId) => ({ imageId }),
+      loadTarAndVerifyImageId: (_tar, identity) => ({ imageId: identity.imageId }),
       composeUpRelease: () => {},
       runSmokeChecks: ({ timeoutMs }) => runSmokeChecks({ baseUrl, timeoutMs }),
     };

@@ -22,7 +22,186 @@ function sha256Buffer(buffer) {
 }
 
 function sha256File(filePath) {
-  return sha256Buffer(fs.readFileSync(filePath));
+  const fd = fs.openSync(filePath, 'r');
+  try {
+    const hash = createHash('sha256');
+    const chunk = Buffer.alloc(1024 * 1024);
+    let bytes;
+    while ((bytes = fs.readSync(fd, chunk, 0, chunk.length, null)) > 0) {
+      hash.update(chunk.subarray(0, bytes));
+    }
+    return hash.digest('hex');
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+const STRICT_DIGEST = /^sha256:[a-f0-9]{64}$/;
+const sameDigests = (a, b) => Array.isArray(a) && Array.isArray(b) &&
+  a.length === b.length && a.every((value, i) => value === b[i]);
+
+/** Read a Docker-save OCI graph without extracting files or buffering layers. */
+function inspectOciArchiveIdentity(tarPath, { expectedPlatform, expectedConfigDigest } = {}) {
+  if (!fs.lstatSync(tarPath).isFile() || fs.lstatSync(tarPath).isSymbolicLink()) fail('ARCHIVE_INVALID_FILE');
+  const fd = fs.openSync(tarPath, 'r');
+  try {
+    const total = fs.fstatSync(fd).size;
+    const chunk = Buffer.alloc(1024 * 1024);
+    const entries = new Map();
+    const seen = new Set();
+    const read = (offset, size) => {
+      if (!Number.isSafeInteger(size) || size < 0 || offset + size > total) fail('ARCHIVE_TRUNCATED');
+      const buf = Buffer.alloc(size);
+      let done = 0;
+      while (done < size) {
+        const n = fs.readSync(fd, buf, done, size - done, offset + done);
+        if (!n) fail('ARCHIVE_TRUNCATED');
+        done += n;
+      }
+      return buf;
+    };
+    const number = text => {
+      if (!/^[0-7]+$/.test(text)) fail('ARCHIVE_INVALID_HEADER');
+      const value = Number.parseInt(text, 8);
+      if (!Number.isSafeInteger(value)) fail('ARCHIVE_INVALID_HEADER');
+      return value;
+    };
+    const field = (buf, start, length) => buf.subarray(start, start + length).toString('utf8').split('\0')[0];
+    const entryName = name => {
+      const canonical = name.replace(/^\.\//, '').replace(/\/$/, '');
+      if (!canonical || canonical.startsWith('/') || /[\\:\0\r\n]/.test(canonical) ||
+          canonical.split('/').some(p => !p || p === '.' || p === '..')) fail('ARCHIVE_UNSAFE_PATH');
+      return canonical;
+    };
+    const hashRange = (offset, size) => {
+      const hash = createHash('sha256');
+      for (let done = 0; done < size;) {
+        const n = fs.readSync(fd, chunk, 0, Math.min(chunk.length, size - done), offset + done);
+        if (!n) fail('ARCHIVE_TRUNCATED');
+        hash.update(chunk.subarray(0, n));
+        done += n;
+      }
+      return `sha256:${hash.digest('hex')}`;
+    };
+    let offset = 0;
+    let pax = null;
+    let ended = false;
+    while (offset + 512 <= total) {
+      const h = read(offset, 512);
+      if (h.every(b => b === 0)) {
+        if (pax || offset + 1024 > total || !read(offset + 512, 512).every(b => b === 0)) fail('ARCHIVE_INVALID_END');
+        for (let p = offset + 1024; p < total;) {
+          const n = fs.readSync(fd, chunk, 0, Math.min(chunk.length, total - p), p);
+          if (!n || !chunk.subarray(0, n).every(b => b === 0)) fail('ARCHIVE_TRAILING_DATA');
+          p += n;
+        }
+        ended = true;
+        break;
+      }
+      const checksum = number(field(h, 148, 8).trim());
+      const actual = h.reduce((sum, b, i) => sum + (i >= 148 && i < 156 ? 32 : b), 0);
+      if (checksum !== actual) fail('ARCHIVE_HEADER_CHECKSUM_MISMATCH');
+      const magic = field(h, 257, 6);
+      if (magic && magic !== 'ustar' && magic !== 'ustar ') fail('ARCHIVE_UNSUPPORTED_HEADER');
+      const type = String.fromCharCode(h[156] || 48);
+      let size = number(field(h, 124, 12).trim());
+      let name = [field(h, 345, 155), field(h, 0, 100)].filter(Boolean).join('/');
+      if (type !== 'x' && pax) {
+        name = pax.path ?? name;
+        if (pax.size !== undefined) {
+          if (!/^\d+$/.test(pax.size)) fail('ARCHIVE_INVALID_PAX');
+          size = Number(pax.size);
+        }
+        pax = null;
+      }
+      name = entryName(name);
+      if (seen.has(name)) fail('ARCHIVE_DUPLICATE_ENTRY');
+      seen.add(name);
+      if (seen.size > 100000 || !Number.isSafeInteger(size) || size < 0) fail('ARCHIVE_LIMIT_EXCEEDED');
+      const dataOffset = offset + 512;
+      if (dataOffset + Math.ceil(size / 512) * 512 > total) fail('ARCHIVE_TRUNCATED');
+      if (type === 'x') {
+        if (pax || size > 1024 * 1024) fail('ARCHIVE_INVALID_PAX');
+        const buf = read(dataOffset, size);
+        pax = Object.create(null);
+        for (let p = 0; p < buf.length;) {
+          const space = buf.indexOf(32, p);
+          const lenText = buf.subarray(p, space).toString('ascii');
+          if (space < p || !/^[1-9]\d*$/.test(lenText)) fail('ARCHIVE_INVALID_PAX');
+          const length = Number(lenText);
+          if (!Number.isSafeInteger(length) || length <= space - p + 2 || p + length > buf.length || buf[p + length - 1] !== 10) fail('ARCHIVE_INVALID_PAX');
+          const record = buf.subarray(space + 1, p + length - 1).toString('utf8');
+          const eq = record.indexOf('=');
+          if (eq <= 0) fail('ARCHIVE_INVALID_PAX');
+          const key = record.slice(0, eq);
+          if (key in pax || /sparse|linkpath/i.test(key)) fail('ARCHIVE_INVALID_PAX');
+          pax[key] = record.slice(eq + 1);
+          p += length;
+        }
+      } else if (type === '0') {
+        entries.set(name, { offset: dataOffset, size, digest: /^blobs\/sha256\/[a-f0-9]{64}$/.test(name) ? hashRange(dataOffset, size) : null });
+      } else if (type !== '5' || size !== 0) {
+        fail('ARCHIVE_UNSUPPORTED_ENTRY_TYPE');
+      }
+      offset = dataOffset + Math.ceil(size / 512) * 512;
+    }
+    if (!ended) fail('ARCHIVE_INVALID_END');
+    const json = name => {
+      const entry = entries.get(name);
+      if (!entry || entry.size > 8 * 1024 * 1024) fail('ARCHIVE_INVALID_JSON_ENTRY');
+      try { return JSON.parse(read(entry.offset, entry.size).toString('utf8')); }
+      catch { fail('ARCHIVE_INVALID_JSON'); }
+    };
+    const descriptor = (d, kind) => {
+      if (!d || !STRICT_DIGEST.test(d.digest) || !Number.isSafeInteger(d.size) || d.size < 0) fail(`ARCHIVE_${kind}_DIGEST_MISMATCH`);
+      const name = `blobs/sha256/${d.digest.slice(7)}`;
+      const entry = entries.get(name);
+      if (!entry || entry.size !== d.size || entry.digest !== d.digest) fail(`ARCHIVE_${kind}_DIGEST_MISMATCH`);
+      return name;
+    };
+    const index = json('index.json');
+    const docker = json('manifest.json');
+    if (!Array.isArray(index?.manifests) || index.manifests.length !== 1) fail('ARCHIVE_AMBIGUOUS_INDEX');
+    if (!Array.isArray(docker) || docker.length !== 1) fail('ARCHIVE_AMBIGUOUS_DOCKER_MANIFEST');
+    const selected = index.manifests[0];
+    const manifest = json(descriptor(selected, 'MANIFEST'));
+    if (manifest?.manifests || /index|manifest.list/.test(selected.mediaType || '')) fail('ARCHIVE_UNSUPPORTED_NESTED_INDEX');
+    if (index.schemaVersion !== 2 || manifest?.schemaVersion !== 2 || selected.mediaType !== 'application/vnd.oci.image.manifest.v1+json' ||
+        manifest.mediaType !== 'application/vnd.oci.image.manifest.v1+json' || manifest.config?.mediaType !== 'application/vnd.oci.image.config.v1+json') fail('ARCHIVE_UNSUPPORTED_MEDIA_TYPE');
+    const configName = descriptor(manifest.config, 'CONFIG');
+    if (!Array.isArray(manifest.layers) || !manifest.layers.length) fail('ARCHIVE_INVALID_LAYERS');
+    const layerNames = manifest.layers.map(layer => {
+      if (!['application/vnd.oci.image.layer.v1.tar', 'application/vnd.oci.image.layer.v1.tar+gzip', 'application/vnd.oci.image.layer.v1.tar+zstd'].includes(layer?.mediaType)) fail('ARCHIVE_UNSUPPORTED_MEDIA_TYPE');
+      return descriptor(layer, 'LAYER');
+    });
+    if (docker[0]?.Config !== configName) fail('ARCHIVE_CONFIG_CROSSCHECK_MISMATCH');
+    if (!sameDigests(docker[0]?.Layers, layerNames)) fail('ARCHIVE_LAYERS_CROSSCHECK_MISMATCH');
+    // Also reject mismatched unreferenced content-addressed blobs.
+    for (const [name, entry] of entries) {
+      if (entry.digest && entry.digest !== `sha256:${name.slice('blobs/sha256/'.length)}`) fail('ARCHIVE_BLOB_DIGEST_MISMATCH');
+    }
+    const config = json(configName);
+    const platform = normalizePlatform(config?.os, config?.architecture);
+    if (!SUPPORTED_PLATFORMS.includes(platform) || (expectedPlatform && platform !== expectedPlatform) ||
+        (selected.platform && normalizePlatform(selected.platform.os, selected.platform.architecture) !== platform)) fail('ARCHIVE_PLATFORM_MISMATCH');
+    const rootfsDiffIds = config.rootfs?.diff_ids;
+    if (config.rootfs?.type !== 'layers' || !Array.isArray(rootfsDiffIds) || rootfsDiffIds.length !== manifest.layers.length || !rootfsDiffIds.every(d => STRICT_DIGEST.test(d))) fail('ARCHIVE_INVALID_ROOTFS_DIFF_IDS');
+    manifest.layers.forEach((layer, i) => {
+      if (layer.mediaType === 'application/vnd.oci.image.layer.v1.tar' && rootfsDiffIds[i] !== layer.digest) fail('ARCHIVE_UNCOMPRESSED_DIFF_ID_MISMATCH');
+    });
+    if (expectedConfigDigest && manifest.config.digest !== expectedConfigDigest) fail('ARCHIVE_EXPECTED_CONFIG_MISMATCH');
+    return { configDigest: manifest.config.digest, ociManifestDigest: selected.digest, platform,
+      rootfsDiffIds, layerDigests: manifest.layers.map(l => l.digest), repoTags: docker[0].RepoTags || [] };
+  } finally { fs.closeSync(fd); }
+}
+
+function verifyLoadedImageIdentity(img, identity, codePrefix) {
+  if (normalizePlatform(img?.Os, img?.Architecture) !== identity.platform) fail(`${codePrefix}_PLATFORM_MISMATCH`);
+  if (!sameDigests(img?.RootFS?.Layers, identity.rootfsDiffIds)) fail(`${codePrefix}_LAYERS_MISMATCH`);
+  if (img?.Descriptor && img.Descriptor.digest !== identity.ociManifestDigest) fail(`${codePrefix}_ID_MISMATCH`);
+  if (img?.Id === identity.configDigest) return 'classic-config-digest';
+  if (img?.Id === identity.ociManifestDigest) return 'containerd-oci-manifest-digest';
+  fail(`${codePrefix}_ID_MISMATCH`);
 }
 
 /**
@@ -105,6 +284,14 @@ function evaluateDeployability({
     const svc = services?.[svcName];
     if (!svc || !/^sha256:[a-f0-9]{64}$/.test(String(svc.imageId ?? ''))) {
       blockingReasons.push(`MISSING_IMAGE_ID_${tag}`);
+    }
+    if (svc && Object.hasOwn(svc, 'imageIdentity')) {
+      const id = svc.imageIdentity;
+      if (!id || id.configDigest !== svc.imageId || !STRICT_DIGEST.test(id.ociManifestDigest) ||
+          !SUPPORTED_PLATFORMS.includes(id.platform) || id.platform !== svc.targetPlatform ||
+          !Array.isArray(id.rootfsDiffIds) || !id.rootfsDiffIds.length || !id.rootfsDiffIds.every(d => STRICT_DIGEST.test(d))) {
+        blockingReasons.push(`INVALID_IMAGE_IDENTITY_${tag}`);
+      }
     }
     const tar = svc?.tarArchive;
     const validTar =
@@ -335,6 +522,13 @@ function summarizeRelease(release) {
     dbTargetFingerprint: release.dbTargetFingerprint || null,
     backendImageId: release.backendImageId || null,
     frontendImageId: release.frontendImageId || null,
+    backendOciManifestDigest: release.backendOciManifestDigest || null,
+    frontendOciManifestDigest: release.frontendOciManifestDigest || null,
+    backendLoadedStoreId: release.backendLoadedStoreId || null,
+    frontendLoadedStoreId: release.frontendLoadedStoreId || null,
+    backendStoreIdentityType: release.backendStoreIdentityType || null,
+    frontendStoreIdentityType: release.frontendStoreIdentityType || null,
+    executionTooling: release.executionTooling || null,
     backendRegistryDigest: release.backendRegistryDigest || null,
     frontendRegistryDigest: release.frontendRegistryDigest || null,
   };
@@ -918,8 +1112,19 @@ function detectDockerPlatform(execImpl = execFileSync) {
   return normalizePlatform(osPart, archPart);
 }
 
-function loadTarAndVerifyImageId(tarPath, expectedImageId, serviceName, execImpl = execFileSync) {
+function loadTarAndVerifyImageId(tarPath, expectedIdentity, serviceName, execImpl = execFileSync) {
+  const expected = typeof expectedIdentity === 'string' ? { imageId: expectedIdentity } : expectedIdentity;
+  const tag = serviceName.toUpperCase();
+  if (!STRICT_DIGEST.test(expected?.imageId)) fail(`DEPLOY_INVALID_IMAGE_ID_${tag}`);
+  const identity = inspectOciArchiveIdentity(tarPath, {
+    expectedConfigDigest: expected.imageId, expectedPlatform: expected.targetPlatform,
+  });
+  const recorded = expected.imageIdentity;
+  if (Object.hasOwn(expected, 'imageIdentity') && recorded !== undefined &&
+      (!recorded || recorded.configDigest !== identity.configDigest || recorded.ociManifestDigest !== identity.ociManifestDigest ||
+       recorded.platform !== identity.platform || !sameDigests(recorded.rootfsDiffIds, identity.rootfsDiffIds))) fail(`DEPLOY_ARCHIVE_IDENTITY_MISMATCH_${tag}`);
   const output = String(execImpl('docker', ['load', '-i', tarPath], { encoding: 'utf8' }) || '');
+  if ((output.match(/^Loaded image(?: ID)?:/gm) || []).length !== 1) fail(`DEPLOY_DOCKER_LOAD_UNEXPECTED_OUTPUT_${tag}`);
   const refMatch =
     output.match(/Loaded image:\s*([^\r\n]+)/i) ||
     output.match(/Loaded image ID:\s*(sha256:[a-f0-9]{64})/i);
@@ -927,16 +1132,18 @@ function loadTarAndVerifyImageId(tarPath, expectedImageId, serviceName, execImpl
     fail(`DEPLOY_DOCKER_LOAD_UNEXPECTED_OUTPUT_${serviceName.toUpperCase()}`);
   }
   const loadedRef = refMatch[1].trim();
-  const actualId = String(
-    execImpl('docker', ['image', 'inspect', '--format', '{{.Id}}', loadedRef], { encoding: 'utf8' }) || ''
-  ).trim();
-  if (actualId !== expectedImageId) {
-    fail(
-      `DEPLOY_IMAGE_ID_MISMATCH_${serviceName.toUpperCase()}`,
-      `expected=${expectedImageId} actual=${actualId}`
-    );
+  let images;
+  try { images = JSON.parse(execImpl('docker', ['image', 'inspect', loadedRef], { encoding: 'utf8' })); }
+  catch { fail(`DEPLOY_IMAGE_INSPECT_INVALID_${tag}`); }
+  if (!Array.isArray(images) || images.length !== 1) fail(`DEPLOY_IMAGE_INSPECT_INVALID_${tag}`);
+  const img = images[0];
+  let storeIdentityType;
+  try { storeIdentityType = verifyLoadedImageIdentity(img, identity, 'DEPLOY_LOADED'); }
+  catch (err) {
+    if (err.code === 'DEPLOY_LOADED_ID_MISMATCH') fail(`DEPLOY_IMAGE_ID_MISMATCH_${tag}`);
+    fail(`${err.code}_${tag}`);
   }
-  return { loadedRef, imageId: actualId };
+  return { loadedRef, imageId: img.Id, storeIdentityType, ...identity };
 }
 
 function composeUpRelease(
@@ -982,6 +1189,8 @@ module.exports = {
   fail,
   sha256Buffer,
   sha256File,
+  inspectOciArchiveIdentity,
+  verifyLoadedImageIdentity,
   redactSecrets,
   formatCliError,
   isPinnedImageRef,
