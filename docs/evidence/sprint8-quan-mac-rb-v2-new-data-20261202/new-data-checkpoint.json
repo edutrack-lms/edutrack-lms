@@ -1,0 +1,238 @@
+{
+  "kind": "MAC_ONLY_USER_SELECTED_CURRENT_DATA_CHECKPOINT",
+  "sourceActiveApplicationSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "sourceActiveManifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+  "candidateApplicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "sourceSystemIdentifier": "7714659244597366818",
+  "frozenAt": "2026-12-02T15:06:37.170Z",
+  "database": "edutrack_s7_local_test",
+  "files": {
+    "database.dump.aesgcm": {
+      "bytes": 50194,
+      "sha256": "109bfc13da5efb61020805a50c16fc66619d13f6e048b87131eb1e385e9c697c"
+    },
+    "encryption.json": {
+      "bytes": 352,
+      "sha256": "4175370d474caaefce874ebe98159bdc230fc7601a8aceec3d014dba71516dde"
+    },
+    "roles-without-passwords.sql": {
+      "bytes": 802,
+      "sha256": "f6cc48ed2234feb2db589639dac97ad551a5db34cad7660e6d86cede9a5ea8c4"
+    },
+    "frozen-catalog-data.json": {
+      "bytes": 83933,
+      "sha256": "9befbf6d3bd1aca81a7dc64e845463807dab7f8f11e387f64216d97415dfa8da"
+    },
+    "source-support.tar": {
+      "bytes": 51200,
+      "sha256": "5b85d63dbb16e46a0ea8d71178972257e5d101248f5596db560da92d0885d4aa"
+    },
+    "educational-video.mp4": {
+      "bytes": 2047778,
+      "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245"
+    },
+    "media-nginx.conf": {
+      "bytes": 974,
+      "sha256": "835c6b422448ade95cc32b6b4f86d6de598c3bac6ef52baa7234f6da6348ed85"
+    },
+    "media-fixture-ledger.json": {
+      "bytes": 984,
+      "sha256": "7cad97390b5bc2112d85bfd88a491b7d6a4711662d1d5c3ae16e3097cec788f0"
+    }
+  },
+  "snapshotConsistent": true,
+  "encryptedDump": true,
+  "catalogAclRolesMatchHistoricalCheckpoint": true,
+  "globalPublicDefaultAclEntries": 0,
+  "outsiderPrestate": {
+    "enrollments": 0,
+    "quiz_attempts": 0,
+    "progress_rows": 0
+  },
+  "retention": "UNTIL_QUAN_REQUESTS_DELETE_NO_AUTO_PRUNE",
+  "location": "THIS_MAC_ONLY",
+  "rpo": "EXACT_USER_SELECTED_NEW_FROZEN_DATASET",
+  "rtoTargetSeconds": 900,
+  "restoreOfThisCheckpoint": "NOT_RUN",
+  "gate50V2Approved": false,
+  "checkpointManifestSha256": "bf8aa37bd62316d31e5974582dabb261e0ff2b755db239b413a85a3563cb19e7",
+  "data": [
+    {
+      "table": "analytics_snapshots",
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "answer_options",
+      "count": 15,
+      "sha256": "4aa21553827ef204b5b13034ed4afd203d18f776b5c7f3195c6b9976ec98d75d"
+    },
+    {
+      "table": "answers",
+      "count": 14,
+      "sha256": "a45affcb06a92c093838cf38277e9785960fba0f1ce8baf48570d5eb6d843f07"
+    },
+    {
+      "table": "audit_logs",
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "courses",
+      "count": 2,
+      "sha256": "eb17b33f9484d3ae5243cd97f45c0e6ffcc818658bd232e3b8cc2ab5ca9e56a9"
+    },
+    {
+      "table": "enrollments",
+      "count": 6,
+      "sha256": "bf2cf141aef405ccf09a4131cb01ccbe07f577b8b56befe144a0e92094713627"
+    },
+    {
+      "table": "lesson_progress",
+      "count": 10,
+      "sha256": "7bbdc3e032006665a6d5c2a8fa498b89232cedfec56db2e38e74c982ca951178"
+    },
+    {
+      "table": "lessons",
+      "count": 5,
+      "sha256": "244d8a8c912fd1091e30e5019b209f6ce26b2e4ab599b6330ee38fa7801376b5"
+    },
+    {
+      "table": "modules",
+      "count": 2,
+      "sha256": "0009d79d0bb760cac01031bcf7ae1531aaadb4ea911fc07c4df418b2198a7ccc"
+    },
+    {
+      "table": "options",
+      "count": 5,
+      "sha256": "1797a17196126386e2ca63f3f007db5b7b05953bb8fbf268d471f635abb23b19"
+    },
+    {
+      "table": "questions",
+      "count": 2,
+      "sha256": "c1436c635cd754f356092aeb49c7df661554c7bb8a5af2e5ebd5d9a0753747cf"
+    },
+    {
+      "table": "quizzes",
+      "count": 2,
+      "sha256": "815ac5560fe707ecb337813095e09ce4362d4b206ae037c77b0c58da18f276a1"
+    },
+    {
+      "table": "submissions",
+      "count": 8,
+      "sha256": "a2cd4761fdb4dc94d7322d8e17faed85aad3f71fe86210443ba2861895a4b8fb"
+    },
+    {
+      "table": "users",
+      "count": 10,
+      "sha256": "77b7c52804b794e9c8bc9256f673d8d1ab199a70e723e3a38b69ca21a880cd02"
+    },
+    {
+      "table": "video_assets",
+      "count": 2,
+      "sha256": "c8421f223c0f0ec89b24650da3a059221559423dee9350066f962d2870557070"
+    },
+    {
+      "table": "watch_sessions",
+      "count": 2,
+      "sha256": "dd3607f771a2ad1bc50bfacd05dd26b223d94b2ea1e703598af6998940d624c6"
+    }
+  ],
+  "dataDeltaFromV1": [
+    {
+      "table": "answer_options",
+      "before": {
+        "table": "answer_options",
+        "count": 7,
+        "sha256": "7bb46801d80d84259490715e29d5c5cc75749a6488578a1c047b2659dc7d4014"
+      },
+      "now": {
+        "table": "answer_options",
+        "count": 15,
+        "sha256": "4aa21553827ef204b5b13034ed4afd203d18f776b5c7f3195c6b9976ec98d75d"
+      }
+    },
+    {
+      "table": "answers",
+      "before": {
+        "table": "answers",
+        "count": 8,
+        "sha256": "25cbb4a6b37539c890ab994c3ce2e0e661a7c8a5d68ccd0ed80d44ec1b80c636"
+      },
+      "now": {
+        "table": "answers",
+        "count": 14,
+        "sha256": "a45affcb06a92c093838cf38277e9785960fba0f1ce8baf48570d5eb6d843f07"
+      }
+    },
+    {
+      "table": "enrollments",
+      "before": {
+        "table": "enrollments",
+        "count": 5,
+        "sha256": "6df3262ef66078771ae37c6045bc1475dd0d8d7df2f27431ef869e95215d0b69"
+      },
+      "now": {
+        "table": "enrollments",
+        "count": 6,
+        "sha256": "bf2cf141aef405ccf09a4131cb01ccbe07f577b8b56befe144a0e92094713627"
+      }
+    },
+    {
+      "table": "lesson_progress",
+      "before": {
+        "table": "lesson_progress",
+        "count": 7,
+        "sha256": "3126944a11fbcae944592ce7a68b6772cac9eb0d258e39af0b9028f5fe9c58e8"
+      },
+      "now": {
+        "table": "lesson_progress",
+        "count": 10,
+        "sha256": "7bbdc3e032006665a6d5c2a8fa498b89232cedfec56db2e38e74c982ca951178"
+      }
+    },
+    {
+      "table": "submissions",
+      "before": {
+        "table": "submissions",
+        "count": 5,
+        "sha256": "cf92673dd98c0c9b08a08ff6b4fe2c5ce485c9115a855d22a800d8c87e54a1f6"
+      },
+      "now": {
+        "table": "submissions",
+        "count": 8,
+        "sha256": "a2cd4761fdb4dc94d7322d8e17faed85aad3f71fe86210443ba2861895a4b8fb"
+      }
+    },
+    {
+      "table": "users",
+      "before": {
+        "table": "users",
+        "count": 9,
+        "sha256": "4f5698d9bbfb66cc2d027a6356bc1f7dae61ca7fb2a19f0ea706ae812071c8fd"
+      },
+      "now": {
+        "table": "users",
+        "count": 10,
+        "sha256": "77b7c52804b794e9c8bc9256f673d8d1ab199a70e723e3a38b69ca21a880cd02"
+      }
+    },
+    {
+      "table": "watch_sessions",
+      "before": {
+        "table": "watch_sessions",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "now": {
+        "table": "watch_sessions",
+        "count": 2,
+        "sha256": "dd3607f771a2ad1bc50bfacd05dd26b223d94b2ea1e703598af6998940d624c6"
+      }
+    }
+  ],
+  "oldCheckpointAndDatabasePreserved": true,
+  "newApplicationDeployed": false,
+  "writesToSourceDatabase": 0,
+  "backupBytes": 50194
+}

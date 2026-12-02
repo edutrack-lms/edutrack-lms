@@ -1,0 +1,42 @@
+{
+  "kind": "EDUTRACK_GATE50_RECEIPT",
+  "gate50Approved": false,
+  "operatorVerified": true,
+  "verifiedBy": "Nguyen Minh Quan — actual operator; new selected-data/V2 binding peer PENDING",
+  "verifiedAtUtc": "2026-12-02T15:19:56.908Z",
+  "targetAlias": "quan-mac-demo-20261202",
+  "composeProject": "edutrack-release-mac-20261202",
+  "targetPlatform": "linux/arm64",
+  "dbName": "edutrack_s7_local_test",
+  "dbHost": "database",
+  "dbPort": 5432,
+  "dbSchema": "public",
+  "dbRole": "edutrack_local_runtime",
+  "dbTargetFingerprint": "81cbc19cf4f026f866a1afe2467cd9a04b5e36874ba48ee610ba65e1b92eff67",
+  "schemaFingerprint": "671e473c3b2ee7f15845897581a8d0eddb0bae42",
+  "releaseSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+  "backupSha256": "109bfc13da5efb61020805a50c16fc66619d13f6e048b87131eb1e385e9c697c",
+  "checkpointBaselineSha256": "9befbf6d3bd1aca81a7dc64e845463807dab7f8f11e387f64216d97415dfa8da",
+  "checkpointManifestSha256": "bf8aa37bd62316d31e5974582dabb261e0ff2b755db239b413a85a3563cb19e7",
+  "recoveryKitManifestSha256": "68b05cb3cab49c67f9ea1262b1190fb4f0ba88d0d2b32138b642a10389c0e1dd",
+  "mediaSha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+  "recoveryVerificationReadySeconds": 13.059074833989143,
+  "wholeOperatorExitSeconds": 13.987232750048861,
+  "recoveryScope": "Same Mac with OS/Docker/Node/Python ready and warm image cache; kit authentication, decrypt/load, new cluster/roles/DB restore, full comparison including global/public default ACL, preflight, production-entrypoint app, kit-restored media GET/Range, gateway and mutation ledger, bookkeeping. Excludes kit preparation and subsequent retained-target stop.",
+  "independentPeer": "PENDING_V2_AND_NEW_DATA_BINDING",
+  "sourceActiveApplicationAtSnapshot": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "userSelectedCurrentData": true,
+  "releaseTargetAccepted": false,
+  "outsiderPrestate": {
+    "enrollments": 0,
+    "quiz_attempts": 0,
+    "progress_rows": 0
+  },
+  "remaining": [
+    "Independent peer of exact new data/checkpoint/operator/artifact/target bindings",
+    "Explicit owner Gate50 V2 approval",
+    "Actual live V1-V2-V1 R-B and final V2 redeploy",
+    "A04/A05/A07 Mac browser/audio/UI acceptance"
+  ]
+}

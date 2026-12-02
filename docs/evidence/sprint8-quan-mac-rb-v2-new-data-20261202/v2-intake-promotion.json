@@ -1,0 +1,40 @@
+{
+  "status": "V2_MAC_PROMOTED_AND_VALIDATED",
+  "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "executionToolingSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "rawManifestSha256": "9abd90ba63228bb8efb29f133d5f9ba197f72fb711f6945817cf226f318b403f",
+  "macManifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+  "taiPromotedManifestNotUsed": "44c5580d0180a08b9600ff8df2aef771479d2975d03f3dbb83ba1ce87b24e1f8",
+  "ciRun": 46899598924,
+  "attempt": 1,
+  "jobId": 143525237846,
+  "rebuildPerformed": false,
+  "tarBytesUnchanged": true,
+  "services": {
+    "backend": {
+      "v1ConfigDigest": "sha256:6ea665618941925f184edf1f223154c1ab5a19cf49fef75ffe5b46b9dc877587",
+      "v2ConfigDigest": "sha256:38c0c6cc5dca12b9011e38f2187f0d93063f71a51980441e56c7fd84678d83b9",
+      "v2Tar": {
+        "file": "edutrack-backend-linux-arm64.tar",
+        "bytes": 264773632,
+        "sha256": "cc99266a7841bfb6901ea6567d7d34ef67d2411d02ca5a5202e7c30d8da6a269"
+      },
+      "baseImageUnchanged": true
+    },
+    "frontend": {
+      "v1ConfigDigest": "sha256:211e90553dfc23edc2c1a2a3b3fdf55675beffb2a8aeece08e44a316e12d4b6a",
+      "v2ConfigDigest": "sha256:849fb4549a227c9803bf91304ec4c93cd2113c28c697cd1d2fd69da5a574989f",
+      "v2Tar": {
+        "file": "edutrack-frontend-linux-arm64.tar",
+        "bytes": 70056448,
+        "sha256": "1210c8ae006f10152b24386b5c82872c0fc06616f1d692d489d0fe848aaf163c"
+      },
+      "baseImageUnchanged": true
+    }
+  },
+  "threeSourceTreesUnchanged": true,
+  "twoLockfilesUnchanged": true,
+  "toolingFilesMatchCIManifest": true,
+  "gate50V2Approved": false,
+  "deployed": false
+}

@@ -1,0 +1,99 @@
+{
+  "status": "V2_ACTUAL_MAC_LOADER_AND_NATIVE_COMPONENTS_PASS",
+  "atUtc": "2026-12-02T15:17:02.053Z",
+  "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "macManifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+  "executionTooling": {
+    "toolingCommitSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+    "toolingDirty": false,
+    "files": {
+      "deploy/release/backend.Dockerfile": "e240f3c3dd1a6ef100790760be4df9f16dbcc6453b465efc72f8fa657a24e4fd",
+      "deploy/release/frontend.Dockerfile": "5602d0bb5d06bcdfe2a0acf34444bbb04704ce328822b8454035d2df7acb34d4",
+      "deploy/release/nginx.conf": "7d1b37b074fc66be9a1c43c3ee12f248b7de4fed90f69860be8796b137864f44",
+      "deploy/release/docker-compose.release.yml": "743514ebcefbad956daaeebea2b14e80cf6d886bfeaf5f0787b654dbed61ce9f",
+      "deploy/release/docker-compose.ci-db.yml": "8cbdfb912162bce02aaab45dc8cb8503990cff887dee58f3ed32647bc592bbf5",
+      "scripts/release/lib/release-common.cjs": "8417ed6b45d9e8e9e55adad0e7d42ef282cdf4713699c4cf70b6ef722ccd356b",
+      "scripts/release/build-manifest.cjs": "1f8099bb4377b198daa67e4773afbe683779359e1e74d946599bf7c59118b224",
+      "scripts/release/promote-manifest.cjs": "914043a5343c2999a31b9839ac853d12d9a2a1b33642ed25c35d31df183f841b",
+      "scripts/release/smoke.cjs": "4d09f70774b80f95d4e1362b69ace5cfd8139978abb204b6b4096ecf9109d67d",
+      "scripts/release/deploy.cjs": "17e0fe2ee2ef790b436261f2da0d3eea1625f6b0e4b7ab17dc638ee28112af63",
+      "scripts/release/rollback.cjs": "839b92507207ce559c294e573b4d6065c5fd32fcf5f4ab7038efbcd1e471c82c"
+    }
+  },
+  "bindings": {
+    "backend": {
+      "configDigest": "sha256:38c0c6cc5dca12b9011e38f2187f0d93063f71a51980441e56c7fd84678d83b9",
+      "ociManifestDigest": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+      "loadedStoreId": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+      "storeIdentityType": "containerd-oci-manifest-digest",
+      "platform": "linux/arm64",
+      "rootfsDiffIds": [
+        "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+        "sha256:a788a0f7aa20039aeb35d96e274ee8d82ff8ad15da8854167319c64905d6a786",
+        "sha256:25015668cdc26f28fa673e72f49e6a29eaab31ec8f871fcd1558703bd89f7641",
+        "sha256:3a4a6ec3cce995be12c3003ae0b405c55d0b575a63831f4370e3a8dffaaa722b",
+        "sha256:db664d2956e08a7a1aa89d5f08e11da9d92366e788006a2f2dec723523e3a0af",
+        "sha256:4d6169b94e2ece481e6a900fbbea025063dc29d70a7bbad57fdf5bc1a91aeddc",
+        "sha256:b97b83e956a756305418b1c3dd8c9c0a37426985a3ed8be3ae78200f78f0c9cf",
+        "sha256:3034c9a050fe3ce3ea95e338190e821432b1b6f3ad080886d975dc3e1b3af301",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:2f284f2fc9010119edae53396395bb3d5630d20961e0640f69cb60ca8de3e8aa",
+        "sha256:905d858180efc90dea60cfddc6608f621019bdc168ac76ab1ba8bf67d72d01b6"
+      ],
+      "tarSha256": "cc99266a7841bfb6901ea6567d7d34ef67d2411d02ca5a5202e7c30d8da6a269",
+      "loadAction": "REUSED_ALREADY_LOADED_V2_IMAGE"
+    },
+    "frontend": {
+      "configDigest": "sha256:849fb4549a227c9803bf91304ec4c93cd2113c28c697cd1d2fd69da5a574989f",
+      "ociManifestDigest": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8",
+      "loadedStoreId": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8",
+      "storeIdentityType": "containerd-oci-manifest-digest",
+      "platform": "linux/arm64",
+      "rootfsDiffIds": [
+        "sha256:3d971ddbca237031066ab6609a11ae2e9e5b109da24d5c5d94d2e584dd94bd54",
+        "sha256:280ac48ffb23b2a6a514555160c4f0347c1711057102f1d5511eb85f687d444f",
+        "sha256:76fbf1f0e7fbe432b3f09690c4742721aa210a7dccd9b4b3b71dd9ade163a05f",
+        "sha256:0a4de2b893489a3bd6c71e05084b77a10e8bcde1c7526ebb44faf347e0d9b2dc",
+        "sha256:be116a311f2833bfb6b05f86ebd394a052ad959a5e7e51b36de280be3ec02959",
+        "sha256:152a5a0b288b44ba0ec5eb9bbcd09abbbdd1ee8178f6d61f51a956a545cd7985",
+        "sha256:acd83312974651a24ba62db1786cc2c1d1218322937918e65fb3bdc7fc20d77a",
+        "sha256:f4a22bd1191b7ae578d70d14bf02acacb0a2ce804299149f3578c51aff739ce4",
+        "sha256:519dc7ba6377026918f46aefe75e709577aca7bc1d00a7ccb948f778c7245974",
+        "sha256:c1b8884615c7e1f97ad0ea5e95068002e1eb1253063b0cb0ae7781e5e812dd2d",
+        "sha256:bf48c40125ae15aeb144eac89f83b241f091c1ed246aa85cc5bea854e2062971"
+      ],
+      "tarSha256": "1210c8ae006f10152b24386b5c82872c0fc06616f1d692d489d0fe848aaf163c",
+      "loadAction": "REUSED_ALREADY_LOADED_V2_IMAGE"
+    }
+  },
+  "backend": {
+    "status": "PASS",
+    "platform": "linux",
+    "arch": "arm64",
+    "node": "v22.23.5",
+    "bcrypt": "6.0.0",
+    "pg": "8.23.0",
+    "cost": 12,
+    "correctAccepted": true,
+    "wrongRejected": true,
+    "dotEnvAbsent": true,
+    "defaultNodeCompileCacheDir": null
+  },
+  "frontend": {
+    "nginxConfigTest": "PASS",
+    "nginxConfigSha256": "7d1b37b074fc66be9a1c43c3ee12f248b7de4fed90f69860be8796b137864f44"
+  },
+  "network": "none",
+  "nginxProbeUser": "101:101",
+  "nginxProbeTmpfsOwner": "101:101",
+  "priorComponentProbeFailure": {
+    "attempt": 1,
+    "stage": "nginx_config_test",
+    "cause": "Probe dropped CHOWN capability while tmpfs was root-owned; image/product code unchanged",
+    "retainedAsFailure": true
+  },
+  "fullApplicationStarted": false,
+  "sourceDatabaseJoined": false,
+  "gate50V2Approved": false,
+  "newNfrBenchmark": false
+}
