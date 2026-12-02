@@ -1,0 +1,16 @@
+{
+  "source": "142485503ce31f8e262ff4b3761b860944af5445",
+  "manifest": "fb676f6a77cc5ff9e60d70002413ba4fa7385d67aeace0c43a5a6440490f7939",
+  "target": "Mac Quan / 127.0.0.1:5174",
+  "newCheckpointBaseline": "a33fd9a14739629dfbeaa648894ebcd2548b1dcc9a16f1d81464b508d6f70728",
+  "recoveryStatus": "PASS",
+  "verificationReadySeconds": 13.699076499789953,
+  "sequence": [
+    "deploy final 14248550",
+    "rollback V2 b8898364",
+    "deploy final 14248550"
+  ],
+  "dbAction": "NONE_NO_RESTORE_OR_DROP",
+  "requiresOwnerExplicitPeerExceptionAndGate50Approval": true,
+  "executed": false
+}

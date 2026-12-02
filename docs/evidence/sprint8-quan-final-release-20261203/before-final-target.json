@@ -1,0 +1,423 @@
+{
+  "kind": "OWNER_FINAL_READONLY_TARGET_BOUNDARY",
+  "stage": "before-final",
+  "status": "PASS",
+  "atUtc": "2026-12-02T18:42:07.460Z",
+  "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+  "activeRelease": {
+    "releaseSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+    "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+    "targetPlatform": "linux/arm64",
+    "distribution": "oci-archive",
+    "composeProject": "edutrack-release-mac-20261202",
+    "migrationsTreeSha": "671e473c3b2ee7f15845897581a8d0eddb0bae42",
+    "dbName": "edutrack_s7_local_test",
+    "dbHost": "database",
+    "dbPort": 5432,
+    "dbSchema": "public",
+    "dbRole": "edutrack_local_runtime",
+    "dbTargetFingerprint": "81cbc19cf4f026f866a1afe2467cd9a04b5e36874ba48ee610ba65e1b92eff67",
+    "backendImageId": "sha256:38c0c6cc5dca12b9011e38f2187f0d93063f71a51980441e56c7fd84678d83b9",
+    "frontendImageId": "sha256:849fb4549a227c9803bf91304ec4c93cd2113c28c697cd1d2fd69da5a574989f",
+    "backendOciManifestDigest": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+    "frontendOciManifestDigest": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8",
+    "backendLoadedStoreId": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+    "frontendLoadedStoreId": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8",
+    "backendStoreIdentityType": "containerd-oci-manifest-digest",
+    "frontendStoreIdentityType": "containerd-oci-manifest-digest",
+    "executionTooling": {
+      "toolingCommitSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+      "toolingDirty": false,
+      "files": {
+        "deploy/release/backend.Dockerfile": "e240f3c3dd1a6ef100790760be4df9f16dbcc6453b465efc72f8fa657a24e4fd",
+        "deploy/release/frontend.Dockerfile": "5602d0bb5d06bcdfe2a0acf34444bbb04704ce328822b8454035d2df7acb34d4",
+        "deploy/release/nginx.conf": "7d1b37b074fc66be9a1c43c3ee12f248b7de4fed90f69860be8796b137864f44",
+        "deploy/release/docker-compose.release.yml": "743514ebcefbad956daaeebea2b14e80cf6d886bfeaf5f0787b654dbed61ce9f",
+        "deploy/release/docker-compose.ci-db.yml": "8cbdfb912162bce02aaab45dc8cb8503990cff887dee58f3ed32647bc592bbf5",
+        "scripts/release/lib/release-common.cjs": "8417ed6b45d9e8e9e55adad0e7d42ef282cdf4713699c4cf70b6ef722ccd356b",
+        "scripts/release/build-manifest.cjs": "1f8099bb4377b198daa67e4773afbe683779359e1e74d946599bf7c59118b224",
+        "scripts/release/promote-manifest.cjs": "914043a5343c2999a31b9839ac853d12d9a2a1b33642ed25c35d31df183f841b",
+        "scripts/release/smoke.cjs": "4d09f70774b80f95d4e1362b69ace5cfd8139978abb204b6b4096ecf9109d67d",
+        "scripts/release/deploy.cjs": "17e0fe2ee2ef790b436261f2da0d3eea1625f6b0e4b7ab17dc638ee28112af63",
+        "scripts/release/rollback.cjs": "839b92507207ce559c294e573b4d6065c5fd32fcf5f4ab7038efbcd1e471c82c"
+      }
+    },
+    "backendRegistryDigest": null,
+    "frontendRegistryDigest": null
+  },
+  "rollbackTarget": {
+    "releaseSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+    "manifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+    "targetPlatform": "linux/arm64",
+    "distribution": "oci-archive",
+    "composeProject": "edutrack-release-mac-20261202",
+    "migrationsTreeSha": "671e473c3b2ee7f15845897581a8d0eddb0bae42",
+    "dbName": "edutrack_s7_local_test",
+    "dbHost": "database",
+    "dbPort": 5432,
+    "dbSchema": "public",
+    "dbRole": "edutrack_local_runtime",
+    "dbTargetFingerprint": "81cbc19cf4f026f866a1afe2467cd9a04b5e36874ba48ee610ba65e1b92eff67",
+    "backendImageId": "sha256:6ea665618941925f184edf1f223154c1ab5a19cf49fef75ffe5b46b9dc877587",
+    "frontendImageId": "sha256:211e90553dfc23edc2c1a2a3b3fdf55675beffb2a8aeece08e44a316e12d4b6a",
+    "backendOciManifestDigest": "sha256:7f825b0c77311d08aeaf6ae88ca90d0877b4e40cd9c368f8ca88851060cef668",
+    "frontendOciManifestDigest": "sha256:11aa27e728a13ce9af9cd1803d0ef63341db69ece6fd792b2cd911b33e42458f",
+    "backendLoadedStoreId": "sha256:7f825b0c77311d08aeaf6ae88ca90d0877b4e40cd9c368f8ca88851060cef668",
+    "frontendLoadedStoreId": "sha256:11aa27e728a13ce9af9cd1803d0ef63341db69ece6fd792b2cd911b33e42458f",
+    "backendStoreIdentityType": "containerd-oci-manifest-digest",
+    "frontendStoreIdentityType": "containerd-oci-manifest-digest",
+    "executionTooling": {
+      "toolingCommitSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+      "toolingDirty": false,
+      "files": {
+        "deploy/release/backend.Dockerfile": "e240f3c3dd1a6ef100790760be4df9f16dbcc6453b465efc72f8fa657a24e4fd",
+        "deploy/release/frontend.Dockerfile": "5602d0bb5d06bcdfe2a0acf34444bbb04704ce328822b8454035d2df7acb34d4",
+        "deploy/release/nginx.conf": "7d1b37b074fc66be9a1c43c3ee12f248b7de4fed90f69860be8796b137864f44",
+        "deploy/release/docker-compose.release.yml": "743514ebcefbad956daaeebea2b14e80cf6d886bfeaf5f0787b654dbed61ce9f",
+        "deploy/release/docker-compose.ci-db.yml": "8cbdfb912162bce02aaab45dc8cb8503990cff887dee58f3ed32647bc592bbf5",
+        "scripts/release/lib/release-common.cjs": "8417ed6b45d9e8e9e55adad0e7d42ef282cdf4713699c4cf70b6ef722ccd356b",
+        "scripts/release/build-manifest.cjs": "1f8099bb4377b198daa67e4773afbe683779359e1e74d946599bf7c59118b224",
+        "scripts/release/promote-manifest.cjs": "914043a5343c2999a31b9839ac853d12d9a2a1b33642ed25c35d31df183f841b",
+        "scripts/release/smoke.cjs": "4d09f70774b80f95d4e1362b69ace5cfd8139978abb204b6b4096ecf9109d67d",
+        "scripts/release/deploy.cjs": "17e0fe2ee2ef790b436261f2da0d3eea1625f6b0e4b7ab17dc638ee28112af63",
+        "scripts/release/rollback.cjs": "839b92507207ce559c294e573b4d6065c5fd32fcf5f4ab7038efbcd1e471c82c"
+      }
+    },
+    "backendRegistryDigest": null,
+    "frontendRegistryDigest": null
+  },
+  "containers": {
+    "backend": {
+      "id": "4f6cc8e4b84f99d336be41e61fd5e845de9af37824de8c2ea3220f0074b88993",
+      "image": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+      "startedAt": "2026-12-02T16:35:49.425375262Z"
+    },
+    "frontend": {
+      "id": "7ea6e0481288763691e0fbc3c1c823c11e30a251150590c7d0e636b7e8e1e33d",
+      "image": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8",
+      "startedAt": "2026-12-02T16:35:53.040404416Z"
+    },
+    "database": {
+      "id": "ac0d299504210d942e15eb3c1eb9c4f7797611936f8c6e44e908f2dffc104a17",
+      "image": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+      "startedAt": "2026-12-02T11:02:07.254207388Z"
+    }
+  },
+  "database": {
+    "status": "CURRENT_TARGET_BINDINGS_PASS",
+    "atUtc": "2026-12-02T18:42:07.460Z",
+    "tables": 16,
+    "allDataAndCatalogUnchanged": true,
+    "targetSystemIdentifier": "7714659244597366818",
+    "baselineSha256": "a33fd9a14739629dfbeaa648894ebcd2548b1dcc9a16f1d81464b508d6f70728",
+    "globalPublicDefaultAclEntries": 0,
+    "permissions": {
+      "status": "PASS",
+      "recordedAt": "2026-12-02T18:42:07.444Z",
+      "permissionsChecked": true,
+      "environment": {
+        "database": "edutrack_s7_local_test",
+        "operator": "postgres",
+        "schema": "public",
+        "read_only": "on",
+        "postgres_version": "14.24"
+      },
+      "counts": {
+        "watch_sessions": "5",
+        "analytics_snapshots": "0",
+        "audit_logs": "5"
+      },
+      "roles": [
+        {
+          "role": "edutrack_local_runtime",
+          "kind": "runtime",
+          "status": "PASS",
+          "checks": [
+            {
+              "name": "no_administration",
+              "pass": true
+            },
+            {
+              "name": "login_role",
+              "pass": true
+            },
+            {
+              "name": "database_connect",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "no_database_ownership",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "no_privileged_membership",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "schema_usage",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "no_schema_create",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "watch_sessions:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "watch_sessions:INSERT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "watch_sessions:UPDATE",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "audit_logs:INSERT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "audit_logs:UPDATE",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "audit_logs:DELETE",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "audit_logs:TRUNCATE",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "audit_logs:UPDATE(any_column)",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            }
+          ]
+        },
+        {
+          "role": "edutrack_local_snapshot",
+          "kind": "snapshot",
+          "status": "PASS",
+          "checks": [
+            {
+              "name": "no_administration",
+              "pass": true
+            },
+            {
+              "name": "login_role",
+              "pass": true
+            },
+            {
+              "name": "database_connect",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "no_database_ownership",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "no_privileged_membership",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "schema_usage",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "no_schema_create",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "courses:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "enrollments:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "modules:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "lessons:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "submissions:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "quizzes:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "questions:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "answers:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "lesson_progress:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "video_assets:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "watch_sessions:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "analytics_snapshots:SELECT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "analytics_snapshots:INSERT",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            },
+            {
+              "name": "analytics_snapshots:UPDATE",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "analytics_snapshots:DELETE",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "analytics_snapshots:TRUNCATE",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "analytics_snapshots:UPDATE(any_column)",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "courses:UPDATE",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "courses:no_update_except_id",
+              "pass": true,
+              "expected": false,
+              "actual": false
+            },
+            {
+              "name": "courses:locking_update_column",
+              "pass": true,
+              "expected": true,
+              "actual": true
+            }
+          ]
+        }
+      ]
+    },
+    "defaultIdentities": [
+      {
+        "role": "edutrack_local_runtime",
+        "database": "edutrack_s7_local_test",
+        "schema": "public",
+        "effective_schemas": [
+          "public"
+        ],
+        "search_path": "\"$user\", public",
+        "read_only": "on"
+      },
+      {
+        "role": "edutrack_local_snapshot",
+        "database": "edutrack_s7_local_test",
+        "schema": "public",
+        "effective_schemas": [
+          "public"
+        ],
+        "search_path": "\"$user\", public",
+        "read_only": "on"
+      }
+    ],
+    "writes": 0,
+    "newBackup": false,
+    "newRecovery": false,
+    "newNfr": false
+  },
+  "checkpointManifestSha256": "5a0deacec5a49187887a4203a4552b8311a79916ece609677d5b0dc23de280ea",
+  "checkpointBaselineSha256": "a33fd9a14739629dfbeaa648894ebcd2548b1dcc9a16f1d81464b508d6f70728",
+  "readonlyCredentialKitScope": "Verified V2 library kit used only to inspect credentials/inventory; not final recovery proof",
+  "writes": 0
+}

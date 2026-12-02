@@ -1,0 +1,21 @@
+{
+  "status": "V2_ZIP_CRC_SHA_AND_CI_CHECKOUT_VERIFIED",
+  "applicationSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "runId": 46938928963,
+  "attempt": 1,
+  "numericJobId": 143667922448,
+  "artifactId": 15638052334,
+  "zipBytes": 113770713,
+  "zipSha256": "df2762e1818fdef0c57bb45e5ab224da0b587f437da080368b8e047f1c45baff",
+  "rawManifestSha256": "d67d6c61cfd5e7038e3b83a887f52df3181e6c9b93949171259dd1142853c372",
+  "actualCheckout": "142485503ce31f8e262ff4b3761b860944af5445",
+  "files": [
+    "edutrack-backend-linux-arm64.tar",
+    "edutrack-frontend-linux-arm64.tar",
+    "release-manifest.json",
+    "release-manifest.sha256"
+  ],
+  "unitE2EJobsSkippedWorkflowDispatch": true,
+  "targetDeployed": false,
+  "gate50V2Approved": false
+}

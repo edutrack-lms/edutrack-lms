@@ -1,0 +1,16 @@
+{
+  "applicationSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "officialWorkloadUnchanged": true,
+  "qualificationWorkloadSha256": "4e78db175c7d9ecee22709c42e97c70a97057afa0b680b2590e6662e378dc55d",
+  "workloadWindowStartEpochMs": 1796238061763,
+  "officialCampaignRuns": 0,
+  "launchSecurity": {
+    "network": "none",
+    "capDrop": "ALL",
+    "nonRoot": true,
+    "pid": "host",
+    "cgroupns": "host",
+    "readonlyProcCgroup": true,
+    "readonlySocketIsPrivilegedAPI": true
+  }
+}

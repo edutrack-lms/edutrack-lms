@@ -1,0 +1,19 @@
+{
+  "status": "FINAL_MAC_PROMOTED_WITHOUT_REBUILD",
+  "applicationSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "manifestSha256": "fb676f6a77cc5ff9e60d70002413ba4fa7385d67aeace0c43a5a6440490f7939",
+  "rawManifestSha256": "d67d6c61cfd5e7038e3b83a887f52df3181e6c9b93949171259dd1142853c372",
+  "ciRun": 46938928963,
+  "job": 143667922448,
+  "trees": {
+    "backend": "af789cbff821d2c3aac89a1abd6f3ef63ce8d202",
+    "frontend": "e341b33628c75f46de24b1faecabb2fc1912a1a0",
+    "migrations": "671e473c3b2ee7f15845897581a8d0eddb0bae42"
+  },
+  "backendAndMigrationsUnchangedFromV2": true,
+  "frontendChanged": true,
+  "lockfilesUnchanged": true,
+  "rebuildPerformed": false,
+  "gate50Approved": false,
+  "deployed": false
+}

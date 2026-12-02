@@ -28,7 +28,7 @@ def actual(c,output,mode):
             "readOnlyRootfs":True,"capAdd":[],"capDrop":["ALL"],"securityOpt":["no-new-privileges"],
             "user":"1000:1000","networkMode":"none","groupAdd":["123"] if mode=="collect" else [],
             "tmpfs":{"/tmp":"rw,noexec,nosuid,nodev,size=16m,mode=1777"},
-            "mounts":[{"Type":"bind","Source":p,"Destination":p,"RW":False} for p in readonly]+
+            "mounts":[{"Type":"bind","Source":p,"Destination":p,"RW":False,"Propagation":"rprivate"} for p in readonly]+
                      [{"Type":"bind","Source":str(output),"Destination":"/evidence","RW":True}]}
 
 
@@ -149,6 +149,59 @@ class LauncherControls(unittest.TestCase):
         self.assertEqual(args[-2:],[c["collectorImage"],"collect"])
         self.assertIn("--network",args);self.assertIn("none",args)
         self.assertNotIn("--env-file",args)
+
+    def test_recursive_readonly_mounts_are_explicitly_private(self):
+        args=pf.launch_args(config(),Path("/private/new"),"edutrack-s7-test","collect")
+        for source in ("/proc","/sys/fs/cgroup"):
+            self.assertIn("type=bind,source="+source+",target="+source+",readonly,bind-recursive=readonly,bind-propagation=rprivate",args)
+
+    def test_shared_metadata_propagation_is_rejected(self):
+        c=config();output=Path("/private-evidence")
+        for propagation in (None,"shared","rshared","slave"):
+            value=actual(c,output,"collect");value["mounts"][0]["Propagation"]=propagation
+            with self.subTest(propagation=propagation),self.assertRaisesRegex(ValueError,"PRIVATE_PROPAGATION"):
+                pf.check_launch(value,c,output,"collect")
+
+    def test_installed_collector_accepts_external_private_evidence_but_not_package_files(self):
+        import runpy, shlex
+        dockerfile=Path(__file__).with_name("collector.Dockerfile").read_text()
+        line=next(line for line in dockerfile.splitlines() if line.startswith("COPY monitor.py "))
+        target=shlex.split(line)[-1]
+        with tempfile.TemporaryDirectory() as directory:
+            image=Path(directory)
+            package=image/target.lstrip("/");package.mkdir(parents=True)
+            installed=package/"monitor.py"
+            installed.write_bytes(Path(__file__).with_name("monitor.py").read_bytes())
+            evidence=image/"evidence";evidence.mkdir(mode=0o700)
+            external=evidence/"binding.json";external.write_bytes(b"binding");external.chmod(0o600)
+            namespace=runpy.run_path(str(installed),run_name="packaged_guard_control")
+            self.assertEqual(namespace["read_private"](str(external)),b"binding")
+            inside=package/"private";inside.mkdir(mode=0o700)
+            internal=inside/"binding.json";internal.write_bytes(b"binding");internal.chmod(0o600)
+            with self.assertRaisesRegex(ValueError,"PRIVATE_OUTSIDE_REPOSITORY"):
+                namespace["read_private"](str(internal))
+
+    def test_desktop_proxy_requires_explicit_socket_source_and_stays_readonly(self):
+        c=config();out=Path("/private-evidence");value=actual(c,out,"collect")
+        mount=next(m for m in value["mounts"] if m["Destination"]=="/var/run/docker.sock")
+        mount["Source"]="/run/host-services/docker.proxy.sock"
+        with self.assertRaisesRegex(ValueError,"READONLY_METADATA_MOUNT"):
+            pf.check_launch(value,c,out,"collect")
+        c["approvedDockerSocketSource"]="/run/host-services/docker.proxy.sock"
+        pf.validate_config(c);pf.check_launch(value,c,out,"collect")
+        mount["RW"]=True
+        with self.assertRaisesRegex(ValueError,"READONLY_METADATA_MOUNT"):
+            pf.check_launch(value,c,out,"collect")
+        c["approvedDockerSocketSource"]="/arbitrary/socket"
+        with self.assertRaisesRegex(ValueError,"FIXED_OWNER_SOCKET_SOURCE"):
+            pf.validate_config(c)
+
+    def test_desktop_alias_refuses_linux_host_or_another_engine(self):
+        c=config();c["approvedDockerSocketSource"]="/run/host-services/docker.proxy.sock"
+        pf.validate_socket_context(c,{"operatingSystem":"Docker Desktop"},"darwin")
+        for os_name,host in [("Ubuntu","darwin"),("Docker Desktop","linux"),("",None)]:
+            with self.subTest(os_name=os_name,host=host),self.assertRaises(ValueError):
+                pf.validate_socket_context(c,{"operatingSystem":os_name},host)
 
     def test_independent_witness_has_no_socket_or_socket_group(self):
         args=pf.launch_args(config(),Path("/private/new"),"edutrack-s7-witness","witness")

@@ -1,0 +1,19 @@
+{
+  "applicationSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "manifestSha256": "fb676f6a77cc5ff9e60d70002413ba4fa7385d67aeace0c43a5a6440490f7939",
+  "observedAtUtc": "2026-12-02T19:00:39.984058+00:00",
+  "origin": "http://127.0.0.1:5174",
+  "route": "/courses",
+  "method": "Chrome native accessibility tree after actual final redeploy",
+  "courseTitlesObserved": [
+    "Học Chủ động cùng EduTrack",
+    "Lập trình Web với HTML, CSS và JavaScript",
+    "React từ Cơ bản đến Ứng dụng Thực tế",
+    "Python cho Phân tích Dữ liệu",
+    "Thiết kế Giao diện UI/UX với Figma",
+    "Cơ sở Dữ liệu PostgreSQL và SQL"
+  ],
+  "coverImageAccessibleLabelsObserved": 6,
+  "status": "PASS",
+  "scope": "Final catalog titles/covers only; earlier full Mac UI and audible confirmation retain their original source."
+}

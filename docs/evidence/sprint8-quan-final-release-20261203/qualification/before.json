@@ -1,0 +1,970 @@
+{
+  "formatVersion": 1,
+  "runId": "owner-final-qualification",
+  "pair": null,
+  "vus": null,
+  "purpose": "plumbing",
+  "source": {
+    "head": "142485503ce31f8e262ff4b3761b860944af5445",
+    "manifestSha256": "8be7cdadacf869222345314ff981fe9c02d480506ebbf2fda5963b8ca72d20b5",
+    "files": [
+      {
+        "file": "backend/.env.example",
+        "sha256": "7fe47f3231b97dc0f487f59a06ac162b079985b043e56d7e1f2dd679c6886093"
+      },
+      {
+        "file": "backend/COURSE_PROGRESS.md",
+        "sha256": "ae3c9e785fb24fabdd8975c0d006150102c0af14cd9785b1922cd21e7a2124f3"
+      },
+      {
+        "file": "backend/LESSON_PROGRESS.md",
+        "sha256": "5f7f72de3348257dcd8ecebe4175c15f5c37f154737e30ca5399bd52759067f7"
+      },
+      {
+        "file": "backend/SPRINT5_HANDOFF.md",
+        "sha256": "75e5bab4eef86c9e8bd0901ec7d4b43be9dacdde63083fae6b1e727c4d26a210"
+      },
+      {
+        "file": "backend/VIDEO_ASSET.md",
+        "sha256": "52c8807ec9c77a22e0ba1f635b9cd0982453b7be37329210bcf241fe1e8bae2b"
+      },
+      {
+        "file": "backend/VIDEO_METADATA.md",
+        "sha256": "efb3966856dd9a483446a23be46ce652ccc8a8439338e4b2660d1840130a8eee"
+      },
+      {
+        "file": "backend/config/create-pool.js",
+        "sha256": "7635fc711910335e391420cc10a3a983be2df5040b63113f302d3ba4ba0d0730"
+      },
+      {
+        "file": "backend/config/db.js",
+        "sha256": "2a677a56c531a5f071e23396b945dc1e81936a496d40c594cb6a46fe91f81be9"
+      },
+      {
+        "file": "backend/config/load-env.js",
+        "sha256": "51e304812e0de059fad67cc6cf0cb6a896a5591f0b525c2145ac564376d1c3b1"
+      },
+      {
+        "file": "backend/index.js",
+        "sha256": "677fb987e48cad5eaf5a01616bf09e3941ab44b0eba5408d42fc18503824b257"
+      },
+      {
+        "file": "backend/middleware/auth.middleware.js",
+        "sha256": "e7bfe3b2e9123bbd6b9ea27a602771d1bcbe025f88a5b6d64fd7fa46f004c5ff"
+      },
+      {
+        "file": "backend/middleware/optional-auth.middleware.js",
+        "sha256": "f4b44bacc70321dc57e6a06eeece9acfac7cd8c7f3dd25d65f8c18cff09e93e7"
+      },
+      {
+        "file": "backend/middleware/rbac.middleware.js",
+        "sha256": "9dd6fd535a845d6baebcac32e658c306254a938b35a032dfec8e807ef733888d"
+      },
+      {
+        "file": "backend/package-lock.json",
+        "sha256": "70b5e41374693a1b6edf2cc78d4fcfa3f3144f476e2f7e251646c22dc8144c5d"
+      },
+      {
+        "file": "backend/package.json",
+        "sha256": "cb0fc670345f6f1e54260029224204652ca8207d3c46224cbfd98c23077a69a2"
+      },
+      {
+        "file": "backend/routes/advanced-analytics.routes.js",
+        "sha256": "136287c19ba16c2a68ea34eb058e08a3826aef0f132da951ef6498ff03b2b9ab"
+      },
+      {
+        "file": "backend/routes/auth.routes.js",
+        "sha256": "96626e584189fe429e3a9f280ff97b17b2d8f9a41e998b290d82aaea4f0b1319"
+      },
+      {
+        "file": "backend/routes/content-read.routes.js",
+        "sha256": "5c90545ffc11093a215baf82f14ae6cbbf8f18c516588ad662482d9439ca260c"
+      },
+      {
+        "file": "backend/routes/course.routes.js",
+        "sha256": "60d6612a6190858d6fb7b95587192ddd8c4ffa0e4161bf77f748ce141e0600fe"
+      },
+      {
+        "file": "backend/routes/progress.routes.js",
+        "sha256": "b9cf019108fd58f18fbd7c91ea524d7171cbcbe35cb39fd3f69fda87b4d094fa"
+      },
+      {
+        "file": "backend/routes/quiz.routes.js",
+        "sha256": "89902757a97d3b913cd03faafb94cd5fdac87446057d84283137b40c703be1bc"
+      },
+      {
+        "file": "backend/routes/watch-session.routes.js",
+        "sha256": "20e5a5f0ce8995d5825aea128471a22b53c4b94d8f7e0046cda6824186532a71"
+      },
+      {
+        "file": "backend/scripts/capture-analytics.js",
+        "sha256": "64e3df9e6502a992da56950a220f3f52c1e29e51ee7679f6f4b01dc688ca1699"
+      },
+      {
+        "file": "backend/scripts/check-db.js",
+        "sha256": "e01401428619d9a4759c3cba3a2f44d539bf14f63862f781babf230e4375f1bc"
+      },
+      {
+        "file": "backend/scripts/create-analytics-fixture.js",
+        "sha256": "8748261083fc28df6fd51fb6f083c932bbef008851936ec5c51427b83fa5a210"
+      },
+      {
+        "file": "backend/scripts/lib/analytics-db-preflight.js",
+        "sha256": "73b3dcc7b6c077f5bb5e7757b2ef7cdecf0f7cc444b0842b8edf655aa06445fa"
+      },
+      {
+        "file": "backend/scripts/lib/sprint6-db-fixture.js",
+        "sha256": "4584868fd55437f3837bfeb17e8dd82d3a61cea758d3e59690a91c863ac5c26a"
+      },
+      {
+        "file": "backend/scripts/preflight-analytics-db.js",
+        "sha256": "969a325d28011f7829c8d7ea825ad848986aee795cab83b08de3b9b21ead44b5"
+      },
+      {
+        "file": "backend/scripts/review-video-asset.js",
+        "sha256": "7f98c18e9f06a27836b5681f16ab8f0f3e8866e24afa35b092e5e0e79622a568"
+      },
+      {
+        "file": "backend/services/advanced-analytics.service.js",
+        "sha256": "9545669acdf91adc187e4e16ac8ff4e57c9e43cdbb9990ae06a8fc3b459de436"
+      },
+      {
+        "file": "backend/services/analytics-read.service.js",
+        "sha256": "7c2c63c38b83c9cd0a1c24947f5e00a3d24db26844916cff4c1af1d3209af482"
+      },
+      {
+        "file": "backend/services/analytics-snapshot.service.js",
+        "sha256": "71a301cda9d2c886359cfebc220ace9fbff8873174cbec9245932873405ea16b"
+      },
+      {
+        "file": "backend/services/analytics-source.service.js",
+        "sha256": "7cc3b011d5c0e9a070369b090297ef1263b14f6a6724975fb966f406c32f5df9"
+      },
+      {
+        "file": "backend/services/audit.service.js",
+        "sha256": "64f68dd759ccdf9b35f46c6c8cb7ee86e00aaec943dfcc1b700b7ded700be866"
+      },
+      {
+        "file": "backend/services/content-history.service.js",
+        "sha256": "d1f6244a525535729129afa9c52dabe1905fae9be9892a93dad8df9a2ab32f4b"
+      },
+      {
+        "file": "backend/services/content-read.service.js",
+        "sha256": "50a07f0334709147cea4c7d4d91f1f8fd96871c6d85401f009ad0e1b4d618876"
+      },
+      {
+        "file": "backend/services/course-mutation.service.js",
+        "sha256": "988a636408fce33474d4334acac0b8e2fa13ffa584fd1ea3bca2464392113253"
+      },
+      {
+        "file": "backend/services/course-summary.service.js",
+        "sha256": "a5e4d248742ca2c38440f0146ffd308cd13bf340acb316fd2bca1d3d8fe7a9c5"
+      },
+      {
+        "file": "backend/services/course.service.js",
+        "sha256": "461321b1d0505fe5f487539f05bb7772f717374a6407841fc11ff406f99e7387"
+      },
+      {
+        "file": "backend/services/lesson.service.js",
+        "sha256": "e7d0cf0eaf457640caa24889fafee32888d55d1b12abace5ba88ef6465840382"
+      },
+      {
+        "file": "backend/services/password.service.js",
+        "sha256": "04ed94befcab91226a6f596db99620e4f968b9e3b9fa3b4fd2e5f57ab81980ff"
+      },
+      {
+        "file": "backend/services/progress.service.js",
+        "sha256": "3a8d0af11b5481ca73f3786ef056792d4880820a3b003274ba073652f78e6184"
+      },
+      {
+        "file": "backend/services/quiz-grading.service.js",
+        "sha256": "71cc44931f30bbd1de2cedfbb1fba7afee578e3cfbb30741c2813bcf5c604a4a"
+      },
+      {
+        "file": "backend/services/quiz.service.js",
+        "sha256": "63fd8b5fa22d1ed662ce2e069b3f79b4effcb5712f46f483bdd8b1b192c0dca0"
+      },
+      {
+        "file": "backend/services/risk-students.service.js",
+        "sha256": "df43ab27f2a47157695abeeeb282db29a1ac49287b01cd9a5e57903a0887fa89"
+      },
+      {
+        "file": "backend/services/token.service.js",
+        "sha256": "88ee5e63b62d8b0db8af5d794d4b40b7bcb1367af2501efc6f2e38d1a2c85371"
+      },
+      {
+        "file": "backend/services/transaction.js",
+        "sha256": "5af1bf8a6d2663eace42ab2ff5a608dfbe248f098f15c716c6e11ee8cfb7e436"
+      },
+      {
+        "file": "backend/services/user.service.js",
+        "sha256": "f6972d0baefec50d39aa03f205b8b877815e6acdd708841450070fa708979bbd"
+      },
+      {
+        "file": "backend/services/video-asset.service.js",
+        "sha256": "cb6499f386d19fb437ff7e5b1a658d26572962ad81801b790ffb5dc37a05b544"
+      },
+      {
+        "file": "backend/services/watch-session.service.js",
+        "sha256": "df5fec367758504b10211887beb9341c6c6b775308710d88b65cb0249deda4d7"
+      },
+      {
+        "file": "backend/tests/advanced-analytics.integration.test.js",
+        "sha256": "2d419996507d55786be14d975d92701517a4fbc40311db3415c3d0f0bb66c600"
+      },
+      {
+        "file": "backend/tests/analytics-db-migration.integration.test.js",
+        "sha256": "61edf7125b147851f5e8bf6e752db0e0ae70faa8d6d3328348dfd24d8152147c"
+      },
+      {
+        "file": "backend/tests/analytics-foundation.integration.test.js",
+        "sha256": "c4a07809d2f07699b1cca16931eeecb29195c67cdb2b336f49f2bd3c63159d0b"
+      },
+      {
+        "file": "backend/tests/analytics-official-datasets.integration.test.js",
+        "sha256": "4aa9f81cec3ac464049bd1904fd4ac2e40f1ec07fe934ea2db75f10ca646450e"
+      },
+      {
+        "file": "backend/tests/analytics-operator.integration.test.js",
+        "sha256": "e96a30d49419b04c40e11d22cc2f6657d0c6cbbbe3ab5a473ea8ce1b97e6676b"
+      },
+      {
+        "file": "backend/tests/analytics-read.test.js",
+        "sha256": "45abd64ea9b762717b302cfebecff0d2af03074566463ce0291e245f9d8c4ea7"
+      },
+      {
+        "file": "backend/tests/api-contract-regression.test.js",
+        "sha256": "2f989c7ce5bad76ab00b6d0563ef6196584113d4d3f4a9ae3c4275a4291c153e"
+      },
+      {
+        "file": "backend/tests/auth.routes.test.js",
+        "sha256": "38a40f4075cd6fb49ba27ef6d91dfec7099d1b35c2abde82fc1e1a66453bbd50"
+      },
+      {
+        "file": "backend/tests/content-read.integration.test.js",
+        "sha256": "078c26f8c48ad2c3e4d93265359891f604366cdf43ad1f31595624b54f9bef88"
+      },
+      {
+        "file": "backend/tests/content-read.test.js",
+        "sha256": "f835a5276e41fd8992cd8bbe8c51073d0910e8afb4a8e9a46d16e318d53386d0"
+      },
+      {
+        "file": "backend/tests/course-progress.integration.test.js",
+        "sha256": "85131b49b660ef8bb06c64e9bb71e5b647cb93e10fb0a83d1bbfe415e2be2b84"
+      },
+      {
+        "file": "backend/tests/course-progress.test.js",
+        "sha256": "a52541f2e9d7fb2c7a4da88311c73e24dc58c564d93d461a19142ec7455dc2bb"
+      },
+      {
+        "file": "backend/tests/course-video.integration.test.js",
+        "sha256": "cbe6912c30666b194eaf1624b74ba77ef88502a2e0983ad6b3d94c8978d041c2"
+      },
+      {
+        "file": "backend/tests/course-video.test.js",
+        "sha256": "5c8bc3b4aff1315a50153c1f0de20a1ad0cc48d0172687e6229ee34813b60c72"
+      },
+      {
+        "file": "backend/tests/course.enrollment.test.js",
+        "sha256": "d5a354dc72540eff77fa67f5ad2c15b861213ab768661d81fc5442e579f6761c"
+      },
+      {
+        "file": "backend/tests/course.routes.test.js",
+        "sha256": "e5c2843fc6d584cafcb1589cfd391f76a30b722994c9b253d081cff7272cddc7"
+      },
+      {
+        "file": "backend/tests/dashboard-latest-best.integration.test.js",
+        "sha256": "316d1c661f598d606ea85791b1c009d4b5cb60be8c78972b7ab79cdb9674975d"
+      },
+      {
+        "file": "backend/tests/dashboard-multi-pair.integration.test.js",
+        "sha256": "0af245f21f8236e38c63ead076a55f5024ad80ffaff80e6a0eb5bbe7055761f8"
+      },
+      {
+        "file": "backend/tests/dashboard-multi-quiz.integration.test.js",
+        "sha256": "cc8ed912a921f15eb489b3e83c68b2712474c3c180035c999588a5383ec11f1b"
+      },
+      {
+        "file": "backend/tests/database-config.test.js",
+        "sha256": "99b9e19862651e85d4f2f34d46e046de14c5b521d8cc848a99a1e193e4cefa79"
+      },
+      {
+        "file": "backend/tests/db.pool.test.js",
+        "sha256": "fd0f71bbb0181433089b46181a26e3f9763392735571316d88d019486bc54300"
+      },
+      {
+        "file": "backend/tests/helpers/official-analytics.js",
+        "sha256": "e5ce8a680632380dd376c709e10f27e4e90cc6b9ce576c0a2ae8a182bed540a2"
+      },
+      {
+        "file": "backend/tests/helpers/sprint7-environment.js",
+        "sha256": "c555ea63c622e0b155b98599c5cb8a8c65c55693d792050db4f5cc2f92dc82f4"
+      },
+      {
+        "file": "backend/tests/lesson-video.test.js",
+        "sha256": "5ad2656254a95d9a91385ee1069e289462fcb52db5d4aac0993805f73a84e91b"
+      },
+      {
+        "file": "backend/tests/local-restore-checker.test.js",
+        "sha256": "4dda44be7187e4d5a6eb8bcb455a140800b82a006dcc7135a80226b826e503c3"
+      },
+      {
+        "file": "backend/tests/local-test-url.test.js",
+        "sha256": "5f35d7a67d7c50f58834726f7250eeca433015449a9d15c1dac8a5721ce58854"
+      },
+      {
+        "file": "backend/tests/middleware.test.js",
+        "sha256": "7a2c558b6761ab6f3aea8def084ef8954dc83aa010d5da9a3bea4cb950cc3875"
+      },
+      {
+        "file": "backend/tests/password.service.test.js",
+        "sha256": "09e1520c5d39fe68c7843633f4a99ea7b6556669d029b3366fdefbba3a5e2b7d"
+      },
+      {
+        "file": "backend/tests/playwright-install-retry.test.js",
+        "sha256": "b5b990f8ed0d047504560f634907a2d5e2be8e7950d71d0ca1cfd095485bf03b"
+      },
+      {
+        "file": "backend/tests/progress-edge-cases.integration.test.js",
+        "sha256": "30391e4c03c09de317ec119690e0f07f792523738f52fa7a8d5de8d98b3090f8"
+      },
+      {
+        "file": "backend/tests/progress.integration.test.js",
+        "sha256": "5638987d35f6d57d51ea1f3296913b30ad57524dcaa9c146a45dfede32a9af89"
+      },
+      {
+        "file": "backend/tests/progress.test.js",
+        "sha256": "1cda55840093edb200f14667a502aece8aa3f0e15fb75dfaf3364b01384450c1"
+      },
+      {
+        "file": "backend/tests/quiz-acid-rollback.integration.test.js",
+        "sha256": "604b8268535e931cd2e6796b79e97beb75604e1d0586bec04ed0ca0f7b9ab74b"
+      },
+      {
+        "file": "backend/tests/quiz-migration.integration.test.js",
+        "sha256": "b01e35394633d79e4ac67c04867173b068400d4500a0d4133278abc3df7316d7"
+      },
+      {
+        "file": "backend/tests/quiz-threshold.integration.test.js",
+        "sha256": "8f763377a12be9310309e6350bc67fa7b0920fa4430ac3984cec45b04322106a"
+      },
+      {
+        "file": "backend/tests/risk-students.integration.test.js",
+        "sha256": "b61f5c09343d27193b15aa4ace051f2a3feb05b4586772778212c74d8af0bd71"
+      },
+      {
+        "file": "backend/tests/sprint5-demo-seed.integration.test.js",
+        "sha256": "536665a63f7ae477045e2a68d33cc128167586524eafb50c5b9e38ab44eac701"
+      },
+      {
+        "file": "backend/tests/sprint5-demo-seed.test.js",
+        "sha256": "658e1d2b5ca07ff3e30ed3b7ab62f3295fa32d31a55b33bc59b4ac717deb8f86"
+      },
+      {
+        "file": "backend/tests/sprint5.integration.test.js",
+        "sha256": "04eebc70ddca60e805350649fcfd6e61b043804ccf98eef16af636be6bd3e728"
+      },
+      {
+        "file": "backend/tests/sprint7-expected-comparison.test.js",
+        "sha256": "955da404a4ec9da26ae569f49f8ed318d34e7e5d4609cc724d648cb8878644e6"
+      },
+      {
+        "file": "backend/tests/sprint7-local-control.test.js",
+        "sha256": "8a19a3896dbe74a69e5a07ee1e33eca9c4a3d75ae43d5a3788e63d60c9b07601"
+      },
+      {
+        "file": "backend/tests/sprint7-official-input.test.js",
+        "sha256": "5d35316f1795b97112c0b1310430484c7dd506df79b9d4e200e8bce14dd6ed5f"
+      },
+      {
+        "file": "backend/tests/sprint7-runner-guards.test.js",
+        "sha256": "b645a57a7a58e67b734039cf42a27477245c1bb4524889aada55d28e45c64f19"
+      },
+      {
+        "file": "backend/tests/sprint7-tu-cors-config.test.js",
+        "sha256": "b2bca56ac02bd345a993e59f6b0afba91471f141da06160ea736963014a365c4"
+      },
+      {
+        "file": "backend/tests/sprint7-tu-course-isolation.integration.test.js",
+        "sha256": "d84bba79bf3d9c93af8afdf1e5e456fa7734ff3aa965c2c2674ed317e7748f89"
+      },
+      {
+        "file": "backend/tests/sprint7-tu-probe-validation.test.js",
+        "sha256": "27e1eebf3ecdc45f5e064b62e826db3707e3157ad5189d0f7f14f32955aeb1ea"
+      },
+      {
+        "file": "backend/tests/token.service.test.js",
+        "sha256": "e6c711b386f375e7ec4973a9faf4c3b2bd6432ba0ed3a94ae292fc072def6331"
+      },
+      {
+        "file": "backend/tests/user.service.integration.test.js",
+        "sha256": "f9e6e1dc34c0eb106f40217cebbf02dc5384fe301d7faebac6b8c2690de30ba7"
+      },
+      {
+        "file": "backend/tests/video-asset.integration.test.js",
+        "sha256": "81c554f4c22770788ef66f3e3409625c469f321e58aa8afd8c6ab553e773a330"
+      },
+      {
+        "file": "migrations/001_init_schema.sql",
+        "sha256": "e2653eb99f18d0f23ad8c70d07bce7b681ed9476dc138d8ec36093f2515cc32d"
+      },
+      {
+        "file": "migrations/002_auth_hardening.sql",
+        "sha256": "eec65c98db3ba98d718bf2d8c9e94cb1d8a04b425e97b5b312c8f8b583fc4943"
+      },
+      {
+        "file": "migrations/003_course_content_fields.sql",
+        "sha256": "e3a00c70dc38911d3adb7e6b3a82b285391bcb2fd62b4ec11350b4b653af7f54"
+      },
+      {
+        "file": "migrations/004_video_progress_constraints.sql",
+        "sha256": "556f04586d265b43d43efff92f1cbe10098314a2603127d95a31906e46394ae5"
+      },
+      {
+        "file": "migrations/005_quiz_engine.sql",
+        "sha256": "b406a97eb9e37fe3d4b8ee5a9f1e434b9f3e1ce1a6c6c37fd9d48d19889abc72"
+      },
+      {
+        "file": "migrations/006_analytics_foundation.sql",
+        "sha256": "9028e7d13692c3dff1cf7f5b21e2f85169fbb8d3855254a7e566ba69f1cf1bf4"
+      },
+      {
+        "file": "scripts/lib/local-test-url.cjs",
+        "sha256": "79da1a215d1d2e824dd1c2d1495c7b7479c79b6380dc2fd53f566c4bae8b37e0"
+      },
+      {
+        "file": "scripts/lib/sprint7-load-evidence.cjs",
+        "sha256": "3a6daa21134bc49d28b98614c515bf6b126e8e666d2819c7c2cabd137dafb305"
+      },
+      {
+        "file": "scripts/sprint7-load-evidence.cjs",
+        "sha256": "48d0602d306424b0a21996dd4e7f2876e02b673e7a43cb0c1d96421c819db3b2"
+      },
+      {
+        "file": "tests/sprint7/load/check-core.cjs",
+        "sha256": "3b36bf75f8dc8c0b6c0cbab1b3eb7e9c3c1ea26b51eee54f8e1f605ec6eebd64"
+      },
+      {
+        "file": "tests/sprint7/load/compare.cjs",
+        "sha256": "deaed900a4f4499a26d96febbd5453404f0c9e42a7af13df7aab688a99fb9f4f"
+      },
+      {
+        "file": "tests/sprint7/load/dataset.cjs",
+        "sha256": "eb03a5775138152088cfba347c738427877f12326c6c1852d9610f1064c2cc7b"
+      },
+      {
+        "file": "tests/sprint7/load/seed-local.cjs",
+        "sha256": "d2fd4da959512f86fd739549f1e28f724459a8e909771b6b2e64fc5de6daa4dc"
+      },
+      {
+        "file": "tests/sprint7/load/workload.js",
+        "sha256": "8be9f1ab6535ad9ca05ef2eb7bd394b21febcdf38a646a056448daa1499ac53a"
+      }
+    ],
+    "dirty": false,
+    "workloadSha256": "8be9f1ab6535ad9ca05ef2eb7bd394b21febcdf38a646a056448daa1499ac53a",
+    "declaredExecutedWorkload": {
+      "file": "tests/sprint7/load/workload.js",
+      "sha256": "8be9f1ab6535ad9ca05ef2eb7bd394b21febcdf38a646a056448daa1499ac53a"
+    },
+    "collectorSha256": "3a6daa21134bc49d28b98614c515bf6b126e8e666d2819c7c2cabd137dafb305",
+    "nodeCollectorVersion": "v22.23.5",
+    "limitation": "Filesystem bytes and Git HEAD, not proof of the already-running SUT process or node_modules; app settings are declared separately."
+  },
+  "declaredApplication": {
+    "poolMax": 5,
+    "advancedAnalyticsEnabled": true,
+    "databaseTransport": "tcp"
+  },
+  "declaredConfigSha256": "fab3fa526d69d581a1f72ac3960b6323b54c7501a121c7e23f57d8b7ff4a200f",
+  "configObservation": "Caller declaration only; compare with the SUT launch config/revision separately; no environment/secrets copied.",
+  "kind": "READ_ONLY_FIXTURE_SNAPSHOT",
+  "phase": "before",
+  "capturedAt": "2026-12-02T19:00:04.654Z",
+  "databaseIdentity": {
+    "database": "edutrack_owner_qa_test",
+    "schema": "s7_tu_owner_qual_bfbd3b21",
+    "pg_version": "14.24",
+    "read_only": "on",
+    "timezone": "UTC",
+    "schema_exists": true
+  },
+  "datasetFingerprint": "5e385fa5456270421a7bb30f72a5d552e24133fa6dba67ca21aad00a6c1ad1ac",
+  "seed": "s7-tu-load-v1",
+  "asOf": "2026-11-25T00:00:00.000Z",
+  "seededFieldsMatch": true,
+  "baselineClean": null,
+  "baselineStatus": "SEEDED_FIELDS_MATCH_REQUIRES_BASELINE_REVIEW",
+  "inventory": [
+    {
+      "table": "analytics_snapshots",
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "answer_options",
+      "count": 36000,
+      "sha256": "fbbbc6216751b5a61497f830321a1a2e25ffecaad3c4c38aea09170ac4eb874d"
+    },
+    {
+      "table": "answers",
+      "count": 36000,
+      "sha256": "44f3971f93197292d94bf24716b269ea73cea936da0cdc874e530a0cc7d2ec71"
+    },
+    {
+      "table": "audit_logs",
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "courses",
+      "count": 100,
+      "sha256": "82e83b61709657be169ec3a2177b6f42e47a0516b1a33961b43e1f0e1a7b3111"
+    },
+    {
+      "table": "enrollments",
+      "count": 4500,
+      "sha256": "fa63f706309278ca16868ccbefa7fa8c0439df576a4829e7bd4721dc1d04dcbb"
+    },
+    {
+      "table": "lesson_progress",
+      "count": 24750,
+      "sha256": "072e2bb7e4ff904c6d5bcbe5fa7eb0d066d1b1c7d98624a15473ed9adf32f3db"
+    },
+    {
+      "table": "lessons",
+      "count": 600,
+      "sha256": "3994e189c2879e7eab6a2b00863f8cc9c0bf3c0851f1f9f95e0594a7049a0341"
+    },
+    {
+      "table": "modules",
+      "count": 100,
+      "sha256": "95aa63538d83e43e91262cea0e87a6e2ebe477c91b6960762cc236a316a91149"
+    },
+    {
+      "table": "options",
+      "count": 1600,
+      "sha256": "91b4d73275377ca15b5ee1fbb60a37de8a68ed66cb8a89c55cfb1d355a8d25c8"
+    },
+    {
+      "table": "questions",
+      "count": 800,
+      "sha256": "0c47e42053d35bea0d8bdd71ff11b7162306f47e215e6f361dea36e059a9c555"
+    },
+    {
+      "table": "quizzes",
+      "count": 200,
+      "sha256": "a6ee23d7ab6ae2e854e57d2e8c5b7a18fedf05177559ab250d7329fab140d138"
+    },
+    {
+      "table": "submissions",
+      "count": 9000,
+      "sha256": "0fea2f5aefea9c6af1e4e76a61c74b1c2558b89e04ba76b16e7fa0149ab69ab8"
+    },
+    {
+      "table": "users",
+      "count": 1000,
+      "sha256": "bd22de06db75c84fa194f0f34196800c931b685f1130c9411d3ff14763b5d9c8"
+    },
+    {
+      "table": "video_assets",
+      "count": 400,
+      "sha256": "f0a89fd2b3162ba6e3e1acea98584737c64af0cbe7abf8fc8ab31689cfc38400"
+    },
+    {
+      "table": "watch_sessions",
+      "count": 18000,
+      "sha256": "fdbb11ecda3bf7ec0dba211de5d14f25be225c2ad427a3fbda27fc1550c4d163"
+    }
+  ],
+  "inventorySha256": "35384b1926b7bd118e8f96e363533cdbe3cc7bf43248573b5acbe0b183958397",
+  "seedComparison": [
+    {
+      "table": "analytics_snapshots",
+      "expectedCount": 0,
+      "actualCount": 0,
+      "expectedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "actualSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matches": true
+    },
+    {
+      "table": "answer_options",
+      "expectedCount": 36000,
+      "actualCount": 36000,
+      "expectedSha256": "fbbbc6216751b5a61497f830321a1a2e25ffecaad3c4c38aea09170ac4eb874d",
+      "actualSha256": "fbbbc6216751b5a61497f830321a1a2e25ffecaad3c4c38aea09170ac4eb874d",
+      "matches": true
+    },
+    {
+      "table": "answers",
+      "expectedCount": 36000,
+      "actualCount": 36000,
+      "expectedSha256": "44f3971f93197292d94bf24716b269ea73cea936da0cdc874e530a0cc7d2ec71",
+      "actualSha256": "44f3971f93197292d94bf24716b269ea73cea936da0cdc874e530a0cc7d2ec71",
+      "matches": true
+    },
+    {
+      "table": "audit_logs",
+      "expectedCount": 0,
+      "actualCount": 0,
+      "expectedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "actualSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matches": true
+    },
+    {
+      "table": "courses",
+      "expectedCount": 100,
+      "actualCount": 100,
+      "expectedSha256": "c506b1ea176dcaa408bd55e9577014ceea575ee2049de43d34e33ef1334be81e",
+      "actualSha256": "c506b1ea176dcaa408bd55e9577014ceea575ee2049de43d34e33ef1334be81e",
+      "matches": true
+    },
+    {
+      "table": "enrollments",
+      "expectedCount": 4500,
+      "actualCount": 4500,
+      "expectedSha256": "63bba9b03f47f38d65cf43bb57573d38b41291ea95ede83f87d34ee7469eeffb",
+      "actualSha256": "63bba9b03f47f38d65cf43bb57573d38b41291ea95ede83f87d34ee7469eeffb",
+      "matches": true
+    },
+    {
+      "table": "lesson_progress",
+      "expectedCount": 24750,
+      "actualCount": 24750,
+      "expectedSha256": "972d15cfe878a8b511f2335dde218a2726d3961bdbb6e87744137716f5028e07",
+      "actualSha256": "972d15cfe878a8b511f2335dde218a2726d3961bdbb6e87744137716f5028e07",
+      "matches": true
+    },
+    {
+      "table": "lessons",
+      "expectedCount": 600,
+      "actualCount": 600,
+      "expectedSha256": "baf463fea526f1df7276f63750a98ffca0b9ac372ad2b58326d69dc6095acb3e",
+      "actualSha256": "baf463fea526f1df7276f63750a98ffca0b9ac372ad2b58326d69dc6095acb3e",
+      "matches": true
+    },
+    {
+      "table": "modules",
+      "expectedCount": 100,
+      "actualCount": 100,
+      "expectedSha256": "95aa63538d83e43e91262cea0e87a6e2ebe477c91b6960762cc236a316a91149",
+      "actualSha256": "95aa63538d83e43e91262cea0e87a6e2ebe477c91b6960762cc236a316a91149",
+      "matches": true
+    },
+    {
+      "table": "options",
+      "expectedCount": 1600,
+      "actualCount": 1600,
+      "expectedSha256": "91b4d73275377ca15b5ee1fbb60a37de8a68ed66cb8a89c55cfb1d355a8d25c8",
+      "actualSha256": "91b4d73275377ca15b5ee1fbb60a37de8a68ed66cb8a89c55cfb1d355a8d25c8",
+      "matches": true
+    },
+    {
+      "table": "questions",
+      "expectedCount": 800,
+      "actualCount": 800,
+      "expectedSha256": "0c47e42053d35bea0d8bdd71ff11b7162306f47e215e6f361dea36e059a9c555",
+      "actualSha256": "0c47e42053d35bea0d8bdd71ff11b7162306f47e215e6f361dea36e059a9c555",
+      "matches": true
+    },
+    {
+      "table": "quizzes",
+      "expectedCount": 200,
+      "actualCount": 200,
+      "expectedSha256": "a6ee23d7ab6ae2e854e57d2e8c5b7a18fedf05177559ab250d7329fab140d138",
+      "actualSha256": "a6ee23d7ab6ae2e854e57d2e8c5b7a18fedf05177559ab250d7329fab140d138",
+      "matches": true
+    },
+    {
+      "table": "submissions",
+      "expectedCount": 9000,
+      "actualCount": 9000,
+      "expectedSha256": "caa74279dc197aec3dbd25ecf8e89f19b71a3918295dfd7737db0f8b3042f92b",
+      "actualSha256": "caa74279dc197aec3dbd25ecf8e89f19b71a3918295dfd7737db0f8b3042f92b",
+      "matches": true
+    },
+    {
+      "table": "users",
+      "expectedCount": 1000,
+      "actualCount": 1000,
+      "expectedSha256": "002045957d562eebd39a086b5d526e6e68defa8a077b83a268ba9227febfbecc",
+      "actualSha256": "002045957d562eebd39a086b5d526e6e68defa8a077b83a268ba9227febfbecc",
+      "matches": true
+    },
+    {
+      "table": "video_assets",
+      "expectedCount": 400,
+      "actualCount": 400,
+      "expectedSha256": "f0a89fd2b3162ba6e3e1acea98584737c64af0cbe7abf8fc8ab31689cfc38400",
+      "actualSha256": "f0a89fd2b3162ba6e3e1acea98584737c64af0cbe7abf8fc8ab31689cfc38400",
+      "matches": true
+    },
+    {
+      "table": "watch_sessions",
+      "expectedCount": 18000,
+      "actualCount": 18000,
+      "expectedSha256": "2f8da5bc0ebb6f5b816f559e063be9755a7c2e1b1155874cff2857637c4feeed",
+      "actualSha256": "2f8da5bc0ebb6f5b816f559e063be9755a7c2e1b1155874cff2857637c4feeed",
+      "matches": true
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "analytics_snapshots",
+      "indexname": "analytics_snapshots_pkey",
+      "indexdef": "CREATE UNIQUE INDEX analytics_snapshots_pkey ON <schema>.analytics_snapshots USING btree (id)"
+    },
+    {
+      "tablename": "analytics_snapshots",
+      "indexname": "idx_analytics_snapshots_course_id",
+      "indexdef": "CREATE INDEX idx_analytics_snapshots_course_id ON <schema>.analytics_snapshots USING btree (course_id)"
+    },
+    {
+      "tablename": "analytics_snapshots",
+      "indexname": "idx_analytics_snapshots_metric_type",
+      "indexdef": "CREATE INDEX idx_analytics_snapshots_metric_type ON <schema>.analytics_snapshots USING btree (metric_type)"
+    },
+    {
+      "tablename": "analytics_snapshots",
+      "indexname": "uq_analytics_snapshot_period",
+      "indexdef": "CREATE UNIQUE INDEX uq_analytics_snapshot_period ON <schema>.analytics_snapshots USING btree (course_id, metric_type, period_start, period_end)"
+    },
+    {
+      "tablename": "answer_options",
+      "indexname": "answer_options_pkey",
+      "indexdef": "CREATE UNIQUE INDEX answer_options_pkey ON <schema>.answer_options USING btree (answer_id, option_id)"
+    },
+    {
+      "tablename": "answer_options",
+      "indexname": "idx_answer_options_option",
+      "indexdef": "CREATE INDEX idx_answer_options_option ON <schema>.answer_options USING btree (option_id)"
+    },
+    {
+      "tablename": "answers",
+      "indexname": "answers_pkey",
+      "indexdef": "CREATE UNIQUE INDEX answers_pkey ON <schema>.answers USING btree (id)"
+    },
+    {
+      "tablename": "answers",
+      "indexname": "idx_answers_question_id",
+      "indexdef": "CREATE INDEX idx_answers_question_id ON <schema>.answers USING btree (question_id)"
+    },
+    {
+      "tablename": "answers",
+      "indexname": "idx_answers_submission_id",
+      "indexdef": "CREATE INDEX idx_answers_submission_id ON <schema>.answers USING btree (submission_id)"
+    },
+    {
+      "tablename": "answers",
+      "indexname": "uq_answer_submission_question",
+      "indexdef": "CREATE UNIQUE INDEX uq_answer_submission_question ON <schema>.answers USING btree (submission_id, question_id)"
+    },
+    {
+      "tablename": "audit_logs",
+      "indexname": "audit_logs_pkey",
+      "indexdef": "CREATE UNIQUE INDEX audit_logs_pkey ON <schema>.audit_logs USING btree (id)"
+    },
+    {
+      "tablename": "audit_logs",
+      "indexname": "idx_audit_logs_actor_id",
+      "indexdef": "CREATE INDEX idx_audit_logs_actor_id ON <schema>.audit_logs USING btree (actor_id)"
+    },
+    {
+      "tablename": "audit_logs",
+      "indexname": "idx_audit_logs_resource",
+      "indexdef": "CREATE INDEX idx_audit_logs_resource ON <schema>.audit_logs USING btree (resource_type, resource_id)"
+    },
+    {
+      "tablename": "courses",
+      "indexname": "courses_pkey",
+      "indexdef": "CREATE UNIQUE INDEX courses_pkey ON <schema>.courses USING btree (id)"
+    },
+    {
+      "tablename": "courses",
+      "indexname": "idx_courses_category",
+      "indexdef": "CREATE INDEX idx_courses_category ON <schema>.courses USING btree (category)"
+    },
+    {
+      "tablename": "courses",
+      "indexname": "idx_courses_instructor_id",
+      "indexdef": "CREATE INDEX idx_courses_instructor_id ON <schema>.courses USING btree (instructor_id)"
+    },
+    {
+      "tablename": "courses",
+      "indexname": "idx_courses_status",
+      "indexdef": "CREATE INDEX idx_courses_status ON <schema>.courses USING btree (status)"
+    },
+    {
+      "tablename": "enrollments",
+      "indexname": "enrollments_pkey",
+      "indexdef": "CREATE UNIQUE INDEX enrollments_pkey ON <schema>.enrollments USING btree (id)"
+    },
+    {
+      "tablename": "enrollments",
+      "indexname": "idx_enrollments_course_id",
+      "indexdef": "CREATE INDEX idx_enrollments_course_id ON <schema>.enrollments USING btree (course_id)"
+    },
+    {
+      "tablename": "enrollments",
+      "indexname": "idx_enrollments_student_id",
+      "indexdef": "CREATE INDEX idx_enrollments_student_id ON <schema>.enrollments USING btree (student_id)"
+    },
+    {
+      "tablename": "enrollments",
+      "indexname": "uq_enrollment_student_course",
+      "indexdef": "CREATE UNIQUE INDEX uq_enrollment_student_course ON <schema>.enrollments USING btree (student_id, course_id)"
+    },
+    {
+      "tablename": "lesson_progress",
+      "indexname": "idx_lesson_progress_lesson_id",
+      "indexdef": "CREATE INDEX idx_lesson_progress_lesson_id ON <schema>.lesson_progress USING btree (lesson_id)"
+    },
+    {
+      "tablename": "lesson_progress",
+      "indexname": "idx_lesson_progress_student_id",
+      "indexdef": "CREATE INDEX idx_lesson_progress_student_id ON <schema>.lesson_progress USING btree (student_id)"
+    },
+    {
+      "tablename": "lesson_progress",
+      "indexname": "lesson_progress_pkey",
+      "indexdef": "CREATE UNIQUE INDEX lesson_progress_pkey ON <schema>.lesson_progress USING btree (id)"
+    },
+    {
+      "tablename": "lesson_progress",
+      "indexname": "uq_progress_student_lesson",
+      "indexdef": "CREATE UNIQUE INDEX uq_progress_student_lesson ON <schema>.lesson_progress USING btree (student_id, lesson_id)"
+    },
+    {
+      "tablename": "lessons",
+      "indexname": "idx_lessons_module_id",
+      "indexdef": "CREATE INDEX idx_lessons_module_id ON <schema>.lessons USING btree (module_id)"
+    },
+    {
+      "tablename": "lessons",
+      "indexname": "lessons_pkey",
+      "indexdef": "CREATE UNIQUE INDEX lessons_pkey ON <schema>.lessons USING btree (id)"
+    },
+    {
+      "tablename": "modules",
+      "indexname": "idx_modules_course_id",
+      "indexdef": "CREATE INDEX idx_modules_course_id ON <schema>.modules USING btree (course_id)"
+    },
+    {
+      "tablename": "modules",
+      "indexname": "modules_pkey",
+      "indexdef": "CREATE UNIQUE INDEX modules_pkey ON <schema>.modules USING btree (id)"
+    },
+    {
+      "tablename": "options",
+      "indexname": "idx_options_question_id",
+      "indexdef": "CREATE INDEX idx_options_question_id ON <schema>.options USING btree (question_id)"
+    },
+    {
+      "tablename": "options",
+      "indexname": "options_pkey",
+      "indexdef": "CREATE UNIQUE INDEX options_pkey ON <schema>.options USING btree (id)"
+    },
+    {
+      "tablename": "questions",
+      "indexname": "idx_questions_quiz_id",
+      "indexdef": "CREATE INDEX idx_questions_quiz_id ON <schema>.questions USING btree (quiz_id)"
+    },
+    {
+      "tablename": "questions",
+      "indexname": "questions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX questions_pkey ON <schema>.questions USING btree (id)"
+    },
+    {
+      "tablename": "quizzes",
+      "indexname": "quizzes_lesson_id_key",
+      "indexdef": "CREATE UNIQUE INDEX quizzes_lesson_id_key ON <schema>.quizzes USING btree (lesson_id)"
+    },
+    {
+      "tablename": "quizzes",
+      "indexname": "quizzes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX quizzes_pkey ON <schema>.quizzes USING btree (id)"
+    },
+    {
+      "tablename": "submissions",
+      "indexname": "idx_submissions_quiz_id",
+      "indexdef": "CREATE INDEX idx_submissions_quiz_id ON <schema>.submissions USING btree (quiz_id)"
+    },
+    {
+      "tablename": "submissions",
+      "indexname": "idx_submissions_student_id",
+      "indexdef": "CREATE INDEX idx_submissions_student_id ON <schema>.submissions USING btree (student_id)"
+    },
+    {
+      "tablename": "submissions",
+      "indexname": "submissions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX submissions_pkey ON <schema>.submissions USING btree (id)"
+    },
+    {
+      "tablename": "submissions",
+      "indexname": "uq_submission_in_progress",
+      "indexdef": "CREATE UNIQUE INDEX uq_submission_in_progress ON <schema>.submissions USING btree (quiz_id, student_id) WHERE (status = 'in_progress'::submission_status)"
+    },
+    {
+      "tablename": "submissions",
+      "indexname": "uq_submission_quiz_student_attempt",
+      "indexdef": "CREATE UNIQUE INDEX uq_submission_quiz_student_attempt ON <schema>.submissions USING btree (quiz_id, student_id, attempt_no)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "idx_users_role",
+      "indexdef": "CREATE INDEX idx_users_role ON <schema>.users USING btree (role)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "users_email_key",
+      "indexdef": "CREATE UNIQUE INDEX users_email_key ON <schema>.users USING btree (email)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "users_email_lower_unique",
+      "indexdef": "CREATE UNIQUE INDEX users_email_lower_unique ON <schema>.users USING btree (lower((email)::text))"
+    },
+    {
+      "tablename": "users",
+      "indexname": "users_pkey",
+      "indexdef": "CREATE UNIQUE INDEX users_pkey ON <schema>.users USING btree (id)"
+    },
+    {
+      "tablename": "video_assets",
+      "indexname": "video_assets_lesson_id_key",
+      "indexdef": "CREATE UNIQUE INDEX video_assets_lesson_id_key ON <schema>.video_assets USING btree (lesson_id)"
+    },
+    {
+      "tablename": "video_assets",
+      "indexname": "video_assets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX video_assets_pkey ON <schema>.video_assets USING btree (id)"
+    },
+    {
+      "tablename": "watch_sessions",
+      "indexname": "idx_watch_sessions_student_id",
+      "indexdef": "CREATE INDEX idx_watch_sessions_student_id ON <schema>.watch_sessions USING btree (student_id)"
+    },
+    {
+      "tablename": "watch_sessions",
+      "indexname": "idx_watch_sessions_video_id",
+      "indexdef": "CREATE INDEX idx_watch_sessions_video_id ON <schema>.watch_sessions USING btree (video_id)"
+    },
+    {
+      "tablename": "watch_sessions",
+      "indexname": "watch_sessions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX watch_sessions_pkey ON <schema>.watch_sessions USING btree (id)"
+    }
+  ],
+  "indexSha256": "93a75cc6e6b9dc4c69c08de5b51cb8d136e9faa15953a4c8304f77fec272150a",
+  "invariants": {
+    "progress_out_of_bounds": 0,
+    "watch_out_of_bounds": 0,
+    "watch_outside_enrollment": 0
+  },
+  "limitations": [
+    "Seed comparison checks deterministic seeded columns; full inventory additionally hashes other columns except password_hash.",
+    "A matching seed subset does not establish clean default/non-seeded fields. baselineClean stays null until external baseline/reset evidence is reviewed; never promoted to true by this collector.",
+    "A before snapshot is necessary but does not prove an external reset occurred or prohibit concurrent writers.",
+    "After snapshots may differ because the workload writes progress/watch; review invariant failures separately."
+  ]
+}

@@ -18,7 +18,7 @@ import monitor
 import role_cgroups as cg
 
 
-APP = "49013ec4c7a17a85c030f6bd6998a26a2b4297cd"
+APP = "142485503ce31f8e262ff4b3761b860944af5445"
 SOCKET = "unix:///var/run/docker.sock"
 PAYLOAD = ("monitor.py", "role_cgroups.py", "preflight.py")
 CONTAINER_FORMAT = ('{"id":{{json .Id}},"image":{{json .Image}},"pid":{{json .State.Pid}},'
@@ -30,7 +30,7 @@ CONTAINER_FORMAT = ('{"id":{{json .Id}},"image":{{json .Image}},"pid":{{json .St
     '"groupAdd":{{json .HostConfig.GroupAdd}},"tmpfs":{{json (index .HostConfig "Tmpfs")}},'
     '"networkMode":{{json .HostConfig.NetworkMode}},"mounts":{{json .Mounts}}}')
 IMAGE_FORMAT = '{"id":{{json .Id}},"digests":{{json .RepoDigests}},"os":{{json .Os}},"architecture":{{json .Architecture}}}'
-ENGINE_FORMAT = '{"id":{{json .ID}},"driver":{{json .CgroupDriver}},"version":{{json .CgroupVersion}},"os":{{json .OSType}},"architecture":{{json .Architecture}},"cpus":{{json .NCPU}},"memoryBytes":{{json .MemTotal}}}'
+ENGINE_FORMAT = '{"id":{{json .ID}},"driver":{{json .CgroupDriver}},"version":{{json .CgroupVersion}},"os":{{json .OSType}},"architecture":{{json .Architecture}},"cpus":{{json .NCPU}},"memoryBytes":{{json .MemTotal}},"operatingSystem":{{json .OperatingSystem}}}'
 
 
 def sha(path):
@@ -91,10 +91,12 @@ def context():
 def validate_config(c):
     allowed = {"version","applicationSha","collectorImage","uid","gid","socketGid","roles",
                "applicationRoot","collectorBuildReceipt","sutSourceRoot","applicationFiles",
-               "toolingSourceHashes","binarySha256","engineId","witnessSha256"}
+               "toolingSourceHashes","binarySha256","engineId","witnessSha256","approvedDockerSocketSource"}
     if set(c) - allowed: raise ValueError("NO_SECRET_OR_UNKNOWN_PREFLIGHT_FIELDS")
     if type(c.get("version")) is not int or c["version"] != 1 or c.get("applicationSha") != APP:
         raise ValueError("PINNED_APPLICATION_REQUIRED")
+    if c.get("approvedDockerSocketSource") not in (None,"/var/run/docker.sock","/run/host-services/docker.proxy.sock"):
+        raise ValueError("FIXED_OWNER_SOCKET_SOURCE_REQUIRED")
     image_id(c.get("collectorImage"))
     for key in ("uid", "gid"):
         if type(c.get(key)) is not int or c[key] < 1:
@@ -116,14 +118,22 @@ def validate_config(c):
     if len({r["container"] for r in c["roles"].values()}) != 3: raise ValueError("DISTINCT_ROLES_REQUIRED")
 
 
+def validate_socket_context(c, engine, host_platform=None):
+    if c.get("approvedDockerSocketSource") == "/run/host-services/docker.proxy.sock":
+        if "docker desktop" not in engine.get("operatingSystem", "").lower():
+            raise ValueError("DOCKER_DESKTOP_SOCKET_CONTEXT_REQUIRED")
+        if host_platform is not None and host_platform != "darwin":
+            raise ValueError("DOCKER_DESKTOP_MAC_HOST_REQUIRED")
+
+
 def launch_args(c, output, name, mode, binding_sha=None):
     image_id(c["collectorImage"])
     if mode not in ("witness", "collect"): raise ValueError("METADATA_MODE_ONLY")
     argv = ["create", "--name", name, "--label", "edutrack.purpose=metadata-preflight",
             "--network", "none", "--read-only", "--user", f'{c["uid"]}:{c["gid"]}',
             "--pid=host", "--cgroupns=host", "--cap-drop=ALL", "--security-opt=no-new-privileges",
-            "--mount", "type=bind,source=/proc,target=/proc,readonly,bind-recursive=readonly",
-            "--mount", "type=bind,source=/sys/fs/cgroup,target=/sys/fs/cgroup,readonly,bind-recursive=readonly",
+            "--mount", "type=bind,source=/proc,target=/proc,readonly,bind-recursive=readonly,bind-propagation=rprivate",
+            "--mount", "type=bind,source=/sys/fs/cgroup,target=/sys/fs/cgroup,readonly,bind-recursive=readonly,bind-propagation=rprivate",
             "--mount", "type=bind,source=" + str(output) + ",target=/evidence",
             "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777"]
     if mode == "collect":
@@ -142,11 +152,13 @@ def check_launch(actual, c, output, mode):
         raise ValueError("ACTUAL_LAUNCH_SECURITY_MISMATCH")
     mounts = {m["Destination"]: m for m in actual["mounts"]}
     expected = {"/proc": "/proc", "/sys/fs/cgroup": "/sys/fs/cgroup"}
-    if mode == "collect": expected["/var/run/docker.sock"] = "/var/run/docker.sock"
+    if mode == "collect": expected["/var/run/docker.sock"] = c.get("approvedDockerSocketSource") or "/var/run/docker.sock"
     for dest, source in expected.items():
         m = mounts.get(dest, {})
         if m.get("Type") != "bind" or m.get("Source") != source or m.get("RW") is not False:
             raise ValueError("ACTUAL_READONLY_METADATA_MOUNT_REQUIRED")
+        if dest in ("/proc", "/sys/fs/cgroup") and m.get("Propagation") != "rprivate":
+            raise ValueError("ACTUAL_PRIVATE_PROPAGATION_REQUIRED")
     evidence = mounts.get("/evidence", {})
     # Desktop may translate a WSL path. Prove its bytes using a fresh private
     # binding marker in both containers, rather than guessing an alias path.
@@ -228,6 +240,7 @@ def image_mode(mode, binding_sha):
             if engine["id"] != c["engineId"] or str(engine["version"]) != "2" or engine["driver"] not in ("systemd", "cgroupfs"):
                 raise ValueError("ENGINE_CONTEXT_CHANGED_OR_UNSUPPORTED")
             report["engine"] = engine
+            validate_socket_context(c, engine)
             identities, roles = {}, {}
             for role in cg.ROLES:
                 rc = c["roles"][role]; actual = inspect(rc["container"])
@@ -317,6 +330,7 @@ def host_mode(mode, config_path, output):
         engine = json.loads(docker("info", "--format", ENGINE_FORMAT))
         if not engine.get("id"): raise ValueError("ENGINE_ID_REQUIRED")
         report["engine"] = engine
+        validate_socket_context(c, engine, sys.platform)
         report["helperBuild"] = build["helperBuild"]
         report["collectorBuildReceiptSha256"] = sha(c["collectorBuildReceipt"])
         report["collectorImage"] = json.loads(docker("image","inspect","--format",IMAGE_FORMAT,c["collectorImage"]))
