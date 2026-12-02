@@ -141,6 +141,8 @@ Snapshot đã có bảng từ **migration 001**; migration 006 mở rộng kiể
 
 Audit chỉ có course.deleted, course.published, course.unpublished của API hiện hữu. Publish/unpublish chỉ ghi khi PATCH đổi status thật; PATCH không đổi status và tạo course published không tự phát sinh event này. Audit dùng actor từ xác thực và client của mutation; Audit lỗi làm rollback mutation. Audit khác console/logger tiến độ. resource_id không FK course nên không mất log khi course bị xóa. Không suy diễn có sửa điểm/đổi role/job actor hoặc giao diện đọc log.
 
+Trong hình 03, ghi chú gắn trực tiếp với AU-11 nêu cả hai điều kiện gọi Audit: AU-02 thực sự đổi trạng thái, hoặc nhánh xóa course thành công của AU-01. Nhánh xóa được mô tả bằng điều kiện thay vì nối `include` từ toàn bộ AU-01, để không ngụ ý tạo/sửa course cũng luôn phải ghi Audit.
+
 ## 7. Những điều bộ sơ đồ không chứng minh
 
 Mô hình và đối chiếu source không phải lần chạy official API/DB/UI trên raw/expected mới, không chứng minh NFR-05 đạt và không xác nhận rollout shared/production. Những gate này tiếp tục theo issue/evidence của nhóm. Tài liệu giữ mốc revision riêng; khi sản phẩm thay đổi phải review delta trước dùng cho bản báo cáo cuối.

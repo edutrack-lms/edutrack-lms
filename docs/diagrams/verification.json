@@ -38,15 +38,15 @@
     },
     {
       "id": "03-use-case-authoring",
-      "sourceSha256": "38d0a7484c03b980cc152dd58888af5292152c61621e528b9c348c452f754f3f",
-      "svgSha256": "47a09a404a7d4f739581fae4e5727158cd100312c68e4d2e24b4aa94a2493979",
-      "pngSha256": "c1856e813845fdac712b844a30071a17eed4143e15cdf6c8c8363c80b9a26c5e",
+      "sourceSha256": "9658d6656d29c5bfd71d81270331e52381ce3345c2046b5bbe61df12a8fb1f5c",
+      "svgSha256": "511cad4469df3433b38d21306d3870e417c2a7af2b3e82ac633eee7b132c7868",
+      "pngSha256": "2bb0c4e0e1e73a24643712ded7f3f2e45bef1da68a8ebd0c42d1f6dff539cbda",
       "svgSize": [
-        "1526.6667px",
+        "2151.6667px",
         "2418.3333px"
       ],
       "pngSize": [
-        1525,
+        2150,
         2417
       ]
     },

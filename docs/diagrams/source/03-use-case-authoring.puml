@@ -38,6 +38,12 @@ A -- Basic
 A -- Advanced
 A -- Risk
 Publish ..> Audit : <<include>>
+note right of Audit
+  Điều kiện gọi AU-11 trong cùng transaction:
+  • AU-02 thực sự đổi trạng thái khóa;
+  • nhánh xóa course thành công của AU-01.
+  Nhánh tạo / sửa khác của AU-01 không bắt buộc Audit.
+end note
 note bottom of Course
   Xóa course thành công cũng ghi course.deleted;
   có lịch sử quiz thì service chặn xóa bằng QUIZ_LOCKED.
