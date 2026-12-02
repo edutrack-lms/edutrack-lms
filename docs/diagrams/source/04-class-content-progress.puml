@@ -1,0 +1,97 @@
+@startuml
+!include _style.puml
+title EduTrack LMS — Lớp nghiệp vụ nội dung và tiến độ
+hide empty methods
+class User <<entity: users>> {
+  {field} id: UUID
+  {field} name: String
+  {field} email: String
+  {field} passwordHash: String
+  {field} role: student | instructor | admin
+  {field} status: active | suspended
+  {field} createdAt: Timestamp
+}
+class Course <<entity: courses>> {
+  {field} id: UUID
+  {field} title: String
+  {field} description: String [0..1]
+  {field} category: String [0..1]
+  {field} status: draft | published
+  {field} createdAt: Timestamp
+}
+class Module <<entity: modules>> {
+  {field} id: UUID
+  {field} title: String
+  {field} orderIndex: Integer
+}
+class Lesson <<entity: lessons>> {
+  {field} id: UUID
+  {field} title: String
+  {field} type: video | quiz
+  {field} orderIndex: Integer
+  {field} required: Boolean
+  {field} content: Text [0..1]
+  {field} contentUrl: String [0..1]
+}
+class VideoAsset <<entity: video_assets>> {
+  {field} id: UUID
+  {field} storageUrl: String
+  {field} duration: Integer (> 0)
+  {field} status: processing | ready | failed
+}
+class Enrollment <<entity: enrollments>> {
+  {field} id: UUID
+  {field} status: active | completed | dropped
+  {field} enrolledAt: Timestamp
+  {field} completedAt: Timestamp [0..1]
+}
+class LessonProgress <<entity: lesson_progress>> {
+  {field} id: UUID
+  {field} percent: Decimal(5,2)
+  {field} completed: Boolean
+  {field} lastPosition: Integer
+  {field} updatedAt: Timestamp
+}
+class CourseProgressSummary <<derived DTO>> {
+  {field} requiredLessons: Integer
+  {field} completedLessons: Integer
+  {field} percent: Number
+  {field} completed: Boolean
+}
+User "1" -- "0..*" Course : tác giả / instructor_id
+Course "1" *-- "0..*" Module
+Module "1" *-- "0..*" Lesson
+Lesson "1" *-- "0..1" VideoAsset
+User "1" -- "0..*" Enrollment : học viên
+Course "1" -- "0..*" Enrollment
+User "1" -- "0..*" LessonProgress : học viên
+Lesson "1" -- "0..*" LessonProgress
+CourseProgressSummary ..> Lesson : required hiện tại
+CourseProgressSummary ..> LessonProgress : đếm completed
+note bottom of Enrollment
+  UNIQUE(student, course).
+  Student chỉ học với status active/completed.
+  syncEnrollment chỉ nâng completed; không tự hạ lại active.
+end note
+note bottom of LessonProgress
+  UNIQUE(student, lesson).
+  Video: percent không giảm, completed sticky,
+  lastPosition là vị trí mới nhất, có thể giảm khi tua ngược.
+  Quiz: lần raw-pass đặt percent=100/completed=true.
+end note
+note bottom of CourseProgressSummary
+  Không có bảng course_progress.
+  Chỉ tính bài required hiện tại; không có required:
+  percent=0 và completed=false.
+end note
+note bottom of VideoAsset
+  Lesson video dùng VideoAsset; lesson quiz dùng Quiz (hình 05).
+  Service kiểm type và tính hợp lệ; các FK/UNIQUE riêng lẻ
+  không phải ràng buộc XOR giữa hai bảng ở cấp DB.
+end note
+note top of User
+  Ba role dùng chung users; không có ba bảng kế thừa.
+  Đây là mô hình nghiệp vụ từ JS chức năng + SQL,
+  không khẳng định source có class/OOP hoặc ORM.
+end note
+@enduml

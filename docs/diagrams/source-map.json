@@ -1,0 +1,692 @@
+{
+  "revision": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "documentedDate": "2026-12-02",
+  "schemaMigrations": "001–006",
+  "sources": [
+    {
+      "path": "backend/index.js",
+      "bytes": 4613,
+      "sha256": "677fb987e48cad5eaf5a01616bf09e3941ab44b0eba5408d42fc18503824b257",
+      "gitBlobSha": "f9c6eeeb834d8eda69debca7c5ebe4685248e861"
+    },
+    {
+      "path": "backend/middleware/auth.middleware.js",
+      "bytes": 998,
+      "sha256": "e7bfe3b2e9123bbd6b9ea27a602771d1bcbe025f88a5b6d64fd7fa46f004c5ff",
+      "gitBlobSha": "2aee8180a2365d1ebdb726c4ab1900f9ecad6542"
+    },
+    {
+      "path": "backend/middleware/rbac.middleware.js",
+      "bytes": 367,
+      "sha256": "9dd6fd535a845d6baebcac32e658c306254a938b35a032dfec8e807ef733888d",
+      "gitBlobSha": "b401fe36797085d6c4f28747b2f1f82391cdbcc0"
+    },
+    {
+      "path": "backend/routes/advanced-analytics.routes.js",
+      "bytes": 2887,
+      "sha256": "136287c19ba16c2a68ea34eb058e08a3826aef0f132da951ef6498ff03b2b9ab",
+      "gitBlobSha": "7aee4bf6476465ecc2bea8d980a2bc0669b88f7a"
+    },
+    {
+      "path": "backend/routes/auth.routes.js",
+      "bytes": 3402,
+      "sha256": "96626e584189fe429e3a9f280ff97b17b2d8f9a41e998b290d82aaea4f0b1319",
+      "gitBlobSha": "5f2744a246f88b485859686d1bf629d6e2c4c58e"
+    },
+    {
+      "path": "backend/routes/content-read.routes.js",
+      "bytes": 1044,
+      "sha256": "5c90545ffc11093a215baf82f14ae6cbbf8f18c516588ad662482d9439ca260c",
+      "gitBlobSha": "48298a3bc9bc7d3e6f084db8397641a525c967fd"
+    },
+    {
+      "path": "backend/routes/course.routes.js",
+      "bytes": 10422,
+      "sha256": "60d6612a6190858d6fb7b95587192ddd8c4ffa0e4161bf77f748ce141e0600fe",
+      "gitBlobSha": "00804bdc253ba1fab5ad3db3fb6953ac548fa668"
+    },
+    {
+      "path": "backend/routes/progress.routes.js",
+      "bytes": 2187,
+      "sha256": "b9cf019108fd58f18fbd7c91ea524d7171cbcbe35cb39fd3f69fda87b4d094fa",
+      "gitBlobSha": "e4198177398d22ee4f2475d3938c9b24e2b26f25"
+    },
+    {
+      "path": "backend/routes/quiz.routes.js",
+      "bytes": 2773,
+      "sha256": "89902757a97d3b913cd03faafb94cd5fdac87446057d84283137b40c703be1bc",
+      "gitBlobSha": "28294d39d5029986a4a451a8b3fb263c85263228"
+    },
+    {
+      "path": "backend/routes/watch-session.routes.js",
+      "bytes": 996,
+      "sha256": "20e5a5f0ce8995d5825aea128471a22b53c4b94d8f7e0046cda6824186532a71",
+      "gitBlobSha": "d08609185f9a8ecda2a5ff49abc32b94048ff3a7"
+    },
+    {
+      "path": "backend/services/advanced-analytics.service.js",
+      "bytes": 9947,
+      "sha256": "9545669acdf91adc187e4e16ac8ff4e57c9e43cdbb9990ae06a8fc3b459de436",
+      "gitBlobSha": "20ab1cafaa6e483c7499e0be1da7e81af9b485cb"
+    },
+    {
+      "path": "backend/services/analytics-read.service.js",
+      "bytes": 3011,
+      "sha256": "7c2c63c38b83c9cd0a1c24947f5e00a3d24db26844916cff4c1af1d3209af482",
+      "gitBlobSha": "4194ddab8da95afa438fdbbfc4ef24496bb6d0cb"
+    },
+    {
+      "path": "backend/services/analytics-snapshot.service.js",
+      "bytes": 2790,
+      "sha256": "71a301cda9d2c886359cfebc220ace9fbff8873174cbec9245932873405ea16b",
+      "gitBlobSha": "aa80e99e48791fee9d5c6878eca83fcdd0937306"
+    },
+    {
+      "path": "backend/services/analytics-source.service.js",
+      "bytes": 2591,
+      "sha256": "7cc3b011d5c0e9a070369b090297ef1263b14f6a6724975fb966f406c32f5df9",
+      "gitBlobSha": "7ba5444e708289b8be8267f9b2a6d8f3e80aaa18"
+    },
+    {
+      "path": "backend/services/audit.service.js",
+      "bytes": 564,
+      "sha256": "64f68dd759ccdf9b35f46c6c8cb7ee86e00aaec943dfcc1b700b7ded700be866",
+      "gitBlobSha": "8344a46610469daf1bcf3284721ff0e1071f4aa4"
+    },
+    {
+      "path": "backend/services/content-history.service.js",
+      "bytes": 1715,
+      "sha256": "d1f6244a525535729129afa9c52dabe1905fae9be9892a93dad8df9a2ab32f4b",
+      "gitBlobSha": "17297285773ee3ca90094f890270da082b024576"
+    },
+    {
+      "path": "backend/services/content-read.service.js",
+      "bytes": 6043,
+      "sha256": "50a07f0334709147cea4c7d4d91f1f8fd96871c6d85401f009ad0e1b4d618876",
+      "gitBlobSha": "03f42a877e6ec6d32442be27b17945aec68dc66a"
+    },
+    {
+      "path": "backend/services/course-mutation.service.js",
+      "bytes": 1025,
+      "sha256": "988a636408fce33474d4334acac0b8e2fa13ffa584fd1ea3bca2464392113253",
+      "gitBlobSha": "4a590a09eee0333d8ca61ca8b657fc326e44b598"
+    },
+    {
+      "path": "backend/services/course-summary.service.js",
+      "bytes": 3997,
+      "sha256": "a5e4d248742ca2c38440f0146ffd308cd13bf340acb316fd2bca1d3d8fe7a9c5",
+      "gitBlobSha": "e3854bfd5d23ad8a7d1755b194773a3aab1a9a3f"
+    },
+    {
+      "path": "backend/services/course.service.js",
+      "bytes": 11048,
+      "sha256": "461321b1d0505fe5f487539f05bb7772f717374a6407841fc11ff406f99e7387",
+      "gitBlobSha": "ecf3f0d8d329b5adefb4165daf3b53ddb1a1b444"
+    },
+    {
+      "path": "backend/services/lesson.service.js",
+      "bytes": 5718,
+      "sha256": "e7d0cf0eaf457640caa24889fafee32888d55d1b12abace5ba88ef6465840382",
+      "gitBlobSha": "8400fb43897b353adc11bf2ee22957f40df31fc7"
+    },
+    {
+      "path": "backend/services/progress.service.js",
+      "bytes": 4820,
+      "sha256": "3a8d0af11b5481ca73f3786ef056792d4880820a3b003274ba073652f78e6184",
+      "gitBlobSha": "715744d76c337ae0922e1cea0c9cbf94ee048bce"
+    },
+    {
+      "path": "backend/services/quiz-grading.service.js",
+      "bytes": 773,
+      "sha256": "71cc44931f30bbd1de2cedfbb1fba7afee578e3cfbb30741c2813bcf5c604a4a",
+      "gitBlobSha": "7da1c1530b67485f47ee44617bae76e68fd89d98"
+    },
+    {
+      "path": "backend/services/quiz.service.js",
+      "bytes": 15443,
+      "sha256": "63fd8b5fa22d1ed662ce2e069b3f79b4effcb5712f46f483bdd8b1b192c0dca0",
+      "gitBlobSha": "4697aee903a9f4ab8cd3211622d424c2c864fd4a"
+    },
+    {
+      "path": "backend/services/risk-students.service.js",
+      "bytes": 4541,
+      "sha256": "df43ab27f2a47157695abeeeb282db29a1ac49287b01cd9a5e57903a0887fa89",
+      "gitBlobSha": "4184a5ff6045cc4022fb421c6b5fe35599f830d9"
+    },
+    {
+      "path": "backend/services/token.service.js",
+      "bytes": 3783,
+      "sha256": "88ee5e63b62d8b0db8af5d794d4b40b7bcb1367af2501efc6f2e38d1a2c85371",
+      "gitBlobSha": "c771091a3489ef010879a39e8299cd060f7ee8be"
+    },
+    {
+      "path": "backend/services/transaction.js",
+      "bytes": 630,
+      "sha256": "5af1bf8a6d2663eace42ab2ff5a608dfbe248f098f15c716c6e11ee8cfb7e436",
+      "gitBlobSha": "21863093b7541ca966536a68f0defdc0dc70935e"
+    },
+    {
+      "path": "backend/services/user.service.js",
+      "bytes": 3727,
+      "sha256": "f6972d0baefec50d39aa03f205b8b877815e6acdd708841450070fa708979bbd",
+      "gitBlobSha": "aacbb00bced05a0ff28ed8fc7575d51c79f04aa2"
+    },
+    {
+      "path": "backend/services/video-asset.service.js",
+      "bytes": 3381,
+      "sha256": "cb6499f386d19fb437ff7e5b1a658d26572962ad81801b790ffb5dc37a05b544",
+      "gitBlobSha": "c0d4177d2fe4433079da594054f677c10c56be23"
+    },
+    {
+      "path": "backend/services/watch-session.service.js",
+      "bytes": 3923,
+      "sha256": "df5fec367758504b10211887beb9341c6c6b775308710d88b65cb0249deda4d7",
+      "gitBlobSha": "0a9c2b69e3d24d01257bba0e9f98a75a0372a5cb"
+    },
+    {
+      "path": "docs/SRS_Topic_16.md",
+      "bytes": 38697,
+      "sha256": "49f34fa0d4384d9e976de2154f6e6d52c0332ac15b57c4ad56c821a5dd4fd29e",
+      "gitBlobSha": "f69b4f3d0cfd7dfca1697a70840fefeb7c103ca5"
+    },
+    {
+      "path": "frontend/src/components/VideoPlayer.tsx",
+      "bytes": 11693,
+      "sha256": "073f4c3309e60fb22151cc8df49c8196d00aa2bcd32072583bddce6454ff2955",
+      "gitBlobSha": "06688b7e6716162fac7423f323c83ae4b9f481de"
+    },
+    {
+      "path": "frontend/src/components/quiz/QuizPlayer.tsx",
+      "bytes": 31649,
+      "sha256": "eb3cbc9e7d73601bf14bce79e341f9bc455ca4ebadf67d92fad34356a3dbee4a",
+      "gitBlobSha": "2daa39dcdb4c11dbe52915e1bdeca0606d31b6cf"
+    },
+    {
+      "path": "frontend/src/lib/watch-session.ts",
+      "bytes": 3356,
+      "sha256": "1f9cb633986d6409b2bb1fbb71f513e97170dd248e62e51a9a347f8bb36787e8",
+      "gitBlobSha": "96583d47556f6afb1336c328b3cd76db8d930bcb"
+    },
+    {
+      "path": "frontend/src/pages/courses/CourseDetail.tsx",
+      "bytes": 18808,
+      "sha256": "10ba4c899b52f4c91a0f30089dbb8d2b7ac35e03dd31ea2e5267f48dea539c71",
+      "gitBlobSha": "51404d407ddba2148d6932b1447e52444d9d139f"
+    },
+    {
+      "path": "migrations/001_init_schema.sql",
+      "bytes": 10705,
+      "sha256": "e2653eb99f18d0f23ad8c70d07bce7b681ed9476dc138d8ec36093f2515cc32d",
+      "gitBlobSha": "a03cc55ad64ed9523dade30b7599224f6b9112ec"
+    },
+    {
+      "path": "migrations/002_auth_hardening.sql",
+      "bytes": 1277,
+      "sha256": "eec65c98db3ba98d718bf2d8c9e94cb1d8a04b425e97b5b312c8f8b583fc4943",
+      "gitBlobSha": "3b87f2d2f08567e9f385d9921867a05fae30d1f6"
+    },
+    {
+      "path": "migrations/003_course_content_fields.sql",
+      "bytes": 143,
+      "sha256": "e3a00c70dc38911d3adb7e6b3a82b285391bcb2fd62b4ec11350b4b653af7f54",
+      "gitBlobSha": "53a1aacbe105b7db5730d4dc33a6f07c549f6a17"
+    },
+    {
+      "path": "migrations/004_video_progress_constraints.sql",
+      "bytes": 1702,
+      "sha256": "556f04586d265b43d43efff92f1cbe10098314a2603127d95a31906e46394ae5",
+      "gitBlobSha": "4a7f7cc284434aaaec79e357d753847822221e45"
+    },
+    {
+      "path": "migrations/005_quiz_engine.sql",
+      "bytes": 2260,
+      "sha256": "b406a97eb9e37fe3d4b8ee5a9f1e434b9f3e1ce1a6c6c37fd9d48d19889abc72",
+      "gitBlobSha": "15bc5f8da5786ffe70a640e83a13e2b3efe7cb07"
+    },
+    {
+      "path": "migrations/006_analytics_foundation.sql",
+      "bytes": 11706,
+      "sha256": "9028e7d13692c3dff1cf7f5b21e2f85169fbb8d3855254a7e566ba69f1cf1bf4",
+      "gitBlobSha": "5a2182b16f1cc709d15fc9d7787d23d821b56859"
+    }
+  ],
+  "references": {
+    "api": {
+      "path": "backend/index.js",
+      "line": 18,
+      "anchor": "function createApp",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/index.js#L18"
+    },
+    "authroutes": {
+      "path": "backend/routes/auth.routes.js",
+      "line": 72,
+      "anchor": "function createAuthRouter",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/routes/auth.routes.js#L72"
+    },
+    "auth": {
+      "path": "backend/middleware/auth.middleware.js",
+      "line": 1,
+      "anchor": "function createAuthMiddleware",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/middleware/auth.middleware.js#L1"
+    },
+    "roles": {
+      "path": "backend/middleware/rbac.middleware.js",
+      "line": 1,
+      "anchor": "function requireRoles",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/middleware/rbac.middleware.js#L1"
+    },
+    "user": {
+      "path": "backend/services/user.service.js",
+      "line": 22,
+      "anchor": "async function createStudent",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/user.service.js#L22"
+    },
+    "token": {
+      "path": "backend/services/token.service.js",
+      "line": 18,
+      "anchor": "function createTokenService",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/token.service.js#L18"
+    },
+    "course_routes": {
+      "path": "backend/routes/course.routes.js",
+      "line": 10,
+      "anchor": "function createCourseRouter",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/routes/course.routes.js#L10"
+    },
+    "course": {
+      "path": "backend/services/course.service.js",
+      "line": 134,
+      "anchor": "async function findCourseWithContent",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/course.service.js#L134"
+    },
+    "lesson": {
+      "path": "backend/services/lesson.service.js",
+      "line": 87,
+      "anchor": "async function updateLesson",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/lesson.service.js#L87"
+    },
+    "asset": {
+      "path": "backend/services/video-asset.service.js",
+      "line": 3,
+      "anchor": "function validateVideoAsset",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/video-asset.service.js#L3"
+    },
+    "content_routes": {
+      "path": "backend/routes/content-read.routes.js",
+      "line": 6,
+      "anchor": "function createContentReadRouter",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/routes/content-read.routes.js#L6"
+    },
+    "content": {
+      "path": "backend/services/content-read.service.js",
+      "line": 38,
+      "anchor": "async function readLesson",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/content-read.service.js#L38"
+    },
+    "courseprogress": {
+      "path": "backend/services/content-read.service.js",
+      "line": 86,
+      "anchor": "async function readCourseProgress",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/content-read.service.js#L86"
+    },
+    "progress_routes": {
+      "path": "backend/routes/progress.routes.js",
+      "line": 16,
+      "anchor": "function createProgressRouter",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/routes/progress.routes.js#L16"
+    },
+    "progress": {
+      "path": "backend/services/progress.service.js",
+      "line": 30,
+      "anchor": "async function updateLessonProgress",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/progress.service.js#L30"
+    },
+    "progress_math": {
+      "path": "backend/services/progress.service.js",
+      "line": 17,
+      "anchor": "function calculateProgress",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/progress.service.js#L17"
+    },
+    "watch_routes": {
+      "path": "backend/routes/watch-session.routes.js",
+      "line": 5,
+      "anchor": "function createWatchSessionRouter",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/routes/watch-session.routes.js#L5"
+    },
+    "watch": {
+      "path": "backend/services/watch-session.service.js",
+      "line": 5,
+      "anchor": "async function writeWatchSession",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/watch-session.service.js#L5"
+    },
+    "quiz_routes": {
+      "path": "backend/routes/quiz.routes.js",
+      "line": 14,
+      "anchor": "function createQuizRouter",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/routes/quiz.routes.js#L14"
+    },
+    "quiz_def": {
+      "path": "backend/services/quiz.service.js",
+      "line": 12,
+      "anchor": "function validateDefinition",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/quiz.service.js#L12"
+    },
+    "quiz_start": {
+      "path": "backend/services/quiz.service.js",
+      "line": 139,
+      "anchor": "async function start",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/quiz.service.js#L139"
+    },
+    "quiz_submit": {
+      "path": "backend/services/quiz.service.js",
+      "line": 191,
+      "anchor": "async function submit",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/quiz.service.js#L191"
+    },
+    "quiz_canonical": {
+      "path": "backend/services/quiz.service.js",
+      "line": 153,
+      "anchor": "function canonicalAnswers",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/quiz.service.js#L153"
+    },
+    "quiz_result": {
+      "path": "backend/services/quiz.service.js",
+      "line": 175,
+      "anchor": "async function result",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/quiz.service.js#L175"
+    },
+    "quiz_grade": {
+      "path": "backend/services/quiz-grading.service.js",
+      "line": 3,
+      "anchor": "function hasPassed",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/quiz-grading.service.js#L3"
+    },
+    "summary": {
+      "path": "backend/services/course-summary.service.js",
+      "line": 3,
+      "anchor": "async function summary",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/course-summary.service.js#L3"
+    },
+    "sync": {
+      "path": "backend/services/course-summary.service.js",
+      "line": 14,
+      "anchor": "async function syncEnrollment",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/course-summary.service.js#L14"
+    },
+    "analytics_routes": {
+      "path": "backend/routes/advanced-analytics.routes.js",
+      "line": 29,
+      "anchor": "function createAdvancedAnalyticsRouter",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/routes/advanced-analytics.routes.js#L29"
+    },
+    "analytics": {
+      "path": "backend/services/advanced-analytics.service.js",
+      "line": 10,
+      "anchor": "async function overview",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/advanced-analytics.service.js#L10"
+    },
+    "analytics_source": {
+      "path": "backend/services/analytics-source.service.js",
+      "line": 5,
+      "anchor": "async function readAnalyticsSource",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/analytics-source.service.js#L5"
+    },
+    "analytics_read": {
+      "path": "backend/services/analytics-read.service.js",
+      "line": 5,
+      "anchor": "async function readCourse",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/analytics-read.service.js#L5"
+    },
+    "risk": {
+      "path": "backend/services/risk-students.service.js",
+      "line": 3,
+      "anchor": "async function riskStudents",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/risk-students.service.js#L3"
+    },
+    "snapshot": {
+      "path": "backend/services/analytics-snapshot.service.js",
+      "line": 13,
+      "anchor": "async function captureDailySnapshot",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/analytics-snapshot.service.js#L13"
+    },
+    "course_mutation": {
+      "path": "backend/services/course-mutation.service.js",
+      "line": 5,
+      "anchor": "async function updateCourseWithAudit",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/course-mutation.service.js#L5"
+    },
+    "delete": {
+      "path": "backend/services/content-history.service.js",
+      "line": 5,
+      "anchor": "async function deleteContent",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/content-history.service.js#L5"
+    },
+    "audit": {
+      "path": "backend/services/audit.service.js",
+      "line": 3,
+      "anchor": "async function recordCourseAudit",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/audit.service.js#L3"
+    },
+    "txn": {
+      "path": "backend/services/transaction.js",
+      "line": 1,
+      "anchor": "async function transaction",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/backend/services/transaction.js#L1"
+    },
+    "ui_course": {
+      "path": "frontend/src/pages/courses/CourseDetail.tsx",
+      "line": 62,
+      "anchor": "export function CourseDetail",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/frontend/src/pages/courses/CourseDetail.tsx#L62"
+    },
+    "ui_video": {
+      "path": "frontend/src/components/VideoPlayer.tsx",
+      "line": 15,
+      "anchor": "export function VideoPlayer",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/frontend/src/components/VideoPlayer.tsx#L15"
+    },
+    "ui_watch": {
+      "path": "frontend/src/lib/watch-session.ts",
+      "line": 9,
+      "anchor": "export function trackWatchSession",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/frontend/src/lib/watch-session.ts#L9"
+    },
+    "ui_quiz": {
+      "path": "frontend/src/components/quiz/QuizPlayer.tsx",
+      "line": 33,
+      "anchor": "export function QuizPlayer",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/frontend/src/components/quiz/QuizPlayer.tsx#L33"
+    },
+    "schema001": {
+      "path": "migrations/001_init_schema.sql",
+      "line": 27,
+      "anchor": "CREATE TABLE users",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/migrations/001_init_schema.sql#L27"
+    },
+    "schema002": {
+      "path": "migrations/002_auth_hardening.sql",
+      "line": 17,
+      "anchor": "CREATE UNIQUE INDEX",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/migrations/002_auth_hardening.sql#L17"
+    },
+    "schema003": {
+      "path": "migrations/003_course_content_fields.sql",
+      "line": 4,
+      "anchor": "ADD COLUMN IF NOT EXISTS content_url",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/migrations/003_course_content_fields.sql#L4"
+    },
+    "schema004": {
+      "path": "migrations/004_video_progress_constraints.sql",
+      "line": 16,
+      "anchor": "DO $$",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/migrations/004_video_progress_constraints.sql#L16"
+    },
+    "schema005": {
+      "path": "migrations/005_quiz_engine.sql",
+      "line": 7,
+      "anchor": "CREATE TABLE IF NOT EXISTS answer_options",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/migrations/005_quiz_engine.sql#L7"
+    },
+    "schema006": {
+      "path": "migrations/006_analytics_foundation.sql",
+      "line": 170,
+      "anchor": "ADD COLUMN IF NOT EXISTS session_watch_seconds",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/migrations/006_analytics_foundation.sql#L170"
+    },
+    "srs": {
+      "path": "docs/SRS_Topic_16.md",
+      "line": 368,
+      "anchor": "THIẾT KẾ HỆ THỐNG",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/blob/7a0547a80015e29e88ba60edba7c86dd97e0cf7c/docs/SRS_Topic_16.md#L368"
+    }
+  },
+  "diagrams": [
+    {
+      "id": "01-use-case-overview",
+      "title": "Use Case tổng quan",
+      "references": [
+        "authroutes",
+        "course_routes",
+        "quiz_routes",
+        "analytics_routes",
+        "content_routes"
+      ]
+    },
+    {
+      "id": "02-use-case-student",
+      "title": "Use Case học viên",
+      "references": [
+        "authroutes",
+        "course_routes",
+        "courseprogress",
+        "progress",
+        "watch",
+        "quiz_start",
+        "quiz_submit",
+        "quiz_result"
+      ]
+    },
+    {
+      "id": "03-use-case-authoring",
+      "title": "Use Case giảng viên/admin",
+      "references": [
+        "course_routes",
+        "lesson",
+        "quiz_def",
+        "analytics_routes",
+        "courseprogress",
+        "course_mutation",
+        "delete",
+        "audit"
+      ]
+    },
+    {
+      "id": "04-class-content-progress",
+      "title": "Class nội dung/tiến độ",
+      "references": [
+        "schema001",
+        "schema002",
+        "schema003",
+        "schema004",
+        "course",
+        "lesson",
+        "summary"
+      ]
+    },
+    {
+      "id": "05-class-assessment",
+      "title": "Class quiz/bài làm",
+      "references": [
+        "schema001",
+        "schema005",
+        "quiz_def",
+        "quiz_canonical",
+        "quiz_grade",
+        "quiz_submit"
+      ]
+    },
+    {
+      "id": "06-class-analytics-audit",
+      "title": "Class Analytics/Audit",
+      "references": [
+        "schema001",
+        "schema006",
+        "watch",
+        "snapshot",
+        "audit",
+        "risk"
+      ]
+    },
+    {
+      "id": "07-class-service-modules",
+      "title": "Class trách nhiệm module",
+      "references": [
+        "auth",
+        "user",
+        "token",
+        "content",
+        "progress",
+        "watch",
+        "quiz_start",
+        "quiz_grade",
+        "summary",
+        "analytics",
+        "analytics_read",
+        "risk",
+        "course_mutation",
+        "delete",
+        "audit"
+      ]
+    },
+    {
+      "id": "08-sequence-video-progress",
+      "title": "Sequence video/progress",
+      "references": [
+        "ui_course",
+        "ui_video",
+        "course_routes",
+        "course",
+        "progress_routes",
+        "progress",
+        "progress_math",
+        "sync"
+      ]
+    },
+    {
+      "id": "09-sequence-watch-time",
+      "title": "Sequence Watch Time",
+      "references": [
+        "ui_watch",
+        "watch_routes",
+        "watch",
+        "txn"
+      ]
+    },
+    {
+      "id": "10-sequence-quiz-submit",
+      "title": "Sequence nộp/chấm quiz",
+      "references": [
+        "ui_quiz",
+        "quiz_routes",
+        "quiz_start",
+        "quiz_submit",
+        "quiz_grade",
+        "quiz_result",
+        "sync",
+        "txn"
+      ]
+    },
+    {
+      "id": "11-sequence-quiz-retry-errors",
+      "title": "Sequence retry/rollback quiz",
+      "references": [
+        "quiz_routes",
+        "quiz_submit",
+        "quiz_canonical",
+        "quiz_result",
+        "txn",
+        "schema005"
+      ]
+    }
+  ]
+}

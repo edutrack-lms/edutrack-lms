@@ -1,0 +1,69 @@
+@startuml
+!include _style.puml
+hide footbox
+title EduTrack LMS — Bắt đầu và nộp bài quiz mới
+autonumber
+actor "Học viên" as S
+boundary "QuizPlayer" as UI
+control "Quiz routes\n+ AuthMiddleware" as API
+control "QuizService" as Q
+control "QuizGrading\n+ CourseSummary" as G
+database "PostgreSQL" as DB
+
+S -> UI : Bắt đầu làm quiz published
+UI -> API : POST /api/v1/quizzes/{quizId}/attempts\nBearer JWT
+ref over API, DB : Verify JWT và account active qua AuthMiddleware
+API -> Q : start(db, quizId, auth.user)
+Q -> DB : BEGIN; context(lock=true):\ncourse FOR UPDATE trước, rồi course/lesson/quiz
+Q -> DB : learner(lock=true): enrollment FOR UPDATE;\nđọc các submission của student/quiz
+note right of Q
+  learner() kiểm role student, khóa/quiz published,
+  lesson type quiz và enrollment active/completed
+  bên trong transaction sau context lock.
+end note
+note over Q, DB
+  Happy path dưới đây: không có in_progress và còn lượt.
+  Có in_progress: trả lại lượt đó HTTP200.
+  Đã hết maxAttempts: rollback, 403 ATTEMPTS_EXHAUSTED.
+end note
+Q -> DB : INSERT submission(attempt_no=prior.length+1, in_progress)
+Q -> DB : COMMIT
+Q --> API : {created:true, attempt}
+API --> UI : 201 attempt (không có đáp án đúng)
+S -> UI : Chọn đáp án; xác nhận nộp
+UI -> API : POST /api/v1/submissions/{submissionId}/submit\n{answers:[{questionId, selectedOptionIds:[]}]}
+ref over API, DB : Authenticate lại; UUID kiểm trước BEGIN
+API -> Q : submit(db, submissionId, body, auth.user)
+Q -> DB : BEGIN; lookup quiz_id/student_id của submission
+Q -> Q : Chỉ student sở hữu submission được nộp
+Q -> DB : Khóa course trước -> lesson/quiz -> enrollment\n-> submission FOR UPDATE
+Q -> DB : Đọc questions/options của đề đã khóa
+Q -> Q : canonicalAnswers: UUID thuộc đề; option thuộc câu;\nkhông trùng; single <=1; câu bỏ trống thành[]; sort
+note over Q
+  Happy path: submission còn in_progress.
+  Retry bài submitted và lỗi: xem sequence 11.
+end note
+loop Mỗi câu hỏi, kể cả câu bỏ trống
+  Q -> Q : So tập option chọn với toàn bộ option đúng\nKhớp tuyệt đối: đủ points; còn lại 0
+  Q -> DB : INSERT answers(awarded_points)\nINSERT answer_options cho mỗi lựa chọn đã chọn
+end
+Q -> Q : earned=sum awarded, total=sum question.points >0\nscore=round(earned/total*100,2)
+Q -> G : hasPassed(earned,total): earned*100 >= total*60
+G --> Q : passed trước làm tròn
+Q -> DB : UPDATE submission submitted, score, submitted_at\nUPSERT quiz lesson_progress: passed ? 100 : 0, completed sticky
+Q -> G : syncEnrollment(client, courseId, studentId)
+G -> DB : summary required hiện tại; UPDATE completed nếu đủ và >0
+Q -> DB : Đọc trạng thái/raw-pass các lượt; questions và saved answers
+DB --> Q : Các dòng dữ liệu trong cùng transaction
+Q -> Q : result(): xác định reveal và sanitize DTO\nẨn isCorrect/awardedPoints nếu chưa được reveal
+Q -> DB : COMMIT (transaction wrapper)
+Q --> API : Kết quả đã commit
+API --> UI : 200 Result; score, passed, answersRevealed
+UI -> UI : Hiển thị kết quả; callback tải lại course/progress
+note over Q, DB
+  Answer, lựa chọn, score, lesson_progress và enrollment commit/rollback cùng nhau.
+  59.995% có thể lưu/hiển thị 60 nhưng passed=false; raw 60%=true.
+  Không lưu cột passed; lúc đọc tính lại từ awarded points và trọng số đề bị khóa.
+  Không ghi Audit sửa điểm, không chạy Risk/Snapshot trong transaction submit.
+end note
+@enduml

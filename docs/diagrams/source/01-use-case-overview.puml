@@ -1,0 +1,49 @@
+@startuml
+!include _style.puml
+left to right direction
+title EduTrack LMS — Use Case tổng quan
+actor "Học viên\nStudent" as Student
+actor "Giảng viên\nInstructor" as Instructor
+actor "Quản trị viên\nAdmin" as Admin
+rectangle "EduTrack LMS — chức năng API đã triển khai" {
+  usecase "UC-01\nĐăng ký tài khoản học viên" as Register
+  usecase "UC-02\nĐăng nhập / xem hồ sơ hiện tại" as Auth
+  usecase "UC-03\nTra cứu khóa đã publish\nvà xem outline" as Catalog
+  usecase "UC-04\nGhi danh và xem khóa của tôi" as Enroll
+  usecase "UC-05\nHọc video, lưu và\nkhôi phục tiến độ" as Video
+  usecase "UC-06\nLàm quiz, xem kết quả\nvà lịch sử của mình" as Quiz
+  usecase "UC-07\nBiên soạn khóa, module, lesson\nvà metadata video" as Author
+  usecase "UC-08\nBiên soạn và publish quiz" as QuizAuthor
+  usecase "UC-09\nXem Analytics cơ bản/nâng cao\nvà cảnh báo học viên" as Analytics
+  usecase "UC-10\nXem tiến độ của học viên\ntrong khóa được phép" as Progress
+}
+Student -- Register
+Student -- Auth
+Student -- Catalog
+Student -- Enroll
+Student -- Video
+Student -- Quiz
+Instructor -- Auth
+Instructor -- Catalog
+Instructor -- Author
+Instructor -- QuizAuthor
+Instructor -- Analytics
+Instructor -- Progress
+Admin -- Auth
+Admin -- Catalog
+Admin -- Author
+Admin -- QuizAuthor
+Admin -- Analytics
+Admin -- Progress
+note bottom of Author
+  Instructor: chỉ khóa sở hữu.
+  Admin: quyền tác giả trên mọi khóa.
+  Xóa course/module/lesson và sửa lesson bị chặn
+  khi có lịch sử quiz liên quan.
+end note
+note bottom of Register
+  Đăng ký công khai luôn tạo role student.
+  Catalog/outline public còn dùng được khi chưa đăng nhập.
+  Không mô hình hóa API quản lý user/đổi role chưa tồn tại.
+end note
+@enduml

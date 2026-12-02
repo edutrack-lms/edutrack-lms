@@ -1,0 +1,66 @@
+@startuml
+!include _style.puml
+hide footbox
+title EduTrack LMS — Xem video, resume và lưu tiến độ
+autonumber
+actor "Học viên" as S
+boundary "CourseDetail / VideoPlayer" as UI
+control "Express API\nCourse / Progress routes" as API
+control "ProgressService\n+ CourseSummary" as P
+database "PostgreSQL" as DB
+participant "Media origin / CDN" as CDN
+participant "Logger" as Log
+
+S -> UI : Mở khóa học đã ghi danh
+UI -> API : GET /api/v1/courses/{courseId}\nBearer JWT
+ref over API, DB : Optional-auth khi có token: verify JWT và account active
+API -> DB : Đọc course, ownership, enrollment,\ncontent/video và progress của student
+DB --> API : Khóa published, enrollment active/completed;\nasset ready + duration + saved progress
+API --> UI : 200 course detail + videoAsset + lastPosition
+UI -> CDN : HTMLVideoElement tải media trực tiếp\nGET / Range tùy trình duyệt
+CDN --> UI : Dữ liệu media / metadata
+opt 0 < lastPosition < video.duration
+  UI -> UI : loadedmetadata: currentTime = lastPosition\nKhông tự ghi progress chỉ vì resume
+end
+S -> UI : Play / pause / seek / kết thúc
+note over UI, API
+  Kênh Watch Time chạy riêng ở sequence 09.
+  watchedSeconds của Progress = vị trí đầu phát nguyên,
+  không phải thời lượng thực tế đã ngồi xem.
+end note
+loop Mỗi 10s khi playing; pause / seeked / ended / snapshot rời bài
+  UI -> UI : floor(currentTime), giới hạn theo durationFromDB\nGộp snapshot nếu request đang chạy
+  UI -> API : POST /api/v1/lessons/{lessonId}/progress\n{watchedSeconds}
+  ref over API, DB : JWT/account active; requireRoles(student); UUID/body validation
+  API -> P : updateLessonProgress(db, lessonId, body, auth.user)
+  P -> DB : BEGIN
+  P -> DB : Khóa course FOR SHARE trước;\nđọc/khóa course, module, lesson
+  P -> DB : Enrollment(student JWT, course) FOR UPDATE;\nvideo_asset FOR SHARE
+  DB --> P : Khóa published, enrollment hợp lệ,\nlesson video, asset ready, duration thật
+  P -> P : Kiểm 0 <= watchedSeconds <= duration\npercent = round(position/duration*100,2)\ncompleted mới: position*10 >= duration*9
+  P -> DB : SELECT completed FROM lesson_progress FOR UPDATE
+  DB --> P : Trạng thái cũ để xác định completedNow
+  P -> DB : UPSERT lesson_progress\npercent=GREATEST(old,new), completed=old OR new\nlast_position=vị trí mới nhất, updated_at=clock_timestamp()
+  P -> DB : summary(required hiện tại); nếu đủ và >0:\nUPDATE enrollment completed, giữ completed_at cũ
+  P -> DB : COMMIT
+  P --> API : progress + completedNow + log context
+  API -> Log : video_progress_updated;\nvideo_completed chỉ khi mới chuyển completed
+  note right of Log
+    Best effort sau COMMIT.
+    Log lỗi không rollback dữ liệu đã commit.
+  end note
+  API --> UI : 200 {percent, completed, lastPosition}
+  UI -> UI : Cập nhật lesson; nếu completed\nCourseDetail tải lại course summary
+end
+note over API, DB
+  Lỗi trong write transaction: ROLLBACK rồi trả lỗi.
+  401: auth; 403: role/enrollment; 404: lesson/khóa;
+  400 INVALID_PROGRESS: dữ liệu/asset/loại lesson không phù hợp.
+  Error SQL bất thường được error handler che thành 500.
+end note
+note over UI
+  Frontend retry mạng/5xx sau 5s khi còn mount, dùng snapshot mới nhất.
+  400/403 ngừng progress tracking; rời player không tạo retry timer ngầm.
+  percent/completed không giảm nhưng lastPosition được giảm khi tua ngược.
+end note
+@enduml

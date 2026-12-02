@@ -1,0 +1,61 @@
+@startuml
+!include _style.puml
+hide footbox
+title EduTrack LMS — Gửi lại bài đã nộp và rollback
+autonumber
+actor "Học viên" as S
+boundary "QuizPlayer / HTTP client" as UI
+control "Quiz routes + auth" as API
+control "QuizService.submit()\n+ transaction()" as Q
+database "PostgreSQL" as DB
+
+S -> UI : Gửi lại / hai request đồng thời / lỗi khi nộp
+UI -> API : POST /api/v1/submissions/{id}/submit
+ref over API, DB : Auth trước service; UUID trước BEGIN; 401/UUID lỗi không mở write transaction
+API -> Q : submit(db, id, answers, auth.user)
+Q -> DB : BEGIN; lookup submission và kiểm student sở hữu
+alt Không tồn tại / không phải student sở hữu
+  Q -> DB : ROLLBACK
+  Q --> API : 404 NOT_FOUND / 403 FORBIDDEN
+  API --> UI : Error {code,message,requestId}
+else Lookup hợp lệ
+  Q -> DB : Khóa course trước; content -> enrollment -> submission FOR UPDATE
+  DB --> Q : Trạng thái sau khi request trước đã commit/rollback
+  Q -> DB : Đọc questions/options
+  Q -> Q : Canonical hóa body; kiểm cấu trúc, trùng, membership
+  alt Body không hợp lệ
+    Q -> DB : ROLLBACK
+    API --> UI : 400 INVALID_ANSWERS; không ghi một phần answers
+  else Submission đã submitted
+    Q -> DB : Đọc saved answers/answer_options
+    Q -> Q : Canonical hóa dữ liệu lưu, so chính xác với body
+    alt Cùng câu trả lời sau chuẩn hóa
+      Q -> DB : Đọc result + chính sách reveal hiện tại
+      Q -> DB : COMMIT (không chấm/ghi lại bài)
+      API --> UI : 200 result; giữ score và submittedAt gốc
+      note right of UI
+        answersRevealed có thể đổi khi sau đó đã pass
+        hoặc hết lượt; không hứa toàn DTO bất biến mãi mãi.
+      end note
+    else Câu trả lời khác
+      Q -> DB : ROLLBACK
+      API --> UI : 409 SUBMISSION_LOCKED
+    end
+  else Submission còn in_progress
+    Q -> DB : Chấm và ghi như sequence 10
+    alt Mọi bước thành công
+      Q -> DB : COMMIT
+      API --> UI : 200 result
+    else Bất kỳ lỗi SQL / cập nhật tiến độ / sync enrollment
+      Q -> DB : ROLLBACK toàn bộ transaction
+      API --> UI : 500 INTERNAL_ERROR (chi tiết SQL bị che)
+    end
+  end
+end
+note over Q, DB
+  Các writer dùng course -> content -> enrollment -> submission.
+  Partial UNIQUE(quiz,student) WHERE in_progress bảo vệ ở DB.
+  Row locks serialize concurrent start/submit; không dùng distributed queue.
+  Mở lượt mới chỉ khi không có active attempt và còn maxAttempts.
+end note
+@enduml

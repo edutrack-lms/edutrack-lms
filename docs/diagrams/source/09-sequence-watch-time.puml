@@ -1,0 +1,60 @@
+@startuml
+!include _style.puml
+hide footbox
+title EduTrack LMS — Watch Time độc lập với tiến độ
+autonumber
+actor "Học viên" as S
+boundary "HTMLVideoElement" as V
+control "trackWatchSession()" as T
+control "Watch routes\n+ auth" as API
+control "writeWatchSession()" as W
+database "PostgreSQL" as DB
+
+note over T
+  Chỉ tạo tracker khi canTrackProgress=true (student đã enroll).
+  sessionId=crypto.randomUUID(); một counter cho một tracker/session.
+end note
+S -> V : Bắt đầu phát video
+V -> T : playing
+T -> API : POST /api/v1/lessons/{lessonId}/watch-sessions\n{sessionId}, Bearer JWT
+ref over API, DB : JWT và account active qua AuthMiddleware
+API -> W : writeWatchSession(..., auth.user, start=true)
+W -> W : Kiểm role student, UUID và input trước transaction
+W -> DB : BEGIN; kiểm/khóa content + enrollment/asset
+W -> DB : INSERT session(id, student JWT, video, timestamps, counter=0)\nON CONFLICT(id) DO NOTHING; SELECT session FOR UPDATE
+DB --> W : student_id, video_id, tracking_started_at, counter
+alt Session cùng student/video và có tracking marker
+  W -> DB : COMMIT
+  W --> API : sessionId, sessionWatchSeconds, maxPosition
+  API --> T : 200; xác nhận phiên
+  T -> T : ready=true; mốc wall-clock mới\nChỉ tính playing time sau ACK mở phiên
+else Session thuộc actor/video khác hoặc legacy không tracking
+  W -> DB : ROLLBACK
+  API --> T : 409 WATCH_SESSION_CONFLICT
+  T -> T : stopped=true (mọi 4xx dừng tracker)
+end
+
+loop Khi ready và chưa stopped: heartbeat 10s / event flush / online retry
+  V -> T : playing / pause / waiting / seeking / seeked / ended
+  T -> T : Cộng wall-clock chỉ khi playing && ready\nPause/buffer/seek không cộng; không nhân playbackRate
+  T -> API : PUT /api/v1/lessons/{lessonId}/watch-sessions/{sessionId}\n{sessionWatchSeconds tích lũy, currentTime, ended}
+  API -> W : writeWatchSession(..., body, auth.user)
+  W -> DB : BEGIN; kiểm lại quyền/content;\nSELECT session FOR UPDATE
+  DB --> W : Binding student/video + elapsed từ trackingStartedAt
+  W -> W : currentTime <= duration; counter <= elapsed+2s\nCounter hữu hạn, không âm, <=1e9
+  W -> DB : UPDATE counter=MAX(old,floor(counter*100)/100)\nmax_position=MAX(old,floor(currentTime))\nended_at=COALESCE(old, now) nếu ended=true
+  W -> DB : COMMIT
+  API --> T : 200 counter/maxPosition đã lưu
+end
+note over T, DB
+  Mất mạng/5xx: giữ cùng sessionId và counter tích lũy, gửi lại khi flush/online.
+  10 ->20 ->30 ghi 30 cho phiên, không cộng thành 60.
+  Cleanup flush best effort, không có bảo đảm gửi cuối hoặc durable queue.
+  ended_at không chặn cập nhật tiếp; không suy lifecycle đóng phiên từ trường này.
+  Telemetry này không chứng minh hiện diện hay xem liên tục từ 0 tới max_position.
+end note
+note over W
+  Không ghi lesson_progress hoặc enrollment ở luồng này.
+  Lỗi validation/DB trong transaction phải rollback.
+end note
+@enduml
