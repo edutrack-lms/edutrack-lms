@@ -1,0 +1,106 @@
+{
+  "kind": "ACTUAL_MAC_RB_AND_FINAL_V2_BROWSER_INTAKE",
+  "status": "R_B_AND_FINAL_V2_DEPLOY_PASS",
+  "origin": "http://127.0.0.1:5174",
+  "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+  "executionTooling": {
+    "toolingCommitSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+    "toolingDirty": false,
+    "files": {
+      "deploy/release/backend.Dockerfile": "e240f3c3dd1a6ef100790760be4df9f16dbcc6453b465efc72f8fa657a24e4fd",
+      "deploy/release/frontend.Dockerfile": "5602d0bb5d06bcdfe2a0acf34444bbb04704ce328822b8454035d2df7acb34d4",
+      "deploy/release/nginx.conf": "7d1b37b074fc66be9a1c43c3ee12f248b7de4fed90f69860be8796b137864f44",
+      "deploy/release/docker-compose.release.yml": "743514ebcefbad956daaeebea2b14e80cf6d886bfeaf5f0787b654dbed61ce9f",
+      "deploy/release/docker-compose.ci-db.yml": "8cbdfb912162bce02aaab45dc8cb8503990cff887dee58f3ed32647bc592bbf5",
+      "scripts/release/lib/release-common.cjs": "8417ed6b45d9e8e9e55adad0e7d42ef282cdf4713699c4cf70b6ef722ccd356b",
+      "scripts/release/build-manifest.cjs": "1f8099bb4377b198daa67e4773afbe683779359e1e74d946599bf7c59118b224",
+      "scripts/release/promote-manifest.cjs": "914043a5343c2999a31b9839ac853d12d9a2a1b33642ed25c35d31df183f841b",
+      "scripts/release/smoke.cjs": "4d09f70774b80f95d4e1362b69ace5cfd8139978abb204b6b4096ecf9109d67d",
+      "scripts/release/deploy.cjs": "17e0fe2ee2ef790b436261f2da0d3eea1625f6b0e4b7ab17dc638ee28112af63",
+      "scripts/release/rollback.cjs": "839b92507207ce559c294e573b4d6065c5fd32fcf5f4ab7038efbcd1e471c82c"
+    }
+  },
+  "finalActiveRelease": {
+    "releaseSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+    "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+    "targetPlatform": "linux/arm64",
+    "distribution": "oci-archive",
+    "composeProject": "edutrack-release-mac-20261202",
+    "migrationsTreeSha": "671e473c3b2ee7f15845897581a8d0eddb0bae42",
+    "dbName": "edutrack_s7_local_test",
+    "dbHost": "database",
+    "dbPort": 5432,
+    "dbSchema": "public",
+    "dbRole": "edutrack_local_runtime",
+    "dbTargetFingerprint": "81cbc19cf4f026f866a1afe2467cd9a04b5e36874ba48ee610ba65e1b92eff67",
+    "backendImageId": "sha256:38c0c6cc5dca12b9011e38f2187f0d93063f71a51980441e56c7fd84678d83b9",
+    "frontendImageId": "sha256:849fb4549a227c9803bf91304ec4c93cd2113c28c697cd1d2fd69da5a574989f",
+    "backendOciManifestDigest": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+    "frontendOciManifestDigest": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8",
+    "backendLoadedStoreId": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+    "frontendLoadedStoreId": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8",
+    "backendStoreIdentityType": "containerd-oci-manifest-digest",
+    "frontendStoreIdentityType": "containerd-oci-manifest-digest",
+    "executionTooling": {
+      "toolingCommitSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+      "toolingDirty": false,
+      "files": {
+        "deploy/release/backend.Dockerfile": "e240f3c3dd1a6ef100790760be4df9f16dbcc6453b465efc72f8fa657a24e4fd",
+        "deploy/release/frontend.Dockerfile": "5602d0bb5d06bcdfe2a0acf34444bbb04704ce328822b8454035d2df7acb34d4",
+        "deploy/release/nginx.conf": "7d1b37b074fc66be9a1c43c3ee12f248b7de4fed90f69860be8796b137864f44",
+        "deploy/release/docker-compose.release.yml": "743514ebcefbad956daaeebea2b14e80cf6d886bfeaf5f0787b654dbed61ce9f",
+        "deploy/release/docker-compose.ci-db.yml": "8cbdfb912162bce02aaab45dc8cb8503990cff887dee58f3ed32647bc592bbf5",
+        "scripts/release/lib/release-common.cjs": "8417ed6b45d9e8e9e55adad0e7d42ef282cdf4713699c4cf70b6ef722ccd356b",
+        "scripts/release/build-manifest.cjs": "1f8099bb4377b198daa67e4773afbe683779359e1e74d946599bf7c59118b224",
+        "scripts/release/promote-manifest.cjs": "914043a5343c2999a31b9839ac853d12d9a2a1b33642ed25c35d31df183f841b",
+        "scripts/release/smoke.cjs": "4d09f70774b80f95d4e1362b69ace5cfd8139978abb204b6b4096ecf9109d67d",
+        "scripts/release/deploy.cjs": "17e0fe2ee2ef790b436261f2da0d3eea1625f6b0e4b7ab17dc638ee28112af63",
+        "scripts/release/rollback.cjs": "839b92507207ce559c294e573b4d6065c5fd32fcf5f4ab7038efbcd1e471c82c"
+      }
+    },
+    "backendRegistryDigest": null,
+    "frontendRegistryDigest": null
+  },
+  "dataBaselineSha256": "9befbf6d3bd1aca81a7dc64e845463807dab7f8f11e387f64216d97415dfa8da",
+  "dbAction": "NONE_NO_RESTORE_OR_DROP",
+  "allThreeBoundaries16TableCatalogAclPass": true,
+  "sourceDatabaseContainerAndVolumePreserved": true,
+  "steps": [
+    {
+      "name": "deploy-v2",
+      "status": "DEPLOY_PASS",
+      "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+      "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+      "backendImageId": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+      "frontendImageId": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8"
+    },
+    {
+      "name": "rollback-v1",
+      "status": "ROLLBACK_PASS",
+      "applicationSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+      "manifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+      "backendImageId": "sha256:7f825b0c77311d08aeaf6ae88ca90d0877b4e40cd9c368f8ca88851060cef668",
+      "frontendImageId": "sha256:11aa27e728a13ce9af9cd1803d0ef63341db69ece6fd792b2cd911b33e42458f"
+    },
+    {
+      "name": "final-deploy-v2",
+      "status": "DEPLOY_PASS",
+      "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+      "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+      "backendImageId": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+      "frontendImageId": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8"
+    }
+  ],
+  "media": {
+    "url": "http://127.0.0.1:5180/media/edutrack-hoc-chu-dong-120s.mp4",
+    "bytes": 2047778,
+    "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245"
+  },
+  "candidateForBrowserIntake": true,
+  "browserAudioUIAcceptance": "PENDING",
+  "fullSprintPass": false,
+  "nfr01": "FAIL",
+  "nfr05": "NOT_EVALUATED",
+  "campaign46": "0/6"
+}
