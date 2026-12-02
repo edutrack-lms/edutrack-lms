@@ -1,0 +1,15 @@
+{
+  "observedAtUtc": "2026-12-02T15:23:22.760193+00:00",
+  "macOS": "15.4",
+  "hostMachine": "arm64",
+  "cliNode": "v24.19.0",
+  "python": "3.13.7",
+  "dockerServer": {
+    "Version": "29.2.0",
+    "ApiVersion": "1.53",
+    "Os": "linux",
+    "Arch": "arm64",
+    "KernelVersion": "6.12.67-linuxkit",
+    "GoVersion": "go1.25.6"
+  }
+}

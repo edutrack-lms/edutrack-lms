@@ -1,0 +1,116 @@
+{
+  "scope": "COMPLETE_FINAL_FILESYSTEM_CONTENT_MODE_OWNER_LINK_MAP_EXCLUDES_TIMESTAMPS_PAX_AND_RAW_LAYER_METADATA",
+  "services": {
+    "backend": {
+      "finalEntries": 9795,
+      "regularFiles": 7632,
+      "semanticMapSha256V1": "3f83feabac41d2a8f0034de8e5e33b08a21b4f2234b0db0ffcc2b1ec7956254a",
+      "semanticMapSha256V2": "58a5af394142d4fcefe04cbf244669af37ea2dca050e2dbbd08c08aa7dfa56d2",
+      "contentModeOwnerLinkDifferences": 668,
+      "runtimeSubtreeDifferences": 0,
+      "runtimeSubtrees": [
+        "app/backend",
+        "usr/local/bin/node"
+      ],
+      "npmCacheOrLogDifferences": 114,
+      "nodeBuildCompileCacheDifferences": 554,
+      "nonruntimeDifferencePathsSha256": "4875eec4b7a2a09777d27145dbe4d93fe61031f87e6911175c46869e2bbc9b95",
+      "nonruntimeDifferenceSample": [
+        "root/.npm/_cacache/index-v5/00/4b/41506cb5a6f673ed7600df661739e6f20e0b312c5b1d12d644bdb881af61",
+        "root/.npm/_cacache/index-v5/00/60/6a2298196c9cd65881a7267db2824adff4d9c24f0ed6d3a2ca4c81d3e235",
+        "root/.npm/_cacache/index-v5/03/68/e72117e4892594ad942e805985edef3ca75efd1730b0ff9041f2af01d165",
+        "root/.npm/_cacache/index-v5/0a/62/81ff44f8efde30651244a598533b5c662fa94a87be84e1c8b24ee6a6753e",
+        "root/.npm/_cacache/index-v5/0b/bf/4226971e16d707d9180cd9fe4d4c5d07b40fa7d4311fe932f69a7fce4e53",
+        "root/.npm/_cacache/index-v5/0e/34/e6be368bfff730a8fcb47c2aec06bd73fdce49f9079d2fe48ae54877ec94",
+        "root/.npm/_cacache/index-v5/0f/29/2a282ab7213ce0699bbbe79d8662ec15a697ece785c9ee5b7af8b1a9061e",
+        "root/.npm/_cacache/index-v5/14/4d/b4d8ecef0ade0bb7e035d93835776116ac0ee816bdbc5f714bd1eec97ff6",
+        "root/.npm/_cacache/index-v5/16/87/ad9f74c9e8998e1f85a916fde8658ebe3692c500e207e60efed24b4a2f90",
+        "root/.npm/_cacache/index-v5/17/fa/e9d0409c4a453fa0e1ec562f099edf0c0ee408a36fa2c7800fc3ddcb7d69"
+      ],
+      "mtimeDifferences": 2510,
+      "runtimeConfigExceptArtifactLabelEqual": true,
+      "artifactLabels": [
+        "release-46762743151-1",
+        "release-46899598924-1"
+      ],
+      "v1ConfigDigest": "sha256:6ea665618941925f184edf1f223154c1ab5a19cf49fef75ffe5b46b9dc877587",
+      "v2ConfigDigest": "sha256:38c0c6cc5dca12b9011e38f2187f0d93063f71a51980441e56c7fd84678d83b9",
+      "v1OciDigest": "sha256:7f825b0c77311d08aeaf6ae88ca90d0877b4e40cd9c368f8ca88851060cef668",
+      "v2OciDigest": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+      "rawLayerDigestsIdentical": false,
+      "selectedNativeFiles": {
+        "usr/local/bin/node": {
+          "mode": 493,
+          "uid": 0,
+          "gid": 0,
+          "type": "file",
+          "bytes": 122295568,
+          "sha256": "bb71f797d1b3d156d012c59b152c413cf7d4940156cafcde28f1731201ceaf1c"
+        },
+        "app/backend/node_modules/bcrypt/package.json": {
+          "mode": 420,
+          "uid": 0,
+          "gid": 0,
+          "type": "file",
+          "bytes": 2201,
+          "sha256": "33510b2b8859265a413ab101cdf961b1c9b076d93496f52d8ac7eacc007859a4"
+        },
+        "app/backend/node_modules/bcrypt/prebuilds/linux-arm64/bcrypt.glibc.node": {
+          "mode": 493,
+          "uid": 0,
+          "gid": 0,
+          "type": "file",
+          "bytes": 76640,
+          "sha256": "68f3cf61756809c6d466c186aaa2bc1cbc17911f248c361a5284aa4e769fcc52"
+        },
+        "app/backend/node_modules/pg/package.json": {
+          "mode": 420,
+          "uid": 0,
+          "gid": 0,
+          "type": "file",
+          "bytes": 1668,
+          "sha256": "e42dd36cba6e9dd8dbb6f773a2f7be8a8c3c273e18b155e42e75961a4cb8bc28"
+        }
+      }
+    },
+    "frontend": {
+      "finalEntries": 2148,
+      "regularFiles": 998,
+      "semanticMapSha256V1": "17d1673fb78336f5c461fb62b7050d582706e78075882839600f9ed9ff038163",
+      "semanticMapSha256V2": "17d1673fb78336f5c461fb62b7050d582706e78075882839600f9ed9ff038163",
+      "contentModeOwnerLinkDifferences": 0,
+      "runtimeSubtreeDifferences": 0,
+      "runtimeSubtrees": [
+        "etc/nginx",
+        "usr/share/nginx/html",
+        "usr/sbin/nginx"
+      ],
+      "npmCacheOrLogDifferences": 0,
+      "nodeBuildCompileCacheDifferences": 0,
+      "nonruntimeDifferencePathsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "nonruntimeDifferenceSample": [],
+      "mtimeDifferences": 31,
+      "runtimeConfigExceptArtifactLabelEqual": true,
+      "artifactLabels": [
+        "release-46762743151-1",
+        "release-46899598924-1"
+      ],
+      "v1ConfigDigest": "sha256:211e90553dfc23edc2c1a2a3b3fdf55675beffb2a8aeece08e44a316e12d4b6a",
+      "v2ConfigDigest": "sha256:849fb4549a227c9803bf91304ec4c93cd2113c28c697cd1d2fd69da5a574989f",
+      "v1OciDigest": "sha256:11aa27e728a13ce9af9cd1803d0ef63341db69ece6fd792b2cd911b33e42458f",
+      "v2OciDigest": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8",
+      "rawLayerDigestsIdentical": false,
+      "selectedNativeFiles": {
+        "usr/sbin/nginx": {
+          "mode": 493,
+          "uid": 0,
+          "gid": 0,
+          "type": "file",
+          "bytes": 1366904,
+          "sha256": "90e76983696dae8879dbb66e72ce5200da1e340bc4de5f432bed2e53e2915c89"
+        }
+      }
+    }
+  },
+  "imageFilesExecuted": false
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "RECOVERY_OPERATOR_BINDING_DELTA",
+  "previousSource": "PR187 head3194874",
+  "changedFiles": [
+    "recover.py"
+  ],
+  "changes": [
+    "Exact application SHA pin 7a0547a8 -> b8898364",
+    "Exact release manifest pin 97e4e3e8 -> 044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322"
+  ],
+  "otherThreeSourceFilesByteIdentical": true,
+  "guardsRelaxed": false,
+  "files": {
+    "recover.py": {
+      "sha256": "dc9464ae407eda92c3856fa862b7e2474636e0578ac4e23d98c217e961509c1f",
+      "bytes": 21208
+    },
+    "verifier.cjs": {
+      "sha256": "9b9437e48f437225298c1f0337fdd45b2cc3165876d3c8aec572e79b86db0651",
+      "bytes": 18609
+    },
+    "inventory.cjs": {
+      "sha256": "733dd4aea376bbfb4c1f6937241d3445cb4b3a8c7d7acc34245b38ba5bdbb955",
+      "bytes": 5420
+    },
+    "crypt.cjs": {
+      "sha256": "2f47689301e20480a4997551d30c345ce16fb8ff227558fa45a4c8d275d233b4",
+      "bytes": 1394
+    }
+  }
+}

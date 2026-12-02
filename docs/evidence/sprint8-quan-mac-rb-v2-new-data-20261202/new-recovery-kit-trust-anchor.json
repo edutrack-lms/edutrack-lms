@@ -1,0 +1,20 @@
+{
+  "kind": "QUAN_SOURCE_FREE_RELEASE_RECOVERY_KIT_V2",
+  "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "releaseManifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+  "checkpointManifestSha256": "bf8aa37bd62316d31e5974582dabb261e0ff2b755db239b413a85a3563cb19e7",
+  "kitManifestSha256": "68b05cb3cab49c67f9ea1262b1190fb4f0ba88d0d2b32138b642a10389c0e1dd",
+  "payloadFiles": 21,
+  "baselineSha256": "9befbf6d3bd1aca81a7dc64e845463807dab7f8f11e387f64216d97415dfa8da",
+  "dumpSha256": "109bfc13da5efb61020805a50c16fc66619d13f6e048b87131eb1e385e9c697c",
+  "imagesArchiveSha256": "a1d14f949baf9a1893866354dc1d002a40f310e55be2dc5f982ca7fde8cac42f",
+  "images": {
+    "database": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+    "backend": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+    "frontend": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8"
+  },
+  "sourceActiveApplicationAtSnapshot": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "privateConfigHashesExported": false,
+  "restoreOfThisCheckpoint": "NOT_RUN",
+  "gate50V2Approved": false
+}
