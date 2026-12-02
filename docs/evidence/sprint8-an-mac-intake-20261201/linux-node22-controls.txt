@@ -1,0 +1,113 @@
+RUNTIME=v22.23.5 linux/x64
+TAP version 13
+# Subtest: pending template makes zero network requests
+ok 1 - pending template makes zero network requests
+  ---
+  duration_ms: 3.58247
+  type: 'test'
+  ...
+# Subtest: release same-origin fixture path refused: /fixtures/lesson-120s.mp4
+ok 2 - release same-origin fixture path refused: /fixtures/lesson-120s.mp4
+  ---
+  duration_ms: 39.813887
+  type: 'test'
+  ...
+# Subtest: release same-origin fixture path refused: /%66ixtures/lesson-120s.mp4
+ok 3 - release same-origin fixture path refused: /%66ixtures/lesson-120s.mp4
+  ---
+  duration_ms: 2.363695
+  type: 'test'
+  ...
+# Subtest: approved expected checksum/size and real 206 prefix pass without leaking URL query
+ok 4 - approved expected checksum/size and real 206 prefix pass without leaking URL query
+  ---
+  duration_ms: 118.332438
+  type: 'test'
+  ...
+# Subtest: unrecognized operator metadata is never copied into public report
+ok 5 - unrecognized operator metadata is never copied into public report
+  ---
+  duration_ms: 25.072398
+  type: 'test'
+  ...
+# Subtest: approval reference required before HTTP
+ok 6 - approval reference required before HTTP
+  ---
+  duration_ms: 2.423467
+  type: 'test'
+  ...
+# Subtest: wrong checksum is a failure, not a partial pass
+ok 7 - wrong checksum is a failure, not a partial pass
+  ---
+  duration_ms: 16.494029
+  type: 'test'
+  ...
+# Subtest: wrong size is a failure, not a partial pass
+ok 8 - wrong size is a failure, not a partial pass
+  ---
+  duration_ms: 12.852086
+  type: 'test'
+  ...
+# Subtest: SPA HTML response is rejected
+ok 9 - SPA HTML response is rejected
+  ---
+  duration_ms: 10.945471
+  type: 'test'
+  ...
+# Subtest: wrong Range MIME is rejected
+ok 10 - wrong Range MIME is rejected
+  ---
+  duration_ms: 21.290146
+  type: 'test'
+  ...
+# Subtest: ignored Range is rejected
+ok 11 - ignored Range is rejected
+  ---
+  duration_ms: 13.180665
+  type: 'test'
+  ...
+# Subtest: wrong Content-Range is rejected
+ok 12 - wrong Content-Range is rejected
+  ---
+  duration_ms: 9.177229
+  type: 'test'
+  ...
+# Subtest: wrong range bytes is rejected
+ok 13 - wrong range bytes is rejected
+  ---
+  duration_ms: 10.221178
+  type: 'test'
+  ...
+# Subtest: redirect is rejected
+ok 14 - redirect is rejected
+  ---
+  duration_ms: 9.613738
+  type: 'test'
+  ...
+# Subtest: deadline covers full response body, not only headers
+ok 15 - deadline covers full response body, not only headers
+  ---
+  duration_ms: 157.3694
+  type: 'test'
+  ...
+# Subtest: deadline covers range response body, not only headers
+ok 16 - deadline covers range response body, not only headers
+  ---
+  duration_ms: 158.893991
+  type: 'test'
+  ...
+# Subtest: private config path cannot point into repository
+ok 17 - private config path cannot point into repository
+  ---
+  duration_ms: 5.96471
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 802.39715

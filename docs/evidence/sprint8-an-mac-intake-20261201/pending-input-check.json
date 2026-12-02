@@ -1,0 +1,16 @@
+{
+  "kind": "AN_READ_ONLY_MEDIA_COMPONENT_CHECK",
+  "scope": "BYTES_MIME_RANGE_ONLY",
+  "macAcceptance": false,
+  "releaseAcceptance": false,
+  "requests": 0,
+  "sourceBinding": "Declared by operator input; not independently verified deployment/image identity",
+  "requiresAfterPass": [
+    "Reviewed release artifact and actual target binding",
+    "Browser metadata/play/pause/resume",
+    "A04/A05/A07 peer"
+  ],
+  "status": "PENDING_APPROVED_MEDIA_INPUT",
+  "configSha256": "aac5e0f64ea705588ed58250f471aadcf0739e2dffc41df616e8e130769feede",
+  "runnerSha256": "85b4e92e750e0c6028966a0aff5a46d58cea1eee26991e0f771488c7ebbed59f"
+}
