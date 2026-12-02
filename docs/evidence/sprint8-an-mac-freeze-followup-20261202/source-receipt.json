@@ -1,0 +1,72 @@
+{
+  "kind": "AN_RECEIVED_QUAN_V1_DEPLOY_HANDOFF",
+  "date": "2026-12-02",
+  "source": {
+    "url": "https://github.com/edutrack-lms/edutrack-lms/issues/51#issuecomment-7347700387",
+    "updatedAt": "2026-12-02T13:55:56Z",
+    "bodyUtf8Bytes": 5154,
+    "bodyUtf8Sha256": "d84deff0c23ab3ac43f319cfddfc2f197f11c30c1b18d3081023f0895a7bcc33",
+    "file": "quan-v1-handoff.md"
+  },
+  "preparedOnMainSha": "55a45fd2ca0f0788b7531f6bc55e8bfc3aab94b2",
+  "mergedAnPr": {
+    "number": 188,
+    "head": "fe8d165da5ae3b5770b4618cb9b9d05a9b984fb0",
+    "mergeCommit": "55a45fd2ca0f0788b7531f6bc55e8bfc3aab94b2"
+  },
+  "knownV1": {
+    "applicationSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+    "executionToolingSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+    "manifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+    "origin": "http://127.0.0.1:5174",
+    "operator": "Quan",
+    "gate50": "SIGNED_PRIVATE_RECEIPT_REPORTED_BY_QUAN",
+    "deploy": "PASS_REPORTED_BY_QUAN_ATTEMPT_2",
+    "smokeChecksPass": 5,
+    "publicHistoricalGate50ReceiptModified": false
+  },
+  "media": {
+    "url": "http://127.0.0.1:5180/media/edutrack-hoc-chu-dong-120s.mp4",
+    "bytes": 2047778,
+    "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+    "mimeType": "video/mp4",
+    "httpRange": "206_REPORTED_BY_QUAN",
+    "browserListening": "NOT_RUN"
+  },
+  "fixture": {
+    "courseId": "1ad2af83-de44-5cd8-a5f0-63ec34066177",
+    "videoLessonId": "71fc885f-5a86-5b4c-ad85-bae8c8b64848",
+    "quizId": "83aabc33-ad0f-51fb-a39b-0f4806f93f12",
+    "actorAlias": "outsider",
+    "prestate": {
+      "enrollment": 0,
+      "attempt": 0,
+      "progress": 0,
+      "scope": "REPORTED_OWNER_READ_ONLY_PRESTATE_NOT_AN_RERUN"
+    }
+  },
+  "rollbackPlan": {
+    "selected": "R-B",
+    "sequence": [
+      "v1",
+      "v2",
+      "rollback v1",
+      "redeploy v2 if accepted for final freeze"
+    ],
+    "buildOwner": "Tai",
+    "operator": "Quan",
+    "v2ReleaseSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+    "v2Ref": "codex/release-v2-b8898364-20261202",
+    "v2ManifestSha256": null,
+    "gate50V2": "PENDING",
+    "T08": "NOT_RUN",
+    "dbAction": "NONE_NO_RESTORE_OR_DROP"
+  },
+  "browserExecution": "NOT_RUN_WAITING_FINAL_FREEZE",
+  "anMacHttpRequests": 0,
+  "anDatabaseWrites": 0,
+  "anWorkflowDispatches": 0,
+  "scope": "RECEIVED_STATUS_AND_PREPARATION_ONLY",
+  "macAcceptance": false,
+  "sprintAcceptance": false
+}

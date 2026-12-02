@@ -1,0 +1,37 @@
+{
+  "kind": "AN_MAC_FREEZE_PREPARATION_OFFLINE_VERIFICATION",
+  "date": "2026-12-02",
+  "preparedOnMainSha": "55a45fd2ca0f0788b7531f6bc55e8bfc3aab94b2",
+  "sourceCommentBytesMatch": true,
+  "sourceCommentSha256": "d84deff0c23ab3ac43f319cfddfc2f197f11c30c1b18d3081023f0895a7bcc33",
+  "historicalManifests": [
+    {
+      "manifest": "docs/evidence/sprint8-an-demo-20261201/source-artifact-manifest.json",
+      "verifiedFiles": 38,
+      "allBytesUnchanged": true
+    },
+    {
+      "manifest": "docs/evidence/sprint8-an-media-receipt-20261202/source-artifact-manifest.json",
+      "verifiedFiles": 24,
+      "allBytesUnchanged": true
+    }
+  ],
+  "template": {
+    "plannedCases": 11,
+    "pass": 0,
+    "fail": 0,
+    "skip": 0,
+    "notRun": 11,
+    "allActualFieldsEmpty": true,
+    "finalCandidateBindingEmptyUntilFreeze": true
+  },
+  "trackedFilesChanged": false,
+  "productChanges": false,
+  "httpRequestsToMac": 0,
+  "databaseWrites": 0,
+  "workflowDispatches": 0,
+  "newDecodeOrBrowserOrLoadRun": false,
+  "macAcceptance": false,
+  "scope": "DOCUMENTS_AND_BLANK_REPORT_ONLY",
+  "pending": "Final candidate freeze and coordinated browser execution on Quan Mac"
+}

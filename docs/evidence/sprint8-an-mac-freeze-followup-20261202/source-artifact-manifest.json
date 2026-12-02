@@ -1,0 +1,50 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "New preparation/source snapshot only; not release acceptance",
+  "baseCheckoutSha": "55a45fd2ca0f0788b7531f6bc55e8bfc3aab94b2",
+  "excludes": [
+    "source-artifact-manifest.json (self)"
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/sprint8-an-mac-freeze-followup-20261202/.gitattributes",
+      "bytes": 88,
+      "sha256": "b26a97eed0ce91c0b33e2e0bf29678fc0be7b949fc986577647ad68bd6620a13"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-mac-freeze-followup-20261202/browser-report-template.json",
+      "bytes": 7532,
+      "sha256": "97e261d33f7b20a742dc13a52af4cc601f0cbd338e8b4f5155e7a56d5caaea57"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-mac-freeze-followup-20261202/handoff.md",
+      "bytes": 1254,
+      "sha256": "2bbe03d82e3903e042f4335ad92073d938ecd7278729121acd58df973b468a0d"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-mac-freeze-followup-20261202/pr-description.md",
+      "bytes": 1650,
+      "sha256": "134d8f8ea402ed927ca85aa2ea8b2210fcddd9c915dd0baa065cb8a41f38792c"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-mac-freeze-followup-20261202/quan-v1-handoff.md",
+      "bytes": 5154,
+      "sha256": "d84deff0c23ab3ac43f319cfddfc2f197f11c30c1b18d3081023f0895a7bcc33"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-mac-freeze-followup-20261202/README.md",
+      "bytes": 6237,
+      "sha256": "f2c404a0fc37a0a4b384d47479fbe12e1d982903d9ff96d325a54faffcc1159d"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-mac-freeze-followup-20261202/source-receipt.json",
+      "bytes": 2462,
+      "sha256": "48c9e22064a599662951cb019a81c09bc3f81fdf9caaa920b3c48f5bba82008f"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-mac-freeze-followup-20261202/verification.json",
+      "bytes": 1170,
+      "sha256": "16bc2de958734b2e2aae668135571c917ac4075c857105ad27964cefa78f6ecd"
+    }
+  ]
+}
