@@ -21,6 +21,8 @@ const {
   assertFullSha40,
   collectApplicationBinding,
   collectToolingBinding,
+  inspectOciArchiveIdentity,
+  verifyLoadedImageIdentity,
 } = require('./lib/release-common.cjs');
 
 const REPO_ROOT = path.resolve(__dirname, '../..');
@@ -189,8 +191,10 @@ function buildOneService({
   baseImageRef,
   mode,
   buildArgs = [],
+  spawnImpl = spawnSync,
+  execImpl = execFileSync,
 }) {
-  const baseImage = resolvePlatformBaseDigest(baseImageRef, platform);
+  const baseImage = resolvePlatformBaseDigest(baseImageRef, platform, spawnImpl);
   if ((mode === 'release' || baseImage.pinnedByDigest) && !baseImage.platformVerified) {
     fail(
       'MANIFEST_BASE_IMAGE_PLATFORM_UNVERIFIED',
@@ -207,19 +211,23 @@ function buildOneService({
   }
   args.push(contextDir);
 
-  const res = spawnSync('docker', args, { encoding: 'utf8' });
+  const res = spawnImpl('docker', args, { encoding: 'utf8' });
   if (res.error || res.status !== 0) {
     const rawDetail = res.stderr || res.error?.message || '';
     fail('MANIFEST_DOCKER_BUILD_FAILED', `${name}: ${redactSecrets(rawDetail).trim()}`);
   }
 
-  const imageId = execFileSync('docker', ['image', 'inspect', '--format', '{{.Id}}', tag], {
-    encoding: 'utf8',
-  }).trim();
-
   const fileName = `edutrack-${name}-${platform.replace('/', '-')}.tar`;
   const tarPath = path.join(outputDir, fileName);
-  execFileSync('docker', ['save', '-o', tarPath, tag]);
+  execImpl('docker', ['save', '-o', tarPath, tag]);
+  const identity = inspectOciArchiveIdentity(tarPath, { expectedPlatform: platform });
+  try {
+    const images = JSON.parse(execImpl('docker', ['image', 'inspect', tag], { encoding: 'utf8' }));
+    if (!Array.isArray(images) || images.length !== 1) fail('MANIFEST_BUILD_IDENTITY_MISMATCH');
+    verifyLoadedImageIdentity(images[0], identity, 'MANIFEST_BUILD');
+  } catch {
+    fail('MANIFEST_BUILD_IDENTITY_MISMATCH');
+  }
   const stat = fs.statSync(tarPath);
   const tarArchive = {
     file: fileName,
@@ -231,7 +239,13 @@ function buildOneService({
     localTag: tag,
     targetPlatform: platform,
     distribution,
-    imageId,
+    imageId: identity.configDigest,
+    imageIdentity: {
+      configDigest: identity.configDigest,
+      ociManifestDigest: identity.ociManifestDigest,
+      rootfsDiffIds: identity.rootfsDiffIds,
+      platform: identity.platform,
+    },
     registryDigest: null,
     tarArchive,
     baseImage,
@@ -428,4 +442,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { parseArgs, hostPlatformString, resolvePlatformBaseDigest };
+module.exports = { parseArgs, hostPlatformString, resolvePlatformBaseDigest, buildOneService };

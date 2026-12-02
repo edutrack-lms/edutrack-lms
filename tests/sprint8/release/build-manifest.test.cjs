@@ -10,10 +10,12 @@ const { execFileSync, spawnSync } = require('node:child_process');
 const REPO_ROOT = path.resolve(__dirname, '../../..');
 const BUILD_SCRIPT = path.join(REPO_ROOT, 'scripts/release/build-manifest.cjs');
 const COMMON_LIB = path.join(REPO_ROOT, 'scripts/release/lib/release-common.cjs');
-const { resolvePlatformBaseDigest } = require(BUILD_SCRIPT);
+const { resolvePlatformBaseDigest, buildOneService } = require(BUILD_SCRIPT);
+const { makeOciFixture, dockerInspect } = require('./oci-fixture.cjs');
 
 const {
   sha256File,
+  inspectOciArchiveIdentity,
   redactSecrets,
   formatCliError,
   evaluateDeployability,
@@ -455,4 +457,86 @@ test('release workflow forbids token/API helpers, avoids input interpolation in 
       }
     }
   }
+});
+
+test('OCI archive parser verifies USTAR/PAX, complete graph hashes, platform and ordered Docker cross-checks', async t => {
+  const temp = makeTempDir('edutrack-oci-parser-');
+  const tarPath = path.join(temp, 'image.tar');
+  const inspect = opts => {
+    const fixture = makeOciFixture(opts);
+    fs.writeFileSync(tarPath, fixture.buffer);
+    return { fixture, run: expected => inspectOciArchiveIdentity(tarPath, expected) };
+  };
+  try {
+    for (const opts of [{}, { pax: true }, { compressed: true }]) {
+      const { fixture, run } = inspect(opts);
+      assert.deepEqual(run({ expectedPlatform: 'linux/arm64', expectedConfigDigest: fixture.identity.configDigest }), fixture.identity);
+    }
+    const cases = [
+      ['duplicate', { mutateEntries: e => e.push(e[0]) }, 'ARCHIVE_DUPLICATE_ENTRY'],
+      ['ambiguous index', { indexChanges: i => i.manifests.push(i.manifests[0]) }, 'ARCHIVE_AMBIGUOUS_INDEX'],
+      ['ambiguous Docker manifest', { dockerChanges: d => d.push(d[0]) }, 'ARCHIVE_AMBIGUOUS_DOCKER_MANIFEST'],
+      ['nested index', { manifestChanges: m => { m.manifests = []; } }, 'ARCHIVE_UNSUPPORTED_NESTED_INDEX'],
+      ['wrong config path', { dockerChanges: d => { d[0].Config = 'other'; } }, 'ARCHIVE_CONFIG_CROSSCHECK_MISMATCH'],
+      ['wrong layer order', { dockerChanges: d => d[0].Layers.reverse() }, 'ARCHIVE_LAYERS_CROSSCHECK_MISMATCH'],
+      ['invalid rootfs', { configChanges: c => { c.rootfs.diff_ids = []; } }, 'ARCHIVE_INVALID_ROOTFS_DIFF_IDS'],
+      ['uncompressed diff ID mismatch', { configChanges: c => { c.rootfs.diff_ids[0] = 'sha256:' + 'f'.repeat(64); } }, 'ARCHIVE_UNCOMPRESSED_DIFF_ID_MISMATCH'],
+      ['missing layer', { mutateEntries: e => e.pop() }, 'ARCHIVE_LAYER_DIGEST_MISMATCH'],
+      ['size mismatch', { manifestChanges: m => { m.layers[0].size++; } }, 'ARCHIVE_LAYER_DIGEST_MISMATCH'],
+      ['unsafe path', { mutateEntries: e => e.push({ name: '../escape' }) }, 'ARCHIVE_UNSAFE_PATH'],
+      ...[['manifest', 2], ['config', 3], ['layer', 4]].map(([name, at]) => [
+        'tampered ' + name,
+        { mutateEntries: e => { e[at].data = Buffer.from(e[at].data); e[at].data[0] ^= 1; } },
+        'ARCHIVE_' + name.toUpperCase() + '_DIGEST_MISMATCH',
+      ]),
+    ];
+    for (const [name, opts, code] of cases) await t.test(name, () => {
+      const { run } = inspect(opts);
+      assert.throws(() => run(), { code });
+    });
+    assert.throws(() => inspect({ platform: 'linux/amd64' }).run({ expectedPlatform: 'linux/arm64' }), { code: 'ARCHIVE_PLATFORM_MISMATCH' });
+    assert.throws(() => inspect({}).run({ expectedConfigDigest: 'sha256:' + 'f'.repeat(64) }), { code: 'ARCHIVE_EXPECTED_CONFIG_MISMATCH' });
+    const { fixture } = inspect({});
+    fs.writeFileSync(tarPath, fixture.buffer.subarray(0, fixture.buffer.length - 1024));
+    assert.throws(() => inspectOciArchiveIdentity(tarPath), { code: 'ARCHIVE_INVALID_END' });
+    const badHeader = Buffer.from(fixture.buffer); badHeader[0] ^= 1;
+    fs.writeFileSync(tarPath, badHeader);
+    assert.throws(() => inspectOciArchiveIdentity(tarPath), { code: 'ARCHIVE_HEADER_CHECKSUM_MISMATCH' });
+  } finally { fs.rmSync(temp, { recursive: true, force: true }); }
+});
+
+test('buildOneService binds canonical config digest and portable OCI identity on classic/containerd, rejecting unknown Docker identity', () => {
+  const temp = makeTempDir('edutrack-oci-build-');
+  const fixture = makeOciFixture();
+  const pinned = 'sha256:' + 'a'.repeat(64);
+  const spawnImpl = (_cmd, args) => ({ status: 0, stdout: JSON.stringify({ manifests: [{ platform: { os: 'linux', architecture: 'arm64' }, digest: pinned }] }) });
+  const build = img => buildOneService({ name: 'backend', dockerfileRel: 'unused', contextDir: temp, outputDir: temp,
+    tag: 'fixture:one', platform: 'linux/arm64', distribution: 'oci-archive', mode: 'release', baseImageRef: 'node@' + pinned, spawnImpl,
+    execImpl: (_cmd, args) => {
+      if (args[0] === 'save') { fs.writeFileSync(args[2], fixture.buffer); return ''; }
+      assert.deepEqual(args, ['image', 'inspect', 'fixture:one']);
+      return JSON.stringify([img]);
+    },
+  });
+  try {
+    for (const containerd of [false, true]) {
+      const svc = build(dockerInspect(fixture.identity, containerd));
+      assert.equal(svc.imageId, fixture.identity.configDigest);
+      assert.deepEqual(svc.imageIdentity.rootfsDiffIds, fixture.identity.rootfsDiffIds);
+      assert.equal(svc.imageIdentity.ociManifestDigest, fixture.identity.ociManifestDigest);
+      const valid = { buildMode: 'release', imagesBuilt: true, distribution: 'oci-archive', application: { onMain: true },
+        pipelineTooling: { toolingDirty: false }, ciBinding: { runId: '1', attempt: '1', jobId: '1', mergeRefSha: 'a'.repeat(40) }, services: { backend: svc, frontend: svc } };
+      assert.equal(evaluateDeployability(valid).deployable, true);
+      for (const bad of [null, { ...svc.imageIdentity, configDigest: pinned }, { ...svc.imageIdentity, rootfsDiffIds: [] },
+        { ...svc.imageIdentity, platform: 'linux/amd64' }, { ...svc.imageIdentity, ociManifestDigest: 'wrong' }]) {
+        const result = evaluateDeployability({ ...valid, services: { ...valid.services, backend: { ...svc, imageIdentity: bad } } });
+        assert.ok(result.blockingReasons.includes('INVALID_IMAGE_IDENTITY_BACKEND'));
+      }
+    }
+    for (const img of [
+      { ...dockerInspect(fixture.identity), Id: pinned },
+      { ...dockerInspect(fixture.identity), Architecture: 'amd64' },
+      { ...dockerInspect(fixture.identity), RootFS: { Layers: [] } },
+    ]) assert.throws(() => build(img), { code: 'MANIFEST_BUILD_IDENTITY_MISMATCH' });
+  } finally { fs.rmSync(temp, { recursive: true, force: true }); }
 });
