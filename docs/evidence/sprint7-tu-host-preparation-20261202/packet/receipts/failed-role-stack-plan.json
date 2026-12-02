@@ -1,0 +1,162 @@
+{
+  "kind": "ACTUAL_NEW_ROLE_PREPARATION_NOT_PREFLIGHT_NOT_QUALIFICATION",
+  "applicationSha": "49013ec4c7a17a85c030f6bd6998a26a2b4297cd",
+  "executionTooling": "7ceb1b3dd0e46c83f5c85c4f67748204569858bf",
+  "rolePreparationReceiptSha256": "755a90a76ed6973e79e093b284684a2c17c52114e08e80613e44be9263facf4b",
+  "collectorBuildReceiptSha256": "106237e19bb59b057cbf431703a738fd095364e835e28f5c57cb169e5db786e0",
+  "helperSha256": "57ea03ab2c77bbe7bc707dc43656b1c90da885fbcc2a279abe184ebc882846c9",
+  "applicationPublicFileCount": 99,
+  "applicationManifestSha256": "5f928cd2071d30c3053250f7864e2332ee28dbf7ee2c8ea37c9d8a75ca89434d",
+  "initPublicScriptSha256": "f51a39ca363af435220937148295d51ab76bca0e6c6fe7847ee26b9fed07f2f1",
+  "dockerEndpoint": "unix:///var/run/docker.sock",
+  "engineId": "ba5bab4e-7f15-44f9-bd2d-926071ecc279",
+  "roleCommands": {
+    "db": [
+      "create",
+      "--name",
+      "edutrack-s7-tu-986f511c8261-db",
+      "--label",
+      "edutrack.purpose=s7-topology-preparation",
+      "--label",
+      "edutrack.run=986f511c82614def89827901f76c1792",
+      "--restart=no",
+      "--cgroupns=private",
+      "--security-opt=no-new-privileges",
+      "--pids-limit=256",
+      "--user=0:0",
+      "--network=edutrack-s7-tu-986f511c8261-network",
+      "--network-alias=database",
+      "--cpus=1",
+      "--memory=768m",
+      "--env-file",
+      "/home/vantu/edutrack-role-stack-prep-ttvuizoa/db.env",
+      "--mount",
+      "type=volume,source=edutrack-s7-tu-986f511c8261-pgdata,target=/var/lib/postgresql/data",
+      "--mount",
+      "type=bind,source=/home/vantu/edutrack-role-stack-prep-ttvuizoa/init-roles.sh,target=/docker-entrypoint-initdb.d/10-tu-roles.sh,readonly",
+      "--health-cmd=pg_isready -h 127.0.0.1 -U postgres -d edutrack_s7_local_test",
+      "--health-interval=2s",
+      "--health-timeout=2s",
+      "--health-retries=30",
+      "sha256:e683974984cc297ae452bc3e0a485338378d8fd576d85e80fd27425fbd8a3263"
+    ],
+    "sut": [
+      "create",
+      "--name",
+      "edutrack-s7-tu-986f511c8261-sut",
+      "--label",
+      "edutrack.purpose=s7-topology-preparation",
+      "--label",
+      "edutrack.run=986f511c82614def89827901f76c1792",
+      "--restart=no",
+      "--cgroupns=private",
+      "--security-opt=no-new-privileges",
+      "--pids-limit=256",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777",
+      "--user=1000:1000",
+      "--network=edutrack-s7-tu-986f511c8261-network",
+      "--cpus=2",
+      "--memory=768m",
+      "--env-file",
+      "/home/vantu/edutrack-role-stack-prep-ttvuizoa/sut.env",
+      "sha256:6d9eec9463720a5d7006f26f132224b46fe43dc11ed67afbe77b64f021f1d743"
+    ],
+    "generator": [
+      "create",
+      "--name",
+      "edutrack-s7-tu-986f511c8261-generator",
+      "--label",
+      "edutrack.purpose=s7-topology-preparation",
+      "--label",
+      "edutrack.run=986f511c82614def89827901f76c1792",
+      "--restart=no",
+      "--cgroupns=private",
+      "--security-opt=no-new-privileges",
+      "--pids-limit=256",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777",
+      "--user=12345:12345",
+      "--network=container:edutrack-s7-tu-986f511c8261-sut",
+      "--cpus=2",
+      "--memory=512m",
+      "sha256:5ba76ae54168b742215cf4a1750b420e78d1a0b9207f5fc3a6192d78d872443d"
+    ]
+  },
+  "roleNames": {
+    "db": "edutrack-s7-tu-986f511c8261-db",
+    "sut": "edutrack-s7-tu-986f511c8261-sut",
+    "generator": "edutrack-s7-tu-986f511c8261-generator"
+  },
+  "roles": {
+    "db": {
+      "id": "07ce5d299f98f4cae19d96e4ec9c41e219328aee08b092d69b37076df001591e",
+      "image": "sha256:e683974984cc297ae452bc3e0a485338378d8fd576d85e80fd27425fbd8a3263",
+      "pid": 1073,
+      "startedAt": "2026-12-02T12:37:29.003557237Z",
+      "running": true,
+      "defaultExecUser": "0:0",
+      "privileged": false,
+      "pidMode": "",
+      "cgroupnsMode": "private",
+      "readOnlyRootfs": false,
+      "capAdd": null,
+      "capDrop": null,
+      "securityOpt": [
+        "no-new-privileges"
+      ],
+      "groupAdd": null,
+      "tmpfs": null,
+      "networkMode": "edutrack-s7-tu-986f511c8261-network",
+      "portBindings": {},
+      "mounts": [
+        {
+          "Destination": "/docker-entrypoint-initdb.d/10-tu-roles.sh",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "/run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/00305f371078c0fb27364bf8614c4511124a9f953e8af6cd4ef0b0910d123ec4",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/var/lib/postgresql/data",
+          "Driver": "local",
+          "Mode": "z",
+          "Name": "edutrack-s7-tu-986f511c8261-pgdata",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/edutrack-s7-tu-986f511c8261-pgdata/_data",
+          "Type": "volume"
+        }
+      ],
+      "nanoCpus": 1000000000,
+      "memoryLimitBytes": 805306368,
+      "restartPolicy": {
+        "MaximumRetryCount": 0,
+        "Name": "no"
+      }
+    },
+    "sut": {
+      "id": "19f52d547b0f0178e48213da6c67fa686cb1311eaf6ea298cf12d2a05f7c353f",
+      "status": "CREATED"
+    }
+  },
+  "resources": {
+    "networkId": "93edb6590494310635eda5d113d34b90774e9d96e2bc2868d8af74f78c1af750",
+    "volumeName": "edutrack-s7-tu-986f511c8261-pgdata"
+  },
+  "actualPreflight": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "campaign": "0/6",
+  "NFR05": "NOT_EVALUATED",
+  "fullCampaignAllowed": false,
+  "scope": "New blank PG test DB + limited login roles, real candidate API, real paused k6 topology-only script. No application migrations/tables/fixture/baseline/readiness-for-load claim.",
+  "databaseUserBoundary": "Docker entrypoint/health exec default is0:0; postmaster expected postgres and helper exec user postgres. Actual process UID/PSS must be proven by peer-accepted preflight, not inferred.",
+  "generatorBoundary": "Shares only SUT network namespace for loopback; PID/cgroup remain private/distinct. Workload is paused safety stub, not qualification VU/pool evidence.",
+  "resourceBoundary": "CPU/memory values are inspected HostConfig declarations only; effective cgroup/ancestor limits, headroom, throttling, PSS and CPU still require actual preflight/monitoring.",
+  "privateConfigurationBoundary": "New env files0600, private directory0700 outside both checkouts; no old config read. Values omitted. Do not send private env files.",
+  "status": "ROLE_STACK_PREPARATION_STOPPED_PRESERVE_NEW_RESOURCES",
+  "error": "NEW_ROLE_NOT_RUNNING:sut"
+}

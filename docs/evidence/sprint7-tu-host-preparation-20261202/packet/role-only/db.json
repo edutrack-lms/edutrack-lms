@@ -1,0 +1,268 @@
+{
+  "scope": "OWN_ROLE_NAMESPACE_METADATA_NOT_ENGINE_HOST_JOIN_NOT_PREFLIGHT_NOT_QUALIFICATION",
+  "containerName": "edutrack-s7-tu-986f511c8261-db",
+  "before": {
+    "id": "07ce5d299f98f4cae19d96e4ec9c41e219328aee08b092d69b37076df001591e",
+    "image": "sha256:e683974984cc297ae452bc3e0a485338378d8fd576d85e80fd27425fbd8a3263",
+    "pid": 1073,
+    "startedAt": "2026-12-02T12:37:29.003557237Z",
+    "running": true,
+    "defaultExecUser": "0:0",
+    "privileged": false,
+    "pidMode": "",
+    "cgroupnsMode": "private",
+    "readOnlyRootfs": false,
+    "capAdd": null,
+    "capDrop": null,
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "groupAdd": null,
+    "tmpfs": null,
+    "networkMode": "edutrack-s7-tu-986f511c8261-network",
+    "portBindings": {},
+    "mounts": [
+      {
+        "Destination": "/docker-entrypoint-initdb.d/10-tu-roles.sh",
+        "Mode": "",
+        "Propagation": "rprivate",
+        "RW": false,
+        "Source": "/run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/00305f371078c0fb27364bf8614c4511124a9f953e8af6cd4ef0b0910d123ec4",
+        "Type": "bind"
+      },
+      {
+        "Destination": "/var/lib/postgresql/data",
+        "Driver": "local",
+        "Mode": "z",
+        "Name": "edutrack-s7-tu-986f511c8261-pgdata",
+        "Propagation": "",
+        "RW": true,
+        "Source": "/var/lib/docker/volumes/edutrack-s7-tu-986f511c8261-pgdata/_data",
+        "Type": "volume"
+      }
+    ],
+    "nanoCpus": 1000000000,
+    "memoryLimitBytes": 805306368,
+    "restartPolicy": {
+      "MaximumRetryCount": 0,
+      "Name": "no"
+    }
+  },
+  "after": {
+    "id": "07ce5d299f98f4cae19d96e4ec9c41e219328aee08b092d69b37076df001591e",
+    "image": "sha256:e683974984cc297ae452bc3e0a485338378d8fd576d85e80fd27425fbd8a3263",
+    "pid": 1073,
+    "startedAt": "2026-12-02T12:37:29.003557237Z",
+    "running": true,
+    "defaultExecUser": "0:0",
+    "privileged": false,
+    "pidMode": "",
+    "cgroupnsMode": "private",
+    "readOnlyRootfs": false,
+    "capAdd": null,
+    "capDrop": null,
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "groupAdd": null,
+    "tmpfs": null,
+    "networkMode": "edutrack-s7-tu-986f511c8261-network",
+    "portBindings": {},
+    "mounts": [
+      {
+        "Destination": "/docker-entrypoint-initdb.d/10-tu-roles.sh",
+        "Mode": "",
+        "Propagation": "rprivate",
+        "RW": false,
+        "Source": "/run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/00305f371078c0fb27364bf8614c4511124a9f953e8af6cd4ef0b0910d123ec4",
+        "Type": "bind"
+      },
+      {
+        "Destination": "/var/lib/postgresql/data",
+        "Driver": "local",
+        "Mode": "z",
+        "Name": "edutrack-s7-tu-986f511c8261-pgdata",
+        "Propagation": "",
+        "RW": true,
+        "Source": "/var/lib/docker/volumes/edutrack-s7-tu-986f511c8261-pgdata/_data",
+        "Type": "volume"
+      }
+    ],
+    "nanoCpus": 1000000000,
+    "memoryLimitBytes": 805306368,
+    "restartPolicy": {
+      "MaximumRetryCount": 0,
+      "Name": "no"
+    }
+  },
+  "instanceChangedSincePreviousPlan": false,
+  "helperSha256": "57ea03ab2c77bbe7bc707dc43656b1c90da885fbcc2a279abe184ebc882846c9",
+  "execUid": 70,
+  "execGid": 70,
+  "rootProcessUid": 70,
+  "roleCgroupNamespace": "cgroup:[4026532420]",
+  "roleSelfCgroupMembership": "0::/",
+  "snapshot": {
+    "version": 1,
+    "scope": "READ_ONLY_PROCESS_TREE",
+    "startedAt": "2026-12-02T13:36:56.056461386Z",
+    "finishedAt": "2026-12-02T13:36:56.058317013Z",
+    "durationMicros": 1856,
+    "uptimeSeconds": "7733.31",
+    "bootId": "1652aa4b-090f-4c4f-b8f4-359efebb06da",
+    "pidNamespace": "pid:[4026532419]",
+    "samplerPid": 12551,
+    "samplerExcluded": true,
+    "rootPid": 1,
+    "expectedName": "postgres",
+    "rootInstanceStable": true,
+    "processes": [
+      {
+        "pid": 1,
+        "ppid": 0,
+        "name": "postgres",
+        "state": "S",
+        "startTicks": 415057,
+        "userTicks": 14,
+        "systemTicks": 67,
+        "waitedUserTicks": 321,
+        "waitedSystemTicks": 395,
+        "rssBytes": 26738688,
+        "pssBytes": 18803712,
+        "uid": 70,
+        "namespacePids": [
+          1
+        ],
+        "cgroupMembership": "0::/"
+      },
+      {
+        "pid": 67,
+        "ppid": 1,
+        "name": "postgres",
+        "state": "S",
+        "startTicks": 415293,
+        "userTicks": 0,
+        "systemTicks": 0,
+        "waitedUserTicks": 0,
+        "waitedSystemTicks": 0,
+        "rssBytes": 7065600,
+        "pssBytes": 1733632,
+        "uid": 70,
+        "namespacePids": [
+          67
+        ],
+        "cgroupMembership": "0::/"
+      },
+      {
+        "pid": 68,
+        "ppid": 1,
+        "name": "postgres",
+        "state": "S",
+        "startTicks": 415293,
+        "userTicks": 3,
+        "systemTicks": 3,
+        "waitedUserTicks": 0,
+        "waitedSystemTicks": 0,
+        "rssBytes": 6148096,
+        "pssBytes": 1393664,
+        "uid": 70,
+        "namespacePids": [
+          68
+        ],
+        "cgroupMembership": "0::/"
+      },
+      {
+        "pid": 69,
+        "ppid": 1,
+        "name": "postgres",
+        "state": "S",
+        "startTicks": 415293,
+        "userTicks": 1,
+        "systemTicks": 2,
+        "waitedUserTicks": 0,
+        "waitedSystemTicks": 0,
+        "rssBytes": 9162752,
+        "pssBytes": 3065856,
+        "uid": 70,
+        "namespacePids": [
+          69
+        ],
+        "cgroupMembership": "0::/"
+      },
+      {
+        "pid": 70,
+        "ppid": 1,
+        "name": "postgres",
+        "state": "S",
+        "startTicks": 415293,
+        "userTicks": 1,
+        "systemTicks": 4,
+        "waitedUserTicks": 0,
+        "waitedSystemTicks": 0,
+        "rssBytes": 7589888,
+        "pssBytes": 2182144,
+        "uid": 70,
+        "namespacePids": [
+          70
+        ],
+        "cgroupMembership": "0::/"
+      },
+      {
+        "pid": 71,
+        "ppid": 1,
+        "name": "postgres",
+        "state": "S",
+        "startTicks": 415293,
+        "userTicks": 2,
+        "systemTicks": 10,
+        "waitedUserTicks": 0,
+        "waitedSystemTicks": 0,
+        "rssBytes": 4575232,
+        "pssBytes": 950272,
+        "uid": 70,
+        "namespacePids": [
+          71
+        ],
+        "cgroupMembership": "0::/"
+      },
+      {
+        "pid": 72,
+        "ppid": 1,
+        "name": "postgres",
+        "state": "S",
+        "startTicks": 415293,
+        "userTicks": 0,
+        "systemTicks": 0,
+        "waitedUserTicks": 0,
+        "waitedSystemTicks": 0,
+        "rssBytes": 6672384,
+        "pssBytes": 1825792,
+        "uid": 70,
+        "namespacePids": [
+          72
+        ],
+        "cgroupMembership": "0::/"
+      }
+    ],
+    "summary": {
+      "processes": 7,
+      "selfTicks": 107,
+      "lifetimeTicksWithWaitedChildren": 823,
+      "rssSumBytes": 67952640,
+      "pssKnownSumBytes": 29955072,
+      "pssObservedProcesses": 7,
+      "pssComplete": true,
+      "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+    },
+    "censusErrors": [],
+    "limitations": [
+      "Non-atomic /proc snapshot; births/exits/reaping between reads and between samples must be reviewed.",
+      "Counters are cumulative USER_HZ ticks; interval CPU is computed only from matching process instances or stable whole-tree lifetime counters.",
+      "A process's waited-child CPU counts reaped descendants; do not add a live descendant's self CPU twice when using summaries.",
+      "No Docker HostConfig limit is treated as an enforced limit. Host/cgroup measurements are separate from role memory.",
+      "No environment, command arguments or raw process memory are read. Sampler process is excluded."
+    ]
+  },
+  "actualPreflight": "NOT_RUN",
+  "fullCampaignAllowed": false
+}

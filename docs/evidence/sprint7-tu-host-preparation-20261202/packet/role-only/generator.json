@@ -1,0 +1,130 @@
+{
+  "scope": "OWN_ROLE_NAMESPACE_METADATA_NOT_ENGINE_HOST_JOIN_NOT_PREFLIGHT_NOT_QUALIFICATION",
+  "containerName": "edutrack-s7-tu-986f511c8261-generator-rc4f486b5",
+  "before": {
+    "id": "3ef296815bb720c6760f320a09f094607e38a918567fc87ecc23fc68e7223dd5",
+    "image": "sha256:5ba76ae54168b742215cf4a1750b420e78d1a0b9207f5fc3a6192d78d872443d",
+    "pid": 22999,
+    "startedAt": "2026-12-02T13:15:06.657315627Z",
+    "running": true,
+    "defaultExecUser": "12345:12345",
+    "privileged": false,
+    "pidMode": "",
+    "cgroupnsMode": "private",
+    "readOnlyRootfs": true,
+    "capAdd": null,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "groupAdd": null,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=16m,mode=1777"
+    },
+    "networkMode": "container:2a5d9be9add6118e7eaae15d700f2e4996526d9446d43ac1a4eff55a1b908b4b",
+    "portBindings": {},
+    "mounts": [],
+    "nanoCpus": 2000000000,
+    "memoryLimitBytes": 536870912,
+    "restartPolicy": {
+      "MaximumRetryCount": 0,
+      "Name": "no"
+    }
+  },
+  "after": {
+    "id": "3ef296815bb720c6760f320a09f094607e38a918567fc87ecc23fc68e7223dd5",
+    "image": "sha256:5ba76ae54168b742215cf4a1750b420e78d1a0b9207f5fc3a6192d78d872443d",
+    "pid": 22999,
+    "startedAt": "2026-12-02T13:15:06.657315627Z",
+    "running": true,
+    "defaultExecUser": "12345:12345",
+    "privileged": false,
+    "pidMode": "",
+    "cgroupnsMode": "private",
+    "readOnlyRootfs": true,
+    "capAdd": null,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "groupAdd": null,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=16m,mode=1777"
+    },
+    "networkMode": "container:2a5d9be9add6118e7eaae15d700f2e4996526d9446d43ac1a4eff55a1b908b4b",
+    "portBindings": {},
+    "mounts": [],
+    "nanoCpus": 2000000000,
+    "memoryLimitBytes": 536870912,
+    "restartPolicy": {
+      "MaximumRetryCount": 0,
+      "Name": "no"
+    }
+  },
+  "instanceChangedSincePreviousPlan": false,
+  "helperSha256": "57ea03ab2c77bbe7bc707dc43656b1c90da885fbcc2a279abe184ebc882846c9",
+  "execUid": 12345,
+  "execGid": 12345,
+  "rootProcessUid": 12345,
+  "roleCgroupNamespace": "cgroup:[4026532579]",
+  "roleSelfCgroupMembership": "0::/",
+  "snapshot": {
+    "version": 1,
+    "scope": "READ_ONLY_PROCESS_TREE",
+    "startedAt": "2026-12-02T13:36:57.182958619Z",
+    "finishedAt": "2026-12-02T13:36:57.183815639Z",
+    "durationMicros": 857,
+    "uptimeSeconds": "7734.44",
+    "bootId": "1652aa4b-090f-4c4f-b8f4-359efebb06da",
+    "pidNamespace": "pid:[4026532578]",
+    "samplerPid": 40,
+    "samplerExcluded": true,
+    "rootPid": 1,
+    "expectedName": "k6",
+    "rootInstanceStable": true,
+    "processes": [
+      {
+        "pid": 1,
+        "ppid": 0,
+        "name": "k6",
+        "state": "S",
+        "startTicks": 641824,
+        "userTicks": 425,
+        "systemTicks": 463,
+        "waitedUserTicks": 0,
+        "waitedSystemTicks": 0,
+        "rssBytes": 35987456,
+        "pssBytes": 37224448,
+        "uid": 12345,
+        "namespacePids": [
+          1
+        ],
+        "cgroupMembership": "0::/"
+      }
+    ],
+    "summary": {
+      "processes": 1,
+      "selfTicks": 888,
+      "lifetimeTicksWithWaitedChildren": 888,
+      "rssSumBytes": 35987456,
+      "pssKnownSumBytes": 37224448,
+      "pssObservedProcesses": 1,
+      "pssComplete": true,
+      "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+    },
+    "censusErrors": [],
+    "limitations": [
+      "Non-atomic /proc snapshot; births/exits/reaping between reads and between samples must be reviewed.",
+      "Counters are cumulative USER_HZ ticks; interval CPU is computed only from matching process instances or stable whole-tree lifetime counters.",
+      "A process's waited-child CPU counts reaped descendants; do not add a live descendant's self CPU twice when using summaries.",
+      "No Docker HostConfig limit is treated as an enforced limit. Host/cgroup measurements are separate from role memory.",
+      "No environment, command arguments or raw process memory are read. Sampler process is excluded."
+    ]
+  },
+  "actualPreflight": "NOT_RUN",
+  "fullCampaignAllowed": false
+}

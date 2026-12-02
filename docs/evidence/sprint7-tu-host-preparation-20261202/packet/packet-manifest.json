@@ -1,0 +1,211 @@
+{
+  "kind": "SANITIZED_HOST_PREPARATION_PEER_PACKET",
+  "files": [
+    {
+      "path": "README.txt",
+      "bytes": 978,
+      "sha256": "7787af10c0d6e50c4bc6d18a05b721ae701431342b492a1511df1722a55542f7"
+    },
+    {
+      "path": "bootstrap/Tu_Build_Collector_20261202.ps1",
+      "bytes": 4405,
+      "sha256": "91f228cfe4895409ae6dd7057ea75b90fc7b1461da913a184f61bbc9f5536834"
+    },
+    {
+      "path": "bootstrap/Tu_Prepare_Helper_20261202.ps1",
+      "bytes": 13301,
+      "sha256": "f54aa02e0c39bdb9e1df12ac4b53eddbe396b60d262c5717e56cbd1c430ac7e9"
+    },
+    {
+      "path": "bootstrap/Tu_Prepare_Role_Images_Plan_20261202_v3.ps1",
+      "bytes": 25578,
+      "sha256": "35db27bfd5d941af0a4c28eb7df9b4fa1ac0c8c3ac18082781bf11e46aec7587"
+    },
+    {
+      "path": "bootstrap/Tu_Repair_SUT_Resume_Roles_20261202.ps1",
+      "bytes": 42658,
+      "sha256": "9fbe4416f75ef5c25c08f522d69ecca7af524b8182da81949575c4fa165a3d74"
+    },
+    {
+      "path": "bootstrap/Tu_Start_Isolated_Roles_Plan_20261202.ps1",
+      "bytes": 34277,
+      "sha256": "b7f5ec70b862954e480c3cc5d6e2a68bd23feb3f89474ceefad934031f8e70f3"
+    },
+    {
+      "path": "bootstrap/export-peer-packet.py",
+      "bytes": 27027,
+      "sha256": "c9725ed57b7575accc897838c0dd11596867993a18a6c05ae981f53a3bfab0a4"
+    },
+    {
+      "path": "controls/go-controls.txt",
+      "bytes": 1294,
+      "sha256": "ce732ae63ad37c8e5233474258d0605bea4b3010cbd87137bfcda2573a901d1d"
+    },
+    {
+      "path": "controls/python-controls.txt",
+      "bytes": 8213,
+      "sha256": "a6aff724471b6067f43808d6a5403f9dcca921cc77e03fd72408e2fd3e2969fe"
+    },
+    {
+      "path": "export-report.json",
+      "bytes": 4756,
+      "sha256": "4667900ced440026772a7c84e7309577a25b821b0a9c3f5aed29f1933d9bac56"
+    },
+    {
+      "path": "plan/launcher.json",
+      "bytes": 1090,
+      "sha256": "d437423cd4c5614c30e6318347f4bfb2eb3d118faedf444854767530c5152192"
+    },
+    {
+      "path": "receipts/collector-build.json",
+      "bytes": 3236,
+      "sha256": "106237e19bb59b057cbf431703a738fd095364e835e28f5c57cb169e5db786e0"
+    },
+    {
+      "path": "receipts/failed-role-stack-plan.json",
+      "bytes": 6599,
+      "sha256": "ddc03f7c6c8ee3bf6b6d66204645777f111e844a76e96b50e18d962ba3eaef5d"
+    },
+    {
+      "path": "receipts/helper-build.json",
+      "bytes": 864,
+      "sha256": "ba8e63f20a5eb4dd2827f0cabb2f8d71eafa6ff9f6327911db672323c7dd43ec"
+    },
+    {
+      "path": "receipts/public-source-manifest.json",
+      "bytes": 11660,
+      "sha256": "f566be3226db6b051b4598e484565883e5bdd1150490e7fca2b4af7ae520f71a"
+    },
+    {
+      "path": "receipts/repair-role-stack-plan.json",
+      "bytes": 16193,
+      "sha256": "408a2b0f1f2748ede72b7a95bd5aa7c52c45472645927fa13a65630eedc3a5be"
+    },
+    {
+      "path": "receipts/role-image-plan.json",
+      "bytes": 19842,
+      "sha256": "755a90a76ed6973e79e093b284684a2c17c52114e08e80613e44be9263facf4b"
+    },
+    {
+      "path": "recipes/collector.Dockerfile",
+      "bytes": 553,
+      "sha256": "8e814936d9827ac599c1f0ab9200c4dc06322a928d218be82953f77a8f40657b"
+    },
+    {
+      "path": "recipes/db.Dockerfile",
+      "bytes": 136,
+      "sha256": "525ccf21d314fc7843cb7814e2f1548054d944797dca445ccd62ca72b17b4572"
+    },
+    {
+      "path": "recipes/generator.Dockerfile",
+      "bytes": 316,
+      "sha256": "02fb73ccf6a00748c0a2b71509ca5874a591a5217f9d580428992c6541346024"
+    },
+    {
+      "path": "recipes/init-roles.sh",
+      "bytes": 905,
+      "sha256": "f51a39ca363af435220937148295d51ab76bca0e6c6fe7847ee26b9fed07f2f1"
+    },
+    {
+      "path": "recipes/repair-public-dirs.cjs",
+      "bytes": 3177,
+      "sha256": "a9a2348838277a6d982b001a95174fba7a285530fff9720f46f138129916895c"
+    },
+    {
+      "path": "recipes/repair.Dockerfile",
+      "bytes": 400,
+      "sha256": "c482eeb14de5affddca63ed747341371412197c67cd9758677fdbab62e704f16"
+    },
+    {
+      "path": "recipes/sut.Dockerfile",
+      "bytes": 488,
+      "sha256": "31bb312036e4234fd448023168c2a5ff6c4d733429d3dacc4fe1af67272dde1e"
+    },
+    {
+      "path": "role-only/db.json",
+      "bytes": 7855,
+      "sha256": "d58beddf870bad810c48dc1c4ad2c46f70b917bce94d18aa8d574f386dac46bd"
+    },
+    {
+      "path": "role-only/generator.json",
+      "bytes": 4326,
+      "sha256": "a4ebd808b8cd5bdf9af5b238c2fa77927becd147eee12c1bd3adfe8bef03080e"
+    },
+    {
+      "path": "role-only/sut-public-source-hashes.json",
+      "bytes": 11837,
+      "sha256": "0f0ca954d0d5ecaa6795e65eed965bdbf80e8bf60df345a1c3a2b5bb12f6e639"
+    },
+    {
+      "path": "role-only/sut.json",
+      "bytes": 4234,
+      "sha256": "9fa9192ac4995d3db5f2020c486b075ee15d59f07f1df023b8f91978d4658b0c"
+    },
+    {
+      "path": "tooling/LAUNCHER.md",
+      "bytes": 9400,
+      "sha256": "78bddc1e3c685f06a88346c9a0eceff34b41a68f0c7950982cf5e187e3393452"
+    },
+    {
+      "path": "tooling/README.md",
+      "bytes": 10552,
+      "sha256": "98896d521750d809464588291b56fe5ebdf4bc45435352dd28fcedc1b173df2f"
+    },
+    {
+      "path": "tooling/build_collector.py",
+      "bytes": 3905,
+      "sha256": "79c26d8bc3706cb21c1d18bda7f99c500d5c8af65209e75906d8bb053cb02eb9"
+    },
+    {
+      "path": "tooling/build_helper.py",
+      "bytes": 4747,
+      "sha256": "5ff904607ac605e92d30f28e5e85ed6f9a5540b4b9083d5777f6667e5870004b"
+    },
+    {
+      "path": "tooling/collector.Dockerfile",
+      "bytes": 553,
+      "sha256": "8e814936d9827ac599c1f0ab9200c4dc06322a928d218be82953f77a8f40657b"
+    },
+    {
+      "path": "tooling/monitor.py",
+      "bytes": 22589,
+      "sha256": "fc0bc2c2f1275a0acf93dc981871d4be7d4a47c1c3628df634cb269ac1010b7c"
+    },
+    {
+      "path": "tooling/preflight.py",
+      "bytes": 22244,
+      "sha256": "dfa86c680c5c9ccc0869d8a3f992eb27d60e7a1b82272e5c28bc9334184e972d"
+    },
+    {
+      "path": "tooling/probe.go",
+      "bytes": 10460,
+      "sha256": "a4d8fb84d5bb31df7893d78d143c0380de8e09d22bbca8bd4ec59203c5ad4507"
+    },
+    {
+      "path": "tooling/probe_test.go",
+      "bytes": 4269,
+      "sha256": "3a39ee438157e3ae775d9acc760fe42c48f9124377e221bdde1faa77d28c8aea"
+    },
+    {
+      "path": "tooling/role_cgroups.py",
+      "bytes": 10074,
+      "sha256": "ea55325df8633b0688ff2cadcc1b36cdcad591ef2d90f3e1a0e5deddb16a4284"
+    },
+    {
+      "path": "tooling/test_monitor.py",
+      "bytes": 10243,
+      "sha256": "bcb038e174e2bf1465b1c5ea013b77f985dd2465201131c8f155a2bacc6ab773"
+    },
+    {
+      "path": "tooling/test_preflight.py",
+      "bytes": 15906,
+      "sha256": "f752923a58232103d847f58a9458bbc45ab7c19915b2814ed1c8da10e65d1319"
+    },
+    {
+      "path": "tooling/test_role_cgroups.py",
+      "bytes": 12919,
+      "sha256": "d1105ef688c1ef651429906c191f8bdef2e526c3fdd31d3a67aae85eecab916d"
+    }
+  ],
+  "scope": "Exact hashed public receipts/control logs/recipes plus own-role metadata. No env/key/config values, dump, binaries, source DB rows or actual Engine-host preflight."
+}
