@@ -1,0 +1,69 @@
+@startuml
+!include _style.puml
+left to right direction
+title EduTrack LMS — Use Case giảng viên và quản trị viên
+actor "Giảng viên" as I
+actor "Quản trị viên" as A
+rectangle "Biên soạn và quan sát lớp học" {
+  usecase "AU-01\nTạo / sửa / xóa khóa" as Course
+  usecase "AU-02\nChuyển trạng thái khóa\nDraft ↔ Published" as Publish
+  usecase "AU-03\nTạo / sửa / xóa module, lesson" as Content
+  usecase "AU-04\nKhai báo / cập nhật\nmetadata video" as Asset
+  usecase "AU-05\nTạo / sửa / publish / xóa quiz\nvà cấu hình câu hỏi, đáp án" as Quiz
+  usecase "AU-06\nXem bài học / preview\nvà kết quả bài nộp được phép" as Preview
+  usecase "AU-07\nXem tiến độ một học viên" as Progress
+  usecase "AU-08\nXem 6 KPI / bảng học viên" as Basic
+  usecase "AU-09\nXem module completion,\nphổ điểm, video / quiz Analytics" as Advanced
+  usecase "AU-10\nXem / lọc cảnh báo học viên" as Risk
+  usecase "AU-11\nLưu Audit cùng mutation\ncourse publish / unpublish / delete" as Audit
+}
+I -- Course
+I -- Publish
+I -- Content
+I -- Asset
+I -- Quiz
+I -- Preview
+I -- Progress
+I -- Basic
+I -- Advanced
+I -- Risk
+A -- Course
+A -- Publish
+A -- Content
+A -- Asset
+A -- Quiz
+A -- Preview
+A -- Progress
+A -- Basic
+A -- Advanced
+A -- Risk
+Publish ..> Audit : <<include>>
+note right of Audit
+  Điều kiện gọi AU-11 trong cùng transaction:
+  • AU-02 thực sự đổi trạng thái khóa;
+  • nhánh xóa course thành công của AU-01.
+  Nhánh tạo / sửa khác của AU-01 không bắt buộc Audit.
+end note
+note bottom of Course
+  Xóa course thành công cũng ghi course.deleted;
+  có lịch sử quiz thì service chặn xóa bằng QUIZ_LOCKED.
+  Audit lỗi làm rollback mutation trong cùng transaction.
+end note
+note top of Publish
+  Chỉ PATCH đổi trạng thái thực sự mới ghi Audit.
+  PATCH giữ nguyên status không tạo sự kiện mới;
+  tạo khóa published không sinh course.published.
+end note
+note bottom of Quiz
+  Đề có bất kỳ submission nào (kể cả in_progress)
+  bị khóa sửa / publish lại / xóa.
+  Trạng thái video ready/failed do công cụ vận hành kiểm,
+  không phải quyền tự đặt videoStatus từ trình duyệt.
+end note
+note bottom of Advanced
+  Instructor chỉ đọc khóa sở hữu; admin đọc mọi khóa.
+  Feature flag off: API nâng cao trả 503 sau auth/ownership;
+  KPI cơ bản và luồng học tập vẫn độc lập.
+  Snapshot là lệnh operator riêng, không có HTTP capture API.
+end note
+@enduml

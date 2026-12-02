@@ -1,0 +1,52 @@
+@startuml
+!include _style.puml
+left to right direction
+title EduTrack LMS — Use Case học viên
+actor "Học viên\n(chưa / đã đăng nhập)" as S
+rectangle "Học tập và tự theo dõi tiến độ" {
+  usecase "ST-01\nĐăng ký / đăng nhập" as Auth
+  usecase "ST-02\nTra cứu catalog / outline" as Catalog
+  usecase "ST-03\nGhi danh khóa published" as Enroll
+  usecase "ST-04\nXem My Courses và\ntiến độ của chính mình" as Courses
+  usecase "ST-05\nMở nội dung bài học" as Lesson
+  usecase "ST-06\nPhát video / resume" as Play
+  usecase "ST-07\nLưu vị trí / tiến độ" as Progress
+  usecase "ST-08\nGhi nhận Watch Time" as Watch
+  usecase "ST-09\nBắt đầu / tiếp tục lượt quiz" as Attempt
+  usecase "ST-10\nNộp bài quiz mới" as Submit
+  usecase "ST-11\nChấm điểm tự động" as Grade
+  usecase "ST-12\nCập nhật tiến độ quiz\nvà trạng thái ghi danh" as Sync
+  usecase "ST-13\nXem kết quả / lịch sử" as Result
+  usecase "ST-14\nXem lời giải / điểm từng câu" as Reveal
+}
+S -- Auth
+S -- Catalog
+S -- Enroll
+S -- Courses
+S -- Lesson
+S -- Play
+S -- Attempt
+S -- Submit
+S -- Result
+Submit ..> Grade : <<include>>
+Submit ..> Sync : <<include>>
+Reveal ..> Result : <<extend>>\n[được phép xem lời giải]
+S -- Progress
+S -- Watch
+note bottom of Lesson
+  Nội dung học tập: khóa published,
+  enrollment active hoặc completed.
+  JWT xác định student; không nhận studentId tùy ý.
+end note
+note bottom of Watch
+  Progress và Watch Time là hai kênh riêng.
+  Watch: thời gian playing thực, không phải media position.
+  Dùng sequence 08 và 09 để đọc thứ tự API.
+end note
+note bottom of Reveal
+  Với student: đã có raw-pass, hoặc hết lượt
+  và không còn lượt in_progress.
+  Gửi lại bài đã nộp: xử lý riêng ở sequence 11,
+  không chấm lại và không ghi đè lịch sử.
+end note
+@enduml

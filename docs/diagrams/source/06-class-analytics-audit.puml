@@ -1,0 +1,81 @@
+@startuml
+!include _style.puml
+title EduTrack LMS — Lớp nghiệp vụ Analytics và Audit
+hide empty methods
+class User <<reference>> {
+  {field} id: UUID
+}
+class Course <<reference>> {
+  {field} id: UUID
+}
+class VideoAsset <<reference>> {
+  {field} id: UUID
+  {field} duration: Integer
+}
+class WatchSession <<entity: watch_sessions>> {
+  {field} id: UUID (sessionId)
+  {field} startedAt: Timestamp
+  {field} endedAt: Timestamp [0..1]
+  {field} maxPosition: Integer
+  {field} sessionWatchSeconds: Decimal(12,2) [0..1]
+  {field} trackingStartedAt: Timestamptz [0..1]
+}
+class AnalyticsSnapshot <<entity: analytics_snapshots>> {
+  {field} id: UUID
+  {field} metricType: String
+  {field} metricValue: Decimal(20,2) [0..1]
+  {field} periodStart: Timestamp
+  {field} periodEnd: Timestamp
+  {field} createdAt: Timestamptz [0..1]
+}
+class AuditLog <<entity: audit_logs>> {
+  {field} id: UUID
+  {field} action: String
+  {field} resourceType: String
+  {field} resourceId: UUID
+  {field} createdAt: Timestamp
+}
+class RiskStudentRow <<derived DTO>> {
+  {field} studentId: UUID
+  {field} name: String
+  {field} enrolledAt: UTC string (6 fractional digits)
+  {field} riskLevel: HIGH_RISK | MODERATE_RISK | ON_TRACK
+  {field} reasons: String[]
+  {field} lastActivityAt: UTC string
+  {field} daysInactive: Number
+  {field} averageQuizScore: Number [0..1]
+  {field} submittedQuizCount: Integer
+  {field} courseProgress: CourseProgressSummary
+}
+User "1" -- "0..*" WatchSession : student_id
+VideoAsset "1" -- "0..*" WatchSession : video_id
+Course "1" *-- "0..*" AnalyticsSnapshot
+User "1" -- "0..*" AuditLog : actor_id (DELETE RESTRICT)
+AuditLog ..> Course : resourceId tham chiếu logic\nKHÔNG có FK
+RiskStudentRow ..> User : cohort active
+RiskStudentRow ..> Course : tính dữ liệu khi đọc
+note bottom of WatchSession
+  Cột legacy và cột mới cùng tồn tại sau migration 006.
+  Legacy: counter/tracking có thể NULL.
+  Luồng mới: counter=0 lúc mở phiên, sau đó lấy MAX tích lũy.
+  maxPosition khác Watch Time; không chứng minh hiện diện.
+end note
+note bottom of AnalyticsSnapshot
+  Một dòng cho mỗi metric; capture nguyên tử theo batch 6 metrics.
+  UNIQUE(course, metricType, periodStart, periodEnd).
+  Kỳ ngày Asia/Ho_Chi_Minh [start,end), periodEnd>periodStart.
+  Giữ lần capture thành công đầu tiên; retry không thay batch cũ.
+end note
+note bottom of AuditLog
+  Các action đã triển khai: course.deleted,
+  course.published, course.unpublished.
+  Mutation và Audit trong cùng transaction.
+  resourceId không có FK: log được giữ khi course bị xóa.
+end note
+note bottom of RiskStudentRow
+  Thuộc tính metrics được trải phẳng trong hình để dễ đọc;
+  DTO thật lồng trong metrics; CourseProgressSummary ở hình 04.
+  Không có bảng risk_students hay bảng điểm rủi ro.
+  Risk là quy tắc suy ra khi đọc, không tự quyết định học vụ.
+end note
+@enduml

@@ -1,0 +1,79 @@
+@startuml
+!include _style.puml
+title EduTrack LMS — Lớp nghiệp vụ quiz và bài làm
+hide empty methods
+class User <<reference>> {
+  {field} id: UUID
+}
+class Lesson <<reference>> {
+  {field} id: UUID
+  {field} type: video | quiz
+}
+class Quiz <<entity: quizzes>> {
+  {field} id: UUID
+  {field} title: String
+  {field} maxAttempts: Integer (> 0)
+  {field} status: draft | published
+}
+class Question <<entity: questions>> {
+  {field} id: UUID
+  {field} text: Text
+  {field} type: single | multiple
+  {field} points: Integer (> 0)
+  {field} orderIndex: Integer
+}
+class Option <<entity: options>> {
+  {field} id: UUID
+  {field} text: String
+  {field} isCorrect: Boolean
+}
+class Submission <<entity: submissions>> {
+  {field} id: UUID
+  {field} attemptNo: Integer (> 0)
+  {field} status: in_progress | submitted
+  {field} score: Decimal(5,2) [0..1]
+  {field} submittedAt: Timestamp [0..1]
+}
+class Answer <<entity: answers>> {
+  {field} id: UUID
+  {field} awardedPoints: Decimal(5,2)
+  {field} selectedOptionId: UUID [0..1] (legacy)
+}
+class AnswerOption <<entity: answer_options>> {
+  {field} answerId: UUID
+  {field} optionId: UUID
+}
+Lesson "1" *-- "0..1" Quiz
+Quiz "1" *-- "0..*" Question
+Question "1" *-- "0..*" Option
+Quiz "1" -- "0..*" Submission
+User "1" -- "0..*" Submission : người làm
+Submission "1" *-- "0..*" Answer
+Question "1" -- "0..*" Answer
+Answer "1" *-- "0..*" AnswerOption
+Option "1" -- "0..*" AnswerOption : lựa chọn được lưu
+Answer "0..*" --> "0..1" Option : selectedOptionId legacy
+note bottom of Submission
+  QuizAttempt trong SRS ánh xạ thành Submission.
+  UNIQUE(quiz, student, attemptNo).
+  Partial UNIQUE(quiz, student) WHERE in_progress.
+  passed là kết quả suy ra từ awarded points,
+  không phải cột được lưu, không xét score đã làm tròn.
+end note
+note bottom of Question
+  API biên soạn: tối đa 100 câu, 2–20 options/câu,
+  điểm nguyên 1–999; single có đúng 1 đáp án đúng,
+  multiple có ít nhất 1; publish phải có câu hỏi.
+  Multiplicity 0..* thể hiện draft/DB, không hứa mọi draft hợp lệ để publish.
+end note
+note bottom of AnswerOption
+  PK(answerId, optionId); mỗi option được chọn phải thuộc
+  đúng Question, do service kiểm (không phải composite FK).
+  Luồng mới ghi answer_options; không dùng selectedOptionId
+  để mô hình hóa một lựa chọn duy nhất cho multiple-choice.
+end note
+note top of Quiz
+  Có bất kỳ submission nào: khóa sửa/publish/xóa đề.
+  Bảo vệ lịch sử được service thực hiện ngoài FK cascade.
+end note
+@enduml

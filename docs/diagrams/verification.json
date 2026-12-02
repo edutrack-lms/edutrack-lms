@@ -1,0 +1,167 @@
+{
+  "sourceRevision": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "sourceFilesVerified": 41,
+  "plantumlVersion": "1.2025.10",
+  "styleSha256": "389a75718361c1547b46fd4ba3704a6f544a4db3f9b865e5095a33b1c8deb30c",
+  "entityClassesVerified": 16,
+  "detailedUseCasesVerified": 25,
+  "localLinksVerified": 57,
+  "diagramCount": 11,
+  "artifacts": [
+    {
+      "id": "01-use-case-overview",
+      "sourceSha256": "9529646f86490a8824cc10820b1389c077ac70a87250664fe61b27bbe5dad1a1",
+      "svgSha256": "e85c1cfd0686a60c418645ddcfa5cad299bd4d74f2f95a792f5738d240183098",
+      "pngSha256": "403dc35c95a5fc69af81aaf5131e1ecd9253134e78cd29fec2a85eed01d2dc4e",
+      "svgSize": [
+        "840px",
+        "2076.6667px"
+      ],
+      "pngSize": [
+        839,
+        2076
+      ]
+    },
+    {
+      "id": "02-use-case-student",
+      "sourceSha256": "7000d4d6125093b01846a8e2d6139676851cddea7860188a9e22f2ad04a3066c",
+      "svgSha256": "204d0db84d34c71aa29a344574788ce30a128446b7c1823e7710f1558a4bb509",
+      "pngSha256": "3237931d1f112ca8f381801337159b91a0b653d9d3805e23b818f4fb37bcf4cb",
+      "svgSize": [
+        "1600px",
+        "2490px"
+      ],
+      "pngSize": [
+        1599,
+        2489
+      ]
+    },
+    {
+      "id": "03-use-case-authoring",
+      "sourceSha256": "9658d6656d29c5bfd71d81270331e52381ce3345c2046b5bbe61df12a8fb1f5c",
+      "svgSha256": "511cad4469df3433b38d21306d3870e417c2a7af2b3e82ac633eee7b132c7868",
+      "pngSha256": "2bb0c4e0e1e73a24643712ded7f3f2e45bef1da68a8ebd0c42d1f6dff539cbda",
+      "svgSize": [
+        "2151.6667px",
+        "2418.3333px"
+      ],
+      "pngSize": [
+        2150,
+        2417
+      ]
+    },
+    {
+      "id": "04-class-content-progress",
+      "sourceSha256": "a4a820acf0a9e55da911ec705105a19184e6a48546883fddc284237d309c15ef",
+      "svgSha256": "224faf63382d6ee3f929d58255f814278253ddc6a7fa3e6d3518999142e8b172",
+      "pngSha256": "015f062bf0e57442b7b72409ca4b219b6a66e56538b5053ed8d7c07f62e17768",
+      "svgSize": [
+        "1973.3333px",
+        "3031.6667px"
+      ],
+      "pngSize": [
+        1972,
+        3030
+      ]
+    },
+    {
+      "id": "05-class-assessment",
+      "sourceSha256": "35f1603b091143e02ef1f621ee4c09283ba70c1036ed99d2e8e76976fafa084f",
+      "svgSha256": "53e6a3b730f6ab9673cab5668d69225e37d2e7ec651b7ce36b2c069b19b9f01d",
+      "pngSha256": "e3501a77d2e802b11f96b8522f7f00251506a298038ce1c48d313d9ad3013e12",
+      "svgSize": [
+        "1895px",
+        "2631.6667px"
+      ],
+      "pngSize": [
+        1893,
+        2630
+      ]
+    },
+    {
+      "id": "06-class-analytics-audit",
+      "sourceSha256": "e74e0b0c015e2f87038ca272e9a2fe9626877f7d1ddcb7af363aaedf897c9f16",
+      "svgSha256": "43c7a707a9ff9d8581d7c873437dd3ef1a1c6a9f95a0707003fd3d1d38a1ab09",
+      "pngSha256": "d11123cd83be6ed8121361c1ff6e02feb9ac1b968407343f900c754488f1f953",
+      "svgSize": [
+        "2123.3333px",
+        "2713.3333px"
+      ],
+      "pngSize": [
+        2122,
+        2712
+      ]
+    },
+    {
+      "id": "07-class-service-modules",
+      "sourceSha256": "d416f1598e5086bdf87603d6176d38abd5f224fba0d9acb75f0490741f283c5f",
+      "svgSha256": "504b7fbc3f6a898b421e42ddb6ad2f11f40a4cf8e598bea2e21b7bcb84453470",
+      "pngSha256": "65ac3cf1c08e2d6ab9df9a126601d91ccbdf71d47392c1194096cd80fbfdc7ad",
+      "svgSize": [
+        "4293.3333px",
+        "2265px"
+      ],
+      "pngSize": [
+        4293,
+        2264
+      ]
+    },
+    {
+      "id": "08-sequence-video-progress",
+      "sourceSha256": "119cb5dadd23c1b495d707e707e2a291257cccb9b11a74269e782a37941b4633",
+      "svgSha256": "af60753550552fb5e83ac8611e2eeb8e868120b3b12be72420752c4faabe4755",
+      "pngSha256": "42973ee2e2c74067b8ec89d39b7dc9fb5dd574a2c6ca90d89181757921741488",
+      "svgSize": [
+        "3336.6667px",
+        "3576.6667px"
+      ],
+      "pngSize": [
+        3335,
+        3576
+      ]
+    },
+    {
+      "id": "09-sequence-watch-time",
+      "sourceSha256": "039d8f7743394def49d2e74007818218d49769dca10566887c2f1e78627e1169",
+      "svgSha256": "653a12711ffd78cb7b9eeb4cd2e9ab6edf48707a320413ef216605d714056cc2",
+      "pngSha256": "ed629019e01c439b0a06a199a2726da653d2c94bc9f401f1a436974639ec2956",
+      "svgSize": [
+        "3220px",
+        "3123.3333px"
+      ],
+      "pngSize": [
+        3218,
+        3122
+      ]
+    },
+    {
+      "id": "10-sequence-quiz-submit",
+      "sourceSha256": "c26c54437d4eec4bef8043d3f99017a8f629f3ee3b520c77e3839edda040022a",
+      "svgSha256": "ca568be4b5de8b541ce28039f0b9187f4de68877ecbd7cdfc1e132c68156a8c2",
+      "pngSha256": "965b763da012a1d465fd21218963a3799a43fc3a63ea8824d3c8291c3b363c29",
+      "svgSize": [
+        "3125px",
+        "3785px"
+      ],
+      "pngSize": [
+        3123,
+        3784
+      ]
+    },
+    {
+      "id": "11-sequence-quiz-retry-errors",
+      "sourceSha256": "dc0640db8ce651a0c052d34f74bb6ae28b1e01b9d21ad0f7d9ce2971c09413dc",
+      "svgSha256": "352f5a1498d6ea17c07a4356146b6f3c5ce0a7ef97df8641987aa31a9fb09b4b",
+      "pngSha256": "1e4656c0e947b105c9867d3e7aaa0650adb51089fa33b672d6a515637624b799",
+      "svgSize": [
+        "2758.3333px",
+        "3085px"
+      ],
+      "pngSize": [
+        2758,
+        3084
+      ]
+    }
+  ],
+  "scope": "Documentation syntax, source hashes, local links and rendered artifacts only; no product/DB tests."
+}

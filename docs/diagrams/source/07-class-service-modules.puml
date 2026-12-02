@@ -1,0 +1,96 @@
+@startuml
+!include _style.puml
+title EduTrack LMS — Trách nhiệm các module xử lý
+hide empty fields
+package "Xác thực" as Identity {
+  class AuthMiddleware <<module>> {
+    +createAuthMiddleware()
+  }
+  class UserService <<module>> {
+    +createStudent(db, input)
+    +findUserById(db, id)
+    +findUserByEmail(db, email)
+    +verifyUserPassword(user, password)
+  }
+  class TokenService <<factory / module>> {
+    +createTokenService(options)
+    +issueTokenPair(user)
+    +verifyAccessToken(token)
+  }
+}
+package "Học tập và nội dung" as Learning {
+  class ContentRead <<module>> {
+    +readLesson(db, lessonId, user, query)
+    +readCourseProgress(db, courseId, user, query)
+  }
+  class ProgressService <<module>> {
+    +updateLessonProgress(db, lessonId, body, user)
+    +calculateProgress(watchedSeconds, duration)
+  }
+  class WatchSessionService <<module>> {
+    +writeWatchSession(db, lessonId, sessionId, body, user, start)
+  }
+  class QuizService <<module>> {
+    +create() / mutate() / read()
+    +start() / submit()
+    +getResult() / history()
+    +canonicalAnswers(body, questions)
+  }
+  class QuizGrading <<module>> {
+    +hasPassed(earned, total)
+    {field} submissionPassedSql: SQL expression
+  }
+  class CourseSummary <<module>> {
+    +summary(db, courseId, studentId)
+    +syncEnrollment(db, courseId, studentId)
+    +myCourses() / analytics()
+  }
+}
+package "Phân tích và bảo toàn lịch sử" as Analysis {
+  class AdvancedAnalytics <<module>> {
+    +overview() / videos() / quizzes()
+  }
+  class RiskStudents <<module>> {
+    +riskStudents(db, courseId, user, options)
+  }
+  class AnalyticsRead <<module>> {
+    +readCourse(db, courseId, user, action, options)
+  }
+  class CourseMutation <<module>> {
+    +updateCourseWithAudit(db, id, input, user)
+  }
+  class ContentHistory <<module>> {
+    +deleteContent(db, kind, id, user)
+  }
+  class AuditService <<module>> {
+    +recordCourseAudit(client, actorId, action, courseId)
+  }
+}
+AuthMiddleware ..> UserService
+AuthMiddleware ..> TokenService
+ContentRead ..> CourseSummary
+ProgressService ..> CourseSummary
+QuizService ..> CourseSummary
+QuizService ..> QuizGrading
+AdvancedAnalytics ..> AnalyticsRead
+RiskStudents ..> AnalyticsRead
+CourseMutation ..> AuditService
+ContentHistory ..> AuditService
+Identity -[hidden]down-> Learning
+Learning -[hidden]down-> Analysis
+ContentRead -[hidden]down-> ProgressService
+ProgressService -[hidden]down-> QuizService
+AdvancedAnalytics -[hidden]down-> CourseMutation
+CourseMutation -[hidden]down-> ContentHistory
+note bottom of CourseSummary
+  Các method trong hình là hàm export của module CommonJS,
+  không phải method của ORM entity hay class được new().
+  Cùng một PostgreSQL client được truyền vào các hàm
+  để giữ tiến độ và enrollment trong cùng write transaction.
+end note
+note bottom of WatchSessionService
+  Watch Session không gọi updateLessonProgress;
+  không tự đánh dấu hoàn thành bài học.
+  Transaction helper không phải một nghiệp vụ người dùng.
+end note
+@enduml
