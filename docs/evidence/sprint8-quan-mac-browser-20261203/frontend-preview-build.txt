@@ -1,0 +1,33 @@
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 2072 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                0.54 kB │ gzip:   0.32 kB
+dist/assets/index-Blmqxuqk.css                36.70 kB │ gzip:   7.56 kB
+dist/assets/chevron-down-DRVi1EfU.js           0.15 kB │ gzip:   0.15 kB
+dist/assets/chevron-left-CIAj9IRR.js           0.15 kB │ gzip:   0.16 kB
+dist/assets/clock-Bu4jOz-6.js                  0.19 kB │ gzip:   0.18 kB
+dist/assets/search-oq2JTjUr.js                 0.20 kB │ gzip:   0.18 kB
+dist/assets/circle-check-D_hUiAMa.js           0.23 kB │ gzip:   0.20 kB
+dist/assets/award-Bd-kpkGr.js                  0.30 kB │ gzip:   0.24 kB
+dist/assets/book-open-77IICBZn.js              0.31 kB │ gzip:   0.24 kB
+dist/assets/circle-alert-BMrdtGMD.js           0.40 kB │ gzip:   0.27 kB
+dist/assets/lock-gKS4JhDh.js                   0.49 kB │ gzip:   0.33 kB
+dist/assets/input-5P6ZSZPo.js                  0.62 kB │ gzip:   0.39 kB
+dist/assets/ProgressChart-HsbPPynk.js          0.83 kB │ gzip:   0.58 kB
+dist/assets/card-DrqsEehj.js                   1.06 kB │ gzip:   0.40 kB
+dist/assets/label-DoUU-qCD.js                  1.19 kB │ gzip:   0.70 kB
+dist/assets/CourseCover-BlYiLZ0z.js            4.04 kB │ gzip:   1.65 kB
+dist/assets/Register-B6Q4-Mze.js               4.19 kB │ gzip:   1.56 kB
+dist/assets/CourseCatalog-BmeXTFhg.js          5.76 kB │ gzip:   2.22 kB
+dist/assets/jsx-runtime-B-hcVAMW.js            8.55 kB │ gzip:   3.26 kB
+dist/assets/StudentDashboard-C11T5A81.js       9.19 kB │ gzip:   2.87 kB
+dist/assets/CourseEditor-CHTHCGuJ.js          20.69 kB │ gzip:   5.79 kB
+dist/assets/CourseDetail-D8kRxmA3.js          35.06 kB │ gzip:   9.70 kB
+dist/assets/Login-DFHUv5fP.js                 43.94 kB │ gzip:  15.00 kB
+dist/assets/errorHandler-CXHyuir_.js          89.63 kB │ gzip:  24.56 kB
+dist/assets/InstructorDashboard-87Nz_g8K.js  184.56 kB │ gzip:  61.45 kB
+dist/assets/index-lLXAjM6n.js                346.82 kB │ gzip: 112.89 kB
+
+✓ built in 701ms

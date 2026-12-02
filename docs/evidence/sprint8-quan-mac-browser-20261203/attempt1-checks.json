@@ -1,0 +1,212 @@
+{
+  "kind": "REAL_MAC_FINAL_TARGET_BROWSER",
+  "startedAt": "2026-12-02T17:23:17.336Z",
+  "origin": "http://127.0.0.1:5174",
+  "before": {
+    "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+    "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+    "containers": {
+      "frontend": {
+        "id": "7ea6e0481288763691e0fbc3c1c823c11e30a251150590c7d0e636b7e8e1e33d",
+        "imageId": "sha256:4d29ad649116e42cc16da01a2ce1dd3afb92d82239c587badf8e6bc731abcef8",
+        "startedAt": "2026-12-02T16:35:53.040404416Z"
+      },
+      "backend": {
+        "id": "4f6cc8e4b84f99d336be41e61fd5e845de9af37824de8c2ea3220f0074b88993",
+        "imageId": "sha256:88260a1c853665d5857c1f8cc7f471f50c726450397ac6e80c5a16736cb2f17d",
+        "startedAt": "2026-12-02T16:35:49.425375262Z"
+      },
+      "database": {
+        "id": "ac0d299504210d942e15eb3c1eb9c4f7797611936f8c6e44e908f2dffc104a17",
+        "imageId": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+        "startedAt": "2026-12-02T11:02:07.254207388Z"
+      }
+    }
+  },
+  "runnerSha256": "e04610fe40a2f082c1242a49c3592187a04a8888e6269a4114e9ed03e3279d6b",
+  "checks": [
+    {
+      "id": "REAL_ROLES",
+      "expected": [
+        "instructor",
+        "admin",
+        "instructor",
+        "student"
+      ],
+      "actual": [
+        "instructor",
+        "admin",
+        "instructor",
+        "student"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "OUTSIDER_FRESH_BEFORE",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "id": "ENROLL_360",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "STUDENT_LAYOUT_360",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "GUEST_RETURN_WITHOUT_ENROLL",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "id": "ENROLL_375",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "STUDENT_LAYOUT_375",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ENROLL_768",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "STUDENT_LAYOUT_768",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ENROLL_1440",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "STUDENT_LAYOUT_1440",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ENROLL_1920",
+      "expected": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "actual": {
+        "clicks": 3,
+        "posts": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "STUDENT_LAYOUT_1920",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "NO_EARLY_ANSWER_REVEAL",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "id": "QUIZ_PASS",
+      "expected": {
+        "score": "100",
+        "percent": 50
+      },
+      "actual": {
+        "score": "50",
+        "percent": 0
+      },
+      "result": "FAIL"
+    }
+  ],
+  "pageErrors": [],
+  "unexpectedHttp": [],
+  "mockedResponses": 0,
+  "databaseReset": false,
+  "mutations": "New marked QA students only; existing outsider reserved",
+  "humanAudibility": "PENDING_HUMAN_LISTENING",
+  "fullSprintPass": false,
+  "nfr01": "FAIL",
+  "nfr05": "NOT_EVALUATED",
+  "browser": {
+    "name": "Google Chrome",
+    "version": "158.0.8127.89",
+    "headless": false,
+    "os": "darwin"
+  },
+  "qaMarker": "mac-qa-e462416b23",
+  "qaActors": [
+    {
+      "id": "f8862d74-37ba-4ea9-b797-3d58823fced9",
+      "width": 360
+    },
+    {
+      "id": "1309649b-907d-4692-9f85-356314214a62",
+      "width": 375
+    },
+    {
+      "id": "7cac6d54-4506-47ee-b64e-f8ffb8c1e06f",
+      "width": 768
+    },
+    {
+      "id": "2e9b549a-4ac1-4414-98ad-7e73b4cd8797",
+      "width": 1440
+    },
+    {
+      "id": "6e5c3f03-0a99-4373-84bf-a1ac735c5764",
+      "width": 1920
+    }
+  ],
+  "failure": {
+    "stage": "quiz-pass-failed-retake",
+    "type": "AssertionError"
+  },
+  "finishedAt": "2026-12-02T17:23:43.320Z",
+  "counts": {
+    "pass": 14,
+    "fail": 1
+  }
+}

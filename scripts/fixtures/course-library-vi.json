@@ -1,0 +1,287 @@
+[
+  {
+    "title": "Lập trình Web với HTML, CSS và JavaScript",
+    "category": "Web Dev",
+    "description": "Xây dựng nền tảng lập trình web: cấu trúc HTML có ngữ nghĩa, giao diện CSS và tương tác JavaScript. Kết thúc khóa học, bạn có thể giải thích cách một trang web được tạo và xử lý sự kiện trên trình duyệt.",
+    "questions": [
+      [
+        "Vai trò chính của HTML trong một trang web là gì?",
+        [
+          "Mô tả cấu trúc và ý nghĩa của nội dung",
+          "Tạo cơ sở dữ liệu",
+          "Mã hóa kết nối mạng",
+          "Quản lý máy chủ"
+        ],
+        0
+      ],
+      [
+        "Bộ chọn CSS nào chọn mọi phần tử có class là card?",
+        [
+          "#card",
+          ".card",
+          "card()",
+          "@card"
+        ],
+        1
+      ],
+      [
+        "Điều nào đúng với biến được khai báo bằng const trong JavaScript?",
+        [
+          "Không thể gán lại biến sang một giá trị khác",
+          "Mọi thuộc tính của object luôn bất biến",
+          "Chỉ chứa được số nguyên",
+          "Tự động trở thành biến toàn cục"
+        ],
+        0
+      ],
+      [
+        "Phương thức map() của mảng thường được dùng để làm gì?",
+        [
+          "Xóa toàn bộ phần tử",
+          "Sắp xếp trực tiếp mảng gốc",
+          "Tạo mảng mới bằng cách biến đổi từng phần tử",
+          "Dừng vòng lặp ngay lập tức"
+        ],
+        2
+      ],
+      [
+        "event.preventDefault() có tác dụng gì?",
+        [
+          "Xóa phần tử HTML",
+          "Ngăn hành vi mặc định của sự kiện khi có thể",
+          "Tải lại trang ngay",
+          "Dừng mọi đoạn JavaScript trên trang"
+        ],
+        1
+      ]
+    ]
+  },
+  {
+    "title": "React từ Cơ bản đến Ứng dụng Thực tế",
+    "category": "Web Dev",
+    "description": "Tìm hiểu component, props, state và vòng đời effect trong React. Luyện cách chia nhỏ giao diện, cập nhật trạng thái và hiển thị danh sách ổn định để xây dựng ứng dụng web dễ bảo trì.",
+    "questions": [
+      [
+        "Component trong React được dùng chủ yếu để làm gì?",
+        [
+          "Chia giao diện thành các phần có thể tái sử dụng",
+          "Thay thế cơ sở dữ liệu",
+          "Cấu hình DNS",
+          "Biên dịch mã SQL"
+        ],
+        0
+      ],
+      [
+        "Props nên được một component con sử dụng như thế nào?",
+        [
+          "Sửa trực tiếp props để cập nhật cha",
+          "Xem props là dữ liệu chỉ đọc",
+          "Luôn lưu props vào biến toàn cục",
+          "Xóa props sau mỗi lần render"
+        ],
+        1
+      ],
+      [
+        "Hook nào dùng để quản lý trạng thái cục bộ của component?",
+        [
+          "useEffect",
+          "useId",
+          "useState",
+          "useRefOnly"
+        ],
+        2
+      ],
+      [
+        "Dependency array của useEffect giúp React xác định điều gì?",
+        [
+          "Khi nào cần chạy lại effect dựa trên dependency",
+          "Số lượng component tối đa",
+          "Thứ tự các bảng trong cơ sở dữ liệu",
+          "Chiều rộng của trình duyệt"
+        ],
+        0
+      ],
+      [
+        "Khi render danh sách có thể thêm hoặc xóa phần tử, key tốt nhất thường là gì?",
+        [
+          "Một số ngẫu nhiên ở mỗi lần render",
+          "Luôn là index của mảng",
+          "Tên class CSS",
+          "ID ổn định và duy nhất của phần tử"
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "title": "Python cho Phân tích Dữ liệu",
+    "category": "AI",
+    "description": "Làm quen với Python thông qua list, dictionary, biểu thức xử lý dữ liệu và thao tác tệp an toàn. Xây dựng tư duy tổ chức, kiểm tra và biến đổi dữ liệu trước khi bước vào phân tích chuyên sâu.",
+    "questions": [
+      [
+        "Đặc điểm nào đúng với list trong Python?",
+        [
+          "Có thể thay đổi nội dung sau khi tạo",
+          "Chỉ chứa được chuỗi",
+          "Không giữ thứ tự phần tử",
+          "Mỗi list chỉ có đúng hai phần tử"
+        ],
+        0
+      ],
+      [
+        "len([10, 20, 30]) trả về giá trị nào?",
+        [
+          "10",
+          "20",
+          "3",
+          "30"
+        ],
+        2
+      ],
+      [
+        "Dictionary lưu dữ liệu theo dạng nào?",
+        [
+          "Một cột số liên tục",
+          "Các cặp khóa và giá trị",
+          "Chỉ các giá trị boolean",
+          "Mã HTML"
+        ],
+        1
+      ],
+      [
+        "Biểu thức [x * 2 for x in [1, 2, 3]] cho kết quả gì?",
+        [
+          "[1, 2, 3, 2]",
+          "[2, 4, 6]",
+          "[3, 4, 5]",
+          "[1, 4, 9]"
+        ],
+        1
+      ],
+      [
+        "Vì sao nên dùng with open(...) khi làm việc với tệp?",
+        [
+          "Để tệp tự đổi sang PDF",
+          "Để mọi thao tác đều bỏ qua lỗi",
+          "Để tệp luôn được công khai",
+          "Để tài nguyên tệp được đóng khi thoát khối lệnh"
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "title": "Thiết kế Giao diện UI/UX với Figma",
+    "category": "Design",
+    "description": "Khám phá quy trình thiết kế lấy người dùng làm trung tâm: nghiên cứu nhu cầu, wireframe, nguyên tắc thị giác và prototype. Áp dụng tư duy nhất quán và khả năng tiếp cận để tạo giao diện dễ sử dụng.",
+    "questions": [
+      [
+        "Mục đích chính của wireframe là gì?",
+        [
+          "Mô tả bố cục và cấu trúc giao diện ở mức khái quát",
+          "Xuất mã máy cho server",
+          "Mã hóa dữ liệu người dùng",
+          "Thay thế hoàn toàn nghiên cứu người dùng"
+        ],
+        0
+      ],
+      [
+        "Điều nào giúp nội dung dễ đọc hơn?",
+        [
+          "Dùng chữ càng nhỏ càng tốt",
+          "Bảo đảm độ tương phản phù hợp giữa chữ và nền",
+          "Chỉ phân biệt thông tin bằng màu sắc",
+          "Loại bỏ mọi khoảng trắng"
+        ],
+        1
+      ],
+      [
+        "Prototype tương tác giúp nhóm kiểm tra điều gì?",
+        [
+          "Dung lượng ổ cứng",
+          "Tốc độ biên dịch backend",
+          "Luồng thao tác và phản hồi của giao diện",
+          "Số lượng bảng SQL"
+        ],
+        2
+      ],
+      [
+        "Tính nhất quán trong giao diện mang lại lợi ích gì?",
+        [
+          "Giúp người dùng dự đoán cách các thành phần hoạt động",
+          "Bắt buộc mọi nút có cùng nội dung",
+          "Loại bỏ nhu cầu kiểm thử",
+          "Làm mọi màn hình giống nhau hoàn toàn"
+        ],
+        0
+      ],
+      [
+        "Khi bắt đầu giải quyết một vấn đề UX, việc nào nên ưu tiên?",
+        [
+          "Chọn hiệu ứng chuyển động trước",
+          "Sao chép mọi đối thủ",
+          "Thêm càng nhiều chức năng càng tốt",
+          "Tìm hiểu mục tiêu và khó khăn của người dùng"
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "title": "Cơ sở Dữ liệu PostgreSQL và SQL",
+    "category": "Web Dev",
+    "description": "Nắm vững bảng quan hệ, khóa chính, khóa ngoại và câu lệnh truy vấn SQL. Thực hành tư duy kết nối dữ liệu bằng JOIN và bảo đảm tính toàn vẹn khi cập nhật dữ liệu bằng transaction.",
+    "questions": [
+      [
+        "Khóa chính (PRIMARY KEY) dùng để làm gì?",
+        [
+          "Nhận diện duy nhất mỗi dòng và không cho phép NULL",
+          "Lưu mật khẩu của quản trị viên",
+          "Tự động mã hóa mọi cột",
+          "Thay thế tất cả index"
+        ],
+        0
+      ],
+      [
+        "Mệnh đề WHERE trong SELECT có vai trò gì?",
+        [
+          "Đổi tên cơ sở dữ liệu",
+          "Lọc các dòng theo điều kiện",
+          "Xóa tất cả bảng",
+          "Sắp xếp vật lý tệp dữ liệu"
+        ],
+        1
+      ],
+      [
+        "JOIN thường được dùng để làm gì?",
+        [
+          "Nén ảnh",
+          "Gửi email",
+          "Kết hợp các dòng từ các bảng có quan hệ",
+          "Tự động tạo tài khoản"
+        ],
+        2
+      ],
+      [
+        "Khóa ngoại (FOREIGN KEY) giúp bảo đảm điều gì?",
+        [
+          "Tính toàn vẹn tham chiếu giữa các bảng",
+          "Mọi truy vấn đều chạy dưới 1 ms",
+          "Mỗi bảng chỉ có một cột",
+          "Không ai cần phân quyền"
+        ],
+        0
+      ],
+      [
+        "COMMIT trong một transaction thành công có tác dụng gì?",
+        [
+          "Hủy toàn bộ thay đổi của transaction",
+          "Đóng máy chủ PostgreSQL",
+          "Xóa lịch sử truy vấn",
+          "Xác nhận và lưu các thay đổi của transaction"
+        ],
+        3
+      ]
+    ]
+  }
+]

@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Link } from "react-router-dom"
 import { api } from "@/lib/api"
+import { CourseCover } from "@/components/CourseCover"
 
 interface CourseItem {
   id: string
@@ -136,18 +137,7 @@ export function CourseCatalog() {
             <Card key={course.id} className="overflow-hidden hover:shadow-lg transition-shadow border border-gray-100 flex flex-col bg-white">
               {/* Ảnh bìa */}
               <div className="aspect-video w-full overflow-hidden bg-slate-100 relative flex items-center justify-center">
-                {course.image ? (
-                  <img 
-                    src={course.image} 
-                    alt={course.title} 
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="text-gray-400 font-bold text-lg uppercase tracking-wider text-center p-4">
-                    {course.title}
-                  </div>
-                )}
+                <CourseCover title={course.title} category={course.category} image={course.image} />
                 {course.category && (
                   <div className="absolute top-3 left-3 bg-white/95 px-2.5 py-1 text-xs font-semibold rounded text-blue-700 shadow-sm">
                     {course.category}

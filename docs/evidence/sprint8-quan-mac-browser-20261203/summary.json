@@ -1,0 +1,35 @@
+{
+  "kind": "MAC_BROWSER_COMPOSITE_ACCEPTANCE",
+  "applicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+  "origin": "http://127.0.0.1:5174",
+  "uniqueChecks": 36,
+  "allSelectedChecksPass": true,
+  "attempt2Pass": 17,
+  "attempt3Pass": 22,
+  "repeatedChecks": 3,
+  "runnerFailuresPreserved": [
+    "attempt1: multiple-answer runner selected one option",
+    "attempt2: exact button locator missed progress text"
+  ],
+  "productFindings": 0,
+  "humanAudio": {
+    "result": "PASS_OWNER_CONFIRMATION",
+    "sourceQuestionRef": "call_12cf26195f024e109991d92e6c055935",
+    "answer": "Nghe rõ, âm thanh bình thường"
+  },
+  "video": {
+    "ended": true,
+    "time": 120,
+    "audioDecodedBytes": 1674824,
+    "videoDecodedFrames": 2880,
+    "muted": false,
+    "volume": 0.5
+  },
+  "outsiderStillFresh": true,
+  "newFiveQuizzesReal60PercentAccepted": true,
+  "newCovers": "SEPARATE_NEW_SOURCE_PREVIEW_5175_PENDING_REVIEWED_RELEASE",
+  "fullSprintPass": false,
+  "nfr01": "FAIL",
+  "nfr05": "NOT_EVALUATED"
+}

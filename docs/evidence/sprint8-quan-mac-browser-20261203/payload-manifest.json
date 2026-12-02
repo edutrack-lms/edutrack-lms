@@ -1,0 +1,62 @@
+{
+  ".gitattributes": {
+    "bytes": 14,
+    "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+  },
+  "README.txt": {
+    "bytes": 1113,
+    "sha256": "a0f260dac4c1ebcb6fcb5125dbecf56159b97140616a30fceadc3fedc8dafa37"
+  },
+  "additive-data-ledger.json": {
+    "bytes": 2422,
+    "sha256": "e9a21a7ae8c7084e0f2d847163079beda188fa4f2da9bd9212137334cd31ed49"
+  },
+  "attempt1-checks.json": {
+    "bytes": 4705,
+    "sha256": "74cdde76eb1c1c1e32ccc20373fafdd913c689b9e6076defbc526381a2672406"
+  },
+  "attempt2-checks.json": {
+    "bytes": 5192,
+    "sha256": "c1220b1650f50bb35d1cc3d9b01f58e8ba6e636c8f795c917ae939bebade3466"
+  },
+  "attempt3-checks.json": {
+    "bytes": 12015,
+    "sha256": "682d30f0598ef5969f56fdc2cb4ba6097e3742c878affb0f2d80c2e00f8e2d27"
+  },
+  "course-covers-preview.jpg": {
+    "bytes": 194494,
+    "sha256": "21e3b9f1989a7f2f2995c3bc1872f605104e890064b812c5571b7ddb16bb168e"
+  },
+  "course-name-update.json": {
+    "bytes": 634,
+    "sha256": "1b5072aeec1715cd373eb50950b001cffe8213706595dece8f97ce5b970142f7"
+  },
+  "five-course-verification.json": {
+    "bytes": 1784,
+    "sha256": "0abdc1e375b48ce683cf83cf24ca1a0e33c52bb5b69136acf6885d89f13eab39"
+  },
+  "five-courses.json": {
+    "bytes": 2082,
+    "sha256": "4d7b177e1115b17623951e3f7b6d3ba95a52ffd6951c04ffe7a6aa216e07358e"
+  },
+  "frontend-build.txt": {
+    "bytes": 13052,
+    "sha256": "9123ff69561fa40d924239313b4f6ce6595c2e0cc7646c02812c0987b97ec7d4"
+  },
+  "frontend-lint-final.txt": {
+    "bytes": 4553,
+    "sha256": "955c4a97b28a8f26607b46da183a55c2007fd5904e76edefdf03e8cab942886a"
+  },
+  "frontend-preview-build.txt": {
+    "bytes": 2117,
+    "sha256": "69824093f59136c73ab706d70d6e5fba23ee707c700a4b315bb088dce6489e1c"
+  },
+  "library-checkpoint.json": {
+    "bytes": 9733,
+    "sha256": "305b78ccba2d4b68e7adb2c5e090a67354354ebc24457793c23aeaceb55beceb"
+  },
+  "summary.json": {
+    "bytes": 1105,
+    "sha256": "e31aac229580b61ced0002dce58737caa2f6ebce798ebd0547249c2ac2b6644f"
+  }
+}
