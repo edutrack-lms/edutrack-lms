@@ -10,6 +10,7 @@ import re
 
 
 LAYOUT = "per-role-cgroup-v1"
+CAMPAIGN_LAYOUT = "per-role-cgroup-campaign-v1"
 ROLES = ("db", "generator", "sut")
 
 
@@ -27,7 +28,10 @@ def validate_config(config):
     layout = config.get("layout", "legacy-shared-membership")
     if layout == "legacy-shared-membership":
         return False
-    if layout != LAYOUT or config["purpose"] != "qualification":
+    if layout == CAMPAIGN_LAYOUT:
+        if config.get("purpose") != "campaign" or not isinstance(config.get("qualificationEvidence"), dict):
+            raise ValueError("REVIEWED_QUALIFICATION_EVIDENCE_REQUIRED")
+    elif layout != LAYOUT or config["purpose"] != "qualification":
         raise ValueError("QUALIFICATION_LAYOUT_REQUIRED")
     pin = config.get("topology", {})
     for key in ("collectorBootId", "collectorPidNamespace", "collectorCgroupNamespace"):
@@ -194,7 +198,7 @@ def prove(config, host, roles, binding, identities, pins, mountinfo=None):
         value.pop("_pids", None)
         if not value["effectiveVisibleUpperBounds"]["completeForVisibleAncestors"]:
             omissions.add("CGROUP:" + group + ":ANCESTOR_OBSERVATION_INCOMPLETE")
-    return {"layout": LAYOUT, "roleMemberships": pin["memberships"], "collectorMembership": "0::" + collector_group,
+    return {"layout": config.get("layout", LAYOUT), "roleMemberships": pin["memberships"], "collectorMembership": "0::" + collector_group,
             "sharedVisibleAncestor": shared, "scopes": scopes,
             "claims": "PID and cgroup proof only; same host is not equal leaf, reserved resources, valid reset or NFR acceptance.",
             "omissions": sorted(omissions)}

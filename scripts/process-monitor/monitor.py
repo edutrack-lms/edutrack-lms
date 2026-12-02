@@ -36,19 +36,21 @@ def private_path(value):
     return parent / p.name
 
 
-def read_private(value, tail=None):
+def read_private(value, tail=None, max_bytes=4 * 1024 * 1024):
+    if type(max_bytes) is not int or not 1 <= max_bytes <= 16 * 1024 * 1024:
+        raise ValueError("BOUNDED_PRIVATE_READ_REQUIRED")
     p = private_path(value)
     fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)
     try:
         s = os.fstat(fd)
         if not stat.S_ISREG(s.st_mode) or stat.S_IMODE(s.st_mode) != 0o600 or s.st_uid != os.getuid():
             raise ValueError("PRIVATE_FILE_REQUIRED")
-        if not tail and s.st_size > 4 * 1024 * 1024:
+        if not tail and s.st_size > max_bytes:
             raise ValueError("PRIVATE_FILE_TOO_LARGE")
         if tail:
             os.lseek(fd, max(0, s.st_size - tail), os.SEEK_SET)
         data = bytearray()
-        limit = tail or 4 * 1024 * 1024
+        limit = tail or max_bytes
         while len(data) <= limit:
             part = os.read(fd, min(65536, limit + 1 - len(data)))
             if not part:
@@ -247,6 +249,98 @@ def capture_profile(config):
                     else "SHARED_HOST_PROCESS_TREE_CAMPAIGN_CAPTURE"}
 
 
+def campaign_evidence(config, source_hashes, engine, identities):
+    """Verify private actual qualification and a separately recorded owner review.
+
+    This authorizes telemetry capture, not reset/resource/NFR acceptance. The
+    old qualification layout still cannot be used for a campaign. All evidence
+    bytes are read once with the same owner/mode/symlink/size guards as config.
+    """
+    if config.get("layout") != role_cgroups.CAMPAIGN_LAYOUT:
+        return None
+    specs = config.get("qualificationEvidence", {})
+    names = {"monitor", "preflight", "before", "after", "transport", "review"}
+    if set(specs) != names:
+        raise ValueError("COMPLETE_QUALIFICATION_BUNDLE_REQUIRED")
+    values, hashes = {}, {}
+    for name in sorted(names):
+        spec = specs[name]
+        if (not isinstance(spec, dict) or set(spec) != {"file", "sha256"}
+                or not isinstance(spec["file"], str)
+                or not re.fullmatch(r"[a-f0-9]{64}", spec.get("sha256", ""))):
+            raise ValueError("QUALIFICATION_FILE_HASH_REQUIRED")
+        raw = read_private(spec["file"], max_bytes=16 * 1024 * 1024 if name == "monitor" else 4 * 1024 * 1024)
+        hashes[name] = hashlib.sha256(raw).hexdigest()
+        if hashes[name] != spec["sha256"]:
+            raise ValueError("QUALIFICATION_BYTES_CHANGED")
+        values[name] = json.loads(raw)
+    q, pre, before, after, transport, review = (values[k] for k in ("monitor", "preflight", "before", "after", "transport", "review"))
+    app = config.get("applicationSha", "")
+    if (not re.fullmatch(r"[a-f0-9]{40}", app)
+            or q.get("kind") != "SHARED_HOST_PROCESS_TREE_QUALIFICATION"
+            or q.get("measurementPurpose") != "qualification" or q.get("layout") != role_cgroups.LAYOUT
+            or q.get("status") != "CAPTURED_PEER_REVIEW_REQUIRED" or q.get("omissions") != []
+            or type(q.get("durationRequestedSeconds")) is not int or not 1 <= q["durationRequestedSeconds"] <= 30
+            or q.get("collectorSourceSha256") != source_hashes
+            or pre.get("status") != "PREFLIGHT_PEER_REVIEW_REQUIRED" or pre.get("omissions") != []
+            or pre.get("applicationSource", {}).get("checkoutSha") != app):
+        raise ValueError("ACTUAL_QUALIFICATION_SOURCE_REQUIRED")
+    for key in ("id", "cpus", "memoryBytes"):
+        if engine.get(key) is None or engine[key] != pre.get("engine", {}).get(key):
+            raise ValueError("QUALIFIED_ENGINE_ENVELOPE_CHANGED")
+    if pre.get("context", {}).get("bootId") != config.get("topology", {}).get("collectorBootId"):
+        raise ValueError("QUALIFIED_ENGINE_BOOT_CHANGED")
+    for role in role_cgroups.ROLES:
+        old, current = q.get("containerIdentities", {}).get(role, {}), identities.get(role, {})
+        for key in ("image", "declaredMemoryBytes", "declaredNanoCpus"):
+            if old.get(key) is None or current.get(key) != old[key]:
+                raise ValueError("QUALIFIED_ROLE_IMAGE_OR_LIMIT_CHANGED")
+    samples = q.get("samples", [])
+    if not isinstance(samples, list) or len(samples) < 3:
+        raise ValueError("QUALIFICATION_SAMPLES_REQUIRED")
+    for sample in samples:
+        proof = sample.get("cgroupProof", {})
+        partition = sample.get("partition", {})
+        if (proof.get("layout") != role_cgroups.LAYOUT or proof.get("omissions") != []
+                or not proof.get("scopes") or partition.get("errors") != []
+                or any(sample.get(k, {}).get("status") != "OBSERVED" for k in ("vus", "pool"))):
+            raise ValueError("COMPLETE_QUALIFICATION_TELEMETRY_REQUIRED")
+        for scope in proof["scopes"].values():
+            if scope.get("effectiveVisibleUpperBounds", {}).get("completeForVisibleAncestors") is not True:
+                raise ValueError("QUALIFICATION_ANCESTOR_GAP")
+        for role in role_cgroups.ROLES:
+            snap = sample.get("roles", {}).get(role, {})
+            if (snap.get("rootInstanceStable") is not True or snap.get("summary", {}).get("pssComplete") is not True
+                    or partition.get("bindings", {}).get(role, {}).get("sameObservedProcessSet") is not True):
+                raise ValueError("QUALIFICATION_ROLE_MAPPING_OR_PSS_GAP")
+    for snapshot in (before, after):
+        if (snapshot.get("source", {}).get("head") != app or snapshot.get("source", {}).get("dirty") is not False
+                or len(snapshot.get("inventory", [])) != 16 or not snapshot.get("invariants")
+                or any(v != 0 for v in snapshot["invariants"].values())):
+            raise ValueError("QUALIFICATION_SNAPSHOT_REQUIRED")
+    if (before.get("seededFieldsMatch") is not True or not before.get("seedComparison")
+            or any(row.get("matches") is not True for row in before["seedComparison"])
+            or before.get("indexSha256") != after.get("indexSha256")
+            or not re.fullmatch(r"[a-f0-9]{64}", before.get("indexSha256", ""))):
+        raise ValueError("QUALIFICATION_BASELINE_OR_INDEX_NOT_REVIEWABLE")
+    if (transport.get("metrics", {}).get("checks", {}).get("fails") != 0
+            or transport.get("metrics", {}).get("checks", {}).get("passes", 0) < 1
+            or transport.get("metrics", {}).get("http_reqs", {}).get("count", 0) < 1
+            or transport.get("metrics", {}).get("http_req_failed", {}).get("value") != 0):
+        raise ValueError("QUALIFICATION_TRANSPORT_NOT_PASS")
+    if (review.get("kind") != "OWNER_QUALIFICATION_REVIEW"
+            or review.get("status") != "ACCEPTED_FOR_CAMPAIGN_TELEMETRY"
+            or not isinstance(review.get("reviewedBy"), str) or not review["reviewedBy"].strip()
+            or review.get("applicationSha") != app or review.get("engineId") != engine["id"]
+            or review.get("evidenceSha256") != {k: v for k, v in hashes.items() if k != "review"}
+            or review.get("fullNfrAccepted") is not False):
+        raise ValueError("BOUND_QUALIFICATION_REVIEW_REQUIRED")
+    return {"kind": "BOUND_ACTUAL_QUALIFICATION_FOR_TELEMETRY", "evidenceSha256": hashes,
+            "reviewedBy": review["reviewedBy"], "applicationSha": app,
+            "independentPeerClaimed": review.get("independentPeerClaimed") is True,
+            "scope": "Telemetry only. Each run still requires clean/reset/index/pool/steady coverage and resource review; no automatic NFR PASS."}
+
+
 def main(config_file, output_file):
     config_bytes = read_private(config_file)
     c = json.loads(config_bytes)
@@ -285,7 +379,8 @@ def main(config_file, output_file):
     for role, value in identities.items():
         if not value["running"] or value["id"] != c[role]["containerId"] or value["startedAt"] != c[role]["startedAt"]:
             raise ValueError("CONTAINER_INSTANCE_MISMATCH")
-    info = docker("info", "--format", '{"driver":{{json .CgroupDriver}},"version":{{json .CgroupVersion}},"warnings":{{json .Warnings}}}')
+    info = docker("info", "--format", '{"id":{{json .ID}},"cpus":{{json .NCPU}},"memoryBytes":{{json .MemTotal}},"driver":{{json .CgroupDriver}},"version":{{json .CgroupVersion}},"warnings":{{json .Warnings}}}')
+    reviewed_qualification = campaign_evidence(c, source_hashes, info, identities)
     if multi_cgroup:
         if str(info["version"]) != "2" or info["driver"] not in ("cgroupfs", "systemd"):
             raise ValueError("ENFORCED_CGROUP_V2_DRIVER_REQUIRED")
@@ -377,6 +472,7 @@ def main(config_file, output_file):
                   "collectorSourceSha256": source_hashes,
                   "durationRequestedSeconds": c["durationSeconds"], "intervalRequestedMs": c["intervalMs"], "configSha256": hashlib.sha256(config_bytes).hexdigest(),
                   "probeBinarySha256": c["binarySha256"], "docker": info, "containerIdentities": identities,
+                  "reviewedQualification": reviewed_qualification,
                   "declaredPerRoleLimitsAreNotEffective": info["driver"] == "none", "samples": samples, "omissions": sorted(omissions), "fullCampaignAllowed": False,
                   "limitations": ["Bounded telemetry only; no automatic resource validity, reset verification or NFR-05 acceptance.",
                                   "All visible cgroup ancestors are read; ancestors outside the cgroup namespace cannot be observed. Limits are upper bounds, not dedicated CPU/free RAM.",
@@ -385,8 +481,16 @@ def main(config_file, output_file):
                                   "Host/background includes measurement overhead. No exact memory residual or CPU host-minus-role subtraction is claimed.",
                                   "No sampling can see every transient process between samples; review departures, reaping races and actual timing/gaps.",
                                   "Pool queue depth is not connection wait latency. No daemon, grants, pool, index or workload is changed."]}
+        if reviewed_qualification is not None:
+            # Do not emit the legacy, ambiguous fullCampaignAllowed field for
+            # the new profile: the bound review permits capture, never NFR PASS.
+            report.pop("fullCampaignAllowed")
+            report.update(campaignCaptureAuthorized=True, fullNfrAccepted=False)
         write_report(report)
-        print(json.dumps({"status": report["status"], "samples": len(samples), "omissions": report["omissions"], "fullCampaignAllowed": False}))
+        summary = {"status": report["status"], "samples": len(samples), "omissions": report["omissions"]}
+        summary.update({"fullCampaignAllowed": False} if reviewed_qualification is None
+                       else {"campaignCaptureAuthorized": True, "fullNfrAccepted": False})
+        print(json.dumps(summary))
     except Exception:
         write_report({"status": "CAPTURE_FAILED", "layout": c.get("layout", "legacy-shared-membership"),
                       "collectorSourceSha256": source_hashes, "configSha256": hashlib.sha256(config_bytes).hexdigest(),
