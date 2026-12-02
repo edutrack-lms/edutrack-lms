@@ -1,0 +1,49 @@
+{
+  "kind": "AN_OFFLINE_MEDIA_INTAKE_VERIFICATION",
+  "date": "2026-12-02",
+  "baseCheckoutSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "scope": "FILE_RECEIPT_DECODE_AND_PREPARATION_ONLY",
+  "archiveEntriesReceived": 10,
+  "packageChecksums": {
+    "pass": 9,
+    "fail": 0
+  },
+  "fullDecode": {
+    "pass": true,
+    "videoFrames": 2880,
+    "audioSeconds": 120.0
+  },
+  "senderManifests": [
+    {
+      "file": "sender-source/media-manifest.json",
+      "bytes": 1705,
+      "sha256": "9f04a2f3d2deb706965dbc94c191910a373ac923d82c085fab23922b7ba4542c",
+      "matchesReceivedBytes": true
+    },
+    {
+      "file": "sender-source/package-checksums.json",
+      "bytes": 1281,
+      "sha256": "cf75b151f54d20815aab61737c91fd0dabd2f488acf723d1728fecaeaed826cd",
+      "matchesReceivedBytes": true
+    }
+  ],
+  "sourceBindingsVerified": 5,
+  "historicalPr179FilesVerified": 38,
+  "historicalHttpRunnerAndTestsUnchanged": true,
+  "pythonSyntax": "PASS",
+  "publicJsonParse": "PASS",
+  "pendingInputRequests": 0,
+  "productChanges": false,
+  "anNewMacExecution": false,
+  "anNewBrowserExecution": false,
+  "anNewHttpRequests": 0,
+  "manualListening": "NOT_RUN",
+  "gate50Approved": false,
+  "releaseAcceptance": false,
+  "pending": [
+    "Mac target peer/Gate50 approval and deployment",
+    "An browser/audio/UI and responsive on actual Mac",
+    "T07-T09 deploy/smoke/rollback execution and peer"
+  ],
+  "countsAreNotAddedToHistorical38UiOr17HelperControls": true
+}

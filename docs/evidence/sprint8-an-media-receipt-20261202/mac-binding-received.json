@@ -1,0 +1,140 @@
+{
+  "kind": "AN_RECEIVED_MAC_BINDING_NOT_AN_TARGET_EXECUTION",
+  "date": "2026-12-02",
+  "sourcePr": 187,
+  "sourceHead": "319487411da7dec387183a63c991596ca9f0ac6b",
+  "sourceStatus": "DRAFT_PENDING_PEER",
+  "sources": [
+    {
+      "path": "docs/evidence/sprint8-quan-mac-release-target-20261202/target-preflight.json",
+      "bytes": 9325,
+      "sha256": "2868359e7f380c94d87456818693e9ced74f8010fc3776eb6453640c4698dfc6"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-mac-release-target-20261202/gate50-pending-peer.json",
+      "bytes": 2154,
+      "sha256": "f2c44ea0f9b7842ae6fd00e38e8fad2edb919466afea0af14ba13f3074a63746"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-mac-release-target-20261202/media-http-check-attempt2.json",
+      "bytes": 1466,
+      "sha256": "6465814e3a65257c46ae2c4faf95fb181127c569221248769ef8363618eea58a"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-mac-release-target-20261202/media-readonly-http.json",
+      "bytes": 552,
+      "sha256": "957114f303549f6aa9fe869f4abdabcd5590bb65250efec11ea2faea18df5560"
+    },
+    {
+      "path": "docs/evidence/sprint8-quan-mac-release-target-20261202/media-fixture-ledger.json",
+      "bytes": 984,
+      "sha256": "7cad97390b5bc2112d85bfd88a491b7d6a4711662d1d5c3ae16e3097cec788f0"
+    }
+  ],
+  "applicationSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "manifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+  "operatorEvidenceToolingSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "plannedAppOrigin": "http://127.0.0.1:5174",
+  "appOriginStatus": "PLANNED_NOT_DEPLOYED",
+  "fixture": {
+    "courseId": "1ad2af83-de44-5cd8-a5f0-63ec34066177",
+    "videoLessonId": "71fc885f-5a86-5b4c-ad85-bae8c8b64848",
+    "quizId": "83aabc33-ad0f-51fb-a39b-0f4806f93f12",
+    "mediaUrl": "http://127.0.0.1:5180/media/edutrack-hoc-chu-dong-120s.mp4",
+    "durationSeconds": 120,
+    "freshStudentAlias": "outsider",
+    "actorAliasKeys": [
+      "instructor",
+      "admin",
+      "new",
+      "active",
+      "failed",
+      "passed",
+      "sticky",
+      "outsider"
+    ]
+  },
+  "receivedComponentResult": {
+    "operator": "Quan",
+    "status": "MEDIA_CHECK_PASS",
+    "actual": {
+      "bytes": 2047778,
+      "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+      "fullStatus": 200,
+      "rangeStatus": 206,
+      "rangeBytes": 32,
+      "rangePrefixMatches": true
+    },
+    "macAcceptance": false,
+    "releaseAcceptance": false
+  },
+  "receivedReadOnlyHttpChecks": {
+    "checks": [
+      {
+        "name": "head",
+        "method": "HEAD",
+        "path": "/media/edutrack-hoc-chu-dong-120s.mp4",
+        "status": 200,
+        "bodyBytes": 0
+      },
+      {
+        "name": "mutation-denied",
+        "method": "POST",
+        "path": "/media/edutrack-hoc-chu-dong-120s.mp4",
+        "status": 405,
+        "bodyBytes": 157
+      },
+      {
+        "name": "fixtures-denied",
+        "method": "GET",
+        "path": "/fixtures/lesson-120s.mp4",
+        "status": 404,
+        "bodyBytes": 153
+      }
+    ],
+    "passed": true,
+    "browserPlayback": "PENDING"
+  },
+  "newFrozenBaselineSha256": "8d56dc7b6b2c886a2f1a186497f8878e88fe005dd384723de9d09d47c0d0ba5f",
+  "receivedMediaDelta": {
+    "scope": "NEW_ISOLATED_RELEASE_TARGET_ONLY",
+    "changes": [
+      {
+        "table": "video_assets",
+        "id": "63e3da0f-d10c-524d-a1d5-d55da95e3556",
+        "lessonId": "71fc885f-5a86-5b4c-ad85-bae8c8b64848",
+        "field": "storage_url",
+        "before": "http://127.0.0.1:5173/fixtures/lesson-120s.mp4",
+        "after": "http://127.0.0.1:5180/media/edutrack-hoc-chu-dong-120s.mp4",
+        "durationSeconds": 120,
+        "status": "ready"
+      },
+      {
+        "table": "video_assets",
+        "id": "1cd45d0c-1f82-59e2-aa56-12cc43eb4670",
+        "lessonId": "ec641261-af92-59d1-a6a4-2c5f7991c2a9",
+        "field": "storage_url",
+        "before": "http://127.0.0.1:5173/fixtures/lesson-120s.mp4",
+        "after": "http://127.0.0.1:5180/media/edutrack-hoc-chu-dong-120s.mp4",
+        "durationSeconds": 120,
+        "status": "ready"
+      }
+    ],
+    "onlyChangedTable": "video_assets",
+    "other15TableHashesUnchanged": true,
+    "catalogOwnerAclRolesUnchanged": true,
+    "globalAndPublicDefaultAcl": []
+  },
+  "gate50Approved": false,
+  "independentPeer": "PENDING",
+  "releaseAppStarted": false,
+  "anNewMacExecution": false,
+  "anNewHttpRequests": 0,
+  "anNewBrowserExecution": false,
+  "pending": [
+    "Gate50 independent peer and approval",
+    "Actual deployed app origin, image identity, executionTooling and target receipt",
+    "Mac browser audible play/pause/resume, course/enroll, quiz, progress, Analytics and responsive",
+    "T07-T09 deployment/smoke/rollback evidence by the operator"
+  ]
+}

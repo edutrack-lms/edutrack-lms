@@ -1,0 +1,69 @@
+{
+  "kind": "AN_LOCAL_MEDIA_FULL_DECODE",
+  "date": "2026-12-02",
+  "videoSha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+  "videoBytes": 2047778,
+  "metadata": {
+    "durationSeconds": 120.0,
+    "width": 320,
+    "height": 240,
+    "fps": 24.0,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "audioChannels": 2,
+    "audioSampleRate": 48000
+  },
+  "videoFramesDecoded": 2880,
+  "audioFramesDecoded": 5625,
+  "audioSamplesPerChannel": 5760000,
+  "decodedAudioSeconds": 120.0,
+  "audioSignal": {
+    "nonZero": true,
+    "peak": 0.7149249911308289,
+    "peakDb": -2.9147904268266283,
+    "rmsDb": -21.302507745192642,
+    "observedClipping": false
+  },
+  "representativeFrames": [
+    {
+      "requestedSecond": 10,
+      "actualSecond": 10.0,
+      "file": "frame-010s.jpg"
+    },
+    {
+      "requestedSecond": 30,
+      "actualSecond": 30.0,
+      "file": "frame-030s.jpg"
+    },
+    {
+      "requestedSecond": 50,
+      "actualSecond": 50.0,
+      "file": "frame-050s.jpg"
+    },
+    {
+      "requestedSecond": 70,
+      "actualSecond": 70.0,
+      "file": "frame-070s.jpg"
+    },
+    {
+      "requestedSecond": 90,
+      "actualSecond": 90.0,
+      "file": "frame-090s.jpg"
+    },
+    {
+      "requestedSecond": 110,
+      "actualSecond": 110.0,
+      "file": "frame-110s.jpg"
+    }
+  ],
+  "decoder": {
+    "pyav": "18.1.0",
+    "python": "3.14.7"
+  },
+  "inspectorSha256": "fbbb821e1a7de326ac2f890b75f69f6d9c42e21011fafd09c6d8665cc64bef23",
+  "status": "OFFLINE_DECODE_PASS",
+  "manualListening": "NOT_RUN",
+  "browserPlayback": "NOT_RUN",
+  "macAcceptance": false,
+  "releaseAcceptance": false
+}
