@@ -33,6 +33,18 @@ def actual(c,output,mode):
 
 
 class LauncherControls(unittest.TestCase):
+    def test_missing_diagnostic_tmpfs_still_fails_closed(self):
+        c=config();record=actual(c,Path('/private-evidence'),'witness');record['tmpfs']=None
+        with self.assertRaisesRegex(ValueError,'FIXED_TMPFS_REQUIRED'):
+            pf.check_launch(record,c,Path('/private-evidence'),'witness')
+
+    def test_present_diagnostic_tmpfs_keeps_security_validation(self):
+        c=config();record=actual(c,Path('/private-evidence'),'witness')
+        pf.check_launch(record,c,Path('/private-evidence'),'witness')
+        record['mounts'][0]['RW']=True
+        with self.assertRaisesRegex(ValueError,'ACTUAL_READONLY_METADATA_MOUNT_REQUIRED'):
+            pf.check_launch(record,c,Path('/private-evidence'),'witness')
+
     def collect_fixture(self, change=None):
         c=config();c.update(binarySha256="d"*64,engineId="engine-one",sutSourceRoot="/source",
                             applicationFiles={"backend/index.js":"f"*64},toolingSourceHashes={n:"d"*64 for n in pf.PAYLOAD})

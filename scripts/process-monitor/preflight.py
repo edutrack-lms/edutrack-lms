@@ -27,7 +27,7 @@ CONTAINER_FORMAT = ('{"id":{{json .Id}},"image":{{json .Image}},"pid":{{json .St
     '"pidMode":{{json .HostConfig.PidMode}},"cgroupnsMode":{{json .HostConfig.CgroupnsMode}},'
     '"readOnlyRootfs":{{json .HostConfig.ReadonlyRootfs}},"capAdd":{{json .HostConfig.CapAdd}},'
     '"capDrop":{{json .HostConfig.CapDrop}},"securityOpt":{{json .HostConfig.SecurityOpt}},'
-    '"groupAdd":{{json .HostConfig.GroupAdd}},"tmpfs":{{json .HostConfig.Tmpfs}},'
+    '"groupAdd":{{json .HostConfig.GroupAdd}},"tmpfs":{{json (index .HostConfig "Tmpfs")}},'
     '"networkMode":{{json .HostConfig.NetworkMode}},"mounts":{{json .Mounts}}}')
 IMAGE_FORMAT = '{"id":{{json .Id}},"digests":{{json .RepoDigests}},"os":{{json .Os}},"architecture":{{json .Architecture}}}'
 ENGINE_FORMAT = '{"id":{{json .ID}},"driver":{{json .CgroupDriver}},"version":{{json .CgroupVersion}},"os":{{json .OSType}},"architecture":{{json .Architecture}},"cpus":{{json .NCPU}},"memoryBytes":{{json .MemTotal}}}'
