@@ -1,0 +1,82 @@
+{
+  "scope": "ACTUAL_RB_AND_FINAL_CANDIDATE_NOT_BROWSER_ACCEPTANCE",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 4018,
+      "sha256": "c811c1552ac6c703630080dfd66887f1bfd439f31f19e765d4cb96e355710872"
+    },
+    {
+      "path": "after-final-v2-target-observer.json",
+      "bytes": 15709,
+      "sha256": "e77129d178747c95d663ddbec1f4ee8c1bc4cd1d6535a17473c2c18fb768e63e"
+    },
+    {
+      "path": "after-rollback-v1-target-observer.json",
+      "bytes": 12901,
+      "sha256": "518504c23d474517341bc3ec79270c728984a4e1c2b2e14325674e83fc5e0647"
+    },
+    {
+      "path": "after-v2-target-observer.json",
+      "bytes": 15703,
+      "sha256": "81f80323d66f8c259367dad1f8add444b5247da1e50052923a1f4bee56971404"
+    },
+    {
+      "path": "an-final-v2-intake.json",
+      "bytes": 3768,
+      "sha256": "53023a4057a01f346addc3cd6274ddfdb27d5db8aafd8b5499d7cc9f07d3a143"
+    },
+    {
+      "path": "before-v2-target-observer.json",
+      "bytes": 12893,
+      "sha256": "042ddbd05fad32bfcca72656ef75ba47ebd2a6bb788069e166c3c71d771db8d6"
+    },
+    {
+      "path": "deploy-v2.json",
+      "bytes": 20771,
+      "sha256": "61688575f88e1f5ff237f8762f23255a7539e0b8865b65a32d56d4537e024949"
+    },
+    {
+      "path": "final-candidate-intake.json",
+      "bytes": 6413,
+      "sha256": "a553ff9d1a7f2abf65e3d6946508fc8af0edd99e3a81eaab0af653a16e2c9841"
+    },
+    {
+      "path": "final-deploy-v2.json",
+      "bytes": 20783,
+      "sha256": "6fb8edc3390e7d1d507cc4d5fe45034e631c24bc28d7d428e972d7cf5c94274b"
+    },
+    {
+      "path": "final-v2-media-component.json",
+      "bytes": 1466,
+      "sha256": "01eb546705b3b4d915a52c755ee0a1cd872a9a55c22c121f419bcd86753b278b"
+    },
+    {
+      "path": "gate50-v2-owner-approval.json",
+      "bytes": 746,
+      "sha256": "1ed153c9f66264a28a6ac2885fb18c36412309aeda704558cc29cf3ca6bf4a32"
+    },
+    {
+      "path": "merge189.json",
+      "bytes": 243,
+      "sha256": "0a61bf8a7fad2917dcfb254cd992091aa46951584899c93e7cce32ebdd66fdde"
+    },
+    {
+      "path": "rb-started.json",
+      "bytes": 427,
+      "sha256": "1af9666bc99f3f1992961e26b370fdaeb38d15f7990c80526323d25b5df89f08"
+    },
+    {
+      "path": "rollback-v1.json",
+      "bytes": 17893,
+      "sha256": "d3895fb3a3e36a520ee0d96c3dbbd5e791d451eedf5999265f9917b40b2ed3a2"
+    }
+  ],
+  "actualSecretKeyScan": "PASS",
+  "rawRowsConfigKeyDumpBinaryIncluded": false
+}

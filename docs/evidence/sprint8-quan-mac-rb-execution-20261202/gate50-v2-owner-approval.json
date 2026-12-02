@@ -1,0 +1,15 @@
+{
+  "kind": "QUAN_V2_OWNER_APPROVAL_AFTER_EXACT_PEER",
+  "gate50V2Approved": true,
+  "releaseSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "manifestSha256": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+  "checkpointBaselineSha256": "9befbf6d3bd1aca81a7dc64e845463807dab7f8f11e387f64216d97415dfa8da",
+  "backupSha256": "109bfc13da5efb61020805a50c16fc66619d13f6e048b87131eb1e385e9c697c",
+  "peerReview": "https://github.com/edutrack-lms/edutrack-lms/pull/189#pullrequestreview-6154849637",
+  "peerHead": "a7cb3cdf00a909262b1ba3e16debe4910b607e09",
+  "atUtc": "2026-12-02T16:34:37.623Z",
+  "historicalPendingReceiptsPreserved": true,
+  "liveTargetDeployedV2": false,
+  "rbCompleted": false,
+  "browserAccepted": false
+}

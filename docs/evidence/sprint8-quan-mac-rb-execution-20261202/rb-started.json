@@ -1,0 +1,9 @@
+{
+  "authorized": true,
+  "peerHead": "a7cb3cdf00a909262b1ba3e16debe4910b607e09",
+  "ownerQuestionRef": "call_52918c47ec704282871894ea34f4178e",
+  "v1": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+  "v2": "044e4daf06f27a207e27b4f5e8498e6a1c4834adb07b1e40dc952472c61b9322",
+  "dataBaseline": "9befbf6d3bd1aca81a7dc64e845463807dab7f8f11e387f64216d97415dfa8da",
+  "dataAction": "NONE_NO_RESTORE_OR_DROP"
+}
