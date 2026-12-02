@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "node": "v24.20.0",
+  "platform": "win32",
+  "inputStatus": "PENDING_GATE50_AND_RELEASE_APP",
+  "actualFetchCalls": 0,
+  "report": {
+    "kind": "AN_READ_ONLY_MEDIA_COMPONENT_CHECK",
+    "scope": "BYTES_MIME_RANGE_ONLY",
+    "macAcceptance": false,
+    "releaseAcceptance": false,
+    "requests": 0,
+    "sourceBinding": "Declared by operator input; not independently verified deployment/image identity",
+    "requiresAfterPass": [
+      "Reviewed release artifact and actual target binding",
+      "Browser metadata/play/pause/resume",
+      "A04/A05/A07 peer"
+    ],
+    "status": "PENDING_APPROVED_MEDIA_INPUT"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "kind": "AN_APPROVED_DEMO_MEDIA_RECEIPT",
+  "date": "2026-12-02",
+  "archiveBytes": 1962580,
+  "archiveSha256": "bff35ce4a524b449a002eefb736b1b671d56cabb63fb2a19146a714f1bf33e5d",
+  "entriesReceived": 10,
+  "checksummedEntries": [
+    {
+      "file": "edutrack-hoc-chu-dong-120s.mp4",
+      "bytes": 2047778,
+      "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+      "status": "MATCH"
+    },
+    {
+      "file": "narration-vi.txt",
+      "bytes": 2039,
+      "sha256": "94652f9811a3b4f20376903dd0330c64fa20ec2bb93a525ad08b6c9ac1c5f310",
+      "status": "MATCH"
+    },
+    {
+      "file": "subtitles-vi.srt",
+      "bytes": 2361,
+      "sha256": "323330aa1b846f3e57ce387ff2d9de27e792421d3d45c461c7772b4aaee7f658",
+      "status": "MATCH"
+    },
+    {
+      "file": "media-manifest.json",
+      "bytes": 1705,
+      "sha256": "9f04a2f3d2deb706965dbc94c191910a373ac923d82c085fab23922b7ba4542c",
+      "status": "MATCH"
+    },
+    {
+      "file": "contact-sheet.jpg",
+      "bytes": 121111,
+      "sha256": "a1807d95b6f3a0df61a9948856a9473572432b639d1113a5d65b66f80affb732",
+      "status": "MATCH"
+    },
+    {
+      "file": "README.txt",
+      "bytes": 1108,
+      "sha256": "5f3aa195825e4e8fb6917fc9921b713a9af32c260c57fdc73dcf43faed5bae7b",
+      "status": "MATCH"
+    },
+    {
+      "file": "content.json",
+      "bytes": 3750,
+      "sha256": "f3af66e2ade438d249af2f7052f155279b9dce5bc9b1f71232e73c70b8b97d3a",
+      "status": "MATCH"
+    },
+    {
+      "file": "create_video.py",
+      "bytes": 15707,
+      "sha256": "4f351962b360bb2d0d6c365fc5babc526ae74b74f4cffe644c97eb66ba85159b",
+      "status": "MATCH"
+    },
+    {
+      "file": "ffprobe.json",
+      "bytes": 3665,
+      "sha256": "de366fb29ef7684c1a6f625d87dd3fee66345c68ec885839b786a673cf603400",
+      "status": "MATCH"
+    }
+  ],
+  "video": {
+    "file": "edutrack-hoc-chu-dong-120s.mp4",
+    "bytes": 2047778,
+    "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245"
+  },
+  "senderManifestMetadataMatches": true,
+  "bytesModified": false,
+  "archiveCodeExecuted": false,
+  "receiverSha256": "b861ff75b615930f0a9852863ce65eab830048d7f5fa30247c2807b2067695b9",
+  "scope": "OFFLINE_RECEIPT_ONLY_NOT_HTTP_BROWSER_OR_MAC",
+  "macAcceptance": false,
+  "releaseAcceptance": false
+}

@@ -1,0 +1,130 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "This offline intake, source snapshots, scripts and Pending template; not release image identity",
+  "baseCheckoutSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "excludes": [
+    "source-artifact-manifest.json (self)"
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/.gitattributes",
+      "bytes": 63,
+      "sha256": "26dd06e77fcb17d46a63e564d86784214b961073f9b6398c654915f2b6ff9602"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/decode-report.json",
+      "bytes": 1640,
+      "sha256": "b7dd0795cdb4a61f3c505691055f299f1315692771e410b42e81857f685cf178"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/frame-010s.jpg",
+      "bytes": 15463,
+      "sha256": "9c4991f62178c0876a5e5dbc08a96c0cc0b47fa48fd56464596637876ab41893"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/frame-030s.jpg",
+      "bytes": 16644,
+      "sha256": "ff0461cbbef1cb99aa0c79dfc8401ca398789a542c1cca4cf608b676126de6b8"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/frame-050s.jpg",
+      "bytes": 16198,
+      "sha256": "b9b8d4d951209616abd674766969ae16891dee5a5476694ac4e83c94c0a01093"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/frame-070s.jpg",
+      "bytes": 16884,
+      "sha256": "b37106a05cf54573e41a6859701f17f8768961cdd3f5d1ead3ded3579a4e4a82"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/frame-090s.jpg",
+      "bytes": 16233,
+      "sha256": "6693da044d7f08211d3879d6e60a8e00488725a2f7f8cad0b567b621031eb74a"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/frame-110s.jpg",
+      "bytes": 18543,
+      "sha256": "85a07db0e8b0a06c2beb319e8ad3793a367bd5dba848f2c75d7240a35d7b2611"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/handoff.md",
+      "bytes": 1731,
+      "sha256": "acfe12f8cb76ec2b21f2ef9220ac8e6f7b923359967ef2af0b6eea25254df054"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/mac-binding-received.json",
+      "bytes": 4799,
+      "sha256": "f4f4e434573fda8d55b07ba0a919211717690e3c61e61a11775a155242d6cfaf"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/mac-checklist.md",
+      "bytes": 5574,
+      "sha256": "e52db2794873a671b0046a657d8effd33baa58a4540ac536d05aa4bfe6ca4dc7"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/pending-input-check.json",
+      "bytes": 648,
+      "sha256": "2686b4f522c16447357cd723e97b3ad2e87d127edb85b4b9103def418081e449"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/pr-description.md",
+      "bytes": 2551,
+      "sha256": "af173239f08fba8d1a6563df4e39e6c0878b818ca837725810850e18ca956c9c"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/README.md",
+      "bytes": 4310,
+      "sha256": "c3d3eca4ff71c430b311035523c3e447d72629ac524eb37b0f6e348ebd1ea2eb"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/receipt.json",
+      "bytes": 2302,
+      "sha256": "281e754b9bcf6b6f7ba870002422a83c82eae0704bf1f59e41702522dd6f66c9"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/sender-source/.gitattributes",
+      "bytes": 13,
+      "sha256": "9e8f041ed812cb5288282cc6b187de804e96b688d56647fdae181c49fec71863"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/sender-source/media-manifest.json",
+      "bytes": 1705,
+      "sha256": "9f04a2f3d2deb706965dbc94c191910a373ac923d82c085fab23922b7ba4542c"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/sender-source/package-checksums.json",
+      "bytes": 1281,
+      "sha256": "cf75b151f54d20815aab61737c91fd0dabd2f488acf723d1728fecaeaed826cd"
+    },
+    {
+      "path": "docs/evidence/sprint8-an-media-receipt-20261202/verification.json",
+      "bytes": 1473,
+      "sha256": "2546ec16d3a7e77db67dcc44560d911e7f1c68ab9a00dda0a8280b670ee60cd9"
+    },
+    {
+      "path": "docs/examples/.gitattributes",
+      "bytes": 82,
+      "sha256": "993189487f4c50b6e6275cfb63b5d24c4c8d621a10fd2485291bf5dc46e9018c"
+    },
+    {
+      "path": "docs/examples/sprint8-an-mac-media-20261202.example.json",
+      "bytes": 1044,
+      "sha256": "f2361afaabb2ce405c46e2785f94608a953a48ab463debc4b503202ddfed1783"
+    },
+    {
+      "path": "tests/sprint8/.gitattributes",
+      "bytes": 62,
+      "sha256": "4ad06fe857107afa35450c3fded1950e7e6bd43ae6dbf930a3beef7035f0ca07"
+    },
+    {
+      "path": "tests/sprint8/inspect-demo-media.py",
+      "bytes": 4385,
+      "sha256": "fbbb821e1a7de326ac2f890b75f69f6d9c42e21011fafd09c6d8665cc64bef23"
+    },
+    {
+      "path": "tests/sprint8/receive-demo-media.py",
+      "bytes": 3624,
+      "sha256": "b861ff75b615930f0a9852863ce65eab830048d7f5fa30247c2807b2067695b9"
+    }
+  ]
+}

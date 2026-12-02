@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "kind": "EDUTRACK_MEDIA_CHECK_INPUT",
+  "status": "PENDING_GATE50_AND_RELEASE_APP",
+  "origin": null,
+  "plannedOrigin": "http://127.0.0.1:5174",
+  "declaredSource": {
+    "applicationSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+    "toolingSha": null,
+    "manifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965"
+  },
+  "fixture": {
+    "courseId": "1ad2af83-de44-5cd8-a5f0-63ec34066177",
+    "videoLessonId": "71fc885f-5a86-5b4c-ad85-bae8c8b64848",
+    "quizId": "83aabc33-ad0f-51fb-a39b-0f4806f93f12"
+  },
+  "media": {
+    "url": "http://127.0.0.1:5180/media/edutrack-hoc-chu-dong-120s.mp4",
+    "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+    "bytes": 2047778,
+    "contentType": "video/mp4",
+    "durationSeconds": 120,
+    "approvalRef": "https://github.com/edutrack-lms/edutrack-lms/issues/51#issuecomment-7333581782"
+  },
+  "bindingSource": {
+    "pr": 187,
+    "head": "319487411da7dec387183a63c991596ca9f0ac6b",
+    "status": "PENDING_PEER"
+  }
+}
