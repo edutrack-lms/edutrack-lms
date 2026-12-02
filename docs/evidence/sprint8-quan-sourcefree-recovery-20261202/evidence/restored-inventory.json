@@ -1,0 +1,3297 @@
+{
+  "data": [
+    {
+      "table": "analytics_snapshots",
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "answer_options",
+      "count": 7,
+      "sha256": "7bb46801d80d84259490715e29d5c5cc75749a6488578a1c047b2659dc7d4014"
+    },
+    {
+      "table": "answers",
+      "count": 8,
+      "sha256": "25cbb4a6b37539c890ab994c3ce2e0e661a7c8a5d68ccd0ed80d44ec1b80c636"
+    },
+    {
+      "table": "audit_logs",
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "courses",
+      "count": 2,
+      "sha256": "eb17b33f9484d3ae5243cd97f45c0e6ffcc818658bd232e3b8cc2ab5ca9e56a9"
+    },
+    {
+      "table": "enrollments",
+      "count": 5,
+      "sha256": "6df3262ef66078771ae37c6045bc1475dd0d8d7df2f27431ef869e95215d0b69"
+    },
+    {
+      "table": "lesson_progress",
+      "count": 7,
+      "sha256": "3126944a11fbcae944592ce7a68b6772cac9eb0d258e39af0b9028f5fe9c58e8"
+    },
+    {
+      "table": "lessons",
+      "count": 5,
+      "sha256": "244d8a8c912fd1091e30e5019b209f6ce26b2e4ab599b6330ee38fa7801376b5"
+    },
+    {
+      "table": "modules",
+      "count": 2,
+      "sha256": "0009d79d0bb760cac01031bcf7ae1531aaadb4ea911fc07c4df418b2198a7ccc"
+    },
+    {
+      "table": "options",
+      "count": 5,
+      "sha256": "1797a17196126386e2ca63f3f007db5b7b05953bb8fbf268d471f635abb23b19"
+    },
+    {
+      "table": "questions",
+      "count": 2,
+      "sha256": "c1436c635cd754f356092aeb49c7df661554c7bb8a5af2e5ebd5d9a0753747cf"
+    },
+    {
+      "table": "quizzes",
+      "count": 2,
+      "sha256": "815ac5560fe707ecb337813095e09ce4362d4b206ae037c77b0c58da18f276a1"
+    },
+    {
+      "table": "submissions",
+      "count": 5,
+      "sha256": "cf92673dd98c0c9b08a08ff6b4fe2c5ce485c9115a855d22a800d8c87e54a1f6"
+    },
+    {
+      "table": "users",
+      "count": 9,
+      "sha256": "4f5698d9bbfb66cc2d027a6356bc1f7dae61ca7fb2a19f0ea706ae812071c8fd"
+    },
+    {
+      "table": "video_assets",
+      "count": 2,
+      "sha256": "2aa7bedc437e081c5333ee0486de2eb0eac90a86c19e67c2aaef4f1f23234eee"
+    },
+    {
+      "table": "watch_sessions",
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "objects": [
+    {
+      "relname": "analytics_snapshots",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "analytics_snapshots_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "answer_options",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "answer_options_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "answers",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "answers_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "audit_logs",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "audit_logs_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "courses",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "courses_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "enrollments",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "enrollments_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_analytics_snapshots_course_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_analytics_snapshots_metric_type",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_answer_options_option",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_answers_question_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_answers_submission_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_audit_logs_actor_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_audit_logs_resource",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_courses_category",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_courses_instructor_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_courses_status",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_enrollments_course_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_enrollments_student_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_lesson_progress_lesson_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_lesson_progress_student_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_lessons_module_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_modules_course_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_options_question_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_questions_quiz_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_submissions_quiz_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_submissions_student_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_users_role",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_watch_sessions_student_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "idx_watch_sessions_video_id",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "lesson_progress",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "lesson_progress_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "lessons",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "lessons_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "modules",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "modules_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "options",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "options_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "questions",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "questions_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "quizzes",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "quizzes_lesson_id_key",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "quizzes_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "submissions",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "submissions_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "uq_analytics_snapshot_period",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "uq_answer_submission_question",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "uq_enrollment_student_course",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "uq_progress_student_lesson",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "uq_submission_in_progress",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "uq_submission_quiz_student_attempt",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "users",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "users_email_key",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "users_email_lower_unique",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "users_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "video_assets",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "video_assets_lesson_id_key",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "video_assets_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    },
+    {
+      "relname": "watch_sessions",
+      "relkind": "r",
+      "owner": "postgres"
+    },
+    {
+      "relname": "watch_sessions_pkey",
+      "relkind": "i",
+      "owner": "postgres"
+    }
+  ],
+  "schemaOwner": "postgres",
+  "tableAcl": [
+    {
+      "relname": "analytics_snapshots",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "analytics_snapshots",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "analytics_snapshots",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "analytics_snapshots",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "analytics_snapshots",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "analytics_snapshots",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "analytics_snapshots",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "analytics_snapshots",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "analytics_snapshots",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "answer_options",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "answer_options",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "answer_options",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "answer_options",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "answer_options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "answer_options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "answer_options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "answer_options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "answer_options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "answer_options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "answer_options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "answers",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "audit_logs",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "audit_logs",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "audit_logs",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "audit_logs",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "audit_logs",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "audit_logs",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "audit_logs",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "audit_logs",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "courses",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "enrollments",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "enrollments",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "enrollments",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "enrollments",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "enrollments",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "enrollments",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "enrollments",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "enrollments",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "enrollments",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "enrollments",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "enrollments",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "lesson_progress",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "lesson_progress",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "lesson_progress",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "lesson_progress",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "lesson_progress",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "lesson_progress",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "lesson_progress",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "lesson_progress",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "lesson_progress",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "lesson_progress",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "lesson_progress",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "lessons",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "modules",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "options",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "options",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "options",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "options",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "options",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "questions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "quizzes",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "submissions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "users",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "users",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "users",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "users",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "users",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "users",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "users",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "users",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "users",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "users",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "video_assets",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "watch_sessions",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "watch_sessions",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "watch_sessions",
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "watch_sessions",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "watch_sessions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "DELETE",
+      "is_grantable": false
+    },
+    {
+      "relname": "watch_sessions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "INSERT",
+      "is_grantable": false
+    },
+    {
+      "relname": "watch_sessions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "REFERENCES",
+      "is_grantable": false
+    },
+    {
+      "relname": "watch_sessions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "SELECT",
+      "is_grantable": false
+    },
+    {
+      "relname": "watch_sessions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRIGGER",
+      "is_grantable": false
+    },
+    {
+      "relname": "watch_sessions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "TRUNCATE",
+      "is_grantable": false
+    },
+    {
+      "relname": "watch_sessions",
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    }
+  ],
+  "columnAcl": [
+    {
+      "relname": "courses",
+      "attname": "id",
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "UPDATE",
+      "is_grantable": false
+    }
+  ],
+  "schemaAcl": [
+    {
+      "grantee": "PUBLIC",
+      "grantor": "postgres",
+      "privilege_type": "USAGE",
+      "is_grantable": false
+    },
+    {
+      "grantee": "edutrack_local_runtime",
+      "grantor": "postgres",
+      "privilege_type": "USAGE",
+      "is_grantable": false
+    },
+    {
+      "grantee": "edutrack_local_snapshot",
+      "grantor": "postgres",
+      "privilege_type": "USAGE",
+      "is_grantable": false
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "CREATE",
+      "is_grantable": false
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "privilege_type": "USAGE",
+      "is_grantable": false
+    }
+  ],
+  "roleAttributes": [
+    {
+      "rolname": "edutrack_local_runtime",
+      "rolsuper": false,
+      "rolinherit": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": true,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolconnlimit": -1,
+      "rolvaliduntil": null,
+      "rolconfig": null
+    },
+    {
+      "rolname": "edutrack_local_snapshot",
+      "rolsuper": false,
+      "rolinherit": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": true,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolconnlimit": -1,
+      "rolvaliduntil": null,
+      "rolconfig": null
+    },
+    {
+      "rolname": "postgres",
+      "rolsuper": true,
+      "rolinherit": true,
+      "rolcreaterole": true,
+      "rolcreatedb": true,
+      "rolcanlogin": true,
+      "rolreplication": true,
+      "rolbypassrls": true,
+      "rolconnlimit": -1,
+      "rolvaliduntil": null,
+      "rolconfig": null
+    }
+  ],
+  "memberships": [],
+  "defaults": [],
+  "indexes": [
+    {
+      "indexname": "analytics_snapshots_pkey",
+      "indexdef": "CREATE UNIQUE INDEX analytics_snapshots_pkey ON public.analytics_snapshots USING btree (id)"
+    },
+    {
+      "indexname": "answer_options_pkey",
+      "indexdef": "CREATE UNIQUE INDEX answer_options_pkey ON public.answer_options USING btree (answer_id, option_id)"
+    },
+    {
+      "indexname": "answers_pkey",
+      "indexdef": "CREATE UNIQUE INDEX answers_pkey ON public.answers USING btree (id)"
+    },
+    {
+      "indexname": "audit_logs_pkey",
+      "indexdef": "CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id)"
+    },
+    {
+      "indexname": "courses_pkey",
+      "indexdef": "CREATE UNIQUE INDEX courses_pkey ON public.courses USING btree (id)"
+    },
+    {
+      "indexname": "enrollments_pkey",
+      "indexdef": "CREATE UNIQUE INDEX enrollments_pkey ON public.enrollments USING btree (id)"
+    },
+    {
+      "indexname": "idx_analytics_snapshots_course_id",
+      "indexdef": "CREATE INDEX idx_analytics_snapshots_course_id ON public.analytics_snapshots USING btree (course_id)"
+    },
+    {
+      "indexname": "idx_analytics_snapshots_metric_type",
+      "indexdef": "CREATE INDEX idx_analytics_snapshots_metric_type ON public.analytics_snapshots USING btree (metric_type)"
+    },
+    {
+      "indexname": "idx_answer_options_option",
+      "indexdef": "CREATE INDEX idx_answer_options_option ON public.answer_options USING btree (option_id)"
+    },
+    {
+      "indexname": "idx_answers_question_id",
+      "indexdef": "CREATE INDEX idx_answers_question_id ON public.answers USING btree (question_id)"
+    },
+    {
+      "indexname": "idx_answers_submission_id",
+      "indexdef": "CREATE INDEX idx_answers_submission_id ON public.answers USING btree (submission_id)"
+    },
+    {
+      "indexname": "idx_audit_logs_actor_id",
+      "indexdef": "CREATE INDEX idx_audit_logs_actor_id ON public.audit_logs USING btree (actor_id)"
+    },
+    {
+      "indexname": "idx_audit_logs_resource",
+      "indexdef": "CREATE INDEX idx_audit_logs_resource ON public.audit_logs USING btree (resource_type, resource_id)"
+    },
+    {
+      "indexname": "idx_courses_category",
+      "indexdef": "CREATE INDEX idx_courses_category ON public.courses USING btree (category)"
+    },
+    {
+      "indexname": "idx_courses_instructor_id",
+      "indexdef": "CREATE INDEX idx_courses_instructor_id ON public.courses USING btree (instructor_id)"
+    },
+    {
+      "indexname": "idx_courses_status",
+      "indexdef": "CREATE INDEX idx_courses_status ON public.courses USING btree (status)"
+    },
+    {
+      "indexname": "idx_enrollments_course_id",
+      "indexdef": "CREATE INDEX idx_enrollments_course_id ON public.enrollments USING btree (course_id)"
+    },
+    {
+      "indexname": "idx_enrollments_student_id",
+      "indexdef": "CREATE INDEX idx_enrollments_student_id ON public.enrollments USING btree (student_id)"
+    },
+    {
+      "indexname": "idx_lesson_progress_lesson_id",
+      "indexdef": "CREATE INDEX idx_lesson_progress_lesson_id ON public.lesson_progress USING btree (lesson_id)"
+    },
+    {
+      "indexname": "idx_lesson_progress_student_id",
+      "indexdef": "CREATE INDEX idx_lesson_progress_student_id ON public.lesson_progress USING btree (student_id)"
+    },
+    {
+      "indexname": "idx_lessons_module_id",
+      "indexdef": "CREATE INDEX idx_lessons_module_id ON public.lessons USING btree (module_id)"
+    },
+    {
+      "indexname": "idx_modules_course_id",
+      "indexdef": "CREATE INDEX idx_modules_course_id ON public.modules USING btree (course_id)"
+    },
+    {
+      "indexname": "idx_options_question_id",
+      "indexdef": "CREATE INDEX idx_options_question_id ON public.options USING btree (question_id)"
+    },
+    {
+      "indexname": "idx_questions_quiz_id",
+      "indexdef": "CREATE INDEX idx_questions_quiz_id ON public.questions USING btree (quiz_id)"
+    },
+    {
+      "indexname": "idx_submissions_quiz_id",
+      "indexdef": "CREATE INDEX idx_submissions_quiz_id ON public.submissions USING btree (quiz_id)"
+    },
+    {
+      "indexname": "idx_submissions_student_id",
+      "indexdef": "CREATE INDEX idx_submissions_student_id ON public.submissions USING btree (student_id)"
+    },
+    {
+      "indexname": "idx_users_role",
+      "indexdef": "CREATE INDEX idx_users_role ON public.users USING btree (role)"
+    },
+    {
+      "indexname": "idx_watch_sessions_student_id",
+      "indexdef": "CREATE INDEX idx_watch_sessions_student_id ON public.watch_sessions USING btree (student_id)"
+    },
+    {
+      "indexname": "idx_watch_sessions_video_id",
+      "indexdef": "CREATE INDEX idx_watch_sessions_video_id ON public.watch_sessions USING btree (video_id)"
+    },
+    {
+      "indexname": "lesson_progress_pkey",
+      "indexdef": "CREATE UNIQUE INDEX lesson_progress_pkey ON public.lesson_progress USING btree (id)"
+    },
+    {
+      "indexname": "lessons_pkey",
+      "indexdef": "CREATE UNIQUE INDEX lessons_pkey ON public.lessons USING btree (id)"
+    },
+    {
+      "indexname": "modules_pkey",
+      "indexdef": "CREATE UNIQUE INDEX modules_pkey ON public.modules USING btree (id)"
+    },
+    {
+      "indexname": "options_pkey",
+      "indexdef": "CREATE UNIQUE INDEX options_pkey ON public.options USING btree (id)"
+    },
+    {
+      "indexname": "questions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX questions_pkey ON public.questions USING btree (id)"
+    },
+    {
+      "indexname": "quizzes_lesson_id_key",
+      "indexdef": "CREATE UNIQUE INDEX quizzes_lesson_id_key ON public.quizzes USING btree (lesson_id)"
+    },
+    {
+      "indexname": "quizzes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX quizzes_pkey ON public.quizzes USING btree (id)"
+    },
+    {
+      "indexname": "submissions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX submissions_pkey ON public.submissions USING btree (id)"
+    },
+    {
+      "indexname": "uq_analytics_snapshot_period",
+      "indexdef": "CREATE UNIQUE INDEX uq_analytics_snapshot_period ON public.analytics_snapshots USING btree (course_id, metric_type, period_start, period_end)"
+    },
+    {
+      "indexname": "uq_answer_submission_question",
+      "indexdef": "CREATE UNIQUE INDEX uq_answer_submission_question ON public.answers USING btree (submission_id, question_id)"
+    },
+    {
+      "indexname": "uq_enrollment_student_course",
+      "indexdef": "CREATE UNIQUE INDEX uq_enrollment_student_course ON public.enrollments USING btree (student_id, course_id)"
+    },
+    {
+      "indexname": "uq_progress_student_lesson",
+      "indexdef": "CREATE UNIQUE INDEX uq_progress_student_lesson ON public.lesson_progress USING btree (student_id, lesson_id)"
+    },
+    {
+      "indexname": "uq_submission_in_progress",
+      "indexdef": "CREATE UNIQUE INDEX uq_submission_in_progress ON public.submissions USING btree (quiz_id, student_id) WHERE (status = 'in_progress'::submission_status)"
+    },
+    {
+      "indexname": "uq_submission_quiz_student_attempt",
+      "indexdef": "CREATE UNIQUE INDEX uq_submission_quiz_student_attempt ON public.submissions USING btree (quiz_id, student_id, attempt_no)"
+    },
+    {
+      "indexname": "users_email_key",
+      "indexdef": "CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)"
+    },
+    {
+      "indexname": "users_email_lower_unique",
+      "indexdef": "CREATE UNIQUE INDEX users_email_lower_unique ON public.users USING btree (lower((email)::text))"
+    },
+    {
+      "indexname": "users_pkey",
+      "indexdef": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+    },
+    {
+      "indexname": "video_assets_lesson_id_key",
+      "indexdef": "CREATE UNIQUE INDEX video_assets_lesson_id_key ON public.video_assets USING btree (lesson_id)"
+    },
+    {
+      "indexname": "video_assets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX video_assets_pkey ON public.video_assets USING btree (id)"
+    },
+    {
+      "indexname": "watch_sessions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX watch_sessions_pkey ON public.watch_sessions USING btree (id)"
+    }
+  ],
+  "constraints": [
+    {
+      "relname": "analytics_snapshots",
+      "conname": "analytics_snapshots_course_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "analytics_snapshots",
+      "conname": "analytics_snapshots_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "analytics_snapshots",
+      "conname": "chk_snapshot_period",
+      "contype": "c",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((period_end > period_start))"
+    },
+    {
+      "relname": "answer_options",
+      "conname": "answer_options_answer_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (answer_id) REFERENCES answers(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "answer_options",
+      "conname": "answer_options_option_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (option_id) REFERENCES options(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "answer_options",
+      "conname": "answer_options_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (answer_id, option_id)"
+    },
+    {
+      "relname": "answers",
+      "conname": "answers_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "answers",
+      "conname": "answers_question_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "answers",
+      "conname": "answers_selected_option_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (selected_option_id) REFERENCES options(id) ON DELETE SET NULL"
+    },
+    {
+      "relname": "answers",
+      "conname": "answers_submission_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (submission_id) REFERENCES submissions(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "answers",
+      "conname": "uq_answer_submission_question",
+      "contype": "u",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "UNIQUE (submission_id, question_id)"
+    },
+    {
+      "relname": "audit_logs",
+      "conname": "audit_logs_actor_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "audit_logs",
+      "conname": "audit_logs_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "courses",
+      "conname": "courses_instructor_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (instructor_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "courses",
+      "conname": "courses_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "enrollments",
+      "conname": "enrollments_course_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "enrollments",
+      "conname": "enrollments_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "enrollments",
+      "conname": "enrollments_student_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "enrollments",
+      "conname": "uq_enrollment_student_course",
+      "contype": "u",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "UNIQUE (student_id, course_id)"
+    },
+    {
+      "relname": "lesson_progress",
+      "conname": "chk_lesson_progress_completed_requires_90",
+      "contype": "c",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((NOT completed) OR (percent >= (90)::numeric)))"
+    },
+    {
+      "relname": "lesson_progress",
+      "conname": "chk_progress_percent_range",
+      "contype": "c",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((percent >= (0)::numeric) AND (percent <= (100)::numeric)))"
+    },
+    {
+      "relname": "lesson_progress",
+      "conname": "lesson_progress_lesson_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "lesson_progress",
+      "conname": "lesson_progress_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "lesson_progress",
+      "conname": "lesson_progress_student_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "lesson_progress",
+      "conname": "uq_progress_student_lesson",
+      "contype": "u",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "UNIQUE (student_id, lesson_id)"
+    },
+    {
+      "relname": "lessons",
+      "conname": "lessons_module_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (module_id) REFERENCES modules(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "lessons",
+      "conname": "lessons_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "modules",
+      "conname": "modules_course_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "modules",
+      "conname": "modules_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "options",
+      "conname": "options_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "options",
+      "conname": "options_question_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "questions",
+      "conname": "chk_question_points",
+      "contype": "c",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((points > 0))"
+    },
+    {
+      "relname": "questions",
+      "conname": "chk_question_type",
+      "contype": "c",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((type)::text = ANY (ARRAY[('single'::character varying)::text, ('multiple'::character varying)::text])))"
+    },
+    {
+      "relname": "questions",
+      "conname": "questions_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "questions",
+      "conname": "questions_quiz_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (quiz_id) REFERENCES quizzes(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "quizzes",
+      "conname": "chk_quiz_attempts",
+      "contype": "c",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((max_attempts > 0))"
+    },
+    {
+      "relname": "quizzes",
+      "conname": "quizzes_lesson_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "quizzes",
+      "conname": "quizzes_lesson_id_key",
+      "contype": "u",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "UNIQUE (lesson_id)"
+    },
+    {
+      "relname": "quizzes",
+      "conname": "quizzes_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "submissions",
+      "conname": "chk_submission_attempt_no",
+      "contype": "c",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((attempt_no > 0))"
+    },
+    {
+      "relname": "submissions",
+      "conname": "chk_submission_score",
+      "contype": "c",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((score IS NULL) OR ((score >= (0)::numeric) AND (score <= (100)::numeric))))"
+    },
+    {
+      "relname": "submissions",
+      "conname": "submissions_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "submissions",
+      "conname": "submissions_quiz_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (quiz_id) REFERENCES quizzes(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "submissions",
+      "conname": "submissions_student_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "submissions",
+      "conname": "uq_submission_quiz_student_attempt",
+      "contype": "u",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "UNIQUE (quiz_id, student_id, attempt_no)"
+    },
+    {
+      "relname": "users",
+      "conname": "users_email_key",
+      "contype": "u",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "UNIQUE (email)"
+    },
+    {
+      "relname": "users",
+      "conname": "users_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "video_assets",
+      "conname": "chk_video_assets_duration_positive",
+      "contype": "c",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((duration > 0))"
+    },
+    {
+      "relname": "video_assets",
+      "conname": "video_assets_lesson_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "video_assets",
+      "conname": "video_assets_lesson_id_key",
+      "contype": "u",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "UNIQUE (lesson_id)"
+    },
+    {
+      "relname": "video_assets",
+      "conname": "video_assets_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "watch_sessions",
+      "conname": "chk_watch_seconds",
+      "contype": "c",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((session_watch_seconds >= (0)::numeric))"
+    },
+    {
+      "relname": "watch_sessions",
+      "conname": "chk_watch_seconds_bound",
+      "contype": "c",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((session_watch_seconds <= (1000000000)::numeric))"
+    },
+    {
+      "relname": "watch_sessions",
+      "conname": "watch_sessions_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "watch_sessions",
+      "conname": "watch_sessions_student_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "relname": "watch_sessions",
+      "conname": "watch_sessions_video_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (video_id) REFERENCES video_assets(id) ON DELETE CASCADE"
+    }
+  ],
+  "columns": [
+    {
+      "relname": "analytics_snapshots",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "analytics_snapshots",
+      "attname": "course_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "analytics_snapshots",
+      "attname": "metric_type",
+      "type": "character varying(100)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "analytics_snapshots",
+      "attname": "metric_value",
+      "type": "numeric(20,2)",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "analytics_snapshots",
+      "attname": "period_start",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "analytics_snapshots",
+      "attname": "period_end",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "analytics_snapshots",
+      "attname": "created_at",
+      "type": "timestamp with time zone",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "clock_timestamp()"
+    },
+    {
+      "relname": "answer_options",
+      "attname": "answer_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "answer_options",
+      "attname": "option_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "answers",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "answers",
+      "attname": "submission_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "answers",
+      "attname": "question_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "answers",
+      "attname": "selected_option_id",
+      "type": "uuid",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "answers",
+      "attname": "awarded_points",
+      "type": "numeric(5,2)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "0"
+    },
+    {
+      "relname": "audit_logs",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "audit_logs",
+      "attname": "actor_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "audit_logs",
+      "attname": "action",
+      "type": "character varying(100)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "audit_logs",
+      "attname": "resource_type",
+      "type": "character varying(100)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "audit_logs",
+      "attname": "resource_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "audit_logs",
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "now()"
+    },
+    {
+      "relname": "courses",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "courses",
+      "attname": "instructor_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "courses",
+      "attname": "title",
+      "type": "character varying(255)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "courses",
+      "attname": "description",
+      "type": "text",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "courses",
+      "attname": "category",
+      "type": "character varying(100)",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "courses",
+      "attname": "status",
+      "type": "course_status",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "'draft'::course_status"
+    },
+    {
+      "relname": "courses",
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "now()"
+    },
+    {
+      "relname": "enrollments",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "enrollments",
+      "attname": "student_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "enrollments",
+      "attname": "course_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "enrollments",
+      "attname": "status",
+      "type": "enrollment_status",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "'active'::enrollment_status"
+    },
+    {
+      "relname": "enrollments",
+      "attname": "enrolled_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "now()"
+    },
+    {
+      "relname": "enrollments",
+      "attname": "completed_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "lesson_progress",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "lesson_progress",
+      "attname": "student_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "lesson_progress",
+      "attname": "lesson_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "lesson_progress",
+      "attname": "percent",
+      "type": "numeric(5,2)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "0"
+    },
+    {
+      "relname": "lesson_progress",
+      "attname": "completed",
+      "type": "boolean",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "false"
+    },
+    {
+      "relname": "lesson_progress",
+      "attname": "last_position",
+      "type": "integer",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "0"
+    },
+    {
+      "relname": "lesson_progress",
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "now()"
+    },
+    {
+      "relname": "lessons",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "lessons",
+      "attname": "module_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "lessons",
+      "attname": "title",
+      "type": "character varying(255)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "lessons",
+      "attname": "type",
+      "type": "lesson_type",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "lessons",
+      "attname": "order_index",
+      "type": "integer",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "lessons",
+      "attname": "required",
+      "type": "boolean",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "true"
+    },
+    {
+      "relname": "lessons",
+      "attname": "content_url",
+      "type": "text",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "lessons",
+      "attname": "content",
+      "type": "text",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "modules",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "modules",
+      "attname": "course_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "modules",
+      "attname": "title",
+      "type": "character varying(255)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "modules",
+      "attname": "order_index",
+      "type": "integer",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "options",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "options",
+      "attname": "question_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "options",
+      "attname": "text",
+      "type": "character varying(500)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "options",
+      "attname": "is_correct",
+      "type": "boolean",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "false"
+    },
+    {
+      "relname": "questions",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "questions",
+      "attname": "quiz_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "questions",
+      "attname": "text",
+      "type": "text",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "questions",
+      "attname": "points",
+      "type": "integer",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "questions",
+      "attname": "order_index",
+      "type": "integer",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "questions",
+      "attname": "type",
+      "type": "character varying(16)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "'single'::character varying"
+    },
+    {
+      "relname": "quizzes",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "quizzes",
+      "attname": "lesson_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "quizzes",
+      "attname": "title",
+      "type": "character varying(255)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "quizzes",
+      "attname": "max_attempts",
+      "type": "integer",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "1"
+    },
+    {
+      "relname": "quizzes",
+      "attname": "status",
+      "type": "quiz_status",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "'draft'::quiz_status"
+    },
+    {
+      "relname": "submissions",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "submissions",
+      "attname": "quiz_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "submissions",
+      "attname": "student_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "submissions",
+      "attname": "attempt_no",
+      "type": "integer",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "submissions",
+      "attname": "status",
+      "type": "submission_status",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "'in_progress'::submission_status"
+    },
+    {
+      "relname": "submissions",
+      "attname": "score",
+      "type": "numeric(5,2)",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "submissions",
+      "attname": "submitted_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "users",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "users",
+      "attname": "name",
+      "type": "character varying(255)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "users",
+      "attname": "email",
+      "type": "character varying(255)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "users",
+      "attname": "password_hash",
+      "type": "character varying(255)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "users",
+      "attname": "role",
+      "type": "user_role",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "users",
+      "attname": "status",
+      "type": "user_status",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "'active'::user_status"
+    },
+    {
+      "relname": "users",
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "now()"
+    },
+    {
+      "relname": "video_assets",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "video_assets",
+      "attname": "lesson_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "video_assets",
+      "attname": "storage_url",
+      "type": "character varying(500)",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "video_assets",
+      "attname": "duration",
+      "type": "integer",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "video_assets",
+      "attname": "status",
+      "type": "video_status",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "'processing'::video_status"
+    },
+    {
+      "relname": "watch_sessions",
+      "attname": "id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "gen_random_uuid()"
+    },
+    {
+      "relname": "watch_sessions",
+      "attname": "student_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "watch_sessions",
+      "attname": "video_id",
+      "type": "uuid",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "watch_sessions",
+      "attname": "started_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "watch_sessions",
+      "attname": "ended_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "watch_sessions",
+      "attname": "max_position",
+      "type": "integer",
+      "attnotnull": true,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": "0"
+    },
+    {
+      "relname": "watch_sessions",
+      "attname": "session_watch_seconds",
+      "type": "numeric(12,2)",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    },
+    {
+      "relname": "watch_sessions",
+      "attname": "tracking_started_at",
+      "type": "timestamp with time zone",
+      "attnotnull": false,
+      "attidentity": "",
+      "attgenerated": "",
+      "default_value": null
+    }
+  ]
+}

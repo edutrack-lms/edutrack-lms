@@ -1,0 +1,12 @@
+{
+  "target": "edutrack-recovery-60db5b8f",
+  "network": "edutrack-recovery-60db5b8f-net",
+  "volume": "edutrack-recovery-60db5b8f-data",
+  "manifestSha256": "977f5a75f50a2052a8b4be7c04246cef877119ce3d4ba8bfba1e761938259ec3",
+  "engine": {
+    "version": "29.2.0",
+    "os": "linux",
+    "arch": "arm64"
+  },
+  "sourceLiveAccess": false
+}

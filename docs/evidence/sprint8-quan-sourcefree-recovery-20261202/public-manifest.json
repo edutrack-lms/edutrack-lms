@@ -1,0 +1,133 @@
+{
+  "kind": "PUBLIC_PEER_EVIDENCE_NO_SECRETS_OR_DUMP",
+  "files": {
+    "evidence/bookkeeping-exit-verification.json": {
+      "sha256": "76a4f3725ec4e969ff95d649d42f755b550774d84e89318973a6ba245571a3f3",
+      "bytes": 804
+    },
+    "evidence/database-acl-authenticated-dump-control.json": {
+      "sha256": "c29aea179c93b22f2d84489ac124768289757ea5ea56c1076c42052b646a63ac",
+      "bytes": 673
+    },
+    "evidence/database-acl-from-backup.json": {
+      "sha256": "e5b14f85685d042bcc3b6daed814dba71eec02d73364271fe3e3d49dc0711c4d",
+      "bytes": 532
+    },
+    "evidence/execution.json": {
+      "sha256": "b3584e781a35be4fe4afb2cf192a511209b9bc0079fb91b5f8a05e0afc55e655",
+      "bytes": 339
+    },
+    "evidence/frozen-support.json": {
+      "sha256": "8e726ca26979ddf009f6ff057cdc893fc6e348a18a925e4c87761af60ebd6485",
+      "bytes": 994
+    },
+    "evidence/mutation-result.json": {
+      "sha256": "69b22decc04cb53d16e46b64ddffe5d60b41181b2909844b00be138ad46eea2d",
+      "bytes": 7926
+    },
+    "evidence/post-mutation-inventory.json": {
+      "sha256": "41661e4adb1c2e8defafc78fb92498cdd3f796cba5f6965531627e3440637e22",
+      "bytes": 83929
+    },
+    "evidence/preflight-after.json": {
+      "sha256": "62368d8791ea5a5bf0953ad7d60d5e258fa822f42c99c7214edd049f62c3bda1",
+      "bytes": 6317
+    },
+    "evidence/preflight-before.json": {
+      "sha256": "bca66c436f8108b477fd9d1c8861d24f5045a70b5b30b04d72001230b40e8186",
+      "bytes": 10064
+    },
+    "evidence/prior-failed-attempts.json": {
+      "sha256": "65a8868957df2b48d401f624f8b45f1bda4f76cb04bccf1b669fec77b6bcdcff",
+      "bytes": 746
+    },
+    "evidence/report.json": {
+      "sha256": "4b643bb0ac8bea96044fbb1a5ef27a2aa1fc41c005aca0dfc2316c21c6ef0768",
+      "bytes": 2082
+    },
+    "evidence/restored-inventory.json": {
+      "sha256": "d6cedae007c71823eb58c31918a6ba942f0bb648a56c923e130ed64d499a106c",
+      "bytes": 83929
+    },
+    "evidence/roles-result.json": {
+      "sha256": "56376bb1471b7fcf27053a635083b5cd9b8ea09c162d428d8ccc027dd0cc1ec9",
+      "bytes": 367
+    },
+    "evidence/source-free-execution.log": {
+      "sha256": "f7d49e205b690055ba8913acdc816f41ba9db751e9f04aab17e076b8eff65f7b",
+      "bytes": 525
+    },
+    "evidence/source-health-after.json": {
+      "sha256": "fb9423ee304cef85cd402ae2a3342d141571faeeb99648c3ee63e0c49b0cd07b",
+      "bytes": 93
+    },
+    "evidence/source-health-before.json": {
+      "sha256": "fb9423ee304cef85cd402ae2a3342d141571faeeb99648c3ee63e0c49b0cd07b",
+      "bytes": 93
+    },
+    "evidence/target-origin.json": {
+      "sha256": "64b6e49208f681ef67ae98fe612c9be3f669443e844cce41d39a49bcf315d875",
+      "bytes": 101
+    },
+    "integrity-controls-result.json": {
+      "sha256": "d2856e61c018377f3cdde5e2d18ca964d86752d4fe4c179becbb57a31e5de1e6",
+      "bytes": 302
+    },
+    "kit-trust-anchor.json": {
+      "sha256": "e7993c27570bc6ced3b01e6319911a63305658f20f5d9aff6a7ea2b18bc2eb83",
+      "bytes": 352
+    },
+    "main-product-delta.json": {
+      "sha256": "71e879606beec664c990668d633cf1dcb4e860837b4fcdfa1595aafb607c24e5",
+      "bytes": 806
+    },
+    "main-product-tree-binding.json": {
+      "sha256": "0462bd624692a4f75d5971a242face966b3a062b9c8b6a2219295cee513daa60",
+      "bytes": 1078
+    },
+    "operator-controls.json": {
+      "sha256": "47ad32b3dfcae3d406e450a42a53ded724c6823796c69d570ca3a5710aa82d2f",
+      "bytes": 200
+    },
+    "operator-controls.log": {
+      "sha256": "b603a46a0ffff287f7b5d9c072211b653737f8a6e6a8347ef557bae1aa09673a",
+      "bytes": 1325
+    },
+    "public-secret-scan.json": {
+      "sha256": "9a6f65d6edf5c6c28e31882ecf9ab631e57071bc9f2bd393b5904cffd3812823",
+      "bytes": 132
+    },
+    "recovery-report.txt": {
+      "sha256": "da02099b05bb0fdf83eb03ba82bf2b9ff1adeee48dbb3b654e6fba2c736c6903",
+      "bytes": 3120
+    },
+    "recovery-summary.json": {
+      "sha256": "a4f9f2569bf09e87836972d7a27596bc5edf1ac1281596cc6d8d236c46d5fec1",
+      "bytes": 3946
+    },
+    "release-artifact-intake.json": {
+      "sha256": "5d2bcbff11003a47f75c88f13cc67fc8f09919f357d0bec7f99fd58057e3d612",
+      "bytes": 1197
+    },
+    "source/crypt.cjs": {
+      "sha256": "2f47689301e20480a4997551d30c345ce16fb8ff227558fa45a4c8d275d233b4",
+      "bytes": 1394
+    },
+    "source/inventory.cjs": {
+      "sha256": "733dd4aea376bbfb4c1f6937241d3445cb4b3a8c7d7acc34245b38ba5bdbb955",
+      "bytes": 5420
+    },
+    "source/recover.py": {
+      "sha256": "3d595a93cc777f9ef15532f05791fb5b05296b2c7ed8c5a97746bca83fe97cdd",
+      "bytes": 17874
+    },
+    "source/test_integrity.py": {
+      "sha256": "a9bee78885845039ff07985072d4a92a3d6d2e7eaa90d9765ea17347b80ece26",
+      "bytes": 3863
+    },
+    "source/verifier.cjs": {
+      "sha256": "b0e0b76c0aa36a11afbc8e4d7fa648bebe227ab9175f314e7278bc17068b4ed9",
+      "bytes": 17800
+    }
+  }
+}

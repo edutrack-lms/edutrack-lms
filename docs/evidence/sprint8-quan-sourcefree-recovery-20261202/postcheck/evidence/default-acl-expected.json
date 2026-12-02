@@ -1,0 +1,16 @@
+{
+  "status": "AUTHENTICATED_DUMP_HAS_NO_DEFAULT_ACL_ENTRIES",
+  "observedAtUtc": "2026-12-01T19:23:15.920766+00:00",
+  "checkpointAlias": "20261201-94b3f41-8cdae2d0",
+  "kitManifestSha256": "977f5a75f50a2052a8b4be7c04246cef877119ce3d4ba8bfba1e761938259ec3",
+  "encryptedDumpSha256": "58ebbded9a8f6d845d5df875da03952078ffc15bf2d09eb3c4f1998cba81b3d9",
+  "plaintextDumpSha256": "ef2a647d3493db541e8bb5aaca53cb0f5ff7e1638625a8aa90191e1377748936",
+  "tocSha256": "ec1dc330ecd4e2a58e03ee4e2ab61d6cf9ecd2b826566cd3356357aaface4e39",
+  "schemaSqlSha256": "f2ed788ff36c7e52b559bc4929e5c2bf486658456c9b7a19f35fa9c950c579c6",
+  "pgRestoreImageId": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+  "defaultAclTocEntries": [],
+  "alterDefaultPrivilegesStatements": [],
+  "expectedRows": [],
+  "basis": "Full custom dump authenticated with original AES-GCM tag; pinned pg_restore14 TOC has zero DEFAULT ACL entries and schema SQL has zero ALTER DEFAULT PRIVILEGES statements. Expected is not reconstructed from target actual.",
+  "includedInOriginalRto": false
+}

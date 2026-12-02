@@ -1,0 +1,19 @@
+test_frozen_explicit_connect_grants (__main__.DatabaseAclControls.test_frozen_explicit_connect_grants) ... ok
+test_reject_grant_option (__main__.DatabaseAclControls.test_reject_grant_option) ... ok
+test_reject_unknown_owner (__main__.DatabaseAclControls.test_reject_unknown_owner) ... ok
+test_reject_unknown_privilege (__main__.DatabaseAclControls.test_reject_unknown_privilege) ... ok
+test_direct_symlink (__main__.IntegrityControls.test_direct_symlink) ... ok
+test_existing_output_before_any_docker (__main__.IntegrityControls.test_existing_output_before_any_docker) ... ok
+test_insecure_payload_mode (__main__.IntegrityControls.test_insecure_payload_mode) ... ok
+test_relative_kit (__main__.IntegrityControls.test_relative_kit) ... ok
+test_symlink_directory (__main__.IntegrityControls.test_symlink_directory) ... ok
+test_symlink_kit_root (__main__.IntegrityControls.test_symlink_kit_root) ... ok
+test_tampered_payload (__main__.IntegrityControls.test_tampered_payload) ... ok
+test_unlisted_file (__main__.IntegrityControls.test_unlisted_file) ... ok
+test_valid_private_kit (__main__.IntegrityControls.test_valid_private_kit) ... ok
+test_wrong_external_anchor (__main__.IntegrityControls.test_wrong_external_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.012s
+
+OK

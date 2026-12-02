@@ -1,0 +1,18 @@
+Quân — recovery trên Mac, client date 02/12/2026
+
+Kết quả: PASS trong phạm vi frozen-candidate, chờ Tú peer.
+Application/image/checkpoint giữ đúng nguồn94b3f412; main7a0547a chỉ khác test bắt buộc bcrypt12 trong backend, runtime/frontend/migrations không đổi. Không đổi nhãn nguồn cũ thành release acceptance.
+
+Kit private độc lập gồm dump AES-GCM, key/config, image archive, source archive, frozen catalog/data và operator/verifier. Lúc execution không đọc live source/config/container/DB để lấy baseline, không dump lại, build/pull/npm/git hoặc seed/regrant. Trust anchor manifest lưu riêng.
+
+Cluster/volume/network mới; system identifier khác nguồn. Restore full DB giữ owner/ACL. Đối chiếu16bảng all-column hashes, catalog/schema/table/column ACL, role flags/membership/default ACL, indexes/constraints/columns; database ACL được tái dựng từ lệnh trong dump đã xác thực. Canonical preflight và identity current_database/current_user/current_schema/search_path/effective schemas/read-only đạt trước/sau.
+
+8nhóm mutation/gateway đạt,15API requests được ghi: Watch start/update/retry/access; Audit publish/unpublish đúng JWT actor và chặn foreign instructor; Snapshot concurrent capture1created+1reuse và retry giữ6id/value/created_at sau thay đổi live;9negative SQL permission probes42501, snapshot UPDATE(id) dùng được và rollback. Ledger chỉ đổi3bảng: watch_sessions+1,audit_logs+2,analytics_snapshots+6;13bảng còn lại hash không đổi.
+
+Verification-ready đo monotonic10,260509333s <=900s. Final report + metadata exit0 hoàn tất trong wall-clock span10,902879395s tính từ start qua saved file times; giữ riêng hai cách đo. Operator exit0, bookkeeping hoàn tất. Phạm vi: cùng Mac với OS/Docker/Node/Python có sẵn, warm image cache; Verification-ready gồm integrity/decrypt/image load/new cluster/roles/restore/comparison/preflight/gateway/mutation và recheck kit. Stop target/final report/exit metadata được kiểm riêng ở wall-clock span nêu trên. Không phải cold Mac hoặc mất thiết bị. Target dừng sau verification, giữ volume/evidence. Demo5173 trước/sauHTTP200, không cutover.
+
+Hai lượt đầu dừng do lỗi verifier của Quân (kiểu name[] và giả định database ACL); giữ report/kit/target riêng. Không nhận các lượt đó là product FAIL hoặc PASS. Kitv3 chỉ chuẩn bị, chưa execution; kitv4 là lượt exit0 nói trên.
+
+10synthetic integrity controls và4ACL parser controls là kiểm công cụ riêng, không cộng thành product checks. Gói public không gồm dump,key,secret config,DB URLs hoặc image archives. Chưa ký Gate50: cần Tú peer và bind artifact/runtime target mới của Tài. #50/#51 còn mở; NFR-01FAIL, NFR-05NOT_EVALUATED/0of6 giữ riêng.
+
+Operator/verifier chưa commit tại thời điểm thực chạy. PR tiếp theo chỉ bind code/evidence nguyên bytes bằng hash; không nhận PR head là application hay operator execution SHA mới.

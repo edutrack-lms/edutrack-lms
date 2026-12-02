@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "PUBLIC_CHAIN_RECOMPUTATION_ONLY",
+  "checkpointManifestSha256": "e44eeac97f7baa69656beb19d6b57fad09ec6e1e343ef694a8893ccb403a9ee1",
+  "receiptSha256": "889492fbd353fcdcec0acfea6be4b1cc2af006bf323032522c17f2759f32a676",
+  "sourceFilesBound": 4,
+  "retainedImageIdsBound": 3,
+  "archiveReferencesBound": 3,
+  "frozenBaselineSha256": "7d2e852c26d1e8c4a8c0ec0acb247c0f5d9ee18ecaa6679332101e786b1d3e73",
+  "kitManifestTrustAnchor": "977f5a75f50a2052a8b4be7c04246cef877119ce3d4ba8bfba1e761938259ec3",
+  "limitation": "The allowlist receipt is a post-execution attestation against the private original manifest. Public recomputation does not disclose or independently re-hash that private manifest or its secret entries.",
+  "includedInOriginalRto": false
+}

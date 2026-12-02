@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "startedAtUtc": "2026-12-01T19:23:14.925534+00:00",
+  "completedAtUtc": "2026-12-01T19:23:17.211819+00:00",
+  "failure": null,
+  "target": "edutrack-recovery-60db5b8f",
+  "targetStoppedAfterPostcheck": true,
+  "demoHealth": [
+    {
+      "phase": "before",
+      "http": 200
+    },
+    {
+      "phase": "after",
+      "http": 200
+    }
+  ],
+  "noNewRestoreOrProductReplay": true,
+  "noPersistentDefaultAclChange": true,
+  "includedInOriginalRto": false,
+  "originalKitSourceChanged": false
+}

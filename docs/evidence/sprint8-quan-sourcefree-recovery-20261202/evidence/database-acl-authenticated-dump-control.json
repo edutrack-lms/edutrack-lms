@@ -1,0 +1,26 @@
+{
+  "scope": "PARSE_AUTHENTICATED_FROZEN_DUMP_ONLY_NO_TARGET",
+  "result": "PASS",
+  "expected": {
+    "database": "edutrack_s7_local_test",
+    "owner": "postgres",
+    "commands": [
+      {
+        "action": "GRANT",
+        "privileges": [
+          "CONNECT"
+        ],
+        "grantee": "edutrack_local_runtime"
+      },
+      {
+        "action": "GRANT",
+        "privileges": [
+          "CONNECT"
+        ],
+        "grantee": "edutrack_local_snapshot"
+      }
+    ],
+    "source": "Authenticated custom dump rendered by pinned PostgreSQL14 pg_restore --schema-only",
+    "schemaSqlSha256": "4244e49e24e9935aa635c600df680c933f360907805aa05b99a2161e4d87b836"
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "attempt": 1,
+    "operatorExitCode": 1,
+    "status": "FAIL",
+    "stage": "restore_owner_and_acl_into_new_database",
+    "target": "edutrack-recovery-756096a3",
+    "rtoObservedSeconds": 7.279288874939084,
+    "error": "Verifier expected JS array for PG name[]",
+    "scope": "OPERATOR_VERIFIER_FAILURE_NOT_PRODUCT_OR_BACKUP_FAILURE"
+  },
+  {
+    "attempt": 2,
+    "operatorExitCode": 1,
+    "status": "FAIL",
+    "stage": "restore_owner_and_acl_into_new_database",
+    "target": "edutrack-recovery-eda1e61d",
+    "rtoObservedSeconds": 7.677604291820899,
+    "error": "Verifier assumed database ACL null rather than explicit CONNECT grants in frozen dump",
+    "scope": "OPERATOR_VERIFIER_FAILURE_NOT_PRODUCT_OR_BACKUP_FAILURE"
+  }
+]

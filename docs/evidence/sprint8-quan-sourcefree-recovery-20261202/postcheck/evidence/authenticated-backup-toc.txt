@@ -1,0 +1,146 @@
+;
+; Archive created at 2026-12-01 06:16:53 UTC
+;     dbname: edutrack_s7_local_test
+;     TOC Entries: 136
+;     Compression: -1
+;     Dump Version: 1.14-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 14.24
+;     Dumped by pg_dump version: 14.24
+;
+;
+; Selected TOC Entries:
+;
+3711; 0 0 ACL - SCHEMA public postgres
+2; 3079 16385 EXTENSION - pgcrypto 
+3712; 0 0 COMMENT - EXTENSION pgcrypto 
+880; 1247 16436 TYPE public course_status postgres
+889; 1247 16456 TYPE public enrollment_status postgres
+883; 1247 16442 TYPE public lesson_type postgres
+892; 1247 16464 TYPE public quiz_status postgres
+895; 1247 16470 TYPE public submission_status postgres
+874; 1247 16423 TYPE public user_role postgres
+877; 1247 16430 TYPE public user_status postgres
+886; 1247 16448 TYPE public video_status postgres
+223; 1259 16704 TABLE public analytics_snapshots postgres
+3713; 0 0 ACL public TABLE analytics_snapshots postgres
+225; 1259 16737 TABLE public answer_options postgres
+3714; 0 0 ACL public TABLE answer_options postgres
+220; 1259 16634 TABLE public answers postgres
+3715; 0 0 ACL public TABLE answers postgres
+224; 1259 16717 TABLE public audit_logs postgres
+3716; 0 0 ACL public TABLE audit_logs postgres
+211; 1259 16488 TABLE public courses postgres
+3717; 0 0 ACL public TABLE courses postgres
+3718; 0 0 ACL public COLUMN courses.id postgres
+218; 1259 16591 TABLE public enrollments postgres
+3719; 0 0 ACL public TABLE enrollments postgres
+221; 1259 16660 TABLE public lesson_progress postgres
+3720; 0 0 ACL public TABLE lesson_progress postgres
+213; 1259 16518 TABLE public lessons postgres
+3721; 0 0 ACL public TABLE lessons postgres
+212; 1259 16506 TABLE public modules postgres
+3722; 0 0 ACL public TABLE modules postgres
+217; 1259 16576 TABLE public options postgres
+3723; 0 0 ACL public TABLE options postgres
+216; 1259 16562 TABLE public questions postgres
+3724; 0 0 ACL public TABLE questions postgres
+215; 1259 16547 TABLE public quizzes postgres
+3725; 0 0 ACL public TABLE quizzes postgres
+219; 1259 16613 TABLE public submissions postgres
+3726; 0 0 ACL public TABLE submissions postgres
+210; 1259 16475 TABLE public users postgres
+3727; 0 0 ACL public TABLE users postgres
+214; 1259 16531 TABLE public video_assets postgres
+3728; 0 0 ACL public TABLE video_assets postgres
+222; 1259 16685 TABLE public watch_sessions postgres
+3729; 0 0 ACL public TABLE watch_sessions postgres
+3701; 0 16704 TABLE DATA public analytics_snapshots postgres
+3703; 0 16737 TABLE DATA public answer_options postgres
+3698; 0 16634 TABLE DATA public answers postgres
+3702; 0 16717 TABLE DATA public audit_logs postgres
+3689; 0 16488 TABLE DATA public courses postgres
+3696; 0 16591 TABLE DATA public enrollments postgres
+3699; 0 16660 TABLE DATA public lesson_progress postgres
+3691; 0 16518 TABLE DATA public lessons postgres
+3690; 0 16506 TABLE DATA public modules postgres
+3695; 0 16576 TABLE DATA public options postgres
+3694; 0 16562 TABLE DATA public questions postgres
+3693; 0 16547 TABLE DATA public quizzes postgres
+3697; 0 16613 TABLE DATA public submissions postgres
+3688; 0 16475 TABLE DATA public users postgres
+3692; 0 16531 TABLE DATA public video_assets postgres
+3700; 0 16685 TABLE DATA public watch_sessions postgres
+3516; 2606 16709 CONSTRAINT public analytics_snapshots analytics_snapshots_pkey postgres
+3525; 2606 16741 CONSTRAINT public answer_options answer_options_pkey postgres
+3500; 2606 16640 CONSTRAINT public answers answers_pkey postgres
+3521; 2606 16723 CONSTRAINT public audit_logs audit_logs_pkey postgres
+3462; 2606 16497 CONSTRAINT public courses courses_pkey postgres
+3487; 2606 16598 CONSTRAINT public enrollments enrollments_pkey postgres
+3508; 2606 16670 CONSTRAINT public lesson_progress lesson_progress_pkey postgres
+3471; 2606 16524 CONSTRAINT public lessons lessons_pkey postgres
+3468; 2606 16511 CONSTRAINT public modules modules_pkey postgres
+3485; 2606 16584 CONSTRAINT public options options_pkey postgres
+3482; 2606 16569 CONSTRAINT public questions questions_pkey postgres
+3477; 2606 16556 CONSTRAINT public quizzes quizzes_lesson_id_key postgres
+3479; 2606 16554 CONSTRAINT public quizzes quizzes_pkey postgres
+3495; 2606 16619 CONSTRAINT public submissions submissions_pkey postgres
+3504; 2606 16642 CONSTRAINT public answers uq_answer_submission_question postgres
+3491; 2606 16600 CONSTRAINT public enrollments uq_enrollment_student_course postgres
+3510; 2606 16672 CONSTRAINT public lesson_progress uq_progress_student_lesson postgres
+3498; 2606 16621 CONSTRAINT public submissions uq_submission_quiz_student_attempt postgres
+3457; 2606 16486 CONSTRAINT public users users_email_key postgres
+3460; 2606 16484 CONSTRAINT public users users_pkey postgres
+3473; 2606 16541 CONSTRAINT public video_assets video_assets_lesson_id_key postgres
+3475; 2606 16539 CONSTRAINT public video_assets video_assets_pkey postgres
+3514; 2606 16691 CONSTRAINT public watch_sessions watch_sessions_pkey postgres
+3517; 1259 16715 INDEX public idx_analytics_snapshots_course_id postgres
+3518; 1259 16716 INDEX public idx_analytics_snapshots_metric_type postgres
+3526; 1259 16752 INDEX public idx_answer_options_option postgres
+3501; 1259 16659 INDEX public idx_answers_question_id postgres
+3502; 1259 16658 INDEX public idx_answers_submission_id postgres
+3522; 1259 16729 INDEX public idx_audit_logs_actor_id postgres
+3523; 1259 16730 INDEX public idx_audit_logs_resource postgres
+3463; 1259 16505 INDEX public idx_courses_category postgres
+3464; 1259 16503 INDEX public idx_courses_instructor_id postgres
+3465; 1259 16504 INDEX public idx_courses_status postgres
+3488; 1259 16612 INDEX public idx_enrollments_course_id postgres
+3489; 1259 16611 INDEX public idx_enrollments_student_id postgres
+3505; 1259 16684 INDEX public idx_lesson_progress_lesson_id postgres
+3506; 1259 16683 INDEX public idx_lesson_progress_student_id postgres
+3469; 1259 16530 INDEX public idx_lessons_module_id postgres
+3466; 1259 16517 INDEX public idx_modules_course_id postgres
+3483; 1259 16590 INDEX public idx_options_question_id postgres
+3480; 1259 16575 INDEX public idx_questions_quiz_id postgres
+3492; 1259 16632 INDEX public idx_submissions_quiz_id postgres
+3493; 1259 16633 INDEX public idx_submissions_student_id postgres
+3455; 1259 16487 INDEX public idx_users_role postgres
+3511; 1259 16702 INDEX public idx_watch_sessions_student_id postgres
+3512; 1259 16703 INDEX public idx_watch_sessions_video_id postgres
+3519; 1259 16760 INDEX public uq_analytics_snapshot_period postgres
+3496; 1259 16753 INDEX public uq_submission_in_progress postgres
+3458; 1259 16731 INDEX public users_email_lower_unique postgres
+3545; 2606 16710 FK CONSTRAINT public analytics_snapshots analytics_snapshots_course_id_fkey postgres
+3547; 2606 16742 FK CONSTRAINT public answer_options answer_options_answer_id_fkey postgres
+3548; 2606 16747 FK CONSTRAINT public answer_options answer_options_option_id_fkey postgres
+3539; 2606 16648 FK CONSTRAINT public answers answers_question_id_fkey postgres
+3540; 2606 16653 FK CONSTRAINT public answers answers_selected_option_id_fkey postgres
+3538; 2606 16643 FK CONSTRAINT public answers answers_submission_id_fkey postgres
+3546; 2606 16724 FK CONSTRAINT public audit_logs audit_logs_actor_id_fkey postgres
+3527; 2606 16498 FK CONSTRAINT public courses courses_instructor_id_fkey postgres
+3535; 2606 16606 FK CONSTRAINT public enrollments enrollments_course_id_fkey postgres
+3534; 2606 16601 FK CONSTRAINT public enrollments enrollments_student_id_fkey postgres
+3542; 2606 16678 FK CONSTRAINT public lesson_progress lesson_progress_lesson_id_fkey postgres
+3541; 2606 16673 FK CONSTRAINT public lesson_progress lesson_progress_student_id_fkey postgres
+3529; 2606 16525 FK CONSTRAINT public lessons lessons_module_id_fkey postgres
+3528; 2606 16512 FK CONSTRAINT public modules modules_course_id_fkey postgres
+3533; 2606 16585 FK CONSTRAINT public options options_question_id_fkey postgres
+3532; 2606 16570 FK CONSTRAINT public questions questions_quiz_id_fkey postgres
+3531; 2606 16557 FK CONSTRAINT public quizzes quizzes_lesson_id_fkey postgres
+3536; 2606 16622 FK CONSTRAINT public submissions submissions_quiz_id_fkey postgres
+3537; 2606 16627 FK CONSTRAINT public submissions submissions_student_id_fkey postgres
+3530; 2606 16542 FK CONSTRAINT public video_assets video_assets_lesson_id_fkey postgres
+3543; 2606 16692 FK CONSTRAINT public watch_sessions watch_sessions_student_id_fkey postgres
+3544; 2606 16697 FK CONSTRAINT public watch_sessions watch_sessions_video_id_fkey postgres

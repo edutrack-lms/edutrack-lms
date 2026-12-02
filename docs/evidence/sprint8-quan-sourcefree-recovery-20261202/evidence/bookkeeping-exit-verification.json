@@ -1,0 +1,13 @@
+{
+  "operatorExitCode": 0,
+  "verificationReadyMonotonicSeconds": 10.26050933310762,
+  "reportWrittenAtEpochMsFromFilesystem": 1796148044783.593,
+  "exit0MetadataWrittenAtEpochMsFromFilesystem": 1796148044793.8794,
+  "startEpochMs": 1796148033891,
+  "wallCompletionSpanSeconds": 10.90287939453125,
+  "within900Seconds": true,
+  "measurementDistinction": "10.2605 seconds is the monotonic verification-ready point before retained-target stop/final report. 10.9029 seconds is the observed wall-clock span through final report and saved exit0 metadata, derived from saved file times; not a second monotonic benchmark.",
+  "outerMetadataSha256": "050dcf6660258dd74c4c4b0ec527ad4ade4d079bebfe8aa1e4340aff7bbb642b",
+  "operatorCodeCommittedAtExecution": false,
+  "laterGitBindingByIdenticalCodeHashes": true
+}

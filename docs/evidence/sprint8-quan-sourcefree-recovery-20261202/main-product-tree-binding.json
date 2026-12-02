@@ -1,0 +1,25 @@
+{
+  "main": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "parents": [
+    "f4e69eb4aedd90ba57fee0bfc0adeca232e16a4f",
+    "8787d7e32c59dd74ca337805ea7cfa1bf9f4dd0b"
+  ],
+  "applicationArchiveSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "mainProductTrees": {
+    "backend": "af789cbff821d2c3aac89a1abd6f3ef63ce8d202",
+    "frontend": "f67efc022a21bfff9599d0b8c7674ba51254cb5e",
+    "migrations": "671e473c3b2ee7f15845897581a8d0eddb0bae42"
+  },
+  "archiveProductTrees": {
+    "backend": "c44849e775178063029e24aba1ac6b88b43e329b",
+    "frontend": "f67efc022a21bfff9599d0b8c7674ba51254cb5e",
+    "migrations": "671e473c3b2ee7f15845897581a8d0eddb0bae42"
+  },
+  "productTreesIdentical": false,
+  "note": "Tree equivalence does not rename the image/backup execution SHA or establish final release artifact acceptance.",
+  "runtimeFrontendMigrationsUnchanged": true,
+  "backendTreeDifference": "Only backend/tests/password.service.test.js now asserts exact bcrypt cost 12; backend runtime files unchanged.",
+  "deltaPaths": [
+    "backend/tests/password.service.test.js"
+  ]
+}

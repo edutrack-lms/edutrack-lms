@@ -1,0 +1,271 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "id": "gateway_health_and_spa",
+      "result": "PASS"
+    },
+    {
+      "id": "real_login_role_and_fixture",
+      "result": "PASS",
+      "courseId": "1ad2af83-de44-5cd8-a5f0-63ec34066177",
+      "lessonId": "71fc885f-5a86-5b4c-ad85-bae8c8b64848",
+      "actors": {
+        "student": {
+          "id": "6ae08c36-d986-5847-a12f-646b8edcf4c1",
+          "role": "student"
+        },
+        "owner": {
+          "id": "ec7df18c-4bee-5c66-af3b-deaec28e45e7",
+          "role": "instructor"
+        },
+        "foreign": {
+          "id": "7c3d0cc5-a79c-46d2-8651-7bdc53d0dab3",
+          "role": "instructor"
+        }
+      }
+    },
+    {
+      "id": "snapshot_concurrent_capture",
+      "result": "PASS",
+      "created": 1,
+      "reused": 1,
+      "rows": 6,
+      "frozenRowsSha256": "1efeda641d113390d2d1d2aa38224a8665bda69f3da633b1d4d0412d1fbaa969"
+    },
+    {
+      "id": "watch_start_update_retry_access",
+      "result": "PASS",
+      "sessionId": "dce684ae-49c6-4d45-8b0f-544cb7177036",
+      "seconds": 1,
+      "retryDidNotDoubleCount": true,
+      "deniedStatuses": [
+        401,
+        403,
+        400
+      ],
+      "protectedRowUnchanged": true
+    },
+    {
+      "id": "audit_transition_actor_and_ownership",
+      "result": "PASS",
+      "actions": [
+        "course.unpublished",
+        "course.published"
+      ],
+      "actorMatchesJwt": true,
+      "foreignDenied": 403,
+      "courseRestoredToOriginalRow": true
+    },
+    {
+      "id": "snapshot_frozen_after_live_changes",
+      "result": "PASS",
+      "retryCreated": false,
+      "idValueCreatedAtPreserved": true,
+      "rows": 6
+    },
+    {
+      "id": "negative_permissions_and_id_locking",
+      "result": "PASS",
+      "refusals": [
+        {
+          "role": "runtime",
+          "statement": "UPDATE audit_logs SET action='probe' WHERE false",
+          "sqlstate": "42501"
+        },
+        {
+          "role": "runtime",
+          "statement": "DELETE FROM audit_logs WHERE false",
+          "sqlstate": "42501"
+        },
+        {
+          "role": "runtime",
+          "statement": "TRUNCATE audit_logs",
+          "sqlstate": "42501"
+        },
+        {
+          "role": "snapshot",
+          "statement": "UPDATE analytics_snapshots SET metric_value=0 WHERE false",
+          "sqlstate": "42501"
+        },
+        {
+          "role": "snapshot",
+          "statement": "DELETE FROM analytics_snapshots WHERE false",
+          "sqlstate": "42501"
+        },
+        {
+          "role": "snapshot",
+          "statement": "TRUNCATE analytics_snapshots",
+          "sqlstate": "42501"
+        },
+        {
+          "role": "snapshot",
+          "statement": "UPDATE courses SET title='probe' WHERE false",
+          "sqlstate": "42501"
+        },
+        {
+          "role": "runtime",
+          "statement": "SET ROLE edutrack_local_snapshot",
+          "sqlstate": "42501"
+        },
+        {
+          "role": "snapshot",
+          "statement": "SET ROLE postgres",
+          "sqlstate": "42501"
+        }
+      ],
+      "snapshotUpdateIdOnlyRolledBack": true
+    },
+    {
+      "id": "final_catalog_and_data_ledger",
+      "result": "PASS",
+      "changedTables": [
+        "analytics_snapshots",
+        "audit_logs",
+        "watch_sessions"
+      ],
+      "other13TableHashesUnchanged": true,
+      "catalogAndRolesUnchanged": true,
+      "preflight": "PASS"
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "expected": 200,
+      "actual": 200,
+      "requestId": "req_fda4b842-6b31-4e58-be6a-0d8a82869d92"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "expected": 200,
+      "actual": 200,
+      "requestId": "req_db1041f6-e934-4615-91be-5fed94590f46"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "expected": 200,
+      "actual": 200,
+      "requestId": "req_68c3076e-c5a2-44fe-b20d-461814954258"
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177",
+      "expected": 200,
+      "actual": 200,
+      "requestId": "req_880539f5-75a9-4008-9c19-c7a7662a8386"
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177/analytics",
+      "expected": 200,
+      "actual": 200,
+      "requestId": "req_238d53d4-8452-44f6-9da2-28e85b1f2ec6"
+    },
+    {
+      "method": "POST",
+      "path": "/lessons/71fc885f-5a86-5b4c-ad85-bae8c8b64848/watch-sessions",
+      "expected": 200,
+      "actual": 200,
+      "requestId": "req_406f69e0-8ae4-4c39-90dd-cd7453c2c627"
+    },
+    {
+      "method": "PUT",
+      "path": "/lessons/71fc885f-5a86-5b4c-ad85-bae8c8b64848/watch-sessions/dce684ae-49c6-4d45-8b0f-544cb7177036",
+      "expected": 200,
+      "actual": 200,
+      "requestId": "req_02bf7b4f-e34a-4767-84fa-1ac0868814c2"
+    },
+    {
+      "method": "PUT",
+      "path": "/lessons/71fc885f-5a86-5b4c-ad85-bae8c8b64848/watch-sessions/dce684ae-49c6-4d45-8b0f-544cb7177036",
+      "expected": 200,
+      "actual": 200,
+      "requestId": "req_85f68d1a-cfe7-406e-9d13-c078ba9fdd67"
+    },
+    {
+      "method": "PUT",
+      "path": "/lessons/71fc885f-5a86-5b4c-ad85-bae8c8b64848/watch-sessions/dce684ae-49c6-4d45-8b0f-544cb7177036",
+      "expected": 401,
+      "actual": 401,
+      "requestId": "req_c2133fb8-3745-4701-8784-1baeb7f60f34"
+    },
+    {
+      "method": "PUT",
+      "path": "/lessons/71fc885f-5a86-5b4c-ad85-bae8c8b64848/watch-sessions/dce684ae-49c6-4d45-8b0f-544cb7177036",
+      "expected": 403,
+      "actual": 403,
+      "requestId": "req_6ba51cd7-5466-4d01-b0f0-c000d90e9d16"
+    },
+    {
+      "method": "PUT",
+      "path": "/lessons/71fc885f-5a86-5b4c-ad85-bae8c8b64848/watch-sessions/dce684ae-49c6-4d45-8b0f-544cb7177036",
+      "expected": 400,
+      "actual": 400,
+      "requestId": "req_8b6f1e1d-b896-4b64-b4f5-e524ffb63071"
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177/analytics",
+      "expected": 200,
+      "actual": 200,
+      "requestId": "req_bb53b8b9-5798-4e9e-acad-ef12471772ad"
+    },
+    {
+      "method": "PATCH",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177",
+      "expected": 200,
+      "actual": 200,
+      "requestId": "req_7d87aa4f-ebd8-46c7-87a0-9730f402d548"
+    },
+    {
+      "method": "PATCH",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177",
+      "expected": 200,
+      "actual": 200,
+      "requestId": "req_44525ff2-a286-4161-b7a2-539dbbb80145"
+    },
+    {
+      "method": "PATCH",
+      "path": "/courses/1ad2af83-de44-5cd8-a5f0-63ec34066177",
+      "expected": 403,
+      "actual": 403,
+      "requestId": "req_ad768233-cfe8-45e6-b12c-005f251141e9"
+    }
+  ],
+  "ledger": [
+    {
+      "table": "analytics_snapshots",
+      "beforeCount": 0,
+      "afterCount": 6,
+      "expectedIncrement": 6,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "58615c8c191f37a9b5109c25ac10906c011c8921a1cab846d3165197c9db31ed"
+    },
+    {
+      "table": "audit_logs",
+      "beforeCount": 0,
+      "afterCount": 2,
+      "expectedIncrement": 2,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "9fdda59a8f591172609c82137657448422567d051b40d8831e1068f98a0b07be"
+    },
+    {
+      "table": "watch_sessions",
+      "beforeCount": 0,
+      "afterCount": 1,
+      "expectedIncrement": 1,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "acf647d4c146e920978927ca608ea5723e77891633a349e1076afe0e699ff4cb"
+    }
+  ],
+  "sourceApplicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "backendNode": "v22.23.5",
+  "snapshotDay": "2026-12-02",
+  "credentialsExported": false,
+  "releaseAcceptance": false,
+  "scope": "RESTORED_FROZEN_DEMO_CANDIDATE_ONLY_NOT_ACCEPTED_ABCD_NOT_FULL_AC_NOT_NFR"
+}

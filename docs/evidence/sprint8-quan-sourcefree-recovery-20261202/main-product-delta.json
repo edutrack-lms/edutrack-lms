@@ -1,0 +1,7 @@
+[
+  {
+    "path": "backend/tests/password.service.test.js",
+    "status": "modified",
+    "patch": "@@ -8,10 +8,10 @@ const {\n   verifyPassword\n } = require('../services/password.service');\n \n-test('Hash d\u00f9ng bcrypt v\u1edbi cost \u00edt nh\u1ea5t 10', async () => {\n+test('Hash gi\u1eef \u0111\u00fang bcrypt cost 12 theo ti\u00eau ch\u00ed NFR-01', async () => {\n   const hash = await hashPassword('TestOnly@123');\n \n-  assert.ok(BCRYPT_COST >= 10);\n+  assert.equal(BCRYPT_COST, 12);\n   assert.equal(bcrypt.getRounds(hash), BCRYPT_COST);\n });\n \n@@ -69,4 +69,4 @@ test('T\u1eeb ch\u1ed1i \u0111\u1ea7u v\u00e0o kh\u00f4ng ph\u1ea3i chu\u1ed7i', async () => {\n   );\n \n   assert.equal(await verifyPassword(null, 'invalid-hash'), false);\n-});\n\\ No newline at end of file\n+});"
+  }
+]

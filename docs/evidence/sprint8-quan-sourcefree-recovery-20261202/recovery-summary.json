@@ -1,0 +1,111 @@
+{
+  "status": "PASS_IN_SCOPED_RECOVERY_PENDING_PEER",
+  "clientDate": "2026-12-02",
+  "sourceApplicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "mainAtExecution": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "provenance": "Runtime/frontend/migrations match main, backend test-only bcrypt12 assertion delta; do not relabel frozen checkpoint/image SHA.",
+  "kitManifestSha256": "977f5a75f50a2052a8b4be7c04246cef877119ce3d4ba8bfba1e761938259ec3",
+  "operatorExitCode": 0,
+  "rtoObservedSeconds": 10.26050933310762,
+  "rtoTargetSeconds": 900,
+  "rtoScope": "Same Mac with OS/Docker/Node/Python ready and warm image cache; kit authentication, decrypt/load, new cluster/roles/DB restore, full comparison, preflight, gateway and mutation ledger, bookkeeping. Excludes kit preparation and subsequent retained-target stop.",
+  "tablesMatched": 16,
+  "catalogPartsMatched": [
+    "data",
+    "objects",
+    "schemaOwner",
+    "tableAcl",
+    "columnAcl",
+    "schemaAcl",
+    "roleAttributes",
+    "memberships",
+    "defaults",
+    "indexes",
+    "constraints",
+    "columns"
+  ],
+  "actualIdentity": [
+    {
+      "database": "edutrack_s7_local_test",
+      "role": "postgres",
+      "schema": "public",
+      "effective_schemas": [
+        "public"
+      ],
+      "search_path": "public",
+      "transaction_read_only": "on",
+      "postgres_version": "14.24",
+      "inherit": true
+    },
+    {
+      "database": "edutrack_s7_local_test",
+      "role": "edutrack_local_runtime",
+      "schema": "public",
+      "effective_schemas": [
+        "public"
+      ],
+      "search_path": "public",
+      "transaction_read_only": "on",
+      "postgres_version": "14.24",
+      "inherit": false
+    },
+    {
+      "database": "edutrack_s7_local_test",
+      "role": "edutrack_local_snapshot",
+      "schema": "public",
+      "effective_schemas": [
+        "public"
+      ],
+      "search_path": "public",
+      "transaction_read_only": "on",
+      "postgres_version": "14.24",
+      "inherit": false
+    }
+  ],
+  "databaseAclFromAuthenticatedDump": true,
+  "mutationGroups": 8,
+  "recordedApiRequests": 15,
+  "negativePermissionChecks": 9,
+  "ledger": [
+    {
+      "table": "analytics_snapshots",
+      "beforeCount": 0,
+      "afterCount": 6,
+      "expectedIncrement": 6,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "58615c8c191f37a9b5109c25ac10906c011c8921a1cab846d3165197c9db31ed"
+    },
+    {
+      "table": "audit_logs",
+      "beforeCount": 0,
+      "afterCount": 2,
+      "expectedIncrement": 2,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "9fdda59a8f591172609c82137657448422567d051b40d8831e1068f98a0b07be"
+    },
+    {
+      "table": "watch_sessions",
+      "beforeCount": 0,
+      "afterCount": 1,
+      "expectedIncrement": 1,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "acf647d4c146e920978927ca608ea5723e77891633a349e1076afe0e699ff4cb"
+    }
+  ],
+  "sourceHealthBefore": 200,
+  "sourceHealthAfter": 200,
+  "sourceDemoCutover": false,
+  "newBackupTaken": false,
+  "oldCheckpointPreserved": true,
+  "retention": "Until Quan requests deletion; all target volumes/evidence retained",
+  "requiresIndependentPeer": true,
+  "finalReleaseArtifact": "PENDING_TAI",
+  "issue50Complete": false,
+  "issue51Complete": false,
+  "NFR01": "FAIL_UNCHANGED",
+  "NFR05": "NOT_EVALUATED_0_OF_6_UNCHANGED",
+  "completionWallSpanSeconds": 10.90287939453125,
+  "verificationReadyMonotonicSeconds": 10.26050933310762,
+  "rtoBoundaryClarification": "10.2605 seconds is the monotonic verification-ready point before retained-target stop/final report. 10.9029 seconds is the observed wall-clock span through final report and saved exit0 metadata, derived from saved file times; not a second monotonic benchmark.",
+  "operatorCodeCommittedAtExecution": false
+}

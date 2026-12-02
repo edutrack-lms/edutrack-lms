@@ -1,0 +1,97 @@
+{
+  "kind": "POST_EXECUTION_ALLOWLISTED_KIT_BINDING_RECEIPT_V1",
+  "observedAtUtc": "2026-12-01T19:22:14.831188+00:00",
+  "timedPublicHead": "fe8cf68a7e2236488511d8d495f47fa6323246b5",
+  "kitManifestSha256": "977f5a75f50a2052a8b4be7c04246cef877119ce3d4ba8bfba1e761938259ec3",
+  "checkpointAlias": "20261201-94b3f41-8cdae2d0",
+  "originalCheckpointManifestSha256": "e44eeac97f7baa69656beb19d6b57fad09ec6e1e343ef694a8893ccb403a9ee1",
+  "sourceApplicationSha": "94b3f4127e9e34a51236275013eb861c8b98e12f",
+  "frozenBaseline": {
+    "sha256": "7d2e852c26d1e8c4a8c0ec0acb247c0f5d9ee18ecaa6679332101e786b1d3e73",
+    "bytes": 83923,
+    "publicFile": "frozen-catalog-data.json"
+  },
+  "executedKitSource": {
+    "recover.py": {
+      "sha256": "3d595a93cc777f9ef15532f05791fb5b05296b2c7ed8c5a97746bca83fe97cdd",
+      "bytes": 17874
+    },
+    "verifier.cjs": {
+      "sha256": "b0e0b76c0aa36a11afbc8e4d7fa648bebe227ab9175f314e7278bc17068b4ed9",
+      "bytes": 17800
+    },
+    "inventory.cjs": {
+      "sha256": "733dd4aea376bbfb4c1f6937241d3445cb4b3a8c7d7acc34245b38ba5bdbb955",
+      "bytes": 5420
+    },
+    "crypt.cjs": {
+      "sha256": "2f47689301e20480a4997551d30c345ce16fb8ff227558fa45a4c8d275d233b4",
+      "bytes": 1394
+    }
+  },
+  "retainedContainerBindings": {
+    "database": {
+      "containerId": "a8fc66fd7b149f0ac0fd667e18bb05be739f876a906e7f3b8805a145cf3d3ec8",
+      "name": "edutrack-recovery-60db5b8f-database",
+      "createdAt": "2026-12-01T18:00:37.836851219Z",
+      "startedAtBeforePostcheck": "2026-12-01T18:00:37.962043844Z",
+      "finishedAtBeforePostcheck": "2026-12-01T18:00:44.694246583Z",
+      "imageId": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+      "configuredImageId": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+      "platform": "linux/arm64",
+      "runningAtReceipt": false,
+      "retainedVolume": "edutrack-recovery-60db5b8f-data"
+    },
+    "backend": {
+      "containerId": "b59247d6ff331be20b5a7524661211522d8b5fee9b514f594131fc85e39af05a",
+      "name": "edutrack-recovery-60db5b8f-backend",
+      "createdAt": "2026-12-01T18:00:40.602056137Z",
+      "startedAtBeforePostcheck": "2026-12-01T18:00:40.666690804Z",
+      "finishedAtBeforePostcheck": "2026-12-01T18:00:44.545252041Z",
+      "imageId": "sha256:f94e863d0ba9eb152056ba6d8a52becff163f1b5a17afbc123b188863fb256a4",
+      "configuredImageId": "sha256:f94e863d0ba9eb152056ba6d8a52becff163f1b5a17afbc123b188863fb256a4",
+      "platform": "linux/arm64",
+      "runningAtReceipt": false
+    },
+    "frontend": {
+      "containerId": "83ed5cadcb0e60dbbd750ca8e2ff6592865fc306d5985cdd8e26d111f0e99083",
+      "name": "edutrack-recovery-60db5b8f-frontend",
+      "createdAt": "2026-12-01T18:00:40.835965637Z",
+      "startedAtBeforePostcheck": "2026-12-01T18:00:40.905184346Z",
+      "finishedAtBeforePostcheck": "2026-12-01T18:00:44.244072958Z",
+      "imageId": "sha256:3fdac614f878e07f4bd0c026366fdaaf5642d93716c3812aa3bc3861902f31e0",
+      "configuredImageId": "sha256:3fdac614f878e07f4bd0c026366fdaaf5642d93716c3812aa3bc3861902f31e0",
+      "platform": "linux/arm64",
+      "runningAtReceipt": false
+    }
+  },
+  "publicCheckpointReference": "docs/evidence/sprint8-quan-candidate-qa-20261201/mac-recovery/backup-public.json",
+  "originalExecutionReportSha256": "4b643bb0ac8bea96044fbb1a5ef27a2aa1fc41c005aca0dfc2316c21c6ef0768",
+  "supportArchives": {
+    "source.tar": {
+      "sha256": "12ee02aaa9022a075d1c0137a0192d4ef45772eb42353a79e43e44e5535d38d6",
+      "bytes": 43724800
+    },
+    "images.tar": {
+      "sha256": "ff2674b15e2b48415969cae81e9b6c273368f3f5c0995679e46d0fb50b97e1ac",
+      "bytes": 225717760
+    },
+    "database.dump.aesgcm": {
+      "sha256": "58ebbded9a8f6d845d5df875da03952078ffc15bf2d09eb3c4f1998cba81b3d9",
+      "bytes": 49173
+    }
+  },
+  "receiptScope": "Private manifest re-authenticated; source bytes match original public head; immutable retained container image IDs inspected before postcheck restart. This is later evidence, not telemetry newly inserted into the original execution.",
+  "doesNotReveal": [
+    "private manifest contents",
+    "key/config bytes",
+    "secret configuration hashes",
+    "dump contents",
+    "raw application rows",
+    "tokens or DB connection URLs"
+  ],
+  "privateManifestFullExported": false,
+  "secretConfigurationHashesExported": false,
+  "includedInOriginalRto": false,
+  "originalExecutionBytesChanged": false
+}
