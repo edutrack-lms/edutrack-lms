@@ -1,0 +1,66 @@
+{
+  "kind": "MAC_ONLY_RELEASE_PREPARATION_CHECKPOINT",
+  "applicationSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "executionToolingSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "releaseManifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+  "sourceSystemIdentifier": "7714659244597366818",
+  "frozenAt": "2026-12-02T11:23:42.129Z",
+  "database": "edutrack_s7_local_test",
+  "images": {
+    "database": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+    "backend": "sha256:7f825b0c77311d08aeaf6ae88ca90d0877b4e40cd9c368f8ca88851060cef668",
+    "frontend": "sha256:11aa27e728a13ce9af9cd1803d0ef63341db69ece6fd792b2cd911b33e42458f"
+  },
+  "files": {
+    "database.dump.aesgcm": {
+      "bytes": 49184,
+      "sha256": "ade8c20204a3b5ffdff43ab361899f9329b04ec3773f9777ab9cbea4a3ee2ba4"
+    },
+    "encryption.json": {
+      "bytes": 352,
+      "sha256": "fe68093a0826bc3f9dc9f45801d55aef4b538fcae26850241a0a18595fc96351"
+    },
+    "roles-without-passwords.sql": {
+      "bytes": 802,
+      "sha256": "1e2ac22125825c08073b6f36dd6945096d434b04275344025f58e07a541eb07b"
+    },
+    "frozen-catalog-data.json": {
+      "bytes": 83929,
+      "sha256": "8d56dc7b6b2c886a2f1a186497f8878e88fe005dd384723de9d09d47c0d0ba5f"
+    },
+    "source-support.tar": {
+      "bytes": 51200,
+      "sha256": "135aebc891916d3799474475f7396e3009e7ea4b284c1d0c0f6f36758bcf37c1"
+    },
+    "images.tar": {
+      "bytes": 447335424,
+      "sha256": "9db296dbfd6e334dce352243cc090e52b2652118f447ccd5607dfcd06b2ce6c6"
+    },
+    "release-manifest.json": {
+      "bytes": 4901,
+      "sha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965"
+    },
+    "media-fixture-ledger.json": {
+      "bytes": 984,
+      "sha256": "7cad97390b5bc2112d85bfd88a491b7d6a4711662d1d5c3ae16e3097cec788f0"
+    },
+    "educational-video.mp4": {
+      "bytes": 2047778,
+      "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245"
+    },
+    "media-nginx.conf": {
+      "bytes": 974,
+      "sha256": "835c6b422448ade95cc32b6b4f86d6de598c3bac6ef52baa7234f6da6348ed85"
+    }
+  },
+  "encryptedDump": true,
+  "snapshotConsistent": true,
+  "globalPublicDefaultAclEntries": 0,
+  "retention": "UNTIL_QUAN_REQUESTS_DELETE_NO_AUTO_PRUNE",
+  "location": "THIS_MAC_ONLY",
+  "keyAndConfigOnSameMac": true,
+  "rpo": "EXACT_NEW_FROZEN_DATASET_INCLUDING_TWO_APPROVED_MEDIA_URLS",
+  "rtoTargetSeconds": 900,
+  "gate50Approved": false,
+  "restoreOfThisCheckpoint": "NOT_RUN"
+}

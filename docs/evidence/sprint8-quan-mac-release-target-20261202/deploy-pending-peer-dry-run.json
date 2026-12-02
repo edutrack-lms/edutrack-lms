@@ -1,0 +1,14 @@
+{
+  "status": "EXPECTED_GATE50_PEER_BLOCK_CONFIRMED",
+  "dryRunExitCode": 1,
+  "errorCode": "DEPLOY_GATE50_NOT_APPROVED",
+  "artifactAndEnvValidationReached": true,
+  "appDeployAttempted": false,
+  "lockReleased": true,
+  "releaseStateCreated": false,
+  "applicationSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "executionToolingSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "manifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+  "plannedOrigin": "http://127.0.0.1:5174",
+  "gate50Approved": false
+}

@@ -1,0 +1,19 @@
+{
+  "status": "NEW_TARGET_BRIDGE_PORT_PUBLISH_FIXED",
+  "scope": "Only new release-preparation resources",
+  "networkInternalBefore": true,
+  "networkInternalAfter": false,
+  "mediaPublished": {
+    "8080/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "5180"
+      }
+    ]
+  },
+  "databaseVolumeRetained": "edutrack-release-mac-20261202-data",
+  "initialMediaContainerRetainedStopped": "edutrack-release-mac-20261202-media-attempt1-internal",
+  "databasePortPublished": false,
+  "sourcePrecheck5173Touched": false,
+  "gate50Approved": false
+}

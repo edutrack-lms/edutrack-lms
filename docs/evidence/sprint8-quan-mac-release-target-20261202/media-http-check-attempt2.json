@@ -1,0 +1,37 @@
+{
+  "kind": "AN_READ_ONLY_MEDIA_COMPONENT_CHECK",
+  "scope": "BYTES_MIME_RANGE_ONLY",
+  "macAcceptance": false,
+  "releaseAcceptance": false,
+  "requests": 2,
+  "sourceBinding": "Declared by operator input; not independently verified deployment/image identity",
+  "requiresAfterPass": [
+    "Reviewed release artifact and actual target binding",
+    "Browser metadata/play/pause/resume",
+    "A04/A05/A07 peer"
+  ],
+  "origin": "http://127.0.0.1:5174",
+  "mediaUrlSha256": "7f46effc10314ff1693fa42b280dea2f3eecad8552e0032eb5b65527ae2b840e",
+  "approvalReferenceSha256": "f56af824dd3845503b835e97862fce92b42b80242201f955ff72c22cd1f96545",
+  "declaredSource": {
+    "applicationSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+    "toolingSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+    "manifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965"
+  },
+  "expected": {
+    "bytes": 2047778,
+    "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+    "contentType": "video/mp4"
+  },
+  "status": "MEDIA_CHECK_PASS",
+  "actual": {
+    "bytes": 2047778,
+    "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+    "fullStatus": 200,
+    "rangeStatus": 206,
+    "rangeBytes": 32,
+    "rangePrefixMatches": true
+  },
+  "configSha256": "e6f9a6b36934e7df13cfd2e865a9800a407bf7da461f27bdf4a888d298007a1d",
+  "runnerSha256": "85b4e92e750e0c6028966a0aff5a46d58cea1eee26991e0f771488c7ebbed59f"
+}

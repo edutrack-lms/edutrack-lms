@@ -1,0 +1,25 @@
+{
+  "operatorExitCode": 0,
+  "operatorCallToExitSeconds": 14.388186166994274,
+  "operatorCallToExitScope": "Whole operator process including its retained-target stop; distinct from report monotonic verification-ready RTO.",
+  "precheck5173HealthBefore": {
+    "status": 200,
+    "body": {
+      "status": "OK",
+      "message": "Database connected"
+    }
+  },
+  "precheck5173HealthAfter": {
+    "status": 200,
+    "body": {
+      "status": "OK",
+      "message": "Database connected"
+    }
+  },
+  "preparationMediaRestoredAfterDrill": true,
+  "sourceReleaseDatabaseNotJoinedOrMutated": true,
+  "drillMediaOrigin": "Port5180 temporarily served from kit-restored media; original preparation media stopped before timing and restarted after drill.",
+  "gate50Approved": false,
+  "releaseCutover": false,
+  "independentPeer": "PENDING"
+}

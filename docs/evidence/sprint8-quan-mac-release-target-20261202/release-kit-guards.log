@@ -1,0 +1,12 @@
+test_existing_output_refused_before_docker (__main__.Guards.test_existing_output_refused_before_docker) ... ok
+test_extra_file_refused (__main__.Guards.test_extra_file_refused) ... ok
+test_public_private_file_mode_refused (__main__.Guards.test_public_private_file_mode_refused) ... ok
+test_release_or_media_relabel_refused (__main__.Guards.test_release_or_media_relabel_refused) ... ok
+test_symlink_refused (__main__.Guards.test_symlink_refused) ... ok
+test_tampered_baseline_refused (__main__.Guards.test_tampered_baseline_refused) ... ok
+test_wrong_anchor_refused (__main__.Guards.test_wrong_anchor_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.010s
+
+OK

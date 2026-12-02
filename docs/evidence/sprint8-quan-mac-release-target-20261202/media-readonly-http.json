@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "name": "head",
+      "method": "HEAD",
+      "path": "/media/edutrack-hoc-chu-dong-120s.mp4",
+      "status": 200,
+      "bodyBytes": 0
+    },
+    {
+      "name": "mutation-denied",
+      "method": "POST",
+      "path": "/media/edutrack-hoc-chu-dong-120s.mp4",
+      "status": 405,
+      "bodyBytes": 157
+    },
+    {
+      "name": "fixtures-denied",
+      "method": "GET",
+      "path": "/fixtures/lesson-120s.mp4",
+      "status": 404,
+      "bodyBytes": 153
+    }
+  ],
+  "passed": true,
+  "browserPlayback": "PENDING"
+}

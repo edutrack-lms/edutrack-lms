@@ -1,0 +1,31 @@
+{
+  "status": "TARGET_PREPARED_PENDING_BACKUP_AND_PEER_GATE50",
+  "targetAlias": "quan-mac-demo-20261202",
+  "composeProject": "edutrack-release-mac-20261202",
+  "targetPlatform": "linux/arm64",
+  "applicationSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "executionToolingSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "manifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+  "media": {
+    "url": "http://127.0.0.1:5180/media/edutrack-hoc-chu-dong-120s.mp4",
+    "sha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+    "bytes": 2047778,
+    "durationSeconds": 120
+  },
+  "db": {
+    "database": "edutrack_s7_local_test",
+    "host": "database",
+    "port": 5432,
+    "schema": "public",
+    "runtimeRole": "edutrack_local_runtime"
+  },
+  "sourceFreeKitAnchor": "977f5a75f50a2052a8b4be7c04246cef877119ce3d4ba8bfba1e761938259ec3",
+  "originalCheckpointPreserved": true,
+  "onlyPreparedNewResources": true,
+  "releaseAppStarted": false,
+  "cutover": false,
+  "gate50Approved": false,
+  "newReleaseBackup": "PENDING",
+  "peerTargetReceipt": "PENDING",
+  "scope": "Preparation, not RTO drill or release acceptance"
+}

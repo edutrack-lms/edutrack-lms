@@ -1,0 +1,12 @@
+{
+  "kind": "QUAN_SOURCE_FREE_RELEASE_RECOVERY_KIT_V2",
+  "manifestSha256": "0ce79eaa94b786a465ead33afe527523f8d4877e82272aa8bccb8d6ca8ca3dbc",
+  "fileCount": 21,
+  "applicationSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "releaseManifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+  "baselineSha256": "8d56dc7b6b2c886a2f1a186497f8878e88fe005dd384723de9d09d47c0d0ba5f",
+  "mediaSha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+  "privateConfigHashesExported": false,
+  "restoreStatus": "NOT_RUN",
+  "gate50Approved": false
+}

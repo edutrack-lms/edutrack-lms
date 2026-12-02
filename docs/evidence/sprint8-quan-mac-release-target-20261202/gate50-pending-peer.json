@@ -1,0 +1,41 @@
+{
+  "kind": "EDUTRACK_GATE50_RECEIPT",
+  "gate50Approved": false,
+  "operatorVerified": true,
+  "verifiedBy": "Nguyen Minh Quan — actual operator; independent Tu target/delta peer PENDING",
+  "verifiedAtUtc": "2026-12-02T11:33:56.241Z",
+  "targetAlias": "quan-mac-demo-20261202",
+  "composeProject": "edutrack-release-mac-20261202",
+  "targetPlatform": "linux/arm64",
+  "dbName": "edutrack_s7_local_test",
+  "dbHost": "database",
+  "dbPort": 5432,
+  "dbSchema": "public",
+  "dbRole": "edutrack_local_runtime",
+  "dbTargetFingerprint": "81cbc19cf4f026f866a1afe2467cd9a04b5e36874ba48ee610ba65e1b92eff67",
+  "schemaFingerprint": "671e473c3b2ee7f15845897581a8d0eddb0bae42",
+  "releaseSha": "7a0547a80015e29e88ba60edba7c86dd97e0cf7c",
+  "manifestSha256": "97e4e3e8100ef2b8adad25ed8f5e306d7f9336870b2cf90bf1c431509681f965",
+  "backupSha256": "ade8c20204a3b5ffdff43ab361899f9329b04ec3773f9777ab9cbea4a3ee2ba4",
+  "checkpointBaselineSha256": "8d56dc7b6b2c886a2f1a186497f8878e88fe005dd384723de9d09d47c0d0ba5f",
+  "mediaSha256": "198c33222e2c6c95f72e71d677114264004ee0faba5a979c81a7d9bc70be0245",
+  "recoveryVerificationReadySeconds": 13.42787737492472,
+  "recoveryScope": "Same Mac with OS/Docker/Node/Python ready and warm image cache; kit authentication, decrypt/load, new cluster/roles/DB restore, full comparison including global/public default ACL, preflight, production-entrypoint app, kit-restored media GET/Range, gateway and mutation ledger, bookkeeping. Excludes kit preparation and subsequent retained-target stop.",
+  "independentPeer": "PENDING",
+  "releaseTargetAccepted": false,
+  "evidence": [
+    "target-preflight.json",
+    "post-recovery-target-readonly.json",
+    "release-checkpoint.json",
+    "new-release-recovery/report.json",
+    "new-release-recovery/preflight-before.json",
+    "new-release-recovery/preflight-after.json",
+    "new-release-recovery/mutation-result.json",
+    "new-release-recovery/restored-media-http.json"
+  ],
+  "remaining": [
+    "Independent peer of new release checkpoint/operator delta/target receipt",
+    "Gate50 approval before release deploy",
+    "T07-T09 and A04/A05/A07 actual browser acceptance"
+  ]
+}
