@@ -1,5 +1,7 @@
 # Thư viện khóa học và QA Mac 03/12/2026
 
+**Cập nhật sau phát hành:** [trạng thái final 03/12](sprint8-final-status-20261203.md) ghi artifact final, Gate50 owner exception, recovery và chuỗi deploy/rollback đã hoàn tất. Nội dung bên dưới giữ nguồn V2/preview tại thời điểm chạy.
+
 Refs #16 #47 #50 #51. Giờ thuyết trình hiện hành: **13:00 ngày 03/12/2026**.
 
 Năm khóa học mới đã được tạo bằng API thật và xuất bản trên DB demo Mac. Mỗi khóa có một module và một quiz published gồm **5 câu single, 4 lựa chọn/câu, 1 điểm/câu, tối đa 3 lượt**. Nội dung nằm trong `scripts/fixtures/course-library-vi.json`:

@@ -1,0 +1,49 @@
+{
+  "metadataPreflightAttempts": [
+    {
+      "attempt": 1,
+      "reportSha256": "5d91f0a6fe77d8a5ad768bd35e98efa178b3422fd73e5d1e20a757fe0e2ab631",
+      "status": "PREFLIGHT_FAILED",
+      "errorType": "CalledProcessError",
+      "errorCode": "DETAILS_OMITTED",
+      "source": "metadata-only standby, not smoke or official workload"
+    },
+    {
+      "attempt": 2,
+      "reportSha256": "b626f4b1f35a9f923dbd7546216c1613b83463e71ad848f8dcba327c24c99805",
+      "status": "PREFLIGHT_FAILED",
+      "errorType": "ValueError",
+      "errorCode": "ACTUAL_PREFLIGHT_NOT_CONFIRMED",
+      "source": "metadata-only standby, not smoke or official workload"
+    },
+    {
+      "attempt": 3,
+      "reportSha256": "b3e310a7908a060b7aabef5220660ce27059e09814bf2e342653726776ddc884",
+      "status": "PREFLIGHT_FAILED",
+      "errorType": "ValueError",
+      "errorCode": "ACTUAL_READONLY_METADATA_MOUNT_REQUIRED",
+      "source": "metadata-only standby, not smoke or official workload"
+    },
+    {
+      "attempt": 4,
+      "reportSha256": "0f206676a6363a594b341b1ef75618d41653de6ccf86f7d203995459c1fb1fa6",
+      "status": "PREFLIGHT_CAPTURED_PEER_REVIEW_REQUIRED",
+      "errorType": null,
+      "errorCode": null,
+      "source": "metadata-only standby, not smoke or official workload"
+    }
+  ],
+  "qualificationAttempt1": {
+    "status": "FAILED_BEFORE_WORKLOAD",
+    "reason": "snapshot connection lacked SELECT on all16 tables",
+    "snapshotSha256": "ee27f101cd5e7f5113265afcca092d1e31ad6394a750129c5c5fee2f8c13d6b3",
+    "retryDelta": "Use dedicated test DB owner through mandatory REPEATABLE READ READ ONLY snapshot; no runtime/operator grant changes."
+  },
+  "qualificationAttempt2": {
+    "status": "SMALL_SCOPE_CAPTURE_COMPLETE",
+    "sourceSha": "142485503ce31f8e262ff4b3761b860944af5445",
+    "scheduledSmokeDelta": "10-VU single iteration unchanged HTTP assertions; absolute start and teardown sleep hold generator process for telemetry; official workload.js unchanged"
+  },
+  "officialRuns": 0,
+  "NFR05": "NOT_EVALUATED"
+}

@@ -167,3 +167,11 @@ the new profile still refuses campaign mode.
 
 The PR workflow runs Python unit/mock controls and pinned Go probe controls/build.
 Those CI results never substitute for this actual-host preflight or qualification.
+
+## Mac Docker Desktop — delta 03/12/2026
+
+Application pin: `142485503ce31f8e262ff4b3761b860944af5445`. Linux mặc định vẫn yêu cầu actual socket source `/var/run/docker.sock`. Trên macOS Docker Desktop, chỉ chấp nhận alias `/run/host-services/docker.proxy.sock` khi config ghi rõ `approvedDockerSocketSource`, host launcher là Darwin, Engine báo Docker Desktop và actual mount/Engine ID khớp. Alias không mở endpoint TCP, không thay quyền Docker API hoặc cho phép socket tùy ý. Bind socket read-only **không** biến Docker API thành API chỉ đọc. Witness vẫn không có socket.
+
+Hai bind `/proc` và `/sys/fs/cgroup` có `bind-recursive=readonly,bind-propagation=rprivate`; actual mount phải read-only và `rprivate`. Python package được cài tại `/opt/edutrack/scripts/process-monitor/` để guard private-outside-repository không hiểu nhầm repository là `/`. Static helper giữ `/opt/monitor/tu-proc-probe`.
+
+Actual Mac metadata và qualification nhỏ được ghi trong `docs/evidence/sprint8-quan-final-release-20261203/qualification/`. Giữ tất cả failure trước đó. Profile `per-role-cgroup-v1` vẫn chỉ cho qualification ≤30 giây; không dùng sửa lỗi Desktop để tự bật campaign, gán valid=true hoặc kết luận NFR-05. Chiến dịch 3 cặp 100/1.000 VU vẫn cần phạm vi campaign được review và evidence đầy đủ theo load plan.

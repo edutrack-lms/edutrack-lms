@@ -1,0 +1,19 @@
+{
+  "kind": "FINAL_RECOVERY_KIT_BINDING",
+  "applicationSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "manifestSha256": "fb676f6a77cc5ff9e60d70002413ba4fa7385d67aeace0c43a5a6440490f7939",
+  "kitManifestSha256": "2776a2186d45b637c9df607f8b975caa285112bdde6d0feb93b52d255caf7bfa",
+  "checkpointManifestSha256": "5a0deacec5a49187887a4203a4552b8311a79916ece609677d5b0dc23de280ea",
+  "checkpointSourceActiveApplicationSha": "b8898364a5fcc1c71862f9cc10942f38b3a27046",
+  "dumpUnchanged": true,
+  "runtimeEnvUnchanged": true,
+  "verifierAndHelpersUnchangedFromLibraryFix": true,
+  "recoverPyDelta": "Two exact application/manifest pins only",
+  "sourceArchiveSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "images": {
+    "database": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+    "backend": "sha256:860e04b76f929703428e1fb07891c185a5cd17a0875191d941079712d9f5e512",
+    "frontend": "sha256:247a0ef86e93b9fe56fc35e52064301a02bcfdb9770bd41da69320cfa1cb1369"
+  },
+  "restore": "NOT_RUN"
+}

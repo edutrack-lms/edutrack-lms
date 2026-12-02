@@ -1,0 +1,13 @@
+{
+  "releaseSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "manifestSha256": "fb676f6a77cc5ff9e60d70002413ba4fa7385d67aeace0c43a5a6440490f7939",
+  "gate50Approved": true,
+  "checkpointBaselineSha256": "a33fd9a14739629dfbeaa648894ebcd2548b1dcc9a16f1d81464b508d6f70728",
+  "backupSha256": "8aa051f13e7225034ae4488e7858583d4a634319f6dcc1f75b7eea72fba5a69c",
+  "recoveryKitManifestSha256": "2776a2186d45b637c9df607f8b975caa285112bdde6d0feb93b52d255caf7bfa",
+  "independentPeer": "OWNER_EXPLICIT_EXCEPTION_NO_NEW_PEER_CLAIM",
+  "ownerAuthorizationQuestionRef": "call_2b81cbec0cd64bb9a619191c7dae1c18",
+  "recoveryVerificationReadySeconds": 13.699076499789953,
+  "wholeOperatorExitSeconds": 14.666202459018677,
+  "fullNfrAccepted": false
+}

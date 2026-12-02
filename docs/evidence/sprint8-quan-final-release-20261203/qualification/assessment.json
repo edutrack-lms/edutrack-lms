@@ -1,0 +1,25 @@
+{
+  "qualificationScope": "Actual Mac Docker Linux VM telemetry + 10-VU transport only",
+  "assessor": "Quan with Codex under user takeover; no independent peer claimed",
+  "processIdentityAndThreeRolePss": "OBSERVED_ALL22_SAMPLES",
+  "vuAndPoolFresh": "OBSERVED_ALL22_SAMPLES",
+  "cgroupAncestryAndSharedEnvelope": "OBSERVED_NO_OMISSIONS",
+  "sampleDurationMsRange": [
+    259.8319579847157,
+    457.37525005824864
+  ],
+  "backgroundPssComplete": false,
+  "backgroundPssScope": "Only known proportional pages; incomplete background PSS is not zero or a total. Host memory/cache totals retained separately.",
+  "beforeSeededFieldsMatch": true,
+  "beforeBaselineClean": null,
+  "beforeBaselineReason": "plumbing mode deliberately requests review; no run acceptance boolean manufactured",
+  "afterBoundsEnrollmentInvariantFailures": {
+    "progress_out_of_bounds": 0,
+    "watch_out_of_bounds": 0,
+    "watch_outside_enrollment": 0
+  },
+  "rolesDedicatedLimitsAreUpperBoundsNotFreeCapacity": true,
+  "officialCampaignRuns": 0,
+  "NFR05": "NOT_EVALUATED",
+  "fullCampaignAllowed": false
+}

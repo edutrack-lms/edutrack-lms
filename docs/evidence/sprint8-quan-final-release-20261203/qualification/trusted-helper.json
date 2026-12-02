@@ -1,0 +1,17 @@
+{
+  "kind": "TRUSTED_GO_METADATA_HELPER_BUILD",
+  "goVersion": "go version go1.27.4 linux/arm64",
+  "goArchiveSha256": "3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92",
+  "goCompilerSha256": "59c65090beeda377c09007eb8fae1c6aadf0a7b551e65ee13d461092d29e8005",
+  "archiveTrust": "OWNER_REVIEWED_AGAINST_OFFICIAL_GO_RELEASE_CHECKSUM",
+  "sources": {
+    "probe.go": "a4d8fb84d5bb31df7893d78d143c0380de8e09d22bbca8bd4ec59203c5ad4507",
+    "probe_test.go": "3a39ee438157e3ae775d9acc760fe42c48f9124377e221bdde1faa77d28c8aea"
+  },
+  "binarySha256": "a87c187836ba94aff2e87a2dfd4d00d37399596f062a9016d8bcb02cf2114926",
+  "controlsLogSha256": "20e6b88d27b8b3cf60425475154e0686fa0a1014998e9639063dd1f043ceafac",
+  "goControls": "COMMAND_SUCCEEDED_REVIEW_LOG_COUNTS",
+  "architecture": "arm64",
+  "qualification": "NOT_RUN",
+  "fullCampaignAllowed": false
+}

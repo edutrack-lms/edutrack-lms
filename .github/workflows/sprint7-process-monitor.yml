@@ -1,5 +1,6 @@
 name: Sprint 7 process monitor controls
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'scripts/process-monitor/**'

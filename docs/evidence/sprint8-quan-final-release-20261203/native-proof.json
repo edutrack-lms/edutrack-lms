@@ -1,0 +1,59 @@
+{
+  "kind": "FINAL_NATIVE_ARM64_COMPONENT_AND_IMAGE_IDENTITY",
+  "status": "PASS",
+  "applicationSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "manifestSha256": "fb676f6a77cc5ff9e60d70002413ba4fa7385d67aeace0c43a5a6440490f7939",
+  "bindings": {
+    "backend": {
+      "configDigest": "sha256:ced3dfebc208989371bd3030c9e19e7c8f2c4a6e9b85e599e053af5f99f8edb5",
+      "ociManifestDigest": "sha256:860e04b76f929703428e1fb07891c185a5cd17a0875191d941079712d9f5e512",
+      "loadedStoreId": "sha256:860e04b76f929703428e1fb07891c185a5cd17a0875191d941079712d9f5e512",
+      "storeIdentityType": "containerd-oci-manifest-digest",
+      "platform": "linux/arm64",
+      "tarSha256": "b4b82765511303bd5688ef247c070690f1be790cdbb8f93d23630bca3592284a"
+    },
+    "frontend": {
+      "configDigest": "sha256:1d02988b094dec6aad97f88fc8a887238408122d4360b17b86183c8c2d568f13",
+      "ociManifestDigest": "sha256:247a0ef86e93b9fe56fc35e52064301a02bcfdb9770bd41da69320cfa1cb1369",
+      "loadedStoreId": "sha256:247a0ef86e93b9fe56fc35e52064301a02bcfdb9770bd41da69320cfa1cb1369",
+      "storeIdentityType": "containerd-oci-manifest-digest",
+      "platform": "linux/arm64",
+      "tarSha256": "83a4e49f35380d108c0cc4e28072bcdd2274d34786f6fd2c5cbc0db542d44755"
+    }
+  },
+  "backend": {
+    "status": "PASS",
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "arm64",
+    "bcrypt": "6.0.0",
+    "pg": "8.23.0",
+    "cost": 12,
+    "correctAccepted": true,
+    "wrongRejected": true,
+    "dotEnvAbsent": true,
+    "compileCacheDefault": null
+  },
+  "frontend": {
+    "nginxConfig": "PASS"
+  },
+  "tooling": {
+    "toolingCommitSha": "142485503ce31f8e262ff4b3761b860944af5445",
+    "toolingDirty": false,
+    "files": {
+      "deploy/release/backend.Dockerfile": "e240f3c3dd1a6ef100790760be4df9f16dbcc6453b465efc72f8fa657a24e4fd",
+      "deploy/release/frontend.Dockerfile": "5602d0bb5d06bcdfe2a0acf34444bbb04704ce328822b8454035d2df7acb34d4",
+      "deploy/release/nginx.conf": "7d1b37b074fc66be9a1c43c3ee12f248b7de4fed90f69860be8796b137864f44",
+      "deploy/release/docker-compose.release.yml": "743514ebcefbad956daaeebea2b14e80cf6d886bfeaf5f0787b654dbed61ce9f",
+      "deploy/release/docker-compose.ci-db.yml": "8cbdfb912162bce02aaab45dc8cb8503990cff887dee58f3ed32647bc592bbf5",
+      "scripts/release/lib/release-common.cjs": "8417ed6b45d9e8e9e55adad0e7d42ef282cdf4713699c4cf70b6ef722ccd356b",
+      "scripts/release/build-manifest.cjs": "1f8099bb4377b198daa67e4773afbe683779359e1e74d946599bf7c59118b224",
+      "scripts/release/promote-manifest.cjs": "914043a5343c2999a31b9839ac853d12d9a2a1b33642ed25c35d31df183f841b",
+      "scripts/release/smoke.cjs": "4d09f70774b80f95d4e1362b69ace5cfd8139978abb204b6b4096ecf9109d67d",
+      "scripts/release/deploy.cjs": "17e0fe2ee2ef790b436261f2da0d3eea1625f6b0e4b7ab17dc638ee28112af63",
+      "scripts/release/rollback.cjs": "839b92507207ce559c294e573b4d6065c5fd32fcf5f4ab7038efbcd1e471c82c"
+    }
+  },
+  "network": "none",
+  "newBenchmark": false
+}
