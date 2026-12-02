@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "scope": "PUBLIC_FROZEN_BASELINE_RECOMPUTATION_ONLY_NOT_NEW_DB_EXECUTION",
+  "inputs": {
+    "frozenSha256": "7d2e852c26d1e8c4a8c0ec0acb247c0f5d9ee18ecaa6679332101e786b1d3e73",
+    "restoredSha256": "d6cedae007c71823eb58c31918a6ba942f0bb648a56c923e130ed64d499a106c",
+    "postMutationSha256": "41661e4adb1c2e8defafc78fb92498cdd3f796cba5f6965531627e3440637e22"
+  },
+  "frozenVersusRestoredTablesMatched": 16,
+  "catalogPartsCompared": [
+    "objects",
+    "schemaOwner",
+    "tableAcl",
+    "columnAcl",
+    "schemaAcl",
+    "roleAttributes",
+    "memberships",
+    "defaults",
+    "indexes",
+    "constraints",
+    "columns"
+  ],
+  "mutationLedgerIncrements": {
+    "watch_sessions": 1,
+    "audit_logs": 2,
+    "analytics_snapshots": 6
+  },
+  "other13TablesUnchanged": true,
+  "normalization": "Only the original two PG14 questions.chk_question_type forms, via unchanged timed-run comparator.",
+  "defaultAclScopeClarification": "Original defaults covers schema scope only; global+public coverage is in separate postcheck evidence.",
+  "includedInOriginalRto": false
+}

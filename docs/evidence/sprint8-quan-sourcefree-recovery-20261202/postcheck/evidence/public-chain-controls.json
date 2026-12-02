@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "PUBLIC_FILE_BINDING_CONTROLS_ONLY_NO_PRODUCT_OR_DB_RUN",
+  "controls": [
+    "valid_chain",
+    "existing_output_refused_without_overwrite",
+    "tampered_baseline_refused",
+    "mismatched_original_archive_refused"
+  ],
+  "count": 4,
+  "sourceSha256": "d86da8067a51f8a3e77e20c5706745bd88259cd5a0ba5df86f49b2dfa4f5b420"
+}

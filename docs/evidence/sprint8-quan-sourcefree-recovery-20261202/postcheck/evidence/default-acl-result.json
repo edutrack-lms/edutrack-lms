@@ -1,0 +1,308 @@
+{
+  "status": "PASS",
+  "scope": "POST_EXECUTION_GLOBAL_AND_PUBLIC_DEFAULT_ACL_ONLY",
+  "startedAt": "2026-12-01T19:23:16.858Z",
+  "completedAt": "2026-12-01T19:23:16.975Z",
+  "identity": {
+    "database": "edutrack_s7_local_test",
+    "role": "postgres",
+    "schema": "public",
+    "effective_schemas": [
+      "public"
+    ],
+    "read_only": "on",
+    "system_identifier": "7714397082705547303"
+  },
+  "before": [],
+  "after": [],
+  "expectedSource": {
+    "status": "AUTHENTICATED_DUMP_HAS_NO_DEFAULT_ACL_ENTRIES",
+    "observedAtUtc": "2026-12-01T19:23:15.920766+00:00",
+    "checkpointAlias": "20261201-94b3f41-8cdae2d0",
+    "kitManifestSha256": "977f5a75f50a2052a8b4be7c04246cef877119ce3d4ba8bfba1e761938259ec3",
+    "encryptedDumpSha256": "58ebbded9a8f6d845d5df875da03952078ffc15bf2d09eb3c4f1998cba81b3d9",
+    "plaintextDumpSha256": "ef2a647d3493db541e8bb5aaca53cb0f5ff7e1638625a8aa90191e1377748936",
+    "tocSha256": "ec1dc330ecd4e2a58e03ee4e2ab61d6cf9ecd2b826566cd3356357aaface4e39",
+    "schemaSqlSha256": "f2ed788ff36c7e52b559bc4929e5c2bf486658456c9b7a19f35fa9c950c579c6",
+    "pgRestoreImageId": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+    "defaultAclTocEntries": [],
+    "alterDefaultPrivilegesStatements": [],
+    "expectedRows": [],
+    "basis": "Full custom dump authenticated with original AES-GCM tag; pinned pg_restore14 TOC has zero DEFAULT ACL entries and schema SQL has zero ALTER DEFAULT PRIVILEGES statements. Expected is not reconstructed from target actual.",
+    "includedInOriginalRto": false
+  },
+  "controls": [
+    {
+      "id": "global_grant",
+      "status": "PASS",
+      "driftDetected": true,
+      "observed": [
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "edutrack_local_runtime",
+          "grantor": "postgres",
+          "privilege_type": "SELECT",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "DELETE",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "INSERT",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "REFERENCES",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "SELECT",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "TRIGGER",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "TRUNCATE",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "UPDATE",
+          "is_grantable": false
+        }
+      ],
+      "legacyRowCount": 0,
+      "statements": [
+        "ALTER DEFAULT PRIVILEGES FOR ROLE postgres GRANT SELECT ON TABLES TO edutrack_local_runtime"
+      ],
+      "intendedPersistence": "ROLLBACK_ONLY_NEW_RECOVERY_TARGET"
+    },
+    {
+      "id": "public_schema_grant",
+      "status": "PASS",
+      "driftDetected": true,
+      "observed": [
+        {
+          "scope": "SCHEMA",
+          "namespace_zero": false,
+          "schema": "public",
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "PUBLIC",
+          "grantor": "postgres",
+          "privilege_type": "SELECT",
+          "is_grantable": false
+        }
+      ],
+      "legacyRowCount": 1,
+      "statements": [
+        "ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT SELECT ON TABLES TO PUBLIC"
+      ],
+      "intendedPersistence": "ROLLBACK_ONLY_NEW_RECOVERY_TARGET"
+    },
+    {
+      "id": "global_grant_option",
+      "status": "PASS",
+      "driftDetected": true,
+      "observed": [
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "edutrack_local_runtime",
+          "grantor": "postgres",
+          "privilege_type": "SELECT",
+          "is_grantable": true
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "DELETE",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "INSERT",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "REFERENCES",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "SELECT",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "TRIGGER",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "TRUNCATE",
+          "is_grantable": false
+        },
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "r",
+          "acl_empty": false,
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "privilege_type": "UPDATE",
+          "is_grantable": false
+        }
+      ],
+      "legacyRowCount": 0,
+      "statements": [
+        "ALTER DEFAULT PRIVILEGES FOR ROLE postgres GRANT SELECT ON TABLES TO edutrack_local_runtime WITH GRANT OPTION"
+      ],
+      "intendedPersistence": "ROLLBACK_ONLY_NEW_RECOVERY_TARGET"
+    },
+    {
+      "id": "global_empty_override",
+      "status": "PASS",
+      "driftDetected": true,
+      "observed": [
+        {
+          "scope": "GLOBAL",
+          "namespace_zero": true,
+          "schema": null,
+          "owner_role": "postgres",
+          "object_type": "f",
+          "acl_empty": true,
+          "grantee": null,
+          "grantor": null,
+          "privilege_type": null,
+          "is_grantable": null
+        }
+      ],
+      "legacyRowCount": 0,
+      "statements": [
+        "ALTER DEFAULT PRIVILEGES FOR ROLE postgres REVOKE ALL ON FUNCTIONS FROM PUBLIC",
+        "ALTER DEFAULT PRIVILEGES FOR ROLE postgres REVOKE ALL ON FUNCTIONS FROM postgres"
+      ],
+      "intendedPersistence": "ROLLBACK_ONLY_NEW_RECOVERY_TARGET"
+    }
+  ],
+  "allControlTransactionsRolledBack": true,
+  "sixteenTableAndCatalogInventoryUnchanged": true,
+  "querySha256": "048e320511a7e307090e1dc8704c62fed576b2ed478a10fa4b16ac4db30826ad",
+  "runnerSha256": "f82555a87a206fc8a9fdb167aa0d1930637ac6cbb48e5c809b0e90ad72c9e962",
+  "includedInOriginalRto": false,
+  "originalExecutionSourceChanged": false,
+  "newRecoveryOrAcceptedReplayPerformed": false
+}

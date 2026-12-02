@@ -1,0 +1,74 @@
+{
+  "kind": "PR184_POSTCHECK_DELTA_MANIFEST_V1",
+  "parentPublicHead": "fe8cf68a7e2236488511d8d495f47fa6323246b5",
+  "parentPublicManifestSha256": "cf32bddc07e684900051de6cf934e761cd609322a4bf74e94130c53682f968c0",
+  "original33FilesUnchanged": true,
+  "privateValuesOrConfigurationHashesExported": false,
+  "includedInOriginalRto": false,
+  "files": {
+    "README.txt": {
+      "sha256": "f6051e2643843ecfab1d79da1e7b9eeea422d09e09cbfa91988c2aef3d8b3589",
+      "bytes": 4890
+    },
+    "evidence/authenticated-backup-toc.txt": {
+      "sha256": "ec1dc330ecd4e2a58e03ee4e2ab61d6cf9ecd2b826566cd3356357aaface4e39",
+      "bytes": 8565
+    },
+    "evidence/default-acl-expected.json": {
+      "sha256": "630e0ec07ebfb740f2126bb9f59882d50f08ea0079aa290f04fc771e53f029f7",
+      "bytes": 1079
+    },
+    "evidence/default-acl-result.json": {
+      "sha256": "b9dfd036c683c0fc926a6054bb4d79b16555630aa4120c8864440ce515ec5aff",
+      "bytes": 9670
+    },
+    "evidence/frozen-catalog-data.json": {
+      "sha256": "7d2e852c26d1e8c4a8c0ec0acb247c0f5d9ee18ecaa6679332101e786b1d3e73",
+      "bytes": 83923
+    },
+    "evidence/frozen-comparison.json": {
+      "sha256": "a88f19cee7a2393375005a45ea29aa2a605054e1c3c8fe85e5c555252ee27f01",
+      "bytes": 1094
+    },
+    "evidence/kit-binding-receipt.json": {
+      "sha256": "889492fbd353fcdcec0acfea6be4b1cc2af006bf323032522c17f2759f32a676",
+      "bytes": 4454
+    },
+    "evidence/postcheck-summary.json": {
+      "sha256": "4dae2c84623c053cd69155f7f5c49926be12d26f7ed5cd43d142fb1379a0dbea",
+      "bytes": 516
+    },
+    "evidence/public-chain-controls.json": {
+      "sha256": "3cce82e89527ccb36b7fabd500fb2eeb927f3b1c33c07639a804df08f3a6c6f4",
+      "bytes": 356
+    },
+    "evidence/public-chain-validation.json": {
+      "sha256": "74756f146175265d7506ced6dae98b715a3ae076bdc2d365376e371193efba52",
+      "bytes": 785
+    },
+    "evidence/whitespace-preservation.json": {
+      "sha256": "bdd68d5803bb0c7b051dc41c7870d010b41a68b37ef5971826c13b7a91fbaa7d",
+      "bytes": 404
+    },
+    "source/compare-frozen.cjs": {
+      "sha256": "12ef3628176132f71413a7267aeca3fcef8b28fa62d2ff6fda8deb9fb70b8dbf",
+      "bytes": 2505
+    },
+    "source/default-acl.cjs": {
+      "sha256": "048e320511a7e307090e1dc8704c62fed576b2ed478a10fa4b16ac4db30826ad",
+      "bytes": 1437
+    },
+    "source/export-kit-binding.py": {
+      "sha256": "6ab4dee776fde943bb1e704d153c6759e1e6f68da732dae37ac0ac82ff1770ab",
+      "bytes": 8019
+    },
+    "source/run-default-acl.cjs": {
+      "sha256": "f82555a87a206fc8a9fdb167aa0d1930637ac6cbb48e5c809b0e90ad72c9e962",
+      "bytes": 6853
+    },
+    "source/validate-public-chain.py": {
+      "sha256": "d86da8067a51f8a3e77e20c5706745bd88259cd5a0ba5df86f49b2dfa4f5b420",
+      "bytes": 3736
+    }
+  }
+}
