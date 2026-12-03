@@ -1,0 +1,544 @@
+{
+  "kind": "INTERFACE_REDESIGN_UI_OBSERVATIONS",
+  "date": "2026-12-03",
+  "previewOrigin": "http://127.0.0.1:5182",
+  "releaseOriginUnchanged": "http://127.0.0.1:5174",
+  "checks": [
+    {
+      "page": "home",
+      "brokenImages": [],
+      "headerBottom": 76,
+      "heading": "Học một điều mới.Nhìn thấy mình tiến bộ.",
+      "height": 820,
+      "overflow": false,
+      "pageWidth": 360,
+      "width": 360
+    },
+    {
+      "page": "home",
+      "brokenImages": [],
+      "headerBottom": 76,
+      "heading": "Học một điều mới.Nhìn thấy mình tiến bộ.",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "home",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Học một điều mới.Nhìn thấy mình tiến bộ.",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 768,
+      "width": 768
+    },
+    {
+      "page": "home",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Học một điều mới.Nhìn thấy mình tiến bộ.",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 834,
+      "width": 834
+    },
+    {
+      "page": "home",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Học một điều mới.Nhìn thấy mình tiến bộ.",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 991,
+      "width": 991
+    },
+    {
+      "page": "home",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Học một điều mới.Nhìn thấy mình tiến bộ.",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 1024,
+      "width": 1024
+    },
+    {
+      "page": "home",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Học một điều mới.Nhìn thấy mình tiến bộ.",
+      "height": 900,
+      "overflow": false,
+      "pageWidth": 1440,
+      "width": 1440
+    },
+    {
+      "page": "catalog",
+      "brokenImages": [],
+      "headerBottom": 76,
+      "heading": "Khám phá điều bạnmuốn hiểu thêm.",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 360,
+      "width": 360
+    },
+    {
+      "page": "course",
+      "brokenImages": [],
+      "headerBottom": 76,
+      "heading": "Học Chủ động cùng EduTrack",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 360,
+      "width": 360
+    },
+    {
+      "page": "instructor",
+      "brokenImages": [],
+      "headerBottom": 76,
+      "heading": "Thống kê khóa học",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 360,
+      "width": 360
+    },
+    {
+      "page": "catalog",
+      "brokenImages": [],
+      "headerBottom": 76,
+      "heading": "Khám phá điều bạnmuốn hiểu thêm.",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "course",
+      "brokenImages": [],
+      "headerBottom": 76,
+      "heading": "Học Chủ động cùng EduTrack",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "instructor",
+      "brokenImages": [],
+      "headerBottom": 76,
+      "heading": "Thống kê khóa học",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "catalog",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Khám phá điều bạnmuốn hiểu thêm.",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 768,
+      "width": 768
+    },
+    {
+      "page": "course",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Học Chủ động cùng EduTrack",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 768,
+      "width": 768
+    },
+    {
+      "page": "instructor",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Thống kê khóa học",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 768,
+      "width": 768
+    },
+    {
+      "page": "catalog",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Khám phá điều bạnmuốn hiểu thêm.",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 834,
+      "width": 834
+    },
+    {
+      "page": "course",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Học Chủ động cùng EduTrack",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 834,
+      "width": 834
+    },
+    {
+      "page": "instructor",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Thống kê khóa học",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 834,
+      "width": 834
+    },
+    {
+      "page": "catalog",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Khám phá điều bạnmuốn hiểu thêm.",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 991,
+      "width": 991
+    },
+    {
+      "page": "course",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Học Chủ động cùng EduTrack",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 991,
+      "width": 991
+    },
+    {
+      "page": "instructor",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Thống kê khóa học",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 991,
+      "width": 991
+    },
+    {
+      "page": "catalog",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Khám phá điều bạnmuốn hiểu thêm.",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 1024,
+      "width": 1024
+    },
+    {
+      "page": "course",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Học Chủ động cùng EduTrack",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 1024,
+      "width": 1024
+    },
+    {
+      "page": "instructor",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Thống kê khóa học",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 1024,
+      "width": 1024
+    },
+    {
+      "page": "catalog",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Khám phá điều bạnmuốn hiểu thêm.",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 1440,
+      "width": 1440
+    },
+    {
+      "page": "course",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Học Chủ động cùng EduTrack",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 1440,
+      "width": 1440
+    },
+    {
+      "page": "instructor",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "Thống kê khóa học",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 1440,
+      "width": 1440
+    },
+    {
+      "page": "course-editor",
+      "brokenImages": [],
+      "headerBottom": 76,
+      "heading": "EDIT COURSE: Cơ sở Dữ liệu PostgreSQL và SQL",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 360,
+      "width": 360
+    },
+    {
+      "page": "login",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Chào mừng",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 360,
+      "width": 360
+    },
+    {
+      "page": "register",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Tạo tài khoản mới",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 360,
+      "width": 360
+    },
+    {
+      "page": "login",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Chào mừng",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "register",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Tạo tài khoản mới",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "login",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Chào mừng",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 768,
+      "width": 768
+    },
+    {
+      "page": "register",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Tạo tài khoản mới",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 768,
+      "width": 768
+    },
+    {
+      "page": "login",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Chào mừng",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 834,
+      "width": 834
+    },
+    {
+      "page": "register",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Tạo tài khoản mới",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 834,
+      "width": 834
+    },
+    {
+      "page": "login",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Chào mừng",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 991,
+      "width": 991
+    },
+    {
+      "page": "register",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Tạo tài khoản mới",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 991,
+      "width": 991
+    },
+    {
+      "page": "login",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Chào mừng",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 1024,
+      "width": 1024
+    },
+    {
+      "page": "register",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Tạo tài khoản mới",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 1024,
+      "width": 1024
+    },
+    {
+      "page": "login",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Chào mừng",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 1440,
+      "width": 1440
+    },
+    {
+      "page": "register",
+      "brokenImages": [],
+      "headerBottom": null,
+      "heading": "Tạo tài khoản mới",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 1440,
+      "width": 1440
+    },
+    {
+      "page": "student",
+      "brokenImages": [],
+      "headerBottom": 86,
+      "heading": "BẢNG ĐIỀU KHIỂN HỌC TẬP",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 834,
+      "width": 834
+    },
+    {
+      "page": "student",
+      "brokenImages": [],
+      "headerBottom": 76,
+      "heading": "BẢNG ĐIỀU KHIỂN HỌC TẬP",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "quiz-illustrative",
+      "overflow": true,
+      "pageWidth": 419,
+      "wide": [
+        {
+          "class": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 text-primary-foreground py-2 bg-blue-600 hover:bg-blue-700 font-bold px-10 h-12 text-base shadow-md hover:shadow-lg",
+          "tag": "BUTTON",
+          "text": "Nộp bài kiểm tra"
+        }
+      ],
+      "width": 360
+    },
+    {
+      "page": "quiz-illustrative-after-fix",
+      "overflow": false,
+      "pageWidth": 360,
+      "width": 360
+    },
+    {
+      "page": "quiz-result-illustrative",
+      "overflow": true,
+      "pageWidth": 546,
+      "width": 360
+    },
+    {
+      "page": "quiz-result-illustrative-after-fix",
+      "overflow": false,
+      "pageWidth": 360,
+      "width": 360
+    },
+    {
+      "page": "quiz-history-illustrative",
+      "overflow": false,
+      "pageWidth": 360,
+      "tableScrollable": true,
+      "width": 360
+    },
+    {
+      "page": "admin",
+      "brokenImages": [],
+      "headerBottom": 76,
+      "heading": "Thống kê khóa học",
+      "height": 844,
+      "overflow": false,
+      "pageWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "admin",
+      "heading": "Thống kê khóa học",
+      "height": 900,
+      "overflow": false,
+      "pageWidth": 1440,
+      "width": 1440
+    },
+    {
+      "page": "course-final",
+      "height": 600,
+      "overflow": false,
+      "pageWidth": 834,
+      "width": 834
+    }
+  ],
+  "interactionChecks": [
+    "Mobile menu click opens and navigation closes it",
+    "Keyboard Enter opens menu; Escape closes and returns focus",
+    "Catalog React search returned one real course; Design category returned one real course",
+    "Guest lesson selection preserves enrollment gate",
+    "Login from course returned to same course with real instructor account",
+    "Instructor/admin read real API data; Student dashboard read saved 50% progress",
+    "Student visit to instructor dashboard returned frontend 403",
+    "At 834x600 risk anchor scrolled page, filter remained clickable, sidebar top 104 versus header bottom 86",
+    "Last sidebar link remained clickable with its own overflow; route navigation returns scroll to top",
+    "Login/register validation messages next to fields; email Tab moved focus normally",
+    "Dialog on 834x600 fit at 640x267.5 with Close button available",
+    "Illustrative quiz uses strict local adapter; no backend requests, no real enroll/attempt/submit",
+    "Quiz action overflow and result heading overflow found at 360, then corrected; failed observations retained below",
+    "Quiz history scrolled within its region, without root overflow",
+    "FAQ expanded; logo navigation returned scrollY to zero"
+  ],
+  "limitations": [
+    "Checks use the existing Chrome browser engine, not cross-browser certification",
+    "Real preview points at existing local API; QA performed authentication and read-only product navigation, not enrollment/grading writes",
+    "Illustrative result is fixed fixture; not product grading evidence",
+    "Existing NFR-01/NFR-05 conclusions are unchanged"
+  ]
+}

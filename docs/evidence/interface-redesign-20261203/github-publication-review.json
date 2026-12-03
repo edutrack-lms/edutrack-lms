@@ -1,0 +1,24 @@
+{
+  "kind": "GITHUB_PUBLICATION_REVIEW",
+  "baseMain": "8e1c9bded1d24b3fac92c13b35ada993e1ff6d60",
+  "frontendTests": {
+    "passed": 89,
+    "failed": 0,
+    "skipped": 0
+  },
+  "typescriptAndViteBuild": "PASS",
+  "lint": {
+    "exitCode": 0,
+    "warnings": 11
+  },
+  "productAndAssetBytesMatchInitialPreview": true,
+  "newRegressionTest": {
+    "path": "frontend/src/tests/interface-discovery.test.js",
+    "sha256": "380cf53282c065bee6c4dfffc9abda49f0afbe98a938341320b566583acc983b"
+  },
+  "namedBusinessHandlersCompared": 21,
+  "namedBusinessHandlerChanges": 0,
+  "sourceManifestSha256": "4b1317498bc08b446429d6f591f7d85166e143eb82c3e7965973def241918d07",
+  "ciStatus": "AWAITING_PR_CHECKS",
+  "notes": "Local review before publication. GitHub CI and merge result are recorded in the PR; initial preview evidence remains unmodified."
+}

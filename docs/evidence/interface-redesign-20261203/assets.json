@@ -1,0 +1,47 @@
+[
+  {
+    "file": "collaboration.jpg",
+    "bytes": 102620,
+    "sha256": "945aad64785d7cccf7e31c7a30e85f1df8b5837af26704fa6f6d45eaf5f573de"
+  },
+  {
+    "file": "database.jpg",
+    "bytes": 183847,
+    "sha256": "edf5e014451e61475cd20cd2d316ab0eb450c804b567ec071db901fa96d7d1c6"
+  },
+  {
+    "file": "hero.jpg",
+    "bytes": 187085,
+    "sha256": "cde50c35c88f9bf0d64cecd02d6534252868ed0cc1af9fe36b3194ecb31e4a76"
+  },
+  {
+    "file": "html-project.jpg",
+    "bytes": 63963,
+    "sha256": "6e27843e7a8a8341681bb128e7a29c76ba8caba1422fda895443d63a9b2dcf86"
+  },
+  {
+    "file": "library.jpg",
+    "bytes": 167084,
+    "sha256": "5c7529ebad76f32b9809df21d3900adb9ea89e004891caa6e3dea79363a5dfa8"
+  },
+  {
+    "file": "programming.jpg",
+    "bytes": 62945,
+    "sha256": "1e2826bcbb21086194b92b6b1828302955af1666e9db4b0f8eb6f193cd4f50f5"
+  },
+  {
+    "file": "sql-project.jpg",
+    "bytes": 172961,
+    "sha256": "b029f64581954181e536af965ac337dfa95d107e9246908cd7e7cb502921fe5f"
+  },
+  {
+    "file": "study.jpg",
+    "bytes": 185488,
+    "sha256": "0f8e24d95dd66809b7b62df97819909439e632bb99df2f8138460053632643f8"
+  },
+  {
+    "file": "web.jpg",
+    "bytes": 82334,
+    "sha256": "5fb1f946c4cdd7f9329e7128d34a80ab884231c00b38f83c6542bab7358c33af"
+  }
+]

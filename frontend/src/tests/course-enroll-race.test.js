@@ -11,7 +11,7 @@ async function setup(t, api) {
   const { CourseDetail } = loadSource('pages/courses/CourseDetail.tsx', {
     '@/lib/api': { api },
     '@/store/authStore': { useAuthStore: () => ({ user: { id: 'student', role: 'student' } }) },
-    'react-router-dom': { useParams: () => ({ id }), useNavigate: () => () => {} },
+    'react-router-dom': { Link: ({ children, to }) => React.createElement('a', { href: to }, children), useParams: () => ({ id }), useNavigate: () => () => {} },
     '@/components/ui/button': { Button: ({ children, ...props }) => React.createElement('button', props, children) },
   });
   const view = await render(CourseDetail);

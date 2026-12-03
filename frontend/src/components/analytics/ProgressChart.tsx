@@ -27,12 +27,12 @@ export default function ProgressChart({
             label: 'Học viên',
             data: buckets.map((bucket) => bucket.count),
             backgroundColor: [
-              '#64748b',
-              '#93c5fd',
-              '#60a5fa',
-              '#2563eb',
-              '#15803d',
-              '#a1a1aa'
+              '#a5b8ad',
+              '#c4d8c7',
+              '#8daf9c',
+              '#176b55',
+              '#24523f',
+              '#b7ac96'
             ],
             borderRadius: 4
           }

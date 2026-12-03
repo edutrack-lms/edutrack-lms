@@ -138,7 +138,7 @@ export function InstructorDashboard() {
   }
 
   return (
-    <div className="mx-auto min-w-0 max-w-7xl py-4 space-y-6">
+    <div id="workspace-overview" className="instructor-dashboard mx-auto min-w-0 max-w-7xl py-4 space-y-6">
       <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div className="min-w-0">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
