@@ -10,11 +10,11 @@ interface CourseCoverProps {
 // Covers depend only on saved course metadata, so they also work offline.
 function themeFor(title: string, category?: string | null) {
   const text = `${title} ${category || ""}`.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
-  if (/react/.test(text)) return { start: "#082f49", end: "#0891b2", accent: "#67e8f9", label: "REACT", kind: "react" }
-  if (/python|du lieu|data|sql/.test(text)) return { start: "#172554", end: "#4f46e5", accent: "#c4b5fd", label: /sql|postgres/.test(text) ? "SQL & DATABASE" : "PYTHON", kind: "data" }
-  if (/design|thiet ke|figma|ui\/ux/.test(text)) return { start: "#701a75", end: "#e11d48", accent: "#fbcfe8", label: "UI / UX DESIGN", kind: "design" }
-  if (/web|html|css|javascript/.test(text)) return { start: "#064e3b", end: "#0d9488", accent: "#99f6e4", label: "WEB DEVELOPMENT", kind: "web" }
-  return { start: "#1e3a8a", end: "#7c3aed", accent: "#ddd6fe", label: "LEARN WITH EDUTRACK", kind: "book" }
+  if (/react/.test(text)) return { start: "#113a35", end: "#477c6d", accent: "#d2e9d3", label: "REACT", kind: "react" }
+  if (/python|du lieu|data|sql/.test(text)) return { start: "#253e36", end: "#829a83", accent: "#e5eddb", label: /sql|postgres/.test(text) ? "SQL & DATABASE" : "PYTHON", kind: "data" }
+  if (/design|thiet ke|figma|ui\/ux/.test(text)) return { start: "#534637", end: "#b09a7c", accent: "#f0e6d1", label: "UI / UX DESIGN", kind: "design" }
+  if (/web|html|css|javascript/.test(text)) return { start: "#0e493d", end: "#6d9980", accent: "#dbead4", label: "WEB DEVELOPMENT", kind: "web" }
+  return { start: "#183e32", end: "#55775f", accent: "#e6eeda", label: "LEARN WITH EDUTRACK", kind: "book" }
 }
 
 export function CourseCover({ title, category, image, className = "" }: CourseCoverProps) {

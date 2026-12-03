@@ -11,7 +11,7 @@ export function AdvancedBarChart({ labels, values, unit, percent = false }: {
     if (!canvas.current) return
     const chart = new Chart(canvas.current, {
       type: 'bar',
-      data: { labels, datasets: [{ label: unit, data: values, backgroundColor: '#2563eb', borderRadius: 4 }] },
+      data: { labels, datasets: [{ label: unit, data: values, backgroundColor: '#176b55', borderRadius: 4 }] },
       options: {
         responsive: true, maintainAspectRatio: false, animation: false,
         scales: { y: { beginAtZero: true, ...(percent ? { max: 100 } : {}), ticks: { precision: percent ? 2 : 0 }, title: { display: true, text: unit } } },

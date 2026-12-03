@@ -1,0 +1,263 @@
+{
+  "kind": "UNCOMMITTED_INTERFACE_SOURCE_MANIFEST",
+  "baseHead": "f3094fb9bb9dc543cd56bbe3f39db7ff11ee360f",
+  "branch": "codex/edutrack-study-glass-20261203",
+  "isReleaseArtifact": false,
+  "files": [
+    {
+      "path": "frontend/index.html",
+      "bytes": 638,
+      "sha256": "cc87215a0b418eb773cd1f5ccbeaa7db80a5a742998f3bfe5b6e417369db79e0"
+    },
+    {
+      "path": "frontend/interface-preview.html",
+      "bytes": 363,
+      "sha256": "2868a72f65fe8ed6bc2952e06f8db69a29cd61db64b5298b522663504442029c"
+    },
+    {
+      "path": "frontend/public/fonts/Inter-Variable.ttf",
+      "bytes": 876576,
+      "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+    },
+    {
+      "path": "frontend/public/fonts/OFL.txt",
+      "bytes": 4376,
+      "sha256": "5dd548d31a85f756e01d63e00d7faf1e324103ed3e9102fcbbabf2cc2db6dd39"
+    },
+    {
+      "path": "frontend/public/images/learning/SOURCES.md",
+      "bytes": 2905,
+      "sha256": "4b3532879e826de6d3979549a68e4da9efb07da53ff84c18c8cc106e550ff142"
+    },
+    {
+      "path": "frontend/public/images/learning/collaboration.jpg",
+      "bytes": 102620,
+      "sha256": "945aad64785d7cccf7e31c7a30e85f1df8b5837af26704fa6f6d45eaf5f573de"
+    },
+    {
+      "path": "frontend/public/images/learning/database.jpg",
+      "bytes": 183847,
+      "sha256": "edf5e014451e61475cd20cd2d316ab0eb450c804b567ec071db901fa96d7d1c6"
+    },
+    {
+      "path": "frontend/public/images/learning/hero.jpg",
+      "bytes": 187085,
+      "sha256": "cde50c35c88f9bf0d64cecd02d6534252868ed0cc1af9fe36b3194ecb31e4a76"
+    },
+    {
+      "path": "frontend/public/images/learning/html-project.jpg",
+      "bytes": 63963,
+      "sha256": "6e27843e7a8a8341681bb128e7a29c76ba8caba1422fda895443d63a9b2dcf86"
+    },
+    {
+      "path": "frontend/public/images/learning/library.jpg",
+      "bytes": 167084,
+      "sha256": "5c7529ebad76f32b9809df21d3900adb9ea89e004891caa6e3dea79363a5dfa8"
+    },
+    {
+      "path": "frontend/public/images/learning/programming.jpg",
+      "bytes": 62945,
+      "sha256": "1e2826bcbb21086194b92b6b1828302955af1666e9db4b0f8eb6f193cd4f50f5"
+    },
+    {
+      "path": "frontend/public/images/learning/sql-project.jpg",
+      "bytes": 172961,
+      "sha256": "b029f64581954181e536af965ac337dfa95d107e9246908cd7e7cb502921fe5f"
+    },
+    {
+      "path": "frontend/public/images/learning/study.jpg",
+      "bytes": 185488,
+      "sha256": "0f8e24d95dd66809b7b62df97819909439e632bb99df2f8138460053632643f8"
+    },
+    {
+      "path": "frontend/public/images/learning/web.jpg",
+      "bytes": 82334,
+      "sha256": "5fb1f946c4cdd7f9329e7128d34a80ab884231c00b38f83c6542bab7358c33af"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "bytes": 3951,
+      "sha256": "956ea0af3c6d2b6f11af6c49637be4b90e07bb42446a52aa147a961dbfc7e3b5"
+    },
+    {
+      "path": "frontend/src/components/CourseCover.tsx",
+      "bytes": 4267,
+      "sha256": "1834b2d911afc04c2382202bddca8be9b2a7b368babe2c350224d1fe2784f69f"
+    },
+    {
+      "path": "frontend/src/components/ProtectedRoute.tsx",
+      "bytes": 832,
+      "sha256": "59c67705471a753e9f9eec04f15c17d3d66ff33722aa401168dfc7fb26318846"
+    },
+    {
+      "path": "frontend/src/components/analytics/AdvancedBarChart.tsx",
+      "bytes": 1083,
+      "sha256": "e37f537898d80617b9651d48bab619897b8dcacafa76be4756895887bc600a71"
+    },
+    {
+      "path": "frontend/src/components/analytics/ProgressChart.tsx",
+      "bytes": 1564,
+      "sha256": "4af36dd8d1fa76e370ae533d638cc40bd08c0973a3e87d365089bd38cc1ced8a"
+    },
+    {
+      "path": "frontend/src/components/analytics/RiskStudentsPanel.tsx",
+      "bytes": 5131,
+      "sha256": "f5633c7b03f2e992b9eb66e2841be2c6eb36402bfd111fc24dec05c1c4874664"
+    },
+    {
+      "path": "frontend/src/components/design/AuthFrame.tsx",
+      "bytes": 1304,
+      "sha256": "de0eb877f441101b3b8c47f3fa12416a31e543a01607c848c3f7c1344e794a91"
+    },
+    {
+      "path": "frontend/src/components/design/Brand.tsx",
+      "bytes": 359,
+      "sha256": "096e36ee0c9da7f22c26362b696ea3c7f8540085cbd267d1dba54592cff216e4"
+    },
+    {
+      "path": "frontend/src/components/design/CourseCard.tsx",
+      "bytes": 1673,
+      "sha256": "9d684e4927139b5f245158f04788de162ac02ece893a06b11f964656312c908c"
+    },
+    {
+      "path": "frontend/src/components/design/RouteViewport.tsx",
+      "bytes": 1139,
+      "sha256": "a70021c17fa15d8a6fe238f3ffc8bd410310986a83d36f1aa5a68114b4d409b1"
+    },
+    {
+      "path": "frontend/src/components/design/SiteFooter.tsx",
+      "bytes": 1205,
+      "sha256": "bd645ddc4d685c4c04cafbde9d8e24424de6bcc9fbd64087aad300755fe2fa28"
+    },
+    {
+      "path": "frontend/src/components/design/SiteHeader.tsx",
+      "bytes": 4821,
+      "sha256": "d55b9e7f05a6278074aed8db820b6b7656a4ab2d1e3c9f9eba881029a8dfc82a"
+    },
+    {
+      "path": "frontend/src/components/design/StatePage.tsx",
+      "bytes": 910,
+      "sha256": "2974ad7677f0e1b06bbf5871525a624e60207055cb692b93c903f4f421cdb2d0"
+    },
+    {
+      "path": "frontend/src/components/design/WorkspaceLayout.tsx",
+      "bytes": 2869,
+      "sha256": "6cd4d87caf095e01959233007845d1b2c29acea7e4e5f2907ce49bf0effee2d4"
+    },
+    {
+      "path": "frontend/src/components/quiz/QuizEditor.tsx",
+      "bytes": 23103,
+      "sha256": "2d563dff7d0f44e656935b95eacd5fef6f9613cbbdc4407d876e78ac572e6633"
+    },
+    {
+      "path": "frontend/src/components/quiz/QuizPlayer.tsx",
+      "bytes": 34472,
+      "sha256": "167e56b1073ab5100940aacabd8eb84089c47f615a99ae9c8f0aabd8bd795d9e"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "bytes": 48825,
+      "sha256": "fb95351352b6892d3ac6e0b35ebc00689a71a77d242d43b6f12064aebe15cea5"
+    },
+    {
+      "path": "frontend/src/layouts/AdminLayout.tsx",
+      "bytes": 131,
+      "sha256": "c4ac5c5f09d8ff71e558d046d8593c558d7deec9d3623f169a738369831d76d5"
+    },
+    {
+      "path": "frontend/src/layouts/InstructorLayout.tsx",
+      "bytes": 136,
+      "sha256": "8f9851e72a9ef4ce8ca5fd7b44c393b1b31b51850f911d8d853ac5a7d98f5f99"
+    },
+    {
+      "path": "frontend/src/layouts/PublicLayout.tsx",
+      "bytes": 324,
+      "sha256": "32977de3cc5b924bed6bf7beb6e916d98100a5236ea9f670b2c8e4e946db1182"
+    },
+    {
+      "path": "frontend/src/layouts/StudentLayout.tsx",
+      "bytes": 133,
+      "sha256": "8ffd65587c28911fb8c2c2d8241d9222f6284b7f9e7b2677148d5715f567a3f5"
+    },
+    {
+      "path": "frontend/src/lib/coursePhotos.ts",
+      "bytes": 587,
+      "sha256": "211d93ad4af957570ec9a78e0f25d64f906016a89aab703e811a51ab3d70a5d7"
+    },
+    {
+      "path": "frontend/src/pages/Home.tsx",
+      "bytes": 15524,
+      "sha256": "62e95c94d0a90cebaa77351c8b79007b71fe70d740289ce780f4b504ac06262c"
+    },
+    {
+      "path": "frontend/src/pages/auth/Login.tsx",
+      "bytes": 10125,
+      "sha256": "b6cee5eb180ab47a919250fdb6ce08a49250bbf69df45b0addbc7caafaca5e30"
+    },
+    {
+      "path": "frontend/src/pages/auth/Register.tsx",
+      "bytes": 7563,
+      "sha256": "1c54b8b04dd38c205c3871ede9c2a0c4a27e85218e1d4bbc0f5340e502d6d2d6"
+    },
+    {
+      "path": "frontend/src/pages/courses/CourseCatalog.tsx",
+      "bytes": 7317,
+      "sha256": "8a478e43056d8d35bf037f2348f12665e39770fcc25d646686a5606668d42889"
+    },
+    {
+      "path": "frontend/src/pages/courses/CourseDetail.tsx",
+      "bytes": 20532,
+      "sha256": "e6098a5504f72a050b260b8256af3419a6f877c1b595c88dcbff0b27d6a44840"
+    },
+    {
+      "path": "frontend/src/pages/instructor/CourseEditor.tsx",
+      "bytes": 15338,
+      "sha256": "d9c7ed4ae42d4cd9b8ab1eb951f7f9b4684290e77290538a5fb63377477b8d80"
+    },
+    {
+      "path": "frontend/src/pages/instructor/InstructorCourses.tsx",
+      "bytes": 4232,
+      "sha256": "42df5a4edc1d08d387466caa2ba452d1f6f778eafe2a5a2858f03a1017c6ba81"
+    },
+    {
+      "path": "frontend/src/pages/instructor/InstructorDashboard.tsx",
+      "bytes": 16901,
+      "sha256": "31efed090476cf4675894e6bfb0fe21f06b3f81fbd71b1e644db1d55765ef5c7"
+    },
+    {
+      "path": "frontend/src/pages/student/StudentDashboard.tsx",
+      "bytes": 14666,
+      "sha256": "4c2d1e4f20d53f6caa766e0120fc7c5319d7cd711b3bd02fee1e571000baee56"
+    },
+    {
+      "path": "frontend/src/tests/course-enroll-polish.test.js",
+      "bytes": 4102,
+      "sha256": "d905178b5ef1098a7cd22e046439fe25776b8e8efbdf7cb83411969f4be51ff2"
+    },
+    {
+      "path": "frontend/src/tests/course-enroll-race.test.js",
+      "bytes": 4926,
+      "sha256": "8482705839d21dd589c5de226c1cdbe660ee17360c05eb469cca89a22f234c78"
+    },
+    {
+      "path": "frontend/src/tests/interface-preview.tsx",
+      "bytes": 5209,
+      "sha256": "ab9e7cb50dc61c7f115231667f0409300c45d8265611c16edbecd278abac7677"
+    },
+    {
+      "path": "frontend/src/tests/quiz-engine-ui.test.js",
+      "bytes": 31506,
+      "sha256": "734270d39410ed33affe82f2c4621cce1a21cf5906605bb68e795e9aea33cd9c"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "bytes": 535,
+      "sha256": "523a01262dd51c0d15701fe2ec3ac31ee4f880c90136509a9cf8a9192f495422"
+    },
+    {
+      "path": "scripts/run-interface-preview.sh",
+      "bytes": 321,
+      "sha256": "0e19ca96e436f6077a67caf51896b602413a6a469be718b8f5d956a89ccbf28b"
+    }
+  ]
+}

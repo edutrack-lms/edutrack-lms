@@ -10,4 +10,10 @@ export default defineConfig({
       "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
+  // Opt-in local preview proxy; production API configuration is unchanged.
+  ...(process.env.EDUTRACK_PREVIEW_API_TARGET ? {
+    server: {
+      proxy: { '/api': { target: process.env.EDUTRACK_PREVIEW_API_TARGET, changeOrigin: false } },
+    },
+  } : {}),
 })

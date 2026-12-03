@@ -1,119 +1,133 @@
-import { useState, useEffect } from "react"
-import { api } from "@/lib/api"
-import type { MyCourse, MyCoursePage } from "@/types/quiz"
-import { useAuthStore } from "@/store/authStore"
-import { Link } from "react-router-dom"
-import { 
-  GraduationCap, 
-  BookOpen, 
-  CheckCircle2, 
-  Clock, 
-  ChevronLeft, 
-  ChevronRight, 
-  Loader2, 
-  AlertCircle, 
-  ArrowRight 
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useState, useEffect } from "react";
+import { api } from "@/lib/api";
+import type { MyCourse, MyCoursePage } from "@/types/quiz";
+import { useAuthStore } from "@/store/authStore";
+import { Link } from "react-router-dom";
+import {
+  GraduationCap,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  AlertCircle,
+  ArrowRight,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function StudentDashboard() {
-  const { user } = useAuthStore()
-  const [courses, setCourses] = useState<MyCourse[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  const [page, setPage] = useState(1)
-  const [total, setTotal] = useState(0)
-  const limit = 10
+  const { user } = useAuthStore();
+  const [courses, setCourses] = useState<MyCourse[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const limit = 10;
 
-  const [stats, setStats] = useState<{ total: number; completed: number; inProgress: number }>({
+  const [stats, setStats] = useState<{
+    total: number;
+    completed: number;
+    inProgress: number;
+  }>({
     total: 0,
     completed: 0,
     inProgress: 0,
-  })
+  });
 
   // 1. Tải số liệu thống kê tổng thể toàn bộ khóa học đã ghi danh (xử lý toàn bộ các trang nếu > 100)
   useEffect(() => {
-    let isCurrent = true
+    let isCurrent = true;
 
     const fetchAllCoursesForStats = async () => {
       try {
-        const firstRes = await api.get('/me/courses', { params: { page: 1, limit: 100 } })
-        if (!isCurrent) return
-        let allItems: MyCourse[] = firstRes.data?.items || []
-        const totalCount = firstRes.data?.total ?? allItems.length
-        const totalPages = Math.ceil(totalCount / 100)
+        const firstRes = await api.get("/me/courses", {
+          params: { page: 1, limit: 100 },
+        });
+        if (!isCurrent) return;
+        let allItems: MyCourse[] = firstRes.data?.items || [];
+        const totalCount = firstRes.data?.total ?? allItems.length;
+        const totalPages = Math.ceil(totalCount / 100);
 
         if (totalPages > 1) {
-          const promises = []
+          const promises = [];
           for (let p = 2; p <= totalPages; p++) {
-            promises.push(api.get('/me/courses', { params: { page: p, limit: 100 } }))
+            promises.push(
+              api.get("/me/courses", { params: { page: p, limit: 100 } }),
+            );
           }
-          const results = await Promise.all(promises)
-          if (!isCurrent) return
+          const results = await Promise.all(promises);
+          if (!isCurrent) return;
           for (const r of results) {
-            const pageItems: MyCourse[] = r.data?.items || []
-            allItems = allItems.concat(pageItems)
+            const pageItems: MyCourse[] = r.data?.items || [];
+            allItems = allItems.concat(pageItems);
           }
         }
 
-        const completedCount = allItems.filter(c => c.courseProgress?.completed).length
-        const inProgressCount = Math.max(0, totalCount - completedCount)
+        const completedCount = allItems.filter(
+          (c) => c.courseProgress?.completed,
+        ).length;
+        const inProgressCount = Math.max(0, totalCount - completedCount);
         setStats({
           total: totalCount,
           completed: completedCount,
           inProgress: inProgressCount,
-        })
+        });
       } catch (err) {
-        console.error("Lỗi tải thống kê tổng quan My Courses:", err)
+        console.error("Lỗi tải thống kê tổng quan My Courses:", err);
       }
-    }
+    };
 
-    fetchAllCoursesForStats()
+    fetchAllCoursesForStats();
 
     return () => {
-      isCurrent = false
-    }
-  }, [])
+      isCurrent = false;
+    };
+  }, []);
 
   // 2. Tải danh sách phân trang hiển thị ở bảng
   useEffect(() => {
-    let isCurrent = true
-    setIsLoading(true)
-    setErrorMessage(null)
+    let isCurrent = true;
+    setIsLoading(true);
+    setErrorMessage(null);
 
-    api.get('/me/courses', { params: { page, limit } })
+    api
+      .get("/me/courses", { params: { page, limit } })
       .then((res) => {
-        if (!isCurrent) return
-        const data: MyCoursePage = res.data
-        setCourses(data.items || [])
-        setTotal(data.total || 0)
+        if (!isCurrent) return;
+        const data: MyCoursePage = res.data;
+        setCourses(data.items || []);
+        setTotal(data.total || 0);
       })
       .catch((err) => {
-        if (!isCurrent) return
-        console.error("Lỗi tải My Courses:", err)
-        setErrorMessage("Không thể tải danh sách khóa học của bạn. Vui lòng thử lại sau.")
+        if (!isCurrent) return;
+        console.error("Lỗi tải My Courses:", err);
+        setErrorMessage(
+          "Không thể tải danh sách khóa học của bạn. Vui lòng thử lại sau.",
+        );
       })
       .finally(() => {
-        if (isCurrent) setIsLoading(false)
-      })
+        if (isCurrent) setIsLoading(false);
+      });
 
     return () => {
-      isCurrent = false
-    }
-  }, [page])
+      isCurrent = false;
+    };
+  }, [page]);
 
-  const totalPages = Math.max(1, Math.ceil(total / limit))
+  const totalPages = Math.max(1, Math.ceil(total / limit));
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
-      
+    <div className="student-dashboard container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
       {/* 1. Tiêu đề Dashboard */}
       <div className="mb-8">
         <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
           BẢNG ĐIỀU KHIỂN HỌC TẬP
         </h1>
         <p className="text-gray-600 mt-1">
-          Xin chào <strong className="text-blue-700">{user?.name || "Học viên"}</strong>, theo dõi tiến độ học tập và điểm số các bài kiểm tra của bạn.
+          Xin chào{" "}
+          <strong className="text-blue-700">{user?.name || "Học viên"}</strong>,
+          theo dõi tiến độ học tập và điểm số các bài kiểm tra của bạn.
         </p>
       </div>
 
@@ -124,8 +138,12 @@ export function StudentDashboard() {
             <BookOpen className="h-7 w-7" />
           </div>
           <div>
-            <span className="text-xs text-gray-500 uppercase font-semibold block">Đã đăng ký</span>
-            <span className="text-2xl font-extrabold text-gray-900">{stats.total || total} khóa</span>
+            <span className="text-xs text-gray-500 uppercase font-semibold block">
+              Đã đăng ký
+            </span>
+            <span className="text-2xl font-extrabold text-gray-900">
+              {stats.total || total} khóa
+            </span>
           </div>
         </div>
 
@@ -134,8 +152,12 @@ export function StudentDashboard() {
             <Clock className="h-7 w-7" />
           </div>
           <div>
-            <span className="text-xs text-gray-500 uppercase font-semibold block">Đang học</span>
-            <span className="text-2xl font-extrabold text-gray-900">{stats.inProgress} khóa</span>
+            <span className="text-xs text-gray-500 uppercase font-semibold block">
+              Đang học
+            </span>
+            <span className="text-2xl font-extrabold text-gray-900">
+              {stats.inProgress} khóa
+            </span>
           </div>
         </div>
 
@@ -144,8 +166,12 @@ export function StudentDashboard() {
             <CheckCircle2 className="h-7 w-7" />
           </div>
           <div>
-            <span className="text-xs text-gray-500 uppercase font-semibold block">Đã hoàn thành</span>
-            <span className="text-2xl font-extrabold text-green-700">{stats.completed} khóa</span>
+            <span className="text-xs text-gray-500 uppercase font-semibold block">
+              Đã hoàn thành
+            </span>
+            <span className="text-2xl font-extrabold text-green-700">
+              {stats.completed} khóa
+            </span>
           </div>
         </div>
       </div>
@@ -159,17 +185,24 @@ export function StudentDashboard() {
               Khóa học của tôi (My Courses)
             </h2>
           </div>
-          <Link to="/courses">
-            <Button variant="outline" size="sm" className="font-semibold text-blue-600 border-blue-200 hover:bg-blue-50">
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="font-semibold text-blue-600 border-blue-200 hover:bg-blue-50"
+          >
+            <Link to="/courses">
               Khám phá thêm khóa học <ArrowRight className="h-4 w-4 ml-1" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
 
         {isLoading ? (
           <div className="py-24 text-center">
             <Loader2 className="h-10 w-10 animate-spin text-blue-600 mx-auto mb-3" />
-            <p className="text-gray-500 font-medium">Đang tải dữ liệu tiến độ...</p>
+            <p className="text-gray-500 font-medium">
+              Đang tải dữ liệu tiến độ...
+            </p>
           </div>
         ) : errorMessage ? (
           <div className="p-8 text-center bg-red-50">
@@ -179,17 +212,30 @@ export function StudentDashboard() {
         ) : courses.length === 0 ? (
           <div className="py-20 text-center px-4">
             <BookOpen className="h-12 w-12 text-gray-300 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-gray-700 mb-1">Bạn chưa đăng ký khóa học nào</h3>
-            <p className="text-gray-500 text-sm mb-6">Hãy tham khảo danh mục khóa học để bắt đầu học tập ngay hôm nay.</p>
-            <Link to="/courses">
-              <Button className="bg-blue-600 hover:bg-blue-700 font-semibold px-6">
-                Khám phá khóa học
-              </Button>
-            </Link>
+            <h3 className="text-lg font-bold text-gray-700 mb-1">
+              Bạn chưa đăng ký khóa học nào
+            </h3>
+            <p className="text-gray-500 text-sm mb-6">
+              Hãy tham khảo danh mục khóa học để bắt đầu học tập ngay hôm nay.
+            </p>
+            <Button
+              asChild
+              className="bg-blue-600 hover:bg-blue-700 font-semibold px-6"
+            >
+              <Link to="/courses">Khám phá khóa học</Link>
+            </Button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table data-testid="my-courses-table" className="w-full text-left border-collapse">
+          <div
+            role="region"
+            aria-label="Khóa học đã đăng ký"
+            tabIndex={0}
+            className="overflow-x-auto"
+          >
+            <table
+              data-testid="my-courses-table"
+              className="w-full text-left border-collapse"
+            >
               <thead>
                 <tr className="border-b bg-slate-100/70 text-xs text-gray-600 uppercase font-semibold">
                   <th className="py-3.5 px-6">Tên khóa học</th>
@@ -201,32 +247,43 @@ export function StudentDashboard() {
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
                 {courses.map((course) => {
-                  const percent = course.courseProgress?.percent ?? 0
-                  const isCompleted = course.courseProgress?.completed === true
-                  const reqCount = course.courseProgress?.requiredLessons ?? 0
-                  const compCount = course.courseProgress?.completedLessons ?? 0
+                  const percent = course.courseProgress?.percent ?? 0;
+                  const isCompleted = course.courseProgress?.completed === true;
+                  const reqCount = course.courseProgress?.requiredLessons ?? 0;
+                  const compCount =
+                    course.courseProgress?.completedLessons ?? 0;
 
                   return (
-                    <tr key={course.id} className="hover:bg-slate-50/80 transition-colors">
+                    <tr
+                      key={course.id}
+                      className="hover:bg-slate-50/80 transition-colors"
+                    >
                       <td className="py-4 px-6 font-bold text-gray-900">
-                        <Link to={`/courses/${course.id}`} className="hover:text-blue-600 transition-colors">
+                        <Link
+                          to={`/courses/${course.id}`}
+                          className="hover:text-blue-600 transition-colors"
+                        >
                           {course.title}
                         </Link>
                       </td>
-                      
+
                       {/* Cột tiến độ với thanh progress bar CSS */}
                       <td className="py-4 px-6">
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-bold text-gray-800">{percent}%</span>
+                            <span className="font-bold text-gray-800">
+                              {percent}%
+                            </span>
                             <span className="text-gray-500">
                               {compCount} / {reqCount} bài bắt buộc
                             </span>
                           </div>
                           <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
-                            <div 
-                              className={`h-full transition-all duration-300 ${isCompleted ? 'bg-green-500' : 'bg-blue-600'}`}
-                              style={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
+                            <div
+                              className={`h-full transition-all duration-300 ${isCompleted ? "bg-green-500" : "bg-blue-600"}`}
+                              style={{
+                                width: `${Math.min(100, Math.max(0, percent))}%`,
+                              }}
                             />
                           </div>
                         </div>
@@ -240,11 +297,15 @@ export function StudentDashboard() {
                               {course.latestQuizResult.score} / 100
                             </span>
                             <span className="block text-xs text-gray-400 mt-0.5">
-                              {new Date(course.latestQuizResult.submittedAt).toLocaleDateString('vi-VN')}
+                              {new Date(
+                                course.latestQuizResult.submittedAt,
+                              ).toLocaleDateString("vi-VN")}
                             </span>
                           </div>
                         ) : (
-                          <span className="text-xs text-gray-400 italic">Chưa làm quiz</span>
+                          <span className="text-xs text-gray-400 italic">
+                            Chưa làm quiz
+                          </span>
                         )}
                       </td>
 
@@ -252,7 +313,8 @@ export function StudentDashboard() {
                       <td className="py-4 px-6">
                         {isCompleted ? (
                           <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800">
-                            <CheckCircle2 className="h-3.5 w-3.5 mr-1" /> Hoàn thành
+                            <CheckCircle2 className="h-3.5 w-3.5 mr-1" /> Hoàn
+                            thành
                           </span>
                         ) : (
                           <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
@@ -263,14 +325,16 @@ export function StudentDashboard() {
 
                       {/* Thao tác */}
                       <td className="py-4 px-6 text-right">
-                        <Link to={`/courses/${course.id}`}>
-                          <Button size="sm" className="bg-blue-600 hover:bg-blue-700 font-semibold">
-                            Tiếp tục học
-                          </Button>
-                        </Link>
+                        <Button
+                          asChild
+                          size="sm"
+                          className="bg-blue-600 hover:bg-blue-700 font-semibold"
+                        >
+                          <Link to={`/courses/${course.id}`}>Tiếp tục học</Link>
+                        </Button>
                       </td>
                     </tr>
-                  )
+                  );
                 })}
               </tbody>
             </table>
@@ -284,22 +348,26 @@ export function StudentDashboard() {
               Hiển thị {courses.length} / {total} khóa học
             </span>
             <div className="flex items-center gap-2">
-              <Button 
-                variant="outline" 
-                size="icon" 
+              <Button
+                variant="outline"
+                size="icon"
                 className="h-8 w-8"
+                aria-label="Trang khóa học đã đăng ký trước"
                 disabled={page <= 1}
-                onClick={() => setPage(p => Math.max(1, p - 1))}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
                 <ChevronLeft className="h-4 w-4" />
               </Button>
-              <span className="text-xs font-bold px-2">Trang {page} / {totalPages}</span>
-              <Button 
-                variant="outline" 
-                size="icon" 
+              <span className="text-xs font-bold px-2">
+                Trang {page} / {totalPages}
+              </span>
+              <Button
+                variant="outline"
+                size="icon"
                 className="h-8 w-8"
+                aria-label="Trang khóa học đã đăng ký sau"
                 disabled={page >= totalPages}
-                onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               >
                 <ChevronRight className="h-4 w-4" />
               </Button>
@@ -307,7 +375,6 @@ export function StudentDashboard() {
           </div>
         )}
       </div>
-
     </div>
-  )
+  );
 }

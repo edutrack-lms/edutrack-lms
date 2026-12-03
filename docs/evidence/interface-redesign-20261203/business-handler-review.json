@@ -1,0 +1,31 @@
+{
+  "kind": "SEMANTIC_AST_COMPARISON_TO_MAIN",
+  "results": [
+    {
+      "file": "frontend/src/components/quiz/QuizPlayer.tsx",
+      "handlersCompared": 4,
+      "changed": []
+    },
+    {
+      "file": "frontend/src/components/quiz/QuizEditor.tsx",
+      "handlersCompared": 9,
+      "changed": []
+    },
+    {
+      "file": "frontend/src/pages/courses/CourseDetail.tsx",
+      "handlersCompared": 4,
+      "changed": []
+    },
+    {
+      "file": "frontend/src/pages/instructor/CourseEditor.tsx",
+      "handlersCompared": 4,
+      "changed": []
+    },
+    {
+      "file": "frontend/src/pages/student/StudentDashboard.tsx",
+      "handlersCompared": 0,
+      "changed": []
+    }
+  ],
+  "note": "AST comparison ignores formatting and string quote style. Covers named existing handlers, not every possible behavior."
+}

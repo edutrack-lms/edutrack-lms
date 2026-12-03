@@ -12,7 +12,7 @@ export function RiskStudentsPanel({ courseId }: { courseId: string }) {
   const [filter, setFilter] = useState<RiskFilter>('ALL')
   const resource = useAdvancedResource(useCallback(signal => advancedAnalyticsClient.riskStudents(courseId, page, filter, signal), [courseId, page, filter]))
   const data = resource.data
-  return <section aria-label="Cảnh báo học viên" className="min-w-0 space-y-3">
+  return <section id="workspace-risk" aria-label="Cảnh báo học viên" className="min-w-0 space-y-3">
     <div className="flex flex-wrap items-center gap-3">
       <label htmlFor="risk-level" className="text-sm font-semibold">Mức cảnh báo</label>
       <select id="risk-level" data-testid="risk-level-filter" value={filter} className="max-w-full rounded-md border bg-white px-3 py-2 text-sm" onChange={e => { setFilter(e.target.value as RiskFilter); setPage(1) }}>

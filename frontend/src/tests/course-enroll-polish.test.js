@@ -8,7 +8,7 @@ async function setup(t, api, user = { id: 'student', role: 'student' }) {
   const navigations = [];
   const { CourseDetail } = loadSource('pages/courses/CourseDetail.tsx', {
     '@/lib/api': { api }, '@/store/authStore': { useAuthStore: () => ({ user }) },
-    'react-router-dom': { useParams: () => ({ id }), useNavigate: () => (...args) => navigations.push(args) },
+    'react-router-dom': { Link: ({ children, to }) => React.createElement('a', { href: to }, children), useParams: () => ({ id }), useNavigate: () => (...args) => navigations.push(args) },
     '@/components/ui/button': { Button: ({ children, ...props }) => React.createElement('button', props, children) },
   });
   const view = await render(CourseDetail);

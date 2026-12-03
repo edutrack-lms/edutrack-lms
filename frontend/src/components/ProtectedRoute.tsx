@@ -1,5 +1,6 @@
 import { Navigate, Outlet } from "react-router-dom"
 import { useAuthStore, type Role } from "@/store/authStore"
+import { StatePage } from '@/components/design/StatePage'
 
 interface ProtectedRouteProps {
   allowedRoles: Role[]
@@ -16,10 +17,7 @@ export function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
   // 2. Không có quyền -> hiển thị màn hình báo lỗi 403
   if (!allowedRoles.includes(user.role)) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50">
-        <h1 className="text-4xl font-bold text-red-500 mb-4">403</h1>
-        <p className="text-lg text-gray-700">Bạn không có quyền truy cập trang này.</p>
-      </div>
+      <StatePage code="403" title="Bạn không có quyền truy cập trang này." description="Hãy trở lại thư viện hoặc đăng nhập bằng tài khoản có vai trò phù hợp." />
     )
   }
 

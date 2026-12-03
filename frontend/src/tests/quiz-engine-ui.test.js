@@ -602,6 +602,7 @@ test('Component Test (CourseCatalog): Bấm nút "Thử lại" kích hoạt gọ
       },
     },
     'react-router-dom': {
+      useSearchParams: () => [new URLSearchParams()],
       Link: ({ children, ...props }) => React.createElement('a', props, children),
     },
   });
