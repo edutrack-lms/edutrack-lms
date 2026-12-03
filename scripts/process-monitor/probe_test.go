@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 )
 
@@ -119,5 +120,108 @@ func TestRootNameMismatchCannotLabelOtherProcessAsDB(t *testing.T) {
 	d, pid := procFixture(t)
 	if _, e := capture(d, pid, "k6", false); e == nil || e.Error() != "ROOT_NAME_MISMATCH" {
 		t.Fatalf("mismatch accepted: %v", e)
+	}
+}
+
+func TestDepartedProcessIsDistinguishedFromUnreadableStat(t *testing.T) {
+	d, pid := procFixture(t)
+	original := readFile
+	defer func() { readFile = original }()
+	for _, tc := range []struct {
+		cause error
+		want  string
+	}{
+		{os.ErrNotExist, "PROCESS_DEPARTED_BEFORE_STAT"},
+		{os.ErrPermission, "STAT_UNAVAILABLE"},
+	} {
+		readFile = func(p string) ([]byte, error) {
+			if strings.HasSuffix(p, "/stat") {
+				return nil, &os.PathError{Op: "open", Path: p, Err: tc.cause}
+			}
+			return original(p)
+		}
+		if _, err := readProcess(d, pid); err == nil || err.Error() != tc.want {
+			t.Fatalf("wanted %s, got %v", tc.want, err)
+		}
+	}
+}
+
+func TestDepartureDuringReadDoesNotConcealPermissionFailure(t *testing.T) {
+	d, pid := procFixture(t)
+	original := readFile
+	defer func() { readFile = original }()
+	for _, tc := range []struct {
+		file  string
+		cause error
+		want  string
+	}{
+		{"status", os.ErrNotExist, "PROCESS_DEPARTED_DURING_STATUS"},
+		{"status", os.ErrPermission, "STATUS_UNAVAILABLE"},
+		{"second-stat", os.ErrNotExist, "PROCESS_DEPARTED_DURING_SAMPLE"},
+		{"second-stat", os.ErrPermission, "PROCESS_LEFT_DURING_SAMPLE"},
+	} {
+		reads := 0
+		readFile = func(p string) ([]byte, error) {
+			if strings.HasSuffix(p, "/stat") {
+				reads++
+			}
+			if (tc.file == "status" && strings.HasSuffix(p, "/status")) || (tc.file == "second-stat" && strings.HasSuffix(p, "/stat") && reads == 2) {
+				return nil, &os.PathError{Op: "open", Path: p, Err: tc.cause}
+			}
+			return original(p)
+		}
+		if _, err := readProcess(d, pid); err == nil || err.Error() != tc.want {
+			t.Fatalf("wanted %s, got %v", tc.want, err)
+		}
+	}
+}
+
+func TestDepartedCensusEntryRemainsAnExplicitOmission(t *testing.T) {
+	d, _ := procFixture(t)
+	if err := os.Mkdir(filepath.Join(d, "2147483001"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	s, err := capture(d, 0, "", true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(s.CensusErrors) != 1 || s.CensusErrors[0].Reason != "PROCESS_DEPARTED_BEFORE_STAT" {
+		t.Fatalf("departure erased or relabelled: %+v", s.CensusErrors)
+	}
+	if len(s.Processes) != 1 {
+		t.Fatalf("invented a departed process or its memory: %+v", s.Processes)
+	}
+}
+
+func TestENOENTAloneCannotConcealVisibleOrUncertainPID(t *testing.T) {
+	d, pid := procFixture(t)
+	originalRead, originalCheck := readFile, checkPIDExistence
+	defer func() { readFile = originalRead; checkPIDExistence = originalCheck }()
+	readFile = func(p string) ([]byte, error) {
+		if strings.HasSuffix(p, "/stat") {
+			return nil, &os.PathError{Op: "open", Path: p, Err: os.ErrNotExist}
+		}
+		return originalRead(p)
+	}
+	for _, result := range []error{nil, syscall.EPERM, syscall.EINVAL} {
+		checkPIDExistence = func(int) error { return result }
+		if _, err := readProcess(d, pid); err == nil || err.Error() != "STAT_UNAVAILABLE" {
+			t.Fatalf("uncertain PID accepted as departed: %v", err)
+		}
+	}
+	checkPIDExistence = func(int) error { return syscall.ESRCH }
+	if _, err := readProcess(d, pid); err == nil || err.Error() != "PROCESS_DEPARTED_BEFORE_STAT" {
+		t.Fatalf("confirmed missing PID not classified: %v", err)
+	}
+}
+
+func TestExistenceProbeNeverTargetsProcessGroups(t *testing.T) {
+	original := checkPIDExistence
+	defer func() { checkPIDExistence = original }()
+	checkPIDExistence = func(int) error { t.Fatal("process group probe called"); return nil }
+	for _, pid := range []int{0, -1, -20} {
+		if confirmedDeparture(pid, os.ErrNotExist) {
+			t.Fatal("process group classified")
+		}
 	}
 }

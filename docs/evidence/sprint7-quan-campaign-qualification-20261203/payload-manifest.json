@@ -1,0 +1,106 @@
+{
+  "files": [
+    {
+      "file": "after.json",
+      "bytes": 37838,
+      "sha256": "a9c4482c983cae280b6488f7260225eb52569ec2dea716858f744ddd4332a4b4"
+    },
+    {
+      "file": "assessment.json",
+      "bytes": 2648,
+      "sha256": "8a17bd3168f61bf16cf94b08ce7d305b44599584c0034e6367a32cbcc6def00b"
+    },
+    {
+      "file": "before.json",
+      "bytes": 37847,
+      "sha256": "e8199462687895c96357c6e2df37fae7c0cc920364a53ccba5db455a45ff312f"
+    },
+    {
+      "file": "collector-build.json",
+      "bytes": 2626,
+      "sha256": "decc8583f12e8b21afbaf22177fb499049ab1a307af42a7489e44c7187476da4"
+    },
+    {
+      "file": "generator-capacity.json",
+      "bytes": 22265,
+      "sha256": "d6a5cfa0285cb58c45603c9bd5e35c9611d6dedd38b9271e752c56d0645c0221"
+    },
+    {
+      "file": "generator-memory-probe.js",
+      "bytes": 294,
+      "sha256": "9882c7e34a64f237ac5324f15618e83189ddb181b6fb18b611f1e38092933a12"
+    },
+    {
+      "file": "generator-memory-shared-100.js",
+      "bytes": 540,
+      "sha256": "9f57208d4f6ea12a97728c0d68ef80f97d76e118bac0c03d7ad6d1ceebd8ad96"
+    },
+    {
+      "file": "generator-memory-shared-1000.js",
+      "bytes": 542,
+      "sha256": "2096850714ab59e5eb1dbf6e4c2296d860278b39271bbea166164f8107d2ce07"
+    },
+    {
+      "file": "go-controls.txt",
+      "bytes": 1916,
+      "sha256": "d45d8ee9428c86cb07d071970fc944edc5cb8a19b7980de0d2878af3fe92360a"
+    },
+    {
+      "file": "guard-proof.json",
+      "bytes": 1165,
+      "sha256": "4839c55547ef2c9b52bf9b9451b5222ab727364aec055f6fbb3aa99472820309"
+    },
+    {
+      "file": "helper-build.json",
+      "bytes": 864,
+      "sha256": "6ba137fc07a19613859297e702cd2a34686da97770f0203c9a62a9686e5c97a3"
+    },
+    {
+      "file": "k6-summary.json",
+      "bytes": 6498,
+      "sha256": "8408fddf90102b814cb777a6e8b3106d49e695fcd25b125b2d43612185142703"
+    },
+    {
+      "file": "monitor-allowlist.json",
+      "bytes": 583077,
+      "sha256": "220a648c115a34ebb05836ae8d6ca16aae3f7b896964686482d9bf6fc7ca9501"
+    },
+    {
+      "file": "owner-review.json",
+      "bytes": 1055,
+      "sha256": "cc44eb0edce2c6f32f9834abb53e142b50a47a45e655168a02d7cd134d677fd7"
+    },
+    {
+      "file": "preflight-allowlist.json",
+      "bytes": 32577,
+      "sha256": "45bbdd95203fbb3e99e4a8b87806366e2a20bab8360c5960e2d5a38eecaac12e"
+    },
+    {
+      "file": "prior-failures.json",
+      "bytes": 1487,
+      "sha256": "ef83ec807317a4d937565e140505710c68afbb384f549b8a60714424786681dc"
+    },
+    {
+      "file": "python-controls.txt",
+      "bytes": 12283,
+      "sha256": "efcc57559be5277efd474d564eb8870585581ef4d0c200a7c530c63a65635ace"
+    },
+    {
+      "file": "result.json",
+      "bytes": 762,
+      "sha256": "cfb41f1807e0997b41736b79f5bc1f301794c6478602454689602f2cd8d561d4"
+    },
+    {
+      "file": "transport-input-binding.json",
+      "bytes": 255,
+      "sha256": "09341443521a5ce9ae7b374924126ef6876e2a59cef156535860ccedbd94942e"
+    },
+    {
+      "file": "workload-controls.txt",
+      "bytes": 9170,
+      "sha256": "91e0853c70d3d7d980005f1b02db7aa81478247f32990dc42f995ad8a7f91edb"
+    }
+  ],
+  "credentialsOrRawRowsIncluded": false,
+  "privateConfigHashIncluded": false
+}

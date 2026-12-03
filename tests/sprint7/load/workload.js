@@ -2,6 +2,7 @@
 import http from 'k6/http';
 import exec from 'k6/execution';
 import encoding from 'k6/encoding';
+import { SharedArray } from 'k6/data';
 import { sleep } from 'k6';
 import { Trend, Rate, Counter } from 'k6/metrics';
 
@@ -16,8 +17,13 @@ const vus = Number(__ENV.VUS || 100);
 if (![100,1000].includes(vus)) throw new Error('Use exactly VUS=100 or VUS=1000; this is not a smoke configuration.');
 const base = (__ENV.BASE_URL || 'http://127.0.0.1:3000').replace(/\/$/,'');
 if (!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(base)) throw new Error('LOCAL_ISOLATED_SUT_REQUIRED');
-const fixture = JSON.parse(open(__ENV.PRIVATE_FIXTURE));
-if (!/^s7_tu_/.test(fixture.schema || '') || fixture.accounts.length !== 1000) throw new Error('PRIVATE_TEST_FIXTURE_REQUIRED');
+// Parse once in the SharedArray callback, never once per VU. Each VU reads
+// only its account; setup returns tokens, not a copy of every course/account.
+const fixtureAccounts = new SharedArray('s7-synthetic-accounts', () => {
+  const fixture = JSON.parse(open(__ENV.PRIVATE_FIXTURE));
+  if (!/^s7_tu_/.test(fixture.schema || '') || fixture.accounts.length !== 1000) throw new Error('PRIVATE_TEST_FIXTURE_REQUIRED');
+  return fixture.accounts;
+});
 export const options = {
   scenarios: { users: { executor:'constant-vus', vus, duration:'390s', gracefulStop:'30s' } },
   setupTimeout:'15m', batch:10, batchPerHost:10,
@@ -59,7 +65,7 @@ const routes = [
   ['risk_students','risk-students?page=1&limit=20&riskLevel=ALL']
 ];
 export function setup() {
-  const accounts = fixture.accounts.slice(0,vus).map(a => ({...a}));
+  const accounts = Array.from({length:vus}, (_, i) => ({...fixtureAccounts[i]}));
   const teacher = accounts.find(a => a.role === 'instructor');
   teacher.token = login(teacher);
   for (const [key,route] of routes) {
@@ -76,7 +82,7 @@ export function setup() {
     if (!Number.isFinite(exp) || exp*1000 - Date.now() < 450000) exec.test.abort('INVALID_TOKEN_LIFETIME');
     delete account.password;
   }
-  return {accounts};
+  return {tokens:accounts.map(account => account.token)};
 }
 let marked = false;
 function request(key, method, route, body, account, course) {
@@ -96,7 +102,8 @@ function sessionId() {
   return 'xxxxxxxx-xxxx-4xxx-axxx-xxxxxxxxxxxx'.replace(/x/g,()=>Math.floor(Math.random()*16).toString(16));
 }
 export default function(data) {
-  const account = data.accounts[exec.vu.idInTest-1];
+  const account = {...fixtureAccounts[exec.vu.idInTest-1], token:data.tokens[exec.vu.idInTest-1]};
+  delete account.password;
   const course = account.courses[exec.vu.iterationInScenario % account.courses.length];
   if (account.role === 'instructor') {
     for (const [key,route] of routes) request(key,'GET',`/courses/${course.id}/${route}`,null,account,course);

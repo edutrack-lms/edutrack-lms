@@ -81,6 +81,9 @@ jobs:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/edutrack_lms
           PGPASSWORD: postgres
 
+      - name: Verify load generator contract and evidence controls (offline)
+        run: node --test tests/sprint7/load/*.test.cjs
+
       - name: Verify merged Sprint 7 oracle transcription controls
         run: node --test tests/sprint7/official/merged-source-intake.test.cjs
 

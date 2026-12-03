@@ -249,6 +249,46 @@ def capture_profile(config):
                     else "SHARED_HOST_PROCESS_TREE_CAMPAIGN_CAPTURE"}
 
 
+def host_departures(report):
+    """Keep census gaps explicit; only ENOENT-typed departures are reviewable.
+
+    No missing process is assigned zero CPU/PSS or labelled background. Role
+    mapping and whole-role cgroup/host counters must separately be complete.
+    Permission failures, unknown errors and PID reuse cannot use this review.
+    """
+    allowed = {"PROCESS_DEPARTED_BEFORE_STAT", "PROCESS_DEPARTED_DURING_STATUS", "PROCESS_DEPARTED_DURING_SAMPLE"}
+    records = []
+    for index, sample in enumerate(report.get("samples", [])):
+        errors = sample.get("hostProcesses", {}).get("censusErrors", [])
+        if not isinstance(errors, list) or len(errors) > 64:
+            raise ValueError("UNBOUNDED_HOST_CENSUS_GAP")
+        if not errors:
+            continue
+        observed_role_pids = set()
+        for value in sample.get("partition", {}).get("bindings", {}).values():
+            observed_role_pids.update(value.get("hostTreePids", []))
+        physical = sample.get("host", {}).get("physicalProcMeminfo", {})
+        if (not isinstance(sample.get("host", {}).get("physicalProcCpuTicks"), str)
+                or not sample["host"]["physicalProcCpuTicks"].startswith("cpu ")
+                or type(physical.get("MemTotalBytes")) is not int or physical["MemTotalBytes"] <= 0
+                or type(physical.get("MemAvailableBytes")) is not int or physical["MemAvailableBytes"] < 0):
+            raise ValueError("HOST_TOTALS_REQUIRED_WITH_DEPARTURE_GAP")
+        for error in errors:
+            if (type(error.get("pid")) is not int or error["pid"] < 1
+                    or error.get("reason") not in allowed or error["pid"] in observed_role_pids):
+                raise ValueError("UNKNOWN_OR_ROLE_HOST_CENSUS_GAP")
+            records.append({"sample": index, "pid": error["pid"], "reason": error["reason"]})
+    if len(records) > 256:
+        raise ValueError("UNBOUNDED_HOST_CENSUS_GAP")
+    omissions = report.get("omissions")
+    if omissions != (["HOST_PROCESS_CENSUS_INCOMPLETE"] if records else []):
+        raise ValueError("NON_DEPARTURE_QUALIFICATION_OMISSION")
+    raw = json.dumps(records, sort_keys=True, separators=(",", ":")).encode()
+    return {"count": len(records), "affectedSamples": len({r["sample"] for r in records}),
+            "recordsSha256": hashlib.sha256(raw).hexdigest(),
+            "attribution": "UNCLASSIFIED_DEPARTURES_NOT_ZERO_MEMORY"}
+
+
 def campaign_evidence(config, source_hashes, engine, identities):
     """Verify private actual qualification and a separately recorded owner review.
 
@@ -279,12 +319,15 @@ def campaign_evidence(config, source_hashes, engine, identities):
     if (not re.fullmatch(r"[a-f0-9]{40}", app)
             or q.get("kind") != "SHARED_HOST_PROCESS_TREE_QUALIFICATION"
             or q.get("measurementPurpose") != "qualification" or q.get("layout") != role_cgroups.LAYOUT
-            or q.get("status") != "CAPTURED_PEER_REVIEW_REQUIRED" or q.get("omissions") != []
+            or q.get("status") != "CAPTURED_PEER_REVIEW_REQUIRED"
             or type(q.get("durationRequestedSeconds")) is not int or not 1 <= q["durationRequestedSeconds"] <= 30
             or q.get("collectorSourceSha256") != source_hashes
+            or not re.fullmatch(r"[a-f0-9]{64}", config.get("binarySha256", ""))
+            or q.get("probeBinarySha256") != config.get("binarySha256")
             or pre.get("status") != "PREFLIGHT_PEER_REVIEW_REQUIRED" or pre.get("omissions") != []
             or pre.get("applicationSource", {}).get("checkoutSha") != app):
         raise ValueError("ACTUAL_QUALIFICATION_SOURCE_REQUIRED")
+    departures = host_departures(q)
     for key in ("id", "cpus", "memoryBytes"):
         if engine.get(key) is None or engine[key] != pre.get("engine", {}).get(key):
             raise ValueError("QUALIFIED_ENGINE_ENVELOPE_CHANGED")
@@ -311,6 +354,7 @@ def campaign_evidence(config, source_hashes, engine, identities):
         for role in role_cgroups.ROLES:
             snap = sample.get("roles", {}).get(role, {})
             if (snap.get("rootInstanceStable") is not True or snap.get("summary", {}).get("pssComplete") is not True
+                    or snap.get("censusErrors") != []
                     or partition.get("bindings", {}).get(role, {}).get("sameObservedProcessSet") is not True):
                 raise ValueError("QUALIFICATION_ROLE_MAPPING_OR_PSS_GAP")
     for snapshot in (before, after):
@@ -335,9 +379,14 @@ def campaign_evidence(config, source_hashes, engine, identities):
             or review.get("evidenceSha256") != {k: v for k, v in hashes.items() if k != "review"}
             or review.get("fullNfrAccepted") is not False):
         raise ValueError("BOUND_QUALIFICATION_REVIEW_REQUIRED")
+    if departures["count"]:
+        expected = {**departures, "captureSha256": hashes["monitor"], "hostTotalsAndRoleCgroupsReviewed": True}
+        if review.get("hostDepartureReview") != expected:
+            raise ValueError("EXPLICIT_BOUND_HOST_DEPARTURE_REVIEW_REQUIRED")
     return {"kind": "BOUND_ACTUAL_QUALIFICATION_FOR_TELEMETRY", "evidenceSha256": hashes,
             "reviewedBy": review["reviewedBy"], "applicationSha": app,
             "independentPeerClaimed": review.get("independentPeerClaimed") is True,
+            "qualificationOmissionsPreserved": q["omissions"], "hostDepartures": departures,
             "scope": "Telemetry only. Each run still requires clean/reset/index/pool/steady coverage and resource review; no automatic NFR PASS."}
 
 

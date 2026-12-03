@@ -1,0 +1,61 @@
+{
+  "kind": "OWNER_ACTUAL_QUALIFICATION_ASSESSMENT",
+  "applicationSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "sourceMode": "Collector file hashes and trusted helper bytes; tooling patch not yet committed at execution. Commit is bound later by identical file bytes.",
+  "baseToolingCommit": "71a139562880afcc8eda51f3c2e7799d7ab7f620",
+  "codeDirtyAtMeasurement": true,
+  "collectorSourceSha256": {
+    "monitor.py": "3f856d29e31a8128f659d213f418da220045eeb006567c263d3ad1510d5e9aed",
+    "role_cgroups.py": "2cae56e2ac7751d638f389fab032f824680150f6e3af394f32bd9d5a185751a5"
+  },
+  "binarySha256": "1b4bf29d28ffd1d32ccf8daf575ba9dc078ca027fb59dd6d520c87579781c658",
+  "collectorImage": "sha256:b033c11ed89f88a061373f8c40e2a43bf32c52ea48f8e5714e385b7dd18758a7",
+  "samples": 17,
+  "requestedSeconds": 20,
+  "omissions": [],
+  "sampleDurationMsRange": [
+    259.77808283641934,
+    444.88745811395347
+  ],
+  "observedMemAvailableBytesRange": [
+    6115921920,
+    6157082624
+  ],
+  "roles": {
+    "db": {
+      "image": "sha256:8c09255f70126bbf4797edd5f25821cad8151c24536dccd100b3b7df7cd30b42",
+      "declaredMemoryBytes": 1610612736,
+      "declaredNanoCpus": 2000000000,
+      "allPssComplete": true,
+      "maxKnownPssBytes": 54300672,
+      "maxObservedCpuCoreEquivalent": 0.062248283503582386
+    },
+    "sut": {
+      "image": "sha256:9a576b3272d19527ab4e7d644660e0da6ba630e2acb36ecd552e45d1b4989360",
+      "declaredMemoryBytes": 1073741824,
+      "declaredNanoCpus": 4000000000,
+      "allPssComplete": true,
+      "maxKnownPssBytes": 40558592,
+      "maxObservedCpuCoreEquivalent": 0.06242240548207437
+    },
+    "generator": {
+      "image": "sha256:6a3ee54ac0e9ff5527923f6295257453dd88012f32f40dadf0eb1b638cbb21c7",
+      "declaredMemoryBytes": 4294967296,
+      "declaredNanoCpus": 2000000000,
+      "allPssComplete": true,
+      "maxKnownPssBytes": 139059200,
+      "maxObservedCpuCoreEquivalent": 0.2964137061697733
+    }
+  },
+  "backgroundPssComplete": false,
+  "backgroundScope": "Partial PSS stays unknown, not zero or a host-minus-role residual. Visible upper bounds do not mean reserved/free capacity; full campaign still requires actual monitoring.",
+  "smallTransportChecks": 59,
+  "smallTransportHttp": 69,
+  "smallTransportHttpErrors": 0,
+  "nativeGeneratorCapacityScope": "Separate no-HTTP 1000-VU20s probe with synthetic1024-byte setup tokens, peakPSS1815375872, no OOM; not API load acceptance.",
+  "reviewer": "minhquan006 / Codex under user takeover and self-merge authorization",
+  "independentPeerClaimed": false,
+  "captureReceiptGuardVerified": true,
+  "officialCampaignRuns": 0,
+  "NFR05": "NOT_EVALUATED"
+}

@@ -24,7 +24,7 @@ class CampaignEvidenceControls(unittest.TestCase):
         sample = {"cgroupProof": {"layout": cg.LAYOUT, "omissions": [], "scopes": {
             "/": {"effectiveVisibleUpperBounds": {"completeForVisibleAncestors": True}}}},
             "partition": {"errors": [], "bindings": {r: {"sameObservedProcessSet": True} for r in cg.ROLES}},
-            "roles": {r: {"rootInstanceStable": True, "summary": {"pssComplete": True}} for r in cg.ROLES},
+            "roles": {r: {"rootInstanceStable": True, "summary": {"pssComplete": True}, "censusErrors": []} for r in cg.ROLES},
             "vus": {"status": "OBSERVED"}, "pool": {"status": "OBSERVED"}}
         snapshot = {"source": {"head": self.app, "dirty": False}, "inventory": [{}] * 16,
                     "invariants": {"bounds": 0}, "indexSha256": "e" * 64,
@@ -33,6 +33,7 @@ class CampaignEvidenceControls(unittest.TestCase):
             "monitor": {"kind": "SHARED_HOST_PROCESS_TREE_QUALIFICATION", "measurementPurpose": "qualification",
                 "layout": cg.LAYOUT, "status": "CAPTURED_PEER_REVIEW_REQUIRED", "omissions": [],
                 "durationRequestedSeconds": 20, "collectorSourceSha256": self.source,
+                "probeBinarySha256": "f" * 64,
                 "containerIdentities": copy.deepcopy(self.roles), "samples": [copy.deepcopy(sample) for _ in range(3)]},
             "preflight": {"status": "PREFLIGHT_PEER_REVIEW_REQUIRED", "omissions": [],
                 "applicationSource": {"checkoutSha": self.app}, "engine": self.engine, "context": {"bootId": "one-boot"}},
@@ -40,6 +41,7 @@ class CampaignEvidenceControls(unittest.TestCase):
             "transport": {"metrics": {"checks": {"passes": 59, "fails": 0},
                 "http_reqs": {"count": 69}, "http_req_failed": {"value": 0}}}}
         self.config = {"layout": cg.CAMPAIGN_LAYOUT, "purpose": "campaign", "applicationSha": self.app,
+                       "binarySha256": "f" * 64,
                        "topology": {"collectorBootId": "one-boot"}}
         self.write_bundle()
 
@@ -209,6 +211,63 @@ class CampaignEvidenceControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "COMPLETE_QUALIFICATION_BUNDLE_REQUIRED"):
                 monitor.main(str(path), str(output))
         self.assertFalse(output.exists())
+
+    def departure(self, reason="PROCESS_DEPARTED_BEFORE_STAT", pid=900):
+        self.values["monitor"]["omissions"] = ["HOST_PROCESS_CENSUS_INCOMPLETE"]
+        sample = self.values["monitor"]["samples"][1]
+        sample["hostProcesses"] = {"censusErrors": [{"pid": pid, "reason": reason}]}
+        sample["host"] = {"physicalProcCpuTicks": "cpu 1 2 3 4", "physicalProcMeminfo": {
+            "MemTotalBytes": 8000000000, "MemAvailableBytes": 1000000000}}
+        self.write_bundle()
+
+    def approve_known_departure(self):
+        # Bind the explicit known fixture record, retaining its unknown role.
+        records = [{"sample": 1, "pid": 900, "reason": "PROCESS_DEPARTED_BEFORE_STAT"}]
+        path = self.directory / "review.json"
+        value = json.loads(path.read_text())
+        value["hostDepartureReview"] = {"count": 1, "affectedSamples": 1,
+            "recordsSha256": hashlib.sha256(json.dumps(records, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+            "captureSha256": self.config["qualificationEvidence"]["monitor"]["sha256"],
+            "attribution": "UNCLASSIFIED_DEPARTURES_NOT_ZERO_MEMORY", "hostTotalsAndRoleCgroupsReviewed": True}
+        path.write_text(json.dumps(value))
+        self.config["qualificationEvidence"]["review"]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def test_typed_departure_requires_separate_review_and_stays_an_omission(self):
+        self.departure()
+        with self.assertRaisesRegex(ValueError, "EXPLICIT_BOUND_HOST_DEPARTURE_REVIEW"):
+            self.check()
+        self.approve_known_departure()
+        result = self.check()
+        self.assertEqual(result["qualificationOmissionsPreserved"], ["HOST_PROCESS_CENSUS_INCOMPLETE"])
+        self.assertEqual(result["hostDepartures"]["count"], 1)
+        self.assertEqual(result["hostDepartures"]["attribution"], "UNCLASSIFIED_DEPARTURES_NOT_ZERO_MEMORY")
+
+    def test_unreadable_or_reused_pid_never_uses_departure_review(self):
+        for reason in ("STAT_UNAVAILABLE", "STATUS_UNAVAILABLE", "PID_REUSED_DURING_SAMPLE", "PROCESS_LEFT_DURING_SAMPLE"):
+            self.departure(reason)
+            self.approve_known_departure()
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, "UNKNOWN_OR_ROLE_HOST_CENSUS_GAP"):
+                self.check()
+
+    def test_known_role_pid_or_missing_host_totals_is_not_reviewable(self):
+        self.departure()
+        self.values["monitor"]["samples"][1]["partition"]["bindings"]["db"]["hostTreePids"] = [900]
+        self.write_bundle()
+        with self.assertRaisesRegex(ValueError, "UNKNOWN_OR_ROLE_HOST_CENSUS_GAP"): self.check()
+        self.values["monitor"]["samples"][1]["partition"]["bindings"]["db"]["hostTreePids"] = []
+        self.values["monitor"]["samples"][1]["host"]["physicalProcMeminfo"] = {}
+        self.write_bundle()
+        with self.assertRaisesRegex(ValueError, "HOST_TOTALS_REQUIRED"): self.check()
+
+    def test_departure_may_not_hide_role_census_error_or_erase_warning(self):
+        self.departure()
+        self.values["monitor"]["samples"][0]["roles"]["db"]["censusErrors"] = [{"pid": 1, "reason": "STAT_UNAVAILABLE"}]
+        self.write_bundle(); self.approve_known_departure()
+        with self.assertRaisesRegex(ValueError, "ROLE_MAPPING_OR_PSS_GAP"): self.check()
+        self.values["monitor"]["samples"][0]["roles"]["db"]["censusErrors"] = []
+        self.values["monitor"]["omissions"] = []
+        self.write_bundle()
+        with self.assertRaisesRegex(ValueError, "NON_DEPARTURE_QUALIFICATION_OMISSION"): self.check()
 
 
 if __name__ == "__main__":

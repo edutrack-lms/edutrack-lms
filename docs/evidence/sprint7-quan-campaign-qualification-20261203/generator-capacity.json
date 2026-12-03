@@ -1,0 +1,541 @@
+{
+  "kind": "NO_HTTP_NATIVE_CAPACITY_NOT_NFR",
+  "cases": [
+    {
+      "kind": "GENERATOR_INIT_MEMORY_NO_HTTP_NOT_NFR",
+      "vus": 100,
+      "durationSeconds": 20,
+      "fixtureBytes": 993751,
+      "scriptSha256": "9882c7e34a64f237ac5324f15618e83189ddb181b6fb18b611f1e38092933a12",
+      "image": "grafana/k6@sha256:6a3ee54ac0e9ff5527923f6295257453dd88012f32f40dadf0eb1b638cbb21c7",
+      "cpuUpperBound": 1,
+      "memoryUpperBoundBytes": 1610612736,
+      "samples": [
+        {
+          "elapsedSeconds": 0.15282187494449317,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 17,
+            "lifetimeTicksWithWaitedChildren": 17,
+            "rssSumBytes": 35995648,
+            "pssKnownSumBytes": 35991552,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 2.5726188339758664,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 261,
+            "lifetimeTicksWithWaitedChildren": 261,
+            "rssSumBytes": 258248704,
+            "pssKnownSumBytes": 261816320,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 5.364604041911662,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 527,
+            "lifetimeTicksWithWaitedChildren": 527,
+            "rssSumBytes": 540442624,
+            "pssKnownSumBytes": 543510528,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 8.572548249969259,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 825,
+            "lifetimeTicksWithWaitedChildren": 825,
+            "rssSumBytes": 684736512,
+            "pssKnownSumBytes": 687382528,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 11.263464167015627,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1086,
+            "lifetimeTicksWithWaitedChildren": 1086,
+            "rssSumBytes": 803848192,
+            "pssKnownSumBytes": 805195776,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 13.426159209106117,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1178,
+            "lifetimeTicksWithWaitedChildren": 1178,
+            "rssSumBytes": 823791616,
+            "pssKnownSumBytes": 823787520,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 15.564746249932796,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1185,
+            "lifetimeTicksWithWaitedChildren": 1185,
+            "rssSumBytes": 823820288,
+            "pssKnownSumBytes": 823816192,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 17.757592791924253,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1189,
+            "lifetimeTicksWithWaitedChildren": 1189,
+            "rssSumBytes": 823857152,
+            "pssKnownSumBytes": 823853056,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 19.84682362503372,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1194,
+            "lifetimeTicksWithWaitedChildren": 1194,
+            "rssSumBytes": 823881728,
+            "pssKnownSumBytes": 823877632,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 22.00900337495841,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1199,
+            "lifetimeTicksWithWaitedChildren": 1199,
+            "rssSumBytes": 823898112,
+            "pssKnownSumBytes": 823894016,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 24.23384483391419,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1206,
+            "lifetimeTicksWithWaitedChildren": 1206,
+            "rssSumBytes": 823980032,
+            "pssKnownSumBytes": 823975936,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 26.386199292028323,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1218,
+            "lifetimeTicksWithWaitedChildren": 1218,
+            "rssSumBytes": 824029184,
+            "pssKnownSumBytes": 824025088,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 28.518353166989982,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1224,
+            "lifetimeTicksWithWaitedChildren": 1224,
+            "rssSumBytes": 824107008,
+            "pssKnownSumBytes": 824102912,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 30.74738808395341,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1229,
+            "lifetimeTicksWithWaitedChildren": 1229,
+            "rssSumBytes": 824160256,
+            "pssKnownSumBytes": 824156160,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        }
+      ],
+      "peakKnownPssBytes": 824156160,
+      "state": {
+        "id": "37428b2cd88b0ce78fb245bc1ee44406aab9bf7003af9a8cd459ccaaf2610845",
+        "running": false,
+        "oomKilled": false,
+        "exitCode": 0
+      },
+      "httpRequests": 0,
+      "databaseJoined": false,
+      "officialCampaignRuns": 0,
+      "case": "generator-memory-probe"
+    },
+    {
+      "kind": "GENERATOR_INIT_MEMORY_NO_HTTP_NOT_NFR",
+      "vus": 100,
+      "durationSeconds": 20,
+      "fixtureBytes": 993751,
+      "scriptSha256": "9f57208d4f6ea12a97728c0d68ef80f97d76e118bac0c03d7ad6d1ceebd8ad96",
+      "image": "grafana/k6@sha256:6a3ee54ac0e9ff5527923f6295257453dd88012f32f40dadf0eb1b638cbb21c7",
+      "cpuUpperBound": 2,
+      "memoryUpperBoundBytes": 4294967296,
+      "samples": [
+        {
+          "elapsedSeconds": 0.14950854191556573,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 20,
+            "lifetimeTicksWithWaitedChildren": 20,
+            "rssSumBytes": 44445696,
+            "pssKnownSumBytes": 44445696,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 2.2971172919496894,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 46,
+            "lifetimeTicksWithWaitedChildren": 46,
+            "rssSumBytes": 73551872,
+            "pssKnownSumBytes": 73547776,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 4.43041987484321,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 64,
+            "lifetimeTicksWithWaitedChildren": 64,
+            "rssSumBytes": 80556032,
+            "pssKnownSumBytes": 80551936,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 6.570994707988575,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 73,
+            "lifetimeTicksWithWaitedChildren": 73,
+            "rssSumBytes": 81301504,
+            "pssKnownSumBytes": 81297408,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 8.689434874802828,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 81,
+            "lifetimeTicksWithWaitedChildren": 81,
+            "rssSumBytes": 82210816,
+            "pssKnownSumBytes": 82206720,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 10.820027791894972,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 92,
+            "lifetimeTicksWithWaitedChildren": 92,
+            "rssSumBytes": 86036480,
+            "pssKnownSumBytes": 86032384,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 12.94337479188107,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 98,
+            "lifetimeTicksWithWaitedChildren": 98,
+            "rssSumBytes": 86581248,
+            "pssKnownSumBytes": 86577152,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 15.09356345795095,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 116,
+            "lifetimeTicksWithWaitedChildren": 116,
+            "rssSumBytes": 86712320,
+            "pssKnownSumBytes": 86708224,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 17.192211707821116,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 124,
+            "lifetimeTicksWithWaitedChildren": 124,
+            "rssSumBytes": 86728704,
+            "pssKnownSumBytes": 86724608,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 19.37108379183337,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 136,
+            "lifetimeTicksWithWaitedChildren": 136,
+            "rssSumBytes": 86900736,
+            "pssKnownSumBytes": 86896640,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        }
+      ],
+      "peakKnownPssBytes": 86896640,
+      "state": {
+        "id": "aaaf1f4989ecfe7510673b91b2a0e72443e22d242db7a992cae6cf19a610754b",
+        "running": false,
+        "oomKilled": false,
+        "exitCode": 0
+      },
+      "syntheticSetupTokenBytesPerVu": 1024,
+      "sharedFixture": true,
+      "httpRequests": 0,
+      "databaseJoined": false,
+      "officialCampaignRuns": 0,
+      "case": "generator-memory-shared-100"
+    },
+    {
+      "kind": "GENERATOR_INIT_MEMORY_NO_HTTP_NOT_NFR",
+      "vus": 1000,
+      "durationSeconds": 20,
+      "fixtureBytes": 993751,
+      "scriptSha256": "2096850714ab59e5eb1dbf6e4c2296d860278b39271bbea166164f8107d2ce07",
+      "image": "grafana/k6@sha256:6a3ee54ac0e9ff5527923f6295257453dd88012f32f40dadf0eb1b638cbb21c7",
+      "cpuUpperBound": 2,
+      "memoryUpperBoundBytes": 4294967296,
+      "samples": [
+        {
+          "elapsedSeconds": 0.15179470903240144,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 19,
+            "lifetimeTicksWithWaitedChildren": 19,
+            "rssSumBytes": 59510784,
+            "pssKnownSumBytes": 59506688,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 2.732502584112808,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 532,
+            "lifetimeTicksWithWaitedChildren": 532,
+            "rssSumBytes": 546381824,
+            "pssKnownSumBytes": 548323328,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 5.321118000196293,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1018,
+            "lifetimeTicksWithWaitedChildren": 1018,
+            "rssSumBytes": 994553856,
+            "pssKnownSumBytes": 995958784,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 8.360758125083521,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 1596,
+            "lifetimeTicksWithWaitedChildren": 1596,
+            "rssSumBytes": 1207107584,
+            "pssKnownSumBytes": 1209843712,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 11.506014500046149,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 2195,
+            "lifetimeTicksWithWaitedChildren": 2195,
+            "rssSumBytes": 1435238400,
+            "pssKnownSumBytes": 1436798976,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 13.823801834136248,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 2603,
+            "lifetimeTicksWithWaitedChildren": 2603,
+            "rssSumBytes": 1641648128,
+            "pssKnownSumBytes": 1642225664,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 16.006469250191003,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 2770,
+            "lifetimeTicksWithWaitedChildren": 2770,
+            "rssSumBytes": 1719091200,
+            "pssKnownSumBytes": 1719087104,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 18.627815625164658,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 3096,
+            "lifetimeTicksWithWaitedChildren": 3096,
+            "rssSumBytes": 1811476480,
+            "pssKnownSumBytes": 1813700608,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        },
+        {
+          "elapsedSeconds": 20.89654591702856,
+          "summary": {
+            "processes": 1,
+            "selfTicks": 3222,
+            "lifetimeTicksWithWaitedChildren": 3222,
+            "rssSumBytes": 1815379968,
+            "pssKnownSumBytes": 1815375872,
+            "pssObservedProcesses": 1,
+            "pssComplete": true,
+            "memoryNote": "RSS sum includes shared pages and can double-count PostgreSQL shared memory. PSS is proportional attribution, not private/exclusive RAM. Missing PSS is not zero."
+          },
+          "roleCensusErrors": []
+        }
+      ],
+      "peakKnownPssBytes": 1815375872,
+      "state": {
+        "id": "619d64121f637d41b7d6e1cbb9e70cf4f32623aa8ec436995846bf2fcc1309e0",
+        "running": false,
+        "oomKilled": false,
+        "exitCode": 0
+      },
+      "syntheticSetupTokenBytesPerVu": 1024,
+      "sharedFixture": true,
+      "httpRequests": 0,
+      "databaseJoined": false,
+      "officialCampaignRuns": 0,
+      "case": "generator-memory-shared-1000"
+    }
+  ],
+  "scope": "Actual fixture layout with synthetic setup token copies; CPU/memory caps differ, not a controlled product A/B or benchmark result. Private credential-bearing fixture bytes/hash excluded."
+}

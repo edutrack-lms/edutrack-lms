@@ -1,0 +1,1 @@
+import {sleep} from 'k6';import exec from 'k6/execution';const fixture=JSON.parse(open('/evidence/fixture.json'));export const options={vus:100,duration:'20s'};export default function(){const account=fixture.accounts[exec.vu.idInTest-1];if(!account.id)throw Error('MISSING_ACCOUNT');sleep(1);}
