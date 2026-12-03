@@ -1,5 +1,6 @@
 // Linux /proc metadata only. No environment, command arguments, process memory,
-// SQL, network, process signals or cgroup changes are read/performed.
+// SQL, network, process signals or cgroup changes are read/performed. After
+// ENOENT only, kill(pid, 0) checks existence without delivering any signal.
 package main
 
 import (
@@ -12,6 +13,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -95,10 +97,23 @@ func parseStat(text string) (process, error) {
 	}
 	return process{PID: pid, PPID: ppid, Name: text[left+1 : right], State: f[0], UserTicks: values[0], SystemTicks: values[1], WaitedUserTicks: values[2], WaitedSystemTicks: values[3], StartTicks: values[4], RSSBytes: values[5] * uint64(os.Getpagesize())}, nil
 }
+
+var checkPIDExistence = func(pid int) error { return syscall.Kill(pid, 0) }
+
+func confirmedDeparture(pid int, err error) bool {
+	// ENOENT alone can conceal a procfs visibility/permission restriction.
+	// Only a same-namespace ESRCH from the non-signalling probe confirms that
+	// the PID is absent now. EPERM, success and unknown failures stay errors.
+	return pid > 0 && errors.Is(err, os.ErrNotExist) && errors.Is(checkPIDExistence(pid), syscall.ESRCH)
+}
+
 func readProcess(proc string, pid int) (process, error) {
 	base := filepath.Join(proc, strconv.Itoa(pid))
 	b, e := readFile(filepath.Join(base, "stat"))
 	if e != nil {
+		if confirmedDeparture(pid, e) {
+			return process{}, errors.New("PROCESS_DEPARTED_BEFORE_STAT")
+		}
 		return process{}, errors.New("STAT_UNAVAILABLE")
 	}
 	p, e := parseStat(string(b))
@@ -107,6 +122,9 @@ func readProcess(proc string, pid int) (process, error) {
 	}
 	s, e := readFile(filepath.Join(base, "status"))
 	if e != nil {
+		if confirmedDeparture(pid, e) {
+			return process{}, errors.New("PROCESS_DEPARTED_DURING_STATUS")
+		}
 		return process{}, errors.New("STATUS_UNAVAILABLE")
 	}
 	for _, line := range strings.Split(string(s), "\n") {
@@ -169,6 +187,9 @@ func readProcess(proc string, pid int) (process, error) {
 	}
 	b, e = readFile(filepath.Join(base, "stat"))
 	if e != nil {
+		if confirmedDeparture(pid, e) {
+			return process{}, errors.New("PROCESS_DEPARTED_DURING_SAMPLE")
+		}
 		return process{}, errors.New("PROCESS_LEFT_DURING_SAMPLE")
 	}
 	end, e := parseStat(string(b))

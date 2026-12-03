@@ -1,0 +1,38 @@
+{
+  "failures": [
+    {
+      "case": "qualification-campaign-v1",
+      "status": "NOT_ACCEPTED",
+      "reportSha256": "5e021b78cf2fa046fb89d83005f5d6f4bfe5d443eddec43b24dad4202edc2e1a",
+      "omissions": [
+        "db:CGROUP_PROOF_WITHOUT_COMPLETE_PID_MAPPING",
+        "db:PID_NOT_IN_OBSERVED_CGROUP_PROCS",
+        "db:PROCESS_SET_CHANGED_BETWEEN_SOURCES"
+      ],
+      "samples": 23,
+      "source": {
+        "monitor.py": "02b5afd943c2f5a78c4d44c66d8c1104748666de7239af3208efd105a0d23395",
+        "role_cgroups.py": "2cae56e2ac7751d638f389fab032f824680150f6e3af394f32bd9d5a185751a5"
+      },
+      "reason": "Historical STAT_UNAVAILABLE is not retrospectively reclassified as an exit; role changes also remain errors."
+    },
+    {
+      "case": "qualification-campaign-v1-attempt2",
+      "status": "NOT_ACCEPTED",
+      "reportSha256": "7143f6724b65fda7f9291da0c74f965a5b2a2026275158da3d6ed3dcea9cccab",
+      "omissions": [
+        "HOST_PROCESS_CENSUS_INCOMPLETE"
+      ],
+      "samples": 16,
+      "source": {
+        "monitor.py": "02b5afd943c2f5a78c4d44c66d8c1104748666de7239af3208efd105a0d23395",
+        "role_cgroups.py": "2cae56e2ac7751d638f389fab032f824680150f6e3af394f32bd9d5a185751a5"
+      },
+      "reason": "Historical STAT_UNAVAILABLE is not retrospectively reclassified as an exit; role changes also remain errors."
+    }
+  ],
+  "rawReportsPreserved": true,
+  "currentQualificationSeparate": true,
+  "officialCampaignRuns": 0,
+  "NFR05": "NOT_EVALUATED"
+}

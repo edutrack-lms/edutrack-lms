@@ -1,0 +1,8 @@
+{
+  "kind": "NATIVE_K6_CLOCK_CONTROL_NO_HTTP_NO_DB",
+  "samples": 7,
+  "firstPointDelayMs": 1.93701171875,
+  "scenarioStartStable": true,
+  "setupSleepSeconds": 2,
+  "notNfrAcceptance": true
+}

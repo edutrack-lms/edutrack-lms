@@ -1,0 +1,506 @@
+{
+  "status": "PREFLIGHT_PEER_REVIEW_REQUIRED",
+  "rawReportSha256": "7652d77d239ffb89189854d0c2be096624c9b80ab1d0849123ea05a8f7d83a15",
+  "engine": {
+    "id": "d46eb9d3-feff-431b-9dea-11ef13c434be",
+    "driver": "cgroupfs",
+    "version": "2",
+    "os": "linux",
+    "architecture": "aarch64",
+    "cpus": 8,
+    "memoryBytes": 8217600000,
+    "operatingSystem": "Docker Desktop"
+  },
+  "context": {
+    "bootId": "13acf71a-0fb3-4388-a134-6caa75b37f61",
+    "pidNamespace": "pid:[4026531836]",
+    "cgroupNamespace": "cgroup:[4026531835]",
+    "membership": "0::/docker/1143299efb40319336a34540592d0d08a58eb0effcfe1b3aa7b9034acc56f7e8",
+    "mountRoot": "/",
+    "mountPoint": "/sys/fs/cgroup",
+    "mountDeviceInode": [
+      39,
+      1
+    ],
+    "cgroupMountinfo": [
+      "925 914 0:39 / /sys/fs/cgroup ro,nosuid,nodev,noexec,relatime - cgroup2 cgroup2 rw"
+    ],
+    "credentials": {
+      "Uid": "501\t501\t501\t501",
+      "Gid": "20\t20\t20\t20",
+      "Groups": "0 20",
+      "CapPrm": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "NoNewPrivs": "1",
+      "Seccomp": "2"
+    },
+    "uid": 501,
+    "gid": 20,
+    "groups": [
+      0,
+      20
+    ]
+  },
+  "applicationSource": {
+    "checkoutSha": "142485503ce31f8e262ff4b3761b860944af5445",
+    "verifiedBackendMigrationFiles": {
+      "/source/backend/config/create-pool.js": "7635fc711910335e391420cc10a3a983be2df5040b63113f302d3ba4ba0d0730",
+      "/source/backend/config/db.js": "2a677a56c531a5f071e23396b945dc1e81936a496d40c594cb6a46fe91f81be9",
+      "/source/backend/config/load-env.js": "51e304812e0de059fad67cc6cf0cb6a896a5591f0b525c2145ac564376d1c3b1",
+      "/source/backend/index.js": "677fb987e48cad5eaf5a01616bf09e3941ab44b0eba5408d42fc18503824b257",
+      "/source/backend/middleware/auth.middleware.js": "e7bfe3b2e9123bbd6b9ea27a602771d1bcbe025f88a5b6d64fd7fa46f004c5ff",
+      "/source/backend/middleware/optional-auth.middleware.js": "f4b44bacc70321dc57e6a06eeece9acfac7cd8c7f3dd25d65f8c18cff09e93e7",
+      "/source/backend/middleware/rbac.middleware.js": "9dd6fd535a845d6baebcac32e658c306254a938b35a032dfec8e807ef733888d",
+      "/source/backend/package-lock.json": "70b5e41374693a1b6edf2cc78d4fcfa3f3144f476e2f7e251646c22dc8144c5d",
+      "/source/backend/package.json": "cb0fc670345f6f1e54260029224204652ca8207d3c46224cbfd98c23077a69a2",
+      "/source/backend/routes/advanced-analytics.routes.js": "136287c19ba16c2a68ea34eb058e08a3826aef0f132da951ef6498ff03b2b9ab",
+      "/source/backend/routes/auth.routes.js": "96626e584189fe429e3a9f280ff97b17b2d8f9a41e998b290d82aaea4f0b1319",
+      "/source/backend/routes/content-read.routes.js": "5c90545ffc11093a215baf82f14ae6cbbf8f18c516588ad662482d9439ca260c",
+      "/source/backend/routes/course.routes.js": "60d6612a6190858d6fb7b95587192ddd8c4ffa0e4161bf77f748ce141e0600fe",
+      "/source/backend/routes/progress.routes.js": "b9cf019108fd58f18fbd7c91ea524d7171cbcbe35cb39fd3f69fda87b4d094fa",
+      "/source/backend/routes/quiz.routes.js": "89902757a97d3b913cd03faafb94cd5fdac87446057d84283137b40c703be1bc",
+      "/source/backend/routes/watch-session.routes.js": "20e5a5f0ce8995d5825aea128471a22b53c4b94d8f7e0046cda6824186532a71",
+      "/source/backend/scripts/capture-analytics.js": "64e3df9e6502a992da56950a220f3f52c1e29e51ee7679f6f4b01dc688ca1699",
+      "/source/backend/scripts/check-db.js": "e01401428619d9a4759c3cba3a2f44d539bf14f63862f781babf230e4375f1bc",
+      "/source/backend/scripts/create-analytics-fixture.js": "8748261083fc28df6fd51fb6f083c932bbef008851936ec5c51427b83fa5a210",
+      "/source/backend/scripts/lib/analytics-db-preflight.js": "73b3dcc7b6c077f5bb5e7757b2ef7cdecf0f7cc444b0842b8edf655aa06445fa",
+      "/source/backend/scripts/lib/sprint6-db-fixture.js": "4584868fd55437f3837bfeb17e8dd82d3a61cea758d3e59690a91c863ac5c26a",
+      "/source/backend/scripts/preflight-analytics-db.js": "969a325d28011f7829c8d7ea825ad848986aee795cab83b08de3b9b21ead44b5",
+      "/source/backend/scripts/review-video-asset.js": "7f98c18e9f06a27836b5681f16ab8f0f3e8866e24afa35b092e5e0e79622a568",
+      "/source/backend/services/advanced-analytics.service.js": "9545669acdf91adc187e4e16ac8ff4e57c9e43cdbb9990ae06a8fc3b459de436",
+      "/source/backend/services/analytics-read.service.js": "7c2c63c38b83c9cd0a1c24947f5e00a3d24db26844916cff4c1af1d3209af482",
+      "/source/backend/services/analytics-snapshot.service.js": "71a301cda9d2c886359cfebc220ace9fbff8873174cbec9245932873405ea16b",
+      "/source/backend/services/analytics-source.service.js": "7cc3b011d5c0e9a070369b090297ef1263b14f6a6724975fb966f406c32f5df9",
+      "/source/backend/services/audit.service.js": "64f68dd759ccdf9b35f46c6c8cb7ee86e00aaec943dfcc1b700b7ded700be866",
+      "/source/backend/services/content-history.service.js": "d1f6244a525535729129afa9c52dabe1905fae9be9892a93dad8df9a2ab32f4b",
+      "/source/backend/services/content-read.service.js": "50a07f0334709147cea4c7d4d91f1f8fd96871c6d85401f009ad0e1b4d618876",
+      "/source/backend/services/course-mutation.service.js": "988a636408fce33474d4334acac0b8e2fa13ffa584fd1ea3bca2464392113253",
+      "/source/backend/services/course-summary.service.js": "a5e4d248742ca2c38440f0146ffd308cd13bf340acb316fd2bca1d3d8fe7a9c5",
+      "/source/backend/services/course.service.js": "461321b1d0505fe5f487539f05bb7772f717374a6407841fc11ff406f99e7387",
+      "/source/backend/services/lesson.service.js": "e7d0cf0eaf457640caa24889fafee32888d55d1b12abace5ba88ef6465840382",
+      "/source/backend/services/password.service.js": "04ed94befcab91226a6f596db99620e4f968b9e3b9fa3b4fd2e5f57ab81980ff",
+      "/source/backend/services/progress.service.js": "3a8d0af11b5481ca73f3786ef056792d4880820a3b003274ba073652f78e6184",
+      "/source/backend/services/quiz-grading.service.js": "71cc44931f30bbd1de2cedfbb1fba7afee578e3cfbb30741c2813bcf5c604a4a",
+      "/source/backend/services/quiz.service.js": "63fd8b5fa22d1ed662ce2e069b3f79b4effcb5712f46f483bdd8b1b192c0dca0",
+      "/source/backend/services/risk-students.service.js": "df43ab27f2a47157695abeeeb282db29a1ac49287b01cd9a5e57903a0887fa89",
+      "/source/backend/services/token.service.js": "88ee5e63b62d8b0db8af5d794d4b40b7bcb1367af2501efc6f2e38d1a2c85371",
+      "/source/backend/services/transaction.js": "5af1bf8a6d2663eace42ab2ff5a608dfbe248f098f15c716c6e11ee8cfb7e436",
+      "/source/backend/services/user.service.js": "f6972d0baefec50d39aa03f205b8b877815e6acdd708841450070fa708979bbd",
+      "/source/backend/services/video-asset.service.js": "cb6499f386d19fb437ff7e5b1a658d26572962ad81801b790ffb5dc37a05b544",
+      "/source/backend/services/watch-session.service.js": "df5fec367758504b10211887beb9341c6c6b775308710d88b65cb0249deda4d7",
+      "/source/backend/tests/advanced-analytics.integration.test.js": "2d419996507d55786be14d975d92701517a4fbc40311db3415c3d0f0bb66c600",
+      "/source/backend/tests/analytics-db-migration.integration.test.js": "61edf7125b147851f5e8bf6e752db0e0ae70faa8d6d3328348dfd24d8152147c",
+      "/source/backend/tests/analytics-foundation.integration.test.js": "c4a07809d2f07699b1cca16931eeecb29195c67cdb2b336f49f2bd3c63159d0b",
+      "/source/backend/tests/analytics-official-datasets.integration.test.js": "4aa9f81cec3ac464049bd1904fd4ac2e40f1ec07fe934ea2db75f10ca646450e",
+      "/source/backend/tests/analytics-operator.integration.test.js": "e96a30d49419b04c40e11d22cc2f6657d0c6cbbbe3ab5a473ea8ce1b97e6676b",
+      "/source/backend/tests/analytics-read.test.js": "45abd64ea9b762717b302cfebecff0d2af03074566463ce0291e245f9d8c4ea7",
+      "/source/backend/tests/api-contract-regression.test.js": "2f989c7ce5bad76ab00b6d0563ef6196584113d4d3f4a9ae3c4275a4291c153e",
+      "/source/backend/tests/auth.routes.test.js": "38a40f4075cd6fb49ba27ef6d91dfec7099d1b35c2abde82fc1e1a66453bbd50",
+      "/source/backend/tests/content-read.integration.test.js": "078c26f8c48ad2c3e4d93265359891f604366cdf43ad1f31595624b54f9bef88",
+      "/source/backend/tests/content-read.test.js": "f835a5276e41fd8992cd8bbe8c51073d0910e8afb4a8e9a46d16e318d53386d0",
+      "/source/backend/tests/course-progress.integration.test.js": "85131b49b660ef8bb06c64e9bb71e5b647cb93e10fb0a83d1bbfe415e2be2b84",
+      "/source/backend/tests/course-progress.test.js": "a52541f2e9d7fb2c7a4da88311c73e24dc58c564d93d461a19142ec7455dc2bb",
+      "/source/backend/tests/course-video.integration.test.js": "cbe6912c30666b194eaf1624b74ba77ef88502a2e0983ad6b3d94c8978d041c2",
+      "/source/backend/tests/course-video.test.js": "5c8bc3b4aff1315a50153c1f0de20a1ad0cc48d0172687e6229ee34813b60c72",
+      "/source/backend/tests/course.enrollment.test.js": "d5a354dc72540eff77fa67f5ad2c15b861213ab768661d81fc5442e579f6761c",
+      "/source/backend/tests/course.routes.test.js": "e5c2843fc6d584cafcb1589cfd391f76a30b722994c9b253d081cff7272cddc7",
+      "/source/backend/tests/dashboard-latest-best.integration.test.js": "316d1c661f598d606ea85791b1c009d4b5cb60be8c78972b7ab79cdb9674975d",
+      "/source/backend/tests/dashboard-multi-pair.integration.test.js": "0af245f21f8236e38c63ead076a55f5024ad80ffaff80e6a0eb5bbe7055761f8",
+      "/source/backend/tests/dashboard-multi-quiz.integration.test.js": "cc8ed912a921f15eb489b3e83c68b2712474c3c180035c999588a5383ec11f1b",
+      "/source/backend/tests/database-config.test.js": "99b9e19862651e85d4f2f34d46e046de14c5b521d8cc848a99a1e193e4cefa79",
+      "/source/backend/tests/db.pool.test.js": "fd0f71bbb0181433089b46181a26e3f9763392735571316d88d019486bc54300",
+      "/source/backend/tests/helpers/official-analytics.js": "e5ce8a680632380dd376c709e10f27e4e90cc6b9ce576c0a2ae8a182bed540a2",
+      "/source/backend/tests/helpers/sprint7-environment.js": "c555ea63c622e0b155b98599c5cb8a8c65c55693d792050db4f5cc2f92dc82f4",
+      "/source/backend/tests/lesson-video.test.js": "5ad2656254a95d9a91385ee1069e289462fcb52db5d4aac0993805f73a84e91b",
+      "/source/backend/tests/local-restore-checker.test.js": "4dda44be7187e4d5a6eb8bcb455a140800b82a006dcc7135a80226b826e503c3",
+      "/source/backend/tests/local-test-url.test.js": "5f35d7a67d7c50f58834726f7250eeca433015449a9d15c1dac8a5721ce58854",
+      "/source/backend/tests/middleware.test.js": "7a2c558b6761ab6f3aea8def084ef8954dc83aa010d5da9a3bea4cb950cc3875",
+      "/source/backend/tests/password.service.test.js": "09e1520c5d39fe68c7843633f4a99ea7b6556669d029b3366fdefbba3a5e2b7d",
+      "/source/backend/tests/playwright-install-retry.test.js": "b5b990f8ed0d047504560f634907a2d5e2be8e7950d71d0ca1cfd095485bf03b",
+      "/source/backend/tests/progress-edge-cases.integration.test.js": "30391e4c03c09de317ec119690e0f07f792523738f52fa7a8d5de8d98b3090f8",
+      "/source/backend/tests/progress.integration.test.js": "5638987d35f6d57d51ea1f3296913b30ad57524dcaa9c146a45dfede32a9af89",
+      "/source/backend/tests/progress.test.js": "1cda55840093edb200f14667a502aece8aa3f0e15fb75dfaf3364b01384450c1",
+      "/source/backend/tests/quiz-acid-rollback.integration.test.js": "604b8268535e931cd2e6796b79e97beb75604e1d0586bec04ed0ca0f7b9ab74b",
+      "/source/backend/tests/quiz-migration.integration.test.js": "b01e35394633d79e4ac67c04867173b068400d4500a0d4133278abc3df7316d7",
+      "/source/backend/tests/quiz-threshold.integration.test.js": "8f763377a12be9310309e6350bc67fa7b0920fa4430ac3984cec45b04322106a",
+      "/source/backend/tests/risk-students.integration.test.js": "b61f5c09343d27193b15aa4ace051f2a3feb05b4586772778212c74d8af0bd71",
+      "/source/backend/tests/sprint5-demo-seed.integration.test.js": "536665a63f7ae477045e2a68d33cc128167586524eafb50c5b9e38ab44eac701",
+      "/source/backend/tests/sprint5-demo-seed.test.js": "658e1d2b5ca07ff3e30ed3b7ab62f3295fa32d31a55b33bc59b4ac717deb8f86",
+      "/source/backend/tests/sprint5.integration.test.js": "04eebc70ddca60e805350649fcfd6e61b043804ccf98eef16af636be6bd3e728",
+      "/source/backend/tests/sprint7-expected-comparison.test.js": "955da404a4ec9da26ae569f49f8ed318d34e7e5d4609cc724d648cb8878644e6",
+      "/source/backend/tests/sprint7-local-control.test.js": "8a19a3896dbe74a69e5a07ee1e33eca9c4a3d75ae43d5a3788e63d60c9b07601",
+      "/source/backend/tests/sprint7-official-input.test.js": "5d35316f1795b97112c0b1310430484c7dd506df79b9d4e200e8bce14dd6ed5f",
+      "/source/backend/tests/sprint7-runner-guards.test.js": "b645a57a7a58e67b734039cf42a27477245c1bb4524889aada55d28e45c64f19",
+      "/source/backend/tests/sprint7-tu-cors-config.test.js": "b2bca56ac02bd345a993e59f6b0afba91471f141da06160ea736963014a365c4",
+      "/source/backend/tests/sprint7-tu-course-isolation.integration.test.js": "d84bba79bf3d9c93af8afdf1e5e456fa7734ff3aa965c2c2674ed317e7748f89",
+      "/source/backend/tests/sprint7-tu-probe-validation.test.js": "27e1eebf3ecdc45f5e064b62e826db3707e3157ad5189d0f7f14f32955aeb1ea",
+      "/source/backend/tests/token.service.test.js": "e6c711b386f375e7ec4973a9faf4c3b2bd6432ba0ed3a94ae292fc072def6331",
+      "/source/backend/tests/user.service.integration.test.js": "f9e6e1dc34c0eb106f40217cebbf02dc5384fe301d7faebac6b8c2690de30ba7",
+      "/source/backend/tests/video-asset.integration.test.js": "81c554f4c22770788ef66f3e3409625c469f321e58aa8afd8c6ab553e773a330",
+      "/source/migrations/001_init_schema.sql": "e2653eb99f18d0f23ad8c70d07bce7b681ed9476dc138d8ec36093f2515cc32d",
+      "/source/migrations/002_auth_hardening.sql": "eec65c98db3ba98d718bf2d8c9e94cb1d8a04b425e97b5b312c8f8b583fc4943",
+      "/source/migrations/003_course_content_fields.sql": "e3a00c70dc38911d3adb7e6b3a82b285391bcb2fd62b4ec11350b4b653af7f54",
+      "/source/migrations/004_video_progress_constraints.sql": "556f04586d265b43d43efff92f1cbe10098314a2603127d95a31906e46394ae5",
+      "/source/migrations/005_quiz_engine.sql": "b406a97eb9e37fe3d4b8ee5a9f1e434b9f3e1ce1a6c6c37fd9d48d19889abc72",
+      "/source/migrations/006_analytics_foundation.sql": "9028e7d13692c3dff1cf7f5b21e2f85169fbb8d3855254a7e566ba69f1cf1bf4"
+    },
+    "scope": "Backend/migrations public files only; dependency lock hash recorded, not proof of installed native dependencies/frontend."
+  },
+  "omissions": [],
+  "cgroupProof": {
+    "layout": "per-role-cgroup-v1",
+    "roleMemberships": {
+      "db": "0::/docker/f3633d67714ae970c9f9114c47d4215b21123d555c636bc9d29f5fca85d47475",
+      "generator": "0::/docker/0d3cfeee681f280aa2199ee3e4511e745680902ffac10950275386785d4c6c46",
+      "sut": "0::/docker/b5f4c3287dbfbc309ab9b90f668eef74d1b0b32d57b5cd78c8c7877060a1f9dd"
+    },
+    "collectorMembership": "0::/docker/1143299efb40319336a34540592d0d08a58eb0effcfe1b3aa7b9034acc56f7e8",
+    "sharedVisibleAncestor": "/docker",
+    "scopes": {
+      "/docker/f3633d67714ae970c9f9114c47d4215b21123d555c636bc9d29f5fca85d47475": {
+        "membership": "0::/docker/f3633d67714ae970c9f9114c47d4215b21123d555c636bc9d29f5fca85d47475",
+        "ancestors": [
+          {
+            "path": "/sys/fs/cgroup/docker/f3633d67714ae970c9f9114c47d4215b21123d555c636bc9d29f5fca85d47475",
+            "identity": [
+              39,
+              57986
+            ],
+            "rootBoundary": false,
+            "readErrors": [],
+            "cpu.max": "200000 100000",
+            "memory.max": "1610612736",
+            "cpu.stat": "usage_usec 6692627\nuser_usec 3577319\nsystem_usec 3115307\nnice_usec 0\nnr_periods 100\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current": "186998784",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=0.04 avg60=0.02 avg300=0.00 total=38630\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=30112",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "processCount": 8
+          },
+          {
+            "path": "/sys/fs/cgroup/docker",
+            "identity": [
+              39,
+              280
+            ],
+            "rootBoundary": false,
+            "readErrors": [],
+            "cpu.max": "max 100000",
+            "memory.max": "max",
+            "cpu.stat": "usage_usec 96999440838\nuser_usec 68844144130\nsystem_usec 28155296708\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current": "2050330624",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=5.52 avg60=1.80 avg300=0.51 total=5608491237\nfull avg10=2.26 avg60=0.67 avg300=0.18 total=3935185182",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=4157367\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3982179",
+            "processCount": 0
+          },
+          {
+            "path": "/sys/fs/cgroup",
+            "identity": [
+              39,
+              1
+            ],
+            "rootBoundary": true,
+            "readErrors": [],
+            "cpu.max.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "cpu.max": null,
+            "memory.max.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.max": null,
+            "cpu.stat": "usage_usec 159286325000\nuser_usec 93888659000\nsystem_usec 65397666000\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.current": null,
+            "memory.events.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.events": null,
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=11.76 avg60=4.62 avg300=2.13 total=9727442120\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=19384298\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18877256",
+            "processCount": 185
+          }
+        ],
+        "effectiveVisibleUpperBounds": {
+          "cpuQuotaUpperBoundCores": 2.0,
+          "cpuSetUpperBoundCores": 8,
+          "cpuUpperBoundCores": 2.0,
+          "memoryUpperBoundBytes": 1610612736,
+          "completeForVisibleAncestors": true,
+          "errors": [],
+          "scope": "Visible cgroup2 hierarchy only; not reserved/free capacity; outside-VM ancestors unobservable."
+        }
+      },
+      "/docker/0d3cfeee681f280aa2199ee3e4511e745680902ffac10950275386785d4c6c46": {
+        "membership": "0::/docker/0d3cfeee681f280aa2199ee3e4511e745680902ffac10950275386785d4c6c46",
+        "ancestors": [
+          {
+            "path": "/sys/fs/cgroup/docker/0d3cfeee681f280aa2199ee3e4511e745680902ffac10950275386785d4c6c46",
+            "identity": [
+              39,
+              58416
+            ],
+            "rootBoundary": false,
+            "readErrors": [],
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "cpu.stat": "usage_usec 1284474\nuser_usec 907577\nsystem_usec 376896\nnice_usec 0\nnr_periods 26\nnr_throttled 4\nthrottled_usec 433778\nnr_bursts 0\nburst_usec 0",
+            "memory.current": "97189888",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=2.17 avg60=0.39 avg300=0.08 total=259450\nfull avg10=1.26 avg60=0.22 avg300=0.04 total=160230",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "processCount": 1
+          },
+          {
+            "path": "/sys/fs/cgroup/docker",
+            "identity": [
+              39,
+              280
+            ],
+            "rootBoundary": false,
+            "readErrors": [],
+            "cpu.max": "max 100000",
+            "memory.max": "max",
+            "cpu.stat": "usage_usec 96999442785\nuser_usec 68844146077\nsystem_usec 28155296708\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current": "2050330624",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=5.52 avg60=1.80 avg300=0.51 total=5608491237\nfull avg10=2.26 avg60=0.67 avg300=0.18 total=3935185182",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=4157367\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3982179",
+            "processCount": 0
+          },
+          {
+            "path": "/sys/fs/cgroup",
+            "identity": [
+              39,
+              1
+            ],
+            "rootBoundary": true,
+            "readErrors": [],
+            "cpu.max.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "cpu.max": null,
+            "memory.max.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.max": null,
+            "cpu.stat": "usage_usec 159286328000\nuser_usec 93888661000\nsystem_usec 65397667000\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.current": null,
+            "memory.events.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.events": null,
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=11.76 avg60=4.62 avg300=2.13 total=9727442120\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=19384298\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18877256",
+            "processCount": 185
+          }
+        ],
+        "effectiveVisibleUpperBounds": {
+          "cpuQuotaUpperBoundCores": 2.0,
+          "cpuSetUpperBoundCores": 8,
+          "cpuUpperBoundCores": 2.0,
+          "memoryUpperBoundBytes": 4294967296,
+          "completeForVisibleAncestors": true,
+          "errors": [],
+          "scope": "Visible cgroup2 hierarchy only; not reserved/free capacity; outside-VM ancestors unobservable."
+        }
+      },
+      "/docker/b5f4c3287dbfbc309ab9b90f668eef74d1b0b32d57b5cd78c8c7877060a1f9dd": {
+        "membership": "0::/docker/b5f4c3287dbfbc309ab9b90f668eef74d1b0b32d57b5cd78c8c7877060a1f9dd",
+        "ancestors": [
+          {
+            "path": "/sys/fs/cgroup/docker/b5f4c3287dbfbc309ab9b90f668eef74d1b0b32d57b5cd78c8c7877060a1f9dd",
+            "identity": [
+              39,
+              58158
+            ],
+            "rootBoundary": false,
+            "readErrors": [],
+            "cpu.max": "400000 100000",
+            "memory.max": "1073741824",
+            "cpu.stat": "usage_usec 4650835\nuser_usec 3827768\nsystem_usec 823066\nnice_usec 0\nnr_periods 54\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current": "94277632",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=0.80 avg60=0.21 avg300=0.04 total=169750\nfull avg10=0.22 avg60=0.05 avg300=0.01 total=73121",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "processCount": 1
+          },
+          {
+            "path": "/sys/fs/cgroup/docker",
+            "identity": [
+              39,
+              280
+            ],
+            "rootBoundary": false,
+            "readErrors": [],
+            "cpu.max": "max 100000",
+            "memory.max": "max",
+            "cpu.stat": "usage_usec 96999444855\nuser_usec 68844148147\nsystem_usec 28155296708\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current": "2050330624",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=5.52 avg60=1.80 avg300=0.51 total=5608491237\nfull avg10=2.26 avg60=0.67 avg300=0.18 total=3935185182",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=4157367\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3982179",
+            "processCount": 0
+          },
+          {
+            "path": "/sys/fs/cgroup",
+            "identity": [
+              39,
+              1
+            ],
+            "rootBoundary": true,
+            "readErrors": [],
+            "cpu.max.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "cpu.max": null,
+            "memory.max.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.max": null,
+            "cpu.stat": "usage_usec 159286330000\nuser_usec 93888663000\nsystem_usec 65397667000\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.current": null,
+            "memory.events.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.events": null,
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=11.76 avg60=4.62 avg300=2.13 total=9727442120\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=19384298\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18877256",
+            "processCount": 185
+          }
+        ],
+        "effectiveVisibleUpperBounds": {
+          "cpuQuotaUpperBoundCores": 4.0,
+          "cpuSetUpperBoundCores": 8,
+          "cpuUpperBoundCores": 4.0,
+          "memoryUpperBoundBytes": 1073741824,
+          "completeForVisibleAncestors": true,
+          "errors": [],
+          "scope": "Visible cgroup2 hierarchy only; not reserved/free capacity; outside-VM ancestors unobservable."
+        }
+      },
+      "/docker/1143299efb40319336a34540592d0d08a58eb0effcfe1b3aa7b9034acc56f7e8": {
+        "membership": "0::/docker/1143299efb40319336a34540592d0d08a58eb0effcfe1b3aa7b9034acc56f7e8",
+        "ancestors": [
+          {
+            "path": "/sys/fs/cgroup/docker/1143299efb40319336a34540592d0d08a58eb0effcfe1b3aa7b9034acc56f7e8",
+            "identity": [
+              39,
+              58588
+            ],
+            "rootBoundary": false,
+            "readErrors": [],
+            "cpu.max": "max 100000",
+            "memory.max": "max",
+            "cpu.stat": "usage_usec 579162\nuser_usec 395990\nsystem_usec 183172\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current": "15056896",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=15187\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=13756",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "processCount": 1
+          },
+          {
+            "path": "/sys/fs/cgroup/docker",
+            "identity": [
+              39,
+              280
+            ],
+            "rootBoundary": false,
+            "readErrors": [],
+            "cpu.max": "max 100000",
+            "memory.max": "max",
+            "cpu.stat": "usage_usec 96999444862\nuser_usec 68844148154\nsystem_usec 28155296708\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current": "2050592768",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=5.52 avg60=1.80 avg300=0.51 total=5608491237\nfull avg10=2.26 avg60=0.67 avg300=0.18 total=3935185182",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=4157367\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3982179",
+            "processCount": 0
+          },
+          {
+            "path": "/sys/fs/cgroup",
+            "identity": [
+              39,
+              1
+            ],
+            "rootBoundary": true,
+            "readErrors": [],
+            "cpu.max.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "cpu.max": null,
+            "memory.max.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.max": null,
+            "cpu.stat": "usage_usec 159286330000\nuser_usec 93888663000\nsystem_usec 65397667000\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.current": null,
+            "memory.events.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.events": null,
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=11.76 avg60=4.62 avg300=2.13 total=9727442120\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=19384298\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18877256",
+            "processCount": 185
+          }
+        ],
+        "effectiveVisibleUpperBounds": {
+          "cpuQuotaUpperBoundCores": null,
+          "cpuSetUpperBoundCores": 8,
+          "cpuUpperBoundCores": 8,
+          "memoryUpperBoundBytes": null,
+          "completeForVisibleAncestors": true,
+          "errors": [],
+          "scope": "Visible cgroup2 hierarchy only; not reserved/free capacity; outside-VM ancestors unobservable."
+        }
+      },
+      "/docker": {
+        "membership": "0::/docker",
+        "ancestors": [
+          {
+            "path": "/sys/fs/cgroup/docker",
+            "identity": [
+              39,
+              280
+            ],
+            "rootBoundary": false,
+            "readErrors": [],
+            "cpu.max": "max 100000",
+            "memory.max": "max",
+            "cpu.stat": "usage_usec 96999446875\nuser_usec 68844149592\nsystem_usec 28155297283\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current": "2050592768",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=5.52 avg60=1.80 avg300=0.51 total=5608491237\nfull avg10=2.26 avg60=0.67 avg300=0.18 total=3935185182",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=4157367\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3982179",
+            "processCount": 0
+          },
+          {
+            "path": "/sys/fs/cgroup",
+            "identity": [
+              39,
+              1
+            ],
+            "rootBoundary": true,
+            "readErrors": [],
+            "cpu.max.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "cpu.max": null,
+            "memory.max.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.max": null,
+            "cpu.stat": "usage_usec 159286332000\nuser_usec 93888664000\nsystem_usec 65397668000\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "memory.current.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.current": null,
+            "memory.events.absence": "NON_ROOT_INTERFACE_NOT_APPLICABLE_AT_VISIBLE_ROOT",
+            "memory.events": null,
+            "cpuset.cpus.effective": "0-7",
+            "cpu.pressure": "some avg10=11.76 avg60=4.62 avg300=2.13 total=9727442120\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=19384298\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18877256",
+            "processCount": 185
+          }
+        ],
+        "effectiveVisibleUpperBounds": {
+          "cpuQuotaUpperBoundCores": null,
+          "cpuSetUpperBoundCores": 8,
+          "cpuUpperBoundCores": 8,
+          "memoryUpperBoundBytes": null,
+          "completeForVisibleAncestors": true,
+          "errors": [],
+          "scope": "Visible cgroup2 hierarchy only; not reserved/free capacity; outside-VM ancestors unobservable."
+        }
+      }
+    },
+    "claims": "PID and cgroup proof only; same host is not equal leaf, reserved resources, valid reset or NFR acceptance.",
+    "omissions": []
+  }
+}

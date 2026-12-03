@@ -1,0 +1,55 @@
+{
+  "kind": "METADATA_COLLECTOR_IMAGE_BUILD",
+  "collectorImageId": "sha256:c318393fbeda8b94fd3eb065a2dd0491e1b1b78ef30d617ebc8b1fc30fbbab3e",
+  "image": {
+    "id": "sha256:c318393fbeda8b94fd3eb065a2dd0491e1b1b78ef30d617ebc8b1fc30fbbab3e",
+    "digests": [],
+    "os": "linux",
+    "architecture": "arm64"
+  },
+  "bases": {
+    "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016": {
+      "id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "digests": [
+        "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+      ],
+      "os": "linux",
+      "architecture": "arm64"
+    },
+    "docker@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25": {
+      "id": "sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25",
+      "digests": [
+        "docker@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25"
+      ],
+      "os": "linux",
+      "architecture": "arm64"
+    }
+  },
+  "helperBuild": {
+    "kind": "TRUSTED_GO_METADATA_HELPER_BUILD",
+    "goVersion": "go version go1.27.4 linux/arm64",
+    "goArchiveSha256": "3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92",
+    "goCompilerSha256": "59c65090beeda377c09007eb8fae1c6aadf0a7b551e65ee13d461092d29e8005",
+    "archiveTrust": "OWNER_REVIEWED_AGAINST_OFFICIAL_GO_RELEASE_CHECKSUM",
+    "sources": {
+      "probe.go": "401a5e5ba56d4324bf858760503ff66dc38f59d1bb91d8073332e8e62dad0379",
+      "probe_test.go": "6773424c3d8a66bff33ee0d48fef00ae49a7efe40835706ee08b3f71fc15a7e3"
+    },
+    "binarySha256": "1b4bf29d28ffd1d32ccf8daf575ba9dc078ca027fb59dd6d520c87579781c658",
+    "controlsLogSha256": "d45d8ee9428c86cb07d071970fc944edc5cb8a19b7980de0d2878af3fe92360a",
+    "goControls": "COMMAND_SUCCEEDED_REVIEW_LOG_COUNTS",
+    "architecture": "arm64",
+    "qualification": "NOT_RUN",
+    "fullCampaignAllowed": false
+  },
+  "helperBuildReceiptSha256": "6ba137fc07a19613859297e702cd2a34686da97770f0203c9a62a9686e5c97a3",
+  "toolingSourceHashes": {
+    "monitor.py": "25e2baf319f6aa5ff2a7689863f22f1820cfc80a3861f22a278f2f329cc5fe50",
+    "role_cgroups.py": "2cae56e2ac7751d638f389fab032f824680150f6e3af394f32bd9d5a185751a5",
+    "preflight.py": "e75afe1b8bdfd4810345b33c8a3b806dde5d12a80c7bd9e82a747f7d8ff54fe6"
+  },
+  "dockerfileSha256": "6910451bbd4f7ec2a854d66925f7108457c323dc198eabb970afbfd8a176d2ad",
+  "qualification": "NOT_RUN",
+  "fullCampaignAllowed": false,
+  "imageDigestScope": "Local immutable Docker image configuration ID; registry manifest digest exists only if RepoDigests reports it."
+}

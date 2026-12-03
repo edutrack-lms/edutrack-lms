@@ -1,0 +1,32 @@
+=== RUN   TestStatHandlesClosingParenthesesAndCorrectCounters
+--- PASS: TestStatHandlesClosingParenthesesAndCorrectCounters (0.00s)
+=== RUN   TestInvalidStatCannotProduceInventedCounters
+--- PASS: TestInvalidStatCannotProduceInventedCounters (0.00s)
+=== RUN   TestTreeIncludesWorkersAndGrandchildrenButNotOtherRoles
+--- PASS: TestTreeIncludesWorkersAndGrandchildrenButNotOtherRoles (0.00s)
+=== RUN   TestTreeCannotLoopOrDoubleCountCycle
+--- PASS: TestTreeCannotLoopOrDoubleCountCycle (0.00s)
+=== RUN   TestMemoryUsesRoleValuesAndNeverTurnsMissingPSSIntoZero
+--- PASS: TestMemoryUsesRoleValuesAndNeverTurnsMissingPSSIntoZero (0.00s)
+=== RUN   TestWaitedChildrenKeepLifetimeCPUAcrossReaping
+--- PASS: TestWaitedChildrenKeepLifetimeCPUAcrossReaping (0.00s)
+=== RUN   TestReadProcessReportsPSSAndNamespaceIdentity
+--- PASS: TestReadProcessReportsPSSAndNamespaceIdentity (0.01s)
+=== RUN   TestLiveProcessWithUnavailablePSSRemainsUnknown
+--- PASS: TestLiveProcessWithUnavailablePSSRemainsUnknown (0.01s)
+=== RUN   TestPIDReuseDuringReadIsRefused
+--- PASS: TestPIDReuseDuringReadIsRefused (0.00s)
+=== RUN   TestRootNameMismatchCannotLabelOtherProcessAsDB
+--- PASS: TestRootNameMismatchCannotLabelOtherProcessAsDB (0.00s)
+=== RUN   TestDepartedProcessIsDistinguishedFromUnreadableStat
+--- PASS: TestDepartedProcessIsDistinguishedFromUnreadableStat (0.00s)
+=== RUN   TestDepartureDuringReadDoesNotConcealPermissionFailure
+--- PASS: TestDepartureDuringReadDoesNotConcealPermissionFailure (0.00s)
+=== RUN   TestDepartedCensusEntryRemainsAnExplicitOmission
+--- PASS: TestDepartedCensusEntryRemainsAnExplicitOmission (0.00s)
+=== RUN   TestENOENTAloneCannotConcealVisibleOrUncertainPID
+--- PASS: TestENOENTAloneCannotConcealVisibleOrUncertainPID (0.00s)
+=== RUN   TestExistenceProbeNeverTargetsProcessGroups
+--- PASS: TestExistenceProbeNeverTargetsProcessGroups (0.00s)
+PASS
+ok  	_/work/helper-build-campaign-typed2/source	0.043s

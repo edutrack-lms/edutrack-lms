@@ -1,0 +1,36 @@
+{
+  "applicationSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "kind": "ACTUAL_SMALL_QUALIFICATION_NOT_NFR05",
+  "preflightOmissions": [],
+  "monitorSamples": 16,
+  "monitorOmissions": [],
+  "beforeBaselineClean": null,
+  "beforeSeededFieldsMatch": true,
+  "afterInvariants": {
+    "progress_out_of_bounds": 0,
+    "watch_out_of_bounds": 0,
+    "watch_outside_enrollment": 0
+  },
+  "k6Checks": {
+    "passes": 59,
+    "fails": 0,
+    "thresholds": {
+      "rate==1": false
+    },
+    "value": 1
+  },
+  "k6HttpRequests": {
+    "count": 69,
+    "rate": 0.6290874764414266
+  },
+  "k6HttpFailed": {
+    "passes": 0,
+    "fails": 69,
+    "thresholds": {
+      "rate==0": false
+    },
+    "value": 0
+  },
+  "officialCampaignRuns": 0,
+  "NFR05": "NOT_EVALUATED"
+}

@@ -1,0 +1,116 @@
+{
+  "files": [
+    {
+      "file": "after.json",
+      "bytes": 37838,
+      "sha256": "afe95f665613f8ea55030b76d8769afd1b9aef77c90d2b890d0a0f0d823f0e86"
+    },
+    {
+      "file": "assessment.json",
+      "bytes": 2648,
+      "sha256": "5e991018770e5e36a2e0f8aab55cc6b26b3c88be31deaadca2d6cc38dcfa6ac7"
+    },
+    {
+      "file": "before.json",
+      "bytes": 37847,
+      "sha256": "a841295cba1786f5422cc9dbe2ac3a3bd1dd55f4ade8eab6c660ef679069bf21"
+    },
+    {
+      "file": "collector-build.json",
+      "bytes": 2626,
+      "sha256": "3bbbdfdacfbe668c76756e572cca9d9a8fb2cb6554206be608978969efea5252"
+    },
+    {
+      "file": "generator-capacity.json",
+      "bytes": 22265,
+      "sha256": "d6a5cfa0285cb58c45603c9bd5e35c9611d6dedd38b9271e752c56d0645c0221"
+    },
+    {
+      "file": "generator-memory-probe.js",
+      "bytes": 294,
+      "sha256": "9882c7e34a64f237ac5324f15618e83189ddb181b6fb18b611f1e38092933a12"
+    },
+    {
+      "file": "generator-memory-shared-100.js",
+      "bytes": 540,
+      "sha256": "9f57208d4f6ea12a97728c0d68ef80f97d76e118bac0c03d7ad6d1ceebd8ad96"
+    },
+    {
+      "file": "generator-memory-shared-1000.js",
+      "bytes": 542,
+      "sha256": "2096850714ab59e5eb1dbf6e4c2296d860278b39271bbea166164f8107d2ce07"
+    },
+    {
+      "file": "go-controls.txt",
+      "bytes": 1916,
+      "sha256": "d45d8ee9428c86cb07d071970fc944edc5cb8a19b7980de0d2878af3fe92360a"
+    },
+    {
+      "file": "guard-proof.json",
+      "bytes": 1165,
+      "sha256": "b3eb02b2f61b19476d04c9561d4a98719edf645f95ca3d4a25564dcf06cc60be"
+    },
+    {
+      "file": "helper-build.json",
+      "bytes": 864,
+      "sha256": "6ba137fc07a19613859297e702cd2a34686da97770f0203c9a62a9686e5c97a3"
+    },
+    {
+      "file": "k6-summary.json",
+      "bytes": 6501,
+      "sha256": "4f6228cf8b4b9be353f178ca5ee3795d5407beff890ee4574befac241f0d091e"
+    },
+    {
+      "file": "monitor-allowlist.json",
+      "bytes": 549177,
+      "sha256": "17b1b6699c497a5a19237f6019d48e103acffa3261044838ab6c51d183b20ccc"
+    },
+    {
+      "file": "native-clock-control.json",
+      "bytes": 193,
+      "sha256": "1867c6894f124ce160e675b7d73a8565ef230e40eebb95cc71ae7c1558bbcbbb"
+    },
+    {
+      "file": "native-options.json",
+      "bytes": 5318,
+      "sha256": "38974e5529cf9b807133deb346b3fcd1e5e00fe8c69c9a01572c5cc13248b6d7"
+    },
+    {
+      "file": "owner-review.json",
+      "bytes": 1055,
+      "sha256": "f9ca45eafe40021b686633d7b816315a50cc76673e79e61e8841db98be9a0f4b"
+    },
+    {
+      "file": "preflight-allowlist.json",
+      "bytes": 32583,
+      "sha256": "3adb4cd2b896df3526a562876b8b1367efab1af8f831a4db53d4a202573f890c"
+    },
+    {
+      "file": "prior-failures.json",
+      "bytes": 1487,
+      "sha256": "ef83ec807317a4d937565e140505710c68afbb384f549b8a60714424786681dc"
+    },
+    {
+      "file": "python-controls.txt",
+      "bytes": 12430,
+      "sha256": "a6037d71f50a2396931eb981b3a3d91a40c5c9347a64f13085d4bd9e43e02618"
+    },
+    {
+      "file": "result.json",
+      "bytes": 762,
+      "sha256": "4f2e998dba7a29b373042201055bca05b3fd2e40cefadb61bba2e6b26fe6f6e4"
+    },
+    {
+      "file": "transport-input-binding.json",
+      "bytes": 255,
+      "sha256": "ed661f3db33c78fdb249811cecf597881f27aa25b2221056e2581d4db5130478"
+    },
+    {
+      "file": "workload-controls.txt",
+      "bytes": 9431,
+      "sha256": "d49a76f05ce2bab4a26fe207244bf309bd2c27508bcefbdf1a02212dd051dbe1"
+    }
+  ],
+  "credentialsOrRawRowsIncluded": false,
+  "privateConfigHashIncluded": false
+}
