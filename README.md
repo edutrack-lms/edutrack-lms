@@ -18,7 +18,7 @@ EduTrack giúp học viên ghi danh, học video, làm quiz và theo dõi tiến
 | Use Case, Class, Sequence, truy vết source | [Bộ UML](https://github.com/edutrack-lms/edutrack-lms/blob/main/docs/diagrams/README.md) |
 | KPI, best/latest score, giới hạn cảnh báo | [Analytics glossary](https://github.com/edutrack-lms/edutrack-lms/blob/main/docs/analytics-glossary.md) |
 | Giao diện mới, QA và giới hạn | [Hồ sơ giao diện](https://github.com/edutrack-lms/edutrack-lms/blob/main/docs/interface-redesign-20261203.md) |
-| Ảnh mới dùng trong báo cáo | [Bộ ảnh khóa Học Chủ động cùng EduTrack](https://github.com/edutrack-lms/edutrack-lms/tree/main/docs/evidence/report-interface-20261203) |
+| Ảnh mới dùng trong báo cáo | [Bộ ảnh khóa Học Chủ động cùng EduTrack](https://github.com/edutrack-lms/edutrack-lms/tree/bf7a8a3a2627a7d9670ec51ccc3369d3cd415a51/docs/evidence/report-interface-20261203) |
 | Release Mac trước đổi UI | [Trạng thái phát hành](https://github.com/edutrack-lms/edutrack-lms/blob/main/docs/sprint8-final-status-20261203.md) |
 | Protocol tải và điều kiện chấp nhận | [Collector campaign](https://github.com/edutrack-lms/edutrack-lms/blob/main/scripts/process-monitor/CAMPAIGN.md), [NFR-01](https://github.com/edutrack-lms/edutrack-lms/blob/main/tests/sprint8/nfr01/README.md) |
 
@@ -35,13 +35,13 @@ Báo cáo Word, slide và kịch bản thuyết trình/demo được nộp riên
 
 Ảnh chụp giao diện của main 9f128755 tại preview local 5182, gọi API thật của release Mac 14248550 tại 5174. Đây **không** phải bằng chứng deploy artifact giao diện mới hoặc benchmark mới. Khóa minh họa: **Học Chủ động cùng EduTrack**, ID 1ad2af83-de44-5cd8-a5f0-63ec34066177. Dữ liệu học viên là synthetic.
 
-![Trang chủ mới](https://raw.githubusercontent.com/edutrack-lms/edutrack-lms/main/docs/evidence/report-interface-20261203/01-home.jpg)
+![Trang chủ mới](https://raw.githubusercontent.com/edutrack-lms/edutrack-lms/bf7a8a3a2627a7d9670ec51ccc3369d3cd415a51/docs/evidence/report-interface-20261203/01-home.jpg)
 
-![Chi tiết khóa minh họa](https://raw.githubusercontent.com/edutrack-lms/edutrack-lms/main/docs/evidence/report-interface-20261203/03-course-guest.jpg)
+![Chi tiết khóa minh họa](https://raw.githubusercontent.com/edutrack-lms/edutrack-lms/bf7a8a3a2627a7d9670ec51ccc3369d3cd415a51/docs/evidence/report-interface-20261203/03-course-guest.jpg)
 
-![Dashboard giảng viên của khóa minh họa](https://raw.githubusercontent.com/edutrack-lms/edutrack-lms/main/docs/evidence/report-interface-20261203/05-instructor-overview.jpg)
+![Dashboard giảng viên của khóa minh họa](https://raw.githubusercontent.com/edutrack-lms/edutrack-lms/bf7a8a3a2627a7d9670ec51ccc3369d3cd415a51/docs/evidence/report-interface-20261203/05-instructor-overview.jpg)
 
-![Video giáo dục trên player mới](https://raw.githubusercontent.com/edutrack-lms/edutrack-lms/main/docs/evidence/report-interface-20261203/11-video-player.jpg)
+![Video giáo dục trên player mới](https://raw.githubusercontent.com/edutrack-lms/edutrack-lms/bf7a8a3a2627a7d9670ec51ccc3369d3cd415a51/docs/evidence/report-interface-20261203/11-video-player.jpg)
 
 ## 3. Chạy trên máy mới bằng Docker Compose
 
@@ -185,7 +185,7 @@ Frontend build có prebuild chạy tests rồi TypeScript/Vite. API/E2E/Compose 
 - **NFR-05 / #46 — NOT_EVALUATED:** ba cặp 100/1.000 VU, mỗi run 390 giây và monitoring/reset/resource hợp lệ. Hai attempt 100 VU đã chạy workload nhưng chưa được chấp nhận monitoring; **0/6 run chính thức được chấp nhận**. Qualification/smoke không thay campaign.
 - Hai phép đo tách riêng. Không giảm bcrypt, bỏ auth hoặc nới ngưỡng để đổi kết luận.
 
-**Cảnh báo dependency:** snapshot GitHub Dependabot ngày 03/12/2026 còn 26 alert mở: 1 critical, 14 high, 10 medium, 1 low; 20 thuộc frontend/package-lock.json, 6 thuộc backend/package-lock.json. Alert critical liên quan cross-spawn và [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), mô tả command injection khi spawn batch file trên Windows. [Snapshot đối chiếu](https://github.com/edutrack-lms/edutrack-lms/blob/main/docs/evidence/report-interface-20261203/dependency-alert-snapshot.json) giữ danh sách nguồn. Chưa đánh giá đầy đủ exploitability theo OS/runtime/transitive dependency, chưa khắc phục trong lượt tài liệu này. CI xanh hoặc SEC probes lịch sử không chứng nhận dependency không có lỗ hổng.
+**Cảnh báo dependency:** snapshot GitHub Dependabot ngày 03/12/2026 còn 26 alert mở: 1 critical, 14 high, 10 medium, 1 low; 20 thuộc frontend/package-lock.json, 6 thuộc backend/package-lock.json. Alert critical liên quan cross-spawn và [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), mô tả command injection khi spawn batch file trên Windows. [Snapshot đối chiếu](https://github.com/edutrack-lms/edutrack-lms/blob/57890f43dc052967f68faddf27ac7016d1a34b00/docs/evidence/report-interface-20261203/dependency-alert-snapshot.json) giữ danh sách nguồn. Chưa đánh giá đầy đủ exploitability theo OS/runtime/transitive dependency, chưa khắc phục trong lượt tài liệu này. CI xanh hoặc SEC probes lịch sử không chứng nhận dependency không có lỗ hổng.
 
 ## 9. Phạm vi vận hành và giới hạn
 
