@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import json
 import os
 from pathlib import Path
@@ -107,6 +108,45 @@ class ResourceControls(unittest.TestCase):
             self.assertEqual(result["status"], "OBSERVED")
             self.assertEqual(result["value"], 1000)
             self.assertEqual(result["ageMs"], 1000)
+
+    def test_private_tail_reads_initial_eof_while_writer_appends(self):
+        with tempfile.TemporaryDirectory() as directory:
+            parent = Path(directory); parent.chmod(0o700)
+            file = parent / "growing.jsonl"; file.write_bytes(b"abcdefgh1234"); file.chmod(0o600)
+            read = monitor.os.read
+            def append_after_read(fd, count):
+                value = read(fd, count)
+                with file.open("ab") as writer:
+                    writer.write(b"new producer bytes")
+                return value
+            with patch.object(monitor.os, "read", side_effect=append_after_read):
+                self.assertEqual(monitor.read_private(str(file), tail=8), b"efgh1234")
+
+    def test_private_tail_rejects_truncation_after_observed_eof(self):
+        with tempfile.TemporaryDirectory() as directory:
+            parent = Path(directory); parent.chmod(0o700)
+            file = parent / "truncated.jsonl"; file.write_bytes(b"abcdefgh"); file.chmod(0o600)
+            with patch.object(monitor.os, "read", return_value=b""):
+                with self.assertRaisesRegex(ValueError, "TRUNCATED"):
+                    monitor.read_private(str(file), tail=8)
+
+    def test_live_point_clock_is_taken_after_stream_read(self):
+        # The stream can contain a point written after the sample began.
+        stamp = "2026-12-03T00:00:01Z"
+        point = json.dumps({"capturedAt": stamp, "totalCount": 5, "idleCount": 1, "waitingCount": 2, "poolMax": 5}).encode()
+        completed = monitor.dt.datetime.fromisoformat("2026-12-03T00:00:01.500+00:00").timestamp()
+        with patch.object(monitor, "read_private", return_value=point), patch.object(monitor.time, "time", return_value=completed):
+            result = monitor.jsonl_point("unused", "pool")
+        self.assertEqual(result["status"], "OBSERVED")
+        self.assertEqual(result["ageMs"], 500)
+
+    def test_partial_utf8_tail_line_does_not_hide_next_complete_point(self):
+        point = json.dumps({"type": "Point", "metric": "vus", "data": {"time": "2026-12-03T00:00:00Z", "value": 1000}}).encode()
+        now = monitor.dt.datetime.fromisoformat("2026-12-03T00:00:01+00:00").timestamp()*1000
+        with patch.object(monitor, "read_private", return_value=b"\x80partial\n"+point+b"\n"):
+            result = monitor.jsonl_point("unused", "vus", now)
+        self.assertEqual(result["status"], "OBSERVED")
+        self.assertEqual(result["value"], 1000)
 
 
 class CampaignCaptureControls(unittest.TestCase):

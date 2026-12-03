@@ -48,9 +48,22 @@ def read_private(value, tail=None, max_bytes=4 * 1024 * 1024):
         if not tail and s.st_size > max_bytes:
             raise ValueError("PRIVATE_FILE_TOO_LARGE")
         if tail:
-            os.lseek(fd, max(0, s.st_size - tail), os.SEEK_SET)
+            # Snapshot the observed EOF. A live producer may append while this
+            # reader runs; appended bytes belong to the next sample, not an
+            # apparent over-limit private file. Never chase a growing stream.
+            start = max(0, s.st_size - tail)
+            os.lseek(fd, start, os.SEEK_SET)
+            remaining = s.st_size - start
+            data = bytearray()
+            while remaining:
+                part = os.read(fd, min(65536, remaining))
+                if not part:
+                    raise ValueError("PRIVATE_TAIL_TRUNCATED_DURING_READ")
+                data.extend(part)
+                remaining -= len(part)
+            return bytes(data)
         data = bytearray()
-        limit = tail or max_bytes
+        limit = max_bytes
         while len(data) <= limit:
             part = os.read(fd, min(65536, limit + 1 - len(data)))
             if not part:
@@ -196,13 +209,13 @@ def role_delta(before, after, hz):
             "scope": "Whole observed process tree self+waited-child lifetime CPU; review reaping races and transient/unseen processes."}
 
 
-def jsonl_point(path, kind, now):
+def jsonl_point(path, kind, now=None):
     try:
         # The native k6 stream contains all HTTP/custom metrics. At 1,000 VUs a
         # fresh once-per-second VU point can be pushed beyond a 1 MiB tail.
         # Read a bounded 8 MiB for that stream; the tiny pool file needs 64 KiB.
         tail_bytes = 8 * 1024 * 1024 if kind == "vus" else 65536
-        lines = read_private(path, tail_bytes).decode("utf8").splitlines()
+        lines = read_private(path, tail_bytes).splitlines()
         best = None
         for line in lines:
             try:
@@ -225,11 +238,15 @@ def jsonl_point(path, kind, now):
                 millis = dt.datetime.fromisoformat(stamp).timestamp() * 1000
                 if best is None or millis > best[0]:
                     best = (millis, candidate)
-            except (KeyError, TypeError, ValueError):
+            except (KeyError, TypeError, ValueError, UnicodeError):
                 continue
         if best is None:
             return {"status": "UNAVAILABLE", "reason": "NO_POINT_IN_TAIL"}
-        age = now - best[0]
+        # Compare against observation completion, not a timestamp captured
+        # before reading/parsing the other live stream. Explicit now is a
+        # deterministic offline-control clock only. Future points still fail.
+        observed_at = time.time() * 1000 if now is None else now
+        age = observed_at - best[0]
         return {"status": "OBSERVED" if 0 <= age <= 5000 else "STALE_OR_FUTURE", "ageMs": age, **best[1]}
     except (OSError, ValueError, UnicodeError):
         return {"status": "UNAVAILABLE", "reason": "PRIVATE_POINT_NOT_READABLE"}
@@ -491,9 +508,8 @@ def main(config_file, output_file):
                     for p in host["processes"]:
                         if p["pid"] in bound["hostTreePids"] and p.get("cgroupMembership") != record["host"]["membership"]:
                             omissions.add(role + ":SHARED_HOST_CGROUP_MEMBERSHIP_NOT_CONFIRMED")
-            now = time.time() * 1000
-            record["vus"] = jsonl_point(c["k6JsonFile"], "vus", now)
-            record["pool"] = jsonl_point(c["poolSampleFile"], "pool", now)
+            record["vus"] = jsonl_point(c["k6JsonFile"], "vus")
+            record["pool"] = jsonl_point(c["poolSampleFile"], "pool")
             for e in binding["errors"]:
                 omissions.add(e)
             for role, snap in roles.items():

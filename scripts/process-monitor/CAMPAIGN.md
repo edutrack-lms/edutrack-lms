@@ -52,3 +52,5 @@ Native capacity probes tiếp theo (không HTTP/DB): SharedArray + setup tokens 
 ## Clock và độ dày output
 
 Wrapper ghi `s7_scenario_start_epoch_ms` từ `exec.scenario.startTime`, một lần/VU. Operator dùng **giá trị clock thật đó** để căn warmup/steady/cooldown, không suy từ lúc setup kết thúc hoặc tốc độ copy setup data. Marker setup chỉ là tiến độ. Native JSON stream có nhiều metric/HTTP nên VU reader dùng tail bounded8MiB (pool64KiB); control flood>1MiB bảo đảm một VU point còn fresh không biến mất vì tail quá ngắn. Freshness5giây, input permissions và omission khi không có point vẫn giữ nguyên. Cả module/wrapper/source hashes phải cùng freeze cho6run.
+
+Live append streams use an initial-EOF bounded snapshot, reject truncation, and skip incomplete per-line UTF-8. Each stream freshness clock is taken after its own read/parsing; future points still fail and the 5-second freshness threshold is unchanged. The first actual 100-VU run exposed append-overread and pre-read-clock defects; its raw evidence and NOT_ACCEPTED status are preserved.
