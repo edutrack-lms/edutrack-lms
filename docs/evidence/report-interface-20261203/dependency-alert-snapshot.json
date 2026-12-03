@@ -1,0 +1,301 @@
+{
+  "source": "GitHub Dependabot authenticated API open alerts",
+  "observedAtUtc": "2026-12-03T13:34:05.136580+00:00",
+  "sourceMain": "9f128755eaec70a33567bca63ed34df0ced382b5",
+  "count": 26,
+  "bySeverity": {
+    "critical": 1,
+    "high": 14,
+    "medium": 10,
+    "low": 1
+  },
+  "scope": "Automated dependency advisory matching, not a manual exploitability assessment or new security acceptance suite",
+  "alerts": [
+    {
+      "number": 30,
+      "severity": "high",
+      "package": "react-router",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-2rq8-3rm6-2w8f",
+      "cve": "CVE-2026-139995",
+      "summary": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/30"
+    },
+    {
+      "number": 29,
+      "severity": "high",
+      "package": "react-router",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-qhgm-jj2j-75wj",
+      "cve": "CVE-2026-139996",
+      "summary": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/29"
+    },
+    {
+      "number": 28,
+      "severity": "medium",
+      "package": "react-router",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-mjj8-rxh9-q8f5",
+      "cve": "CVE-2026-139994",
+      "summary": "React Router: Cross-site Scripting due to escapeHtml use in meta refresh HTML attributes",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/28"
+    },
+    {
+      "number": 27,
+      "severity": "high",
+      "package": "follow-redirects",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-mrwp-f3q8-3g9p",
+      "cve": "CVE-2026-116689",
+      "summary": "follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom credentials can follow redirects",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/27"
+    },
+    {
+      "number": 26,
+      "severity": "high",
+      "package": "undici",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-4w7w-5xrc-9h26",
+      "cve": "CVE-2026-109829",
+      "summary": "undici vulnerable to cache poisoning and cross-user disclosure via cross-origin redirects",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/26"
+    },
+    {
+      "number": 25,
+      "severity": "high",
+      "package": "undici",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-2m5v-pch6-74hx",
+      "cve": "CVE-2026-109383",
+      "summary": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/25"
+    },
+    {
+      "number": 24,
+      "severity": "high",
+      "package": "undici",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-qrxm-fqhp-jwvm",
+      "cve": "CVE-2026-87018",
+      "summary": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/24"
+    },
+    {
+      "number": 23,
+      "severity": "medium",
+      "package": "undici",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-9fm3-97px-rjf6",
+      "cve": "CVE-2026-109932",
+      "summary": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/23"
+    },
+    {
+      "number": 21,
+      "severity": "medium",
+      "package": "postcss-selector-parser",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-rj75-hqrm-r3gf",
+      "cve": "CVE-2026-104844",
+      "summary": "PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/21"
+    },
+    {
+      "number": 20,
+      "severity": "high",
+      "package": "undici",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-xjj6-f33q-929c",
+      "cve": "CVE-2026-109869",
+      "summary": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/20"
+    },
+    {
+      "number": 17,
+      "severity": "high",
+      "package": "zod",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-mrhx-c7xc-m3w5",
+      "cve": "CVE-2023-54404",
+      "summary": "Zod can exhaust memory while validating oversized constrained collections",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/17"
+    },
+    {
+      "number": 16,
+      "severity": "low",
+      "package": "vite",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-9jrq-w75r-8gcw",
+      "cve": "CVE-2026-112945",
+      "summary": "Vite: Cross origin script execution through Vite custom middleware",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/16"
+    },
+    {
+      "number": 15,
+      "severity": "medium",
+      "package": "vite",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-rq7h-c2jc-7f22",
+      "cve": "CVE-2026-112946",
+      "summary": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/15"
+    },
+    {
+      "number": 14,
+      "severity": "medium",
+      "package": "vite",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-vfpm-58rq-9qcg",
+      "cve": "CVE-2026-112947",
+      "summary": "Vite: First 4 bytes of files outside of `server.fs` setting is exposed by `?vite-wasm-instance`",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/14"
+    },
+    {
+      "number": 13,
+      "severity": "medium",
+      "package": "vite",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-r825-w8mm-5pxw",
+      "cve": "CVE-2026-112944",
+      "summary": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/13"
+    },
+    {
+      "number": 12,
+      "severity": "high",
+      "package": "vite",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-587h-7wmj-h5pm",
+      "cve": "CVE-2026-112942",
+      "summary": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/12"
+    },
+    {
+      "number": 11,
+      "severity": "medium",
+      "package": "vite",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-698v-4r3x-3vcv",
+      "cve": "CVE-2026-112943",
+      "summary": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/11"
+    },
+    {
+      "number": 10,
+      "severity": "high",
+      "package": "follow-redirects",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-q3jh-wrc6-jgq8",
+      "cve": "CVE-2026-111756",
+      "summary": "follow-redirects array-form headers bypass cross-origin credential stripping",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/10"
+    },
+    {
+      "number": 9,
+      "severity": "high",
+      "package": "follow-redirects",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-8r9p-f939-6h3c",
+      "cve": "CVE-2026-111755",
+      "summary": "follow-redirects sensitiveHeaders regex escaping can expose credential headers",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/9"
+    },
+    {
+      "number": 8,
+      "severity": "high",
+      "package": "source-map-js",
+      "ecosystem": "npm",
+      "manifest": "frontend/package-lock.json",
+      "ghsa": "GHSA-68fv-2mgg-jv7q",
+      "cve": "CVE-2026-93749",
+      "summary": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/8"
+    },
+    {
+      "number": 7,
+      "severity": "high",
+      "package": "ws",
+      "ecosystem": "npm",
+      "manifest": "backend/package-lock.json",
+      "ghsa": "GHSA-37g9-w4hg-h9qr",
+      "cve": "CVE-2026-140009",
+      "summary": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/7"
+    },
+    {
+      "number": 6,
+      "severity": "medium",
+      "package": "minimatch",
+      "ecosystem": "npm",
+      "manifest": "backend/package-lock.json",
+      "ghsa": "GHSA-c859-jr93-m5j4",
+      "cve": "CVE-2026-140006",
+      "summary": "minimatch: minimatch.escape() output matches more or less than the literal input",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/6"
+    },
+    {
+      "number": 5,
+      "severity": "critical",
+      "package": "cross-spawn",
+      "ecosystem": "npm",
+      "manifest": "backend/package-lock.json",
+      "ghsa": "GHSA-ghv9-86vm-4v8m",
+      "cve": "CVE-2026-137199",
+      "summary": "cross-spawn: Command injection on Windows when spawning batch files",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/5"
+    },
+    {
+      "number": 3,
+      "severity": "medium",
+      "package": "minimatch",
+      "ecosystem": "npm",
+      "manifest": "backend/package-lock.json",
+      "ghsa": "GHSA-g3hv-75wg-m249",
+      "cve": "CVE-2026-118764",
+      "summary": "minimatch has potential denial of service via globparts amplification",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/3"
+    },
+    {
+      "number": 2,
+      "severity": "medium",
+      "package": "qs",
+      "ecosystem": "npm",
+      "manifest": "backend/package-lock.json",
+      "ghsa": "GHSA-6pq8-jhm2-2vcw",
+      "cve": "CVE-2026-110816",
+      "summary": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/2"
+    },
+    {
+      "number": 1,
+      "severity": "high",
+      "package": "body-parser",
+      "ecosystem": "npm",
+      "manifest": "backend/package-lock.json",
+      "ghsa": "GHSA-27r3-jxmh-p828",
+      "cve": "CVE-2026-111181",
+      "summary": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+      "url": "https://github.com/edutrack-lms/edutrack-lms/security/dependabot/1"
+    }
+  ]
+}
