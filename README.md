@@ -185,6 +185,8 @@ Frontend build có prebuild chạy tests rồi TypeScript/Vite. API/E2E/Compose 
 - **NFR-05 / #46 — NOT_EVALUATED:** ba cặp 100/1.000 VU, mỗi run 390 giây và monitoring/reset/resource hợp lệ. Hai attempt 100 VU đã chạy workload nhưng chưa được chấp nhận monitoring; **0/6 run chính thức được chấp nhận**. Qualification/smoke không thay campaign.
 - Hai phép đo tách riêng. Không giảm bcrypt, bỏ auth hoặc nới ngưỡng để đổi kết luận.
 
+**Cảnh báo dependency:** snapshot GitHub Dependabot ngày 03/12/2026 còn 26 alert mở: 1 critical, 14 high, 10 medium, 1 low; 20 thuộc frontend/package-lock.json, 6 thuộc backend/package-lock.json. Alert critical liên quan cross-spawn và [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), mô tả command injection khi spawn batch file trên Windows. [Snapshot đối chiếu](https://github.com/edutrack-lms/edutrack-lms/blob/main/docs/evidence/report-interface-20261203/dependency-alert-snapshot.json) giữ danh sách nguồn. Chưa đánh giá đầy đủ exploitability theo OS/runtime/transitive dependency, chưa khắc phục trong lượt tài liệu này. CI xanh hoặc SEC probes lịch sử không chứng nhận dependency không có lỗ hổng.
+
 ## 9. Phạm vi vận hành và giới hạn
 
 Máy demo là một Mac ARM64 do Quân vận hành, không máy dự phòng. Release trước đổi UI ở 5174, media 5180, preview UI mới 5182. Compose build mới từ main có UI mới; lượt chụp không chứng minh native release artifact mới.
