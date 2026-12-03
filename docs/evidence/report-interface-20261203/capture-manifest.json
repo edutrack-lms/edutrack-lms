@@ -1,0 +1,277 @@
+{
+  "capturedDate": "2026-12-03",
+  "frontendSourceSha": "9f128755eaec70a33567bca63ed34df0ced382b5",
+  "frontendTreeEqualsMergedSource": true,
+  "apiReleaseSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "origin": "http://127.0.0.1:5182",
+  "apiProxyTarget": "http://127.0.0.1:5174",
+  "courseId": "1ad2af83-de44-5cd8-a5f0-63ec34066177",
+  "courseTitle": "Học Chủ động cùng EduTrack",
+  "scope": "Actual browser UI and real API; auth/read-only navigation; Instructor video preview; existing failed-student submission read; no enrollment, attempt, submit or product content mutation for screenshots",
+  "files": [
+    {
+      "file": "01-home.jpg",
+      "sha256": "7915b85ebc3cb069b00b9464379a396a12f8a901a76a8a2d4084d1635b0b5ae4",
+      "bytes": 112058,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "02-catalog.jpg",
+      "sha256": "3000efe05b0a689f69509d1395dc1e3e549c00cc513968aaa3f7a03c6266da51",
+      "bytes": 274009,
+      "rasterWidth": 1425,
+      "rasterHeight": 2004,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "03-course-guest.jpg",
+      "sha256": "d2bfbd10993817a5bc10b118f5229586329e64bc15a7c849f0d22001f8920977",
+      "bytes": 92918,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "04-login.jpg",
+      "sha256": "e3d812a27986d2b2b94a45ce32c96b8735f781b4ed2569eee01d39cbeef2315c",
+      "bytes": 109119,
+      "rasterWidth": 1440,
+      "rasterHeight": 1000,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "05-instructor-overview.jpg",
+      "sha256": "b3aa0b029495836bff78fc9158cd4f4966685c49baf6526161dac0a9297ea27a",
+      "bytes": 94508,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "06-student-table.jpg",
+      "sha256": "53bcd4d145ddaf01e86823b799975499b4cb8cd18428a9c4f4ee683199f801d4",
+      "bytes": 83037,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "07-course-analytics.jpg",
+      "sha256": "83e9d4a8691f9af5aa90c38389dcf1bccacb13f855c6696fd904e2fa272c9942",
+      "bytes": 87172,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "08-video-analytics.jpg",
+      "sha256": "4cabc5f2a252af52270fd3ee7ae39d2ff80b7d4cf5ac759f1108fc0c02d6bbb9",
+      "bytes": 94097,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "09-quiz-analytics.jpg",
+      "sha256": "8fb0944cb4b838b3fdbca156faf75bc06447598413a4a5f42d3621cabae600c9",
+      "bytes": 83501,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "10-risk.jpg",
+      "sha256": "1bb53feda6195ae52c3be80e15b3aaf20d62beabd6bfe220475991de4b311858",
+      "bytes": 121339,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "11-video-player.jpg",
+      "sha256": "5faf7ab6f0db113dfd0e85d5aa8831d149e2ff11c2ab52625a956553bf03a5cb",
+      "bytes": 67648,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "12-quiz-preview.jpg",
+      "sha256": "25e75dad697ca0493fd8a54ef7c55bccb6758fc4ed77710fce7504c781a14b70",
+      "bytes": 59005,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "13-student-dashboard.jpg",
+      "sha256": "22f5e8ef9304ae73494f77acdbf07a69fac467618e0005bcacf0bf1da9ba3f6d",
+      "bytes": 73346,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "14-student-course.jpg",
+      "sha256": "b618d766688076d654de526e5508d8f095d2cef44f8c9802b40f42ec3f003412",
+      "bytes": 97266,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "15-quiz-history.jpg",
+      "sha256": "30c67c2c90972c3b29030b1981c17c5e42af60690f04c292384dff5fdb4d3fe0",
+      "bytes": 62450,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "16-quiz-result.jpg",
+      "sha256": "1bdf4f7c09c92e5a2cab5f547437accac3717746e4d7b933ec2afca157089337",
+      "bytes": 86597,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "17-quiz-mobile.jpg",
+      "sha256": "924ec4562e8395082a4b91372781c8fa0214eb1c24a80034ed668f534384c23e",
+      "bytes": 32399,
+      "rasterWidth": 375,
+      "rasterHeight": 812,
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "18-student-mobile.jpg",
+      "sha256": "3ad322d1336e3b88a56b01036ed31672efb92ca0d69194e22d284b4fec646847",
+      "bytes": 31921,
+      "rasterWidth": 375,
+      "rasterHeight": 812,
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "19-register.jpg",
+      "sha256": "783095697aecec9db43e11842bdf4571e0b1ffe771bf3e72884e1ab5d182f0ae",
+      "bytes": 111523,
+      "rasterWidth": 1440,
+      "rasterHeight": 1000,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "20-admin.jpg",
+      "sha256": "ecafdb64df318b7c4d1372a88eedd30d9a2094770a4bf05a2641dcea5162eca6",
+      "bytes": 93699,
+      "rasterWidth": 1425,
+      "rasterHeight": 990,
+      "viewportCss": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "21-admin-mobile.jpg",
+      "sha256": "1fc14486d8c778cc49643bb5784ad04454a31262f5cad4f0479e854770b87cc3",
+      "bytes": 35462,
+      "rasterWidth": 375,
+      "rasterHeight": 812,
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    },
+    {
+      "file": "22-course-mobile.jpg",
+      "sha256": "4f9e48d8c371ff25bd0343a79d214d79f4ff26406a8b7f8ea5b067c981325426",
+      "bytes": 36031,
+      "rasterWidth": 375,
+      "rasterHeight": 812,
+      "viewportCss": {
+        "width": 390,
+        "height": 844
+      },
+      "note": "Browser screenshot raster differs from CSS viewport; full-page only for catalog"
+    }
+  ]
+}

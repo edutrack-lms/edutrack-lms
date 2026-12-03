@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/edutrack-lms/edutrack-lms",
+  "visibility": "public",
+  "private": false,
+  "checkedAtUtc": "2026-12-03T13:14:59.316632+00:00",
+  "anonymousHttpStatus": 200,
+  "historicalBlobsScanned": 2385,
+  "scanScope": "fetched GitHub branches and locally available refs; focused secret signatures and sensitive filenames; candidates reviewed as synthetic test URLs or SVG source metadata; not a comprehensive security certification"
+}
