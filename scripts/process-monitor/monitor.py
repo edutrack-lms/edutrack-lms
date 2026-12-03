@@ -198,7 +198,11 @@ def role_delta(before, after, hz):
 
 def jsonl_point(path, kind, now):
     try:
-        lines = read_private(path, 1024 * 1024).decode("utf8").splitlines()
+        # The native k6 stream contains all HTTP/custom metrics. At 1,000 VUs a
+        # fresh once-per-second VU point can be pushed beyond a 1 MiB tail.
+        # Read a bounded 8 MiB for that stream; the tiny pool file needs 64 KiB.
+        tail_bytes = 8 * 1024 * 1024 if kind == "vus" else 65536
+        lines = read_private(path, tail_bytes).decode("utf8").splitlines()
         best = None
         for line in lines:
             try:

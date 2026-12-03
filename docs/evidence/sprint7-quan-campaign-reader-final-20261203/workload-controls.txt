@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: requires six comparable pairs, complete endpoint metrics and monitored maintained VUs
+ok 1 - requires six comparable pairs, complete endpoint metrics and monitored maintained VUs
+  ---
+  duration_ms: 47.614291
+  type: 'test'
+  ...
+# Subtest: accepts actual k6 --summary-export flat layout, including Rate.value
+ok 2 - accepts actual k6 --summary-export flat layout, including Rate.value
+  ---
+  duration_ms: 6.200458
+  type: 'test'
+  ...
+# Subtest: one slow endpoint cannot be concealed by the whole-workload statistic
+ok 3 - one slow endpoint cannot be concealed by the whole-workload statistic
+  ---
+  duration_ms: 26.315459
+  type: 'test'
+  ...
+# Subtest: each run enforces strict failure <1% and checks >=99%; comparison uses medians
+ok 4 - each run enforces strict failure <1% and checks >=99%; comparison uses medians
+  ---
+  duration_ms: 0.875334
+  type: 'test'
+  ...
+# Subtest: identities stay unique and baseline is exactly 90 students / 10 instructors
+ok 5 - identities stay unique and baseline is exactly 90 students / 10 instructors
+  ---
+  duration_ms: 11.537666
+  type: 'test'
+  ...
+# Subtest: reset fixture is reproducible; changed time/seed cannot masquerade as same state
+ok 6 - reset fixture is reproducible; changed time/seed cannot masquerade as same state
+  ---
+  duration_ms: 2201.780751
+  type: 'test'
+  ...
+# Subtest: stored grades agree with selected options and include lower latest attempts
+ok 7 - stored grades agree with selected options and include lower latest attempts
+  ---
+  duration_ms: 38.710791
+  type: 'test'
+  ...
+# Subtest: watch inputs distinguish legacy unknown, observed zero and positive elapsed time
+ok 8 - watch inputs distinguish legacy unknown, observed zero and positive elapsed time
+  ---
+  duration_ms: 2.15975
+  type: 'test'
+  ...
+# Subtest: private paths reject checkout files, symlinks, broad modes and overwrite before opening DB
+ok 9 - private paths reject checkout files, symlinks, broad modes and overwrite before opening DB
+  ---
+  duration_ms: 6.336291
+  type: 'test'
+  ...
+# Subtest: remote URI/query overrides, unsafe schema, false fingerprint and unbounded monitor are rejected
+ok 10 - remote URI/query overrides, unsafe schema, false fingerprint and unbounded monitor are rejected
+  ---
+  duration_ms: 3736.211793
+  type: 'test'
+  ...
+# Subtest: CLI rejects remote secret-bearing config without producing output or revealing private values
+ok 11 - CLI rejects remote secret-bearing config without producing output or revealing private values
+  ---
+  duration_ms: 36.098958
+  type: 'test'
+  ...
+# Subtest: READ ONLY view rejects database/schema fallback/timezone/writable mismatch before inventory, always rolls back
+ok 12 - READ ONLY view rejects database/schema fallback/timezone/writable mismatch before inventory, always rolls back
+  ---
+  duration_ms: 2756.618459
+  type: 'test'
+  ...
+# Subtest: snapshot proves seed equivalence through actual rows, catches smoke/admin changes and hashes full inventory
+ok 13 - snapshot proves seed equivalence through actual rows, catches smoke/admin changes and hashes full inventory
+  ---
+  duration_ms: 5203.649711
+  type: 'test'
+  ...
+# Subtest: same row counts or claimed fingerprint do not conceal changed content; failed invariant cannot pass
+ok 14 - same row counts or claimed fingerprint do not conceal changed content; failed invariant cannot pass
+  ---
+  duration_ms: 2500.110418
+  type: 'test'
+  ...
+# Subtest: actual k6 Point VU values must be private and fresh; request secrets are never copied
+ok 15 - actual k6 Point VU values must be private and fresh; request secrets are never copied
+  ---
+  duration_ms: 4.593792
+  type: 'test'
+  ...
+# Subtest: bounded monitoring cannot manufacture missing SUT/DB/VU coverage or promote plumbing to full-load PASS
+ok 16 - bounded monitoring cannot manufacture missing SUT/DB/VU coverage or promote plumbing to full-load PASS
+  ---
+  duration_ms: 367.327792
+  type: 'test'
+  ...
+# Subtest: pool sampler accepts last complete private JSONL point and rejects stale/broad/invalid counts without copying extras
+ok 17 - pool sampler accepts last complete private JSONL point and rejects stale/broad/invalid counts without copying extras
+  ---
+  duration_ms: 1.58575
+  type: 'test'
+  ...
+# Subtest: full inventory preserves PostgreSQL microseconds including non-seeded columns without claiming a clean baseline
+ok 18 - full inventory preserves PostgreSQL microseconds including non-seeded columns without claiming a clean baseline
+  ---
+  duration_ms: 1027.339375
+  type: 'test'
+  ...
+# Subtest: monitoring flags Docker restart or replacement under the same configured name
+ok 19 - monitoring flags Docker restart or replacement under the same configured name
+  ---
+  duration_ms: 604.044
+  type: 'test'
+  ...
+# Subtest: proc parsing preserves PID identity with parentheses without exposing comm
+ok 20 - proc parsing preserves PID identity with parentheses without exposing comm
+  ---
+  duration_ms: 7.674458
+  type: 'test'
+  ...
+# Subtest: descendants include postmaster, nested workers and no unrelated processes
+ok 21 - descendants include postmaster, nested workers and no unrelated processes
+  ---
+  duration_ms: 3.786625
+  type: 'test'
+  ...
+# Subtest: effective ceilings include restrictive ancestors and cpuset, not declared Docker limits
+ok 22 - effective ceilings include restrictive ancestors and cpuset, not declared Docker limits
+  ---
+  duration_ms: 3.403958
+  type: 'test'
+  ...
+# Subtest: process tree measures every worker, labels RSS sharing and records PSS availability
+ok 23 - process tree measures every worker, labels RSS sharing and records PSS availability
+  ---
+  duration_ms: 48.65275
+  type: 'test'
+  ...
+# Subtest: Docker reads allowlisted identity/limits only, never Env or wholesale HostConfig
+ok 24 - Docker reads allowlisted identity/limits only, never Env or wholesale HostConfig
+  ---
+  duration_ms: 0.526583
+  type: 'test'
+  ...
+# Subtest: overlapping role trees, mismatched shared envelope and missing roles remain blockers
+ok 25 - overlapping role trees, mismatched shared envelope and missing roles remain blockers
+  ---
+  duration_ms: 10.489416
+  type: 'test'
+  ...
+# Subtest: container PID namespace mismatch and restart during a sample cannot produce observed coverage
+ok 26 - container PID namespace mismatch and restart during a sample cannot produce observed coverage
+  ---
+  duration_ms: 0.930667
+  type: 'test'
+  ...
+# Subtest: bounded collection keeps root changes and actual sample gaps, never emits validity flags
+ok 27 - bounded collection keeps root changes and actual sample gaps, never emits validity flags
+  ---
+  duration_ms: 27.57375
+  type: 'test'
+  ...
+# Subtest: unsafe config and remote Docker role names are rejected before collection
+ok 28 - unsafe config and remote Docker role names are rejected before collection
+  ---
+  duration_ms: 0.866709
+  type: 'test'
+  ...
+# Subtest: live process-tree smoke includes a real child without treating it as a workload qualification
+ok 29 - live process-tree smoke includes a real child without treating it as a workload qualification
+  ---
+  duration_ms: 167.421083
+  type: 'test'
+  ...
+# Subtest: CLI captures missing prerequisites safely, preserves 0600 and refuses overwrite or broad config
+ok 30 - CLI captures missing prerequisites safely, preserves 0600 and refuses overwrite or broad config
+  ---
+  duration_ms: 1357.512125
+  type: 'test'
+  ...
+# Subtest: reference is the immutable pre-memory-change workload, not a second active runner
+ok 31 - reference is the immutable pre-memory-change workload, not a second active runner
+  ---
+  duration_ms: 4.580666
+  type: 'test'
+  ...
+# Subtest: preserves every option, auth/preflight request and student/instructor flow for 100 VUs
+ok 32 - preserves every option, auth/preflight request and student/instructor flow for 100 VUs
+  ---
+  duration_ms: 203.677042
+  type: 'test'
+  ...
+# Subtest: preserves every option, auth/preflight request and student/instructor flow for 1000 VUs
+ok 33 - preserves every option, auth/preflight request and student/instructor flow for 1000 VUs
+  ---
+  duration_ms: 159.797083
+  type: 'test'
+  ...
+# Subtest: rejects small VU configurations, remote targets and wrong fixture size before transport
+ok 34 - rejects small VU configurations, remote targets and wrong fixture size before transport
+  ---
+  duration_ms: 157.725708
+  type: 'test'
+  ...
+# Subtest: subject mismatch and token lifetime fail setup exactly as before
+ok 35 - subject mismatch and token lifetime fail setup exactly as before
+  ---
+  duration_ms: 187.896208
+  type: 'test'
+  ...
+# Subtest: missing advanced API remains blocked and may not be silently removed from workload
+ok 36 - missing advanced API remains blocked and may not be silently removed from workload
+  ---
+  duration_ms: 30.084459
+  type: 'test'
+  ...
+# Subtest: warmup/cooldown requests retain pacing but never become steady latency samples
+ok 37 - warmup/cooldown requests retain pacing but never become steady latency samples
+  ---
+  duration_ms: 42.860125
+  type: 'test'
+  ...
+# Subtest: wrapper delegates original data/options and records the actual scenario clock once per VU
+ok 38 - wrapper delegates original data/options and records the actual scenario clock once per VU
+  ---
+  duration_ms: 7.0085
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18371.033008

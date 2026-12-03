@@ -1,0 +1,17 @@
+{
+  "kind": "OWNER_QUALIFICATION_REVIEW",
+  "status": "ACCEPTED_FOR_CAMPAIGN_TELEMETRY",
+  "reviewedBy": "minhquan006 / Codex under user takeover and self-merge authorization",
+  "applicationSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "engineId": "d46eb9d3-feff-431b-9dea-11ef13c434be",
+  "evidenceSha256": {
+    "monitor": "f754d62733c49b298f37e6479b565ae99ed15e4a69a4e5c8dbd4a3cf3fd54fb5",
+    "preflight": "7652d77d239ffb89189854d0c2be096624c9b80ab1d0849123ea05a8f7d83a15",
+    "before": "a841295cba1786f5422cc9dbe2ac3a3bd1dd55f4ade8eab6c660ef679069bf21",
+    "after": "afe95f665613f8ea55030b76d8769afd1b9aef77c90d2b890d0a0f0d823f0e86",
+    "transport": "4f6228cf8b4b9be353f178ca5ee3795d5407beff890ee4574befac241f0d091e"
+  },
+  "independentPeerClaimed": false,
+  "fullNfrAccepted": false,
+  "scope": "Actual telemetry/resource-envelope qualification only; each campaign run still requires clean baseline, continuous steady VUs, complete role telemetry and post-run resource review. Exact tooling CI/merge is required before campaign launch."
+}

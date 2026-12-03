@@ -1,0 +1,22 @@
+{
+  "kind": "BOUND_ACTUAL_QUALIFICATION_FOR_TELEMETRY",
+  "evidenceSha256": {
+    "after": "afe95f665613f8ea55030b76d8769afd1b9aef77c90d2b890d0a0f0d823f0e86",
+    "before": "a841295cba1786f5422cc9dbe2ac3a3bd1dd55f4ade8eab6c660ef679069bf21",
+    "monitor": "f754d62733c49b298f37e6479b565ae99ed15e4a69a4e5c8dbd4a3cf3fd54fb5",
+    "preflight": "7652d77d239ffb89189854d0c2be096624c9b80ab1d0849123ea05a8f7d83a15",
+    "review": "f9ca45eafe40021b686633d7b816315a50cc76673e79e61e8841db98be9a0f4b",
+    "transport": "4f6228cf8b4b9be353f178ca5ee3795d5407beff890ee4574befac241f0d091e"
+  },
+  "reviewedBy": "minhquan006 / Codex under user takeover and self-merge authorization",
+  "applicationSha": "142485503ce31f8e262ff4b3761b860944af5445",
+  "independentPeerClaimed": false,
+  "qualificationOmissionsPreserved": [],
+  "hostDepartures": {
+    "count": 0,
+    "affectedSamples": 0,
+    "recordsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "attribution": "UNCLASSIFIED_DEPARTURES_NOT_ZERO_MEMORY"
+  },
+  "scope": "Telemetry only. Each run still requires clean/reset/index/pool/steady coverage and resource review; no automatic NFR PASS."
+}

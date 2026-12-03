@@ -107,3 +107,19 @@ test('warmup/cooldown requests retain pacing but never become steady latency sam
     assert.ok(v.state.sleeps.every(n=>n===3));
   }
 });
+test('wrapper delegates original data/options and records the actual scenario clock once per VU',()=>{
+  const source=fs.readFileSync(path.join(__dirname,'monitored-workload.js'),'utf8');
+  const options=Object.freeze({scenarios:{users:{vus:1000,duration:'390s'}},thresholds:{unchanged:['rate<0.01']}});
+  const data={tokens:['synthetic']},calls=[],metrics={},sleeps=[];
+  class Metric{constructor(name){this.name=name;metrics[name]=[];}add(value){metrics[this.name].push(value);}}
+  const context=vm.createContext({officialOptions:options,officialSetup:()=>data,original:d=>{calls.push(d);return 'original-result';},
+    Counter:Metric,Gauge:Metric,exec:{scenario:{startTime:1234567890123}},sleep:n=>sleeps.push(n)});
+  const script=source.replace(/^import .* from '[^']+';\r?$/gm,'').replace('export const options','const options')
+    .replace('export function setup','function setup').replace('export function teardown','function teardown')
+    .replace('export default function','function defaultVu')+'\nglobalThis.api={options,setup,defaultVu,teardown};';
+  new vm.Script(script).runInContext(context);
+  assert.equal(context.api.options,options);assert.equal(context.api.setup(),data);
+  assert.equal(context.api.defaultVu(data),'original-result');context.api.defaultVu(data);context.api.teardown();
+  assert.deepEqual(calls,[data,data]);assert.deepEqual(metrics.s7_setup_complete,[1]);
+  assert.deepEqual(metrics.s7_scenario_start_epoch_ms,[1234567890123]);assert.deepEqual(sleeps,[20]);
+});

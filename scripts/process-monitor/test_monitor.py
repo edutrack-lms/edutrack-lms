@@ -93,6 +93,21 @@ class ResourceControls(unittest.TestCase):
             file.write_text("{}\n")
             self.assertEqual(monitor.jsonl_point(str(file), "vus", 0)["status"], "UNAVAILABLE")
 
+    def test_fresh_vu_point_survives_dense_http_metric_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            parent = Path(directory); parent.chmod(0o700)
+            file = parent / "dense-k6.jsonl"
+            point = {"type": "Point", "metric": "vus", "data": {"time": "2026-12-03T00:00:00Z", "value": 1000}}
+            http = json.dumps({"type": "Point", "metric": "http_req_duration", "data": {
+                "time": "2026-12-03T00:00:00Z", "value": 10, "tags": {"name": "course_progress_read", "padding": "x" * 200}}}) + "\n"
+            file.write_text(json.dumps(point) + "\n" + http * 10000); file.chmod(0o600)
+            self.assertGreater(file.stat().st_size, 1024 * 1024)
+            now = monitor.dt.datetime.fromisoformat("2026-12-03T00:00:01+00:00").timestamp() * 1000
+            result = monitor.jsonl_point(str(file), "vus", now)
+            self.assertEqual(result["status"], "OBSERVED")
+            self.assertEqual(result["value"], 1000)
+            self.assertEqual(result["ageMs"], 1000)
+
 
 class CampaignCaptureControls(unittest.TestCase):
     def test_qualification_stays_capped_at_thirty(self):
